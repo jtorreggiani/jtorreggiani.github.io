@@ -1,0 +1,84 @@
+---
+layout: learning_path
+discipline: formal-sciences
+subdiscipline: computer-science
+topic: algorithms-and-analysis
+learning_path: depth-first-search
+title: Depth-First Search
+description: "Follow a branch to its end, then backtrack to explore alternatives."
+---
+
+<h2 id="idea">Understand the idea</h2>
+<p>Depth-first search (DFS) explores a newly discovered neighbor before continuing with the current vertex’s remaining neighbors. Backtracking means returning to the previous unfinished vertex when a branch runs out. This iterative implementation keeps a stack of neighbor iterators, reproducing recursive DFS without relying on Python’s call stack. A visited set prevents cycles from causing repeated visits. The returned order depends on the order of neighbors.</p>
+
+<h2 id="trace">Trace an example</h2>
+<figure>
+  <pre tabindex="0" aria-label="Worked trace for Depth-First Search">edges: A -&gt; B, C; B -&gt; D; C -&gt; D; D -&gt; A
+visit A       active path [A]
+visit B       active path [A, B]
+visit D       active path [A, B, D]   A already visited
+backtrack     active path [A]
+visit C       active path [A, C]      D already visited
+finish        order [A, B, D, C]</pre>
+  <figcaption>The active path reaches D before returning to A’s second neighbor C.</figcaption>
+</figure>
+
+<h2 id="code">Implement it in Python</h2>
+<p>Read the loop alongside the trace, then run this self-contained example with Python 3.
+The assertions show expected results. Inputs use ordinary Python lists and dictionaries;
+comparisons and numeric operations are assumed to behave normally.</p>
+<div class="code-example" tabindex="0" role="region" aria-label="Python implementation of Depth-First Search">
+{% highlight python %}
+def dfs(graph, start):
+    seen = {start}
+    order = [start]
+    stack = [iter(graph.get(start, []))]
+    while stack:
+        neighbor = next(stack[-1], None)
+        if neighbor is None:
+            stack.pop()
+        elif neighbor not in seen:
+            seen.add(neighbor)
+            order.append(neighbor)
+            stack.append(iter(graph.get(neighbor, [])))
+    return order
+
+# Vertex names are strings; None is reserved for iterator exhaustion.
+graph = {'A': ['B', 'C'], 'B': ['D'], 'C': ['D'], 'D': ['A']}
+assert dfs(graph, 'A') == ['A', 'B', 'D', 'C']
+assert dfs({}, 'A') == ['A']
+{% endhighlight %}
+</div>
+
+<h2 id="analysis">Analyze the cost</h2>
+<p>Each reachable vertex is discovered once and each outgoing edge is considered once: O(V + E) time with expected constant-time set operations. The seen set, output, and iterator stack use O(V) extra space.</p>
+<h3>A mistake to watch for</h3>
+<p>A visited neighbor alone does not prove a directed cycle: it may be in an already completed branch. Cycle detection needs to distinguish active vertices from completed ones. DFS also does not guarantee shortest paths.</p>
+
+<h2 id="practice">Practice and recall</h2>
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">Why does the edge D to A not cause an infinite traversal?</p>
+    <p>Work it out before opening the solution.</p>
+    <details class="problem-steps">
+      <summary>Show the reasoning</summary>
+      <ol>
+    <li>A is marked seen before its neighbors are explored.</li>
+    <li>When D encounters A, the membership check succeeds.</li>
+    <li>No new stack entry is created for A, so the traversal can finish.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+<dl class="item-list">
+  <div class="item"><dt>Does the first DFS route to a vertex necessarily use the fewest edges?</dt><dd>No.</dd></div>
+</dl>
+<p>To check your understanding, reproduce the implementation without looking, explain why
+its main step is safe, and test an edge case before moving to the next algorithm.</p>
+
+<h2>Sources</h2>
+<ul class="source-list">
+  <li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/">MIT OpenCourseWare: Introduction to Algorithms — lecture notes</a> — further study of the underlying algorithm and analysis.</li>
+  <li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein,
+    <cite>Introduction to Algorithms</cite> — correctness arguments and complexity analysis.</li>
+</ul>

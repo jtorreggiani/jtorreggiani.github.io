@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Chemistry · graphic and review card proposal</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; color: #17202b; background: #f5f7fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 40px 20px 64px; }
+    main { max-width: 1080px; margin: auto; }
+    a { color: #09675f; text-underline-offset: 4px; }
+    header { max-width: 760px; margin-bottom: 32px; }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.04em; margin: 16px 0; }
+    h2 { font-size: 1.4rem; line-height: 1.35; margin: 8px 0 20px; }
+    p { line-height: 1.65; }
+    .eyebrow { font-size: .875rem; font-weight: 650; color: #526173; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    article { background: white; border: 1px solid #d5dce5; border-radius: 16px; padding: 24px; }
+    figure { margin: 0; }
+    img { width: 100%; height: auto; display: block; border-radius: 12px; }
+    figcaption { font-size: 1rem; line-height: 1.65; margin-top: 20px; }
+    .note { color: #526173; font-size: .875rem; line-height: 1.6; }
+    details { margin-top: 24px; border-top: 1px solid #d5dce5; padding-top: 20px; }
+    summary { cursor: pointer; font-weight: 650; padding: 8px 0; }
+    summary:focus-visible, a:focus-visible { outline: 3px solid #0f766e; outline-offset: 5px; }
+    .answer { font-size: 1.5rem; font-weight: 650; margin-bottom: 4px; }
+    footer { max-width: 760px; margin-top: 28px; }
+    @media (max-width: 740px) { .grid { grid-template-columns: 1fr; } body { padding: 24px 16px; } article { padding: 20px; } }
+    @media (prefers-color-scheme: dark) {
+      :root { background: #101418; color: #edf2f7; }
+      article { background: #191f26; border-color: #3e4955; }
+      .eyebrow, .note { color: #b7c4d2; }
+      a { color: #7eddd0; }
+      details { border-color: #3e4955; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/knowledge/natural-sciences/chemistry/chemical-bonding/">Chemical Bonding notes</a>
+      <p class="eyebrow">PROPOSAL · FIRST VISUAL REVIEW CARD</p>
+      <h1>See the shape. Name the geometry.</h1>
+      <p>Place this graphic alongside “Molecular shape (VSEPR).” It turns the existing explanation of water’s shape into something learners can recognize and recall.</p>
+    </header>
+    <div class="grid">
+      <article aria-labelledby="learning-title">
+        <p class="eyebrow">IN THE NOTES</p>
+        <h2 id="learning-title">Water has a bent molecular geometry</h2>
+        <figure>
+          <img src="/img/knowledge/chemistry/water-geometry.svg" width="640" height="400" alt="Oxygen bonded to two hydrogens below it, one to either side, with two pairs of dots above oxygen.">
+          <figcaption>Oxygen has two bonding pairs and two lone pairs. All four electron domains have an approximately tetrahedral arrangement, but <strong>molecular geometry names the arrangement of atoms</strong>: water is bent, with an H–O–H angle of about 104.5°.</figcaption>
+        </figure>
+        <p class="note">Schematic: dots count lone pairs; their placement does not show the full three-dimensional electron-domain arrangement.</p>
+      </article>
+      <article aria-labelledby="card-title">
+        <p class="eyebrow">REVIEW CARD · FRONT</p>
+        <h2 id="card-title">What is this molecule’s molecular geometry?</h2>
+        <img src="/img/knowledge/chemistry/water-geometry.svg" width="640" height="400" alt="Oxygen bonded to two hydrogens below it, one to either side, with two pairs of dots above oxygen.">
+        <p class="note">Answer aloud in one or two words, then reveal.</p>
+        <details>
+          <summary>Reveal answer</summary>
+          <p class="answer">Bent (angular).</p>
+          <p>The shape describes the three atoms. Counting the two lone pairs as well gives four electron domains with approximately tetrahedral geometry.</p>
+          <p class="note">Accept “bent,” “angular,” or “V-shaped.” “Tetrahedral” describes the electron-domain arrangement, not the molecular geometry.</p>
+        </details>
+      </article>
+    </div>
+    <footer>
+      <p><strong>Why start here?</strong> Geometry is inherently visual, and this card tests one distinction: molecular shape versus electron-domain arrangement. The review image omits the shape name so the learner must supply it.</p>
+      <p class="note">Local proposal preview. The card above demonstrates the reveal interaction; it does not record review progress. On a study page, learners would encounter the explanation before reviewing the image on its own.</p>
+    </footer>
+  </main>
+</body>
+</html>

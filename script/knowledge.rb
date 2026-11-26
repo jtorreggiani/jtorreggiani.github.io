@@ -73,6 +73,28 @@ data.each do |d|
   end
 end
 
+# Optional child learning paths belong to a topic, without changing its place
+# in the parent curriculum. Their order is a suggested reading sequence.
+learning_paths = {}
+refs.each do |ref, topic|
+  next unless topic.key?('learning_paths')
+  children = topic['learning_paths']
+  unless children.is_a?(Array) && !children.empty?
+    errors << "missing learning paths: #{ref}"
+    next
+  end
+  children.each do |child|
+    slug = child['slug'].to_s
+    errors << "invalid learning path slug: #{ref}/#{slug}" unless slug.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
+    child_ref = "#{ref}/#{slug}"
+    errors << "duplicate learning path: #{child_ref}" if learning_paths.key?(child_ref)
+    %w[title summary category].each do |field|
+      errors << "missing learning path #{field}: #{child_ref}" if child[field].to_s.strip.empty?
+    end
+    learning_paths[child_ref] = child
+  end
+end
+
 # Subdiscipline definitions, terminology, and core items. Written to Wozniak's
 # twenty rules, and the two rules that can be checked by machine are checked
 # here: the minimum information principle (an answer that needs a paragraph is
@@ -138,7 +160,7 @@ end
 # Check authored content without making it part of front-matter generation.
 # New stubs can still be generated; --check reports them until notes are added.
 if CHECK_ONLY
-  refs.each_key do |ref|
+  (refs.keys + learning_paths.keys).each do |ref|
     path = File.join(KB, "#{ref}.html")
     next unless File.exist?(path) # The drift check below reports missing files.
     body = File.read(path).sub(/\A---\n.*?\n---\n/m, "")
@@ -278,6 +300,20 @@ data.each do |d|
         ---
       HTML
 
+      (t['learning_paths'] || []).each do |child|
+        emit.call(File.join(KB, d['slug'], s['slug'], t['slug'], "#{child['slug']}.html"), <<~HTML, "\n" + STUB_NOTE)
+          ---
+          layout: learning_path
+          discipline: #{d['slug']}
+          subdiscipline: #{s['slug']}
+          topic: #{t['slug']}
+          learning_path: #{child['slug']}
+          title: #{plain(child['title'])}
+          description: "#{plain(child['summary'])}"
+          ---
+        HTML
+      end
+
     end
   end
 end
@@ -313,6 +349,7 @@ unless CHECK_ONLY
 end
 
 puts "validated #{refs.size} topics: all references resolve, no prerequisite cycles"
+puts "validated #{learning_paths.size} child learning paths"
 puts "pages: 1 landing + #{tree.size} disciplines + #{data.size - tree.size} nested groups + " \
      "#{data.sum { |d| d['subdisciplines'].size }} subdisciplines + #{refs.size} topics"
 

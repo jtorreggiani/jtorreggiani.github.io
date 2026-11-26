@@ -10,19 +10,13 @@ description: "Joe Torreggiani's knowledge base: notes organized by discipline ac
   who opens an index has come here to leave for somewhere else, and should not
   have to scroll a screen of explanation to find the links.
 
-  The counts are computed rather than written down so they cannot drift.
 {%- endcomment -%}
-{% assign discipline_count = site.data.knowledge | size %}
-{% assign sub_count = 0 %}
-{% assign topic_count = 0 %}
-{% include knowledge_count.html nodes=site.data.knowledge %}
 
 <section class="section" id="disciplines" aria-labelledby="disciplines-heading">
   <div class="container">
     <h2 class="section-heading" id="disciplines-heading">Disciplines</h2>
     <p class="section-lead">
-      {{ discipline_count }} disciplines, {{ sub_count }} learning paths,
-      {{ topic_count }} topics. Within a learning path the topics are ordered so
+      Within a learning path the topics are ordered so
       each one assumes the ones before it &mdash; it reads as a path, not a
       pile. Every topic has core notes; some are short introductions and others
       have fuller explanations and exercises. The map is a starting point for

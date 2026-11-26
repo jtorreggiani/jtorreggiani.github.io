@@ -1,0 +1,24 @@
+{% include knowledge_resolve.html ref=page.discipline %}
+{% assign path_subdiscipline = knowledge_node.subdisciplines | where: 'slug', page.subdiscipline | first %}
+{% assign path_topic = path_subdiscipline.topics | where: 'slug', page.topic | first %}
+{% assign path_ref = page.discipline | append: '/' | append: page.subdiscipline | append: '/' | append: page.topic %}
+<section class="algorithm-paths" aria-labelledby="algorithm-paths-heading">
+  <h2 id="algorithm-paths-heading">Algorithm learning paths</h2>
+  <p>Study one algorithm at a time: understand the idea, trace a small example,
+    read and run the Python code, explain its cost, then solve a practice problem.
+    Start with searching and sorting before moving to graphs and optimization.</p>
+  <p>New to analysis? Review the <a href="#core-concepts">core concepts above</a> before choosing a path.
+    These paths cover a core introductory curriculum; they are not an exhaustive catalog.</p>
+  {% assign categories = path_topic.learning_paths | map: 'category' | uniq %}
+  {% for category in categories %}
+  <h3>{{ category }}</h3>
+  <ol class="learning-path" role="list">
+    {% for child in path_topic.learning_paths %}{% if child.category == category %}
+    <li class="learning-path-item">
+      <h4 class="learning-path-title"><a href="{{ site.baseurl }}/knowledge/{{ path_ref }}/{{ child.slug }}/">{{ child.title }}</a></h4>
+      <p class="learning-path-summary">{{ child.summary }}</p>
+    </li>
+    {% endif %}{% endfor %}
+  </ol>
+  {% endfor %}
+</section>

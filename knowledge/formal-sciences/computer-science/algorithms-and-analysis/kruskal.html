@@ -1,0 +1,91 @@
+---
+layout: learning_path
+discipline: formal-sciences
+subdiscipline: computer-science
+topic: algorithms-and-analysis
+learning_path: kruskal
+title: Kruskal’s Algorithm
+description: "Connect all vertices as cheaply as possible without forming cycles."
+---
+
+<h2 id="idea">Understand the idea</h2>
+<p>A spanning tree connects every vertex of an undirected graph without a cycle. A minimum spanning tree minimizes the sum of its edge weights, rather than distances from one start vertex. Kruskal’s algorithm considers edges from lightest to heaviest and accepts an edge only when it joins different components. A disjoint-set structure tracks which vertices are already connected. The cut property justifies the greedy choice: a lightest edge crossing a separation of components is safe to add to some minimum spanning tree.</p>
+
+<h2 id="trace">Trace an example</h2>
+<figure>
+  <pre tabindex="0" aria-label="Worked trace for Kruskal’s Algorithm">undirected edges by weight: AB:1 BC:2 AC:3 CD:4 BD:5
+AB:1    take       components {A,B} {C} {D}
+BC:2    take       components {A,B,C} {D}
+AC:3    skip       would close a cycle
+CD:4    take       components {A,B,C,D}
+BD:5    skip       already connected
+chosen weight: 1 + 2 + 4 = 7</pre>
+  <figcaption>Cheapest remaining does not mean always accept: the component check prevents cycles.</figcaption>
+</figure>
+
+<h2 id="code">Implement it in Python</h2>
+<p>Read the loop alongside the trace, then run this self-contained example with Python 3.
+The assertions show expected results. Inputs use ordinary Python lists and dictionaries;
+comparisons and numeric operations are assumed to behave normally.</p>
+<div class="code-example" tabindex="0" role="region" aria-label="Python implementation of Kruskal’s Algorithm">
+{% highlight python %}
+def kruskal(vertices, edges):
+    # Undirected edges are (u, v, weight); list every vertex explicitly.
+    parent = {v: v for v in vertices}
+    size = {v: 1 for v in vertices}
+    def find(v):
+        while v != parent[v]:
+            parent[v] = parent[parent[v]]
+            v = parent[v]
+        return v
+    chosen = []
+    for u, v, weight in sorted(edges, key=lambda edge: edge[2]):
+        a, b = find(u), find(v)
+        if a == b:
+            continue
+        if size[a] < size[b]:
+            a, b = b, a
+        parent[b] = a
+        size[a] += size[b]
+        chosen.append((u, v, weight))
+    return chosen
+
+edges = [('A', 'B', 1), ('B', 'C', 2), ('A', 'C', 3),
+         ('C', 'D', 4), ('B', 'D', 5)]
+assert sum(w for _, _, w in kruskal(['A', 'B', 'C', 'D'], edges)) == 7
+assert kruskal(['A', 'B'], []) == []
+{% endhighlight %}
+</div>
+
+<h2 id="analysis">Analyze the cost</h2>
+<p>Sorting costs O(E log E). Union by size plus path compression makes disjoint-set operations nearly constant amortized time, O(α(V)), where α is the inverse Ackermann function. Including initialization, the usual bound is O(V + E log(E + 1)); this implementation uses O(V + E) extra space including the sorted copy.</p>
+<h3>A mistake to watch for</h3>
+<p>A disconnected graph produces a minimum spanning forest, not one tree. For a nonempty connected graph, exactly V - 1 edges are selected. Negative weights are allowed; shortest-path reasoning does not apply here.</p>
+
+<h2 id="practice">Practice and recall</h2>
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">Why does the trace reject AC even though its weight is less than CD?</p>
+    <p>Work it out before opening the solution.</p>
+    <details class="problem-steps">
+      <summary>Show the reasoning</summary>
+      <ol>
+    <li>After AB and BC, A and C are already in the same component.</li>
+    <li>Adding AC would make the cycle A–B–C–A.</li>
+    <li>CD connects a new component, so it is accepted instead.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+<dl class="item-list">
+  <div class="item"><dt>When does Kruskal reject an edge?</dt><dd>When both endpoints are already in the same component.</dd></div>
+</dl>
+<p>To check your understanding, reproduce the implementation without looking, explain why
+its main step is safe, and test an edge case before moving to the next algorithm.</p>
+
+<h2>Sources</h2>
+<ul class="source-list">
+  <li><a href="https://algs4.cs.princeton.edu/40graphs/">Princeton: Algorithms — graphs</a> — further study of the underlying algorithm and analysis.</li>
+  <li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein,
+    <cite>Introduction to Algorithms</cite> — correctness arguments and complexity analysis.</li>
+</ul>

@@ -34,6 +34,11 @@
   --nav-bg: rgba(255, 255, 255, 0.96);
   --nav-bg-mobile: rgba(255, 255, 255, 0.99);
   --code-bg: #f5f5f5;
+  --syntax-keyword: #7430a0;
+  --syntax-string: #116329;
+  --syntax-number: #914000;
+  --syntax-name: #0550ae;
+  --syntax-comment: #626262;
 
   /* Semantic */
   --color-success: #15803d;
@@ -109,6 +114,11 @@
   --nav-bg: rgba(0, 0, 0, 0.96);
   --nav-bg-mobile: rgba(0, 0, 0, 0.99);
   --code-bg: #171717;
+  --syntax-keyword: #d2a8ff;
+  --syntax-string: #a5d6a7;
+  --syntax-number: #ffb77c;
+  --syntax-name: #79c0ff;
+  --syntax-comment: #a3a3a3;
 
   --color-success: #86efac;
   --color-error: #fca5a5;
@@ -270,7 +280,9 @@ p, li {
 
 .section-heading {
   text-align: center;
-  margin-bottom: var(--space-3xl);
+  /* One step of air, the same step a reference-page heading uses. Anything
+     larger reads as a gap rather than as a heading attached to its content. */
+  margin-bottom: var(--space-lg);
   font-size: 2rem;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -984,6 +996,14 @@ p, li {
   text-align: center;
 }
 
+/* The header band already supplies the break between the title and the page.
+   A full section's top padding on top of it is dead space, so the opening
+   section opens at the reference cadence instead. */
+.page-content > .section:first-child,
+.page-content > .section--ref:first-child {
+  padding-top: var(--space-2xl);
+}
+
 .page-title {
   font-size: 2.25rem;
   font-weight: 700;
@@ -1173,7 +1193,7 @@ html.js.reveal-enabled .section.revealed {
   }
 
   .section-heading {
-    margin-bottom: var(--space-lg);
+    margin-bottom: var(--space-md);
     font-size: 1.5rem;
   }
 
@@ -1362,13 +1382,13 @@ html.js.reveal-enabled .section.revealed {
   text-align: center;
 }
 
-/* Lead-in line under a section heading. The heading already carries a large
-   bottom margin, so pull the lead up to sit with it. */
+/* Lead-in line under a section heading: it belongs to the heading, so it sits
+   closer to it than to the content it introduces. */
 .section-lead {
   text-align: center;
   color: var(--color-text-secondary);
   max-width: 36rem;
-  margin: calc(-0.5 * var(--space-3xl)) auto var(--space-2xl);
+  margin: calc(-1 * var(--space-sm)) auto var(--space-xl);
 }
 
 .page-cta .section-heading {
@@ -1482,6 +1502,12 @@ html.js.reveal-enabled .section.revealed {
    ============================================ */
 .resume-intro {
   text-align: center;
+}
+
+/* No trailing margin inside the header band — it would add to the band's own
+   bottom padding and open a gap under the contact line. */
+.resume-intro > :last-child {
+  margin-bottom: 0;
 }
 
 .resume-contact {
@@ -1869,6 +1895,34 @@ ol.discipline-card-topics li::before {
    by") carry the overlap between disciplines: a topic is filed once and
    pointed at from everywhere else that needs it.
    ============================================ */
+.algorithm-paths {
+  margin: var(--space-xl) 0 var(--space-2xl);
+}
+
+.topic-notes .algorithm-paths h3 {
+  font-size: 1.15rem;
+  margin: var(--space-xl) 0 var(--space-lg);
+}
+
+.algorithm-paths .learning-path {
+  margin-left: 0.875rem;
+}
+
+.algorithm-paths .learning-path-title {
+  margin-bottom: var(--space-xs);
+}
+
+.topic-notes .algorithm-paths .learning-path-summary {
+  margin-bottom: 0;
+}
+.algorithm-stages { padding: var(--space-md); background: var(--color-bg-subtle); border: 1px solid var(--color-border); margin-bottom: var(--space-lg); }
+.algorithm-stages ol { margin: 0; padding-left: 1.5rem; }
+.algorithm-stages li { margin: 0.35rem 0; }
+.algorithm-notes pre { max-width: 100%; overflow-x: auto; padding: var(--space-md); border: 1px solid var(--color-border); background: var(--color-bg-subtle); font-size: 0.9rem; line-height: 1.65; }
+.algorithm-notes figure { margin: var(--space-lg) 0; }
+.algorithm-notes figcaption { color: var(--color-text-secondary); font-size: 0.9rem; }
+.algorithm-notes h2 { scroll-margin-top: 6rem; }
+
 .learning-path {
   list-style: none;
   padding: 0;
@@ -2451,6 +2505,44 @@ ol.discipline-card-topics li::before {
   font-size: 1.05rem;
 }
 
+/* Rouge emits token spans at build time. The outer region supplies keyboard
+   scrolling; reset inline-code decoration inside the highlighted block. */
+.code-example {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: var(--space-lg) 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--code-bg);
+}
+
+.topic-notes .code-example .highlight { margin: 0; }
+.topic-notes .code-example pre {
+  margin: 0;
+  padding: var(--space-md);
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+.topic-notes .highlight code {
+  font-size: inherit;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow) { color: var(--syntax-keyword); }
+.highlight :is(.s, .sa, .sb, .sc, .sd, .s1, .s2, .se, .sh, .si, .sr, .ss, .sx, .dl) { color: var(--syntax-string); }
+.highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .il) { color: var(--syntax-number); }
+.highlight :is(.nb, .bp, .nc, .nd, .ne, .nf, .fm, .nn) { color: var(--syntax-name); }
+.highlight :is(.c, .c1, .ch, .cm, .cp, .cpf, .cs) { color: var(--syntax-comment); }
+
+@media (forced-colors: active) {
+  .highlight span[class] { color: CanvasText; }
+}
+
 /* ============================================
    28. Subdiscipline definition, terminology, and core details
 
@@ -2546,6 +2638,13 @@ ol.discipline-card-topics li::before {
 .review-card [data-review-hint]:not(:empty) { margin-top: 1.5rem; line-height: 1.7; color: var(--color-text-secondary); }
 .review-card [data-review-answer] table { display: block; overflow-x: auto; }
 .review-card img { max-width: 100%; height: auto; }
+.chemistry-figure { margin: 1.5rem 0; }
+.chemistry-diagram { display: block; width: 100%; max-width: 28rem; height: auto; margin: 1rem auto; }
+.chemistry-figure figcaption { font-size: 1rem; line-height: 1.7; }
+.mechanics-figure { margin: 1.5rem 0; }
+.mechanics-diagram { display: block; width: 100%; max-width: 45rem; height: auto; margin: 1rem auto; }
+.mechanics-diagram[hidden] { display: none; }
+.mechanics-figure figcaption { font-size: 1rem; line-height: 1.7; margin-top: 1rem; }
 
 .review-footer {
   flex-shrink: 0;

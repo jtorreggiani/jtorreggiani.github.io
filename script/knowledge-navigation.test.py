@@ -1,5 +1,6 @@
 """Run after Jekyll build; checks actual rendered navigation without browser dependencies."""
 from html.parser import HTMLParser
+from html import unescape
 from pathlib import Path
 import re
 import unittest
@@ -26,6 +27,49 @@ def page(url):
 
 
 class KnowledgeNavigation(unittest.TestCase):
+    def test_python_highlighting_preserves_executable_source(self):
+        relative = Path('knowledge/formal-sciences/computer-science/algorithms-and-analysis')
+        for source in (ROOT / relative).glob('*.html'):
+            with self.subTest(algorithm=source.stem):
+                authored = re.search(r'{% highlight python %}\n(.*?)\n{% endhighlight %}',
+                                     source.read_text(), re.S).group(1)
+                rendered = (SITE / relative / source.stem / 'index.html').read_text()
+                code = re.search(r'<code class="language-python"[^>]*>(.*?)</code>',
+                                 rendered, re.S).group(1)
+                self.assertIn('<span class="k">', code)
+                self.assertIn('<span class="nf">', code)
+                self.assertNotIn('class="err"', code)
+                plain = unescape(re.sub(r'<[^>]+>', '', code))
+                self.assertEqual(plain.strip(), authored.strip())
+                compile(plain, str(source), 'exec')
+
+    def test_algorithm_learning_paths(self):
+        parent = '/knowledge/formal-sciences/computer-science/algorithms-and-analysis/'
+        slugs = ['binary-search', 'insertion-sort', 'merge-sort', 'quicksort',
+                 'heapsort', 'breadth-first-search', 'depth-first-search',
+                 'topological-sort', 'dijkstra', 'bellman-ford', 'kruskal',
+                 'interval-scheduling', 'fibonacci', 'coin-change', 'zero-one-knapsack']
+        hub = page(parent)
+        self.assertIn('id="analysis-foundations"', hub)
+        for index, slug in enumerate(slugs):
+            url = parent + slug + '/'
+            self.assertIn(url, Links(hub).links)
+            text = page(url)
+            crumb = re.search(r'<nav class="breadcrumb".*?</nav>', text, re.S).group()
+            self.assertEqual(Links(crumb).links, [
+                '/knowledge/', '/knowledge/formal-sciences/',
+                '/knowledge/formal-sciences/computer-science/', parent])
+            for stage in ('idea', 'trace', 'code', 'analysis', 'practice'):
+                self.assertIn(f'id="{stage}"', text)
+                self.assertIn(f'#{stage}', Links(text).links)
+            pager = re.search(r'<nav class="topic-pager".*?</nav>', text, re.S).group()
+            expected = []
+            if index:
+                expected.append(parent + slugs[index - 1] + '/')
+            if index + 1 < len(slugs):
+                expected.append(parent + slugs[index + 1] + '/')
+            self.assertEqual(Links(pager).links, expected)
+
     def test_all_knowledge_links_resolve(self):
         pages = list((SITE / 'knowledge').rglob('*.html'))
         self.assertGreater(len(pages), 230)
@@ -56,8 +100,6 @@ class KnowledgeNavigation(unittest.TestCase):
             '/knowledge/', '/knowledge/applied-sciences/', ENGINEERING,
             ENGINEERING + 'software-engineering/'])
         self.assertIn('Software Design &amp; Architecture', crumb)
-        self.assertIn('6 disciplines, 34 learning paths,', page('/knowledge/'))
-        self.assertIn('190 topics.', page('/knowledge/'))
 
     def test_nested_prerequisites_and_reverse_links(self):
         mechanical = ENGINEERING + 'mechanical-engineering/mechanics-of-materials/'

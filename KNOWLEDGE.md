@@ -16,6 +16,7 @@ Knowledge landing page
     └── Optional nested group (for example, Engineering)
         └── Subdiscipline (ordered learning path)
             └── Topic (canonical notes and practice)
+                └── Optional algorithm learning paths (worked study pages)
 ```
 
 Every topic has one home. Within a subdiscipline, topic order expresses what to
@@ -23,8 +24,8 @@ learn first. Across subdisciplines, explicit prerequisites connect related
 knowledge without duplicating its explanation. Together these sequences and
 links form a directed graph that must remain free of prerequisite cycles.
 
-The current map contains 232 canonical pages: one landing page, six disciplines, one nested
-group, 34 learning paths, and 190 topics. Every topic has notes; depth varies from short
+The current map contains 247 canonical pages: one landing page, six disciplines, one nested
+group, 34 subdiscipline learning paths, 190 topics, and 15 child algorithm learning paths. Every topic has notes; depth varies from short
 introductions to longer explanations and exercises. Neither the map nor an
 individual page claims exhaustive coverage. Counts below are a dated snapshot;
 the landing page computes its counts from the taxonomy.
@@ -103,6 +104,14 @@ taxonomy changes. Never edit `_site/` as a source of content.
 - A term has `term` and `def`; a core item has `q` and `a`; a source has `title`
   and `url`. The overview's `reviewed` value is an ISO date (`YYYY-MM-DD`).
 - A topic has `slug`, `title`, `summary`, and optionally `requires`.
+- A topic may also have ordered `learning_paths`, each with `slug`, `title`,
+  `summary`, and `category`. These generate child pages at
+  `knowledge/<topic-reference>/<child>.html`, rendered by `learning_path.html`.
+  Their order suggests a study sequence; it does not add prerequisite graph
+  edges or change the existing topic and subdiscipline counts. Child paths are
+  reached through their parent topic and have breadcrumbs and previous/next links.
+  The generator preserves their authored bodies and checks metadata, content,
+  source headings, and page drift just as it does for topic notes.
 - A foundation has `ref` and `note`.
 
 References use `discipline/subdiscipline/topic`, without `/knowledge/`, a leading
@@ -173,6 +182,15 @@ These classes support presentation and review extraction. Keep mathematical
 markup intact. The checker currently recognizes exactly `<h2>Sources</h2>` or
 `<h2>Sources and further reading</h2>` for a topic's sources section.
 
+For syntax-highlighted Python in HTML notes, use Jekyll's `{% highlight python %}`
+and `{% endhighlight %}` tags around raw Python (do not HTML-escape the code).
+Wrap the block in `<div class="code-example" tabindex="0" role="region"
+aria-label="Python implementation of …">` for keyboard scrolling and a descriptive
+label. Rouge generates token spans during the build; the shared stylesheet supplies
+light and dark theme colors. A `language-python` class alone does not highlight code.
+The built-site navigation checks verify that every algorithm's highlighted output
+preserves the executable source and includes syntax tokens.
+
 ## Review mode
 
 Review mode currently applies only to Formal Sciences, at discipline,
@@ -211,6 +229,10 @@ storage failure leaves review usable for the current visit.
    `NODE_PATH=/path/to/node_modules node script/knowledge-review.test.cjs`
    with jsdom 26 available. Also check native dialog layout and keyboard focus
    in a browser; the DOM checks do not cover those behaviors.
+7. For algorithm learning path examples, run
+   `python3 script/algorithm-examples.test.py`. It executes the authored Python
+   snippets and checks sorting, graph, and optimization results against independent
+   small-input references, including cycles and unreachable states.
 
 ### Move, rename, or remove a topic
 
