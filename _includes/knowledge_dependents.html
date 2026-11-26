@@ -6,12 +6,7 @@
   Expects: include.ref
 {%- endcomment -%}
 {%- capture dependents -%}
-{%- for d in site.data.knowledge -%}{%- for s in d.subdisciplines -%}{%- for t in s.topics -%}
-{%- for r in t.requires -%}{%- if r == include.ref -%}
-{%- assign dep_ref = d.slug | append: "/" | append: s.slug | append: "/" | append: t.slug -%}
-<li>{% include knowledge_ref.html ref=dep_ref %}</li>
-{%- endif -%}{%- endfor -%}
-{%- endfor -%}{%- endfor -%}{%- endfor -%}
+{%- include knowledge_reverse.html nodes=site.data.knowledge path='' ref=include.ref -%}
 {%- endcapture -%}
 {%- assign dependents = dependents | strip -%}
 {% if dependents != "" %}

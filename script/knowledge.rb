@@ -30,7 +30,27 @@ ROOT = File.expand_path("..", __dir__)
 KB = File.join(ROOT, "knowledge")
 CHECK_ONLY = ARGV.include?("--check")
 
-data = YAML.load_file(File.join(ROOT, "_data/knowledge.yml"))
+tree = YAML.load_file(File.join(ROOT, "_data/knowledge.yml"))
+# A container may contain further containers or ordered topic paths. Flatten
+# containers for validation/generation, retaining their full ancestral path.
+data = []
+paths = []
+collect = lambda do |nodes, parent|
+  nodes.each do |node|
+    abort "invalid slug: #{node['slug']}" unless node['slug'].to_s.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
+    path = [parent, node['slug']].compact.join('/')
+    abort "duplicate taxonomy path: #{path}" if paths.include?(path)
+    paths << path
+    if node.key?('subdisciplines')
+      abort "mixed topics and subdisciplines: #{path}" if node.key?('topics')
+      data << node.merge('slug' => path, 'subdisciplines' => node['subdisciplines'].reject { |child| child.key?('subdisciplines') })
+      collect.call(node['subdisciplines'], path)
+    else
+      abort "missing topics: #{path}" unless node['topics'].is_a?(Array) && !node['topics'].empty?
+    end
+  end
+end
+collect.call(tree, nil)
 foundations = YAML.load_file(File.join(ROOT, "_data/knowledge_foundations.yml"))
 
 # ---------------------------------------------------------------- validation
@@ -262,6 +282,23 @@ data.each do |d|
   end
 end
 
+# Keep moved public URLs working. Targets must be canonical generated pages.
+redirects = YAML.load_file(File.join(ROOT, "_data/knowledge_redirects.yml")) || {}
+canonical = wanted.dup
+redirects.each do |old, target|
+  source_path = File.join(KB, old.end_with?("/") ? "#{old}index.html" : "#{old}.html")
+  target_path = File.join(KB, "#{target}index.html")
+  target_path = File.join(KB, "#{target.chomp('/')}.html") unless canonical.include?(target_path)
+  abort "invalid redirect target: #{target}" unless canonical.include?(target_path)
+  abort "redirect shadows canonical page: #{old}" if canonical.include?(source_path)
+  emit.call(source_path, <<~HTML)
+    ---
+    layout: knowledge_redirect
+    redirect_to: /knowledge/#{target}
+    ---
+  HTML
+end
+
 # ---------------------------------------------------------------- prune
 # The hand-written landing page is not generated, so never remove it.
 wanted << File.expand_path(File.join(KB, "index.html"))
@@ -276,7 +313,7 @@ unless CHECK_ONLY
 end
 
 puts "validated #{refs.size} topics: all references resolve, no prerequisite cycles"
-puts "pages: 1 landing + #{data.size} disciplines + " \
+puts "pages: 1 landing + #{tree.size} disciplines + #{data.size - tree.size} nested groups + " \
      "#{data.sum { |d| d['subdisciplines'].size }} subdisciplines + #{refs.size} topics"
 
 if CHECK_ONLY

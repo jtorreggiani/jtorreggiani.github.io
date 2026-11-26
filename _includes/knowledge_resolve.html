@@ -1,0 +1,14 @@
+{%- comment -%}Resolve any taxonomy path; returns knowledge_node and knowledge_trail.{%- endcomment -%}
+{%- assign resolve_parts = include.ref | split: '/' -%}
+{%- assign resolve_children = site.data.knowledge -%}
+{%- assign knowledge_trail = '' -%}
+{%- for resolve_slug in resolve_parts -%}
+  {%- assign knowledge_node = resolve_children | where: 'slug', resolve_slug | first -%}
+  {%- unless forloop.first -%}{%- assign knowledge_trail = knowledge_trail | append: ' &rsaquo; ' -%}{%- endunless -%}
+  {%- assign knowledge_trail = knowledge_trail | append: knowledge_node.title -%}
+  {%- if knowledge_node.subdisciplines -%}
+    {%- assign resolve_children = knowledge_node.subdisciplines -%}
+  {%- else -%}
+    {%- assign resolve_children = knowledge_node.topics -%}
+  {%- endif -%}
+{%- endfor -%}

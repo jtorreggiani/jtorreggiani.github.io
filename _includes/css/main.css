@@ -68,6 +68,7 @@
   /* Layout */
   --max-width: 72rem;
   --max-width-narrow: 42rem;
+  --content-gutter: clamp(1rem, 4vw, 2rem);
 
   /* Transitions */
   --transition-fast: 150ms ease;
@@ -252,7 +253,7 @@ p, li {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 var(--space-lg);
+  padding: 0 var(--content-gutter);
 }
 
 .container--narrow {
@@ -312,7 +313,7 @@ p, li {
 .nav-container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 var(--space-lg);
+  padding: 0 var(--content-gutter);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -2120,9 +2121,75 @@ ol.discipline-card-topics li::before {
    under a centred title looks like a mistake. Interior knowledge pages
    therefore switch to a reference cadence -- left-aligned, tighter vertical
    rhythm, structural headings sized as labels rather than announcements.
-   The /knowledge/ landing page keeps the site-wide treatment, because it is a
-   section front like /work/ and should match its siblings.
+   The landing page shares the same outer alignment while retaining its
+   larger section headings and spacing.
    ============================================ */
+/* Shared site layout: full-width surfaces and a single content boundary.
+   Narrow sections limit reading length without moving their left edge. */
+.site-main { width: 100%; }
+
+.site-main .container,
+.site-main .page-toc {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--content-gutter);
+}
+
+.site-main .container--narrow > * {
+  max-width: var(--max-width-narrow);
+}
+
+.site-main .hero,
+.site-main .page-header,
+.site-main .post-header,
+.site-main .section-heading,
+.site-main .section-lead,
+.site-main .resume-intro,
+.site-main .page-cta,
+.site-main .blog-empty {
+  text-align: left;
+}
+
+.site-main .page-subtitle,
+.site-main .section-lead,
+.site-main .hero-tagline,
+.site-main .about-content,
+.site-main .story,
+.site-main .resume-summary {
+  margin-inline: 0;
+}
+
+.site-main .about-content,
+.site-main .story {
+  max-width: var(--max-width-narrow);
+}
+
+.site-main .hero-actions,
+.site-main .resume-contact {
+  justify-content: flex-start;
+}
+
+.site-main #contact .container {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.site-main .section-heading::after {
+  display: none;
+}
+
+.site-footer { text-align: left; }
+.site-footer .footer-nav ul,
+.site-footer .footer-social { justify-content: flex-start; }
+
+/* Keep numbered prose inside its reading column after the reset. */
+.knowledge-main #format ol {
+  padding-inline-start: 1.5rem;
+  margin-block: var(--space-md);
+}
+
+.knowledge-main #format li + li { margin-top: var(--space-sm); }
+
 .page-header--ref {
   text-align: left;
   padding: 7rem 0 var(--space-lg);
@@ -2437,3 +2504,85 @@ ol.discipline-card-topics li::before {
   color: var(--color-text-secondary);
   margin: var(--space-lg) 0 var(--space-xs);
 }
+
+/* Knowledge headers: page orientation left, review actions right. */
+.knowledge-header-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; gap: 2rem;
+}
+.knowledge-header-content { min-width: 0; }
+.review-launch { font-size: .875rem; }
+.review-launch .review-actions { flex-direction: column; align-items: stretch; }
+.review-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.review-launch button {
+  font: inherit; padding: .7rem 1rem; min-height: 44px; border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text); cursor: pointer;
+}
+.review-launch button:first-child { background: var(--color-text); color: var(--color-bg); }
+.review-actions button:disabled { opacity: .4; cursor: default; }
+
+/* Persistent controls share the exact reading column; details occupy a side rail. */
+#knowledge-review {
+  box-sizing: border-box; position: fixed; inset: 0; margin: 0;
+  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none;
+  border: 0; padding: 0; background: var(--color-bg); color: var(--color-text); overflow: hidden;
+  --review-gutter: clamp(1.25rem, 4vw, 4rem);
+}
+#knowledge-review [hidden], .review-launch[hidden] { display: none; }
+.review-shell { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); }
+.review-details-open .review-shell { grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem); }
+.review-workspace { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.review-card {
+  flex: 1; min-height: 0; overflow: auto; display: flex;
+  padding: var(--review-gutter); overflow-wrap: anywhere;
+}
+.review-card:focus { outline: none; }
+.review-card-content { width: 100%; max-width: 42rem; margin: auto; }
+.review-context { color: var(--color-text-secondary); font-size: .875rem; line-height: 1.6; }
+.review-card [data-review-context] { margin: 0 0 1.5rem; }
+.review-card h3 { font-size: clamp(1.5rem, 3.5vw, 2.5rem); line-height: 1.4; font-weight: 500; letter-spacing: -.025em; margin: 0; }
+.review-card [data-review-answer] { margin-top: 2rem; font-size: 1.25rem; line-height: 1.75; }
+.review-card [data-review-answer] p { font-size: inherit; line-height: inherit; max-width: none; margin: 0; }
+.review-card [data-review-hint]:not(:empty) { margin-top: 1.5rem; line-height: 1.7; color: var(--color-text-secondary); }
+.review-card [data-review-answer] table { display: block; overflow-x: auto; }
+.review-card img { max-width: 100%; height: auto; }
+
+.review-footer {
+  flex-shrink: 0;
+  padding: 1rem var(--review-gutter) max(1rem, env(safe-area-inset-bottom));
+}
+.review-toolbar {
+  width: 100%; max-width: 42rem; margin-inline: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.review-footer button, .review-panel-header button {
+  appearance: none; font: inherit; font-size: .875rem; line-height: 1.4;
+  color: var(--color-text-secondary); background: transparent; border: 1px solid transparent;
+  border-radius: .4rem; padding: .6rem .75rem; min-height: 44px; cursor: pointer;
+}
+.review-footer button:hover, .review-panel-header button:hover { background: var(--color-bg-muted); color: var(--color-text); }
+.review-footer [data-review-reveal], .review-footer [data-review-mark] {
+  color: var(--color-text); font-weight: 600; border-color: var(--color-border-strong);
+}
+.review-details-panel {
+  min-width: 0; overflow-y: auto; overflow-wrap: anywhere;
+  padding: 1.5rem; background: var(--color-bg-subtle); border-left: 1px solid var(--color-border);
+  font-size: .875rem;
+}
+.review-panel-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1.5rem; }
+.review-panel-header h3 { margin: 0; font-size: 1rem; }
+.review-details-panel h4 { margin: 2rem 0 .75rem; font-size: .875rem; }
+.review-details-panel p { margin-bottom: 1rem; }
+.review-details-panel progress { width: 100%; height: .3rem; accent-color: var(--color-text); }
+.review-details-panel .source-list { font-size: inherit; }
+@media (max-width: 768px) {
+  .knowledge-header-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .review-launch .review-actions { flex-direction: row; }
+  .review-details-open .review-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 40%); }
+  .review-details-panel { border-left: 0; border-top: 1px solid var(--color-border); }
+  .review-toolbar { gap: .5rem; }
+  .review-footer button { padding-inline: .6rem; }
+}
+
+.review-prompt-context { display: block; font-size: 1rem; font-weight: 400; letter-spacing: normal; line-height: 1.6; margin-bottom: 1.5rem; color: var(--color-text-secondary); }
+.review-prompt-context > span { display: block; margin-bottom: .75rem; }

@@ -43,6 +43,12 @@
   example: A proof can apply to every triangle satisfying its assumptions, without measuring
     every triangle.
   core:
+  - q: "What kind of structures do formal sciences study?"
+    a: "abstract structures"
+  - q: "Formal reasoning derives conclusions from explicit rules and […]."
+    a: "assumptions"
+  - q: "Why can one triangle proof apply to many triangles?"
+    a: "each triangle satisfies the same assumptions"
   - q: What establishes a theorem within a formal system?
     a: a proof from that system’s assumptions
   subdisciplines:
@@ -66,6 +72,12 @@
       - term: counterexample
         def: one case that shows a general claim false
       core:
+      - q: "What distinguishes a mathematical proof from checking examples?"
+        a: "it covers every case satisfying its assumptions"
+      - q: "Twelve tiles each cover one square metre. What area do they cover?"
+        a: "twelve square metres"
+      - q: "Which operation converts equal tile areas into a total area?"
+        a: "multiplication"
       - q: What settles a mathematical claim?
         a: a proof, not an observation
       - q: What does a proof start from?
@@ -133,6 +145,10 @@
       - term: inference rule
         def: a rule for deriving a statement from other statements
       core:
+      - q: "What relationship does logic study in an argument?"
+        a: "whether the premises support the conclusion"
+      - q: "All whales are mammals; a blue whale is a whale. What follows?"
+        a: "a blue whale is a mammal"
       - q: What is a premise's role in an argument?
         a: it provides a starting reason for the conclusion
       - q: Can a valid argument have a false conclusion?
@@ -196,6 +212,10 @@
       - term: undecidable
         def: having no algorithm that always gives the correct yes-or-no answer
       core:
+      - q: "Which property of a directory lets binary search discard half at each step?"
+        a: "the entries are sorted"
+      - q: "Why can an algorithm be studied without running it on a computer?"
+        a: "its rules can be followed independently of the hardware"
       - q: Is computer science the study of computers?
         a: no — of computation, which computers merely run
       - q: What resource does time complexity measure?
@@ -273,6 +293,10 @@
       - term: variable
         def: a characteristic whose value can differ across observations
       core:
+      - q: "A coin model predicts the chance of heads. Is this probability or statistics?"
+        a: "probability"
+      - q: "Using observed coin flips to assess a model is […]."
+        a: "statistics"
       - q: Which way does probability reason?
         a: from a model to possible data
       - q: Which way does statistics reason?
@@ -344,6 +368,12 @@
       - term: channel capacity
         def: the highest rate of reliable communication allowed by a channel model
       core:
+      - q: "What does systems theory study about connected parts?"
+        a: "how their interactions shape the behavior of the whole"
+      - q: "What makes a thermostat a feedback system?"
+        a: "its heating output changes the temperature it next measures"
+      - q: "Information theory studies limits on storing and communicating […]."
+        a: "information"
       - q: What does systems thinking look at instead of events?
         a: the structure that keeps producing them
       - q: Which loop holds a thermostat at its setting?
@@ -548,7 +578,7 @@
       - term: cell
         def: the smallest unit that is alive
       - term: DNA
-        def: a molecule that stores inherited information in its sequence
+        def: deoxyribonucleic acid — a molecule that stores inherited information in its sequence
       - term: protein
         def: a chain of amino acids folded to perform a biological role
       - term: heredity
@@ -744,7 +774,7 @@
           title: "Spaceflight"
           summary: "Rocketry, mission design, and operating hardware off-planet."
           requires:
-            - applied-sciences/engineering-disciplines/thermodynamics-and-fluids
+            - applied-sciences/engineering/mechanical-engineering/thermodynamics-and-fluids
 
 
 - slug: social-sciences
@@ -1461,7 +1491,7 @@
 
 - slug: applied-sciences
   title: "Applied Sciences"
-  summary: "Knowledge put to work — engineering, software, and the technologies built on the sciences above."
+  summary: "Scientific knowledge in practice — engineering, artificial intelligence, health, agriculture, and food systems."
   definition: Applied sciences use scientific knowledge and practical investigation
     to address real-world problems.
   example: Designing a water filter requires understanding contamination and testing
@@ -1470,83 +1500,264 @@
   - q: Why test a proposed solution in its intended setting?
     a: real conditions may differ from the design assumptions
   subdisciplines:
-    - slug: software-engineering
-      title: "Software Engineering"
-      summary: "Architecture, testing, operations, and the craft of building systems that survive contact with users."
-      definition: Software engineering applies systematic methods to designing, building,
-        testing, and maintaining software.
-      example: Changing a checkout rule should not silently break payment processing. Clear
-        boundaries and tests help a team make the change and check its effects.
-      terms:
-      - term: coupling
-        def: how much one part must know about another
-      - term: boundary
-        def: a drawn line meant to keep a change local
-      - term: interface
-        def: the surface a component promises to keep stable
-      - term: version control
-        def: the recorded history of who changed what, and why
-      - term: test
-        def: a check comparing observed behavior with an expected result
-      - term: observability
-        def: the ability to infer a system’s internal behavior from its outputs
-      - term: threat model
-        def: a named account of who attacks what, and how
+    - slug: engineering
+      title: Engineering
+      summary: Designing, building, and maintaining physical and software systems under
+        practical constraints.
+      definition: Engineering applies scientific and mathematical knowledge to design,
+        build, and maintain systems that meet practical needs and constraints.
+      example: A bridge and a payment service both need clear requirements, tested designs,
+        and plans for handling failure.
       core:
-      - q: What does software engineering add to programming?
-        a: keeping a system changeable over time
-      - q: Why is high coupling expensive?
-        a: one change ripples everywhere
-      - q: What makes a boundary real rather than drawn?
-        a: crossing it only through the interface
-      - q: What do tests actually buy?
-        a: the confidence to change code
-      - q: What does version control answer in an incident?
-        a: what changed just before this broke
-      - q: Why add useful logs and measurements before an outage?
-        a: to preserve evidence needed to investigate it
-      - q: What question does a threat model help answer?
-        a: how an attacker could harm the system
-      sources:
-      - title: Software Engineering at Google
-        url: https://abseil.io/resources/swe-book
-      reviewed: '2026-11-25'
-      topics:
+      - q: What must an engineering design satisfy beyond technical feasibility?
+        a: practical requirements and constraints
+      subdisciplines:
+      - slug: engineering-foundations
+        title: Engineering Foundations
+        summary: 'Shared engineering methods: requirements, constraints, tolerance, and
+          safety factors.'
+        definition: Engineering applies scientific and mathematical knowledge to designing
+          solutions under practical constraints.
+        example: A bridge must carry expected traffic while meeting limits on cost and
+          materials. Engineers compare designs and check how each could fail.
+        terms:
+        - term: constraint
+          def: a condition the design must satisfy — cost, weight, code, deadline
+        - term: load
+          def: the force a structure must carry
+        - term: tolerance
+          def: how far a dimension may deviate and still work
+        - term: factor of safety
+          def: the ratio of a specified failure limit to an expected working load or stress
+        core:
+        - q: What separates engineering from physics?
+          a: it must satisfy constraints, not just be true
+        - q: Why does every design trade something away?
+          a: its constraints conflict
+        - q: Why hold a factor of safety?
+          a: the load and the material are both uncertain
+        - q: Why do tighter tolerances cost more?
+          a: finer machines, slower work, more rejects
+        sources:
+        - title: 'Engineering Statics: Open and Interactive'
+          url: https://engineeringstatics.org/
+        reviewed: '2026-11-25'
+        topics:
+        - slug: engineering-method-and-design
+          title: Engineering Method &amp; Design
+          summary: Requirements, constraints, tolerance, and safety factors.
+          requires:
+          - natural-sciences/physics/measurement-and-units
+      - slug: mechanical-engineering
+        title: Mechanical Engineering
+        summary: Mechanics, materials, heat transfer, and fluid systems.
+        definition: Mechanical engineering designs and analyzes machines and systems involving
+          forces, motion, heat, and fluids.
+        example: A pump design must move enough water while its shaft withstands the applied
+          load.
+        terms:
+        - term: stress
+          def: force per unit area inside a material
+        - term: strain
+          def: deformation relative to original size
+        - term: control volume
+          def: a chosen region used to account for flows and stored quantities
+        core:
+        - q: Why use stress rather than total force to compare loads on parts?
+          a: stress accounts for the area carrying the force
+        - q: Why draw a control-volume boundary?
+          a: to identify what crosses it
+        sources:
+        - title: 'Engineering Statics: Open and Interactive'
+          url: https://engineeringstatics.org/
+        reviewed: '2026-11-26'
+        topics:
+        - slug: mechanics-of-materials
+          title: Mechanics of Materials
+          summary: Stress, strain, and material failure.
+          requires:
+          - natural-sciences/physics/classical-mechanics
+          - applied-sciences/engineering/engineering-foundations/engineering-method-and-design
+        - slug: thermodynamics-and-fluids
+          title: Thermodynamics &amp; Fluids
+          summary: Cycles, heat transfer, and fluid flow.
+          requires:
+          - natural-sciences/physics/energy-and-thermodynamics
+          - applied-sciences/engineering/engineering-foundations/engineering-method-and-design
+      - slug: electrical-engineering
+        title: Electrical Engineering
+        summary: Circuits, electronics, signals, and feedback control.
+        definition: Electrical engineering designs systems that transfer or process electrical
+          energy and signals.
+        example: A motor controller measures speed and adjusts its electrical input to
+          maintain a target speed.
+        terms:
+        - term: current
+          def: the rate at which charge passes a point
+        - term: voltage
+          def: electric potential energy difference per unit charge
+        - term: feedback control
+          def: control that adjusts action using a measurement of the result
+        core:
+        - q: What does voltage compare between two points?
+          a: potential energy per unit charge
+        - q: What does feedback control use to adjust its action?
+          a: a measurement of the result
+        sources:
+        - title: 'OpenStax: University Physics, Volume 2'
+          url: https://openstax.org/details/books/university-physics-volume-2
+        reviewed: '2026-11-26'
+        topics:
+        - slug: electrical-and-electronics
+          title: Electrical &amp; Electronics
+          summary: Circuit analysis, signals, and semiconductor devices.
+          requires:
+          - natural-sciences/physics/electricity-and-magnetism
+          - applied-sciences/engineering/engineering-foundations/engineering-method-and-design
+        - slug: control-systems
+          title: Control Systems
+          summary: Transfer functions, stability, and controller design.
+          requires:
+          - formal-sciences/systems-and-information-theory/feedback-and-control
+          - applied-sciences/engineering/engineering-foundations/engineering-method-and-design
+      - slug: civil-engineering
+        title: Civil Engineering
+        summary: Structures, geotechnics, water systems, and infrastructure.
+        definition: Civil engineering designs and maintains infrastructure such as roads,
+          bridges, and water systems.
+        example: A bridge design must carry forces through its connections and supports
+          into the ground.
+        terms:
+        - term: load path
+          def: the route through which forces pass to supports and the ground
+        - term: equilibrium
+          def: a state with zero net force and zero net turning effect
+        - term: buckling
+          def: loss of stability in which a compressed member bends sideways
+        core:
+        - q: Why inspect connections in a load path?
+          a: forces must pass through them
+        - q: Can a slender column fail before its material crushes?
+          a: yes, through buckling
+        sources:
+        - title: 'Engineering Statics: Open and Interactive'
+          url: https://engineeringstatics.org/
+        reviewed: '2026-11-26'
+        topics:
+        - slug: civil-and-structural
+          title: Civil &amp; Structural
+          summary: Structures, geotechnics, and infrastructure.
+          requires:
+          - applied-sciences/engineering/engineering-foundations/engineering-method-and-design
+          - applied-sciences/engineering/mechanical-engineering/mechanics-of-materials
+      - slug: chemical-engineering
+        title: Chemical Engineering
+        summary: Material transformations, reactors, separations, and process design.
+        definition: Chemical engineering designs processes that transform materials at
+          useful scales.
+        example: Scaling up a mixer requires tracking material flows and how heat transfer
+          and mixing change with size.
+        terms:
+        - term: mass balance
+          def: an account of mass entering, leaving, and accumulating
+        - term: unit operation
+          def: a basic processing step such as mixing or separation
+        - term: scale-up
+          def: adapting a process to a larger operating size
+        core:
+        - q: In steady operation without accumulation, how do total mass flows compare?
+          a: total mass in equals total mass out
+        - q: Why can larger equipment behave differently?
+          a: heat transfer, mixing, and flow do not scale identically
+        sources:
+        - title: 'MIT: Chemical and Biological Engineering course materials'
+          url: https://ocw.mit.edu/search/?d=Chemical%20Engineering
+        reviewed: '2026-11-26'
+        topics:
+        - slug: chemical-and-process
+          title: Chemical &amp; Process
+          summary: Reactors, separations, and process design.
+          requires:
+          - natural-sciences/chemistry/thermochemistry-and-kinetics
+          - applied-sciences/engineering/engineering-foundations/engineering-method-and-design
+          - applied-sciences/engineering/mechanical-engineering/thermodynamics-and-fluids
+      - slug: software-engineering
+        title: Software Engineering
+        summary: Architecture, testing, operations, and the craft of building systems
+          that survive contact with users.
+        definition: Software engineering applies systematic methods to designing, building,
+          testing, and maintaining software.
+        example: Changing a checkout rule should not silently break payment processing.
+          Clear boundaries and tests help a team make the change and check its effects.
+        terms:
+        - term: coupling
+          def: how much one part must know about another
+        - term: boundary
+          def: a drawn line meant to keep a change local
+        - term: interface
+          def: the surface a component promises to keep stable
+        - term: version control
+          def: the recorded history of who changed what, and why
+        - term: test
+          def: a check comparing observed behavior with an expected result
+        - term: observability
+          def: the ability to infer a system’s internal behavior from its outputs
+        - term: threat model
+          def: a named account of who attacks what, and how
+        core:
+        - q: What does software engineering add to programming?
+          a: keeping a system changeable over time
+        - q: Why is high coupling expensive?
+          a: one change ripples everywhere
+        - q: What makes a boundary real rather than drawn?
+          a: crossing it only through the interface
+        - q: What do tests actually buy?
+          a: the confidence to change code
+        - q: What does version control answer in an incident?
+          a: what changed just before this broke
+        - q: Why add useful logs and measurements before an outage?
+          a: to preserve evidence needed to investigate it
+        - q: What question does a threat model help answer?
+          a: how an attacker could harm the system
+        sources:
+        - title: Software Engineering at Google
+          url: https://abseil.io/resources/swe-book
+        reviewed: '2026-11-25'
+        topics:
         - slug: programming-fundamentals
-          title: "Programming Fundamentals"
-          summary: "Control flow, functions, and decomposition in practice."
+          title: Programming Fundamentals
+          summary: Control flow, functions, and decomposition in practice.
           requires:
-            - formal-sciences/computer-science/computation-and-abstraction
+          - formal-sciences/computer-science/computation-and-abstraction
         - slug: version-control-and-collaboration
-          title: "Version Control &amp; Collaboration"
-          summary: "Git, branching, review, and working in a team."
+          title: Version Control &amp; Collaboration
+          summary: Git, branching, review, and working in a team.
         - slug: data-modeling-and-databases
-          title: "Data Modeling &amp; Databases"
-          summary: "Relational design, normalization, indexing, and transactions."
+          title: Data Modeling &amp; Databases
+          summary: Relational design, normalization, indexing, and transactions.
           requires:
-            - formal-sciences/computer-science/data-structures
+          - formal-sciences/computer-science/data-structures
         - slug: software-design-and-architecture
-          title: "Software Design &amp; Architecture"
-          summary: "Boundaries, coupling, and designing for change."
+          title: Software Design &amp; Architecture
+          summary: Boundaries, coupling, and designing for change.
           requires:
-            - formal-sciences/computer-science/programming-languages-and-type-theory
+          - formal-sciences/computer-science/programming-languages-and-type-theory
         - slug: testing-and-quality
-          title: "Testing &amp; Quality"
-          summary: "Test design, coverage, and what tests actually buy you."
+          title: Testing &amp; Quality
+          summary: Test design, coverage, and what tests actually buy you.
         - slug: distributed-systems
-          title: "Distributed Systems"
-          summary: "Consistency, partition tolerance, consensus, and failure."
+          title: Distributed Systems
+          summary: Consistency, partition tolerance, consensus, and failure.
           requires:
-            - formal-sciences/systems-and-information-theory/feedback-and-control
+          - formal-sciences/systems-and-information-theory/feedback-and-control
         - slug: operations-and-observability
-          title: "Operations &amp; Observability"
-          summary: "Deployment, monitoring, incident response, and on-call."
+          title: Operations &amp; Observability
+          summary: Deployment, monitoring, incident response, and on-call.
         - slug: security
-          title: "Security"
-          summary: "Threat modeling, cryptographic primitives, and common classes of flaw."
+          title: Security
+          summary: Threat modeling, cryptographic primitives, and common classes of flaw.
           requires:
-            - formal-sciences/mathematics/discrete-mathematics
-
+          - formal-sciences/mathematics/discrete-mathematics
     - slug: artificial-intelligence
       title: "Artificial Intelligence &amp; Machine Learning"
       summary: "Machine learning, symbolic reasoning, agents, and AI-assisted development."
@@ -1620,93 +1831,13 @@
           title: "Agents &amp; Tool Use"
           summary: "Harnesses, tool calling, and AI-assisted development in practice."
           requires:
-            - applied-sciences/software-engineering/software-design-and-architecture
+            - applied-sciences/engineering/software-engineering/software-design-and-architecture
         - slug: evaluation-and-alignment
           title: "Evaluation &amp; Alignment"
           summary: "Benchmarks, failure modes, safety, and the normative questions."
           requires:
             - humanities/philosophy/ethics
             - humanities/philosophy/critical-thinking
-
-    - slug: engineering-disciplines
-      title: "Engineering Disciplines"
-      summary: "Mechanical, electrical, civil, and chemical engineering fundamentals."
-      definition: Engineering applies scientific and mathematical knowledge to designing
-        solutions under practical constraints.
-      example: A bridge must carry expected traffic while meeting limits on cost and materials.
-        Engineers compare designs and check how each could fail.
-      terms:
-      - term: constraint
-        def: a condition the design must satisfy — cost, weight, code, deadline
-      - term: load
-        def: the force a structure must carry
-      - term: stress
-        def: force per unit area inside a material
-      - term: strain
-        def: deformation relative to original size
-      - term: tolerance
-        def: how far a dimension may deviate and still work
-      - term: factor of safety
-        def: the ratio of a specified failure limit to an expected working load or stress
-      - term: control system
-        def: a system that directs another system’s behavior
-      - term: feedback control
-        def: control that adjusts action using a measurement of the result
-      - term: linear elastic range
-        def: the range where deformation is reversible and proportional to applied stress
-      core:
-      - q: What separates engineering from physics?
-        a: it must satisfy constraints, not just be true
-      - q: Why does every design trade something away?
-        a: its constraints conflict
-      - q: In a material’s linear elastic range, how does stress relate to strain?
-        a: stress is proportional to strain
-      - q: Why hold a factor of safety?
-        a: the load and the material are both uncertain
-      - q: Why do tighter tolerances cost more?
-        a: finer machines, slower work, more rejects
-      - q: What does feedback control use to adjust its action?
-        a: a measurement of the result
-      - q: What can overly strong feedback correction cause?
-        a: oscillation or instability
-      sources:
-      - title: 'Engineering Statics: Open and Interactive'
-        url: https://engineeringstatics.org/
-      reviewed: '2026-11-25'
-      topics:
-        - slug: engineering-method-and-design
-          title: "Engineering Method &amp; Design"
-          summary: "Requirements, constraints, tolerance, and safety factors."
-          requires:
-            - natural-sciences/physics/measurement-and-units
-        - slug: mechanics-of-materials
-          title: "Mechanics of Materials"
-          summary: "Stress, strain, and material failure."
-          requires:
-            - natural-sciences/physics/classical-mechanics
-        - slug: thermodynamics-and-fluids
-          title: "Thermodynamics &amp; Fluids"
-          summary: "Cycles, heat transfer, and fluid flow."
-          requires:
-            - natural-sciences/physics/energy-and-thermodynamics
-        - slug: electrical-and-electronics
-          title: "Electrical &amp; Electronics"
-          summary: "Circuit analysis, signals, and semiconductor devices."
-          requires:
-            - natural-sciences/physics/electricity-and-magnetism
-        - slug: control-systems
-          title: "Control Systems"
-          summary: "Transfer functions, stability, and controller design."
-          requires:
-            - formal-sciences/systems-and-information-theory/feedback-and-control
-        - slug: civil-and-structural
-          title: "Civil &amp; Structural"
-          summary: "Structures, geotechnics, and infrastructure."
-        - slug: chemical-and-process
-          title: "Chemical &amp; Process"
-          summary: "Reactors, separations, and process design."
-          requires:
-            - natural-sciences/chemistry/thermochemistry-and-kinetics
 
     - slug: medicine-and-health-sciences
       title: "Medicine &amp; Health Sciences"
@@ -1849,7 +1980,7 @@
           title: "Agricultural Technology &amp; Data"
           summary: "Sensing, precision agriculture, and farm data systems."
           requires:
-            - applied-sciences/software-engineering/data-modeling-and-databases
+            - applied-sciences/engineering/software-engineering/data-modeling-and-databases
         - slug: food-systems-and-security
           title: "Food Systems &amp; Security"
           summary: "Supply chains, markets, waste, and access."
@@ -2098,7 +2229,7 @@
           title: "Education Technology"
           summary: "Tools, platforms, and claims that do not survive scrutiny."
           requires:
-            - applied-sciences/software-engineering/programming-fundamentals
+            - applied-sciences/engineering/software-engineering/programming-fundamentals
 
     - slug: public-policy
       title: "Public Policy &amp; Administration"
@@ -2233,7 +2364,7 @@
           title: "Design Systems"
           summary: "Tokens, components, and documentation as product."
           requires:
-            - applied-sciences/software-engineering/software-design-and-architecture
+            - applied-sciences/engineering/software-engineering/software-design-and-architecture
         - slug: service-and-systems-design
           title: "Service &amp; Systems Design"
           summary: "Journeys, touchpoints, and designing the whole service."

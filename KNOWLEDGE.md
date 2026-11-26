@@ -1,0 +1,249 @@
+# Knowledge system: structure and organization rules
+
+This document describes the `/knowledge/` system and the rules for maintaining it.
+It is based on the repository's taxonomy, page layouts, generator, and authored
+notes, reviewed on 2026-11-25. It documents organization and implementation;
+it is not a factual audit of every topic's claims or sources.
+
+## Purpose and organizing model
+
+The knowledge base is a working map for study. It combines a filing hierarchy
+with an ordered learning path and prerequisite links:
+
+```text
+Knowledge landing page
+└── Discipline
+    └── Optional nested group (for example, Engineering)
+        └── Subdiscipline (ordered learning path)
+            └── Topic (canonical notes and practice)
+```
+
+Every topic has one home. Within a subdiscipline, topic order expresses what to
+learn first. Across subdisciplines, explicit prerequisites connect related
+knowledge without duplicating its explanation. Together these sequences and
+links form a directed graph that must remain free of prerequisite cycles.
+
+The current map contains 232 canonical pages: one landing page, six disciplines, one nested
+group, 34 learning paths, and 190 topics. Every topic has notes; depth varies from short
+introductions to longer explanations and exercises. Neither the map nor an
+individual page claims exhaustive coverage. Counts below are a dated snapshot;
+the landing page computes its counts from the taxonomy.
+
+## Current taxonomy
+
+| Discipline | Subdisciplines, in current display order | Topics |
+| --- | --- | ---: |
+| Formal Sciences | Mathematics; Logic; Computer Science; Statistics & Probability; Systems & Information Theory | 29 |
+| Natural Sciences | Physics; Chemistry; Biology; Earth & Environmental Science; Astronomy & Space Science | 30 |
+| Social Sciences | Economics; Psychology; Sociology; Political Science; Anthropology & Geography | 31 |
+| Humanities | Philosophy; History; Linguistics & Languages; Literature; Arts & Music | 33 |
+| Applied Sciences | Engineering (Engineering Foundations; Mechanical; Electrical; Civil; Chemical; Software Engineering); Artificial Intelligence & Machine Learning; Medicine & Health Sciences; Agriculture & Food Systems | 34 |
+| Professional Disciplines | Business & Management; Law; Education & Pedagogy; Public Policy & Administration; Design | 33 |
+
+Engineering is a group under Applied Sciences, with five engineering branches
+and a shared Engineering Foundations path. Mechanical Engineering holds mechanics
+and thermodynamics; Electrical Engineering holds circuits and control systems.
+Civil and Chemical Engineering link to shared mechanics and thermodynamics
+through prerequisites instead of duplicating those notes.
+
+Discipline and subdiscipline order controls presentation. Only the topic sequence
+within each subdiscipline creates implicit prerequisite edges.
+
+## Page types and navigation
+
+| Page | Source and public URL | Responsibility |
+| --- | --- | --- |
+| Landing | `knowledge/index.html` → `/knowledge/` | Show the discipline map first, explain how to study the notes, then surface shared foundations. |
+| Discipline | `knowledge/<discipline>/index.html` → `/knowledge/<discipline>/` | Define the field, give an example and core recall items, show subdisciplines with ordered topic lists, and link to other disciplines. |
+| Subdiscipline | `knowledge/<discipline>/<subdiscipline>/index.html` → `/knowledge/<discipline>/<subdiscipline>/` | Introduce the field, example, terminology, core questions, sources and overview review date; then present the numbered learning path and sibling subdisciplines. |
+| Topic | `knowledge/<discipline>/<subdiscipline>/<topic>.html` → `/knowledge/<discipline>/<subdiscipline>/<topic>/` | Present notes and practice, position in the sequence, previous/next navigation, prerequisites, and explicit dependents. |
+
+Container nodes may nest through `subdisciplines`; leaf learning paths contain
+`topics`. Generated `discipline` front matter holds the full container path
+(for example, `applied-sciences/engineering`). URLs and topic references include
+every ancestor. Shared templates resolve those paths and traverse nested groups
+for counts, breadcrumbs, prerequisites, and reverse dependencies.
+
+Breadcrumbs lead back through the hierarchy. A topic's “Before this” section
+contains the previous topic, if any, plus its explicit prerequisites. “Relied on
+by” is computed from other topics' `requires` lists; it does not enumerate all
+transitive dependencies or implicit later steps.
+
+The landing page's shared foundations are a curated view of existing topics,
+not another filing level. Each entry has a canonical reference and a note
+explaining its importance. Its dependent subdiscipline names are computed from
+explicit prerequisite links, deduplicated, and sorted.
+
+## Sources of truth and file ownership
+
+| File or location | Owns |
+| --- | --- |
+| [`_data/knowledge.yml`](_data/knowledge.yml) | Taxonomy, display order, titles, summaries, overview content, and explicit prerequisites. |
+| [`_data/knowledge_foundations.yml`](_data/knowledge_foundations.yml) | Curated foundation references and explanatory notes. |
+| [`knowledge/index.html`](knowledge/index.html) | Handwritten landing-page structure and study guidance. |
+| `knowledge/**/*.html` below the landing page | Generated front matter followed by preserved, handwritten HTML bodies. Topic bodies hold the detailed notes. |
+| [`script/knowledge.rb`](script/knowledge.rb) | Taxonomy validation, front-matter generation, and removal of pages no longer in the taxonomy. |
+| `_layouts/discipline.html`, `_layouts/subdiscipline.html`, `_layouts/topic.html` | Shared rendering of the three hierarchy levels. |
+| `_includes/knowledge_breadcrumb.html`, `knowledge_ref.html`, `knowledge_dependents.html` | Breadcrumbs, canonical prerequisite links, and computed reverse links. |
+| [`_layouts/base.html`](_layouts/base.html), [`_includes/css/main.css`](_includes/css/main.css) | Shared document shell and presentation, including the `knowledge-main` width and responsive gutters. |
+| [`_includes/knowledge_review.html`](_includes/knowledge_review.html), [`js/knowledge-review.js`](js/knowledge-review.js) | Formal-sciences review interface and extraction of review cards from rendered content. |
+
+The taxonomy owns structure and overview content; it does not contain the full
+topic notes. Generated front matter supplies layout, hierarchy slugs, title, and
+description. Do not hand-maintain that metadata independently of the YAML.
+GitHub Pages needs a real source file for each page, so run the generator after
+taxonomy changes. Never edit `_site/` as a source of content.
+
+### Data fields
+
+- A discipline has `slug`, `title`, `summary`, `definition`, `example`, `core`,
+  and `subdisciplines`.
+- A subdiscipline has `slug`, `title`, `summary`, `definition`, `example`,
+  `terms`, `core`, `sources`, `reviewed`, and ordered `topics`.
+- A term has `term` and `def`; a core item has `q` and `a`; a source has `title`
+  and `url`. The overview's `reviewed` value is an ISO date (`YYYY-MM-DD`).
+- A topic has `slug`, `title`, `summary`, and optionally `requires`.
+- A foundation has `ref` and `note`.
+
+References use `discipline/subdiscipline/topic`, without `/knowledge/`, a leading
+slash, or a file extension. For example:
+`formal-sciences/mathematics/linear-algebra`.
+
+## Core organization rules
+
+1. **File each topic once.** Choose the subdiscipline that owns its central
+   subject. Other fields link to that canonical page. Add applications and
+   context where useful without creating competing copies of the same topic.
+2. **Treat topic order as curriculum.** Place prerequisites before the topics
+   that use them. Each topic implicitly depends on the previous step and,
+   transitively, the earlier path. Do not alphabetize a learning path.
+3. **Use `requires` only outside the current subdiscipline.** A prerequisite
+   may be in another subdiscipline of the same discipline. Within one
+   subdiscipline, express dependencies through order instead.
+4. **Declare each external dependency on the topic that needs it.** Reverse
+   links and foundation dependents are derived; never maintain parallel lists.
+   Use prerequisites for knowledge needed to understand the page, rather than
+   as a general “related reading” list.
+5. **Keep references valid and the combined graph acyclic.** Reordering topics
+   can introduce a cycle even when no explicit prerequisite changes.
+6. **Teach before testing.** Give a plain definition and concrete example,
+   introduce unfamiliar terms, then exercise them in core questions. Opening
+   definitions and examples should not depend on unexplained jargon.
+   Spell out acronyms and initialisms when introducing or defining them. An
+   acronym's glossary answer must include the full term, not only its function:
+   for example, “DNA” means “deoxyribonucleic acid — a molecule that stores
+   inherited information in its sequence.”
+7. **Test one fact or relationship at a time.** Use the shortest correct answer
+   while retaining necessary assumptions and qualifications in the question.
+   Split set-recall and multipart prompts. Use `[…]` for a single-gap cloze.
+   Glossaries teach terms; core items exercise their use.
+8. **Preserve explanations and reasoning.** Short recall answers supplement
+   understanding. Keep contextual prose, worked examples, and derivation steps
+   on the reading page. A worked review step should test one inference.
+9. **Keep evidence near the content.** Subdiscipline overviews have titled
+   source URLs and a review date. Topic notes have their own sources section.
+   The overview review date does not certify every topic or linked source.
+   Check scope and dates when revising changeable claims.
+10. **Keep structure in data and presentation in shared templates.** Generate
+    front matter; author topic bodies below it. Let layouts supply the page
+    heading, summary, sequence, and prerequisite navigation. Preserve semantic
+    markup and the shared alignment of knowledge pages.
+
+## Topic note conventions
+
+Write note bodies as plain HTML with `<h2>` section headings; the layout owns
+the `<h1>`. Existing longer treatments commonly use an orientation (“The whole,
+before the parts”), core concepts, worked problems, and sources. Introductory
+notes use a smaller set of definitions, focused recall questions, an example
+with collapsible reasoning, and further reading. Section names can fit the
+subject, subject to the validator's sources-heading requirement below.
+
+Preserve these semantic structures when editing:
+
+- Terminology: `dl.term-list`, with `.term` entries containing `dt` and `dd`.
+- Recall items: `dl.item-list`, with `.item` entries containing a question in
+  `dt` and its answer in `dd`.
+- Concepts: `.concept-list`, `.concept`, `.concept-title`, and explanatory
+  `.concept-claim` paragraphs where the longer format is used.
+- Worked problems: `.problem-list`, `.problem`, `.problem-ask`, and ordered
+  reasoning inside `details.problem-steps`.
+- Sources: a sources heading followed by `.source-list`.
+
+These classes support presentation and review extraction. Keep mathematical
+markup intact. The checker currently recognizes exactly `<h2>Sources</h2>` or
+`<h2>Sources and further reading</h2>` for a topic's sources section.
+
+## Review mode
+
+Review mode currently applies only to Formal Sciences, at discipline,
+subdiscipline, and topic levels. Cards follow rendered reading order:
+terminology, authored recall items, and individual worked steps. A worked step
+uses the problem and preceding step as cues. Explanatory paragraphs are not
+automatically turned into cards. Sources, dates, and page context appear in
+Details; concept headings are kept away from prompts that they could answer.
+
+Answers start hidden, including on revisits. Reveal and skip do not record a
+review; “Reviewed” does. A versioned, page-specific localStorage record tracks
+review count and last-reviewed time. Content-based card identity preserves
+history on reordering and starts fresh when card content changes. There is no
+sync or spaced-repetition scheduler. Clearing browser data removes history;
+storage failure leaves review usable for the current visit.
+
+## Maintenance workflow
+
+### Add or revise content
+
+1. Choose the canonical home and learning position. Edit
+   `_data/knowledge.yml` for structural or overview changes, including external
+   prerequisites. Edit foundations only when the curated landing view needs it.
+2. Run `ruby script/knowledge.rb` (or `just knowledge`) after taxonomy changes.
+   The generator replaces front matter and preserves existing bodies at the
+   same path. New topic files initially contain a placeholder comment.
+3. Write or update the HTML body, replacing any placeholder with actual notes,
+   recall items, an example, and sources. Update an overview's review date when
+   that overview is actually reviewed.
+4. Run `ruby script/knowledge.rb --check` (or `just knowledge-check`), then
+   `bundle exec jekyll build` (or `just build`). Inspect the changed pages for
+   reading order, navigation, terminology, and usable layout.
+5. After navigation changes, run `python3 script/knowledge-navigation.test.py`
+   against the built site to check nested breadcrumbs, references, and redirects.
+6. For review-interface or card-extraction changes, run
+   `NODE_PATH=/path/to/node_modules node script/knowledge-review.test.cjs`
+   with jsdom 26 available. Also check native dialog layout and keyboard focus
+   in a browser; the DOM checks do not cover those behaviors.
+
+### Move, rename, or remove a topic
+
+A slug is part of both the reference and public URL. Before regeneration,
+preserve or move the authored body to its intended new source path and update
+all `requires`, foundation references, and handwritten links. Decide how old
+public URLs should be handled; add old-to-new paths in `_data/knowledge_redirects.yml` to generate redirects.
+
+The generator **deletes HTML pages absent from the taxonomy, including their
+bodies**, and removes empty directories. Body preservation applies to pages
+remaining at the same path; it is not an automatic content migration. Run
+`--check` first to see missing, stale, and orphaned pages before a structural
+change is applied. The handwritten `knowledge/index.html` is exempt from pruning.
+
+### What validation does and does not prove
+
+The taxonomy checker validates reference resolution, duplicate topic references,
+cross-subdiscipline use of `requires`, cycles including sequential edges,
+required overview fields, and generated-page drift. It checks subdiscipline
+source URL syntax and review-date format. In check mode it also checks topic
+body presence and the recognized sources heading.
+
+For subdiscipline glossaries, term names are limited to 40 characters and
+definitions to 110. Core questions are limited to 110 characters and answers
+to 80. Additional heuristics reject prose-like definitions or answers and
+set-style questions. These limits are implemented for subdiscipline overview
+items; they are not a comprehensive validator for every authored topic card.
+
+Passing checks does not establish factual correctness, source quality or
+availability, glossary completeness, or whether a question tests exactly one
+idea. Those remain editorial responsibilities. At this review, all 190 topics
+passed the taxonomy check and generated front matter was in sync.
+
+Root-level development documents, including this one, must be listed in
+`exclude` in `_config.yml` so Jekyll neither publishes them nor interprets their
+examples as Liquid templates.

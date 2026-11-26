@@ -7,11 +7,6 @@ title: Calculus
 description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, derivatives, integrals — the mathematics of continuous change."
 ---
 
-<p class="note-method">
-  One fact per item, shortest correct answer, derivation steps kept.
-  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
-</p>
-
 <h2>The whole, before the parts</h2>
 
 <p>
@@ -51,11 +46,13 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
       theorems all need it, and they are what make continuity worth naming.
     </p>
     <dl class="item-list">
-      <div class="item"><dt>What three conditions define continuity at <var>a</var>?</dt><dd><var>f(a)</var> exists, the limit exists, and they are equal</dd></div>
+      <div class="item"><dt>Continuity at <var>a</var> requires the limit to equal […].</dt><dd><var>f(a)</var></dd></div>
+      <div class="item"><dt>Can a function be continuous at <var>a</var> if <var>f(a)</var> is undefined?</dt><dd>no</dd></div>
+      <div class="item"><dt>Can a function be continuous at <var>a</var> if its limit there does not exist?</dt><dd>no</dd></div>
       <div class="item"><dt>What does the intermediate value theorem guarantee?</dt><dd>a continuous function hits every value between its endpoint values</dd></div>
       <div class="item"><dt>What does the extreme value theorem guarantee?</dt><dd>a continuous function on a closed interval attains a max and a min</dd></div>
       <div class="item"><dt>Does differentiability imply continuity, or the reverse?</dt><dd>differentiability implies continuity, not the reverse</dd></div>
-      <div class="item"><dt>Give a function continuous but not differentiable at a point.</dt><dd><var>|x|</var> at 0</dd></div>
+      <div class="item"><dt>What function is continuous at 0 but not differentiable there?</dt><dd><var>|x|</var> at 0</dd></div>
     </dl>
   </li>
 
@@ -120,7 +117,8 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
       <div class="item"><dt>What does a definite integral of velocity give?</dt><dd>displacement</dd></div>
       <div class="item"><dt>What does the integral sign's <var>dx</var> stand for?</dt><dd>the width of the vanishing slice</dd></div>
       <div class="item"><dt>What does a negative definite integral mean?</dt><dd>the function was below the axis over that interval</dd></div>
-      <div class="item"><dt>What is the difference between a definite and an indefinite integral?</dt><dd>a definite one is a number, an indefinite one a family of functions</dd></div>
+      <div class="item"><dt>What kind of result does a definite integral give?</dt><dd>a number</dd></div>
+      <div class="item"><dt>What kind of result does an indefinite integral give?</dt><dd>a family of antiderivatives</dd></div>
     </dl>
   </li>
 
@@ -147,7 +145,7 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
     <dl class="item-list">
       <div class="item"><dt>Which differentiation rule does <var>u</var>-substitution reverse?</dt><dd>the chain rule</dd></div>
       <div class="item"><dt>Which rule does integration by parts reverse?</dt><dd>the product rule</dd></div>
-      <div class="item"><dt>State the integration by parts formula.</dt><dd><var>&int;u dv = uv - &int;v du</var></dd></div>
+      <div class="item"><dt>What is the integration by parts formula?</dt><dd><var>&int;u dv = uv - &int;v du</var></dd></div>
       <div class="item"><dt>What is <var>&int;1/x dx</var>?</dt><dd><var>ln|x| + C</var></dd></div>
       <div class="item"><dt>What must change when substituting in a definite integral?</dt><dd>the limits, or convert back before evaluating</dd></div>
     </dl>

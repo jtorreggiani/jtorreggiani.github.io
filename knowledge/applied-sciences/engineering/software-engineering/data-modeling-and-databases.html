@@ -1,0 +1,43 @@
+---
+layout: topic
+discipline: applied-sciences/engineering
+subdiscipline: software-engineering
+topic: data-modeling-and-databases
+title: Data Modeling and Databases
+description: "Notes on Data Modeling and Databases in Joe Torreggiani's knowledge base: Relational design, normalization, indexing, and transactions."
+---
+
+<p class="note-method">Introductory core notes. Read the explanation before trying to recall the answers. <a href="{{ site.baseurl }}/knowledge/#format">How to use these notes.</a></p>
+
+<h2>The whole, before the parts</h2>
+<p>Data modeling describes what facts a system stores and how they relate. Databases organize those facts and provide controlled ways to read and change them.</p>
+
+<h2>Core concepts</h2>
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Entity</h3>
+    <p class="concept-claim">An entity is a distinguishable thing represented in a data model.</p>
+    <dl class="item-list"><div class="item"><dt>What might one customer record represent?</dt><dd>one customer entity</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Key</h3>
+    <p class="concept-claim">A key identifies a record within a table or collection.</p>
+    <dl class="item-list"><div class="item"><dt>Why must a chosen unique key distinguish records?</dt><dd>so a reference identifies the intended record</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Transaction</h3>
+    <p class="concept-claim">A transaction groups operations into a controlled unit of work.</p>
+    <dl class="item-list"><div class="item"><dt>Why group a debit and matching credit in one transaction?</dt><dd>to avoid recording only half the transfer</dd></div></dl>
+  </li>
+</ol>
+
+<h2>Try an example</h2>
+<p>An order refers to a customer that does not exist. Which kind of database rule could prevent this?</p>
+<details class="problem-steps">
+  <summary>Show the reasoning</summary>
+  <p>A foreign-key constraint can require the referenced customer to exist. The rule protects a relationship rather than merely the format of a field.</p>
+</details>
+
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://abseil.io/resources/swe-book">Software Engineering at Google</a> — background and further study for this introduction.</li></ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

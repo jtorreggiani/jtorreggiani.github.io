@@ -7,11 +7,6 @@ title: Proof Theory and Formal Systems
 description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's knowledge base: Axioms, inference rules, soundness, and completeness."
 ---
 
-<p class="note-method">
-  One fact per item, shortest correct answer, derivation steps kept.
-  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
-</p>
-
 <h2>The whole, before the parts</h2>
 
 <p>
@@ -90,7 +85,8 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
     </p>
     <dl class="item-list">
       <div class="item"><dt>What does soundness of a system guarantee?</dt><dd>whatever it derives is a real consequence</dd></div>
-      <div class="item"><dt>What two checks establish soundness?</dt><dd>axioms valid; rules preserve truth</dd></div>
+      <div class="item"><dt>For a proof system to be sound, what must be true of its axioms?</dt><dd>they are valid</dd></div>
+      <div class="item"><dt>For a proof system to be sound, what must its inference rules preserve?</dt><dd>truth</dd></div>
       <div class="item"><dt>Why does checking rules one at a time suffice?</dt><dd>derivations are built one rule application at a time</dd></div>
       <div class="item"><dt>What would one derivable non-consequence show?</dt><dd>the system is unsound</dd></div>
       <div class="item"><dt>What does soundness imply about deriving a contradiction?</dt><dd>impossible &mdash; so the system is consistent</dd></div>
@@ -140,7 +136,8 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
       assumption, and conclude <var>A</var> &rarr; <var>B</var>.
     </p>
     <dl class="item-list">
-      <div class="item"><dt>What two rules does each connective get?</dt><dd>an introduction rule and an elimination rule</dd></div>
+      <div class="item"><dt>In natural deduction, which kind of rule establishes a compound statement?</dt><dd>an introduction rule</dd></div>
+      <div class="item"><dt>In natural deduction, which kind of rule uses a compound statement to derive consequences?</dt><dd>an elimination rule</dd></div>
       <div class="item"><dt>What does the &rarr;-introduction rule do with an assumption?</dt><dd>discharges it into the conditional's antecedent</dd></div>
       <div class="item"><dt>What is modus ponens, in this vocabulary?</dt><dd>the elimination rule for &rarr;</dd></div>
       <div class="item"><dt>How does proof by contradiction run as a subproof?</dt><dd>assume &not;<var>A</var>, derive a contradiction, conclude <var>A</var></dd></div>

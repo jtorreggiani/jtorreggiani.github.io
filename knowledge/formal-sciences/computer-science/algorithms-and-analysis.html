@@ -7,11 +7,6 @@ title: Algorithms and Analysis
 description: "Notes on Algorithms and Analysis in Joe Torreggiani's knowledge base: Classic algorithms and asymptotic reasoning about cost."
 ---
 
-<p class="note-method">
-  One fact per item, shortest correct answer, derivation steps kept.
-  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
-</p>
-
 <h2>The whole, before the parts</h2>
 
 <p>
@@ -57,7 +52,7 @@ description: "Notes on Algorithms and Analysis in Joe Torreggiani's knowledge ba
       <div class="item"><dt>What growth does a loop nested inside a loop over <var>n</var> items give?</dt><dd><var>O(n&sup2;)</var></dd></div>
       <div class="item"><dt>What growth does repeated halving give?</dt><dd><var>O(log n)</var></dd></div>
       <div class="item"><dt>What shape of algorithm costs <var>O(n log n)</var>?</dt><dd>a full pass at each of log <var>n</var> halving levels</dd></div>
-      <div class="item"><dt>An <var>O(n&sup2;)</var> algorithm takes 1 s on 1,000 items; estimate 10,000.</dt><dd>about 100 s</dd></div>
+      <div class="item"><dt>Assuming runtime scales as <var>n&sup2;</var>, 1,000 items take 1 s. About how long do 10,000 items take?</dt><dd>about 100 s</dd></div>
       <div class="item"><dt>Which case &mdash; best, worst, or average &mdash; does analysis quote by default?</dt><dd>the worst case</dd></div>
     </dl>
   </li>
@@ -107,7 +102,9 @@ description: "Notes on Algorithms and Analysis in Joe Torreggiani's knowledge ba
       the recurrence is solving the analysis.
     </p>
     <dl class="item-list">
-      <div class="item"><dt>What three steps define divide and conquer?</dt><dd>split, solve the parts recursively, recombine</dd></div>
+      <div class="item"><dt>What does divide and conquer do before solving subproblems?</dt><dd>splits the problem</dd></div>
+      <div class="item"><dt>How does divide and conquer solve its smaller subproblems?</dt><dd>recursively</dd></div>
+      <div class="item"><dt>What does divide and conquer do with the subproblem solutions?</dt><dd>combines them</dd></div>
       <div class="item"><dt>What does a recurrence express?</dt><dd>cost at size <var>n</var> in terms of smaller sizes</dd></div>
       <div class="item"><dt>What recurrence describes merge sort?</dt><dd><var>T(n) = 2T(n/2) + O(n)</var></dd></div>
       <div class="item"><dt>What does <var>T(n) = T(n/2) + O(1)</var> solve to?</dt><dd><var>O(log n)</var> &mdash; binary search's cost</dd></div>

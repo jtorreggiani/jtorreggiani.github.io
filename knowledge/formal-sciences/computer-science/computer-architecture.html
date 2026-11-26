@@ -7,11 +7,6 @@ title: Computer Architecture
 description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base: Logic gates up to memory hierarchies and instruction sets."
 ---
 
-<p class="note-method">
-  One fact per item, shortest correct answer, derivation steps kept.
-  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
-</p>
-
 <h2>The whole, before the parts</h2>
 
 <p>
@@ -109,7 +104,9 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
     <dl class="item-list">
       <div class="item"><dt>Where does a stored-program machine keep instructions?</dt><dd>in the same memory as data</dd></div>
       <div class="item"><dt>What does the program counter hold?</dt><dd>the address of the next instruction</dd></div>
-      <div class="item"><dt>What are the cycle's three steps, in order?</dt><dd>1. fetch, 2. decode, 3. execute</dd></div>
+      <div class="item"><dt>Which step begins the basic instruction cycle?</dt><dd>fetch</dd></div>
+      <div class="item"><dt>In the basic instruction cycle: fetch, […], execute.</dt><dd>decode</dd></div>
+      <div class="item"><dt>Which step follows decoding in the basic instruction cycle?</dt><dd>execute</dd></div>
       <div class="item"><dt>How does a jump instruction change the cycle?</dt><dd>it writes the program counter instead of advancing it</dd></div>
       <div class="item"><dt>What earlier idea does storing programs in memory embody?</dt><dd>programs are data</dd></div>
     </dl>

@@ -1,0 +1,51 @@
+<div id="knowledge-review-launch" class="review-launch" hidden>
+  <div class="review-actions">
+    <button type="button" data-review-start="all">Review this page</button>
+    <button type="button" data-review-start="new">Review unreviewed</button>
+  </div>
+</div>
+<dialog id="knowledge-review" aria-labelledby="review-title">
+  <h2 id="review-title" class="visually-hidden">Review</h2>
+  <div class="review-shell">
+    <div class="review-workspace">
+      <article class="review-card" tabindex="-1" aria-labelledby="review-question">
+        <div class="review-card-content">
+          <h3 id="review-question"></h3>
+          <div data-review-hint></div>
+          <div data-review-answer hidden></div>
+        </div>
+      </article>
+      <footer class="review-footer">
+        <div class="review-toolbar">
+          <div class="review-actions">
+            <button type="button" data-review-prev aria-label="Previous card">Previous</button>
+            <button type="button" data-review-reveal>Reveal</button>
+            <button type="button" data-review-mark aria-label="Mark reviewed and next card">Reviewed</button>
+            <button type="button" data-review-next aria-label="Skip card without marking reviewed">Skip</button>
+            <button type="button" data-review-restart hidden>Review again</button>
+          </div>
+          <div class="review-actions review-utilities">
+            <button type="button" data-review-details aria-controls="review-details-panel" aria-expanded="false">Details</button>
+            <button type="button" data-review-close>Close</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <aside id="review-details-panel" class="review-details-panel" aria-labelledby="review-details-title" hidden>
+      <div class="review-panel-header">
+        <h3 id="review-details-title">Review details</h3>
+        <button type="button" data-review-collapse aria-label="Collapse review details">Hide</button>
+      </div>
+      <p data-review-context class="review-context"></p>
+      <p data-review-progress role="status" aria-live="polite"></p>
+      <progress data-review-meter aria-label="Position in review queue"></progress>
+      <p data-review-total></p>
+      <p data-review-status class="review-context"></p>
+      <p data-review-storage role="status" class="review-context" hidden></p>
+      <h4>Keyboard</h4>
+      <p class="review-context">Left / right: previous / next<br>Space: reveal<br>Esc: close</p>
+      <h4>Sources and context</h4>
+      <div data-review-sources></div>
+    </aside>
+  </div>
+</dialog>

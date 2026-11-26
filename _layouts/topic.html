@@ -9,7 +9,8 @@ layout: base
   The notes come first in source order and in the layout; the connections sit
   in an aside. A reader who opened a topic wants the topic, not its metadata.
 {%- endcomment -%}
-{% assign discipline = site.data.knowledge | where: "slug", page.discipline | first %}
+{% include knowledge_resolve.html ref=page.discipline %}
+{% assign discipline = knowledge_node %}
 {% assign sub = discipline.subdisciplines | where: "slug", page.subdiscipline | first %}
 {% assign notes = content | strip_html | strip %}
 {% assign ref = page.discipline | append: "/" | append: page.subdiscipline | append: "/" | append: page.topic %}
@@ -32,7 +33,7 @@ layout: base
     {% include knowledge_breadcrumb.html discipline=discipline subdiscipline=sub current=topic.title %}
     <p class="topic-step">
       Step {{ index | plus: 1 }} of {{ total }} in
-      <a href="{{ site.baseurl }}/knowledge/{{ discipline.slug }}/{{ sub.slug }}/">{{ sub.title }}</a>
+      <a href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ sub.slug }}/">{{ sub.title }}</a>
     </p>
     <h1 class="page-title">{{ topic.title }}</h1>
     <p class="page-subtitle">{{ topic.summary }}</p>
@@ -50,7 +51,7 @@ layout: base
         <p class="topic-placeholder">
           No notes here yet &mdash; this topic is placed in the map but not
           written up. Its position in the
-          <a href="{{ site.baseurl }}/knowledge/{{ discipline.slug }}/{{ sub.slug }}/">{{ sub.title }}</a>
+          <a href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ sub.slug }}/">{{ sub.title }}</a>
           sequence and the prerequisites listed alongside it are still the real
           structure, and are worth something on their own.
         </p>
@@ -59,14 +60,14 @@ layout: base
         <nav class="topic-pager" aria-label="Topic sequence">
           {% if index > 0 %}
           {% assign prev = sub.topics[prev_index] %}
-          <a class="topic-pager-prev" href="{{ site.baseurl }}/knowledge/{{ discipline.slug }}/{{ sub.slug }}/{{ prev.slug }}/">
+          <a class="topic-pager-prev" href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ sub.slug }}/{{ prev.slug }}/">
             <span class="topic-pager-label">Previous</span>
             <span class="topic-pager-title">{{ prev.title }}</span>
           </a>
           {% endif %}
           {% if index < last_index %}
           {% assign next = sub.topics[next_index] %}
-          <a class="topic-pager-next" href="{{ site.baseurl }}/knowledge/{{ discipline.slug }}/{{ sub.slug }}/{{ next.slug }}/">
+          <a class="topic-pager-next" href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ sub.slug }}/{{ next.slug }}/">
             <span class="topic-pager-label">Next</span>
             <span class="topic-pager-title">{{ next.title }}</span>
           </a>
@@ -81,7 +82,7 @@ layout: base
             {% if index > 0 %}
             {% assign prev = sub.topics[prev_index] %}
             <li>
-              <a href="{{ site.baseurl }}/knowledge/{{ discipline.slug }}/{{ sub.slug }}/{{ prev.slug }}/">{{ prev.title }}</a>
+              <a href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ sub.slug }}/{{ prev.slug }}/">{{ prev.title }}</a>
               <span class="ref-trail">previous step in {{ sub.title }}</span>
             </li>
             {% endif %}

@@ -81,14 +81,16 @@ leave the page blank.
 
 ### Knowledge base (`/knowledge/`)
 
-Three levels: discipline > subdiscipline > topic. `_data/knowledge.yml` is the single source
+Hierarchy: discipline > optional nested group > subdiscipline > topic.
+Engineering is nested under Applied Sciences, with Mechanical, Electrical, Civil,
+Chemical, and Software Engineering paths alongside shared Engineering Foundations. `_data/knowledge.yml` is the single source
 of truth; every page under `/knowledge/` renders its title, summary, and links from it.
 
 - **Topic order is the intended learning order** — each topic implicitly assumes the one before it.
 - `requires` lists prerequisites that live *outside* the current subdiscipline. This is how
   overlap between disciplines is handled without duplicating a topic: each topic is filed in
   exactly one canonical place and anything that needs it points there by
-  `discipline/subdiscipline/topic` reference. The reverse direction ("Relied on by") is
+  `discipline/[group/]subdiscipline/topic` reference. The reverse direction ("Relied on by") is
   computed at build time by `_includes/knowledge_dependents.html`; `_includes/knowledge_ref.html`
   renders one reference as a link plus its trail.
 - Every subdiscipline carries a `definition` (one plain sentence, rendered as "What this is"),
@@ -118,7 +120,11 @@ hand-write those stubs — after editing `_data/knowledge.yml`, run `just knowle
 `script/knowledge.rb` **owns only the front matter** of each generated page: it rewrites the
 block between the `---` fences, preserves any hand-written body below it, and prunes pages
 (and emptied directories) whose entry is gone. `knowledge/index.html` is hand-written and
-never pruned. Write topic notes as plain HTML `<h2>` sections in the body — the `<h1>`,
+never pruned. `_data/knowledge_redirects.yml` preserves moved public URLs.
+Generated `discipline` front matter contains the full parent path, and shared
+includes resolve paths and traverse nested groups. After navigation changes, run
+`python3 script/knowledge-navigation.test.py` against a fresh build.
+Write topic notes as plain HTML `<h2>` sections in the body — the `<h1>`,
 summary, and prerequisites come from the layout. `just knowledge-check` validates without
 writing: every `requires` and foundation reference resolves, `requires` is only used across
 subdisciplines, no duplicate topic refs, and the prerequisite graph (declared *and*

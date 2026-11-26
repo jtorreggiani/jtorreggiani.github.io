@@ -7,11 +7,6 @@ title: Discrete Mathematics
 description: "Notes on Discrete Mathematics in Joe Torreggiani's knowledge base: Sets, combinatorics, recursion, and graphs."
 ---
 
-<p class="note-method">
-  One fact per item, shortest correct answer, derivation steps kept.
-  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
-</p>
-
 <h2>The whole, before the parts</h2>
 
 <p>
@@ -54,7 +49,8 @@ description: "Notes on Discrete Mathematics in Joe Torreggiani's knowledge base:
       <div class="item"><dt>What does a proof by contradiction assume?</dt><dd>the negation of the claim, then derives an absurdity</dd></div>
       <div class="item"><dt>What is the contrapositive of "if P then Q"?</dt><dd>if not Q then not P</dd></div>
       <div class="item"><dt>Is the contrapositive logically equivalent to the original?</dt><dd>yes</dd></div>
-      <div class="item"><dt>What are the two parts of a proof by induction?</dt><dd>the base case and the inductive step</dd></div>
+      <div class="item"><dt>Which part of induction establishes the first case?</dt><dd>the base case</dd></div>
+      <div class="item"><dt>What must the inductive step prove?</dt><dd>if the claim holds for n, it holds for n + 1</dd></div>
       <div class="item"><dt>What does the inductive step prove?</dt><dd>that the claim at <var>n</var> forces it at <var>n+1</var></dd></div>
       <div class="item"><dt>What does strong induction assume in the step?</dt><dd>the claim for all smaller cases, not just the previous one</dd></div>
       <div class="item"><dt>What is a counterexample enough to do?</dt><dd>refute a universal claim outright</dd></div>
@@ -87,7 +83,7 @@ description: "Notes on Discrete Mathematics in Joe Torreggiani's knowledge base:
       anything.
     </p>
     <dl class="item-list">
-      <div class="item"><dt>State inclusion&ndash;exclusion for two sets.</dt><dd><var>|A &cup; B| = |A| + |B| - |A &cap; B|</var></dd></div>
+      <div class="item"><dt>What is the inclusion&ndash;exclusion formula for two sets?</dt><dd><var>|A &cup; B| = |A| + |B| - |A &cap; B|</var></dd></div>
       <div class="item"><dt>What does the pigeonhole principle state?</dt><dd><var>n+1</var> items in <var>n</var> boxes force a box with two</dd></div>
       <div class="item"><dt>What kind of conclusion does pigeonhole give?</dt><dd>existence, with no construction</dd></div>
       <div class="item"><dt>Why must 13 people share a birth month?</dt><dd>13 items, 12 boxes</dd></div>

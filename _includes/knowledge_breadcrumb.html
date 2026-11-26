@@ -1,20 +1,18 @@
-{%- comment -%}
-  Breadcrumb for knowledge-base pages.
-  Expects: include.discipline / include.subdiscipline (objects, optional),
-           include.current (string).
-{%- endcomment -%}
 <nav class="breadcrumb" aria-label="Breadcrumb">
   <ol role="list">
     <li><a href="{{ site.baseurl }}/knowledge/">Knowledge</a></li>
-    {% if include.discipline %}
-    <li>
-      <a href="{{ site.baseurl }}/knowledge/{{ include.discipline.slug }}/">{{ include.discipline.title }}</a>
-    </li>
-    {% endif %}
+    {% assign crumb_parts = page.discipline | split: '/' %}
+    {% assign crumb_path = '' %}
+    {% for crumb_slug in crumb_parts %}
+      {% unless forloop.first %}{% assign crumb_path = crumb_path | append: '/' %}{% endunless %}
+      {% assign crumb_path = crumb_path | append: crumb_slug %}
+      {% unless page.layout == 'discipline' and forloop.last %}
+        {% include knowledge_resolve.html ref=crumb_path %}
+        <li><a href="{{ site.baseurl }}/knowledge/{{ crumb_path }}/">{{ knowledge_node.title }}</a></li>
+      {% endunless %}
+    {% endfor %}
     {% if include.subdiscipline %}
-    <li>
-      <a href="{{ site.baseurl }}/knowledge/{{ include.discipline.slug }}/{{ include.subdiscipline.slug }}/">{{ include.subdiscipline.title }}</a>
-    </li>
+    <li><a href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ include.subdiscipline.slug }}/">{{ include.subdiscipline.title }}</a></li>
     {% endif %}
     <li aria-current="page">{{ include.current }}</li>
   </ol>

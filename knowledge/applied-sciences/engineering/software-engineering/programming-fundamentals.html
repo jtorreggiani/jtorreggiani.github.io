@@ -1,0 +1,251 @@
+---
+layout: topic
+discipline: applied-sciences/engineering
+subdiscipline: software-engineering
+topic: programming-fundamentals
+title: Programming Fundamentals
+description: "Notes on Programming Fundamentals in Joe Torreggiani's knowledge base: Control flow, functions, and decomposition in practice."
+---
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Programming is giving a machine instructions precise enough that it needs no
+  judgment to follow them. One idea carries the subject: a program is built
+  from small pieces whose behaviour you can state exactly, so that the whole
+  can be understood one piece at a time. Everything below &mdash; control
+  flow, functions, naming, debugging &mdash; is a technique for keeping each
+  piece small enough to state, and for noticing when you no longer can. The
+  habit worth more than any language feature is being able to say, before
+  running the code, what it should do.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">State and assignment</h3>
+    <p class="concept-claim">
+      A running program is a set of named values &mdash; its state &mdash; and
+      a variable is a name for one of them; assignment replaces the value a
+      name refers to, which is why order of execution matters at all.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a program's state at a moment?</dt><dd>the values of all its variables</dd></div>
+      <div class="item"><dt>What does assignment do to a variable?</dt><dd>replaces its current value</dd></div>
+      <div class="item"><dt>After <var>x = 3</var> then <var>x = x + 1</var>, what is <var>x</var>?</dt><dd>4</dd></div>
+      <div class="item"><dt>Why does swapping two assignments change a program?</dt><dd>the second reads state the first wrote</dd></div>
+      <div class="item"><dt>What does it mean for a value to be immutable?</dt><dd>it cannot be changed after creation</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Control flow</h3>
+    <p class="concept-claim">
+      Three shapes compose every program: sequence (do this, then that),
+      selection (do one branch or the other), and iteration (do it again while
+      a condition holds).
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What decides which branch of a selection runs?</dt><dd>a condition evaluated at that moment</dd></div>
+      <div class="item"><dt>When does a <var>while</var> loop stop?</dt><dd>when its condition becomes false</dd></div>
+      <div class="item"><dt>What causes an infinite loop?</dt><dd>the body never falsifies the condition</dd></div>
+      <div class="item"><dt>How many times does a loop over indices 0 to <var>n</var>-1 run?</dt><dd><var>n</var> times</dd></div>
+      <div class="item"><dt>What is an off-by-one error?</dt><dd>a loop bound wrong by exactly one step</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Functions</h3>
+    <p class="concept-claim">
+      A function packages a computation behind a name, taking inputs as
+      parameters and handing back a return value; the caller needs the name
+      and the contract, not the body.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a caller need to know about a function?</dt><dd>its name, parameters, and what it returns</dd></div>
+      <div class="item"><dt>What is a parameter?</dt><dd>a named input a function receives</dd></div>
+      <div class="item"><dt>What is a side effect?</dt><dd>any change beyond the return value</dd></div>
+      <div class="item"><dt>Why are side-effect-free functions easier to test?</dt><dd>same inputs always give same output</dd></div>
+      <div class="item"><dt>What is the scope of a local variable?</dt><dd>the function that declares it</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Decomposition</h3>
+    <p class="concept-claim">
+      Decomposition is splitting a problem into functions so that each does
+      one nameable thing; a function you cannot name in a short phrase is
+      doing more than one.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What signals a function is doing too much?</dt><dd>it has no short honest name</dd></div>
+      <div class="item"><dt>What does decomposition buy the reader?</dt><dd>understanding one piece at a time</dd></div>
+      <div class="item"><dt>What is the cost of a function used only once?</dt><dd>a name and a jump for the reader</dd></div>
+      <div class="item"><dt>When should repeated code become a function?</dt><dd>when the copies must change together</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Naming and readability</h3>
+    <p class="concept-claim">
+      Code is read far more often than it is written, so a name is an
+      investment: it should say what the thing is for, not how it is stored.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Who is the main audience of source code?</dt><dd>the next reader, not the machine</dd></div>
+      <div class="item"><dt>What should a variable name describe?</dt><dd>its purpose, not its type</dd></div>
+      <div class="item"><dt>Which is the better name for a count of retries: <var>n</var> or <var>retries</var>?</dt><dd><var>retries</var></dd></div>
+      <div class="item"><dt>What should a comment explain that code cannot?</dt><dd>why, not what</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Errors and failure paths</h3>
+    <p class="concept-claim">
+      Every operation that touches the outside world can fail, and the failure
+      path is part of the program: handling means deciding, at each level,
+      whether to recover, report, or stop.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Which operations must be assumed able to fail?</dt><dd>any that touch files, networks, or input</dd></div>
+      <div class="item"><dt>What does an exception do when not caught?</dt><dd>propagates up until something handles it</dd></div>
+      <div class="item"><dt>What is wrong with silently ignoring an error?</dt><dd>the failure resurfaces later, far from its cause</dd></div>
+      <div class="item"><dt>Where should an error be handled?</dt><dd>at the level that can actually decide what to do</dd></div>
+      <div class="item"><dt>What should an error message carry?</dt><dd>what failed, with the values involved</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Invariants and reasoning</h3>
+    <p class="concept-claim">
+      An invariant is a statement about state that holds at a chosen point
+      every time execution passes it; a loop invariant held before and after
+      each pass is how you argue a loop is correct without running it.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a loop invariant?</dt><dd>a claim true before and after every iteration</dd></div>
+      <div class="item"><dt>What do the invariant and the exit condition together give?</dt><dd>what is true when the loop ends</dd></div>
+      <div class="item"><dt>What is a precondition?</dt><dd>what must hold before a function runs</dd></div>
+      <div class="item"><dt>What does an assertion do?</dt><dd>stops the program when a claimed invariant fails</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Debugging discipline</h3>
+    <p class="concept-claim">
+      Debugging is hypothesis testing against a running program: reproduce the
+      failure, guess a cause, make the one observation that would refute it,
+      and shrink the failing case until the bug has nowhere to hide.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the first step of any debugging session?</dt><dd>reproduce the failure reliably</dd></div>
+      <div class="item"><dt>Why shrink a failing input?</dt><dd>less code runs, so fewer places to look</dd></div>
+      <div class="item"><dt>What should a debugging observation be designed to do?</dt><dd>refute one specific hypothesis</dd></div>
+      <div class="item"><dt>What does it mean when a bug vanishes under observation?</dt><dd>the observation changed timing or state</dd></div>
+      <div class="item"><dt>What is the last step after fixing a bug?</dt><dd>add a test that would have caught it</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      Trace this by hand: <var>total = 0</var>; for each <var>i</var> from 1 to 4,
+      <var>total = total + i &times; i</var>. What is <var>total</var> at the end?
+    </p>
+    <p class="problem-drills">Drills: tracking state through iteration without running the code.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Start: <var>total</var> = 0.</li>
+        <li><var>i</var> = 1: <var>total</var> = 0 + 1 = 1.</li>
+        <li><var>i</var> = 2: <var>total</var> = 1 + 4 = 5.</li>
+        <li><var>i</var> = 3: <var>total</var> = 5 + 9 = 14.</li>
+        <li><var>i</var> = 4: <var>total</var> = 14 + 16 = 30.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      State the loop invariant for summing an array: after processing the
+      first <var>k</var> elements, what must be true of <var>sum</var>?
+    </p>
+    <p class="problem-drills">Drills: using an invariant to argue a loop correct.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Invariant: <var>sum</var> equals the total of elements 0 through <var>k</var>-1.</li>
+        <li>Before the loop, <var>k</var> = 0 and <var>sum</var> = 0: the total of no elements. Holds.</li>
+        <li>Each pass adds element <var>k</var> and increments <var>k</var>, restoring the claim.</li>
+        <li>The loop exits when <var>k</var> = <var>n</var>; the invariant then says <var>sum</var> is the total of all <var>n</var> elements.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A loop meant to process elements 1 through 10 runs with the condition
+      <var>i &lt; 10</var> starting at <var>i = 1</var>. Diagnose it.
+    </p>
+    <p class="problem-drills">Drills: catching off-by-one errors at the boundary, not in the middle.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Check the first pass: <var>i</var> = 1, condition true, element 1 processed. Fine.</li>
+        <li>Check the last pass: the loop runs while <var>i &lt; 10</var>, so the final pass has <var>i</var> = 9.</li>
+        <li>Element 10 is never processed &mdash; the loop runs 9 times, not 10.</li>
+        <li>Fix: <var>i &lt;= 10</var>, then re-check both boundaries.</li>
+        <li>Rule drilled: test a loop at its first and last iteration, never a middle one.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A function <var>average(scores)</var> crashes on an empty list. Decide where
+      the error belongs: in the function, or in the caller.
+    </p>
+    <p class="problem-drills">Drills: placing error handling at the level that can decide.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The crash is a divide by zero: <var>sum/count</var> with <var>count</var> = 0.</li>
+        <li>The function cannot know what an empty list means &mdash; missing data? a bug upstream?</li>
+        <li>So it cannot pick a correct answer; returning 0 would silently fabricate a score.</li>
+        <li>Right move: the function rejects the empty list explicitly, as a stated precondition.</li>
+        <li>The caller, which knows where the list came from, decides whether that is a bug or a case to skip.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A program gives wrong output on a 2,000-line input file. Plan the
+      debugging session before touching the code.
+    </p>
+    <p class="problem-drills">Drills: shrinking the failing case and testing one hypothesis at a time.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Reproduce: run it twice on the same file and confirm the same wrong output.</li>
+        <li>Shrink: delete half the file; if it still fails, keep halving. If not, the trigger is in the removed half.</li>
+        <li>Repeat until a handful of lines still reproduce the failure.</li>
+        <li>Now form a hypothesis about those lines &mdash; say, a quote character breaks parsing.</li>
+        <li>Make one observation that could refute it: feed just that character in a minimal line.</li>
+        <li>Fix, re-run the original 2,000-line file, and keep the minimal case as a test.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Brian Kernighan and Rob Pike, <cite>The Practice of Programming</cite> &mdash; style, debugging, and design taught through working code.</li>
+  <li>Harold Abelson and Gerald Jay Sussman, <cite>Structure and Interpretation of Computer Programs</cite> &mdash; functions and abstraction as the substance of programming.</li>
+  <li>Steve McConnell, <cite>Code Complete</cite> &mdash; the encyclopedia of construction-level craft, naming included.</li>
+</ul>

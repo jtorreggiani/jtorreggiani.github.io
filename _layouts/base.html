@@ -59,9 +59,14 @@
 
     {% include nav.html %}
 
-    <main id="main-content" tabindex="-1">
+    <main id="main-content" class="site-main{% if page.discipline or page.url == "/knowledge/" %} knowledge-main{% endif %}" tabindex="-1">
       {{ content }}
     </main>
+
+    {% if page.discipline %}
+      {% include knowledge_review.html %}
+      <script src="{{ site.baseurl }}/js/knowledge-review.js" defer></script>
+    {% endif %}
 
     {% include footer.html %}
 

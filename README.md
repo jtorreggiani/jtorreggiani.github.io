@@ -1,3 +1,48 @@
 # Personal Website
 
 Based on Chuck Groom's [one-page bio repo](https://github.com/chuckgroom/onepage-bio). 
+
+All knowledge disciplines have a browser-local review mode at discipline, subdiscipline,
+and topic levels. Each card has a question or single-gap cloze title and concise
+answer text. Answers are hidden until revealed, including on revisits. Queues
+follow the page's reading order: terminology, authored recall items, and individual
+worked steps with the problem and preceding step as cues. Explanatory paragraphs
+stay on the reading page; they are not automatically converted into memory tests.
+Sources, dates, and page context stay in Details. Reveal and skip do not record a
+review; “Reviewed” does.
+
+Write recall items as one essential fact or relationship per question. Include
+conditions in the prompt, use a short answer, split list-recall and multi-part
+questions, and use `[…]` for a single missing concept. Preserve mathematical
+markup. Concept headings are not shown beside prompts because they can reveal the
+answer. New overview facts belong in `core` in `_data/knowledge.yml`; topic items
+belong in the page's `item-list`. A worked step should test one inference, not a
+whole derivation. Editing a card's content starts its review history afresh; older
+unchanged recall cards keep their history.
+
+`js/knowledge-review.js` extracts cards from the rendered semantic HTML. Review
+records use a versioned, page-specific localStorage key and content-based card IDs
+so reordering preserves history and changing an answer creates an unreviewed item.
+Records contain a review count and last-reviewed timestamp. Clearing browser data
+removes them; there is no sync or spaced-repetition scheduler yet. If storage fails,
+review continues for the current visit.
+
+Build with `bundle exec jekyll build` and validate the taxonomy with
+`ruby script/knowledge.rb --check`. Interaction checks use jsdom 26:
+`NODE_PATH=/path/to/node_modules node script/knowledge-review.test.cjs`.
+These check every discipline, subdiscipline, and topic page; native dialog layout and keyboard focus
+should also be checked in a browser.
+
+All pages share `site-main` on the base layout's `main` element. Section containers
+use the same maximum width and responsive `--content-gutter`; navigation and footer
+use the same gutters. Header and section backgrounds span the full viewport.
+`container--narrow` limits its children's reading length without shifting the
+container's left edge. Home, Work, Resume, posts, and knowledge pages share this
+alignment; headings, prose, and calls to action start on the same content boundary.
+The separate full-screen review dialog retains its centered focus layout.
+
+Review launch buttons occupy the right column of the knowledge page header and
+stack below the introduction on small screens. Header overviews contain no review
+counts or storage messages. Review controls remain visible and share the card's
+reading column; totals, timestamps, keyboard help, and sources live in a collapsible
+right panel (below the card on mobile). The knowledge index is navigation only.

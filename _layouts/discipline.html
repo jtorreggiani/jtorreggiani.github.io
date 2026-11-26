@@ -2,10 +2,11 @@
 layout: base
 ---
 {%- comment -%}
-  A top-level discipline. The stub supplies only `discipline:` (a slug);
+  A discipline or nested group. The stub supplies `discipline:` (a full path);
   everything rendered here comes from _data/knowledge.yml.
 {%- endcomment -%}
-{% assign discipline = site.data.knowledge | where: "slug", page.discipline | first %}
+{% include knowledge_resolve.html ref=page.discipline %}
+{% assign discipline = knowledge_node %}
 
 <header class="page-header page-header--ref">
   <div class="container">
@@ -43,16 +44,24 @@ layout: base
       <li>
         <article class="discipline-card">
           <h3 class="discipline-card-title">
-            <a href="{{ site.baseurl }}/knowledge/{{ discipline.slug }}/{{ sub.slug }}/">{{ sub.title }}</a>
+            <a href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ sub.slug }}/">{{ sub.title }}</a>
           </h3>
           <p class="discipline-card-summary">{{ sub.summary }}</p>
+          {% if sub.subdisciplines %}
+          <ul class="discipline-card-topics" role="list">
+            {% for branch in sub.subdisciplines %}
+            <li><a href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ sub.slug }}/{{ branch.slug }}/">{{ branch.title }}</a></li>
+            {% endfor %}
+          </ul>
+          {% else %}
           <ol class="discipline-card-topics" role="list">
             {% for topic in sub.topics %}
             <li>
-              <a href="{{ site.baseurl }}/knowledge/{{ discipline.slug }}/{{ sub.slug }}/{{ topic.slug }}/">{{ topic.title }}</a>
+              <a href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ sub.slug }}/{{ topic.slug }}/">{{ topic.title }}</a>
             </li>
             {% endfor %}
           </ol>
+          {% endif %}
         </article>
       </li>
       {% endfor %}
