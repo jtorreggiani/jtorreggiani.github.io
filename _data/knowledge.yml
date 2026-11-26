@@ -1,0 +1,981 @@
+# Single source of truth for the knowledge base taxonomy.
+#
+# Three levels: discipline > subdiscipline > topic. Every page under
+# /knowledge/ renders its title, summary, and links from this file.
+#
+# ORDER IS MEANINGFUL. Topics are listed in the order they should be learned --
+# each one assumes the ones above it in the same subdiscipline, so the implicit
+# prerequisite of any topic is simply the topic before it.
+#
+# `requires` lists prerequisites that live OUTSIDE the current subdiscipline.
+# This is how the tree copes with the fact that knowledge overlaps but a file
+# tree cannot: each topic is filed in exactly ONE canonical place, and anything
+# elsewhere that depends on it points at it by "discipline/subdiscipline/topic"
+# reference. The reverse direction ("relied on by") is computed from these
+# references at build time, so a cross-cutting topic such as atomic theory
+# shows every discipline that leans on it without being duplicated.
+#
+# Adding a topic means adding it HERE and creating the matching stub file at
+# knowledge/<discipline>/<subdiscipline>/<topic>.html -- GitHub Pages permits
+# no page-generator plugin, so a file must exist for a URL to exist.
+
+- slug: formal-sciences
+  title: "Formal Sciences"
+  summary: "The study of formal systems: what follows from what, and what can be computed."
+  subdisciplines:
+    - slug: mathematics
+      title: "Mathematics"
+      summary: "Structure, quantity, and proof — the algebra, analysis, and discrete mathematics the rest of this depends on."
+      topics:
+        - slug: arithmetic-and-number
+          title: "Arithmetic &amp; Number"
+          summary: "Number systems, operations, and place value."
+        - slug: algebra
+          title: "Algebra"
+          summary: "Variables, equations, and functions as objects in their own right."
+        - slug: geometry-and-trigonometry
+          title: "Geometry &amp; Trigonometry"
+          summary: "Shape, measure, angle, and the unit circle."
+        - slug: calculus
+          title: "Calculus"
+          summary: "Limits, derivatives, integrals — the mathematics of continuous change."
+        - slug: linear-algebra
+          title: "Linear Algebra"
+          summary: "Vectors, matrices, and linear transformations."
+        - slug: discrete-mathematics
+          title: "Discrete Mathematics"
+          summary: "Sets, combinatorics, recursion, and graphs."
+          requires:
+            - formal-sciences/logic/propositional-logic
+
+    - slug: logic
+      title: "Logic"
+      summary: "Formal reasoning and its mechanization: propositional and predicate logic, proof theory, and logic programming."
+      topics:
+        - slug: informal-reasoning-and-fallacies
+          title: "Informal Reasoning &amp; Fallacies"
+          summary: "Argument structure and the common ways it fails, before any notation."
+        - slug: propositional-logic
+          title: "Propositional Logic"
+          summary: "Connectives, truth tables, and validity."
+        - slug: predicate-logic
+          title: "Predicate Logic"
+          summary: "Quantifiers, relations, and first-order models."
+        - slug: proof-theory-and-formal-systems
+          title: "Proof Theory &amp; Formal Systems"
+          summary: "Axioms, inference rules, soundness, and completeness."
+        - slug: incompleteness-and-computability
+          title: "Incompleteness &amp; Computability"
+          summary: "Gödel, the halting problem, and the hard limits of formal systems."
+          requires:
+            - formal-sciences/mathematics/discrete-mathematics
+        - slug: logic-programming
+          title: "Logic Programming"
+          summary: "Resolution, unification, and computing by declaring relations."
+          requires:
+            - formal-sciences/computer-science/programming-languages-and-type-theory
+
+    - slug: computer-science
+      title: "Computer Science"
+      summary: "Computation itself — algorithms, complexity, type theory, and languages."
+      topics:
+        - slug: computation-and-abstraction
+          title: "Computation &amp; Abstraction"
+          summary: "What a computation is, and why abstraction is the field's core move."
+          requires:
+            - formal-sciences/logic/propositional-logic
+        - slug: data-structures
+          title: "Data Structures"
+          summary: "How representation choices determine what is cheap and what is expensive."
+          requires:
+            - formal-sciences/mathematics/discrete-mathematics
+        - slug: algorithms-and-analysis
+          title: "Algorithms &amp; Analysis"
+          summary: "Classic algorithms and asymptotic reasoning about cost."
+        - slug: computability-and-complexity
+          title: "Computability &amp; Complexity"
+          summary: "Decidability, reductions, and the complexity classes."
+          requires:
+            - formal-sciences/logic/incompleteness-and-computability
+        - slug: programming-languages-and-type-theory
+          title: "Programming Languages &amp; Type Theory"
+          summary: "Semantics, type systems, and what a type actually guarantees."
+          requires:
+            - formal-sciences/logic/predicate-logic
+        - slug: computer-architecture
+          title: "Computer Architecture"
+          summary: "Logic gates up to memory hierarchies and instruction sets."
+          requires:
+            - natural-sciences/physics/electricity-and-magnetism
+
+    - slug: statistics-and-probability
+      title: "Statistics &amp; Probability"
+      summary: "Reasoning under uncertainty: distributions, inference, and experiment design."
+      topics:
+        - slug: descriptive-statistics
+          title: "Descriptive Statistics"
+          summary: "Summarizing data honestly: center, spread, and shape."
+        - slug: probability-theory
+          title: "Probability Theory"
+          summary: "Sample spaces, conditioning, and Bayes' rule."
+          requires:
+            - formal-sciences/mathematics/discrete-mathematics
+        - slug: distributions-and-random-variables
+          title: "Distributions &amp; Random Variables"
+          summary: "The standard distributions and when each is the right model."
+          requires:
+            - formal-sciences/mathematics/calculus
+        - slug: statistical-inference
+          title: "Statistical Inference"
+          summary: "Estimation, confidence, hypothesis testing, and their misreadings."
+        - slug: regression-and-modeling
+          title: "Regression &amp; Modeling"
+          summary: "Fitting models to data and interpreting coefficients."
+          requires:
+            - formal-sciences/mathematics/linear-algebra
+        - slug: experiment-design-and-causal-inference
+          title: "Experiment Design &amp; Causal Inference"
+          summary: "Randomization, confounding, and what earns a causal claim."
+
+    - slug: systems-and-information-theory
+      title: "Systems &amp; Information Theory"
+      summary: "Feedback, constraint, entropy, and the limits of what a channel can carry."
+      topics:
+        - slug: systems-thinking-fundamentals
+          title: "Systems Thinking Fundamentals"
+          summary: "Stocks, flows, boundaries, and seeing structure rather than events."
+        - slug: feedback-and-control
+          title: "Feedback &amp; Control"
+          summary: "Balancing and reinforcing loops, delay, and stability."
+        - slug: information-and-entropy
+          title: "Information &amp; Entropy"
+          summary: "Shannon information, channel capacity, and compression limits."
+          requires:
+            - formal-sciences/statistics-and-probability/probability-theory
+        - slug: complexity-and-emergence
+          title: "Complexity &amp; Emergence"
+          summary: "Nonlinearity, attractors, and behavior no component explains."
+        - slug: networks-and-cybernetics
+          title: "Networks &amp; Cybernetics"
+          summary: "Graph structure, contagion, and governance of adaptive systems."
+          requires:
+            - formal-sciences/mathematics/discrete-mathematics
+
+
+- slug: natural-sciences
+  title: "Natural Sciences"
+  summary: "The physical world and the laws that describe it, from particles to ecosystems."
+  subdisciplines:
+    - slug: physics
+      title: "Physics"
+      summary: "Matter, energy, and motion — classical mechanics through quantum theory and relativity."
+      topics:
+        - slug: measurement-and-units
+          title: "Measurement &amp; Units"
+          summary: "Dimensional analysis, significant figures, and error."
+        - slug: classical-mechanics
+          title: "Classical Mechanics"
+          summary: "Newton's laws, momentum, and conservation."
+          requires:
+            - formal-sciences/mathematics/calculus
+        - slug: energy-and-thermodynamics
+          title: "Energy &amp; Thermodynamics"
+          summary: "Heat, work, entropy, and the four laws."
+        - slug: waves-and-optics
+          title: "Waves &amp; Optics"
+          summary: "Oscillation, interference, and the behavior of light."
+        - slug: electricity-and-magnetism
+          title: "Electricity &amp; Magnetism"
+          summary: "Fields, circuits, and Maxwell's unification."
+          requires:
+            - formal-sciences/mathematics/linear-algebra
+        - slug: relativity
+          title: "Relativity"
+          summary: "Special and general relativity, and what they do to space and time."
+        - slug: quantum-mechanics
+          title: "Quantum Mechanics"
+          summary: "States, superposition, and measurement."
+          requires:
+            - formal-sciences/mathematics/linear-algebra
+            - natural-sciences/chemistry/atomic-theory
+
+    - slug: chemistry
+      title: "Chemistry"
+      summary: "Composition and reaction, and the bridge from physics up to biology."
+      topics:
+        - slug: atomic-theory
+          title: "Atomic Theory"
+          summary: "Atomic structure and the evidence for it — the load-bearing idea shared by physics, chemistry, biology, and the earth sciences."
+          requires:
+            - natural-sciences/physics/energy-and-thermodynamics
+        - slug: the-periodic-table
+          title: "The Periodic Table"
+          summary: "Periodicity as a consequence of electron structure."
+        - slug: chemical-bonding
+          title: "Chemical Bonding"
+          summary: "Ionic, covalent, and metallic bonding; molecular geometry."
+          requires:
+            - natural-sciences/physics/quantum-mechanics
+        - slug: reactions-and-stoichiometry
+          title: "Reactions &amp; Stoichiometry"
+          summary: "Reaction types and quantitative bookkeeping."
+        - slug: thermochemistry-and-kinetics
+          title: "Thermochemistry &amp; Kinetics"
+          summary: "Energy change, equilibrium, and reaction rate."
+          requires:
+            - natural-sciences/physics/energy-and-thermodynamics
+        - slug: organic-chemistry
+          title: "Organic Chemistry"
+          summary: "Carbon frameworks, functional groups, and mechanisms."
+
+    - slug: biology
+      title: "Biology"
+      summary: "Living systems across scales: molecules, cells, organisms, and ecosystems."
+      topics:
+        - slug: cells-and-life
+          title: "Cells &amp; Life"
+          summary: "What distinguishes living systems, and cell structure."
+          requires:
+            - natural-sciences/chemistry/atomic-theory
+            - natural-sciences/chemistry/chemical-bonding
+        - slug: biochemistry-and-metabolism
+          title: "Biochemistry &amp; Metabolism"
+          summary: "Proteins, enzymes, and energy capture."
+          requires:
+            - natural-sciences/chemistry/organic-chemistry
+        - slug: genetics-and-molecular-biology
+          title: "Genetics &amp; Molecular Biology"
+          summary: "Inheritance, DNA, transcription, and expression."
+        - slug: evolution
+          title: "Evolution"
+          summary: "Selection, drift, speciation — biology's organizing theory."
+        - slug: physiology-and-organ-systems
+          title: "Physiology &amp; Organ Systems"
+          summary: "Homeostasis and integrated organ function."
+          requires:
+            - formal-sciences/systems-and-information-theory/feedback-and-control
+        - slug: ecology-and-ecosystems
+          title: "Ecology &amp; Ecosystems"
+          summary: "Populations, communities, and energy flow through ecosystems."
+
+    - slug: earth-and-environmental-science
+      title: "Earth &amp; Environmental Science"
+      summary: "Climate, geology, and hydrology — the planetary systems sustainability work rests on."
+      topics:
+        - slug: geology-and-the-rock-cycle
+          title: "Geology &amp; the Rock Cycle"
+          summary: "Minerals, plate tectonics, and deep time."
+          requires:
+            - natural-sciences/chemistry/atomic-theory
+        - slug: atmosphere-and-oceans
+          title: "Atmosphere &amp; Oceans"
+          summary: "Circulation, heat transport, and weather."
+          requires:
+            - natural-sciences/physics/energy-and-thermodynamics
+        - slug: hydrology-and-biogeochemical-cycles
+          title: "Hydrology &amp; Biogeochemical Cycles"
+          summary: "Water, carbon, and nitrogen moving through the earth system."
+          requires:
+            - natural-sciences/biology/ecology-and-ecosystems
+        - slug: climate-systems-and-change
+          title: "Climate Systems &amp; Change"
+          summary: "Forcing, feedback, and the attribution of change."
+          requires:
+            - formal-sciences/systems-and-information-theory/feedback-and-control
+        - slug: resources-and-land-use
+          title: "Resources &amp; Land Use"
+          summary: "Extraction, land cover, and environmental assessment."
+
+    - slug: astronomy-and-space-science
+      title: "Astronomy &amp; Space Science"
+      summary: "Cosmology, planetary science, and spaceflight."
+      topics:
+        - slug: observational-astronomy
+          title: "Observational Astronomy"
+          summary: "Telescopes, spectra, and the distance ladder."
+          requires:
+            - natural-sciences/physics/waves-and-optics
+        - slug: celestial-mechanics
+          title: "Celestial Mechanics"
+          summary: "Orbits, Kepler's laws, and n-body dynamics."
+          requires:
+            - natural-sciences/physics/classical-mechanics
+        - slug: stellar-astrophysics
+          title: "Stellar Astrophysics"
+          summary: "Stellar structure, fusion, and end states."
+          requires:
+            - natural-sciences/physics/quantum-mechanics
+        - slug: planetary-science
+          title: "Planetary Science"
+          summary: "Formation, atmospheres, and comparative planetology."
+        - slug: cosmology
+          title: "Cosmology"
+          summary: "Expansion, the microwave background, and large-scale structure."
+          requires:
+            - natural-sciences/physics/relativity
+        - slug: spaceflight
+          title: "Spaceflight"
+          summary: "Rocketry, mission design, and operating hardware off-planet."
+          requires:
+            - applied-sciences/engineering-disciplines/thermodynamics-and-fluids
+
+
+- slug: social-sciences
+  title: "Social Sciences"
+  summary: "How people behave, individually and in the systems they build together."
+  subdisciplines:
+    - slug: economics
+      title: "Economics"
+      summary: "Incentives, production, and allocation — micro, macro, and the behavioral corrections to both."
+      topics:
+        - slug: scarcity-and-incentives
+          title: "Scarcity &amp; Incentives"
+          summary: "Tradeoffs, opportunity cost, and marginal thinking."
+        - slug: microeconomics
+          title: "Microeconomics"
+          summary: "Supply, demand, firms, and market structure."
+        - slug: macroeconomics
+          title: "Macroeconomics"
+          summary: "Output, employment, inflation, and growth."
+        - slug: money-banking-and-finance
+          title: "Money, Banking &amp; Finance"
+          summary: "Credit creation, interest rates, and asset pricing."
+        - slug: behavioral-economics
+          title: "Behavioral Economics"
+          summary: "Where the rational-actor model breaks, and what replaces it."
+          requires:
+            - social-sciences/psychology/judgment-and-decision-making
+        - slug: institutional-and-development-economics
+          title: "Institutional &amp; Development Economics"
+          summary: "Why institutions explain more of growth than inputs do."
+          requires:
+            - social-sciences/political-science/institutions-and-the-state
+        - slug: econometrics
+          title: "Econometrics"
+          summary: "Identification and estimation with observational economic data."
+          requires:
+            - formal-sciences/statistics-and-probability/regression-and-modeling
+
+    - slug: psychology
+      title: "Psychology"
+      summary: "Cognition, perception, development, and mental health."
+      topics:
+        - slug: research-methods-in-psychology
+          title: "Research Methods in Psychology"
+          summary: "Measurement, validity, and the replication crisis."
+          requires:
+            - formal-sciences/statistics-and-probability/experiment-design-and-causal-inference
+        - slug: biological-basis-of-behavior
+          title: "Biological Basis of Behavior"
+          summary: "Neurons, neurotransmitters, and brain organization."
+          requires:
+            - natural-sciences/biology/physiology-and-organ-systems
+        - slug: perception-and-attention
+          title: "Perception &amp; Attention"
+          summary: "How sensory input becomes experience, and what attention costs."
+        - slug: learning-and-memory
+          title: "Learning &amp; Memory"
+          summary: "Conditioning, encoding, retrieval, and forgetting."
+        - slug: judgment-and-decision-making
+          title: "Judgment &amp; Decision Making"
+          summary: "Heuristics, biases, and reasoning under uncertainty."
+        - slug: developmental-psychology
+          title: "Developmental Psychology"
+          summary: "Cognitive and social development across the lifespan."
+        - slug: clinical-psychology-and-mental-health
+          title: "Clinical Psychology &amp; Mental Health"
+          summary: "Diagnosis, therapy, and the evidence base."
+
+    - slug: sociology
+      title: "Sociology"
+      summary: "Institutions, inequality, and the structure of collective life."
+      topics:
+        - slug: social-theory-foundations
+          title: "Social Theory Foundations"
+          summary: "Durkheim, Weber, Marx, and the questions they set."
+        - slug: socialization-and-identity
+          title: "Socialization &amp; Identity"
+          summary: "How people acquire roles, norms, and group membership."
+          requires:
+            - social-sciences/psychology/developmental-psychology
+        - slug: institutions-and-social-structure
+          title: "Institutions &amp; Social Structure"
+          summary: "Family, religion, work, and education as structures."
+        - slug: stratification-and-inequality
+          title: "Stratification &amp; Inequality"
+          summary: "Class, race, and gender as systems of distribution."
+        - slug: networks-and-collective-behavior
+          title: "Networks &amp; Collective Behavior"
+          summary: "Diffusion, movements, and crowd dynamics."
+          requires:
+            - formal-sciences/systems-and-information-theory/networks-and-cybernetics
+        - slug: research-methods-in-sociology
+          title: "Research Methods in Sociology"
+          summary: "Ethnography, survey design, and mixed methods."
+
+    - slug: political-science
+      title: "Political Science"
+      summary: "Power, governance, and the design of political institutions."
+      topics:
+        - slug: political-theory
+          title: "Political Theory"
+          summary: "Authority, legitimacy, liberty, and justice."
+        - slug: institutions-and-the-state
+          title: "Institutions &amp; the State"
+          summary: "Constitutions, separation of powers, and bureaucracy."
+        - slug: comparative-politics
+          title: "Comparative Politics"
+          summary: "Regime types, democratization, and electoral systems."
+        - slug: political-behavior-and-public-opinion
+          title: "Political Behavior &amp; Public Opinion"
+          summary: "Voting, partisanship, and persuasion."
+          requires:
+            - social-sciences/psychology/judgment-and-decision-making
+        - slug: international-relations
+          title: "International Relations"
+          summary: "Anarchy, cooperation, conflict, and global institutions."
+        - slug: political-economy
+          title: "Political Economy"
+          summary: "Where economic interest and political power intersect."
+          requires:
+            - social-sciences/economics/macroeconomics
+
+    - slug: anthropology-and-geography
+      title: "Anthropology &amp; Geography"
+      summary: "Culture and place: ethnography, material culture, and spatial analysis."
+      topics:
+        - slug: culture-and-ethnography
+          title: "Culture &amp; Ethnography"
+          summary: "The concept of culture, fieldwork, and reflexivity."
+        - slug: human-evolution-and-archaeology
+          title: "Human Evolution &amp; Archaeology"
+          summary: "Hominin history and reading the material record."
+          requires:
+            - natural-sciences/biology/evolution
+        - slug: linguistic-anthropology
+          title: "Linguistic Anthropology"
+          summary: "Language as social practice and marker of identity."
+          requires:
+            - humanities/linguistics-and-languages/language-and-society
+        - slug: physical-and-human-geography
+          title: "Physical &amp; Human Geography"
+          summary: "Landforms, settlement, migration, and place."
+          requires:
+            - natural-sciences/earth-and-environmental-science/resources-and-land-use
+        - slug: spatial-analysis-and-gis
+          title: "Spatial Analysis &amp; GIS"
+          summary: "Projections, spatial statistics, and mapping as argument."
+          requires:
+            - formal-sciences/statistics-and-probability/descriptive-statistics
+
+
+- slug: humanities
+  title: "Humanities"
+  summary: "The interpretive disciplines: meaning, language, history, and the record we leave."
+  subdisciplines:
+    - slug: philosophy
+      title: "Philosophy"
+      summary: "Epistemology, metaphysics, ethics, and the philosophy of mind and language."
+      topics:
+        - slug: what-philosophy-is
+          title: "What Philosophy Is"
+          summary: "The main branches, and what counts as progress in the field."
+        - slug: logic-and-argument
+          title: "Logic &amp; Argument"
+          summary: "Validity, soundness, and reconstructing an argument charitably."
+          requires:
+            - formal-sciences/logic/informal-reasoning-and-fallacies
+        - slug: epistemology
+          title: "Epistemology"
+          summary: "Knowledge, justification, and skepticism."
+        - slug: metaphysics
+          title: "Metaphysics"
+          summary: "Existence, identity, causation, and free will."
+        - slug: ethics
+          title: "Ethics"
+          summary: "Consequentialism, deontology, virtue ethics, and metaethics."
+        - slug: philosophy-of-mind-and-language
+          title: "Philosophy of Mind &amp; Language"
+          summary: "Consciousness, intentionality, reference, and meaning."
+          requires:
+            - formal-sciences/logic/predicate-logic
+        - slug: philosophy-of-science
+          title: "Philosophy of Science"
+          summary: "Explanation, demarcation, theory change, and realism."
+          requires:
+            - formal-sciences/statistics-and-probability/experiment-design-and-causal-inference
+        - slug: political-philosophy
+          title: "Political Philosophy"
+          summary: "The state, rights, distributive justice, and obligation."
+          requires:
+            - social-sciences/political-science/political-theory
+
+    - slug: history
+      title: "History"
+      summary: "How the past gets reconstructed, and the arguments about what it means."
+      topics:
+        - slug: historiography-and-method
+          title: "Historiography &amp; Method"
+          summary: "Sources, evidence, bias, and how histories get written."
+        - slug: ancient-world
+          title: "Ancient World"
+          summary: "Early states, classical antiquity, and their legacies."
+        - slug: medieval-and-early-modern
+          title: "Medieval &amp; Early Modern"
+          summary: "Post-classical states, exchange, empire, and reformation."
+        - slug: modern-era
+          title: "Modern Era"
+          summary: "Industrialization, revolution, world wars, and decolonization."
+        - slug: history-of-science-and-technology
+          title: "History of Science &amp; Technology"
+          summary: "How knowledge and tools actually developed, contingency included."
+          requires:
+            - humanities/philosophy/philosophy-of-science
+        - slug: economic-and-social-history
+          title: "Economic &amp; Social History"
+          summary: "Long-run growth, labor, and everyday life."
+          requires:
+            - social-sciences/economics/institutional-and-development-economics
+
+    - slug: linguistics-and-languages
+      title: "Linguistics &amp; Languages"
+      summary: "Language structure and acquisition, plus working notes on Italian, Spanish, and Mandarin."
+      topics:
+        - slug: phonetics-and-phonology
+          title: "Phonetics &amp; Phonology"
+          summary: "Speech sounds and the systems that organize them."
+        - slug: morphology-and-syntax
+          title: "Morphology &amp; Syntax"
+          summary: "Word formation and sentence structure."
+        - slug: semantics-and-pragmatics
+          title: "Semantics &amp; Pragmatics"
+          summary: "Meaning, reference, implicature, and context."
+          requires:
+            - humanities/philosophy/philosophy-of-mind-and-language
+        - slug: historical-linguistics
+          title: "Historical Linguistics"
+          summary: "Sound change, language families, and reconstruction."
+        - slug: language-acquisition
+          title: "Language Acquisition"
+          summary: "First and second language learning."
+          requires:
+            - social-sciences/psychology/developmental-psychology
+        - slug: language-and-society
+          title: "Language &amp; Society"
+          summary: "Dialect, register, prestige, and language policy."
+        - slug: computational-linguistics
+          title: "Computational Linguistics"
+          summary: "Parsing, corpora, and statistical models of language."
+          requires:
+            - applied-sciences/artificial-intelligence/language-models-and-nlp
+
+    - slug: literature
+      title: "Literature"
+      summary: "Close reading, narrative form, and criticism."
+      topics:
+        - slug: close-reading-and-form
+          title: "Close Reading &amp; Form"
+          summary: "Attending to the text itself: diction, image, structure."
+        - slug: narrative-and-poetics
+          title: "Narrative &amp; Poetics"
+          summary: "Plot, voice, genre, meter, and figuration."
+        - slug: literary-history-and-movements
+          title: "Literary History &amp; Movements"
+          summary: "Periods and movements as contexts for reading."
+          requires:
+            - humanities/history/historiography-and-method
+        - slug: critical-theory
+          title: "Critical Theory"
+          summary: "Structuralism onward: the major interpretive frameworks."
+          requires:
+            - humanities/philosophy/epistemology
+        - slug: world-literature-and-translation
+          title: "World Literature &amp; Translation"
+          summary: "Reading across languages, and what translation costs."
+          requires:
+            - humanities/linguistics-and-languages/semantics-and-pragmatics
+
+    - slug: arts-and-music
+      title: "Arts &amp; Music"
+      summary: "Visual art, music theory, and film."
+      topics:
+        - slug: visual-elements-and-composition
+          title: "Visual Elements &amp; Composition"
+          summary: "Line, value, color, and how a picture is organized."
+        - slug: art-history-and-movements
+          title: "Art History &amp; Movements"
+          summary: "Periods, materials, and patronage."
+          requires:
+            - humanities/history/historiography-and-method
+        - slug: music-fundamentals
+          title: "Music Fundamentals"
+          summary: "Pitch, rhythm, notation, and the physics of sound."
+          requires:
+            - natural-sciences/physics/waves-and-optics
+        - slug: harmony-and-form
+          title: "Harmony &amp; Form"
+          summary: "Scales, chord function, counterpoint, and musical structure."
+        - slug: film-and-moving-image
+          title: "Film &amp; Moving Image"
+          summary: "Shot, cut, sound, and film form."
+        - slug: aesthetics
+          title: "Aesthetics"
+          summary: "Beauty, taste, interpretation, and artistic value."
+          requires:
+            - humanities/philosophy/metaphysics
+
+
+- slug: applied-sciences
+  title: "Applied Sciences"
+  summary: "Knowledge put to work — engineering, software, and the technologies built on the sciences above."
+  subdisciplines:
+    - slug: software-engineering
+      title: "Software Engineering"
+      summary: "Architecture, testing, operations, and the craft of building systems that survive contact with users."
+      topics:
+        - slug: programming-fundamentals
+          title: "Programming Fundamentals"
+          summary: "Control flow, functions, and decomposition in practice."
+          requires:
+            - formal-sciences/computer-science/computation-and-abstraction
+        - slug: version-control-and-collaboration
+          title: "Version Control &amp; Collaboration"
+          summary: "Git, branching, review, and working in a team."
+        - slug: data-modeling-and-databases
+          title: "Data Modeling &amp; Databases"
+          summary: "Relational design, normalization, indexing, and transactions."
+          requires:
+            - formal-sciences/computer-science/data-structures
+        - slug: software-design-and-architecture
+          title: "Software Design &amp; Architecture"
+          summary: "Boundaries, coupling, and designing for change."
+          requires:
+            - formal-sciences/computer-science/programming-languages-and-type-theory
+        - slug: testing-and-quality
+          title: "Testing &amp; Quality"
+          summary: "Test design, coverage, and what tests actually buy you."
+        - slug: distributed-systems
+          title: "Distributed Systems"
+          summary: "Consistency, partition tolerance, consensus, and failure."
+          requires:
+            - formal-sciences/systems-and-information-theory/feedback-and-control
+        - slug: operations-and-observability
+          title: "Operations &amp; Observability"
+          summary: "Deployment, monitoring, incident response, and on-call."
+        - slug: security
+          title: "Security"
+          summary: "Threat modeling, cryptographic primitives, and common classes of flaw."
+          requires:
+            - formal-sciences/mathematics/discrete-mathematics
+
+    - slug: artificial-intelligence
+      title: "Artificial Intelligence &amp; Machine Learning"
+      summary: "Machine learning, symbolic reasoning, agents, and AI-assisted development."
+      topics:
+        - slug: what-ai-is
+          title: "What AI Is"
+          summary: "The framing questions, and why they are partly philosophical."
+          requires:
+            - humanities/philosophy/philosophy-of-mind-and-language
+        - slug: search-and-symbolic-reasoning
+          title: "Search &amp; Symbolic Reasoning"
+          summary: "State-space search, planning, and knowledge representation."
+          requires:
+            - formal-sciences/logic/logic-programming
+        - slug: machine-learning-foundations
+          title: "Machine Learning Foundations"
+          summary: "Supervised and unsupervised learning, loss, and generalization."
+          requires:
+            - formal-sciences/statistics-and-probability/regression-and-modeling
+        - slug: neural-networks-and-deep-learning
+          title: "Neural Networks &amp; Deep Learning"
+          summary: "Backpropagation, architectures, and training dynamics."
+          requires:
+            - formal-sciences/mathematics/linear-algebra
+        - slug: language-models-and-nlp
+          title: "Language Models &amp; NLP"
+          summary: "Tokenization, transformers, and what a language model is doing."
+        - slug: agents-and-tool-use
+          title: "Agents &amp; Tool Use"
+          summary: "Harnesses, tool calling, and AI-assisted development in practice."
+          requires:
+            - applied-sciences/software-engineering/software-design-and-architecture
+        - slug: evaluation-and-alignment
+          title: "Evaluation &amp; Alignment"
+          summary: "Benchmarks, failure modes, safety, and the normative questions."
+          requires:
+            - humanities/philosophy/ethics
+
+    - slug: engineering-disciplines
+      title: "Engineering Disciplines"
+      summary: "Mechanical, electrical, civil, and chemical engineering fundamentals."
+      topics:
+        - slug: engineering-method-and-design
+          title: "Engineering Method &amp; Design"
+          summary: "Requirements, constraints, tolerance, and safety factors."
+          requires:
+            - natural-sciences/physics/measurement-and-units
+        - slug: mechanics-of-materials
+          title: "Mechanics of Materials"
+          summary: "Stress, strain, and material failure."
+          requires:
+            - natural-sciences/physics/classical-mechanics
+        - slug: thermodynamics-and-fluids
+          title: "Thermodynamics &amp; Fluids"
+          summary: "Cycles, heat transfer, and fluid flow."
+          requires:
+            - natural-sciences/physics/energy-and-thermodynamics
+        - slug: electrical-and-electronics
+          title: "Electrical &amp; Electronics"
+          summary: "Circuit analysis, signals, and semiconductor devices."
+          requires:
+            - natural-sciences/physics/electricity-and-magnetism
+        - slug: control-systems
+          title: "Control Systems"
+          summary: "Transfer functions, stability, and controller design."
+          requires:
+            - formal-sciences/systems-and-information-theory/feedback-and-control
+        - slug: civil-and-structural
+          title: "Civil &amp; Structural"
+          summary: "Structures, geotechnics, and infrastructure."
+        - slug: chemical-and-process
+          title: "Chemical &amp; Process"
+          summary: "Reactors, separations, and process design."
+          requires:
+            - natural-sciences/chemistry/thermochemistry-and-kinetics
+
+    - slug: medicine-and-health-sciences
+      title: "Medicine &amp; Health Sciences"
+      summary: "Physiology, epidemiology, and public health."
+      topics:
+        - slug: anatomy-and-physiology
+          title: "Anatomy &amp; Physiology"
+          summary: "Structure and function of the human body."
+          requires:
+            - natural-sciences/biology/physiology-and-organ-systems
+        - slug: biochemistry-and-pharmacology
+          title: "Biochemistry &amp; Pharmacology"
+          summary: "Drug action, metabolism, and dose-response."
+          requires:
+            - natural-sciences/chemistry/organic-chemistry
+        - slug: pathophysiology-and-disease
+          title: "Pathophysiology &amp; Disease"
+          summary: "Mechanisms of disease and the major disease categories."
+        - slug: epidemiology-and-biostatistics
+          title: "Epidemiology &amp; Biostatistics"
+          summary: "Study design, risk measures, and screening."
+          requires:
+            - formal-sciences/statistics-and-probability/statistical-inference
+        - slug: clinical-practice-and-evidence
+          title: "Clinical Practice &amp; Evidence"
+          summary: "Diagnosis, trials, guidelines, and clinical ethics."
+          requires:
+            - humanities/philosophy/ethics
+        - slug: public-health-and-health-systems
+          title: "Public Health &amp; Health Systems"
+          summary: "Population health, prevention, and how care gets financed."
+          requires:
+            - professional-disciplines/public-policy/policy-analysis
+
+    - slug: agriculture-and-food-systems
+      title: "Agriculture &amp; Food Systems"
+      summary: "Agronomy, soil science, and the supply chains that move food."
+      topics:
+        - slug: soil-science
+          title: "Soil Science"
+          summary: "Soil formation, structure, chemistry, and biology."
+          requires:
+            - natural-sciences/earth-and-environmental-science/geology-and-the-rock-cycle
+        - slug: plant-science-and-agronomy
+          title: "Plant Science &amp; Agronomy"
+          summary: "Crop physiology, breeding, and cropping systems."
+          requires:
+            - natural-sciences/biology/biochemistry-and-metabolism
+        - slug: water-and-nutrient-management
+          title: "Water &amp; Nutrient Management"
+          summary: "Irrigation, fertility, and nutrient loss."
+          requires:
+            - natural-sciences/earth-and-environmental-science/hydrology-and-biogeochemical-cycles
+        - slug: pests-and-integrated-management
+          title: "Pests &amp; Integrated Management"
+          summary: "Pests, pathogens, and ecological control strategies."
+          requires:
+            - natural-sciences/biology/ecology-and-ecosystems
+        - slug: agricultural-technology-and-data
+          title: "Agricultural Technology &amp; Data"
+          summary: "Sensing, precision agriculture, and farm data systems."
+          requires:
+            - applied-sciences/software-engineering/data-modeling-and-databases
+        - slug: food-systems-and-security
+          title: "Food Systems &amp; Security"
+          summary: "Supply chains, markets, waste, and access."
+          requires:
+            - social-sciences/economics/institutional-and-development-economics
+
+
+- slug: professional-disciplines
+  title: "Professional Disciplines"
+  summary: "The practices of organized work: running things, teaching, governing, and the rules all three operate under."
+  subdisciplines:
+    - slug: business-and-management
+      title: "Business &amp; Management"
+      summary: "Strategy, finance, operations, and organizational design."
+      topics:
+        - slug: accounting-and-financial-statements
+          title: "Accounting &amp; Financial Statements"
+          summary: "Double-entry bookkeeping and reading the three statements."
+        - slug: finance-and-capital
+          title: "Finance &amp; Capital"
+          summary: "Time value of money, valuation, and capital structure."
+          requires:
+            - social-sciences/economics/money-banking-and-finance
+        - slug: marketing-and-customers
+          title: "Marketing &amp; Customers"
+          summary: "Segmentation, positioning, pricing, and channels."
+        - slug: operations-and-supply-chain
+          title: "Operations &amp; Supply Chain"
+          summary: "Throughput, bottlenecks, inventory, and queues."
+          requires:
+            - formal-sciences/systems-and-information-theory/feedback-and-control
+        - slug: strategy
+          title: "Strategy"
+          summary: "Competitive advantage, moats, and choosing what not to do."
+          requires:
+            - social-sciences/economics/microeconomics
+        - slug: organizational-behavior
+          title: "Organizational Behavior"
+          summary: "Motivation, teams, culture, and organizational design."
+          requires:
+            - social-sciences/psychology/judgment-and-decision-making
+        - slug: leadership-and-people-management
+          title: "Leadership &amp; People Management"
+          summary: "Hiring, feedback, performance, and growing people."
+        - slug: entrepreneurship
+          title: "Entrepreneurship"
+          summary: "Opportunity, validation, fundraising, and early-stage execution."
+
+    - slug: law
+      title: "Law"
+      summary: "Contracts, intellectual property, regulation, and how legal systems are structured."
+      topics:
+        - slug: legal-systems-and-sources
+          title: "Legal Systems &amp; Sources"
+          summary: "Common vs. civil law, precedent, statutes, and how to read a case."
+        - slug: constitutional-law
+          title: "Constitutional Law"
+          summary: "Structure, rights, and judicial review."
+          requires:
+            - social-sciences/political-science/institutions-and-the-state
+        - slug: contracts
+          title: "Contracts"
+          summary: "Formation, performance, breach, and remedies."
+        - slug: torts-and-liability
+          title: "Torts &amp; Liability"
+          summary: "Negligence, duty, causation, and damages."
+        - slug: intellectual-property
+          title: "Intellectual Property"
+          summary: "Copyright, patent, trademark, trade secret, and licensing."
+        - slug: regulation-and-administrative-law
+          title: "Regulation &amp; Administrative Law"
+          summary: "Agencies, rulemaking, and compliance."
+          requires:
+            - professional-disciplines/public-policy/policy-analysis
+        - slug: jurisprudence
+          title: "Jurisprudence"
+          summary: "What law is, and its relation to morality."
+          requires:
+            - humanities/philosophy/political-philosophy
+
+    - slug: education-and-pedagogy
+      title: "Education &amp; Pedagogy"
+      summary: "Learning theory, curriculum design, and assessment."
+      topics:
+        - slug: learning-theory
+          title: "Learning Theory"
+          summary: "Behaviorism, constructivism, and cognitive load."
+          requires:
+            - social-sciences/psychology/learning-and-memory
+        - slug: curriculum-design
+          title: "Curriculum Design"
+          summary: "Objectives, sequencing, and backward design."
+        - slug: instructional-methods
+          title: "Instructional Methods"
+          summary: "Direct instruction, inquiry, and project-based learning."
+        - slug: assessment-and-measurement
+          title: "Assessment &amp; Measurement"
+          summary: "Formative and summative assessment, reliability, and validity."
+          requires:
+            - formal-sciences/statistics-and-probability/statistical-inference
+        - slug: equity-and-access
+          title: "Equity &amp; Access"
+          summary: "Who education reaches, and the barriers that persist."
+          requires:
+            - social-sciences/sociology/stratification-and-inequality
+        - slug: education-technology
+          title: "Education Technology"
+          summary: "Tools, platforms, and claims that do not survive scrutiny."
+          requires:
+            - applied-sciences/software-engineering/programming-fundamentals
+
+    - slug: public-policy
+      title: "Public Policy &amp; Administration"
+      summary: "Policy analysis, program evaluation, and public administration."
+      topics:
+        - slug: the-policy-process
+          title: "The Policy Process"
+          summary: "Agenda setting, formulation, adoption, and feedback."
+          requires:
+            - social-sciences/political-science/institutions-and-the-state
+        - slug: policy-analysis
+          title: "Policy Analysis"
+          summary: "Problem definition, alternatives, and criteria."
+          requires:
+            - social-sciences/economics/microeconomics
+        - slug: cost-benefit-and-welfare
+          title: "Cost-Benefit &amp; Welfare Analysis"
+          summary: "Valuation, discounting, and distributional effects."
+        - slug: program-evaluation
+          title: "Program Evaluation"
+          summary: "Logic models, impact evaluation, and measuring what changed."
+          requires:
+            - formal-sciences/statistics-and-probability/experiment-design-and-causal-inference
+        - slug: public-administration-and-implementation
+          title: "Public Administration &amp; Implementation"
+          summary: "Why well-designed policy fails in delivery."
+        - slug: ethics-and-distributive-justice
+          title: "Ethics &amp; Distributive Justice"
+          summary: "Who bears costs, who gets benefits, and on what grounds."
+          requires:
+            - humanities/philosophy/political-philosophy
+
+    - slug: design
+      title: "Design"
+      summary: "Interaction, visual, and systems design."
+      topics:
+        - slug: design-fundamentals
+          title: "Design Fundamentals"
+          summary: "Hierarchy, contrast, alignment, and visual grammar."
+          requires:
+            - humanities/arts-and-music/visual-elements-and-composition
+        - slug: typography-and-layout
+          title: "Typography &amp; Layout"
+          summary: "Type anatomy, scale, grids, and rhythm."
+        - slug: interaction-and-usability
+          title: "Interaction &amp; Usability"
+          summary: "Affordance, feedback, and usability testing."
+          requires:
+            - social-sciences/psychology/perception-and-attention
+        - slug: accessibility-and-inclusive-design
+          title: "Accessibility &amp; Inclusive Design"
+          summary: "WCAG, assistive technology, and designing for range."
+        - slug: design-systems
+          title: "Design Systems"
+          summary: "Tokens, components, and documentation as product."
+          requires:
+            - applied-sciences/software-engineering/software-design-and-architecture
+        - slug: service-and-systems-design
+          title: "Service &amp; Systems Design"
+          summary: "Journeys, touchpoints, and designing the whole service."
+          requires:
+            - formal-sciences/systems-and-information-theory/systems-thinking-fundamentals
+

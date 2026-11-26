@@ -1,0 +1,104 @@
+---
+layout: page
+title: Knowledge
+subtitle: "A working map of what I'm learning, organized by discipline."
+description: "Joe Torreggiani's knowledge base: notes organized by discipline across the formal, natural, social, and applied sciences, the humanities, and professional practice."
+---
+{%- comment -%}
+  The map leads. The orientation that used to sit in a section of its own
+  above it is now the lead paragraph beside the thing it describes -- a reader
+  who opens an index has come here to leave for somewhere else, and should not
+  have to scroll a screen of explanation to find the links.
+
+  The counts are computed rather than written down so they cannot drift.
+{%- endcomment -%}
+{% assign discipline_count = site.data.knowledge | size %}
+{% assign sub_count = 0 %}
+{% assign topic_count = 0 %}
+{% for d in site.data.knowledge %}
+  {% assign sub_count = sub_count | plus: d.subdisciplines.size %}
+  {% for s in d.subdisciplines %}
+    {% assign topic_count = topic_count | plus: s.topics.size %}
+  {% endfor %}
+{% endfor %}
+
+<section class="section" id="disciplines" aria-labelledby="disciplines-heading">
+  <div class="container">
+    <h2 class="section-heading" id="disciplines-heading">Disciplines</h2>
+    <p class="section-lead">
+      {{ discipline_count }} disciplines, {{ sub_count }} subdisciplines,
+      {{ topic_count }} topics. Within a subdiscipline the topics are ordered so
+      each one assumes the ones before it &mdash; it reads as a path, not a
+      pile. Most topics are still placeholders: the map runs ahead of the notes,
+      and it is permanently unfinished by design.
+    </p>
+
+    <ul class="discipline-grid" role="list">
+      {% for discipline in site.data.knowledge %}
+      <li>
+        <article class="discipline-card">
+          <h3 class="discipline-card-title">
+            <a href="{{ site.baseurl }}/knowledge/{{ discipline.slug }}/">{{ discipline.title }}</a>
+          </h3>
+          <p class="discipline-card-summary">{{ discipline.summary }}</p>
+          <ul class="discipline-card-topics" role="list">
+            {% for sub in discipline.subdisciplines %}
+            <li>
+              <a href="{{ site.baseurl }}/knowledge/{{ discipline.slug }}/{{ sub.slug }}/">{{ sub.title }}</a>
+              <span class="topic-count">{{ sub.topics | size }} topics</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </article>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--alt" id="foundations" aria-labelledby="foundations-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading" id="foundations-heading">Shared foundations</h2>
+    <p class="section-lead">
+      A tree files each topic in exactly one place; knowledge does not divide
+      that cleanly. Rather than duplicate atomic theory into physics,
+      chemistry, biology, and the earth sciences, each shared topic has one
+      canonical page and everything that needs it links there. These are the
+      load-bearing ones, and the disciplines listed under each are computed
+      from those links, so they stay honest as the map grows.
+    </p>
+
+    <ul class="foundations-list" role="list">
+      {% for foundation in site.data.knowledge_foundations %}
+      {% assign parts = foundation.ref | split: "/" %}
+      {% assign fd = site.data.knowledge | where: "slug", parts[0] | first %}
+      {% assign fs = fd.subdisciplines | where: "slug", parts[1] | first %}
+      {% assign ft = fs.topics | where: "slug", parts[2] | first %}
+      <li class="foundation">
+        <h3 class="foundation-title">
+          <a href="{{ site.baseurl }}/knowledge/{{ parts[0] }}/{{ parts[1] }}/{{ parts[2] }}/">{{ ft.title }}</a>
+        </h3>
+        <p class="foundation-home">Filed under {{ fd.title }} &rsaquo; {{ fs.title }}</p>
+        <p class="foundation-note">{{ foundation.note }}</p>
+
+        {%- comment -%}
+          Reverse lookup, deduplicated to subdiscipline level: every topic in
+          the taxonomy that names this one as a prerequisite.
+        {%- endcomment -%}
+        {%- capture reliant -%}
+        {%- for d in site.data.knowledge -%}{%- for s in d.subdisciplines -%}{%- for t in s.topics -%}
+        {%- for r in t.requires -%}{%- if r == foundation.ref -%}{{ s.title }}|{%- endif -%}{%- endfor -%}
+        {%- endfor -%}{%- endfor -%}{%- endfor -%}
+        {%- endcapture -%}
+        {%- assign reliant = reliant | strip | split: "|" | uniq | sort -%}
+        {% if reliant.size > 0 %}
+        <p class="foundation-reliant">
+          <span class="requires-label">Relied on by</span>
+          {{ reliant | join: ", " }}
+        </p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

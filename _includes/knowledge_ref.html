@@ -1,0 +1,11 @@
+{%- comment -%}
+  Renders one "discipline/subdiscipline/topic" reference as a link plus the
+  trail it lives on, so a cross-discipline prerequisite shows where it is filed.
+  Expects: include.ref
+{%- endcomment -%}
+{%- assign parts = include.ref | split: "/" -%}
+{%- assign rd = site.data.knowledge | where: "slug", parts[0] | first -%}
+{%- assign rs = rd.subdisciplines | where: "slug", parts[1] | first -%}
+{%- assign rt = rs.topics | where: "slug", parts[2] | first -%}
+<a href="{{ site.baseurl }}/knowledge/{{ parts[0] }}/{{ parts[1] }}/{{ parts[2] }}/">{{ rt.title }}</a>
+<span class="ref-trail">{{ rd.title }} &rsaquo; {{ rs.title }}</span>

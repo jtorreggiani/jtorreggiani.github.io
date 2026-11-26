@@ -1,0 +1,72 @@
+---
+layout: base
+---
+{%- comment -%}
+  A subdiscipline: the ordered learning path through its topics. Data order is
+  the intended order, so topics are numbered and each one's outside
+  prerequisites are shown inline -- that is where the overlap with other
+  disciplines becomes visible while reading down the sequence.
+{%- endcomment -%}
+{% assign discipline = site.data.knowledge | where: "slug", page.discipline | first %}
+{% assign sub = discipline.subdisciplines | where: "slug", page.subdiscipline | first %}
+{% assign notes = content | strip_html | strip %}
+
+<header class="page-header page-header--ref">
+  <div class="container">
+    {% include knowledge_breadcrumb.html discipline=discipline current=sub.title %}
+    <p class="topic-step">{{ sub.topics | size }} topics, in order</p>
+    <h1 class="page-title">{{ sub.title }}</h1>
+    <p class="page-subtitle">{{ sub.summary }}</p>
+  </div>
+</header>
+
+<section class="section section--ref" id="path" aria-labelledby="path-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading" id="path-heading">Learning path</h2>
+    <p class="section-lead">
+      In order &mdash; each topic assumes the ones above it. Where a topic also
+      needs something filed under another discipline, that prerequisite is
+      linked with it.
+    </p>
+
+    <ol class="learning-path" role="list">
+      {% for topic in sub.topics %}
+      <li class="learning-path-item">
+        <h3 class="learning-path-title">
+          <a href="{{ site.baseurl }}/knowledge/{{ discipline.slug }}/{{ sub.slug }}/{{ topic.slug }}/">{{ topic.title }}</a>
+        </h3>
+        <p class="learning-path-summary">{{ topic.summary }}</p>
+        {% if topic.requires %}
+        <p class="learning-path-requires">
+          <span class="requires-label">Also needs</span>
+          {% for r in topic.requires %}
+          {% include knowledge_ref.html ref=r %}{% unless forloop.last %}<span class="visually-hidden">, </span>{% endunless %}
+          {% endfor %}
+        </p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+
+    {% if notes != "" %}
+    <div class="topic-notes">{{ content }}</div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section--alt section--ref" aria-labelledby="sibling-subs-heading">
+  <div class="container">
+    <h2 class="section-heading" id="sibling-subs-heading">More in {{ discipline.title }}</h2>
+    <nav class="discipline-switcher" aria-label="Other subdisciplines in {{ discipline.title | strip_html }}">
+      <ul role="list">
+        {% for sibling in discipline.subdisciplines %}
+        {% unless sibling.slug == sub.slug %}
+        <li>
+          <a href="{{ site.baseurl }}/knowledge/{{ discipline.slug }}/{{ sibling.slug }}/">{{ sibling.title }}</a>
+        </li>
+        {% endunless %}
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</section>

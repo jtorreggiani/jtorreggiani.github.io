@@ -1,0 +1,21 @@
+{%- comment -%}
+  Breadcrumb for knowledge-base pages.
+  Expects: include.discipline / include.subdiscipline (objects, optional),
+           include.current (string).
+{%- endcomment -%}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol role="list">
+    <li><a href="{{ site.baseurl }}/knowledge/">Knowledge</a></li>
+    {% if include.discipline %}
+    <li>
+      <a href="{{ site.baseurl }}/knowledge/{{ include.discipline.slug }}/">{{ include.discipline.title }}</a>
+    </li>
+    {% endif %}
+    {% if include.subdiscipline %}
+    <li>
+      <a href="{{ site.baseurl }}/knowledge/{{ include.discipline.slug }}/{{ include.subdiscipline.slug }}/">{{ include.subdiscipline.title }}</a>
+    </li>
+    {% endif %}
+    <li aria-current="page">{{ include.current }}</li>
+  </ol>
+</nav>

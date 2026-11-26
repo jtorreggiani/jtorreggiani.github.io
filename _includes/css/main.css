@@ -1622,3 +1622,584 @@ html.js.reveal-enabled .section.revealed {
     gap: 0.25rem;
   }
 }
+
+/* ============================================
+   24. Knowledge base
+
+   The landing page is a grid of discipline cards. These are not links yet, so
+   they deliberately skip the lift/hover affordance the blog cards carry.
+   ============================================ */
+/* auto-fit rather than a fixed column count: the card has a legible minimum
+   and the grid works out how many fit, so adding a discipline never needs a
+   breakpoint edited. At --max-width this resolves to three. */
+.discipline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  gap: var(--space-lg);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.discipline-grid > li {
+  display: flex;
+}
+
+.discipline-card {
+  width: 100%;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+}
+
+/* Whole-card link: only these get the lift, so a card that is not clickable
+   never advertises that it is. */
+.discipline-card--link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow var(--transition-base), transform var(--transition-base), border-color var(--transition-base);
+}
+
+.discipline-card--link:hover {
+  box-shadow: 0 8px 32px rgba(var(--color-shadow), 0.12);
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+  color: inherit;
+}
+
+.discipline-card:focus-within {
+  border-color: var(--color-primary);
+}
+
+.discipline-card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-xs);
+  line-height: 1.4;
+}
+
+.discipline-card-summary {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-md);
+}
+
+.discipline-card-topics {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-sm);
+}
+
+.discipline-card-topics li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem var(--space-sm);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  /* 0.3rem left the row short of the 24px minimum target size (WCAG 2.5.8) at
+     this font size; 0.45rem clears it. */
+  padding: 0.45rem 0;
+}
+
+.discipline-card-topics li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+/* Ordered variant: the number carries the sequence, so show it. */
+ol.discipline-card-topics {
+  counter-reset: card-topic;
+}
+
+ol.discipline-card-topics li {
+  counter-increment: card-topic;
+}
+
+ol.discipline-card-topics li::before {
+  content: counter(card-topic) ".";
+  display: inline-block;
+  min-width: 1.4em;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-count {
+  flex: none;
+  /* Pushed to the row's end here rather than with space-between on the row:
+     the ordered variant's counter is itself a flex item, and space-between
+     would have shoved each title away from its own number. */
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.discipline-card-title a,
+.discipline-card-topics a {
+  color: var(--color-text);
+}
+
+.discipline-card-topics a {
+  color: var(--color-text-secondary);
+}
+
+.discipline-card-title a:hover,
+.discipline-card-topics a:hover {
+  color: var(--color-primary-light);
+}
+
+/* Breadcrumb trail on discipline and topic pages. */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-sm);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: var(--space-xs);
+  color: var(--color-text-muted);
+}
+
+/* Generated content is announced by most screen readers, so the trail reads
+   "Knowledge slash Formal Sciences slash ...". The alt-text form of `content`
+   silences it; the @supports guard keeps the glyph in browsers that have not
+   implemented that syntax rather than dropping the declaration entirely. */
+@supports (content: "/" / "") {
+  .breadcrumb li + li::before {
+    content: "/" / "";
+  }
+}
+
+.breadcrumb a {
+  color: var(--color-text-secondary);
+}
+
+.breadcrumb a:hover {
+  color: var(--color-primary-light);
+}
+
+/* Flat list of sibling disciplines or topics at the foot of a page. */
+.discipline-switcher ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm) var(--space-md);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.discipline-switcher a {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.discipline-switcher a:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary-light);
+}
+
+.topic-notes h2 {
+  font-size: 1.5rem;
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-sm);
+}
+
+.topic-notes h2:first-child {
+  margin-top: 0;
+}
+
+.topic-notes p,
+.topic-notes li {
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.topic-notes p {
+  margin-bottom: var(--space-md);
+}
+
+.topic-placeholder {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  padding-left: var(--space-md);
+  border-left: 2px solid var(--color-border);
+}
+
+@media (max-width: 600px) {
+  .discipline-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .discipline-card {
+    padding: var(--space-md);
+  }
+
+  .discipline-card-title {
+    font-size: 1rem;
+  }
+}
+
+/* ============================================
+   25. Knowledge base: learning path & cross-references
+
+   A subdiscipline page is an ordered path, so the step number is content
+   rather than decoration. Cross-reference lists ("Before this", "Relied on
+   by") carry the overlap between disciplines: a topic is filed once and
+   pointed at from everywhere else that needs it.
+   ============================================ */
+.learning-path {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: path-step;
+}
+
+.learning-path-item {
+  position: relative;
+  counter-increment: path-step;
+  padding: 0 0 var(--space-lg) var(--space-xl);
+  border-left: 2px solid var(--color-border);
+}
+
+.learning-path-item:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+
+/* The step marker sits on the connecting line. */
+.learning-path-item::before {
+  content: counter(path-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.learning-path-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+  line-height: 1.4;
+}
+
+.learning-path-title a {
+  color: var(--color-text);
+}
+
+.learning-path-title a:hover {
+  color: var(--color-primary-light);
+}
+
+.learning-path-summary {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.learning-path-requires {
+  margin: var(--space-xs) 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+/* Small-caps label in front of a cross-reference list. */
+.requires-label {
+  display: inline-block;
+  margin-right: 0.4rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* The trail after a reference: which discipline it is filed under. */
+.ref-trail {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.topic-crossrefs {
+  margin-bottom: var(--space-xl);
+}
+
+.topic-crossrefs h2 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.crossrefs-note {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.ref-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Reference rows live in the narrow aside column, where title-left /
+   trail-right opened a gap wide enough to break the pairing. Stacked reads as
+   one item at every width, which also retires the small-screen special case. */
+.ref-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.95rem;
+}
+
+.ref-none {
+  color: var(--color-text-muted);
+}
+
+.topic-step {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.topic-step a {
+  color: var(--color-text-secondary);
+}
+
+/* Prev/next through a subdiscipline's sequence. */
+.topic-pager {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: space-between;
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.topic-pager a {
+  display: block;
+  max-width: 48%;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.topic-pager-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.topic-pager-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.topic-pager-title {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.topic-pager a:hover .topic-pager-title {
+  color: var(--color-primary-light);
+}
+
+/* Shared foundations on the landing page. */
+.foundations-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.foundation {
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.foundation:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.foundation-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.15rem;
+}
+
+.foundation-title a {
+  color: var(--color-text);
+}
+
+.foundation-title a:hover {
+  color: var(--color-primary-light);
+}
+
+.foundation-home {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-xs);
+}
+
+.foundation-note {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.foundation-reliant {
+  margin: var(--space-xs) 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 600px) {
+  .learning-path-item {
+    padding-left: var(--space-lg);
+  }
+
+  .topic-pager {
+    flex-direction: column;
+  }
+
+  .topic-pager a,
+  .topic-pager-next {
+    max-width: 100%;
+    text-align: left;
+  }
+}
+
+/* ============================================
+   26. Reference pages (knowledge interiors)
+
+   The rest of the site is a brochure: one idea per screen, centred headings,
+   8rem of air between sections. A 189-topic map read with that cadence turns
+   three cards into four screens of scrolling, and a left-aligned breadcrumb
+   under a centred title looks like a mistake. Interior knowledge pages
+   therefore switch to a reference cadence -- left-aligned, tighter vertical
+   rhythm, structural headings sized as labels rather than announcements.
+   The /knowledge/ landing page keeps the site-wide treatment, because it is a
+   section front like /work/ and should match its siblings.
+   ============================================ */
+.page-header--ref {
+  text-align: left;
+  padding: 7rem 0 var(--space-lg);
+}
+
+.page-header--ref .page-subtitle {
+  max-width: 44rem;
+  margin-left: 0;
+}
+
+/* Between --max-width and --max-width-narrow: wide enough for a content
+   column plus an aside, narrow enough that the content column stays at a
+   comfortable measure. */
+.container--ref {
+  max-width: 64rem;
+}
+
+.section--ref {
+  padding: var(--space-2xl) 0;
+}
+
+.section--ref .section-heading {
+  text-align: left;
+  font-size: 1.5rem;
+  margin-bottom: var(--space-md);
+}
+
+/* The centred accent rule reads as a flourish under a centred heading and as
+   a stray mark under a left-aligned one. */
+.section--ref .section-heading::after {
+  display: none;
+}
+
+.section--ref .section-lead {
+  text-align: left;
+  max-width: 44rem;
+  margin: 0 0 var(--space-lg);
+}
+
+.section--ref .discipline-switcher ul {
+  justify-content: flex-start;
+}
+
+/* A topic page is notes plus the edges that connect them. The notes are what
+   the reader came for, so they lead in both source and visual order, and the
+   connections sit beside them in the golden-ratio minor column rather than
+   above, where they used to push the content itself below the fold. */
+.topic-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+  gap: var(--space-xl) var(--space-2xl);
+  align-items: start;
+}
+
+@media (min-width: 901px) {
+  /* Prerequisites stay in view while reading. Capped and scrollable so a long
+     "relied on by" list cannot pin itself with its tail out of reach. */
+  .topic-aside {
+    position: sticky;
+    top: 7rem;
+    max-height: calc(100vh - 9rem);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .topic-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header--ref {
+    padding: 6rem 0 var(--space-md);
+  }
+
+  .section--ref {
+    padding: var(--space-xl) 0;
+  }
+}

@@ -30,6 +30,25 @@ No CI/CD configuration — GitHub Pages builds automatically on push to `main`.
 - `_layouts/style.css` — CSS "layout" that concatenates Bootstrap CSS, custom CSS, and any page CSS content via Liquid templating.
 - `style.css` — Root CSS file that uses the style layout (entry point for the CSS pipeline).
 
+**Knowledge base** (`/knowledge/`): three levels — discipline > subdiscipline > topic.
+`_data/knowledge.yml` is the single source of truth for the whole taxonomy; every page
+under `/knowledge/` renders its title, summary, and links from it. Topic order within a
+subdiscipline is the intended learning order, so each topic implicitly assumes the one
+before it. `requires` lists prerequisites that live *outside* the current subdiscipline —
+this is how overlap between disciplines is handled without duplicating a topic: it is
+filed in exactly one canonical place and everything that needs it points there by
+`discipline/subdiscipline/topic` reference. The reverse direction ("Relied on by") is
+computed at build time from those references by `_includes/knowledge_dependents.html`.
+Cross-cutting topics are called out on the landing page via `_data/knowledge_foundations.yml`.
+
+GitHub Pages permits no page-generator plugin, so each URL needs a real file. Do not
+hand-write those stubs — after editing `_data/knowledge.yml`, run `just knowledge`
+(`ruby script/knowledge.rb`) to create and prune them. `just knowledge-check` validates
+without writing: it verifies every `requires` reference resolves, that `requires` is only
+used across subdisciplines, and that the prerequisite graph (declared *and* sequential
+edges) has no cycles. Layouts: `discipline.html`, `subdiscipline.html` (renders the
+ordered learning path), `topic.html` (leaf — prerequisites, computed dependents, prev/next).
+
 **Content sections** (in `_includes/`):
 - `about_me.html` — Bio narrative (#about)
 - `interests.html` — Skills, projects, research areas, personal interests grid (#interests)
