@@ -7,9 +7,284 @@ title: Hydrology and Biogeochemical Cycles
 description: "Notes on Hydrology and Biogeochemical Cycles in Joe Torreggiani's knowledge base: Water, carbon, and nitrogen moving through the earth system."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Water, carbon, and nitrogen are never used up; they move. Each element
+  cycles through rock, air, water, and life along its own routes, and the
+  whole subject reduces to one piece of bookkeeping: how much sits in each
+  storage place, how fast it flows between them, and what happens when a flow
+  is changed. Master that accounting once and the water cycle, the carbon
+  cycle, and the nitrogen cycle become three runs of the same calculation
+  &mdash; which is also why human changes to any one flow have such
+  predictable, and sometimes such slow, consequences.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Reservoirs, fluxes, and budgets</h3>
+    <p class="concept-claim">
+      A reservoir is a place an element is stored, a flux is a flow between
+      reservoirs per unit time, and a budget balances them: a reservoir grows
+      exactly when inflow exceeds outflow.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a reservoir in cycle accounting?</dt><dd>a storage place for the element</dd></div>
+      <div class="item"><dt>What is a flux?</dt><dd>a flow between reservoirs per unit time</dd></div>
+      <div class="item"><dt>When does a reservoir grow?</dt><dd>when inflow exceeds outflow</dd></div>
+      <div class="item"><dt>What does a steady-state reservoir imply about its fluxes?</dt><dd>inflow equals outflow</dd></div>
+      <div class="item"><dt>What does any biogeochemical cycle conserve?</dt><dd>the element &mdash; it moves, it is not used up</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Residence time: the clock of every cycle</h3>
+    <p class="concept-claim">
+      Residence time is reservoir size divided by throughput flux &mdash; the
+      average stay of an atom &mdash; and it sets how fast a reservoir
+      responds: a water vapor molecule lasts days in the air, deep ocean water
+      about a thousand years, carbon in rock millions.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>How is residence time computed?</dt><dd>reservoir size divided by throughput flux</dd></div>
+      <div class="item"><dt>What does residence time mean physically?</dt><dd>the average stay of an atom in the reservoir</dd></div>
+      <div class="item"><dt>Roughly how long does water vapor stay in the atmosphere?</dt><dd>about nine days</dd></div>
+      <div class="item"><dt>Which responds faster to change, a short- or long-residence reservoir?</dt><dd>the short-residence one</dd></div>
+      <div class="item"><dt>Why does a long residence time make pollution persistent?</dt><dd>what enters a slow reservoir leaves slowly</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The water cycle, by the numbers</h3>
+    <p class="concept-claim">
+      Solar heat evaporates water, mostly from the ocean; vapor condenses and
+      falls as precipitation; the land's surplus of precipitation over
+      evaporation returns to the sea as runoff &mdash; and nearly all the
+      planet's fresh water sits not in rivers but in ice and underground.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What powers the water cycle?</dt><dd>solar heat driving evaporation</dd></div>
+      <div class="item"><dt>What balances the land's excess of rain over evaporation?</dt><dd>runoff to the sea</dd></div>
+      <div class="item"><dt>Where is most of Earth's fresh water?</dt><dd>in ice sheets and underground</dd></div>
+      <div class="item"><dt>What fraction of all water is fresh?</dt><dd>only a few percent</dd></div>
+      <div class="item"><dt>What is transpiration?</dt><dd>water vapor released by plants</dd></div>
+      <div class="item"><dt>Why are rivers tiny reservoirs but huge fluxes?</dt><dd>water passes through them in days, not years</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Groundwater: the slow reservoir underfoot</h3>
+    <p class="concept-claim">
+      Rain that soaks in fills the pore spaces of rock and sediment; a body
+      of rock porous and permeable enough to yield useful water is an
+      aquifer, its upper saturated surface is the water table, and its
+      recharge can be centuries slower than a well's withdrawal.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is an aquifer?</dt><dd>rock or sediment porous enough to yield water</dd></div>
+      <div class="item"><dt>What is the water table?</dt><dd>the top of the saturated zone</dd></div>
+      <div class="item"><dt>What distinguishes porosity from permeability?</dt><dd>porosity is storage space; permeability is ease of flow</dd></div>
+      <div class="item"><dt>When is groundwater pumping effectively mining?</dt><dd>when withdrawal outruns recharge</dd></div>
+      <div class="item"><dt>Why does over-pumping near coasts spoil wells?</dt><dd>seawater intrudes into the emptied aquifer</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Watersheds: the land organized by drainage</h3>
+    <p class="concept-claim">
+      A watershed is all the land draining to one outlet, which makes it the
+      natural accounting unit for water: everything done on that land &mdash;
+      paving, farming, clearing &mdash; shows up at the gauge downstream.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a watershed?</dt><dd>all land draining to a single outlet</dd></div>
+      <div class="item"><dt>What separates adjacent watersheds?</dt><dd>a divide &mdash; the ridge line between them</dd></div>
+      <div class="item"><dt>Why does paving a watershed sharpen its floods?</dt><dd>water runs off instead of soaking in</dd></div>
+      <div class="item"><dt>What keeps streams flowing between rains?</dt><dd>groundwater seeping into the channel</dd></div>
+      <div class="item"><dt>Why is the watershed the right unit for water policy?</dt><dd>upstream actions arrive at the downstream outlet</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The carbon cycle runs at two speeds</h3>
+    <p class="concept-claim">
+      Fast carbon shuttles between air, plants, soil, and surface ocean in
+      years to decades via photosynthesis, respiration, and gas exchange; slow
+      carbon sits in rock and fossil fuel and cycles over millions of years
+      through burial, volcanism, and rock weathering.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What moves carbon from air into life?</dt><dd>photosynthesis</dd></div>
+      <div class="item"><dt>What returns carbon from life to air?</dt><dd>respiration and decay</dd></div>
+      <div class="item"><dt>Where does slow-cycle carbon reside?</dt><dd>in rock and fossil fuels</dd></div>
+      <div class="item"><dt>How does carbon get from rock back to air naturally?</dt><dd>volcanic outgassing</dd></div>
+      <div class="item"><dt>What is fossil fuel burning, in cycle terms?</dt><dd>slow-cycle carbon injected into the fast cycle</dd></div>
+      <div class="item"><dt>Which reservoir holds the most carbon near the surface?</dt><dd>the ocean</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The nitrogen cycle: abundant but locked</h3>
+    <p class="concept-claim">
+      Nitrogen gas is most of the air yet useless to most life until fixation
+      &mdash; by certain microbes, lightning, or industry &mdash; converts it
+      to usable forms; other microbes eventually return it to the air by
+      denitrification, closing the loop.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why is abundant atmospheric nitrogen unusable to most life?</dt><dd>its triple-bonded gas form is too inert</dd></div>
+      <div class="item"><dt>What is nitrogen fixation?</dt><dd>converting nitrogen gas to biologically usable forms</dd></div>
+      <div class="item"><dt>Who fixes nitrogen naturally?</dt><dd>certain microbes, plus lightning</dd></div>
+      <div class="item"><dt>What closes the loop back to the atmosphere?</dt><dd>denitrifying microbes releasing nitrogen gas</dd></div>
+      <div class="item"><dt>What did the Haber-Bosch process change?</dt><dd>industry now fixes nitrogen at fertilizer scale</dd></div>
+      <div class="item"><dt>Why do farmers plant legumes in rotation?</dt><dd>their root microbes fix nitrogen into the soil</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Too much of a nutrient: eutrophication</h3>
+    <p class="concept-claim">
+      Fertilizer nitrogen and phosphorus washed into water feed algal blooms;
+      the algae die, their decay consumes dissolved oxygen, and the water
+      suffocates &mdash; enrichment, not poison, is the mechanism.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What starts a eutrophication event?</dt><dd>nutrient runoff feeding an algal bloom</dd></div>
+      <div class="item"><dt>What actually removes the oxygen?</dt><dd>decay of the dead algae</dd></div>
+      <div class="item"><dt>What is a dead zone?</dt><dd>water too oxygen-poor for most animal life</dd></div>
+      <div class="item"><dt>Why is eutrophication a cycle problem, not a toxin problem?</dt><dd>the pollutant is a nutrient in excess</dd></div>
+      <div class="item"><dt>Where does the Mississippi's nutrient load end up?</dt><dd>a recurring dead zone in the Gulf of Mexico</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Human fluxes now rival natural ones</h3>
+    <p class="concept-claim">
+      Industrial fixation now adds nitrogen at a rate comparable to all
+      natural fixation, fossil fuel burning moves carbon orders of magnitude
+      faster than volcanism, and dams and pumping re-plumb the water cycle
+      &mdash; humanity is a first-order term in every budget.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>How does industrial nitrogen fixation compare with nature's?</dt><dd>roughly the same magnitude</dd></div>
+      <div class="item"><dt>How does fossil carbon release compare with volcanic outgassing?</dt><dd>vastly faster &mdash; orders of magnitude</dd></div>
+      <div class="item"><dt>Why does the ocean turn more acidic as CO&#8322; rises?</dt><dd>absorbed CO&#8322; forms carbonic acid</dd></div>
+      <div class="item"><dt>Why can a flux change matter more than its size suggests?</dt><dd>a small imbalance accumulates year after year</dd></div>
+      <div class="item"><dt>What makes slow-reservoir damage effectively permanent?</dt><dd>recovery runs at the reservoir's long residence time</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      The atmosphere holds about 13,000 km&sup3; of water; global
+      precipitation is about 500,000 km&sup3; per year. Compute the residence
+      time of atmospheric water vapor.
+    </p>
+    <p class="problem-drills">Drills: residence time as reservoir over flux.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Residence time = reservoir &divide; throughput flux.</li>
+        <li>= 13,000 km&sup3; &divide; 500,000 km&sup3;/yr = 0.026 yr.</li>
+        <li>0.026 yr &times; 365 days/yr &asymp; 9.5 days.</li>
+        <li>Hence weather renews its water in about a week &mdash; and vapor cannot accumulate on its own.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      An aquifer holds 4,000 km&sup3; of recoverable water and recharges at
+      5 km&sup3; per year. Pumping runs at 25 km&sup3; per year. How long
+      until depletion, and what residence time does the recharge imply?
+    </p>
+    <p class="problem-drills">Drills: budget imbalance and the mining test.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Net drawdown = outflow &minus; inflow = 25 &minus; 5 = 20 km&sup3;/yr.</li>
+        <li>Time to depletion = 4,000 &divide; 20 = 200 years.</li>
+        <li>Natural residence time = 4,000 &divide; 5 = 800 years.</li>
+        <li>Withdrawal outruns recharge five to one: this is mining, and refilling after depletion takes on the order of the 800-year residence time.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A watershed of 500 km&sup2; receives 1,000 mm of precipitation a year
+      and loses 600 mm to evaporation and transpiration. Estimate the mean
+      flow of the river draining it.
+    </p>
+    <p class="problem-drills">Drills: the water balance &mdash; runoff as the budget's remainder.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Runoff depth = precipitation &minus; evaporative loss = 400 mm/yr = 0.4 m/yr.</li>
+        <li>Volume = 0.4 m/yr &times; 500 &times; 10&#8310; m&sup2; = 2 &times; 10&#8312; m&sup3;/yr.</li>
+        <li>Seconds per year &asymp; 3.15 &times; 10&#8311;.</li>
+        <li>Mean flow = 2 &times; 10&#8312; &divide; 3.15 &times; 10&#8311; &asymp; 6.3 m&sup3;/s.</li>
+        <li>Check the logic: pave the basin and the 600 mm loss shrinks, so the river must carry more &mdash; as the watershed concept predicts.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      The atmosphere holds about 870 billion tonnes of carbon, and
+      photosynthesis draws down roughly 120 billion tonnes a year. Compute
+      the residence time, and explain why CO&#8322; nevertheless accumulates
+      for centuries.
+    </p>
+    <p class="problem-drills">Drills: separating exchange time from adjustment time.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Residence time = 870 &divide; 120 &asymp; 7 years per carbon atom in the air.</li>
+        <li>But respiration and decay return nearly the same 120 each year: exchange, not removal.</li>
+        <li>Removing <em>excess</em> carbon needs a net flux into slow reservoirs &mdash; deep ocean and rock &mdash; which is small.</li>
+        <li>So individual atoms cycle in years while the added stock drains over centuries to millennia.</li>
+        <li>Moral: a short residence time does not mean a fast-recovering reservoir.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Trace one nitrogen atom from the air over a corn belt farm to a Gulf of
+      Mexico dead zone, naming the flux at each step.
+    </p>
+    <p class="problem-drills">Drills: chaining the nitrogen cycle's fluxes through a real case.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Industrial fixation: nitrogen gas becomes ammonia-based fertilizer.</li>
+        <li>Application: the fertilizer is spread on the field.</li>
+        <li>Leaching: rain carries unused nitrogen off the field and into streams.</li>
+        <li>Transport: the watershed delivers it down the Mississippi to the Gulf.</li>
+        <li>Bloom: the nutrient feeds coastal algae.</li>
+        <li>Decay: dead algae sink and their decomposition consumes dissolved oxygen &mdash; the dead zone.</li>
+        <li>Exit: denitrifying microbes eventually return the atom to the air as nitrogen gas.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>William H. Schlesinger and Emily S. Bernhardt, <cite>Biogeochemistry: An Analysis of Global Change</cite> &mdash; the standard reservoir-and-flux treatment of every cycle here.</li>
+  <li>Vaclav Smil, <cite>Enriching the Earth</cite> &mdash; Haber-Bosch and how industrial fixation rewired the nitrogen cycle.</li>
+  <li>David Archer, <cite>The Global Carbon Cycle</cite> &mdash; the fast and slow carbon cycles and why excess CO&#8322; drains so slowly.</li>
+</ul>

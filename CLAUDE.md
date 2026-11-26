@@ -4,67 +4,122 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal website for Joe Torreggiani, served at **joetorreggiani.com** via GitHub Pages. Based on [Chuck Groom's one-page bio template](https://github.com/chuckgroom/onepage-bio). Single-page portfolio/resume site. Blog infrastructure exists (`_posts/`, `_includes/blog_grid.html`, `_layouts/post.html`) but is currently **off** while the first post is being refined. It is gated by the `blog_enabled` flag in `_config.yml` — set it to `true` to add the nav link, the home-page Blog section, and feed discovery. Do not wrap the Liquid include in an HTML comment instead -- Jekyll still renders the include and its full output ships inside the comment.
+Personal website for Joe Torreggiani, served at **joetorreggiani.com** via GitHub Pages
+(custom domain in `CNAME`). Originally based on
+[Chuck Groom's one-page bio template](https://github.com/chuckgroom/onepage-bio), but the
+template's stack (Bootstrap, jQuery, Font Awesome) has been removed — the CSS and JS are
+now hand-written.
+
+Pages: home (`index.html`), `/work/`, `/resume/`, the `/knowledge/` tree, and the blog.
+The blog is **off**: `_posts/` and `_includes/blog_grid.html` build, but are gated by the
+`blog_enabled` flag in `_config.yml` — set it to `true` to add the nav link, the home-page
+Blog section, and feed discovery. Do not wrap the Liquid include in an HTML comment
+instead — Jekyll still renders the include and its full output ships inside the comment.
 
 ## Build & Development
 
+Recipes live in `justfile`; the underlying commands work on their own too.
+
 ```bash
-# Install dependencies
-bundle install
-
-# Serve locally with live reload (http://localhost:4000)
-bundle exec jekyll serve
-
-# Build static site to _site/
-bundle exec jekyll build
+just install          # bundle install
+just start            # bundle exec jekyll serve  -> http://localhost:4077 (port set in _config.yml)
+just build            # bundle exec jekyll build  -> _site/
+just clean
+just knowledge        # regenerate /knowledge/ page stubs from _data/knowledge.yml
+just knowledge-check   # validate the taxonomy without writing (exits non-zero on drift)
 ```
 
-No CI/CD configuration — GitHub Pages builds automatically on push to `main`.
+There are no tests, linters, or CI. GitHub Pages builds on push to `main`, so a broken
+Liquid tag is only caught by building locally — run `just build` after template edits.
+
+Any new root-level development file (notes, scripts, markdown) must be added to `exclude`
+in `_config.yml`. Otherwise Jekyll processes it as a Liquid template and stray `{% ... %}`
+text becomes a hard build failure on GitHub Pages.
 
 ## Architecture
 
-**Jekyll 4.3.3** static site with a single-page layout:
+### Layout chain
 
-- `_config.yml` — Site metadata, color scheme, social links, and personal info. Content changes (name, tagline, skills, colors) are configured here, not in templates.
-- `_layouts/default.html` — The only HTML layout. Full page structure: navbar, header (profile image + name + tagline), three content sections, footer.
-- `_layouts/style.css` — CSS "layout" that concatenates Bootstrap CSS, custom CSS, and any page CSS content via Liquid templating.
-- `style.css` — Root CSS file that uses the style layout (entry point for the CSS pipeline).
+`_layouts/base.html` is the only full HTML document — `<head>`, meta/OG tags, nav, `<main>`,
+footer, scripts. Everything else inherits from it:
 
-**Knowledge base** (`/knowledge/`): three levels — discipline > subdiscipline > topic.
-`_data/knowledge.yml` is the single source of truth for the whole taxonomy; every page
-under `/knowledge/` renders its title, summary, and links from it. Topic order within a
-subdiscipline is the intended learning order, so each topic implicitly assumes the one
-before it. `requires` lists prerequisites that live *outside* the current subdiscipline —
-this is how overlap between disciplines is handled without duplicating a topic: it is
-filed in exactly one canonical place and everything that needs it points there by
-`discipline/subdiscipline/topic` reference. The reverse direction ("Relied on by") is
-computed at build time from those references by `_includes/knowledge_dependents.html`.
-Cross-cutting topics are called out on the landing page via `_data/knowledge_foundations.yml`.
+- `default.html` — home page: hero (from `_config.yml`) + `about_me`, optional `blog_grid`, `contact` includes
+- `page.html` — generic title/subtitle header + content (`/work/`, `/knowledge/`)
+- `post.html`, and the three knowledge layouts below
+
+`resume.html` uses `base` directly because it supplies its own header.
+
+Content-level copy lives in `_config.yml` (name, tagline, `skills`, `social`, `color`) and
+in `_includes/about_me.html` / `contact.html` — not in layouts.
+
+### CSS pipeline
+
+Plain CSS, no Sass. `style.css` (root) uses the `style` layout, which is literally
+`{% include css/main.css %}` — so **`_includes/css/main.css` is a Liquid template**, not a
+static asset. It interpolates `{{ site.color.* }}` into `:root` custom properties, which is
+why it must be included rather than linked. It is one ~2400-line numbered-section file; keep
+new rules in the matching section.
+
+Theming: light tokens on `:root`, dark overrides in `[data-theme="dark"]`. The attribute is
+set on `<html>` by an inline script in `base.html` (reads `localStorage.theme`, else
+`prefers-color-scheme`) to avoid a flash of the wrong theme; `js/main.js` owns the toggle and
+follows the system preference until the reader chooses explicitly.
+
+`js/main.js` is vanilla, ~170 lines: mobile nav (with Escape/click-away/focus-out handling),
+scrolled-nav state, theme toggle, and scroll-reveal of `.section` elements.
+
+### Accessibility conventions
+
+These are load-bearing in this codebase and the CSS comments record the reasoning — preserve
+them when editing. Colour tokens carry measured contrast ratios in comments
+(`--color-text-muted` must stay ≥4.5:1 on `--color-bg-subtle`); there is a skip link,
+one focus-ring style defined against a theme-flipping token, `aria-current` on the active
+nav item, a `.visually-hidden` helper that must never hide real content, a
+`prefers-reduced-motion` opt-out on the theme crossfade and reveal animation, and a
+`forced-colors` block. The scroll-reveal has a timeout safety net so a JS failure can never
+leave the page blank.
+
+### Knowledge base (`/knowledge/`)
+
+Three levels: discipline > subdiscipline > topic. `_data/knowledge.yml` is the single source
+of truth; every page under `/knowledge/` renders its title, summary, and links from it.
+
+- **Topic order is the intended learning order** — each topic implicitly assumes the one before it.
+- `requires` lists prerequisites that live *outside* the current subdiscipline. This is how
+  overlap between disciplines is handled without duplicating a topic: each topic is filed in
+  exactly one canonical place and anything that needs it points there by
+  `discipline/subdiscipline/topic` reference. The reverse direction ("Relied on by") is
+  computed at build time by `_includes/knowledge_dependents.html`; `_includes/knowledge_ref.html`
+  renders one reference as a link plus its trail.
+- Every subdiscipline carries a `definition` (one plain sentence, rendered as "What this is"),
+  a concrete `example`, a `terms` glossary, and a `core` list of prompt/answer pairs, written to Wozniak's twenty
+  rules and rendered in mastery order: definition, then terminology, then core items. The
+  standing rule for all knowledge content is **introduce a term before mentioning it** —
+  the glossary defines each term of art, and core items exercise terms rather than re-define
+  them. One fact per item, shortest correct answer, no prompt that asks for a set.
+  `just knowledge-check` enforces presence plus the length and set rules.
+- All six broad disciplines also have a definition, example, and core recall item.
+  All 190 topics now have notes: 76 introductory treatments were added on 2026-11-25;
+  the existing longer treatments remain. Introductory notes contain definitions,
+  focused recall questions, an example with collapsible reasoning, and further reading.
+  Do not describe the topic map as mostly placeholders or these introductions as exhaustive.
+- Subdiscipline `sources` contain titled URLs; `reviewed` records the date of the core
+  overview review, not a claim that every linked book or topic was fully fact-checked.
+  `just knowledge-check` also checks examples, source fields, review dates, and topic
+  content/source-section presence. It cannot assess factual correctness, glossary
+  completeness, or whether a prompt truly tests only one idea; those need editorial review.
+- `_data/knowledge_foundations.yml` calls out cross-cutting topics on the landing page.
+- Layouts: `discipline.html`, `subdiscipline.html` (the ordered learning path),
+  `topic.html` (leaf — prerequisites, computed dependents, prev/next, step N of M).
 
 GitHub Pages permits no page-generator plugin, so each URL needs a real file. Do not
-hand-write those stubs — after editing `_data/knowledge.yml`, run `just knowledge`
-(`ruby script/knowledge.rb`) to create and prune them. `just knowledge-check` validates
-without writing: it verifies every `requires` reference resolves, that `requires` is only
-used across subdisciplines, and that the prerequisite graph (declared *and* sequential
-edges) has no cycles. Layouts: `discipline.html`, `subdiscipline.html` (renders the
-ordered learning path), `topic.html` (leaf — prerequisites, computed dependents, prev/next).
+hand-write those stubs — after editing `_data/knowledge.yml`, run `just knowledge`.
 
-**Content sections** (in `_includes/`):
-- `about_me.html` — Bio narrative (#about)
-- `interests.html` — Skills, projects, research areas, personal interests grid (#interests)
-
-**CSS/JS stack:**
-- Bootstrap 3.2.0 (Bootswatch Flatly theme) — in `_includes/css/bootstrap.min.css`
-- Custom styles — in `_includes/css/main.css` (fonts: Montserrat headings, Lato body)
-- Font Awesome 4.x — in `css/font-awesome/`
-- jQuery 1.11.0, Bootstrap JS, jQuery Easing — in `js/`
-- `js/freelancer.js` — Smooth scrolling, floating labels, navbar scroll spy, mobile menu toggle
-- `js/cbpAnimatedHeader.js` — Navbar shrink-on-scroll effect
-
-## Key Details
-
-- Custom domain configured in `CNAME` file (joetorreggiani.com)
-- Site colors are defined in `_config.yml` under `color` and used via `{{ site.color.primary }}` etc. in templates
-- Social network links are in `_config.yml` under `networks` and rendered in the footer
-- No Sass preprocessing is used despite jekyll-sass-converter being in the dependency tree — CSS is plain and concatenated via Liquid
-- The `_includes/css/` directory is an unconventional location for stylesheets (inherited from the template)
+`script/knowledge.rb` **owns only the front matter** of each generated page: it rewrites the
+block between the `---` fences, preserves any hand-written body below it, and prunes pages
+(and emptied directories) whose entry is gone. `knowledge/index.html` is hand-written and
+never pruned. Write topic notes as plain HTML `<h2>` sections in the body — the `<h1>`,
+summary, and prerequisites come from the layout. `just knowledge-check` validates without
+writing: every `requires` and foundation reference resolves, `requires` is only used across
+subdisciplines, no duplicate topic refs, and the prerequisite graph (declared *and*
+sequential edges) has no cycles.

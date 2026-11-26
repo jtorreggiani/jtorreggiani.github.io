@@ -7,9 +7,255 @@ title: Organic Chemistry
 description: "Notes on Organic Chemistry in Joe Torreggiani's knowledge base: Carbon frameworks, functional groups, and mechanisms."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Organic chemistry is the chemistry of carbon, and it exists as its own
+  subject because carbon alone bonds strongly to itself four times over,
+  building chains, rings, and branches without limit. The subject looks like
+  millions of compounds but is carried by one simplification: a molecule is
+  an inert carbon skeleton plus a few reactive decorations, and the
+  decorations &mdash; not the skeleton &mdash; decide the chemistry. Learn
+  the decorations and how electrons move during a reaction, and the millions
+  collapse into a few dozen patterns.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Carbon's four bonds</h3>
+    <p class="concept-claim">
+      With four valence electrons, carbon makes four covalent bonds &mdash;
+      to itself and to a handful of other elements &mdash; and its C&ndash;C
+      bonds are strong enough that chains and rings of any length persist.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>How many bonds does a neutral carbon atom form?</dt><dd>four</dd></div>
+      <div class="item"><dt>What property of carbon permits endless chains?</dt><dd>strong carbon&ndash;carbon bonds</dd></div>
+      <div class="item"><dt>Why doesn't silicon, also four-bonding, match carbon's chemistry?</dt><dd>its self-bonds are much weaker</dd></div>
+      <div class="item"><dt>What geometry do four single bonds on carbon take?</dt><dd>tetrahedral</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Hydrocarbons and skeletal drawing</h3>
+    <p class="concept-claim">
+      The plainest organic molecules are hydrocarbons &mdash; carbon and
+      hydrogen only: alkanes with all single bonds, alkenes with a C=C double
+      bond, alkynes with a triple; chemists draw them as skeletal zigzags
+      where each unlabeled vertex is a carbon with its hydrogens implied.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What distinguishes an alkene from an alkane?</dt><dd>a carbon&ndash;carbon double bond</dd></div>
+      <div class="item"><dt>What does a bare vertex mean in a skeletal drawing?</dt><dd>a carbon with enough H to make four bonds</dd></div>
+      <div class="item"><dt>What is the formula pattern of an alkane?</dt><dd>C&#8345;H&#8322;&#8345;&#8330;&#8322;</dd></div>
+      <div class="item"><dt>Why are alkanes so unreactive?</dt><dd>their C&ndash;C and C&ndash;H bonds are strong and nonpolar</dd></div>
+      <div class="item"><dt>Which part of an alkene reacts?</dt><dd>the double bond</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Isomers</h3>
+    <p class="concept-claim">
+      One molecular formula can name many molecules: constitutional isomers
+      connect the same atoms differently, while stereoisomers connect them
+      identically but arrange them differently in space &mdash; including
+      mirror-image pairs that biology tells apart ruthlessly.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What differs between constitutional isomers?</dt><dd>which atoms are bonded to which</dd></div>
+      <div class="item"><dt>What differs between stereoisomers?</dt><dd>only the 3-D arrangement</dd></div>
+      <div class="item"><dt>What is a chiral molecule?</dt><dd>one not superimposable on its mirror image</dd></div>
+      <div class="item"><dt>Why does biology distinguish mirror-image isomers?</dt><dd>its receptors and enzymes are themselves chiral</dd></div>
+      <div class="item"><dt>Do isomers share physical properties?</dt><dd>generally not &mdash; structure sets properties</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Functional groups</h3>
+    <p class="concept-claim">
+      A functional group is a small reactive cluster of atoms &mdash; the
+      hydroxyl &ndash;OH of alcohols, the carbonyl C=O of ketones and
+      aldehydes, the carboxyl &ndash;COOH of acids, the amine &ndash;NH&#8322;
+      of bases &mdash; and a molecule's chemistry is read off its groups,
+      almost regardless of skeleton.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What group makes a molecule an alcohol?</dt><dd>a hydroxyl, &ndash;OH</dd></div>
+      <div class="item"><dt>What group is shared by ketones and aldehydes?</dt><dd>the carbonyl, C=O</dd></div>
+      <div class="item"><dt>Which group makes an organic molecule acidic?</dt><dd>the carboxyl, &ndash;COOH</dd></div>
+      <div class="item"><dt>Which group accepts H&#8314;, making a molecule basic?</dt><dd>the amine, &ndash;NH&#8322;</dd></div>
+      <div class="item"><dt>Why do ethanol and cholesterol share any chemistry at all?</dt><dd>both carry the hydroxyl group</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Polarity, solubility, and boiling</h3>
+    <p class="concept-claim">
+      The hydrocarbon skeleton is nonpolar and water-fearing; most functional
+      groups are polar and water-loving; a molecule's solubility and boiling
+      point are the tug-of-war between the two, decided by their relative
+      sizes.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why does ethanol mix with water in all proportions?</dt><dd>its &ndash;OH hydrogen-bonds and its chain is short</dd></div>
+      <div class="item"><dt>Why is octanol barely water-soluble despite its &ndash;OH?</dt><dd>its long nonpolar chain dominates</dd></div>
+      <div class="item"><dt>Why do boiling points climb along the alkane series?</dt><dd>dispersion attraction grows with chain length</dd></div>
+      <div class="item"><dt>What does "hydrophobic" describe?</dt><dd>nonpolar portions that avoid water</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Mechanism: electrons on the move</h3>
+    <p class="concept-claim">
+      A mechanism narrates a reaction as electron-pair movements, drawn as
+      curved arrows from where a pair is to where it goes; electron-rich
+      attackers are nucleophiles, electron-poor targets are electrophiles,
+      and every step is one of the two meeting.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a curved arrow depict?</dt><dd>the movement of one electron pair</dd></div>
+      <div class="item"><dt>What is a nucleophile?</dt><dd>an electron-rich species seeking positive charge</dd></div>
+      <div class="item"><dt>What is an electrophile?</dt><dd>an electron-poor species seeking electrons</dd></div>
+      <div class="item"><dt>In what direction does the arrow point?</dt><dd>from the electron pair to its destination</dd></div>
+      <div class="item"><dt>Why are mechanisms worth more than memorized products?</dt><dd>a few steps regenerate thousands of reactions</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The three master reaction patterns</h3>
+    <p class="concept-claim">
+      Most organic reactions are one of three moves: substitution swaps one
+      group on a carbon for another, addition breaks a double bond to attach
+      two new groups, and elimination removes two groups to create a double
+      bond &mdash; addition run backwards.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a substitution reaction do?</dt><dd>swaps one group on a carbon for another</dd></div>
+      <div class="item"><dt>What does addition do to a double bond?</dt><dd>opens it, attaching a group to each carbon</dd></div>
+      <div class="item"><dt>How are addition and elimination related?</dt><dd>each reverses the other</dd></div>
+      <div class="item"><dt>Which pattern turns an alkene into an alcohol with water?</dt><dd>addition</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Polymers</h3>
+    <p class="concept-claim">
+      Repeat a small molecule's bonding move thousands of times and you get a
+      polymer: a chain of repeating units, built either by successive
+      additions across double bonds (polyethylene) or by joining groups with
+      loss of water (nylon, and biology's proteins and DNA).
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a polymer?</dt><dd>a long chain of repeating bonded units</dd></div>
+      <div class="item"><dt>What is the repeating unit called before joining?</dt><dd>a monomer</dd></div>
+      <div class="item"><dt>How does polyethylene grow?</dt><dd>by repeated addition across C=C bonds</dd></div>
+      <div class="item"><dt>What small molecule departs in condensation polymerization?</dt><dd>water</dd></div>
+      <div class="item"><dt>What biological polymer is built from amino acid monomers?</dt><dd>protein</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">Find every constitutional isomer of C&#8325;H&#8321;&#8322; (pentane's formula).</p>
+    <p class="problem-drills">Drills: systematic enumeration of skeletons, longest chain first.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Straight chain of 5: pentane.</li>
+        <li>Chain of 4 with one branch: the branch can only sit on an inner carbon &mdash; 2-methylbutane.</li>
+        <li>Chain of 3 with two branches: both on the middle carbon &mdash; 2,2-dimethylpropane.</li>
+        <li>A 3-chain with branches elsewhere just recreates the earlier skeletons.</li>
+        <li>Three isomers, and the count is proven by the exhaustion, not recall.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Classify the oxygen chemistry in ethanol (CH&#8323;CH&#8322;OH), acetic
+      acid (CH&#8323;COOH), and acetone (CH&#8323;COCH&#8323;), and rank their
+      acidity in water.
+    </p>
+    <p class="problem-drills">Drills: reading reactivity from the functional group alone.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Ethanol carries a hydroxyl: an alcohol.</li>
+        <li>Acetic acid carries a carboxyl: a carboxylic acid.</li>
+        <li>Acetone's C=O sits between two carbons: a ketone, no O&ndash;H at all.</li>
+        <li>Acidity needs a donatable H on oxygen: acetic acid &gt; ethanol &gt; acetone.</li>
+        <li>The carboxyl wins because its anion spreads charge over two oxygens.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Predict the product of HBr adding to propene, CH&#8322;=CH&ndash;CH&#8323;.</p>
+    <p class="problem-drills">Drills: addition via the more stable intermediate (Markovnikov's outcome).</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The double bond is electron-rich; H&#8314; is the electrophile and attacks first.</li>
+        <li>H can land on either double-bond carbon, leaving a positive charge on the other.</li>
+        <li>A positive carbon is steadied by attached carbons: the middle position beats the end.</li>
+        <li>So H adds to the end carbon, and the positive middle carbon takes Br&#8315;.</li>
+        <li>Product: 2-bromopropane, CH&#8323;&ndash;CHBr&ndash;CH&#8323;.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Narrate the substitution of OH&#8315; for Br in bromomethane,
+      CH&#8323;Br + OH&#8315; &rarr; CH&#8323;OH + Br&#8315;, as a one-step
+      mechanism.
+    </p>
+    <p class="problem-drills">Drills: nucleophile and electrophile roles, with the arrows in order.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Bromine's electronegativity leaves the carbon slightly positive: the electrophile.</li>
+        <li>Hydroxide, electron-rich, is the nucleophile; it attacks the carbon from the side opposite Br.</li>
+        <li>First arrow: a lone pair on O to the carbon, forming the new C&ndash;O bond.</li>
+        <li>Second arrow, same instant: the C&ndash;Br pair leaves onto bromine.</li>
+        <li>Carbon never exceeds four bonds, and the molecule inverts like an umbrella in wind.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Cooking oil (long hydrocarbon chains with a few C=C bonds) is liquid;
+      fully hydrogenated fat is solid. Explain what hydrogenation did, by
+      pattern and by consequence.
+    </p>
+    <p class="problem-drills">Drills: connecting a reaction pattern to a bulk property.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Hydrogenation adds H&#8322; across each C=C: the addition pattern.</li>
+        <li>A C=C bond puts a rigid kink in a chain; removing it lets the chain straighten.</li>
+        <li>Straight chains pack closely, so dispersion attraction between molecules grows.</li>
+        <li>Stronger attraction raises the melting point past room temperature: the fat is solid.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Jonathan Clayden, Nick Greeves, and Stuart Warren, <cite>Organic Chemistry</cite> &mdash; the mechanism-first treatment this outline follows.</li>
+  <li>John McMurry, <cite>Organic Chemistry</cite> &mdash; the standard systematic tour of functional groups.</li>
+  <li>James Keeler and Peter Wothers, <cite>Why Chemical Reactions Happen</cite> &mdash; the electron-movement picture beneath the arrows.</li>
+</ul>

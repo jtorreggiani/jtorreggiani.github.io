@@ -7,9 +7,37 @@ title: Neural Networks and Deep Learning
 description: "Notes on Neural Networks and Deep Learning in Joe Torreggiani's knowledge base: Backpropagation, architectures, and training dynamics."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">Introductory core notes. Read the explanation before trying to recall the answers. <a href="{{ site.baseurl }}/knowledge/#format">How to use these notes.</a></p>
+
+<h2>The whole, before the parts</h2>
+<p>A neural network is a model built from connected layers of adjustable computations. Training changes numerical parameters to reduce a chosen error measure; adding layers does not remove the need for good data and evaluation.</p>
+
+<h2>Core concepts</h2>
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Parameter</h3>
+    <p class="concept-claim">A parameter is a numerical value adjusted during model fitting.</p>
+    <dl class="item-list"><div class="item"><dt>What does training change in a neural network?</dt><dd>its parameters</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Loss</h3>
+    <p class="concept-claim">A loss is a numerical measure of how poorly a model meets its training objective.</p>
+    <dl class="item-list"><div class="item"><dt>What direction does ordinary loss-minimizing training seek?</dt><dd>lower loss</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Backpropagation</h3>
+    <p class="concept-claim">Backpropagation efficiently calculates how parameters contribute to changes in loss.</p>
+    <dl class="item-list"><div class="item"><dt>What information does backpropagation supply for an update?</dt><dd>gradients of the loss</dd></div></dl>
+  </li>
+</ol>
+
+<h2>Try an example</h2>
+<p>Training error keeps falling while error on held-out data rises. Should more training automatically be preferred?</p>
+<details class="problem-steps">
+  <summary>Show the reasoning</summary>
+  <p>No. This pattern suggests overfitting: the model is improving on its training examples without improving the intended generalization.</p>
+</details>
+
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://aima.cs.berkeley.edu/">Artificial Intelligence: A Modern Approach</a> — background and further study for this introduction.</li></ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

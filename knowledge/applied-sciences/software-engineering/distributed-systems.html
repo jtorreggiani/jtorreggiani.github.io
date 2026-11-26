@@ -7,9 +7,37 @@ title: Distributed Systems
 description: "Notes on Distributed Systems in Joe Torreggiani's knowledge base: Consistency, partition tolerance, consensus, and failure."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">Introductory core notes. Read the explanation before trying to recall the answers. <a href="{{ site.baseurl }}/knowledge/#format">How to use these notes.</a></p>
+
+<h2>The whole, before the parts</h2>
+<p>A distributed system has components communicating across a network. Components can fail independently, and a delayed response can be hard to distinguish from a failed operation.</p>
+
+<h2>Core concepts</h2>
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Partial failure</h3>
+    <p class="concept-claim">Partial failure occurs when some components fail while others continue.</p>
+    <dl class="item-list"><div class="item"><dt>Does one unavailable service prove the whole system stopped?</dt><dd>no</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Idempotency</h3>
+    <p class="concept-claim">An operation is idempotent when repeating it has the same intended effect as doing it once.</p>
+    <dl class="item-list"><div class="item"><dt>Why is idempotency useful for retries?</dt><dd>it prevents repeated requests from multiplying the effect</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Replication</h3>
+    <p class="concept-claim">Replication stores or maintains copies across components.</p>
+    <dl class="item-list"><div class="item"><dt>Why can replicas temporarily disagree?</dt><dd>updates take time to reach them</dd></div></dl>
+  </li>
+</ol>
+
+<h2>Try an example</h2>
+<p>A payment request times out. Is immediately issuing a new payment with a new identifier safe?</p>
+<details class="problem-steps">
+  <summary>Show the reasoning</summary>
+  <p>Not necessarily. The first payment may have succeeded despite the lost reply. Reusing an agreed request identifier can allow the service to recognize the retry.</p>
+</details>
+
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://abseil.io/resources/swe-book">Software Engineering at Google</a> — background and further study for this introduction.</li></ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

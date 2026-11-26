@@ -7,9 +7,268 @@ title: Evolution
 description: "Notes on Evolution in Joe Torreggiani's knowledge base: Selection, drift, speciation — biology's organizing theory."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Evolution is the theory that makes the rest of biology hang together: it
+  explains why organisms fit their environments, why they share machinery
+  down to the genetic code, and why the living world is one family tree.
+  The single idea that carries it is an algorithm, not a force: whenever
+  individuals vary, the variation is heritable, and it affects how many
+  offspring they leave, the composition of the population must shift
+  &mdash; no foresight, no goal, just arithmetic compounding over
+  generations. Everything on this page is either that algorithm, the other
+  processes that shift populations alongside it, or the evidence that it
+  has been running for several billion years.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Descent with modification</h3>
+    <p class="concept-claim">
+      Darwin's claim has two halves: all species descend from common
+      ancestors (one family tree), and lineages change as they descend
+      &mdash; so similarity measures kinship, and differences accumulate
+      with time since the split.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What are the two halves of Darwin's claim?</dt><dd>common ancestry, and change along lineages</dd></div>
+      <div class="item"><dt>What does similarity between species measure?</dt><dd>how recently they shared an ancestor</dd></div>
+      <div class="item"><dt>What shape does common ancestry give life's history?</dt><dd>a single branching tree</dd></div>
+      <div class="item"><dt>Did humans descend from modern chimpanzees?</dt><dd>no &mdash; both descend from a shared ancestor</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Natural selection's three requirements</h3>
+    <p class="concept-claim">
+      Natural selection operates wherever three conditions hold, in this
+      order of checking: (1) individuals vary, (2) the variation is
+      heritable, (3) the variation affects survival or reproduction;
+      remove any one and selection stops.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is requirement 1?</dt><dd>individuals vary</dd></div>
+      <div class="item"><dt>What is requirement 2?</dt><dd>the variation is heritable</dd></div>
+      <div class="item"><dt>What is requirement 3?</dt><dd>the variation affects survival or reproduction</dd></div>
+      <div class="item"><dt>Why can't selection act on a trait acquired by exercise?</dt><dd>it is not heritable</dd></div>
+      <div class="item"><dt>What happens in a population of identical clones?</dt><dd>no variation, so no selection</dd></div>
+      <div class="item"><dt>Does selection require anyone to die?</dt><dd>no &mdash; differing offspring counts suffice</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Fitness and adaptation</h3>
+    <p class="concept-claim">
+      Fitness is an individual's expected contribution of offspring to the
+      next generation &mdash; nothing about strength or virtue &mdash; and
+      an adaptation is a trait that spread because it raised fitness in a
+      particular environment.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does fitness measure?</dt><dd>expected offspring contributed to the next generation</dd></div>
+      <div class="item"><dt>Is "survival of the fittest" circular?</dt><dd>no &mdash; fitness is predictable from traits in advance</dd></div>
+      <div class="item"><dt>What makes a trait an adaptation?</dt><dd>it spread because it raised fitness</dd></div>
+      <div class="item"><dt>Is fitness fixed per trait?</dt><dd>no &mdash; it depends on the environment</dd></div>
+      <div class="item"><dt>Can a trait lower survival yet raise fitness?</dt><dd>yes, if it raises mating success more</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Populations evolve; individuals do not</h3>
+    <p class="concept-claim">
+      Evolution is change in a population's allele frequencies across
+      generations; an individual's genotype is fixed at conception, so the
+      unit that evolves is the population, and the thing that changes is
+      the bookkeeping of alleles.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What quantity changes when a population evolves?</dt><dd>its allele frequencies</dd></div>
+      <div class="item"><dt>Why can't an individual evolve?</dt><dd>its genotype is fixed at conception</dd></div>
+      <div class="item"><dt>A population has 60 A alleles out of 200 at a gene. What is A's frequency?</dt><dd>0.3</dd></div>
+      <div class="item"><dt>Over what timescale is evolution measured?</dt><dd>generations</dd></div>
+      <div class="item"><dt>Where do the alleles that frequencies track come from?</dt><dd>mutation, ultimately</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Genetic drift: chance also shifts frequencies</h3>
+    <p class="concept-claim">
+      Allele frequencies also wander by pure sampling luck &mdash; who
+      happens to breed &mdash; and this drift is strongest in small
+      populations, where it can fix or erase alleles regardless of their
+      effect on fitness.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What causes drift?</dt><dd>sampling luck in who breeds</dd></div>
+      <div class="item"><dt>Where is drift strongest?</dt><dd>in small populations</dd></div>
+      <div class="item"><dt>How does drift differ from selection in direction?</dt><dd>drift has none &mdash; it is random</dd></div>
+      <div class="item"><dt>What is a population bottleneck's effect on variation?</dt><dd>it strips variation by heavy drift</dd></div>
+      <div class="item"><dt>Can a harmful allele spread by drift?</dt><dd>yes, especially in a small population</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Hardy-Weinberg: the null model</h3>
+    <p class="concept-claim">
+      With no selection, drift, mutation, migration, or mate choice, allele
+      frequencies <var>p</var> and <var>q</var> stay constant and genotypes
+      settle at <var>p&sup2;</var>, <var>2pq</var>, <var>q&sup2;</var>
+      &mdash; so evolution is detected as a measured departure from this
+      baseline.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does Hardy-Weinberg predict about allele frequencies?</dt><dd>unchanged, absent any evolutionary force</dd></div>
+      <div class="item"><dt>What fraction are heterozygotes at equilibrium?</dt><dd><var>2pq</var></dd></div>
+      <div class="item"><dt>If <var>q</var> = 0.1, what fraction shows the recessive phenotype?</dt><dd>0.01</dd></div>
+      <div class="item"><dt>What is the model's scientific use?</dt><dd>a baseline whose violation reveals evolution</dd></div>
+      <div class="item"><dt>Why must <var>p + q</var> = 1?</dt><dd>the frequencies of all alleles sum to one</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Speciation: one population becomes two</h3>
+    <p class="concept-claim">
+      A species is a set of populations whose members can interbreed; a
+      new species forms when a barrier &mdash; usually geographic &mdash;
+      splits a population and the halves diverge by selection and drift
+      until they can no longer interbreed even when reunited.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What defines a species under this concept?</dt><dd>populations whose members can interbreed</dd></div>
+      <div class="item"><dt>What usually starts a speciation event?</dt><dd>a geographic barrier splitting a population</dd></div>
+      <div class="item"><dt>What drives the separated halves apart?</dt><dd>selection and drift acting independently</dd></div>
+      <div class="item"><dt>When is speciation complete?</dt><dd>when the halves can no longer interbreed</dd></div>
+      <div class="item"><dt>Why are island chains speciation factories?</dt><dd>each island isolates its own population</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The evidence converges</h3>
+    <p class="concept-claim">
+      Independent lines of evidence agree on the same tree: fossils appear
+      in the predicted order in the rock record, homology &mdash; shared
+      structure inherited from a common ancestor &mdash; links anatomy
+      across species, and DNA sequence differences grow with time since
+      divergence.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is homology?</dt><dd>shared structure inherited from a common ancestor</dd></div>
+      <div class="item"><dt>Why is the same bone layout in a bat wing and a whale flipper telling?</dt><dd>common ancestry, not shared function, explains it</dd></div>
+      <div class="item"><dt>What do DNA differences between two species estimate?</dt><dd>time since their lineages split</dd></div>
+      <div class="item"><dt>What fossil observation would break the theory?</dt><dd>a modern animal in rock far older than its lineage</dd></div>
+      <div class="item"><dt>What makes converging independent lines so persuasive?</dt><dd>unrelated methods agreeing by chance is implausible</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">What selection cannot do</h3>
+    <p class="concept-claim">
+      Selection has no foresight and no goal: it can only favor variants
+      already present, only against the current environment, and only by
+      modifying what exists &mdash; which is why organisms carry workable
+      kludges rather than clean designs.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Can selection favor a trait for future usefulness?</dt><dd>no &mdash; only present fitness counts</dd></div>
+      <div class="item"><dt>Why do organisms carry suboptimal designs?</dt><dd>selection can only modify what it inherits</dd></div>
+      <div class="item"><dt>Does evolution make organisms "more advanced" over time?</dt><dd>no &mdash; only better fit to current conditions</dd></div>
+      <div class="item"><dt>Does a mutation arise because it is needed?</dt><dd>no &mdash; mutation is blind to need</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      In a population at Hardy-Weinberg equilibrium, 9% of individuals
+      show a recessive phenotype. Find both allele frequencies and the
+      fraction of carriers (heterozygotes).
+    </p>
+    <p class="problem-drills">Drills: running the null model backwards from a phenotype count.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Recessive phenotype means genotype frequency <var>q&sup2;</var> = 0.09.</li>
+        <li>So <var>q</var> = 0.3.</li>
+        <li>Then <var>p</var> = 1 - 0.3 = 0.7.</li>
+        <li>Carriers: <var>2pq</var> = 2 &times; 0.7 &times; 0.3 = 0.42.</li>
+        <li>Check: 0.49 + 0.42 + 0.09 = 1. &#10003; Note the hidden allele outnumbers its visible phenotype.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Allele B has frequency 0.5, and B-carriers leave 10% more offspring
+      each generation. Estimate B's frequency after one generation and
+      state what keeps happening after that.
+    </p>
+    <p class="problem-drills">Drills: selection as compounding arithmetic on frequencies.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Weight each allele by its reproductive success: B gets 0.5 &times; 1.1 = 0.55 shares, the alternative 0.5 &times; 1.0 = 0.50.</li>
+        <li>New frequency of B: 0.55 / (0.55 + 0.50) &asymp; 0.524.</li>
+        <li>A 2.4-point shift looks small for one generation.</li>
+        <li>But the same multiplication repeats every generation, compounding like interest.</li>
+        <li>Within some dozens of generations B dominates the population &mdash; small advantage, relentless arithmetic.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Explain the long neck of the giraffe twice &mdash; once as Lamarck
+      would (stretching inherited) and once as Darwin would &mdash; and
+      name the observation that decides between them.
+    </p>
+    <p class="problem-drills">Drills: reconstructing the two arguments and testing requirement 2.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Lamarck: each giraffe stretches its neck in life, and the stretched neck passes to its offspring.</li>
+        <li>Darwin: necks vary at birth; longer-necked individuals feed and breed better; their heritable advantage accumulates.</li>
+        <li>The decisive question is requirement 2: are acquired stretches heritable?</li>
+        <li>Observation: changes to an animal's body during life do not rewrite the DNA its offspring receive.</li>
+        <li>So Lamarck's mechanism fails at inheritance; Darwin's uses only variation already present at birth.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A patient stops antibiotics early and the infection returns, now
+      resistant. Walk the selection algorithm through this case.
+    </p>
+    <p class="problem-drills">Drills: applying the three requirements to a live example.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Variation: the bacterial population contains rare variants less harmed by the drug (requirement 1).</li>
+        <li>Heritability: bacteria pass their DNA, resistance included, to daughter cells (requirement 2).</li>
+        <li>Differential survival: the partial course kills the sensitive majority; the resistant minority survives (requirement 3).</li>
+        <li>The survivors repopulate, so the returning infection is drawn almost wholly from resistant stock.</li>
+        <li>Note what did NOT happen: the drug caused no resistance; it only selected variants already there.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Charles Darwin, <cite>On the Origin of Species</cite> &mdash; the original argument, still the clearest statement of the algorithm.</li>
+  <li>Douglas Futuyma and Mark Kirkpatrick, <cite>Evolution</cite> &mdash; the standard modern textbook, including population genetics and speciation.</li>
+  <li>Richard Dawkins, <cite>The Selfish Gene</cite> &mdash; the gene's-eye accounting that makes fitness arithmetic vivid.</li>
+  <li>Jerry Coyne, <cite>Why Evolution Is True</cite> &mdash; the converging lines of evidence assembled in one place.</li>
+</ul>

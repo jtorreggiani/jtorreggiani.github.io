@@ -2203,3 +2203,237 @@ ol.discipline-card-topics li::before {
     padding: var(--space-xl) 0;
   }
 }
+
+/* ============================================
+   27. Topic notes: concepts, items, problems
+
+   The notes are written to be lifted into spaced repetition, which fixes
+   their shape (Wozniak's 20 rules): one fact per item, shortest correct
+   answer, nothing that has to be recited as a set. The styling has to keep
+   that shape legible -- a prompt and its answer must read as one unit, and
+   items must stay distinguishable from the prose around them.
+   ============================================ */
+.note-method {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  padding-left: var(--space-md);
+  border-left: 2px solid var(--color-border);
+  margin-bottom: var(--space-lg);
+}
+
+.concept-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: concept;
+}
+
+.concept {
+  counter-increment: concept;
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.concept:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.concept-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.2rem;
+  line-height: 1.4;
+}
+
+/* The number is the reading order, which is load-bearing here: a concept
+   assumes the ones above it. Generated, so it never drifts from the markup. */
+.concept-title::before {
+  content: counter(concept) ". ";
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.concept-claim {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin: 0 0 var(--space-sm);
+}
+
+/* Prompt-and-answer pairs. Stacked rather than two-column: a prompt and its
+   answer have to read as one unit at 320px as well as on a wide screen, and
+   side-by-side columns break that pairing long before they run out of room. */
+.item-list {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.item-list .item {
+  padding: 0.4rem 0;
+}
+
+.item-list .item + .item {
+  border-top: 1px solid var(--color-border);
+}
+
+.item-list dt {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.item-list dd {
+  margin: 0.1rem 0 0 var(--space-md);
+  color: var(--color-text);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* The arrow is decoration; the dt/dd relationship already carries the meaning
+   for assistive tech, so it is kept out of the accessibility tree. */
+.item-list dd::before {
+  content: "\2192\00a0";
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+@supports (content: "x" / "") {
+  .item-list dd::before {
+    content: "\2192\00a0" / "";
+  }
+}
+
+.problem-list {
+  margin: 0;
+  padding-left: var(--space-md);
+}
+
+.problem {
+  padding: var(--space-xs) 0;
+}
+
+.problem-ask {
+  color: var(--color-text);
+  line-height: 1.7;
+  margin: 0 0 0.2rem;
+}
+
+.problem-drills {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin: 0 0 0.2rem;
+}
+
+/* Steps are collapsed because a solution in view is a problem not attempted.
+   <details> rather than script: it works with no JS, is keyboard operable,
+   and is searchable in-page in current browsers. */
+.problem-steps > summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  padding: 0.2rem 0;
+}
+
+.problem-steps > summary:hover {
+  color: var(--color-primary-light);
+}
+
+.problem-steps[open] > summary {
+  margin-bottom: 0.2rem;
+}
+
+.problem-steps ol {
+  margin: 0 0 var(--space-xs);
+  padding-left: var(--space-md);
+  font-size: 0.95rem;
+}
+
+.problem-steps li {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  padding: 0.1rem 0;
+}
+
+.source-list {
+  padding-left: var(--space-md);
+  font-size: 0.95rem;
+}
+
+.source-list li {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  padding: 0.1rem 0;
+}
+
+/* Inline maths set off from the prose without pulling in a maths renderer:
+   these notes stay plain HTML so they can be read, diffed, and copied into a
+   repetition app unchanged. */
+.topic-notes var,
+.topic-notes code {
+  font-style: normal;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  color: var(--color-text);
+  background: var(--code-bg);
+  padding: 0.05em 0.3em;
+  border-radius: var(--radius-sm);
+}
+
+.topic-notes h3 {
+  font-size: 1.05rem;
+}
+
+/* ============================================
+   28. Subdiscipline definition, terminology, and core details
+
+   Every subdiscipline opens with one plain sentence saying what the field
+   studies, then its core prompt/answer pairs. The order is the point: rule 2
+   of the twenty rules is learn before you memorise, so the definition has to
+   be read before the items, and the items reuse `.item-list` from section 27
+   because they are the same kind of object as a topic's items.
+   ============================================ */
+.subdiscipline-definition {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  margin: 0 0 var(--space-md);
+  padding-left: var(--space-md);
+  border-left: 3px solid var(--color-primary-light);
+}
+
+/* Glossary entries: term bold, definition under it. Deliberately quieter than
+   the Q/A items below them -- terms are introduced here, exercised there. */
+.term-list {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.term-list .term {
+  padding: 0.4rem 0;
+}
+
+.term-list .term + .term {
+  border-top: 1px solid var(--color-border);
+}
+
+.term-list dt {
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.term-list dd {
+  margin: 0.1rem 0 0 var(--space-md);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.core-heading {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin: var(--space-lg) 0 var(--space-xs);
+}

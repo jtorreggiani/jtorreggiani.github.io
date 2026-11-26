@@ -7,9 +7,281 @@ title: Anatomy and Physiology
 description: "Notes on Anatomy and Physiology in Joe Torreggiani's knowledge base: Structure and function of the human body."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Anatomy is what the body is built of; physiology is what the parts do. One
+  idea carries the whole subject: every structure earns its shape by the job
+  it performs, and every organ system exists to hold some quantity of the
+  internal environment &mdash; oxygen, pressure, temperature, fuel &mdash;
+  steady while the outside world changes. Learn each system by asking what it
+  keeps constant, how it senses drift, and what it does to push the value
+  back. Disease, which comes later in this sequence, is almost always one of
+  those corrections failing or overshooting.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Structure determines function</h3>
+    <p class="concept-claim">
+      Anatomy and physiology are one subject read in two directions: a
+      structure's shape predicts its job, and a job predicts the shape that
+      must be doing it. Tissue is the level where this is clearest &mdash; a
+      tissue is a group of similar cells doing one kind of work, and organs
+      are assemblies of tissues.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does anatomy study that physiology does not?</dt><dd>structure, not function</dd></div>
+      <div class="item"><dt>Why is the lung's gas-exchange surface folded into millions of tiny sacs?</dt><dd>to maximize surface area in a fixed volume</dd></div>
+      <div class="item"><dt>What does a thick muscular wall in a chamber predict about its job?</dt><dd>it pumps against high resistance</dd></div>
+      <div class="item"><dt>What is a tissue?</dt><dd>similar cells specialized for one kind of work</dd></div>
+      <div class="item"><dt>What is an organ, in terms of tissues?</dt><dd>several tissues assembled for one function</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Homeostasis and negative feedback</h3>
+    <p class="concept-claim">
+      Homeostasis is the holding of an internal variable near a set point; the
+      standard machinery is negative feedback, in which a sensor detects
+      drift and an effector acts to oppose it.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does negative feedback do to a disturbance?</dt><dd>opposes it</dd></div>
+      <div class="item"><dt>In a feedback loop, what does the sensor report drift against?</dt><dd>the set point</dd></div>
+      <div class="item"><dt>What corrects a rise in body temperature?</dt><dd>sweating and skin vessel dilation</dd></div>
+      <div class="item"><dt>Why does shivering make sense as a response to cold?</dt><dd>muscle contraction generates heat</dd></div>
+      <div class="item"><dt>What happens to a regulated variable when its feedback loop breaks?</dt><dd>it drifts without correction</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The heart as two pumps in series</h3>
+    <p class="concept-claim">
+      The heart is two pumps joined side by side: the right side drives blood
+      through the lungs, the left through the body, and the same volume must
+      pass through both per minute. Cardiac output is that volume &mdash;
+      heart rate times the stroke volume ejected per beat.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Where does the right side of the heart send blood?</dt><dd>to the lungs</dd></div>
+      <div class="item"><dt>Where does the left side of the heart send blood?</dt><dd>to the rest of the body</dd></div>
+      <div class="item"><dt>What two numbers multiply to give cardiac output?</dt><dd>heart rate and stroke volume</dd></div>
+      <div class="item"><dt>Why must the two sides pump equal volumes over time?</dt><dd>they are in series; blood would pool otherwise</dd></div>
+      <div class="item"><dt>What do heart valves prevent?</dt><dd>backward flow</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Circulation and blood pressure</h3>
+    <p class="concept-claim">
+      Blood flows down a pressure gradient; arterial pressure is set by how
+      hard the heart pumps and how much the small vessels resist, so flow
+      obeys the same logic as current in a circuit: flow equals pressure
+      difference over resistance.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What drives blood through any vessel?</dt><dd>a pressure difference across it</dd></div>
+      <div class="item"><dt>Which vessels contribute most of the resistance?</dt><dd>the small arteries and arterioles</dd></div>
+      <div class="item"><dt>What happens to pressure if resistance rises and output is unchanged?</dt><dd>pressure rises</dd></div>
+      <div class="item"><dt>Where does exchange of gases and nutrients with tissue occur?</dt><dd>in the capillaries</dd></div>
+      <div class="item"><dt>Why are capillary walls one cell thick?</dt><dd>short diffusion distance speeds exchange</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Lungs: ventilation plus diffusion</h3>
+    <p class="concept-claim">
+      Breathing is two steps: ventilation moves air in and out by changing
+      chest volume, and diffusion moves oxygen and carbon dioxide across the
+      thin air&ndash;blood barrier, each gas running down its own
+      concentration gradient.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What muscle does most of the work of quiet inhalation?</dt><dd>the diaphragm</dd></div>
+      <div class="item"><dt>Why does air enter when the chest expands?</dt><dd>lung pressure falls below atmospheric</dd></div>
+      <div class="item"><dt>What moves oxygen from air sac to blood?</dt><dd>diffusion down its gradient</dd></div>
+      <div class="item"><dt>Which gas is the main driver of the urge to breathe?</dt><dd>carbon dioxide</dd></div>
+      <div class="item"><dt>What carries almost all oxygen in blood?</dt><dd>hemoglobin in red cells</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Kidneys: filter everything, reclaim what you want</h3>
+    <p class="concept-claim">
+      The kidney works by wholesale filtration followed by selective
+      reclamation: it filters a large volume of plasma, then reabsorbs the
+      water and solutes worth keeping, so urine is what was filtered minus
+      what was taken back.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the kidney's first step on plasma?</dt><dd>filter it nearly indiscriminately</dd></div>
+      <div class="item"><dt>Why is filtering then reabsorbing better than secreting wastes one by one?</dt><dd>unknown wastes leave by default</dd></div>
+      <div class="item"><dt>What fraction of filtered water reaches the urine, roughly?</dt><dd>about one percent</dd></div>
+      <div class="item"><dt>Besides waste removal, what two balances do the kidneys hold?</dt><dd>water and salt</dd></div>
+      <div class="item"><dt>What happens to urine volume when you are dehydrated?</dt><dd>it falls as more water is reabsorbed</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Nervous system: fast, wired, addressed</h3>
+    <p class="concept-claim">
+      The nervous system signals with brief electrical impulses along neurons
+      &mdash; its cells &mdash; crossing from one neuron to the next at
+      synapses by chemical messengers; it is fast and point-to-point, like
+      wiring.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What kind of signal travels along a neuron?</dt><dd>a brief electrical impulse</dd></div>
+      <div class="item"><dt>How does a signal cross a synapse?</dt><dd>by a released chemical messenger</dd></div>
+      <div class="item"><dt>What is the path of a reflex, in order?</dt><dd>sensor, spinal cord, muscle &mdash; no brain required</dd></div>
+      <div class="item"><dt>Why are reflexes faster than deliberate movement?</dt><dd>the loop skips the brain</dd></div>
+      <div class="item"><dt>What does an impulse's strength encode &mdash; size or frequency?</dt><dd>frequency; each impulse is all-or-none</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Endocrine system: slow, broadcast, hormonal</h3>
+    <p class="concept-claim">
+      A hormone is a chemical signal released into the blood that acts on any
+      cell carrying its receptor; endocrine signaling is slower than nerves
+      but reaches everywhere, which suits regulating growth, fuel, and
+      reproduction.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>How does a hormone reach its target?</dt><dd>through the bloodstream</dd></div>
+      <div class="item"><dt>What determines whether a cell responds to a hormone?</dt><dd>whether it has the receptor</dd></div>
+      <div class="item"><dt>When blood sugar rises after a meal, what hormone responds?</dt><dd>insulin</dd></div>
+      <div class="item"><dt>What does insulin tell cells to do with glucose?</dt><dd>take it up and store it</dd></div>
+      <div class="item"><dt>Why is hormonal control the wrong tool for a reflex?</dt><dd>too slow and unaddressed</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Digestion: disassembly, then absorption</h3>
+    <p class="concept-claim">
+      The gut is a disassembly line: food is broken mechanically and
+      chemically into molecules small enough to cross the intestinal wall,
+      and absorption &mdash; the crossing itself &mdash; happens almost
+      entirely in the small intestine.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why must food be broken down before it can be used?</dt><dd>only small molecules cross the gut wall</dd></div>
+      <div class="item"><dt>Where does most absorption happen?</dt><dd>the small intestine</dd></div>
+      <div class="item"><dt>What does stomach acid contribute besides digestion?</dt><dd>killing swallowed microbes</dd></div>
+      <div class="item"><dt>What does the large intestine mainly reclaim?</dt><dd>water</dd></div>
+      <div class="item"><dt>Where does absorbed nutrient-rich blood go first?</dt><dd>to the liver</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      A resting adult has a heart rate of 70 beats/min and a stroke volume of
+      70 mL. Find the cardiac output, and the time for the whole blood volume
+      (about 5 L) to pass through the heart once.
+    </p>
+    <p class="problem-drills">Drills: cardiac output as rate &times; stroke volume.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Cardiac output = heart rate &times; stroke volume = 70 &times; 70 mL/min.</li>
+        <li>That is 4900 mL/min &asymp; 4.9 L/min.</li>
+        <li>Time for 5 L at 4.9 L/min: 5 / 4.9 &asymp; 1.02 min.</li>
+        <li>So the entire blood volume circulates about once a minute at rest.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      During exercise, cardiac output triples but arterial pressure rises only
+      modestly. Using flow = pressure difference / resistance, what must have
+      happened to resistance?
+    </p>
+    <p class="problem-drills">Drills: the circuit analogy for circulation.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Rearrange: resistance = pressure difference / flow.</li>
+        <li>Flow tripled; pressure rose only a little, call it nearly constant.</li>
+        <li>So resistance fell to roughly one third of its resting value.</li>
+        <li>Physiologically: arterioles in working muscle dilated, opening low-resistance paths.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      The kidneys filter about 180 L of plasma per day, yet urine output is
+      about 1.8 L. What fraction of filtered water is reabsorbed, and why does
+      this design cope well with a waste the body has never met?
+    </p>
+    <p class="problem-drills">Drills: filtration-then-reclamation as a default-out design.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Reabsorbed water = 180 &minus; 1.8 = 178.2 L/day.</li>
+        <li>Fraction reabsorbed = 178.2 / 180 = 0.99, i.e. 99%.</li>
+        <li>A novel waste is filtered like everything else.</li>
+        <li>No transporter reclaims it, so it stays in the filtrate and leaves in urine by default.</li>
+        <li>Secretion-only kidneys would need a dedicated mechanism per waste; filtration does not.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Trace the negative feedback loop that corrects a fall in blood pressure
+      when a person stands up quickly.
+    </p>
+    <p class="problem-drills">Drills: sensor, set point, effector &mdash; the loop as a sequence.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Standing pools blood in the legs; pressure at the chest-level sensors falls.</li>
+        <li>Pressure sensors in the large arteries fire less, reporting drift below set point.</li>
+        <li>The brainstem responds by driving heart rate up and narrowing arterioles.</li>
+        <li>Higher output and higher resistance both raise pressure &mdash; opposing the disturbance.</li>
+        <li>If the loop lags, the brain is briefly underperfused: the head-rush on standing.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Explain why nerve signaling, not hormones, controls the withdrawal of a
+      hand from a hot stove &mdash; and why hormones, not nerves, control
+      growth.
+    </p>
+    <p class="problem-drills">Drills: matching the signaling system to the job's speed and reach.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Withdrawal needs millisecond speed and a specific muscle target.</li>
+        <li>Nerves are fast and point-to-point: the reflex arc fits exactly.</li>
+        <li>A hormone would take seconds to circulate and would reach every tissue indiscriminately.</li>
+        <li>Growth needs coordination of nearly all tissues over years, not speed.</li>
+        <li>A blood-borne broadcast reaching every receptor-bearing cell fits that job instead.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Arthur C. Guyton and John E. Hall, <cite>Textbook of Medical Physiology</cite> &mdash; the standard treatment of every system as a regulated loop.</li>
+  <li>Lauralee Sherwood, <cite>Human Physiology: From Cells to Systems</cite> &mdash; homeostasis-first organization, the structure these notes follow.</li>
+  <li>Elaine N. Marieb and Katja Hoehn, <cite>Human Anatomy &amp; Physiology</cite> &mdash; the anatomy carried alongside the function it serves.</li>
+</ul>

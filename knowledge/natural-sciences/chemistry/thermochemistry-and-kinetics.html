@@ -7,9 +7,257 @@ title: Thermochemistry and Kinetics
 description: "Notes on Thermochemistry and Kinetics in Joe Torreggiani's knowledge base: Energy change, equilibrium, and reaction rate."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Two separate questions govern every reaction, and confusing them is the
+  classic error this topic exists to prevent. Whether a reaction <em>can</em>
+  go is a question about energy: does the rearrangement release more than it
+  costs, once disorder is counted? Whether it <em>does</em> go, and how fast,
+  is a question about the barrier in between: the activation energy that
+  colliding molecules must clear. Diamond turning to graphite is favored by
+  energy yet takes geologic ages; the two questions have independent answers,
+  and everything below sorts into one column or the other.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Enthalpy: the heat of reaction</h3>
+    <p class="concept-claim">
+      Breaking bonds costs energy and forming bonds releases it; the net heat
+      exchanged at constant pressure is the enthalpy change &Delta;<var>H</var>
+      &mdash; negative for an exothermic reaction (heat out), positive for an
+      endothermic one (heat in).
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a negative &Delta;<var>H</var> mean?</dt><dd>the reaction releases heat</dd></div>
+      <div class="item"><dt>Where does combustion's heat come from?</dt><dd>new bonds stronger than the ones broken</dd></div>
+      <div class="item"><dt>What does an endothermic reaction do to its surroundings?</dt><dd>cools them by absorbing heat</dd></div>
+      <div class="item"><dt>Is &Delta;<var>H</var> for a reaction reversed in sign when the reaction is reversed?</dt><dd>yes, exactly</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Hess's law</h3>
+    <p class="concept-claim">
+      Enthalpy depends only on start and end states, so &Delta;<var>H</var>
+      for any route between them is the same &mdash; which lets reaction heats
+      be added like equations, and unmeasurable ones be computed from
+      measurable ones.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why can reaction enthalpies be added?</dt><dd>enthalpy depends only on initial and final states</dd></div>
+      <div class="item"><dt>What happens to &Delta;<var>H</var> when an equation is doubled?</dt><dd>it doubles</dd></div>
+      <div class="item"><dt>When is Hess's law practically needed?</dt><dd>when a reaction's heat cannot be measured directly</dd></div>
+      <div class="item"><dt>Does the path a reaction takes change its total &Delta;<var>H</var>?</dt><dd>no</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Entropy and free energy</h3>
+    <p class="concept-claim">
+      Heat alone does not decide direction: disorder counts too. Entropy
+      <var>S</var> measures it, and the Gibbs free energy change
+      &Delta;<var>G</var> = &Delta;<var>H</var> &minus; <var>T</var>&Delta;<var>S</var>
+      combines both &mdash; a reaction is spontaneous exactly when
+      &Delta;<var>G</var> is negative.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What single sign decides whether a reaction is spontaneous?</dt><dd>negative &Delta;<var>G</var></dd></div>
+      <div class="item"><dt>Why can ice melt spontaneously despite absorbing heat?</dt><dd>the entropy gain outweighs &Delta;<var>H</var> above 0 &deg;C</dd></div>
+      <div class="item"><dt>How does temperature tilt the &Delta;<var>G</var> balance?</dt><dd>it scales the entropy term</dd></div>
+      <div class="item"><dt>Does spontaneous mean fast?</dt><dd>no &mdash; it says nothing about rate</dd></div>
+      <div class="item"><dt>What is &Delta;<var>G</var> at equilibrium?</dt><dd>zero</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Chemical equilibrium</h3>
+    <p class="concept-claim">
+      Most reactions also run backwards; equilibrium is the state where
+      forward and reverse rates match, so concentrations stop changing while
+      both reactions continue &mdash; a dynamic balance, summarized by the
+      equilibrium constant <var>K</var>, products over reactants.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is equal at equilibrium?</dt><dd>the forward and reverse rates</dd></div>
+      <div class="item"><dt>Do reactions stop at equilibrium?</dt><dd>no &mdash; they continue in both directions</dd></div>
+      <div class="item"><dt>What does a large <var>K</var> say about the mixture?</dt><dd>products dominate at equilibrium</dd></div>
+      <div class="item"><dt>What does <var>K</var> near 1 mean?</dt><dd>comparable amounts of products and reactants</dd></div>
+      <div class="item"><dt>Does adding a catalyst change <var>K</var>?</dt><dd>no &mdash; it only speeds the approach</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Le Chatelier's principle</h3>
+    <p class="concept-claim">
+      Disturb an equilibrium &mdash; add a substance, change pressure or
+      temperature &mdash; and the system shifts in the direction that
+      partially undoes the disturbance.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Which way does equilibrium shift when a product is removed?</dt><dd>toward making more product</dd></div>
+      <div class="item"><dt>How does compressing a gas mixture shift equilibrium?</dt><dd>toward the side with fewer gas molecules</dd></div>
+      <div class="item"><dt>How does heating shift an exothermic equilibrium?</dt><dd>backward, toward reactants</dd></div>
+      <div class="item"><dt>Why does industry siphon off ammonia as it forms?</dt><dd>removal pulls the equilibrium forward</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Reaction rates and rate laws</h3>
+    <p class="concept-claim">
+      Rate is measured concentration change per time; it usually depends on
+      reactant concentrations through a rate law whose exponents &mdash; the
+      reaction orders &mdash; come from experiment, not from the equation's
+      coefficients.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Where do the exponents in a rate law come from?</dt><dd>experiment only</dd></div>
+      <div class="item"><dt>What does "first order in A" mean?</dt><dd>rate doubles when [A] doubles</dd></div>
+      <div class="item"><dt>What does "second order in A" mean?</dt><dd>rate quadruples when [A] doubles</dd></div>
+      <div class="item"><dt>Why does concentration raise rate at all?</dt><dd>more molecules means more collisions per second</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Activation energy and temperature</h3>
+    <p class="concept-claim">
+      Only collisions energetic enough to clear the activation energy react;
+      because the fraction of such collisions grows steeply with temperature
+      (the content of the Arrhenius equation), modest warming multiplies rates.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why do most collisions cause no reaction?</dt><dd>they lack the activation energy</dd></div>
+      <div class="item"><dt>Why does warming speed reactions so sharply?</dt><dd>the over-barrier fraction grows steeply</dd></div>
+      <div class="item"><dt>What rule of thumb links 10 &deg;C of warming to rate?</dt><dd>roughly doubles it, for many reactions</dd></div>
+      <div class="item"><dt>Does a reaction's &Delta;<var>H</var> set its activation energy?</dt><dd>no &mdash; the barrier is independent of the drop</dd></div>
+      <div class="item"><dt>Why does refrigeration preserve food?</dt><dd>cold slows spoilage reactions</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Catalysis</h3>
+    <p class="concept-claim">
+      A catalyst opens a lower-barrier route from the same reactants to the
+      same products: it changes the rate, never the energetics &mdash;
+      &Delta;<var>H</var>, &Delta;<var>G</var>, and <var>K</var> are untouched,
+      and the catalyst emerges unconsumed.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a catalyst lower?</dt><dd>the activation energy</dd></div>
+      <div class="item"><dt>What does a catalyst leave unchanged?</dt><dd>the overall energy change and equilibrium</dd></div>
+      <div class="item"><dt>Why is a catalyst reusable?</dt><dd>it is regenerated, not consumed</dd></div>
+      <div class="item"><dt>What are biology's catalysts called?</dt><dd>enzymes</dd></div>
+      <div class="item"><dt>Can a catalyst make a non-spontaneous reaction go?</dt><dd>no &mdash; it only speeds what can already go</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      Given C + O&#8322; &rarr; CO&#8322; (&Delta;<var>H</var> = &minus;394 kJ)
+      and CO + &frac12;O&#8322; &rarr; CO&#8322; (&Delta;<var>H</var> = &minus;283 kJ),
+      find &Delta;<var>H</var> for C + &frac12;O&#8322; &rarr; CO.
+    </p>
+    <p class="problem-drills">Drills: Hess's law as adding equations like algebra.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Keep the first equation as is: C + O&#8322; &rarr; CO&#8322;, &minus;394 kJ.</li>
+        <li>Reverse the second: CO&#8322; &rarr; CO + &frac12;O&#8322;, flipping the sign to +283 kJ.</li>
+        <li>Add them: CO&#8322; cancels, half an O&#8322; cancels, leaving C + &frac12;O&#8322; &rarr; CO.</li>
+        <li>&Delta;<var>H</var> = &minus;394 + 283 = &minus;111 kJ.</li>
+        <li>Sense check: partial burning should release less than full burning. &#10003;</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A reaction has &Delta;<var>H</var> = +50 kJ/mol and
+      &Delta;<var>S</var> = +150 J/(mol&middot;K). Above what temperature is it
+      spontaneous?
+    </p>
+    <p class="problem-drills">Drills: the crossover temperature in &Delta;<var>G</var> = &Delta;<var>H</var> &minus; <var>T</var>&Delta;<var>S</var>.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Spontaneity begins where &Delta;<var>G</var> = 0, i.e. <var>T</var> = &Delta;<var>H</var>/&Delta;<var>S</var>.</li>
+        <li>Match units: 150 J = 0.150 kJ.</li>
+        <li><var>T</var> = 50 / 0.150 = 333 K, about 60 &deg;C.</li>
+        <li>Above 333 K the entropy term wins and &Delta;<var>G</var> turns negative.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      For A + B &rarr; products: doubling [A] doubles the rate; doubling [B]
+      quadruples it. Write the rate law and the overall order.
+    </p>
+    <p class="problem-drills">Drills: extracting orders from initial-rate data.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Rate &prop; [A]&#8319;: doubling [A] doubles rate, so 2&#8319; = 2 and <var>n</var> = 1.</li>
+        <li>Rate &prop; [B]&#8303;: doubling [B] quadruples rate, so 2&#8303; = 4 and <var>m</var> = 2.</li>
+        <li>Rate law: rate = <var>k</var>[A][B]&sup2;.</li>
+        <li>Overall order: 1 + 2 = 3.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Ammonia synthesis, N&#8322; + 3H&#8322; &#8652; 2NH&#8323;, is exothermic.
+      Predict the shift from (a) raising pressure, (b) raising temperature,
+      (c) adding a catalyst.
+    </p>
+    <p class="problem-drills">Drills: Le Chatelier applied one disturbance at a time.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>(a) Gas count: 4 molecules left, 2 right; pressure pushes toward fewer &mdash; forward, more ammonia.</li>
+        <li>(b) Exothermic forward means heat is a product; heating pushes backward &mdash; less ammonia.</li>
+        <li>(c) A catalyst shifts nothing; it only reaches the same equilibrium sooner.</li>
+        <li>The industrial compromise: high pressure, moderate temperature, iron catalyst.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Diamond &rarr; graphite has negative &Delta;<var>G</var> at room
+      conditions, yet diamonds visibly last forever. Resolve the paradox.
+    </p>
+    <p class="problem-drills">Drills: keeping the can-go and does-go questions separate.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Negative &Delta;<var>G</var> answers only the first question: the conversion is allowed.</li>
+        <li>Rate is governed separately, by activation energy.</li>
+        <li>Rearranging a diamond lattice means breaking many strong carbon bonds at once &mdash; an enormous barrier.</li>
+        <li>At room temperature essentially no thermal collision clears it, so the allowed reaction never runs.</li>
+        <li>Moral: thermodynamics permits; kinetics disposes.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Peter Atkins, <cite>Physical Chemistry</cite> &mdash; the standard rigorous treatment of thermodynamics and kinetics.</li>
+  <li>James Keeler and Peter Wothers, <cite>Why Chemical Reactions Happen</cite> &mdash; the energy-and-barrier picture built from first principles.</li>
+  <li>Peter Atkins, <cite>The Second Law</cite> &mdash; entropy made intuitive without being made wrong.</li>
+</ul>

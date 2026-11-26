@@ -7,9 +7,253 @@ title: Spaceflight
 description: "Notes on Spaceflight in Joe Torreggiani's knowledge base: Rocketry, mission design, and operating hardware off-planet."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Spaceflight is celestial mechanics with a budget. A rocket moves by
+  throwing mass backward, and the total change of velocity it can buy &mdash;
+  called delta-v &mdash; is fixed by its fuel fraction and the speed of its
+  exhaust, through one unforgiving equation. The single idea that carries the
+  subject is that delta-v is the currency of everything: reaching orbit,
+  changing orbit, visiting a planet, and coming home each carry a price in
+  delta-v that can be computed before any metal is cut, and mission design is
+  the art of paying less of it.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Rockets move by throwing mass</h3>
+    <p class="concept-claim">
+      A rocket pushes exhaust backward and the exhaust pushes the rocket
+      forward &mdash; momentum conservation, needing nothing to push against
+      &mdash; so it works best in vacuum, and its thrust is simply exhaust
+      flow rate times exhaust velocity.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a rocket push against in space?</dt><dd>its own exhaust &mdash; nothing else is needed</dd></div>
+      <div class="item"><dt>What two factors set thrust?</dt><dd>exhaust flow rate and exhaust velocity</dd></div>
+      <div class="item"><dt>Why do rocket engines perform better in vacuum than at sea level?</dt><dd>no air pressure pushes back on the exhaust</dd></div>
+      <div class="item"><dt>What conservation law is a rocket an application of?</dt><dd>conservation of momentum</dd></div>
+      <div class="item"><dt>What single engine number measures fuel economy?</dt><dd>exhaust velocity (or equivalently specific impulse)</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The rocket equation</h3>
+    <p class="concept-claim">
+      Tsiolkovsky's equation says delta-v equals exhaust velocity times the
+      natural log of initial over final mass &mdash; and because the mass
+      ratio sits inside a logarithm, every extra bit of delta-v demands
+      exponentially more fuel: the tyranny of the rocket equation.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What two quantities fix a rocket's total delta-v?</dt><dd>exhaust velocity and the mass ratio</dd></div>
+      <div class="item"><dt>Why is the rocket equation called a tyranny?</dt><dd>delta-v grows only as the log of fuel carried</dd></div>
+      <div class="item"><dt>What delta-v does a rocket get when its mass ratio is <var>e</var> &asymp; 2.72?</dt><dd>exactly one exhaust velocity</dd></div>
+      <div class="item"><dt>What fraction of a typical orbital rocket at liftoff is propellant?</dt><dd>around 90%</dd></div>
+      <div class="item"><dt>Why does added payload cost so much fuel?</dt><dd>fuel to push it needs fuel to push that fuel</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Staging: shedding dead weight</h3>
+    <p class="concept-claim">
+      Dropping an emptied tank and its engines mid-flight resets the mass
+      ratio, so a stack of smaller rockets reaches speeds no single rocket of
+      the same technology can &mdash; which is why every orbital launcher yet
+      flown has staged.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does dropping an empty stage improve?</dt><dd>the mass ratio for the remaining burn</dd></div>
+      <div class="item"><dt>Why can't a good enough single-stage rocket just carry more fuel?</dt><dd>tankage grows with the fuel; the log defeats it</dd></div>
+      <div class="item"><dt>How does total delta-v combine across stages?</dt><dd>it adds, stage by stage</dd></div>
+      <div class="item"><dt>What is the cost of staging?</dt><dd>complexity and thrown-away hardware</dd></div>
+      <div class="item"><dt>What is reusability's challenge, in rocket-equation terms?</dt><dd>landing gear and reserve fuel eat the mass ratio</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Getting to orbit is about speed, not height</h3>
+    <p class="concept-claim">
+      Space begins about 100 km up, but orbit requires about 7.8 km/s of
+      sideways speed; a launcher climbs briefly to clear the thick air, then
+      pitches over to spend nearly everything on horizontal velocity, losing
+      an extra 1&ndash;2 km/s to gravity and drag along the way.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the hard part of reaching orbit: altitude or speed?</dt><dd>speed &mdash; about 7.8 km/s sideways</dd></div>
+      <div class="item"><dt>Why does a launcher arc over soon after liftoff?</dt><dd>orbit needs horizontal velocity, not height</dd></div>
+      <div class="item"><dt>What are gravity losses?</dt><dd>delta-v spent holding the rocket up while it climbs</dd></div>
+      <div class="item"><dt>Why do launch sites favor the equator, firing east?</dt><dd>Earth's spin donates up to 0.46 km/s</dd></div>
+      <div class="item"><dt>Roughly what total delta-v does a launch to low orbit cost?</dt><dd>about 9&ndash;9.5 km/s with losses</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Maneuvers: the Hohmann transfer</h3>
+    <p class="concept-claim">
+      The cheap route between two circular orbits is the Hohmann transfer: one
+      burn stretches the orbit into an ellipse touching the target circle, a
+      second burn at the far end circularizes &mdash; and because arrival is
+      half an orbit later, departure must be timed to a launch window when the
+      target will be there.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>How many burns does a Hohmann transfer take?</dt><dd>two &mdash; depart and circularize</dd></div>
+      <div class="item"><dt>What shape is the transfer path?</dt><dd>half an ellipse touching both circles</dd></div>
+      <div class="item"><dt>Why do Mars missions leave only every 26 months?</dt><dd>Earth and Mars align for the transfer that often</dd></div>
+      <div class="item"><dt>Why are plane changes so expensive?</dt><dd>they redirect the full orbital velocity</dd></div>
+      <div class="item"><dt>Where is a plane change cheapest?</dt><dd>where the craft moves slowest &mdash; far from the body</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Gravity assists: stealing speed from planets</h3>
+    <p class="concept-claim">
+      A spacecraft swinging behind a moving planet leaves the encounter with
+      the same speed relative to the planet but more speed relative to the
+      Sun, having skimmed a sliver of the planet's orbital momentum &mdash;
+      free delta-v that made the outer solar system reachable.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a spacecraft take from a gravity-assist planet?</dt><dd>a tiny share of its orbital momentum</dd></div>
+      <div class="item"><dt>Relative to the planet, does flyby speed change?</dt><dd>no &mdash; only the direction turns</dd></div>
+      <div class="item"><dt>Relative to the Sun, why can speed increase?</dt><dd>the planet's own motion is added to the turned velocity</dd></div>
+      <div class="item"><dt>Can a flyby slow a spacecraft down?</dt><dd>yes &mdash; passing ahead of the planet sheds speed</dd></div>
+      <div class="item"><dt>Which missions made gravity assists famous?</dt><dd>the Voyagers' grand tour of the outer planets</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Coming home: reentry</h3>
+    <p class="concept-claim">
+      An orbiting craft carries enormous kinetic energy, and reentry disposes
+      of nearly all of it as heat by ramming the atmosphere; the craft hides
+      behind a blunt heat shield &mdash; blunt because a strong detached shock
+      keeps most of the heat in the air rather than the hull &mdash; and the
+      entry angle must thread between skipping off and burning up.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Where does an orbiter's kinetic energy go during reentry?</dt><dd>into heating the air it plows through</dd></div>
+      <div class="item"><dt>Why are heat shields blunt rather than pointed?</dt><dd>a blunt shock keeps the heat off the hull</dd></div>
+      <div class="item"><dt>What happens on too shallow an entry?</dt><dd>the craft skips off the atmosphere</dd></div>
+      <div class="item"><dt>What happens on too steep an entry?</dt><dd>heating and deceleration exceed limits</dd></div>
+      <div class="item"><dt>What does an ablative heat shield do?</dt><dd>carries heat away by charring and eroding</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Operating hardware off-planet</h3>
+    <p class="concept-claim">
+      Beyond the rocket, a spacecraft is a self-contained settlement for
+      machines: it must make power, hold temperature in vacuum where only
+      radiation sheds heat, survive radiation that corrupts electronics, and
+      obey commands that arrive light-minutes late &mdash; so distant craft
+      must be trusted to act on their own.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>How does a spacecraft dump waste heat in vacuum?</dt><dd>by radiating it &mdash; no air to carry it off</dd></div>
+      <div class="item"><dt>What powers craft too far from the Sun for solar panels?</dt><dd>heat from radioactive decay driving generators</dd></div>
+      <div class="item"><dt>What is the round-trip radio delay to Mars?</dt><dd>roughly 10 to 40 minutes</dd></div>
+      <div class="item"><dt>Why must a Mars lander descend autonomously?</dt><dd>the landing is over before a command could arrive</dd></div>
+      <div class="item"><dt>What does space radiation do to ordinary electronics?</dt><dd>flips bits and degrades components</dd></div>
+      <div class="item"><dt>Why do launch masses obsess engineers more than almost anything?</dt><dd>every kilogram is paid for in fuel, exponentially</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">A stage with exhaust velocity 3.0 km/s is 85% propellant by mass. What delta-v does it deliver?</p>
+    <p class="problem-drills">Drills: the rocket equation, forward direction.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Mass ratio: initial over final = 1 / (1 - 0.85) = 1/0.15 &asymp; 6.67.</li>
+        <li>Rocket equation: delta-v = exhaust velocity &times; ln(mass ratio).</li>
+        <li>ln 6.67 &asymp; 1.90.</li>
+        <li>Delta-v = 3.0 &times; 1.90 &asymp; 5.7 km/s.</li>
+        <li>Short of the 9+ km/s a launch needs &mdash; which is the case for staging in one line.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Show that two of the stages from the previous problem, stacked, beat one rocket with the same 85% propellant fraction overall.</p>
+    <p class="problem-drills">Drills: why staging wins &mdash; the log reset.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Single stage at 85% propellant: 5.7 km/s, from before.</li>
+        <li>Two-stage: the first stage burns, then its tanks and engines are dropped.</li>
+        <li>If each stage alone is 85% propellant of what remains, each contributes its own ln(6.67) burn.</li>
+        <li>Total: 5.7 + 5.7 = 11.4 km/s &mdash; delta-v adds across stages.</li>
+        <li>The single rocket cannot match this by carrying more fuel: more fuel needs more tank, and the propellant fraction stalls.</li>
+        <li>11.4 km/s clears the ~9.5 km/s cost of reaching low orbit &mdash; so orbital rockets stage.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Why does a craft bound for Mars burn to go <em>faster</em>, yet arrive at Mars moving <em>slower</em> than Mars? Trace the Hohmann transfer's energy story.</p>
+    <p class="problem-drills">Drills: transfer orbits against speed intuition.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The departure burn adds speed near Earth, stretching the Sun-centered orbit into an ellipse whose far end touches Mars's orbit.</li>
+        <li>Climbing outward against the Sun's gravity, the craft trades kinetic energy for potential energy the whole way.</li>
+        <li>At the top of the ellipse it moves slower than Mars does on its circle &mdash; ellipses are slowest at their far point.</li>
+        <li>So Mars overtakes the craft; the arrival burn (or the atmosphere) makes up the difference.</li>
+        <li>The same logic reversed: to reach Venus, the craft burns to slow down, then falls inward and arrives moving faster.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Estimate the one-way radio delay to a Mars rover when Mars is 2.4 &times; 10&#8312; km away, and state the operational consequence.</p>
+    <p class="problem-drills">Drills: light-speed as an operations constraint, not trivia.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Radio travels at light speed, 3 &times; 10&#8309; km/s.</li>
+        <li>Delay = 2.4 &times; 10&#8312; / 3 &times; 10&#8309; = 800 seconds.</li>
+        <li>About 13 minutes one way; 27 for a question and its answer.</li>
+        <li>No joystick driving: the rover gets a day's plan and executes it alone.</li>
+        <li>Entry and landing &mdash; seven minutes end to end &mdash; finish before Earth even sees them start.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Walk the delta-v budget of a minimal Moon landing and return, and locate the single decision that made Apollo feasible.</p>
+    <p class="problem-drills">Drills: delta-v budgeting as the skeleton of mission design.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Earth surface to low orbit: about 9.5 km/s with losses &mdash; the biggest single line.</li>
+        <li>Low orbit to a Moon-bound transfer: about 3.1 km/s.</li>
+        <li>Brake into lunar orbit: about 0.9 km/s; descend and land: about 2 km/s more (no atmosphere to help).</li>
+        <li>Ascend and escape back toward Earth: roughly another 3 km/s.</li>
+        <li>Returning to Earth's surface is nearly free: the atmosphere absorbs the arrival speed.</li>
+        <li>The decision: leave the return craft in lunar orbit and land only a light module &mdash; every kilogram not landed saves its landing and ascent fuel, and that fuel's launch fuel, all the way down the stack.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>George Sutton and Oscar Biblarz, <cite>Rocket Propulsion Elements</cite> &mdash; the standard reference on engines, thrust, and propellants.</li>
+  <li>Roger Bate, Donald Mueller, and Jerry White, <cite>Fundamentals of Astrodynamics</cite> &mdash; transfers, windows, and patched trajectories.</li>
+  <li>Howard Curtis, <cite>Orbital Mechanics for Engineering Students</cite> &mdash; worked mission-design calculations end to end.</li>
+</ul>

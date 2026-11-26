@@ -7,9 +7,296 @@ title: Algebra
 description: "Notes on Algebra in Joe Torreggiani's knowledge base: Variables, equations, and functions as objects in their own right."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Algebra is arithmetic with the numbers withheld. Two moves carry the whole
+  subject: naming an unknown quantity, and transforming an equation by steps
+  that cannot change its truth. Everything below &mdash; linear equations,
+  quadratics, logarithms, functions &mdash; is a catalogue of what those
+  legal transformations look like for a particular shape of expression. The
+  one habit worth more than any formula is checking a candidate solution by
+  substitution, because it makes the whole subject self-verifying.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Expression, equation, identity</h3>
+    <p class="concept-claim">
+      An expression denotes a value, an equation claims two expressions agree
+      for some values, an identity claims they agree for all of them.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does an equation assert?</dt><dd>that two expressions have the same value</dd></div>
+      <div class="item"><dt>What distinguishes an identity from an equation?</dt><dd>it holds for every value of the variable</dd></div>
+      <div class="item"><dt>Is <var>(x+1)&sup2; = x&sup2; + 2x + 1</var> an equation or an identity?</dt><dd>an identity</dd></div>
+      <div class="item"><dt>What does it mean to solve an equation?</dt><dd>find every value making it true</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Equivalence-preserving operations</h3>
+    <p class="concept-claim">
+      You may do the same thing to both sides, as long as the thing is
+      reversible &mdash; which is exactly why squaring and multiplying by an
+      unknown create false solutions.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why must a solution be checked after squaring both sides?</dt><dd>squaring is not reversible, so it can add false roots</dd></div>
+      <div class="item"><dt>What is the risk in multiplying both sides by <var>x</var>?</dt><dd>it introduces <var>x</var> = 0 as a spurious root</dd></div>
+      <div class="item"><dt>What happens to an inequality when both sides are multiplied by a negative?</dt><dd>the direction reverses</dd></div>
+      <div class="item"><dt>What is an extraneous solution?</dt><dd>a root of the transformed equation but not the original</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Linear equations and slope</h3>
+    <p class="concept-claim">
+      A linear relation is one with a constant rate of change, and its graph is
+      the picture of that constancy.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does <var>m</var> mean in <var>y = mx + b</var>?</dt><dd>the change in <var>y</var> per unit change in <var>x</var></dd></div>
+      <div class="item"><dt>What is the slope through (1,2) and (4,11)?</dt><dd>3</dd></div>
+      <div class="item"><dt>What is the slope of a line perpendicular to one of slope 2?</dt><dd>-1/2</dd></div>
+      <div class="item"><dt>What does it mean geometrically when a linear system has no solution?</dt><dd>the lines are parallel and distinct</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Systems of linear equations</h3>
+    <p class="concept-claim">
+      Two unknowns need two independent constraints; substitution and
+      elimination are two routes to the same intersection point.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does elimination do to a system?</dt><dd>adds a multiple of one equation to another to cancel a variable</dd></div>
+      <div class="item"><dt>When does a two-equation system have infinitely many solutions?</dt><dd>when one equation is a multiple of the other</dd></div>
+      <div class="item"><dt>How many independent equations does a system in three unknowns need for a unique solution?</dt><dd>three</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Quadratics</h3>
+    <p class="concept-claim">
+      Completing the square is the real content; the quadratic formula is that
+      derivation with the coefficients left general.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does completing the square turn <var>x&sup2; + bx</var> into?</dt><dd><var>(x + b/2)&sup2; - b&sup2;/4</var></dd></div>
+      <div class="item"><dt>What does the discriminant <var>b&sup2; - 4ac</var> tell you?</dt><dd>how many real roots there are</dd></div>
+      <div class="item"><dt>What does a negative discriminant mean?</dt><dd>no real roots, two complex ones</dd></div>
+      <div class="item"><dt>What is the sum of the roots of <var>ax&sup2; + bx + c</var>?</dt><dd><var>-b/a</var></dd></div>
+      <div class="item"><dt>What is the product of the roots of <var>ax&sup2; + bx + c</var>?</dt><dd><var>c/a</var></dd></div>
+      <div class="item"><dt>What does the vertex form <var>a(x-h)&sup2; + k</var> expose?</dt><dd>the vertex at (<var>h</var>, <var>k</var>)</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Exponents and logarithms</h3>
+    <p class="concept-claim">
+      A logarithm is an exponent, and the log laws are the exponent laws
+      written backwards &mdash; which is the only way to remember them
+      reliably.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does <var>log<sub>b</sub> x = y</var> mean?</dt><dd><var>b&#8319; = x</var> with <var>y</var> the exponent</dd></div>
+      <div class="item"><dt>Why is <var>log(ab) = log a + log b</var>?</dt><dd>multiplying powers adds exponents</dd></div>
+      <div class="item"><dt>What is <var>x&#8304;</var> for non-zero <var>x</var>, and why?</dt><dd>1, because <var>x&#8319;/x&#8319;</var> = 1</dd></div>
+      <div class="item"><dt>What does a negative exponent mean?</dt><dd>the reciprocal of the positive power</dd></div>
+      <div class="item"><dt>What does <var>x<sup>1/2</sup></var> mean?</dt><dd>the square root of <var>x</var></dd></div>
+      <div class="item"><dt>What does the change-of-base rule say?</dt><dd><var>log<sub>b</sub> x = log x / log b</var></dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Functions</h3>
+    <p class="concept-claim">
+      A function is a rule assigning exactly one output to each input; nearly
+      every later subject is the study of some family of them.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What makes a relation a function?</dt><dd>one output per input</dd></div>
+      <div class="item"><dt>What is the domain of a function?</dt><dd>the set of allowed inputs</dd></div>
+      <div class="item"><dt>What does <var>(f &compfn; g)(x)</var> mean?</dt><dd><var>f(g(x))</var></dd></div>
+      <div class="item"><dt>What must be true for a function to have an inverse?</dt><dd>it must be one-to-one</dd></div>
+      <div class="item"><dt>What does a function's graph do under the transformation <var>f(x - 3)</var>?</dt><dd>shifts right by 3</dd></div>
+      <div class="item"><dt>What is the graph of an inverse function geometrically?</dt><dd>the reflection across <var>y = x</var></dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Polynomials and factoring</h3>
+    <p class="concept-claim">
+      Factoring is the search for roots, because a product is zero exactly when
+      one of its factors is.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does the zero product property license?</dt><dd>setting each factor to zero separately</dd></div>
+      <div class="item"><dt>What does the factor theorem say?</dt><dd><var>(x - r)</var> divides <var>p(x)</var> exactly when <var>p(r) = 0</var></dd></div>
+      <div class="item"><dt>How many roots does a degree-<var>n</var> polynomial have over the complex numbers?</dt><dd><var>n</var>, counted with multiplicity</dd></div>
+      <div class="item"><dt>What does the rational root test bound?</dt><dd>candidate rational roots to factors of constant over factors of leading coefficient</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Translating word problems</h3>
+    <p class="concept-claim">
+      The failure in applied algebra is almost never the algebra; it is naming
+      the unknown badly or writing the constraint for a different quantity than
+      the one named.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the first step in any word problem?</dt><dd>name the unknown with its unit</dd></div>
+      <div class="item"><dt>What does "15% more than <var>x</var>" translate to?</dt><dd><var>1.15x</var></dd></div>
+      <div class="item"><dt>What relation connects rate, time, and distance?</dt><dd>distance = rate &times; time</dd></div>
+      <div class="item"><dt>What is the last step of any word problem?</dt><dd>check the answer against the sentence, not the equation</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">Solve <var>(2x - 1)/3 - (x + 2)/4 = 1</var>.</p>
+    <p class="problem-drills">Drills: clearing denominators without breaking equivalence.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Multiply both sides by 12: <var>4(2x - 1) - 3(x + 2) = 12</var>.</li>
+        <li>Expand: <var>8x - 4 - 3x - 6 = 12</var>.</li>
+        <li>Collect: <var>5x - 10 = 12</var>, so <var>5x = 22</var>.</li>
+        <li><var>x = 22/5</var>.</li>
+        <li>Check in the original: <var>(39/5)/3 = 13/5</var> and <var>(32/5)/4 = 8/5</var>, and <var>13/5 - 8/5 = 1</var>. &#10003;</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Derive the quadratic formula by completing the square on <var>ax&sup2; + bx + c = 0</var>.</p>
+    <p class="problem-drills">Drills: the derivation that makes the formula unnecessary to memorise.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Divide by <var>a</var>: <var>x&sup2; + (b/a)x + c/a = 0</var>.</li>
+        <li>Move the constant: <var>x&sup2; + (b/a)x = -c/a</var>.</li>
+        <li>Add <var>(b/2a)&sup2;</var> to both sides to complete the square.</li>
+        <li>Left side becomes <var>(x + b/2a)&sup2;</var>; right becomes <var>(b&sup2; - 4ac)/4a&sup2;</var>.</li>
+        <li>Take square roots, keeping both signs, then subtract <var>b/2a</var>.</li>
+        <li><var>x = (-b &plusmn; &radic;(b&sup2; - 4ac)) / 2a</var>.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Solve the system <var>3x + 2y = 16</var>, <var>5x - y = 5</var> twice: once by
+      elimination and once by substitution.
+    </p>
+    <p class="problem-drills">Drills: two routes to one intersection, as a self-check.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Elimination: double the second equation to get <var>10x - 2y = 10</var>.</li>
+        <li>Add it to the first: the <var>y</var> terms cancel, leaving <var>13x = 26</var>, so <var>x = 2</var>.</li>
+        <li>Back-substitute into either equation: <var>y = 5</var>.</li>
+        <li>Substitution: from the second, <var>y = 5x - 5</var>; into the first, <var>3x + 2(5x - 5) = 16</var>, so <var>13x = 26</var>.</li>
+        <li>Same equation, same answer &mdash; which is the point of doing it twice.</li>
+        <li>Check both originals: 6 + 10 = 16 &#10003; and 10 - 5 = 5 &#10003;.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Solve <var>2<sup>x+1</sup> = 5<sup>x</sup></var> for <var>x</var>.</p>
+    <p class="problem-drills">Drills: logarithms as the inverse of exponentiation.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Take logs of both sides: <var>(x+1)log 2 = x log 5</var>.</li>
+        <li>Expand: <var>x log 2 + log 2 = x log 5</var>.</li>
+        <li>Collect: <var>log 2 = x(log 5 - log 2)</var>.</li>
+        <li><var>x = log 2 / log(5/2) &asymp; 0.301/0.398 &asymp; 0.756</var>.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Find the inverse of <var>f(x) = (2x + 3)/(x - 1)</var> and state its domain.</p>
+    <p class="problem-drills">Drills: inverses as solving for the other variable, plus domain discipline.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Write <var>y = (2x + 3)/(x - 1)</var> and solve for <var>x</var>.</li>
+        <li><var>y(x - 1) = 2x + 3</var>, so <var>yx - y = 2x + 3</var>.</li>
+        <li><var>x(y - 2) = y + 3</var>, so <var>x = (y + 3)/(y - 2)</var>.</li>
+        <li>So <var>f&#8315;&sup1;(x) = (x + 3)/(x - 2)</var>, domain all reals except 2.</li>
+        <li>Check: <var>f</var> excludes 1 from its domain and never outputs 2, which matches.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Factor <var>x&sup3; - 4x&sup2; + x + 6</var> completely.</p>
+    <p class="problem-drills">Drills: rational root test, then the factor theorem.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Candidate rational roots divide 6: &plusmn;1, &plusmn;2, &plusmn;3, &plusmn;6.</li>
+        <li>Test <var>x = -1</var>: -1 - 4 - 1 + 6 = 0, so <var>(x + 1)</var> is a factor.</li>
+        <li>Divide: <var>x&sup3; - 4x&sup2; + x + 6 = (x + 1)(x&sup2; - 5x + 6)</var>.</li>
+        <li>Factor the quadratic: <var>(x - 2)(x - 3)</var>.</li>
+        <li>Answer: <var>(x + 1)(x - 2)(x - 3)</var>.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Solve the inequality <var>(x - 1)(x + 2) &gt; 0</var>.</p>
+    <p class="problem-drills">Drills: sign analysis rather than treating an inequality like an equation.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Roots at <var>x = 1</var> and <var>x = -2</var> split the line into three intervals.</li>
+        <li>Test <var>x = -3</var>: (-4)(-1) &gt; 0 &#10003;.</li>
+        <li>Test <var>x = 0</var>: (-1)(2) &lt; 0 &#10007;.</li>
+        <li>Test <var>x = 2</var>: (1)(4) &gt; 0 &#10003;.</li>
+        <li>Solution: <var>x &lt; -2</var> or <var>x &gt; 1</var>.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A boat travels 30 km downstream in the time it takes to travel 18 km
+      upstream. The current is 2 km/h. Find the boat's speed in still water.
+    </p>
+    <p class="problem-drills">Drills: naming the unknown, then writing the constraint for the right quantity.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Let <var>v</var> be the still-water speed in km/h.</li>
+        <li>Downstream speed <var>v + 2</var>, upstream <var>v - 2</var>.</li>
+        <li>Equal times: <var>30/(v + 2) = 18/(v - 2)</var>.</li>
+        <li>Cross-multiply: <var>30v - 60 = 18v + 36</var>, so <var>12v = 96</var>.</li>
+        <li><var>v = 8</var> km/h. Check: 30/10 = 3 h and 18/6 = 3 h. &#10003;</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Israel Gelfand and Alexander Shen, <cite>Algebra</cite> &mdash; the short book that treats school algebra as mathematics.</li>
+  <li>Serge Lang, <cite>Basic Mathematics</cite> &mdash; functions, inverses, and transformations done properly.</li>
+  <li>George P&oacute;lya, <cite>How to Solve It</cite> &mdash; the naming-and-checking discipline for word problems.</li>
+</ul>

@@ -7,9 +7,232 @@ title: Systems Thinking Fundamentals
 description: "Notes on Systems Thinking Fundamentals in Joe Torreggiani's knowledge base: Stocks, flows, boundaries, and seeing structure rather than events."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Systems thinking is the habit of asking what keeps producing a result,
+  rather than what caused it this time. One idea carries the subject: a
+  system's behavior comes from its structure &mdash; the way its parts are
+  connected &mdash; not from the parts themselves and not from outside
+  shocks. Everything below is vocabulary for describing that structure:
+  what accumulates, what moves, where you draw the edge of the picture, and
+  why the same structures produce the same behavior in a bathtub, a bank
+  account, and a national economy.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">What makes a system a system</h3>
+    <p class="concept-claim">
+      A system is parts plus connections plus a function the arrangement
+      serves; remove the connections and you have only a heap, which behaves
+      like the sum of its pieces.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What separates a system from a heap of parts?</dt><dd>the connections among the parts</dd></div>
+      <div class="item"><dt>Is sand in a pile a system?</dt><dd>no &mdash; remove half and it behaves the same</dd></div>
+      <div class="item"><dt>What usually survives when a system's parts are all replaced?</dt><dd>its behavior, because structure persists</dd></div>
+      <div class="item"><dt>How do you infer a system's real purpose?</dt><dd>from what it consistently does, not what it claims</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Events, patterns, structure</h3>
+    <p class="concept-claim">
+      Every event sits on a pattern of behavior over time, and every pattern
+      sits on a structure that generates it; explanation gets more powerful
+      as it moves down the stack.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What question moves you from an event to a pattern?</dt><dd>has this happened before, and how often?</dd></div>
+      <div class="item"><dt>What question moves you from a pattern to structure?</dt><dd>what arrangement keeps producing this pattern?</dd></div>
+      <div class="item"><dt>Why do event-level fixes fail?</dt><dd>the structure regenerates the problem</dd></div>
+      <div class="item"><dt>A firm fires a "bad manager" and the next one fails too. What should be examined?</dt><dd>the structure the role sits in</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Stocks</h3>
+    <p class="concept-claim">
+      A stock is an accumulation you could measure at an instant &mdash;
+      water in a tub, money in an account, trust in a team &mdash; and
+      stocks are the memory of a system: they change only by filling or
+      draining, never by jumping.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the test for whether something is a stock?</dt><dd>it can be measured at a single instant</dd></div>
+      <div class="item"><dt>Is a company's headcount a stock?</dt><dd>yes &mdash; it exists at an instant</dd></div>
+      <div class="item"><dt>Why can a stock not change instantly?</dt><dd>it changes only through its inflows and outflows</dd></div>
+      <div class="item"><dt>What role do stocks play in a system's sluggishness?</dt><dd>they act as buffers and delays</dd></div>
+      <div class="item"><dt>Can a stock be intangible, like reputation?</dt><dd>yes, if it accumulates and drains</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Flows</h3>
+    <p class="concept-claim">
+      A flow is a rate that fills or drains a stock, measured per unit of
+      time; confusing a stock with its flow &mdash; wealth with income, debt
+      with deficit &mdash; is the single most common systems error.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the test for whether something is a flow?</dt><dd>it is measured per unit of time</dd></div>
+      <div class="item"><dt>Is annual revenue a stock or a flow?</dt><dd>a flow</dd></div>
+      <div class="item"><dt>Is the national debt a stock or a flow?</dt><dd>a stock</dd></div>
+      <div class="item"><dt>The deficit falls but the debt still rises. Why?</dt><dd>inflow still exceeds outflow, just by less</dd></div>
+      <div class="item"><dt>Which is usually easier for policy to change, a stock or a flow?</dt><dd>a flow</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The bathtub rules</h3>
+    <p class="concept-claim">
+      A stock rises when inflow exceeds outflow, falls when outflow exceeds
+      inflow, and holds steady when they are equal &mdash; and a steady
+      stock therefore proves nothing about how large the flows through it
+      are.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>When does a stock stay constant?</dt><dd>when inflow equals outflow</dd></div>
+      <div class="item"><dt>Inflow 5/min, outflow 3/min: what does the stock do?</dt><dd>rises by 2 per minute</dd></div>
+      <div class="item"><dt>Does a constant stock imply small flows?</dt><dd>no &mdash; only that they balance</dd></div>
+      <div class="item"><dt>Besides raising inflow, how else can a stock be raised?</dt><dd>by cutting its outflow</dd></div>
+      <div class="item"><dt>Why is cutting outflow sometimes faster than raising inflow?</dt><dd>the outflow may respond sooner and is often overlooked</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Feedback: when a stock steers its own flows</h3>
+    <p class="concept-claim">
+      A feedback loop exists when the level of a stock changes the flows
+      into or out of that same stock, so the system regulates or amplifies
+      itself without outside help.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What closes a feedback loop?</dt><dd>the stock's level influencing its own flow</dd></div>
+      <div class="item"><dt>Interest earned on a balance is which part of a loop?</dt><dd>an inflow driven by the stock itself</dd></div>
+      <div class="item"><dt>Why does a feedback loop need no outside controller?</dt><dd>the stock's state carries the control signal</dd></div>
+      <div class="item"><dt>Coffee cooling toward room temperature: is the loop balancing or reinforcing?</dt><dd>balancing</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Boundaries</h3>
+    <p class="concept-claim">
+      A system boundary is a choice, not a fact: you draw it wide enough to
+      include the structure producing the behavior you care about, and every
+      boundary quietly decides what counts as "external."
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Are system boundaries discovered or chosen?</dt><dd>chosen, for the question at hand</dd></div>
+      <div class="item"><dt>What goes wrong when a boundary is drawn too narrow?</dt><dd>the driving structure is treated as outside noise</dd></div>
+      <div class="item"><dt>What goes wrong when it is drawn too wide?</dt><dd>the model drowns in irrelevant detail</dd></div>
+      <div class="item"><dt>Traffic worsens after a road is widened. What boundary was too narrow?</dt><dd>one excluding drivers' route and travel choices</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Models and their limits</h3>
+    <p class="concept-claim">
+      Every account of a system is a model &mdash; a deliberate
+      simplification &mdash; and a model is judged by whether it reproduces
+      the behavior pattern, not by how much detail it carries.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the test of a system model?</dt><dd>it reproduces the observed behavior pattern</dd></div>
+      <div class="item"><dt>Does adding detail always improve a model?</dt><dd>no &mdash; it can bury the structure that matters</dd></div>
+      <div class="item"><dt>What should you state alongside any model?</dt><dd>its boundary and its purpose</dd></div>
+      <div class="item"><dt>Why compare a model's output to history before trusting its forecast?</dt><dd>a model that cannot reproduce the past has no claim on the future</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      A tub holds 50 L. Water enters at 4 L/min and drains at 6 L/min. When
+      is the tub empty, and what single change holds it at 50 L?
+    </p>
+    <p class="problem-drills">Drills: the bathtub rules as arithmetic.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Net flow = inflow &minus; outflow = 4 &minus; 6 = &minus;2 L/min.</li>
+        <li>The stock falls 2 L each minute: 50 / 2 = 25 minutes to empty.</li>
+        <li>To hold steady, make net flow zero: raise inflow to 6 or cut the drain to 4.</li>
+        <li>Either works &mdash; equilibrium cares only that the flows match.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Classify each as stock or flow: inventory on hand, monthly sales,
+      atmospheric CO&#8322;, annual emissions, employee morale.
+    </p>
+    <p class="problem-drills">Drills: the instant-versus-rate test.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Inventory on hand: measurable at an instant &mdash; stock.</li>
+        <li>Monthly sales: per unit time &mdash; flow.</li>
+        <li>Atmospheric CO&#8322;: a quantity present now &mdash; stock.</li>
+        <li>Annual emissions: per year &mdash; flow, an inflow to the CO&#8322; stock.</li>
+        <li>Morale: intangible but it accumulates and drains &mdash; stock.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Emissions are cut by 20% and atmospheric CO&#8322; keeps rising.
+      Explain with the bathtub rules why this is not a paradox.
+    </p>
+    <p class="problem-drills">Drills: stock-flow confusion in a live policy debate.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>CO&#8322; concentration is the stock; emissions are the inflow; natural absorption is the outflow.</li>
+        <li>A 20% smaller inflow that still exceeds the outflow leaves the net flow positive.</li>
+        <li>Positive net flow means the stock still rises &mdash; only more slowly.</li>
+        <li>The stock falls only when inflow drops below the absorption outflow.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A help desk keeps "fixing" the same outage every few weeks. Walk the
+      event&ndash;pattern&ndash;structure ladder and name where the durable
+      fix lives.
+    </p>
+    <p class="problem-drills">Drills: moving an explanation down the stack.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Event: tonight's outage, resolved by a restart.</li>
+        <li>Pattern: the same outage recurs every few weeks &mdash; so it is not bad luck.</li>
+        <li>Structure: ask what accumulates between failures (a log filling, a memory leak, load growth).</li>
+        <li>The durable fix drains or caps that accumulation; the restart only resets the stock.</li>
+        <li>Check: after the structural fix, the recurrence pattern &mdash; not just tonight's event &mdash; should disappear.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Donella Meadows, <cite>Thinking in Systems: A Primer</cite> &mdash; the canonical short treatment of stocks, flows, and boundaries.</li>
+  <li>John Sterman, <cite>Business Dynamics</cite> &mdash; the rigorous textbook version, with the stock-flow arithmetic done properly.</li>
+  <li>Peter Senge, <cite>The Fifth Discipline</cite> &mdash; structure-over-events applied to organizations.</li>
+</ul>

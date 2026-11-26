@@ -7,9 +7,264 @@ title: Quantum Mechanics
 description: "Notes on Quantum Mechanics in Joe Torreggiani's knowledge base: States, superposition, and measurement."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Quantum mechanics is the physics of atoms and smaller, and it gives up
+  something classical mechanics took for granted: that a system always has
+  definite properties whether or not anyone looks. In its place stands one
+  idea &mdash; the state. A quantum state is a complete description that
+  yields, for any measurement you might make, the probabilities of each
+  possible outcome; between measurements states combine and evolve like
+  waves, which is where all the interference comes from. Every famous
+  strangeness &mdash; superposition, uncertainty, entanglement &mdash; is
+  this one idea taken seriously.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Quantization: energy comes in lumps</h3>
+    <p class="concept-claim">
+      At atomic scale, some quantities come only in discrete amounts: light
+      of frequency <var>f</var> is absorbed and emitted in packets &mdash;
+      photons &mdash; of energy <var>E = hf</var>, where <var>h</var> is
+      Planck's constant, and bound electrons occupy only discrete energy
+      levels.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the energy of a photon of frequency <var>f</var>?</dt><dd><var>hf</var></dd></div>
+      <div class="item"><dt>What does Planck's constant set the scale of?</dt><dd>quantum effects</dd></div>
+      <div class="item"><dt>Which photon carries more energy, blue or red?</dt><dd>blue &mdash; higher frequency</dd></div>
+      <div class="item"><dt>Why do atoms emit light only at specific wavelengths?</dt><dd>electrons jump between discrete energy levels</dd></div>
+      <div class="item"><dt>Why is quantization invisible at everyday scale?</dt><dd><var>h</var> is minuscule, so the lumps are too</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The photoelectric effect</h3>
+    <p class="concept-claim">
+      Light ejects electrons from metal only if its frequency clears a
+      threshold, no matter how bright it is &mdash; explained by Einstein as
+      one photon handing all its <var>hf</var> to one electron, the clinching
+      early evidence for photons.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What decides whether light ejects electrons from a metal?</dt><dd>its frequency, not its brightness</dd></div>
+      <div class="item"><dt>What does brighter light at a working frequency change?</dt><dd>more electrons, not faster ones</dd></div>
+      <div class="item"><dt>What does one photon do in Einstein's account?</dt><dd>gives all its energy to one electron</dd></div>
+      <div class="item"><dt>What energy remains to the ejected electron?</dt><dd><var>hf</var> minus the energy to escape the metal</dd></div>
+      <div class="item"><dt>Why can dim blue light succeed where bright red fails?</dt><dd>each blue photon individually carries enough energy</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Wave&ndash;particle duality</h3>
+    <p class="concept-claim">
+      Light and matter both travel like waves and arrive like particles:
+      electrons fired one at a time through two slits land as single dots
+      that build up an interference pattern, and every particle has a
+      wavelength <var>h/p</var> set by its momentum (de Broglie).
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the de Broglie wavelength of a particle of momentum <var>p</var>?</dt><dd><var>h/p</var></dd></div>
+      <div class="item"><dt>How does a single electron arrive at the detector?</dt><dd>as one localized dot</dd></div>
+      <div class="item"><dt>What pattern do many single-electron dots build?</dt><dd>an interference pattern</dd></div>
+      <div class="item"><dt>What happens to the pattern if you detect which slit each electron used?</dt><dd>it disappears</dd></div>
+      <div class="item"><dt>Why don't thrown baseballs show interference?</dt><dd>their wavelength <var>h/p</var> is immeasurably small</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The state and the wavefunction</h3>
+    <p class="concept-claim">
+      A system's state is written as a wavefunction &mdash; a complex-valued
+      amplitude spread over the possibilities &mdash; which evolves smoothly
+      and deterministically between measurements by the Schr&ouml;dinger
+      equation; states are vectors, and the mathematics is linear algebra.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a wavefunction assign to each possibility?</dt><dd>a complex amplitude</dd></div>
+      <div class="item"><dt>What governs a state's evolution between measurements?</dt><dd>the Schr&ouml;dinger equation</dd></div>
+      <div class="item"><dt>Is that evolution random?</dt><dd>no &mdash; smooth and fully deterministic</dd></div>
+      <div class="item"><dt>What mathematical objects are quantum states?</dt><dd>vectors</dd></div>
+      <div class="item"><dt>What single thing does the state encode?</dt><dd>probabilities for every possible measurement</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Superposition</h3>
+    <p class="concept-claim">
+      Because states are vectors, any two states can be added: a system can
+      be in a superposition &mdash; a definite state that is not "one or the
+      other" but a weighted sum of both &mdash; and the amplitudes in a sum
+      can cancel, which is what interference is.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What licenses adding two quantum states?</dt><dd>states are vectors &mdash; sums of states are states</dd></div>
+      <div class="item"><dt>Is a superposition ignorance of the true value?</dt><dd>no &mdash; it is itself a definite state</dd></div>
+      <div class="item"><dt>What happens when amplitudes of opposite sign meet?</dt><dd>they cancel &mdash; destructive interference</dd></div>
+      <div class="item"><dt>What is an electron's state behind the two slits?</dt><dd>a superposition of going through each</dd></div>
+      <div class="item"><dt>What does a quantum bit hold that a classical bit cannot?</dt><dd>a superposition of 0 and 1</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Measurement and the Born rule</h3>
+    <p class="concept-claim">
+      A measurement yields one outcome, with probability equal to the square
+      of its amplitude's magnitude &mdash; the Born rule &mdash; and
+      afterwards the state reflects the outcome found, so probability enters
+      quantum mechanics only at measurement.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>How does an outcome's probability relate to its amplitude?</dt><dd>probability is the amplitude's squared magnitude</dd></div>
+      <div class="item"><dt>An outcome has amplitude of magnitude 0.6; its probability?</dt><dd>0.36</dd></div>
+      <div class="item"><dt>What is the state right after a measurement?</dt><dd>the one matching the outcome found</dd></div>
+      <div class="item"><dt>Where is the only randomness in quantum mechanics?</dt><dd>at measurement</dd></div>
+      <div class="item"><dt>Can repeating an identical experiment give different outcomes?</dt><dd>yes &mdash; only the probabilities are fixed</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The uncertainty principle</h3>
+    <p class="concept-claim">
+      Some pairs of quantities &mdash; position and momentum above all
+      &mdash; cannot both be sharp in any state: narrowing one spread widens
+      the other, a fact about what states exist, not about clumsy measuring.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Which famous pair cannot both be sharp?</dt><dd>position and momentum</dd></div>
+      <div class="item"><dt>Is the uncertainty principle about disturbance by the apparatus?</dt><dd>no &mdash; no state has both sharp</dd></div>
+      <div class="item"><dt>What happens to momentum spread as position is squeezed?</dt><dd>it grows</dd></div>
+      <div class="item"><dt>What sets the floor on the product of the two spreads?</dt><dd>Planck's constant's scale</dd></div>
+      <div class="item"><dt>Why doesn't a confined electron fall into the nucleus?</dt><dd>tight confinement would force huge momentum spread</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Entanglement</h3>
+    <p class="concept-claim">
+      Two systems can share a joint state &mdash; entanglement &mdash; whose
+      measurement outcomes are correlated more strongly than any
+      pre-assigned local properties could arrange, as Bell's theorem proves
+      and experiment confirms; yet the correlations send no signal.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is special about an entangled pair's state?</dt><dd>it is joint &mdash; neither particle has one of its own</dd></div>
+      <div class="item"><dt>What did Bell's theorem rule out?</dt><dd>pre-assigned local properties explaining the correlations</dd></div>
+      <div class="item"><dt>Has Bell's prediction been tested?</dt><dd>yes &mdash; experiments side with quantum mechanics</dd></div>
+      <div class="item"><dt>Can entanglement transmit a message faster than light?</dt><dd>no &mdash; each side alone sees pure randomness</dd></div>
+      <div class="item"><dt>What technology treats entanglement as a resource?</dt><dd>quantum computing</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Tunneling, and why matter is stable</h3>
+    <p class="concept-claim">
+      Because states spread like waves, a particle's amplitude leaks into
+      regions classical mechanics forbids &mdash; tunneling &mdash; and the
+      same wave nature makes atomic energy levels discrete, which fixes the
+      sizes of atoms and underwrites all of chemistry.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is tunneling?</dt><dd>appearing beyond a barrier classical mechanics forbids</dd></div>
+      <div class="item"><dt>What natural process runs on tunneling?</dt><dd>nuclear fusion in stars (also alpha decay)</dd></div>
+      <div class="item"><dt>Why are all hydrogen atoms the same size?</dt><dd>the same discrete lowest-energy state for every one</dd></div>
+      <div class="item"><dt>What quantum fact underwrites the periodic table?</dt><dd>discrete electron levels filling in order</dd></div>
+      <div class="item"><dt>What device images surfaces atom by atom via tunneling?</dt><dd>the scanning tunneling microscope</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">Green light has wavelength about 5 &times; 10&#8315;&#8311; m. Find the energy of one photon, taking <var>h</var> &asymp; 6.6 &times; 10&#8315;&sup3;&#8308; J&middot;s and <var>c</var> = 3 &times; 10&#8312; m/s.</p>
+    <p class="problem-drills">Drills: <var>E = hf</var> with the wave relation from waves &amp; optics.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Frequency: <var>f = c/&lambda;</var> = 3 &times; 10&#8312; / 5 &times; 10&#8315;&#8311; = 6 &times; 10&sup1;&#8308; Hz.</li>
+        <li>Energy: <var>E = hf</var> = 6.6 &times; 10&#8315;&sup3;&#8308; &times; 6 &times; 10&sup1;&#8308;.</li>
+        <li><var>E</var> &asymp; 4 &times; 10&#8315;&sup1;&#8313; J per photon.</li>
+        <li>Scale check: a 1 W green lamp emits ~2.5 &times; 10&sup1;&#8312; photons every second &mdash; why the lumps go unnoticed.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Compare the de Broglie wavelengths of an electron (mass ~10&#8315;&sup3;&#8304; kg) at 10&#8310; m/s and a 0.1 kg ball at 10 m/s.</p>
+    <p class="problem-drills">Drills: why matter waves matter for electrons and not for baseballs.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Electron: <var>p</var> = 10&#8315;&sup3;&#8304; &times; 10&#8310; = 10&#8315;&sup2;&#8308; kg&middot;m/s.</li>
+        <li>&lambda; = <var>h/p</var> &asymp; 6.6 &times; 10&#8315;&sup3;&#8308; / 10&#8315;&sup2;&#8308; &asymp; 7 &times; 10&#8315;&sup1;&#8304; m &mdash; atomic size, so crystals diffract electrons.</li>
+        <li>Ball: <var>p</var> = 0.1 &times; 10 = 1 kg&middot;m/s.</li>
+        <li>&lambda; &asymp; 6.6 &times; 10&#8315;&sup3;&#8308; m &mdash; smaller than any atom by twenty orders of magnitude.</li>
+        <li>Conclusion: wave behavior is there for both, observable only for the electron.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">A metal needs 3.0 &times; 10&#8315;&sup1;&#8313; J to free an electron. Light of frequency 6 &times; 10&sup1;&#8308; Hz shines on it. Does it eject electrons, and with what energy?</p>
+    <p class="problem-drills">Drills: photoelectric bookkeeping, one photon to one electron.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Photon energy: <var>hf</var> = 6.6 &times; 10&#8315;&sup3;&#8308; &times; 6 &times; 10&sup1;&#8308; &asymp; 4.0 &times; 10&#8315;&sup1;&#8313; J.</li>
+        <li>Compare with the escape cost: 4.0 &gt; 3.0, so electrons are ejected.</li>
+        <li>Leftover kinetic energy: 4.0 - 3.0 = 1.0 &times; 10&#8315;&sup1;&#8313; J.</li>
+        <li>Brighter light at this frequency: more electrons, same 1.0 &times; 10&#8315;&sup1;&#8313; J each.</li>
+        <li>Half the frequency: photon energy ~2.0 &times; 10&#8315;&sup1;&#8313; J &mdash; nothing ejected at any brightness.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">A quantum bit is in a superposition with amplitudes 3/5 for outcome 0 and 4/5 for outcome 1. Verify the state is legitimate and give both probabilities, then the state after measuring 1.</p>
+    <p class="problem-drills">Drills: the Born rule and the post-measurement state.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Probabilities: (3/5)&sup2; = 9/25 and (4/5)&sup2; = 16/25.</li>
+        <li>Legitimacy: 9/25 + 16/25 = 1 &mdash; the probabilities exhaust the outcomes. &#10003;</li>
+        <li>So outcome 0 occurs with probability 0.36, outcome 1 with 0.64.</li>
+        <li>After measuring 1, the state is the outcome found: amplitude 1 on outcome 1.</li>
+        <li>A repeat measurement now gives 1 with certainty &mdash; the superposition is gone.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Reconstruct the argument that detecting which slit the electron passes destroys the interference pattern.</p>
+    <p class="problem-drills">Drills: superposition versus measurement, argued in the theory's own terms.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Undetected, the electron's state is a superposition of path-A and path-B amplitudes.</li>
+        <li>At the screen the two amplitudes add; where they cancel, few electrons land &mdash; the interference fringes.</li>
+        <li>A which-slit detector is a measurement: it leaves the electron in the state matching the outcome, one path only.</li>
+        <li>A single-path state has no second amplitude to cancel against.</li>
+        <li>So the fringes vanish &mdash; not from clumsiness, but because the superposition itself was ended.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Richard P. Feynman, Robert B. Leighton, and Matthew Sands, <cite>The Feynman Lectures on Physics</cite>, Vol. III &mdash; opens with the two-slit experiment as the only mystery.</li>
+  <li>Leonard Susskind and Art Friedman, <cite>Quantum Mechanics: The Theoretical Minimum</cite> &mdash; states as vectors and measurement, with the linear algebra kept honest and small.</li>
+  <li>David J. Griffiths, <cite>Introduction to Quantum Mechanics</cite> &mdash; the standard undergraduate text for the wavefunction and the Schr&ouml;dinger equation.</li>
+</ul>

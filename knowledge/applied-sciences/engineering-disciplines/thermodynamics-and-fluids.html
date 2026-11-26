@@ -7,9 +7,37 @@ title: Thermodynamics and Fluids
 description: "Notes on Thermodynamics and Fluids in Joe Torreggiani's knowledge base: Cycles, heat transfer, and fluid flow."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">Introductory core notes. Read the explanation before trying to recall the answers. <a href="{{ site.baseurl }}/knowledge/#format">How to use these notes.</a></p>
+
+<h2>The whole, before the parts</h2>
+<p>Engineering thermodynamics tracks energy transfers and useful work; fluid mechanics studies liquids and gases at rest and in motion. A defined boundary helps keep track of what enters, leaves, and accumulates.</p>
+
+<h2>Core concepts</h2>
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Control volume</h3>
+    <p class="concept-claim">A control volume is a chosen region used to account for flows and stored quantities.</p>
+    <dl class="item-list"><div class="item"><dt>Why draw a control-volume boundary?</dt><dd>to identify what crosses it</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Pressure</h3>
+    <p class="concept-claim">Pressure is force acting normally per unit area.</p>
+    <dl class="item-list"><div class="item"><dt>For a fixed force, what does a smaller area produce?</dt><dd>greater pressure</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Energy balance</h3>
+    <p class="concept-claim">An energy balance accounts for energy entering, leaving, and being stored.</p>
+    <dl class="item-list"><div class="item"><dt>Can energy disappear from a complete energy balance?</dt><dd>no</dd></div></dl>
+  </li>
+</ol>
+
+<h2>Try an example</h2>
+<p>Water enters a tank at 3 litres per second and leaves at 2 litres per second. How fast does stored water increase?</p>
+<details class="problem-steps">
+  <summary>Show the reasoning</summary>
+  <p>Inflow minus outflow is 1 litre per second. This balance assumes there are no other flows or leaks.</p>
+</details>
+
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://openstax.org/details/books/university-physics-volume-1">OpenStax: University Physics, Volume 1</a> — background and further study for this introduction.</li></ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

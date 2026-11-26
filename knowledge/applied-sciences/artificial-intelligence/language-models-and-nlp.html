@@ -7,9 +7,37 @@ title: Language Models and NLP
 description: "Notes on Language Models and NLP in Joe Torreggiani's knowledge base: Tokenization, transformers, and what a language model is doing."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">Introductory core notes. Read the explanation before trying to recall the answers. <a href="{{ site.baseurl }}/knowledge/#format">How to use these notes.</a></p>
+
+<h2>The whole, before the parts</h2>
+<p>Natural language processing, or NLP, develops methods for working with human language. A language model assigns probabilities to language sequences; fluent output alone does not establish that its claims are true.</p>
+
+<h2>Core concepts</h2>
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Token</h3>
+    <p class="concept-claim">A token is a unit of text, such as a word or word fragment, used by a model.</p>
+    <dl class="item-list"><div class="item"><dt>Must one token correspond to one word?</dt><dd>no</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Context</h3>
+    <p class="concept-claim">Context is the information supplied for the current prediction or generation.</p>
+    <dl class="item-list"><div class="item"><dt>Can information absent from context be assumed available to the model?</dt><dd>no</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Autoregressive generation</h3>
+    <p class="concept-claim">Autoregressive generation produces a sequence one part at a time using earlier parts.</p>
+    <dl class="item-list"><div class="item"><dt>What is predicted at each generation step?</dt><dd>the next token’s probability distribution</dd></div></dl>
+  </li>
+</ol>
+
+<h2>Try an example</h2>
+<p>A language model supplies a convincing quotation and a book title. What should you check before using it as evidence?</p>
+<details class="problem-steps">
+  <summary>Show the reasoning</summary>
+  <p>Find the passage in a reliable copy of the source. Plausible wording and a plausible citation do not establish that the quotation exists.</p>
+</details>
+
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://aima.cs.berkeley.edu/">Artificial Intelligence: A Modern Approach</a> — background and further study for this introduction.</li></ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

@@ -7,9 +7,37 @@ title: Chemical and Process
 description: "Notes on Chemical and Process in Joe Torreggiani's knowledge base: Reactors, separations, and process design."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">Introductory core notes. Read the explanation before trying to recall the answers. <a href="{{ site.baseurl }}/knowledge/#format">How to use these notes.</a></p>
+
+<h2>The whole, before the parts</h2>
+<p>Chemical and process engineering transforms materials at useful scales. Engineers track flows, reactions, energy, and hazards rather than assuming that a successful laboratory procedure can simply be enlarged.</p>
+
+<h2>Core concepts</h2>
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Mass balance</h3>
+    <p class="concept-claim">A mass balance accounts for mass entering, leaving, and accumulating.</p>
+    <dl class="item-list"><div class="item"><dt>In steady operation without accumulation, how do total mass flows compare?</dt><dd>total mass in equals total mass out</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Unit operation</h3>
+    <p class="concept-claim">A unit operation is a basic processing step such as mixing or separation.</p>
+    <dl class="item-list"><div class="item"><dt>What does breaking a process into unit operations support?</dt><dd>analysis of each step and its connections</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Scale-up</h3>
+    <p class="concept-claim">Scale-up adapts a process to a larger operating size.</p>
+    <dl class="item-list"><div class="item"><dt>Why can larger equipment behave differently?</dt><dd>heat transfer, mixing, and flow do not scale identically</dd></div></dl>
+  </li>
+</ol>
+
+<h2>Try an example</h2>
+<p>A mixer receives 2 kilograms per minute of salt and 18 kilograms per minute of water. With no accumulation, what total mass flow leaves?</p>
+<details class="problem-steps">
+  <summary>Show the reasoning</summary>
+  <p>The total is 20 kilograms per minute. Conservation of mass applies even though the salt dissolves.</p>
+</details>
+
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://ocw.mit.edu/search/?d=Chemical%20Engineering">MIT: Chemical and Biological Engineering course materials</a> — background and further study for this introduction.</li></ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

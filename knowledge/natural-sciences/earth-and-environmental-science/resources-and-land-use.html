@@ -7,9 +7,270 @@ title: Resources and Land Use
 description: "Notes on Resources and Land Use in Joe Torreggiani's knowledge base: Extraction, land cover, and environmental assessment."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Everything an economy uses is either grown, pumped, or dug, and this topic
+  is the accounting of where it comes from and what taking it changes. One
+  distinction carries the subject: a stock is drawn down, a flow is drawn on.
+  Treat a slow-renewing stock as if it were a flow &mdash; pumping an
+  aquifer past recharge, eroding soil faster than rock weathers into it
+  &mdash; and the arithmetic of depletion takes over. The rest is learning
+  to see land, ore, fuel, and soil through that single test, and to assess
+  honestly what each use displaces.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Stocks and flows: the one distinction</h3>
+    <p class="concept-claim">
+      A flow resource arrives continuously &mdash; sunlight, wind, river
+      water &mdash; and the limit is the rate; a stock resource is a fixed
+      endowment &mdash; ore, fossil fuel, fossil groundwater &mdash; and the
+      limit is the total; renewability is a rate comparison, not a category
+      of substance.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What limits use of a flow resource?</dt><dd>the rate at which it arrives</dd></div>
+      <div class="item"><dt>What limits use of a stock resource?</dt><dd>the total endowment</dd></div>
+      <div class="item"><dt>When does a renewable resource behave like a stock?</dt><dd>when use outruns its renewal rate</dd></div>
+      <div class="item"><dt>Is timber a stock or a flow?</dt><dd>a flow if cut slower than regrowth; a stock if faster</dd></div>
+      <div class="item"><dt>Why is "running out" the wrong fear for flow resources?</dt><dd>they cannot be depleted, only overdrawn at a moment</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Ore: concentration is the resource</h3>
+    <p class="concept-claim">
+      Most metals are abundant in rock but uselessly dilute; an ore is rock
+      where geology has concentrated a metal enough to be worth extracting,
+      its grade is that concentration, and falling grade &mdash; not absolute
+      exhaustion &mdash; is how mineral scarcity actually arrives.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What makes rock an ore?</dt><dd>metal concentrated enough to be worth extracting</dd></div>
+      <div class="item"><dt>What is ore grade?</dt><dd>the fraction of the rock that is the wanted metal</dd></div>
+      <div class="item"><dt>How does mineral scarcity actually present itself?</dt><dd>as falling grades and rising extraction cost</dd></div>
+      <div class="item"><dt>What happens to energy use and waste as grade falls?</dt><dd>both rise &mdash; more rock per unit of metal</dd></div>
+      <div class="item"><dt>Why can recycling beat mining for metals?</dt><dd>scrap is far more concentrated than ore</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Reserves are an economic number</h3>
+    <p class="concept-claim">
+      A reserve is the part of a stock extractable at today's prices and
+      technology, so reserves grow with exploration, price, and technique
+      even as the stock only shrinks &mdash; which is why decades of "30
+      years of oil left" were all simultaneously true and misleading.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a reserve figure measure?</dt><dd>what is extractable at current prices and technology</dd></div>
+      <div class="item"><dt>How can reserves rise while the stock falls?</dt><dd>price or technique makes more of the stock extractable</dd></div>
+      <div class="item"><dt>What is a reserves-to-production ratio?</dt><dd>reserves divided by the annual extraction rate</dd></div>
+      <div class="item"><dt>Why is that ratio not a countdown clock?</dt><dd>both reserves and production change over time</dd></div>
+      <div class="item"><dt>What ends a resource's era in practice?</dt><dd>cheaper substitutes, usually before exhaustion</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Fossil fuels: buried carbon as a stock</h3>
+    <p class="concept-claim">
+      Coal, oil, and gas are slow-cycle carbon &mdash; ancient life buried
+      and cooked over deep time &mdash; so they are a one-time stock, and the
+      binding limit on burning them is now the climate's carbon budget, not
+      the ground's supply.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What are fossil fuels, in carbon-cycle terms?</dt><dd>slow-cycle carbon from buried ancient life</dd></div>
+      <div class="item"><dt>What now limits fossil fuel use first?</dt><dd>the carbon budget, not the remaining stock</dd></div>
+      <div class="item"><dt>Why can fossil fuels never be a flow resource on human timescales?</dt><dd>their formation takes millions of years</dd></div>
+      <div class="item"><dt>What made fossil fuels historically irresistible?</dt><dd>dense, storable, cheap energy on demand</dd></div>
+      <div class="item"><dt>What does "stranded assets" mean for reserves?</dt><dd>reserves the carbon budget forbids burning</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Soil: a stock that looks like a flow</h3>
+    <p class="concept-claim">
+      Soil forms from weathering rock and decaying life at millimeters per
+      century but erodes from bare, tilled, or overgrazed land orders of
+      magnitude faster, so fertile topsoil is effectively mined wherever
+      farming lets erosion outrun formation.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What two inputs build soil?</dt><dd>weathering rock and decaying organic matter</dd></div>
+      <div class="item"><dt>Roughly how fast does soil form?</dt><dd>on the order of millimeters per century</dd></div>
+      <div class="item"><dt>What makes farmland erode faster than wild land?</dt><dd>tillage leaves soil bare to rain and wind</dd></div>
+      <div class="item"><dt>When is farming effectively soil mining?</dt><dd>when erosion outruns formation</dd></div>
+      <div class="item"><dt>What do cover crops and no-till farming protect?</dt><dd>the soil surface from erosive loss</dd></div>
+      <div class="item"><dt>Why did the 1930s Dust Bowl happen?</dt><dd>plowed grassland lay bare through drought and wind</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Land cover change: the largest footprint</h3>
+    <p class="concept-claim">
+      Agriculture is humanity's biggest use of land by far &mdash; roughly
+      half the habitable surface &mdash; and converting forest or grassland
+      to field trades away carbon storage, habitat, and watershed behavior
+      for yield, with grazing livestock the hungriest use per calorie.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is humanity's largest use of land?</dt><dd>agriculture</dd></div>
+      <div class="item"><dt>Roughly what share of habitable land does it take?</dt><dd>about half</dd></div>
+      <div class="item"><dt>What does clearing forest release besides habitat?</dt><dd>the carbon stored in trees and soil</dd></div>
+      <div class="item"><dt>Why does meat demand more land per calorie than crops?</dt><dd>feed calories are lost converting plant to animal</dd></div>
+      <div class="item"><dt>How does deforestation change a watershed's streams?</dt><dd>faster runoff, sharper floods, more sediment</dd></div>
+      <div class="item"><dt>What has let food grow faster than cropland?</dt><dd>rising yield per hectare</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Externalities and the commons</h3>
+    <p class="concept-claim">
+      An externality is a cost of a use that falls on someone other than the
+      user; open-access resources &mdash; fisheries, aquifers, the air
+      &mdash; degrade because each user pockets the gain and shares the
+      loss, and the remedies all work by making the shared cost felt.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is an externality?</dt><dd>a cost of use borne by someone other than the user</dd></div>
+      <div class="item"><dt>Why do open-access resources degrade?</dt><dd>each user gains fully but shares the loss</dd></div>
+      <div class="item"><dt>What do quotas, property rights, and taxes have in common?</dt><dd>they make the shared cost felt by the user</dd></div>
+      <div class="item"><dt>Is emitting CO&#8322; an externality?</dt><dd>yes &mdash; the climate cost falls on everyone</dd></div>
+      <div class="item"><dt>What did Elinor Ostrom show about commons?</dt><dd>communities can govern them without privatization or state</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Assessment: count the whole life cycle</h3>
+    <p class="concept-claim">
+      An environmental impact assessment asks what a project changes compared
+      with not doing it, and life-cycle analysis extends the ledger from raw
+      material to disposal &mdash; because an option that looks clean at the
+      point of use can merely have moved its impacts upstream.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What question does an impact assessment answer?</dt><dd>what changes versus not doing the project</dd></div>
+      <div class="item"><dt>What span does life-cycle analysis cover?</dt><dd>raw material through use to disposal</dd></div>
+      <div class="item"><dt>What error does point-of-use accounting invite?</dt><dd>impacts moved upstream get counted as eliminated</dd></div>
+      <div class="item"><dt>Why must compared options share a functional unit?</dt><dd>impacts only compare per unit of the same service</dd></div>
+      <div class="item"><dt>Is an electric car zero-emission?</dt><dd>only at the tailpipe &mdash; the grid and battery count too</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      A metal has reserves of 800 million tonnes and production of 20 million
+      tonnes a year, growing 3% annually. Compute the static
+      reserves-to-production ratio, then explain two ways the real horizon
+      could be longer.
+    </p>
+    <p class="problem-drills">Drills: the R/P ratio and why it is not a countdown.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Static ratio = 800 &divide; 20 = 40 years.</li>
+        <li>With 3% growth, depletion of the <em>current</em> reserve comes sooner than 40 years &mdash; growth eats the tail.</li>
+        <li>Longer, route one: exploration and better technique move more of the stock into reserves.</li>
+        <li>Longer, route two: rising price makes lower grades count as reserves, and recycling displaces production.</li>
+        <li>Conclusion: the ratio describes today's books, not the future's supply.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Copper ore at 2% grade yields how much waste rock per tonne of copper?
+      Redo it at 0.5% grade, and state what falling grade did to the waste.
+    </p>
+    <p class="problem-drills">Drills: grade arithmetic and the real face of scarcity.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>At 2%: one tonne of copper needs 1 &divide; 0.02 = 50 tonnes of ore, so 49 tonnes of waste.</li>
+        <li>At 0.5%: 1 &divide; 0.005 = 200 tonnes of ore, so 199 tonnes of waste.</li>
+        <li>A grade cut of 4&times; multiplied rock moved &mdash; and the energy to move it &mdash; by 4&times;.</li>
+        <li>This is scarcity arriving as cost and impact, with no "last tonne" in sight.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A field loses 1 mm of topsoil a year to erosion while soil forms at
+      0.05 mm a year. With 300 mm of topsoil, how long until half is gone,
+      and what single number defines the problem?
+    </p>
+    <p class="problem-drills">Drills: the stock-versus-flow test applied to soil.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Net loss = 1 &minus; 0.05 = 0.95 mm/yr.</li>
+        <li>Half the stock = 150 mm; time = 150 &divide; 0.95 &asymp; 160 years.</li>
+        <li>The defining number is the ratio of loss to formation: 1 &divide; 0.05 = 20.</li>
+        <li>Using at 20&times; renewal means the "renewable" label is void &mdash; this is mining.</li>
+        <li>Cut erosion below 0.05 mm/yr and the same field is a flow resource forever.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Beef delivers roughly 1 calorie for every 25 calories of feed, while
+      people eat grain at 1 for 1. Estimate the land multiple of a beef
+      calorie over a grain calorie, grown on similar land.
+    </p>
+    <p class="problem-drills">Drills: land cost per calorie through a conversion loss.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Land scales with the crop calories that must be grown.</li>
+        <li>A grain calorie needs land for 1 crop calorie.</li>
+        <li>A beef calorie needs land for about 25 feed calories.</li>
+        <li>Multiple &asymp; 25&times; on comparable cropland.</li>
+        <li>Caveat from the concept: grazing on land unfit for crops lowers the effective multiple &mdash; the functional unit matters.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A city weighs paper versus plastic grocery bags by impact at the
+      checkout. Walk the life-cycle correction.
+    </p>
+    <p class="problem-drills">Drills: life-cycle framing against point-of-use intuition.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Fix the functional unit: carrying one load of groceries, including reuse counts.</li>
+        <li>Upstream: paper demands trees, water, and far more energy per bag than plastic film.</li>
+        <li>Use: paper tears and is reused less, so more bags per unit of service.</li>
+        <li>Disposal: plastic persists and escapes as litter; paper decays &mdash; a different impact category, not zero versus one.</li>
+        <li>Verdict: per use, paper often loses on energy and water while plastic loses on persistence; the honest output is impacts by category, not a single winner.</li>
+        <li>The durable answer shifts the unit again: any bag reused many times beats both singles.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Vaclav Smil, <cite>Making the Modern World: Materials and Dematerialization</cite> &mdash; the material-flows accounting behind the stock and ore concepts.</li>
+  <li>David R. Montgomery, <cite>Dirt: The Erosion of Civilizations</cite> &mdash; soil as a minable stock, across history.</li>
+  <li>Elinor Ostrom, <cite>Governing the Commons</cite> &mdash; what actually happens to shared resources, from field evidence.</li>
+  <li>David J. C. MacKay, <cite>Sustainable Energy &mdash; Without the Hot Air</cite> &mdash; the honest per-unit arithmetic this topic's problems imitate.</li>
+</ul>

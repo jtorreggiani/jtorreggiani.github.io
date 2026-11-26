@@ -7,9 +7,242 @@ title: Perception and Attention
 description: "Notes on Perception and Attention in Joe Torreggiani's knowledge base: How sensory input becomes experience, and what attention costs."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  The world does not arrive in the head; light, pressure, and chemicals
+  arrive, and the brain builds experience out of them. This topic covers that
+  construction &mdash; how physical energy becomes sensation, how sensation
+  becomes a seen and heard world, and why only a sliver of it ever reaches
+  awareness. The single idea that carries it is that perception is an
+  inference, not a recording: the brain bets on what is out there using both
+  the incoming data and what it already expects, and attention decides which
+  bets get placed at all.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Sensation, transduction, perception</h3>
+    <p class="concept-claim">
+      Sensation is the raw registration of physical energy; transduction is
+      the conversion of that energy into neural signals by receptor cells;
+      perception is the organized experience built from those signals.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does transduction convert, and into what?</dt><dd>physical energy into neural signals</dd></div>
+      <div class="item"><dt>Where does seeing a face stop being sensation and become perception?</dt><dd>when signals are organized into a recognized object</dd></div>
+      <div class="item"><dt>Why does each sense need its own receptors?</dt><dd>each transduces a different form of energy</dd></div>
+      <div class="item"><dt>Two people receive identical light and report different scenes. Which stage differs?</dt><dd>perception</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Thresholds and Weber's law</h3>
+    <p class="concept-claim">
+      Psychophysics measures the mapping from stimulus to sensation: the
+      absolute threshold is the weakest stimulus detected half the time, and
+      Weber's law says the just-noticeable difference between two stimuli is
+      a constant proportion of their magnitude, not a constant amount.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>How is the absolute threshold defined?</dt><dd>the intensity detected 50% of the time</dd></div>
+      <div class="item"><dt>Why can you feel one added coin in a light bag but not a heavy one?</dt><dd>the noticeable difference scales with magnitude</dd></div>
+      <div class="item"><dt>If the Weber fraction for weight is 2%, what change is noticeable on 500 g?</dt><dd>about 10 g</dd></div>
+      <div class="item"><dt>What does a smaller Weber fraction mean for a sense?</dt><dd>finer discrimination</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Signal detection</h3>
+    <p class="concept-claim">
+      Detection is a decision under noise, not a fixed threshold: signal
+      detection theory separates sensitivity (how well signal and noise are
+      told apart) from the response criterion (how willing the observer is to
+      say "yes"), because a cautious and a trigger-happy observer differ even
+      with identical senses.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a false alarm?</dt><dd>reporting a signal when none occurred</dd></div>
+      <div class="item"><dt>A radiologist who never misses a tumor but flags many healthy scans has what kind of criterion?</dt><dd>a liberal one &mdash; biased toward "yes"</dd></div>
+      <div class="item"><dt>What does raising the criterion trade?</dt><dd>fewer false alarms for more misses</dd></div>
+      <div class="item"><dt>Two observers have equal sensitivity but different hit rates. What differs?</dt><dd>their criterion</dd></div>
+      <div class="item"><dt>Why did signal detection replace the simple threshold picture?</dt><dd>detection varies with payoffs and expectations, not just intensity</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Bottom-up and top-down processing</h3>
+    <p class="concept-claim">
+      Perception runs in both directions at once: bottom-up processing builds
+      from the incoming data, top-down processing shapes the build using
+      expectation and context &mdash; which is why the same smudge reads as a
+      letter or a number depending on the words around it.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Reading sloppy handwriting from word context is which direction?</dt><dd>top-down</dd></div>
+      <div class="item"><dt>What supplies top-down processing's content?</dt><dd>expectation, context, and prior knowledge</dd></div>
+      <div class="item"><dt>Why do proofreaders miss typos in familiar text?</dt><dd>top-down expectation fills in the intended word</dd></div>
+      <div class="item"><dt>What would perception be like with no top-down component?</dt><dd>slow and ambiguous &mdash; raw data underdetermines the scene</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Constancies and illusions</h3>
+    <p class="concept-claim">
+      Perceptual constancy keeps objects looking stable &mdash; same size,
+      shape, and color &mdash; while their images on the eye change wildly;
+      illusions are not failures but the constancy machinery running on
+      input it was not built for, which is why they reveal the rules.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>A door swings open and its image becomes a trapezoid. What do you see?</dt><dd>a rectangular door, by shape constancy</dd></div>
+      <div class="item"><dt>Why does a friend walking away not appear to shrink?</dt><dd>size constancy scales for distance</dd></div>
+      <div class="item"><dt>What do illusions reveal about perception?</dt><dd>the assumptions it normally runs on</dd></div>
+      <div class="item"><dt>In the Ponzo illusion, converging lines make the upper bar look longer. Which mechanism misfires?</dt><dd>size constancy, fed false depth cues</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Depth from a flat image</h3>
+    <p class="concept-claim">
+      The retina &mdash; the eye's sheet of receptor cells &mdash; is flat, so depth is inferred: binocular cues use the
+      difference between the two eyes' images (retinal disparity), and
+      monocular cues &mdash; occlusion, relative size, linear perspective,
+      motion parallax &mdash; carry depth even with one eye closed.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why must depth be inferred at all?</dt><dd>the retinal image is two-dimensional</dd></div>
+      <div class="item"><dt>What is retinal disparity?</dt><dd>the difference between the two eyes' images</dd></div>
+      <div class="item"><dt>At which distances does disparity help most?</dt><dd>near ones &mdash; the difference shrinks with distance</dd></div>
+      <div class="item"><dt>One object blocks part of another. What is inferred?</dt><dd>the blocker is nearer (occlusion)</dd></div>
+      <div class="item"><dt>Why do nearby objects sweep past a train window faster than far ones?</dt><dd>motion parallax scales with nearness</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Attention as selection</h3>
+    <p class="concept-claim">
+      Far more arrives than can be processed, so attention selects: in
+      dichotic listening people can follow one ear's stream and lose almost
+      everything in the other &mdash; yet their own name breaks through,
+      showing the unattended stream is still shallowly monitored.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does the cocktail-party effect demonstrate?</dt><dd>unattended input is still monitored shallowly</dd></div>
+      <div class="item"><dt>In dichotic listening, what do people retain of the ignored ear?</dt><dd>surface features, not meaning</dd></div>
+      <div class="item"><dt>Why must attention be selective at all?</dt><dd>processing capacity is far smaller than input</dd></div>
+      <div class="item"><dt>What does hearing your own name in an ignored stream imply?</dt><dd>some meaning analysis precedes selection</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">What inattention costs</h3>
+    <p class="concept-claim">
+      Unattended input mostly never becomes experience: inattentional
+      blindness is missing a fully visible event while attending elsewhere
+      (the gorilla study), change blindness is missing large changes between
+      views &mdash; and both mean "I was looking right at it" guarantees
+      nothing.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>In the gorilla study, what were viewers doing while missing the gorilla?</dt><dd>counting basketball passes</dd></div>
+      <div class="item"><dt>What is change blindness?</dt><dd>missing large changes between views of a scene</dd></div>
+      <div class="item"><dt>Why is phone conversation dangerous while driving even hands-free?</dt><dd>attention, not hands, is the scarce resource</dd></div>
+      <div class="item"><dt>What does inattentional blindness imply about eyewitnesses?</dt><dd>looking at an event is not perceiving it</dd></div>
+      <div class="item"><dt>Does practice make true multitasking possible?</dt><dd>no &mdash; it mostly speeds switching between tasks</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      A listener just notices a volume change from 50 to 55 units. Predict the
+      softest noticeable increase from 200 units, and say what law you used.
+    </p>
+    <p class="problem-drills">Drills: Weber's law as a proportion, not an amount.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The just-noticeable difference at 50 is 5, so the Weber fraction is 5/50 = 10%.</li>
+        <li>Weber's law: the fraction, not the amount, stays constant across magnitudes.</li>
+        <li>At 200 units: 10% of 200 = 20 units.</li>
+        <li>So the change becomes noticeable around 220 &mdash; four times the raw difference that sufficed at 50.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      An airport scanner operator is told that missing a weapon is far worse
+      than a false alarm. Using signal detection terms, predict what happens
+      to their criterion, their false alarms, and their misses &mdash; and
+      what does not change.
+    </p>
+    <p class="problem-drills">Drills: separating criterion shifts from sensitivity.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The payoff change pushes the criterion liberal: say "yes" on weaker evidence.</li>
+        <li>Hits rise and misses fall &mdash; the desired effect.</li>
+        <li>False alarms rise with them: more innocent bags flagged. That is the trade, not a malfunction.</li>
+        <li>Sensitivity is unchanged &mdash; the operator distinguishes weapon from clutter exactly as well as before.</li>
+        <li>To improve sensitivity itself would take better imaging or training, not instructions about payoffs.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Explain the moon illusion &mdash; the horizon moon looks huge, the
+      overhead moon small &mdash; using only machinery from this page.
+    </p>
+    <p class="problem-drills">Drills: reading an illusion as constancy running on misleading cues.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The moon's retinal image is the same size at horizon and zenith &mdash; the difference is not in the data.</li>
+        <li>At the horizon, depth cues &mdash; terrain, buildings, perspective &mdash; signal great distance.</li>
+        <li>Size constancy scales perceived size up for distance: same image plus "farther" yields "larger."</li>
+        <li>Overhead, the empty sky offers no distance cues, so no scaling occurs.</li>
+        <li>This is the Ponzo logic at planetary scale: constancy fed misleading depth cues, not a sensation error.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A driver on a hands-free call runs a red light and insists the light
+      "must have malfunctioned &mdash; I was looking straight at it."
+      Reconstruct what likely happened, stage by stage.
+    </p>
+    <p class="problem-drills">Drills: a diagnosis walk-through from sensation to attention.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Sensation and transduction were intact: the red light's photons reached the retina and were converted.</li>
+        <li>Attention was allocated to the conversation &mdash; the scarce resource was spent off the road.</li>
+        <li>Unattended visual input got only shallow processing: present on the retina, absent from experience. That is inattentional blindness.</li>
+        <li>The driver's certainty is the signature, not a counterargument: gorilla-study viewers are equally sure.</li>
+        <li>Verdict: eyes on the light, attention elsewhere &mdash; "looking at" is not "perceiving."</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>E. Bruce Goldstein, <cite>Sensation and Perception</cite> &mdash; the standard treatment of psychophysics, constancies, and depth.</li>
+  <li>Christopher Chabris and Daniel Simons, <cite>The Invisible Gorilla</cite> &mdash; inattentional blindness from the researchers who ran the study.</li>
+  <li>Richard Gregory, <cite>Eye and Brain</cite> &mdash; perception as inference, argued through illusions.</li>
+</ul>

@@ -7,9 +7,319 @@ title: Calculus
 description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, derivatives, integrals — the mathematics of continuous change."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Calculus is the mathematics of change, built on one idea applied twice. The
+  derivative asks how fast a quantity is changing right now, by taking the
+  average rate over an interval and shrinking the interval to nothing. The
+  integral asks how much has accumulated, by adding up many small contributions
+  and letting them get small without end. The fundamental theorem says these
+  two questions are inverse to each other &mdash; which is the result the whole
+  subject exists to deliver, and the reason differentiation is worth learning
+  before integration.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Limits</h3>
+    <p class="concept-claim">
+      A limit says what a function approaches, which is a different question
+      from what it does at the point &mdash; and the difference is the whole
+      reason limits exist.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does <var>lim f(x) = L</var> as <var>x &rarr; a</var> claim?</dt><dd><var>f(x)</var> can be kept as close to <var>L</var> as you like by keeping <var>x</var> near <var>a</var></dd></div>
+      <div class="item"><dt>Must <var>f</var> be defined at <var>a</var> for the limit at <var>a</var> to exist?</dt><dd>no</dd></div>
+      <div class="item"><dt>When does a two-sided limit fail to exist?</dt><dd>when the one-sided limits disagree</dd></div>
+      <div class="item"><dt>What is <var>lim (sin x)/x</var> as <var>x &rarr; 0</var>?</dt><dd>1</dd></div>
+      <div class="item"><dt>What does the squeeze theorem let you do?</dt><dd>pin a limit between two functions sharing it</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Continuity</h3>
+    <p class="concept-claim">
+      Continuity is the limit agreeing with the value; the big existence
+      theorems all need it, and they are what make continuity worth naming.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What three conditions define continuity at <var>a</var>?</dt><dd><var>f(a)</var> exists, the limit exists, and they are equal</dd></div>
+      <div class="item"><dt>What does the intermediate value theorem guarantee?</dt><dd>a continuous function hits every value between its endpoint values</dd></div>
+      <div class="item"><dt>What does the extreme value theorem guarantee?</dt><dd>a continuous function on a closed interval attains a max and a min</dd></div>
+      <div class="item"><dt>Does differentiability imply continuity, or the reverse?</dt><dd>differentiability implies continuity, not the reverse</dd></div>
+      <div class="item"><dt>Give a function continuous but not differentiable at a point.</dt><dd><var>|x|</var> at 0</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The derivative</h3>
+    <p class="concept-claim">
+      The derivative is the limit of the difference quotient, which means it is
+      simultaneously a slope, an instantaneous rate, and the best linear
+      approximation nearby.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the definition of <var>f&prime;(x)</var>?</dt><dd><var>lim [f(x+h) - f(x)]/h</var> as <var>h &rarr; 0</var></dd></div>
+      <div class="item"><dt>What does the derivative mean geometrically?</dt><dd>the slope of the tangent line</dd></div>
+      <div class="item"><dt>What does the derivative of position with respect to time give?</dt><dd>velocity</dd></div>
+      <div class="item"><dt>What does a second derivative measure?</dt><dd>the rate of change of the rate &mdash; concavity</dd></div>
+      <div class="item"><dt>What is the linear approximation of <var>f</var> near <var>a</var>?</dt><dd><var>f(a) + f&prime;(a)(x - a)</var></dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Differentiation rules</h3>
+    <p class="concept-claim">
+      Four rules cover nearly every function you will meet; the chain rule is
+      the one that actually requires understanding.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the derivative of <var>x&#8319;</var>?</dt><dd><var>nx<sup>n-1</sup></var></dd></div>
+      <div class="item"><dt>What is the product rule?</dt><dd><var>f&prime;g + fg&prime;</var></dd></div>
+      <div class="item"><dt>What is the quotient rule?</dt><dd><var>(f&prime;g - fg&prime;)/g&sup2;</var></dd></div>
+      <div class="item"><dt>What is the chain rule?</dt><dd><var>f&prime;(g(x)) &middot; g&prime;(x)</var></dd></div>
+      <div class="item"><dt>What is the derivative of <var>e&#8339;</var>?</dt><dd><var>e&#8339;</var></dd></div>
+      <div class="item"><dt>What is the derivative of <var>ln x</var>?</dt><dd><var>1/x</var></dd></div>
+      <div class="item"><dt>What is the derivative of <var>sin x</var>?</dt><dd><var>cos x</var></dd></div>
+      <div class="item"><dt>What is the derivative of <var>cos x</var>?</dt><dd><var>-sin x</var></dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Using derivatives: extrema and shape</h3>
+    <p class="concept-claim">
+      At an interior maximum or minimum of a differentiable function the
+      derivative is zero, which converts optimisation into equation-solving.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a critical point?</dt><dd>where the derivative is zero or undefined</dd></div>
+      <div class="item"><dt>Does a zero derivative guarantee an extremum?</dt><dd>no &mdash; consider <var>x&sup3;</var> at 0</dd></div>
+      <div class="item"><dt>What does a positive second derivative indicate?</dt><dd>concave up, so a local minimum at a critical point</dd></div>
+      <div class="item"><dt>What does the mean value theorem assert?</dt><dd>some interior point's slope equals the average slope</dd></div>
+      <div class="item"><dt>What must also be checked in a closed-interval optimisation?</dt><dd>the endpoints</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The integral as accumulation</h3>
+    <p class="concept-claim">
+      A definite integral is the limit of Riemann sums: the total of many small
+      products, which is why it measures area, distance, mass, and work with
+      one piece of machinery.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a Riemann sum?</dt><dd>a sum of function values times subinterval widths</dd></div>
+      <div class="item"><dt>What does a definite integral of velocity give?</dt><dd>displacement</dd></div>
+      <div class="item"><dt>What does the integral sign's <var>dx</var> stand for?</dt><dd>the width of the vanishing slice</dd></div>
+      <div class="item"><dt>What does a negative definite integral mean?</dt><dd>the function was below the axis over that interval</dd></div>
+      <div class="item"><dt>What is the difference between a definite and an indefinite integral?</dt><dd>a definite one is a number, an indefinite one a family of functions</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The fundamental theorem of calculus</h3>
+    <p class="concept-claim">
+      Differentiation and integration are inverse operations; this is the
+      result that makes integrals computable instead of merely definable.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does the first part of the FTC say?</dt><dd>the derivative of the area-so-far function is the integrand</dd></div>
+      <div class="item"><dt>What does the second part let you compute?</dt><dd>a definite integral as <var>F(b) - F(a)</var></dd></div>
+      <div class="item"><dt>What is an antiderivative?</dt><dd>a function whose derivative is the given one</dd></div>
+      <div class="item"><dt>Why does an indefinite integral carry <var>+ C</var>?</dt><dd>constants differentiate to zero, so antiderivatives are a family</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Techniques of integration</h3>
+    <p class="concept-claim">
+      Integration has no algorithm; the techniques are pattern recognition,
+      and substitution plus parts covers most of what appears in practice.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Which differentiation rule does <var>u</var>-substitution reverse?</dt><dd>the chain rule</dd></div>
+      <div class="item"><dt>Which rule does integration by parts reverse?</dt><dd>the product rule</dd></div>
+      <div class="item"><dt>State the integration by parts formula.</dt><dd><var>&int;u dv = uv - &int;v du</var></dd></div>
+      <div class="item"><dt>What is <var>&int;1/x dx</var>?</dt><dd><var>ln|x| + C</var></dd></div>
+      <div class="item"><dt>What must change when substituting in a definite integral?</dt><dd>the limits, or convert back before evaluating</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Series and Taylor approximation</h3>
+    <p class="concept-claim">
+      A smooth function can be rebuilt from its derivatives at a single point,
+      which is how transcendental functions get computed at all.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a Taylor series expand a function in terms of?</dt><dd>its derivatives at one point</dd></div>
+      <div class="item"><dt>What is the Taylor series of <var>e&#8339;</var> about 0?</dt><dd><var>1 + x + x&sup2;/2! + x&sup3;/3! + &hellip;</var></dd></div>
+      <div class="item"><dt>What is the first-order Taylor approximation also called?</dt><dd>the linearisation, or tangent line</dd></div>
+      <div class="item"><dt>What does a geometric series <var>&Sigma;r&#8319;</var> converge to for <var>|r| &lt; 1</var>?</dt><dd><var>1/(1-r)</var></dd></div>
+      <div class="item"><dt>What does the radius of convergence bound?</dt><dd>where the series represents the function</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Several variables, in outline</h3>
+    <p class="concept-claim">
+      With more than one input, the derivative becomes a vector of partial
+      derivatives pointing uphill; this is the form calculus takes in physics,
+      statistics, and machine learning.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a partial derivative?</dt><dd>the derivative in one variable, holding the others fixed</dd></div>
+      <div class="item"><dt>What does the gradient point toward?</dt><dd>the direction of steepest increase</dd></div>
+      <div class="item"><dt>What is true of the gradient at an interior extremum?</dt><dd>it is the zero vector</dd></div>
+      <div class="item"><dt>What does a double integral accumulate?</dt><dd>a quantity over a region of the plane</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">Compute the derivative of <var>f(x) = x&sup2;</var> from the definition.</p>
+    <p class="problem-drills">Drills: the difference quotient, which every later rule abbreviates.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Form the quotient: <var>[(x+h)&sup2; - x&sup2;]/h</var>.</li>
+        <li>Expand: <var>[x&sup2; + 2xh + h&sup2; - x&sup2;]/h = [2xh + h&sup2;]/h</var>.</li>
+        <li>Cancel <var>h</var> (legal, since <var>h &ne; 0</var> in the limit process): <var>2x + h</var>.</li>
+        <li>Let <var>h &rarr; 0</var>: <var>f&prime;(x) = 2x</var>.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Differentiate <var>y = sin(3x&sup2; + 1)</var>.</p>
+    <p class="problem-drills">Drills: identifying the inner function before applying the chain rule.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Outer function <var>sin</var>, inner function <var>u = 3x&sup2; + 1</var>.</li>
+        <li>Derivative of outer at inner: <var>cos(3x&sup2; + 1)</var>.</li>
+        <li>Derivative of inner: <var>6x</var>.</li>
+        <li>Multiply: <var>y&prime; = 6x cos(3x&sup2; + 1)</var>.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A ladder 5 m long leans on a wall and its foot slides out at 0.5 m/s. How
+      fast is the top falling when the foot is 3 m from the wall?
+    </p>
+    <p class="problem-drills">Drills: related rates &mdash; differentiating a constraint with respect to time.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Constraint: <var>x&sup2; + y&sup2; = 25</var>.</li>
+        <li>Differentiate with respect to <var>t</var>: <var>2x(dx/dt) + 2y(dy/dt) = 0</var>.</li>
+        <li>At <var>x = 3</var>: <var>y = 4</var>, and <var>dx/dt = 0.5</var>.</li>
+        <li><var>dy/dt = -x(dx/dt)/y = -(3)(0.5)/4 = -0.375</var> m/s.</li>
+        <li>Negative, so the top is falling &mdash; at 0.375 m/s.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Of all rectangles with perimeter 40 m, find the one of greatest area.
+    </p>
+    <p class="problem-drills">Drills: optimisation &mdash; constraint, one variable, critical point, endpoints.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Constraint: <var>2w + 2h = 40</var>, so <var>h = 20 - w</var>.</li>
+        <li>Objective: <var>A(w) = w(20 - w) = 20w - w&sup2;</var>, for <var>0 &lt; w &lt; 20</var>.</li>
+        <li><var>A&prime;(w) = 20 - 2w = 0</var> gives <var>w = 10</var>.</li>
+        <li><var>A&Prime; = -2 &lt; 0</var>, so it is a maximum; endpoints give area 0.</li>
+        <li>The square, 10 &times; 10, area 100 m&sup2;.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Evaluate <var>&int;&#8320;&sup1; x&sup2; dx</var> as a limit of Riemann sums, then
+      again by the FTC.
+    </p>
+    <p class="problem-drills">Drills: the definition and the shortcut, in that order, so the shortcut means something.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Partition [0,1] into <var>n</var> equal pieces of width <var>1/n</var>, using right endpoints <var>i/n</var>.</li>
+        <li>Sum: <var>&Sigma; (i/n)&sup2; (1/n) = (1/n&sup3;) &Sigma; i&sup2;</var>.</li>
+        <li>Use <var>&Sigma; i&sup2; = n(n+1)(2n+1)/6</var>, giving <var>(2n&sup3; + 3n&sup2; + n)/6n&sup3;</var>.</li>
+        <li>As <var>n &rarr; &infin;</var> this tends to <var>2/6 = 1/3</var>.</li>
+        <li>By the FTC: antiderivative <var>x&sup3;/3</var>, so the integral is <var>1/3 - 0 = 1/3</var>. &#10003;</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Compute <var>&int; x e&#8339; dx</var>.</p>
+    <p class="problem-drills">Drills: integration by parts, including the choice of <var>u</var>.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Choose <var>u = x</var> (it simplifies when differentiated) and <var>dv = e&#8339; dx</var>.</li>
+        <li>Then <var>du = dx</var> and <var>v = e&#8339;</var>.</li>
+        <li>Apply parts: <var>x e&#8339; - &int; e&#8339; dx</var>.</li>
+        <li><var>= x e&#8339; - e&#8339; + C = e&#8339;(x - 1) + C</var>.</li>
+        <li>Check by differentiating: <var>e&#8339;(x-1) + e&#8339; = x e&#8339;</var>. &#10003;</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Compute <var>&int; 2x(x&sup2; + 5)&sup3; dx</var>.</p>
+    <p class="problem-drills">Drills: spotting that the integrand already contains the inner derivative.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Let <var>u = x&sup2; + 5</var>, so <var>du = 2x dx</var> &mdash; present in the integrand.</li>
+        <li>Rewrite: <var>&int; u&sup3; du</var>.</li>
+        <li><var>= u&#8308;/4 + C</var>.</li>
+        <li>Back-substitute: <var>(x&sup2; + 5)&#8308;/4 + C</var>.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Use a Taylor expansion to estimate <var>e<sup>0.1</sup></var> to four decimal
+      places, and bound the error.
+    </p>
+    <p class="problem-drills">Drills: series as a numerical tool, with an honest error term.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li><var>e&#8339; = 1 + x + x&sup2;/2 + x&sup3;/6 + &hellip;</var></li>
+        <li>At <var>x = 0.1</var>: <var>1 + 0.1 + 0.005 + 0.000167 = 1.105167</var>.</li>
+        <li>Next term is <var>x&#8308;/24 &asymp; 4.2 &times; 10&#8315;&#8310;</var>, so the truncation error is below that scale.</li>
+        <li>So <var>e<sup>0.1</sup> &asymp; 1.1052</var> (true value 1.10517&hellip;). &#10003;</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Michael Spivak, <cite>Calculus</cite> &mdash; the standard if you want the theorems proved.</li>
+  <li>Silvanus P. Thompson, <cite>Calculus Made Easy</cite> &mdash; the intuition, written in 1910 and still the best first pass.</li>
+  <li>Gilbert Strang, <cite>Calculus</cite> (MIT OpenCourseWare) &mdash; freely available, strong on applications.</li>
+  <li>Grant Sanderson, <cite>Essence of Calculus</cite> (3Blue1Brown) &mdash; the visual derivation of the FTC.</li>
+</ul>

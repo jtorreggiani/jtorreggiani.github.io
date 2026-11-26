@@ -7,9 +7,37 @@ title: Agricultural Technology and Data
 description: "Notes on Agricultural Technology and Data in Joe Torreggiani's knowledge base: Sensing, precision agriculture, and farm data systems."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">Introductory core notes. Read the explanation before trying to recall the answers. <a href="{{ site.baseurl }}/knowledge/#format">How to use these notes.</a></p>
+
+<h2>The whole, before the parts</h2>
+<p>Agricultural technology uses tools and measurements to support farming decisions. Data are useful when they represent the field accurately and lead to decisions whose results can be checked.</p>
+
+<h2>Core concepts</h2>
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Sensor</h3>
+    <p class="concept-claim">A sensor measures a physical condition such as soil moisture.</p>
+    <dl class="item-list"><div class="item"><dt>Why check a sensor against a reference?</dt><dd>to detect measurement error</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Spatial variation</h3>
+    <p class="concept-claim">Spatial variation means conditions differ between locations.</p>
+    <dl class="item-list"><div class="item"><dt>Why sample more than one place in a field?</dt><dd>one location may not represent the field</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Decision support</h3>
+    <p class="concept-claim">Decision support turns observations and models into guidance for an action.</p>
+    <dl class="item-list"><div class="item"><dt>Does a recommendation eliminate the need to check outcomes?</dt><dd>no</dd></div></dl>
+  </li>
+</ol>
+
+<h2>Try an example</h2>
+<p>One soil sensor reads dry while the rest of a field looks wet. Should the whole field immediately receive more water?</p>
+<details class="problem-steps">
+  <summary>Show the reasoning</summary>
+  <p>First check the sensor, its placement, and other measurements. A local reading may not represent the whole field.</p>
+</details>
+
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://www.nifa.usda.gov/grants/programs/precision-geospatial-sensor-technologies-programs">USDA NIFA: Precision, Geospatial and Sensor Technologies</a> — background and further study for this introduction.</li></ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

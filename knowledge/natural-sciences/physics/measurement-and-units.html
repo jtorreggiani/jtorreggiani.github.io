@@ -7,9 +7,245 @@ title: Measurement and Units
 description: "Notes on Measurement and Units in Joe Torreggiani's knowledge base: Dimensional analysis, significant figures, and error."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Physics begins where talk ends: with a number attached to a standard, so
+  that two people who have never met can disagree about the world and settle
+  it. The single idea that carries this topic is that a measurement is never
+  a bare number &mdash; it is a number, times a unit, plus an honest admission
+  of how far off it might be. Everything here &mdash; dimensional analysis,
+  significant figures, error &mdash; is bookkeeping that keeps those three
+  parts from being quietly dropped.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">A measurement is a comparison</h3>
+    <p class="concept-claim">
+      To measure a quantity is to count how many copies of an agreed standard
+      &mdash; the unit &mdash; fit into it; the number alone means nothing.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What two parts must every stated measurement have?</dt><dd>a number and a unit</dd></div>
+      <div class="item"><dt>What is wrong with reporting a length as "7"?</dt><dd>7 of what &mdash; no unit, no meaning</dd></div>
+      <div class="item"><dt>What does a unit let two distant observers do?</dt><dd>compare results without meeting</dd></div>
+      <div class="item"><dt>Does changing the unit change the quantity measured?</dt><dd>no, only the number reported</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The SI system</h3>
+    <p class="concept-claim">
+      SI is the agreed international set of units, built from base units
+      &mdash; among them the metre for length, the kilogram for mass, the
+      second for time &mdash; with all other units derived as products and
+      ratios of these.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the SI unit of length?</dt><dd>the metre</dd></div>
+      <div class="item"><dt>What is the SI unit of mass?</dt><dd>the kilogram</dd></div>
+      <div class="item"><dt>What is the SI unit of time?</dt><dd>the second</dd></div>
+      <div class="item"><dt>How is a derived unit built?</dt><dd>as products and ratios of base units</dd></div>
+      <div class="item"><dt>What are modern SI base units defined in terms of?</dt><dd>fixed constants of nature, not artefacts</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Dimension versus unit</h3>
+    <p class="concept-claim">
+      A dimension is the kind of quantity &mdash; length, mass, time &mdash;
+      while a unit is a particular ruler for it; feet and metres differ as
+      units but share the dimension of length.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What dimension do feet and metres share?</dt><dd>length</dd></div>
+      <div class="item"><dt>What is the dimension of speed?</dt><dd>length over time</dd></div>
+      <div class="item"><dt>What is the dimension of area?</dt><dd>length squared</dd></div>
+      <div class="item"><dt>Can two quantities with different dimensions be added?</dt><dd>no, never</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Dimensional analysis</h3>
+    <p class="concept-claim">
+      Both sides of a physical law must carry the same dimensions, which makes
+      dimension-checking a free test that catches most wrong formulas before
+      any numbers go in.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What must match on the two sides of any physical equation?</dt><dd>the dimensions</dd></div>
+      <div class="item"><dt>What does a dimension mismatch prove about a formula?</dt><dd>it is wrong</dd></div>
+      <div class="item"><dt>What does a dimension match prove about a formula?</dt><dd>nothing &mdash; only that it could be right</dd></div>
+      <div class="item"><dt>What dimension must the argument of an exponential or sine have?</dt><dd>none &mdash; it must be dimensionless</dd></div>
+      <div class="item"><dt>What can dimensional analysis never fix?</dt><dd>a wrong dimensionless constant, like a missing 1/2</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Converting units by multiplying by one</h3>
+    <p class="concept-claim">
+      A conversion factor is a fraction equal to one &mdash; such as
+      1000&nbsp;m / 1&nbsp;km &mdash; so converting is multiplying by one
+      until the unwanted units cancel.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why is multiplying by 1000&nbsp;m / 1&nbsp;km legitimate?</dt><dd>the fraction equals one</dd></div>
+      <div class="item"><dt>How do you decide which way up a conversion factor goes?</dt><dd>so the unwanted unit cancels</dd></div>
+      <div class="item"><dt>Convert 72 km/h to m/s.</dt><dd>20 m/s</dd></div>
+      <div class="item"><dt>How does an area conversion differ from a length conversion?</dt><dd>the factor is applied twice (squared)</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Significant figures</h3>
+    <p class="concept-claim">
+      The digits you write claim a precision; significant figures are the
+      convention that keeps a result from claiming more precision than the
+      measurements behind it.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does writing 2.50 m claim that 2.5 m does not?</dt><dd>precision to the centimetre</dd></div>
+      <div class="item"><dt>How many significant figures has 0.00420?</dt><dd>three</dd></div>
+      <div class="item"><dt>In multiplication, what sets the significant figures of the result?</dt><dd>the factor with the fewest</dd></div>
+      <div class="item"><dt>In addition, what sets the precision of the result?</dt><dd>the term with the coarsest decimal place</dd></div>
+      <div class="item"><dt>When should rounding happen in a multi-step calculation?</dt><dd>only at the end</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Error: systematic and random</h3>
+    <p class="concept-claim">
+      Random error scatters repeated readings around the truth and shrinks
+      with averaging; systematic error shifts every reading the same way and
+      no amount of averaging touches it.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Which kind of error does averaging many readings reduce?</dt><dd>random error</dd></div>
+      <div class="item"><dt>What is a miscalibrated scale an example of?</dt><dd>systematic error</dd></div>
+      <div class="item"><dt>What distinguishes accuracy from precision?</dt><dd>closeness to truth versus closeness of readings to each other</dd></div>
+      <div class="item"><dt>Can a result be precise but inaccurate?</dt><dd>yes &mdash; tightly clustered around the wrong value</dd></div>
+      <div class="item"><dt>How is systematic error found?</dt><dd>by measuring a known standard or a second method</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Reporting uncertainty</h3>
+    <p class="concept-claim">
+      An honest result is a value with a stated uncertainty, written
+      <var>x &plusmn; &Delta;x</var>, and two results disagree only when their
+      uncertainty ranges fail to overlap.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does <var>9.79 &plusmn; 0.03</var> claim?</dt><dd>the true value very likely lies between 9.76 and 9.82</dd></div>
+      <div class="item"><dt>When do two measured values actually conflict?</dt><dd>when their uncertainty ranges do not overlap</dd></div>
+      <div class="item"><dt>What is relative uncertainty?</dt><dd>&Delta;x divided by x</dd></div>
+      <div class="item"><dt>Roughly how do relative uncertainties combine under multiplication?</dt><dd>they add</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Orders of magnitude and estimation</h3>
+    <p class="concept-claim">
+      Scientific notation makes the size of a quantity visible at a glance,
+      and an order-of-magnitude estimate &mdash; right to within a factor of
+      ten &mdash; is often enough to catch a wrong answer.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does an order of magnitude mean?</dt><dd>a factor of ten</dd></div>
+      <div class="item"><dt>Write 0.00052 in scientific notation.</dt><dd>5.2 &times; 10&#8315;&#8308;</dd></div>
+      <div class="item"><dt>What is the chief use of a rough estimate before computing?</dt><dd>catching answers that are off by factors of ten</dd></div>
+      <div class="item"><dt>Why do estimates built from several guessed factors tend to work?</dt><dd>over- and under-guesses partly cancel</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">Check by dimensions whether <var>T = 2&pi;&radic;(L/g)</var> could be the period of a pendulum, where <var>L</var> is a length and <var>g</var> has dimensions of length over time squared.</p>
+    <p class="problem-drills">Drills: dimensional analysis as a free correctness test.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li><var>L/g</var> has dimensions (length) / (length/time&sup2;) = time&sup2;.</li>
+        <li>The square root of time&sup2; is time.</li>
+        <li>2&pi; is dimensionless, so the right side has dimension time.</li>
+        <li>A period is a time, so the formula passes &mdash; though the check cannot confirm the 2&pi;.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Convert 55 miles per hour to metres per second, given 1 mile = 1609 m.</p>
+    <p class="problem-drills">Drills: chaining conversion factors so units cancel.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Write the chain: 55 mi/h &times; (1609 m / 1 mi) &times; (1 h / 3600 s).</li>
+        <li>Miles cancel, hours cancel; only m/s survives.</li>
+        <li>Compute: 55 &times; 1609 / 3600 &asymp; 24.6.</li>
+        <li>Answer: about 25 m/s, to two significant figures.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">A table measures 1.22 m by 0.7 m. Report its area with the right number of significant figures.</p>
+    <p class="problem-drills">Drills: not claiming precision the inputs lack.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Raw product: 1.22 &times; 0.7 = 0.854 m&sup2;.</li>
+        <li>The factor 0.7 has one significant figure; 1.22 has three.</li>
+        <li>The result keeps the fewest: one significant figure.</li>
+        <li>Report 0.9 m&sup2;.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Five timings of the same fall read 2.31, 2.28, 2.35, 2.30, 2.31 s, but the stopwatch is later found to start 0.10 s late. Separate the random from the systematic error.</p>
+    <p class="problem-drills">Drills: diagnosing the two error kinds in one data set.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The scatter among the five readings (&asymp; &plusmn;0.03 s) is random error.</li>
+        <li>Averaging gives 2.31 s and shrinks the random part.</li>
+        <li>The late start shifts every reading down by 0.10 s &mdash; systematic, untouched by averaging.</li>
+        <li>Correct the average: 2.31 + 0.10 = 2.41 s, with roughly &plusmn;0.02 s random uncertainty.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Estimate, to an order of magnitude, how many breaths a person takes in a lifetime.</p>
+    <p class="problem-drills">Drills: estimation from guessed factors and scientific notation.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Guess about 12 breaths per minute &mdash; call it 10.</li>
+        <li>Minutes per year: 60 &times; 24 &times; 365 &asymp; 5 &times; 10&#8309;.</li>
+        <li>Lifetime: call it 80 years &asymp; 10&sup2; years.</li>
+        <li>Multiply: 10 &times; 5 &times; 10&#8309; &times; 10&sup2; &asymp; 5 &times; 10&#8312;.</li>
+        <li>Order of magnitude: 10&#8312; to 10&#8313; breaths.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>John R. Taylor, <cite>An Introduction to Error Analysis</cite> &mdash; the standard, readable treatment of uncertainty and its propagation.</li>
+  <li>Richard P. Feynman, Robert B. Leighton, and Matthew Sands, <cite>The Feynman Lectures on Physics</cite>, Vol. I &mdash; measurement and estimation treated as the start of physics, not housekeeping.</li>
+  <li>Sanjoy Mahajan, <cite>Street-Fighting Mathematics</cite> &mdash; dimensional reasoning and order-of-magnitude estimation as working tools.</li>
+</ul>

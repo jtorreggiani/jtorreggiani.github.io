@@ -7,9 +7,257 @@ title: Networks and Collective Behavior
 description: "Notes on Networks and Collective Behavior in Joe Torreggiani's knowledge base: Diffusion, movements, and crowd dynamics."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  A social network is simply who is connected to whom, and the single idea
+  carrying this topic is that the shape of those connections &mdash; not the
+  traits of the people in them &mdash; determines what spreads, how fast,
+  and to whom. Jobs, rumors, innovations, and uprisings all travel along
+  ties, so two populations of identical individuals wired differently will
+  behave differently. The same logic scales up: whether a protest grows or
+  fizzles can turn on the distribution of individual tipping points, which
+  is why crowds with nearly identical members can produce opposite
+  outcomes.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Ties, degree, and reachability</h3>
+    <p class="concept-claim">
+      A network is people (nodes) joined by ties; a node's degree is its
+      number of ties, and what matters for any node is less its own degree
+      than what the whole wiring makes reachable from where it sits.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a node's degree?</dt><dd>its number of ties</dd></div>
+      <div class="item"><dt>Why can a low-degree node be better placed than a high-degree one?</dt><dd>its few ties may reach otherwise separate regions</dd></div>
+      <div class="item"><dt>What does path length between two people govern?</dt><dd>how fast and how distorted things arrive</dd></div>
+      <div class="item"><dt>What is a connected component?</dt><dd>a set of nodes all mutually reachable</dd></div>
+      <div class="item"><dt>What can never pass between two components?</dt><dd>anything &mdash; nothing flows without a tie</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The strength of weak ties</h3>
+    <p class="concept-claim">
+      Granovetter's finding: strong ties cluster &mdash; your close friends
+      know each other &mdash; so new information enters through weak ties,
+      the acquaintances who bridge into circles your cluster does not
+      reach.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why do strong ties carry redundant information?</dt><dd>close friends share the same circle and hear the same things</dd></div>
+      <div class="item"><dt>What makes a weak tie valuable?</dt><dd>it bridges into circles your cluster cannot reach</dd></div>
+      <div class="item"><dt>Through which ties did Granovetter's job-finders typically hear of their jobs?</dt><dd>weak ties &mdash; acquaintances</dd></div>
+      <div class="item"><dt>What is a bridge, in network terms?</dt><dd>a tie that is the only path between two clusters</dd></div>
+      <div class="item"><dt>Why are bridges rarely strong ties?</dt><dd>strong ties pull both circles together, closing the bridge</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Structural holes and brokerage</h3>
+    <p class="concept-claim">
+      A structural hole is a gap between two clusters that do not otherwise
+      talk; a broker who spans it gains early information and control over
+      what crosses &mdash; Burt's point being that advantage lives in the
+      gaps, and social capital is partly a matter of where you sit.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a structural hole?</dt><dd>a gap between clusters with no other connection</dd></div>
+      <div class="item"><dt>What two advantages accrue to a broker?</dt><dd>earlier information and control over what crosses</dd></div>
+      <div class="item"><dt>Why does a dense, closed network yield little brokerage?</dt><dd>everyone already reaches everyone &mdash; no gaps to span</dd></div>
+      <div class="item"><dt>What is closure good for that brokerage is not?</dt><dd>trust and enforcement of norms</dd></div>
+      <div class="item"><dt>How does brokerage refine the idea of social capital?</dt><dd>the resources depend on position, not just on contacts</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Homophily</h3>
+    <p class="concept-claim">
+      Homophily is the tendency of ties to form between similar people
+      &mdash; by class, race, age, belief &mdash; which quietly segregates
+      networks, recycles information within groups, and makes "everyone I
+      know agrees" a fact about wiring rather than about the world.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is homophily?</dt><dd>ties forming preferentially between similar people</dd></div>
+      <div class="item"><dt>What does homophily do to information flow?</dt><dd>recycles it within groups and starves flow across them</dd></div>
+      <div class="item"><dt>Why is "everyone I know agrees" weak evidence?</dt><dd>homophilous ties sample similar opinions, not the world</dd></div>
+      <div class="item"><dt>What two mechanisms both produce homophilous ties?</dt><dd>choosing similar others, and meeting them more often</dd></div>
+      <div class="item"><dt>How does homophily reinforce residential segregation across generations?</dt><dd>segregated ties channel housing and job information within groups</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Diffusion: simple and complex contagion</h3>
+    <p class="concept-claim">
+      Diffusion is spread along ties; simple contagion (news, disease)
+      passes on one contact and travels fastest over weak-tie bridges, while
+      complex contagion (risky or costly behavior) needs reinforcement from
+      multiple adopters, so it travels through clusters of strong, redundant
+      ties.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>How many contacts can transmit a simple contagion?</dt><dd>one</dd></div>
+      <div class="item"><dt>What does a complex contagion require?</dt><dd>reinforcement from multiple adopting contacts</dd></div>
+      <div class="item"><dt>Which ties speed simple contagion?</dt><dd>weak-tie bridges between clusters</dd></div>
+      <div class="item"><dt>Why does risky behavior spread poorly across a lone bridge?</dt><dd>one adopter cannot supply the needed reinforcement</dd></div>
+      <div class="item"><dt>Which spreads like a complex contagion, a rumor or a costly protest?</dt><dd>the costly protest</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Thresholds and tipping</h3>
+    <p class="concept-claim">
+      A threshold is the number of others who must act before a given person
+      joins; collective outcomes hang on the whole distribution of
+      thresholds, so removing one person can halt a cascade, and two crowds
+      with the same average can behave oppositely.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is an individual's threshold?</dt><dd>how many others must act before they join</dd></div>
+      <div class="item"><dt>What does a threshold of zero describe?</dt><dd>an instigator who acts alone</dd></div>
+      <div class="item"><dt>Why can two crowds with the same average threshold diverge?</dt><dd>cascades follow the distribution's gaps, not its mean</dd></div>
+      <div class="item"><dt>What stops a cascade mid-run?</dt><dd>a gap &mdash; no one whose threshold is currently met</dd></div>
+      <div class="item"><dt>Why is the outcome a poor guide to the members' dispositions?</dt><dd>one threshold changed can flip the whole result</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Collective action and free riding</h3>
+    <p class="concept-claim">
+      Olson's problem: when a good benefits everyone whether or not they
+      contributed, each person's best private move is to free ride, so
+      shared interest alone produces no action &mdash; groups overcome this
+      with selective incentives, small-group monitoring, or a critical mass
+      that changes others' thresholds.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why doesn't shared interest produce shared action?</dt><dd>each member does best contributing nothing</dd></div>
+      <div class="item"><dt>What is a selective incentive?</dt><dd>a benefit reserved for contributors only</dd></div>
+      <div class="item"><dt>Why do small groups organize more easily than large ones?</dt><dd>each share matters and shirking is visible</dd></div>
+      <div class="item"><dt>What does a critical mass do for the rest of the group?</dt><dd>its early action meets others' thresholds</dd></div>
+      <div class="item"><dt>Why are unions historically tied to closed shops, in this logic?</dt><dd>making benefits selective defeats free riding</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Social movements</h3>
+    <p class="concept-claim">
+      A social movement is sustained, organized collective action for
+      change; grievance alone predicts little &mdash; movements grow where
+      resources and organization can be mobilized, political openings
+      appear, and frames cast the grievance as unjust, fixable, and ours to
+      fix.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why does grievance alone predict movements poorly?</dt><dd>grievance is common; mobilizable resources are rare</dd></div>
+      <div class="item"><dt>What does resource mobilization emphasize?</dt><dd>organization, money, networks, and leaders</dd></div>
+      <div class="item"><dt>What is a political opportunity?</dt><dd>an opening &mdash; divided elites, new allies, weakened repression</dd></div>
+      <div class="item"><dt>What must a successful frame accomplish?</dt><dd>cast the problem as unjust, fixable, and ours to fix</dd></div>
+      <div class="item"><dt>Why did churches matter to the US civil rights movement, in this vocabulary?</dt><dd>they supplied organization, networks, and leaders ready-made</dd></div>
+      <div class="item"><dt>Why does recruitment run through existing ties?</dt><dd>joining is a complex contagion needing trusted reinforcement</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      A crowd of 100 has one person with threshold 0, one with threshold 1,
+      and so on up to threshold 99. A second crowd is identical except the
+      person with threshold 1 has threshold 2. Work out what each crowd
+      does.
+    </p>
+    <p class="problem-drills">Drills: Granovetter's threshold model &mdash; cascades follow gaps, not averages.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Crowd 1: the threshold-0 person acts alone; now 1 person is acting.</li>
+        <li>That meets the threshold-1 person's condition; they join, making 2 &mdash; which triggers threshold 2, and so on.</li>
+        <li>Induction: after each join, exactly one more threshold is met, so all 100 end up acting &mdash; a full riot.</li>
+        <li>Crowd 2: the instigator acts; 1 person is acting, but now nobody has threshold 1.</li>
+        <li>No threshold of 2 is met by a single actor, so the cascade halts at one person.</li>
+        <li>The crowds differ by one person's disposition yet produce a riot versus a lone agitator &mdash; outcomes cannot be read back onto members.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Explain why most of Granovetter's job-changers heard about their new
+      job from an acquaintance rather than a close friend, as a step-by-step
+      argument about network structure.
+    </p>
+    <p class="problem-drills">Drills: deriving the weak-ties result instead of memorizing it.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Strong ties obey closure: two people close to me are likely close to each other.</li>
+        <li>So my strong ties form a cluster whose members largely share my information sources.</li>
+        <li>A job lead circulating in my cluster is one I likely already have; strong ties are informationally redundant.</li>
+        <li>Acquaintances sit in other clusters, so a lead from a weak tie is drawn from a pool I do not otherwise see.</li>
+        <li>Novel leads therefore arrive disproportionately via weak ties &mdash; not because acquaintances try harder, but because of where they sit.</li>
+        <li>Corollary: people with only strong, closed ties are information-poor however sociable they are.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A health department wants to spread (a) awareness that a new clinic
+      exists and (b) actual uptake of a stigmatized screening. Design the
+      seeding differently for each, with reasons.
+    </p>
+    <p class="problem-drills">Drills: matching simple versus complex contagion to network strategy.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Classify each target: awareness passes on one contact &mdash; simple contagion; stigmatized uptake needs social proof &mdash; complex contagion.</li>
+        <li>For awareness, seed people whose ties bridge many clusters; bridges maximize reach per seed.</li>
+        <li>For uptake, bridges fail: one adopter on the far side cannot reinforce anyone.</li>
+        <li>Instead seed several connected people within each cluster, so everyone near them sees multiple adopters at once.</li>
+        <li>Prediction to monitor: awareness should jump across the map; uptake should expand locally, cluster by cluster &mdash; if uptake stalls at cluster borders, that is the theory working, not failing.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Two neighborhoods suffer the same rent increases. One produces a
+      tenants' movement, the other nothing. Using movement concepts, list
+      what to check, in order of diagnostic value.
+    </p>
+    <p class="problem-drills">Drills: diagnosing mobilization with the grievance held constant.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Grievance is equal by construction, so it cannot explain the difference &mdash; strike it from the list.</li>
+        <li>Check pre-existing organization first: churches, tenant associations, clubs &mdash; mobilizable structure is the strongest known predictor.</li>
+        <li>Check network structure next: dense ties within buildings make joining a reinforced, complex-contagion step; isolated households free ride.</li>
+        <li>Check selective incentives and monitoring: does the organized block offer services to members and notice who stays home?</li>
+        <li>Check opportunity: a sympathetic council member or a landlord scandal opens a target worth mobilizing toward.</li>
+        <li>Check framing last: is the increase cast as market weather, or as an unjust, fixable act with a named author?</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Mark Granovetter, <cite>The Strength of Weak Ties</cite> &mdash; the bridge argument from its source.</li>
+  <li>Mark Granovetter, <cite>Threshold Models of Collective Behavior</cite> &mdash; the riot model worked in full.</li>
+  <li>Ronald Burt, <cite>Structural Holes</cite> &mdash; brokerage as positional advantage.</li>
+  <li>Mancur Olson, <cite>The Logic of Collective Action</cite> &mdash; free riding and selective incentives.</li>
+</ul>

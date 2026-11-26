@@ -7,9 +7,240 @@ title: Soil Science
 description: "Notes on Soil Science in Joe Torreggiani's knowledge base: Soil formation, structure, chemistry, and biology."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Soil is not crushed rock. It is a slow factory: rock broken down by weather
+  and life, mixed with the remains of that life, arranged into a structure
+  that holds water and air at the same time. One idea carries the subject
+  &mdash; soil is a product of its history, so you can read where a soil came
+  from, what it can grow, and how it will fail, straight from what it is made
+  of and how it is arranged. Everything below is a way of doing that reading:
+  how soils form, what the particles are, how they clump, what the surfaces
+  hold, and what lives in the gaps.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Soil is four things at once</h3>
+    <p class="concept-claim">
+      A productive soil is roughly half solid &mdash; mineral particles plus
+      organic matter &mdash; and half pore space, which water and air share;
+      crowd out either one and roots suffer.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What fills the pore space of a soil?</dt><dd>water and air, trading places</dd></div>
+      <div class="item"><dt>What happens to roots in a waterlogged soil?</dt><dd>they suffocate &mdash; no air in the pores</dd></div>
+      <div class="item"><dt>Roughly what fraction of a good soil's volume is pore space?</dt><dd>about half</dd></div>
+      <div class="item"><dt>Why is pure sand a poor soil despite ample air?</dt><dd>water drains out before roots can use it</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The five factors of formation</h3>
+    <p class="concept-claim">
+      A soil is the product of its parent material (the rock or sediment it
+      weathered from) worked on by climate, organisms, and relief (the lay of
+      the land), over time &mdash; change any factor and you get a different
+      soil.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a soil's parent material?</dt><dd>the rock or sediment it weathered from</dd></div>
+      <div class="item"><dt>Which factor differs between the top and bottom of one hillslope?</dt><dd>relief</dd></div>
+      <div class="item"><dt>Why are desert soils shallow and lightly weathered?</dt><dd>little water, so climate works slowly</dd></div>
+      <div class="item"><dt>Which factor explains deep black prairie soils under grass?</dt><dd>organisms &mdash; grass roots feed organic matter deep</dd></div>
+      <div class="item"><dt>Roughly how fast does new topsoil form?</dt><dd>centimeters per century, not per year</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Horizons: the soil profile is a record</h3>
+    <p class="concept-claim">
+      Digging down reveals horizons &mdash; distinct layers, from
+      organic-rich topsoil through leached and enriched subsoil to parent
+      material &mdash; and the stack of them, the profile, is the soil's
+      autobiography.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a soil horizon?</dt><dd>a distinct layer in the profile</dd></div>
+      <div class="item"><dt>Where is organic matter concentrated in a profile?</dt><dd>the topsoil, at the surface</dd></div>
+      <div class="item"><dt>What does a pale horizon below the topsoil usually record?</dt><dd>leaching &mdash; water carried material downward</dd></div>
+      <div class="item"><dt>Why does losing topsoil hurt more than losing subsoil?</dt><dd>topsoil holds most of the organic matter and life</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Texture: sand, silt, and clay</h3>
+    <p class="concept-claim">
+      Texture is the size mix of mineral particles &mdash; sand (largest),
+      silt, and clay (smallest) &mdash; and because it is set by geology, not
+      management, it is the one property a farmer cannot change.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Which particle class is smallest?</dt><dd>clay</dd></div>
+      <div class="item"><dt>Why does clay hold more water than sand?</dt><dd>vastly more surface area per gram</dd></div>
+      <div class="item"><dt>Why does a sandy soil warm up earlier in spring?</dt><dd>it holds less water, and water is slow to heat</dd></div>
+      <div class="item"><dt>What is a loam?</dt><dd>a balanced mix of sand, silt, and clay</dd></div>
+      <div class="item"><dt>Can tillage change a soil's texture?</dt><dd>no &mdash; texture is the particle mix itself</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Structure: how particles clump</h3>
+    <p class="concept-claim">
+      Structure is the arrangement of particles into crumbs called aggregates,
+      glued by organic matter and microbial products; unlike texture it is
+      earned and lost by management, and compaction is its destruction.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a soil aggregate?</dt><dd>a crumb of particles glued together</dd></div>
+      <div class="item"><dt>What glues aggregates together?</dt><dd>organic matter and microbial products</dd></div>
+      <div class="item"><dt>What does compaction destroy?</dt><dd>the large pores between aggregates</dd></div>
+      <div class="item"><dt>Why does driving on wet soil do lasting harm?</dt><dd>wet aggregates smear and collapse under load</dd></div>
+      <div class="item"><dt>Which can management improve, texture or structure?</dt><dd>structure</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Charged surfaces: cation exchange and pH</h3>
+    <p class="concept-claim">
+      Clay and organic matter carry negative surface charge, so they hold
+      positively charged nutrient ions against leaching; a soil's capacity to
+      do this is its cation exchange capacity (CEC), and pH sets which ions
+      dominate the exchange.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why do nutrient cations stick to clay?</dt><dd>clay surfaces are negatively charged</dd></div>
+      <div class="item"><dt>What does a high CEC buy a farmer?</dt><dd>nutrients held against leaching</dd></div>
+      <div class="item"><dt>Which soil component raises CEC besides clay?</dt><dd>organic matter</dd></div>
+      <div class="item"><dt>What goes wrong for nutrients in a strongly acid soil?</dt><dd>some lock up and aluminum turns toxic</dd></div>
+      <div class="item"><dt>What is lime applied to do?</dt><dd>raise the pH of an acid soil</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The living soil</h3>
+    <p class="concept-claim">
+      A handful of soil holds billions of organisms &mdash; bacteria, fungi,
+      earthworms &mdash; that decompose residues into humus (stable organic
+      matter), cycle nutrients, and build structure; feed them residues and
+      they maintain the soil for free.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is humus?</dt><dd>stable, well-decomposed organic matter</dd></div>
+      <div class="item"><dt>What do decomposers release as they break down residue?</dt><dd>plant-available nutrients</dd></div>
+      <div class="item"><dt>What do mycorrhizal fungi trade with roots?</dt><dd>nutrients and water for sugars</dd></div>
+      <div class="item"><dt>What do earthworm burrows provide?</dt><dd>channels for water, air, and roots</dd></div>
+      <div class="item"><dt>What keeps soil life fed in a cropped field?</dt><dd>returned residues and roots</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Erosion: losing the slow factory's output</h3>
+    <p class="concept-claim">
+      Erosion removes topsoil far faster than formation replaces it, and it is
+      selective &mdash; it takes the finest, richest material first &mdash; so
+      bare soil on a slope is a farm spending its capital.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why is erosion worse than its tonnage suggests?</dt><dd>it carries off the finest, richest particles first</dd></div>
+      <div class="item"><dt>What single condition most invites water erosion?</dt><dd>bare soil exposed to rain</dd></div>
+      <div class="item"><dt>How does a cover of residue protect soil?</dt><dd>it absorbs raindrop impact</dd></div>
+      <div class="item"><dt>Why can erosion proceed unnoticed for decades?</dt><dd>millimeters per year are invisible but cumulative</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      A lab reports a soil as 40% sand, 40% silt, 20% clay. Classify its
+      texture and predict its water behavior.
+    </p>
+    <p class="problem-drills">Drills: reading a texture report into field behavior.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The three fractions sum to 100%, so the report is complete.</li>
+        <li>No single fraction dominates: 40/40/20 is a balanced mix.</li>
+        <li>A balanced mix of sand, silt, and clay is a loam.</li>
+        <li>Enough sand for drainage, enough clay for holding: it stores water well and drains adequately.</li>
+        <li>Prediction: wide window of workable moisture, modest drought risk.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Two adjacent fields have the same texture, but one has been in
+      continuous tillage with residue removed for 30 years and infiltrates
+      rain poorly. Diagnose the difference.
+    </p>
+    <p class="problem-drills">Drills: separating texture (fixed) from structure (managed).</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Texture is identical, so particle size cannot explain the difference.</li>
+        <li>Removing residue starves soil life, which makes the glue for aggregates.</li>
+        <li>Repeated tillage breaks aggregates faster than they re-form.</li>
+        <li>Lost aggregates mean lost large pores, so water ponds instead of infiltrating.</li>
+        <li>Diagnosis: degraded structure, not texture; remedy is residue return and less disturbance.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A sandy soil and a clay loam receive the same fertilizer. After a wet
+      season, the sandy field shows deficiency and the clay loam does not.
+      Explain with CEC.
+    </p>
+    <p class="problem-drills">Drills: cation exchange as the mechanism behind leaching losses.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Sand grains have little surface area and almost no charge, so the sandy soil's CEC is low.</li>
+        <li>Clay and organic matter give the clay loam many charged sites.</li>
+        <li>Nutrient cations in the sandy soil stay mostly in solution.</li>
+        <li>Heavy rain moves soil water downward, carrying dissolved cations past the roots.</li>
+        <li>The clay loam held its cations on exchange sites; the sandy soil leached them. Deficiency follows.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A field loses 1 mm of topsoil per year to erosion. Soil forms at about
+      0.1 mm per year. How long until 20 cm of topsoil is gone, and why does
+      yield fall before then?
+    </p>
+    <p class="problem-drills">Drills: erosion arithmetic and the selectivity of loss.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Net loss per year: 1 mm lost &minus; 0.1 mm formed = 0.9 mm.</li>
+        <li>20 cm = 200 mm; 200 / 0.9 &asymp; 220 years to lose it all.</li>
+        <li>But erosion takes the finest, organic-rich particles first.</li>
+        <li>So water holding and nutrient supply degrade ahead of the depth loss.</li>
+        <li>Yield declines long before the 220-year horizon &mdash; the average hides the selectivity.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Nyle Brady and Ray Weil, <cite>The Nature and Properties of Soils</cite> &mdash; the standard reference, from formation to fertility.</li>
+  <li>Hans Jenny, <cite>Factors of Soil Formation</cite> &mdash; the book that framed soil as a function of five factors.</li>
+  <li>David Montgomery, <cite>Dirt: The Erosion of Civilizations</cite> &mdash; what happens to societies that spend their topsoil.</li>
+</ul>

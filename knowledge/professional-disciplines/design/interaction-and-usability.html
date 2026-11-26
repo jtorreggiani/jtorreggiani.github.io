@@ -7,9 +7,37 @@ title: Interaction and Usability
 description: "Notes on Interaction and Usability in Joe Torreggiani's knowledge base: Affordance, feedback, and usability testing."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">Introductory core notes. Read the explanation before trying to recall the answers. <a href="{{ site.baseurl }}/knowledge/#format">How to use these notes.</a></p>
+
+<h2>The whole, before the parts</h2>
+<p>Interaction design shapes how people act on a system and understand its response. Usability concerns whether intended users can accomplish tasks effectively and with reasonable effort in context.</p>
+
+<h2>Core concepts</h2>
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Signifier</h3>
+    <p class="concept-claim">A signifier is a perceivable cue about where or how to act.</p>
+    <dl class="item-list"><div class="item"><dt>What does an underlined link commonly signal?</dt><dd>that the text can be activated</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Feedback</h3>
+    <p class="concept-claim">Feedback communicates the result or progress of an action.</p>
+    <dl class="item-list"><div class="item"><dt>Why show a saving status?</dt><dd>so the user knows the action registered</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Usability test</h3>
+    <p class="concept-claim">A usability test observes people attempting representative tasks.</p>
+    <dl class="item-list"><div class="item"><dt>Why observe task attempts rather than only asking for opinions?</dt><dd>behavior can reveal barriers people do not report</dd></div></dl>
+  </li>
+</ol>
+
+<h2>Try an example</h2>
+<p>A user presses Save and sees no visible change. Why might they press it again?</p>
+<details class="problem-steps">
+  <summary>Show the reasoning</summary>
+  <p>The system gave no clear feedback that the action registered. A perceivable status message can distinguish progress, success, and failure.</p>
+</details>
+
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://designsystem.digital.gov/">US Web Design System</a> — background and further study for this introduction.</li></ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

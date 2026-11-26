@@ -7,9 +7,284 @@ title: Spatial Analysis and GIS
 description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge base: Projections, spatial statistics, and mapping as argument."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  A map is not a picture of the world; it is an argument about the world,
+  made by choosing what to show, how to flatten the globe, and how to group
+  the numbers. That is the one idea this topic runs on. A geographic
+  information system &mdash; GIS &mdash; is software that stores where things
+  are together with what they are, so those choices can be made explicitly,
+  tested, and redone; spatial analysis is the statistics of data that has a
+  location, where the first lesson is that location itself breaks the usual
+  statistical assumptions. Master the choices and you can read any map the
+  way you would read a syllogism &mdash; checking the premises.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Every map selects</h3>
+    <p class="concept-claim">
+      No map can show everything, so every map omits, simplifies, and
+      emphasizes &mdash; which means a map is read properly only by asking
+      who made it, for what purpose, and what its choices hide.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why must every map omit?</dt><dd>showing everything would reproduce the territory, not map it</dd></div>
+      <div class="item"><dt>What two questions open any map reading?</dt><dd>who made it, and for what purpose</dd></div>
+      <div class="item"><dt>Is a distorted map necessarily a dishonest map?</dt><dd>no &mdash; all maps distort; honesty is matching choices to purpose</dd></div>
+      <div class="item"><dt>What does a subway map sacrifice for usability?</dt><dd>true distance and direction</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Projections trade one truth for another</h3>
+    <p class="concept-claim">
+      A map projection must distort, and the design choice is what to
+      preserve: conformal projections keep local shapes and angles,
+      equal-area projections keep relative areas, and no flat map does both
+      &mdash; Mercator is conformal, which is why Greenland balloons on it.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a conformal projection preserve?</dt><dd>local shapes and angles</dd></div>
+      <div class="item"><dt>What does an equal-area projection preserve?</dt><dd>relative areas</dd></div>
+      <div class="item"><dt>Can one flat map be both conformal and equal-area?</dt><dd>no</dd></div>
+      <div class="item"><dt>Why does Greenland look continent-sized on Mercator?</dt><dd>Mercator inflates areas toward the poles to keep angles</dd></div>
+      <div class="item"><dt>What navigational virtue made Mercator standard?</dt><dd>constant compass bearings plot as straight lines</dd></div>
+      <div class="item"><dt>Which family suits a map comparing land areas of countries?</dt><dd>equal-area</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Coordinates need a datum</h3>
+    <p class="concept-claim">
+      Latitude and longitude only locate a point once a datum &mdash; a
+      reference model of the Earth's shape and its anchoring &mdash; is fixed;
+      the same coordinates under different datums can land meters or hundreds
+      of meters apart, which is why layers that disagree on datum misalign.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a datum?</dt><dd>a reference model of Earth's shape that anchors coordinates</dd></div>
+      <div class="item"><dt>Why can identical coordinates mark two different spots?</dt><dd>they assume different datums</dd></div>
+      <div class="item"><dt>What is the first suspect when two map layers misalign?</dt><dd>a datum or projection mismatch</dd></div>
+      <div class="item"><dt>Which datum does GPS report by default?</dt><dd>WGS84</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Vector and raster: two data models</h3>
+    <p class="concept-claim">
+      GIS stores the world two ways: vector data as points, lines, and
+      polygons each carrying a table of attributes, and raster data as a grid
+      of cells each holding a value &mdash; vector suits discrete things like
+      roads and parcels, raster suits continuous fields like elevation and
+      rainfall.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What are the three vector geometries?</dt><dd>points, lines, and polygons</dd></div>
+      <div class="item"><dt>What is raster data?</dt><dd>a grid of cells, each holding a value</dd></div>
+      <div class="item"><dt>What is an attribute table?</dt><dd>the data attached to each vector feature</dd></div>
+      <div class="item"><dt>Which model suits elevation, and why?</dt><dd>raster &mdash; elevation varies continuously</dd></div>
+      <div class="item"><dt>Which model suits land parcels, and why?</dt><dd>vector &mdash; parcels are discrete bounded objects</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Overlay and buffering</h3>
+    <p class="concept-claim">
+      The workhorse GIS operations are overlay &mdash; stacking layers to
+      find where conditions coincide &mdash; and buffering, drawing a zone of
+      given distance around a feature; chained together they answer "where"
+      questions the way algebra answers "what" questions.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does overlay find?</dt><dd>where conditions from different layers coincide</dd></div>
+      <div class="item"><dt>What is a buffer?</dt><dd>a zone of given distance around a feature</dd></div>
+      <div class="item"><dt>"Homes within 500 m of the floodplain" calls for which two operations?</dt><dd>buffer the floodplain, then overlay with homes</dd></div>
+      <div class="item"><dt>What must all layers share before an honest overlay?</dt><dd>the same projection and datum</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Tobler's law and spatial autocorrelation</h3>
+    <p class="concept-claim">
+      Tobler's first law of geography &mdash; everything is related to
+      everything else, but near things are more related &mdash; makes spatial
+      autocorrelation the norm; because nearby observations resemble each
+      other, they are not independent, and statistics that assume independent
+      observations overstate their confidence on spatial data.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does Tobler's first law say?</dt><dd>near things are more related than distant things</dd></div>
+      <div class="item"><dt>Why does spatial autocorrelation undermine standard inference?</dt><dd>nearby observations are not independent</dd></div>
+      <div class="item"><dt>What do 100 autocorrelated points carry versus 100 independent ones?</dt><dd>less evidence &mdash; fewer effectively independent observations</dd></div>
+      <div class="item"><dt>What does positive spatial autocorrelation look like on a map?</dt><dd>clusters &mdash; likes near likes</dd></div>
+      <div class="item"><dt>What would negative spatial autocorrelation look like?</dt><dd>a checkerboard &mdash; unlikes adjacent</dd></div>
+      <div class="item"><dt>What does Moran's I summarize?</dt><dd>the degree of spatial autocorrelation in a variable</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The modifiable areal unit problem</h3>
+    <p class="concept-claim">
+      Spatial data is usually reported in zones &mdash; counties, districts,
+      grid squares &mdash; and the modifiable areal unit problem (MAUP) is
+      that results change when the zones do: both their scale and where their
+      boundaries fall can strengthen, weaken, or reverse a finding, which is
+      also the engine of gerrymandering.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the MAUP?</dt><dd>results changing when zone size or boundaries change</dd></div>
+      <div class="item"><dt>What are the MAUP's two faces?</dt><dd>the scale of zones, and the placement of their boundaries</dd></div>
+      <div class="item"><dt>Which practice weaponizes boundary placement?</dt><dd>gerrymandering</dd></div>
+      <div class="item"><dt>What is the basic defense against a MAUP artifact?</dt><dd>re-run the analysis under different zonings</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Choropleth discipline</h3>
+    <p class="concept-claim">
+      A choropleth map shades zones by a value, and it misleads two standard
+      ways: mapping raw counts instead of rates &mdash; which mostly maps
+      population &mdash; and choosing class breaks that manufacture or erase
+      contrasts; the discipline is normalize first, then justify the breaks.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a choropleth map?</dt><dd>a map shading zones by a value</dd></div>
+      <div class="item"><dt>Why not map raw counts by zone?</dt><dd>counts mostly re-map population size</dd></div>
+      <div class="item"><dt>What does normalizing mean here?</dt><dd>dividing by population, area, or another base to get a rate</dd></div>
+      <div class="item"><dt>How can class breaks alone change a map's message?</dt><dd>different groupings create or erase visible contrasts</dd></div>
+      <div class="item"><dt>Why do large empty zones visually lie on choropleths?</dt><dd>area dominates the eye, but area is not people</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The ecological fallacy</h3>
+    <p class="concept-claim">
+      The ecological fallacy is inferring facts about individuals from
+      statistics of their zones: a district-level correlation can vanish or
+      reverse at the person level, so zone maps support conclusions about
+      zones &mdash; crossing down a level requires individual data.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the ecological fallacy?</dt><dd>inferring individual facts from zone-level statistics</dd></div>
+      <div class="item"><dt>Rich districts vote for party X &mdash; do rich voters?</dt><dd>not necessarily; the individual pattern can even reverse</dd></div>
+      <div class="item"><dt>What level of conclusion does a zone-level map license?</dt><dd>conclusions about zones</dd></div>
+      <div class="item"><dt>What is required to conclude about individuals?</dt><dd>individual-level data</dd></div>
+      <div class="item"><dt>How do the MAUP and the ecological fallacy compound?</dt><dd>the zone-level pattern itself depends on the zoning chosen</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      Choose a projection family for each job, with reasons: (a) a world map
+      of forest area by country; (b) a chart for plotting compass courses at
+      sea; (c) a national topographic map series.
+    </p>
+    <p class="problem-drills">Drills: matching the preserved property to the map's purpose.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>(a) The message is relative area, so distorted areas would be the lie: equal-area.</li>
+        <li>(b) Navigation needs constant bearings as straight lines, Mercator's defining virtue: conformal (Mercator).</li>
+        <li>(c) Surveying and local shape fidelity need true angles over small zones: conformal, applied in narrow bands to keep distortion small.</li>
+        <li>Rule recovered: name the property the purpose depends on, preserve that, and accept distortion elsewhere.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      County A: 1,000 flu cases, population 2,000,000. County B: 300 cases,
+      population 150,000. A raw-count choropleth shades A darkest. Fix the
+      map and state what reverses.
+    </p>
+    <p class="problem-drills">Drills: normalization before shading.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Compute rates per 100,000: A = 1,000 / 2,000,000 &times; 100,000 = 50.</li>
+        <li>B = 300 / 150,000 &times; 100,000 = 200.</li>
+        <li>B's rate is four times A's; the raw-count map had the ranking backwards.</li>
+        <li>Fix: shade by rate per 100,000, stating the base and the class breaks.</li>
+        <li>Moral: the raw-count map was a population map wearing a flu costume.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A planner must flag parcels for a well-protection rule: within 300 m of
+      a stream and zoned industrial. Write the GIS workflow and its checks.
+    </p>
+    <p class="problem-drills">Drills: buffer-and-overlay reasoning with datum discipline.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Check alignment first: confirm the stream layer and parcel layer share one projection and datum; reproject if not.</li>
+        <li>Buffer: build the 300 m zone around the stream lines.</li>
+        <li>Select by attribute: filter the parcel layer's attribute table to zoning = industrial.</li>
+        <li>Overlay: intersect the industrial parcels with the buffer; the intersection is the flagged set.</li>
+        <li>Verify: spot-check a flagged and an unflagged parcel against measured distance &mdash; a datum slip announces itself here.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      An analyst reports: "Precincts with more renters have more burglaries;
+      renters evidently burgle or attract burglary. The correlation is
+      significant across our 400 adjacent precincts." Find every spatial
+      error.
+    </p>
+    <p class="problem-drills">Drills: a diagnosis sweep &mdash; ecological fallacy, autocorrelation, MAUP.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Ecological fallacy: the correlation is between precincts, yet the claim is about renters &mdash; individuals. The burgled homes could be the owned ones.</li>
+        <li>Spatial autocorrelation: 400 adjacent precincts are not 400 independent observations; nearby precincts resemble each other, so "significant" overstates the evidence.</li>
+        <li>MAUP: the strength of the correlation depends on the precinct grid itself; redistricting could shrink or reverse it.</li>
+        <li>Honest restatement: "precincts with higher renter shares show higher burglary rates under this zoning" &mdash; a zone-level claim, pending autocorrelation-aware inference.</li>
+        <li>To say more: individual-level data, and a re-run under alternative zonings.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      On a Mercator wall map, the straight line from Lisbon to New York looks
+      shortest, yet flights route far north past Newfoundland. Resolve the
+      paradox.
+    </p>
+    <p class="problem-drills">Drills: reading projection distortion instead of being read by it.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>On a globe, the shortest path between two points is the great circle &mdash; the arc of the circle through both points centered on Earth's center.</li>
+        <li>Mercator preserves angles, not distances; its straight line is a constant-bearing course, not the shortest one.</li>
+        <li>At mid-latitudes the great circle bows poleward of the constant-bearing line &mdash; hence the route past Newfoundland.</li>
+        <li>The flight path only looks longer because Mercator stretches the high latitudes it passes through.</li>
+        <li>Moral: the "paradox" is a property of the projection, not of the flight &mdash; ask what the map preserves before trusting what it shows.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Mark Monmonier, <cite>How to Lie with Maps</cite> &mdash; selection, projection, and choropleth mischief, catalogued.</li>
+  <li>Paul A. Longley, Michael F. Goodchild, David J. Maguire, and David W. Rhind, <cite>Geographic Information Science and Systems</cite> &mdash; the standard GIS text: data models, datums, operations.</li>
+  <li>David O'Sullivan and David Unwin, <cite>Geographic Information Analysis</cite> &mdash; spatial autocorrelation, MAUP, and inference done carefully.</li>
+</ul>

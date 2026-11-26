@@ -7,9 +7,244 @@ title: Research Methods in Psychology
 description: "Notes on Research Methods in Psychology in Joe Torreggiani's knowledge base: Measurement, validity, and the replication crisis."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Psychology studies things no one can see &mdash; memory, mood, intelligence
+  &mdash; so every claim it makes rests on a chain from the invisible thing to
+  a number somebody recorded. This topic is about that chain: how a construct
+  gets a measure, how you tell a good measure from a bad one, and how studies
+  go wrong in ways that look exactly like discoveries. The single idea that
+  carries it is that a finding is only as strong as the weakest link between
+  what was measured and what is claimed, and the replication crisis was the
+  field discovering how many of its links were weak.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Operationalization</h3>
+    <p class="concept-claim">
+      To operationalize a construct is to choose what will count as measuring
+      it &mdash; "stress" becomes cortisol level, or a questionnaire score, or
+      days absent &mdash; and every such choice keeps some of the construct
+      and loses the rest.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why can "aggression" not be measured directly?</dt><dd>it is a construct, not an observable</dd></div>
+      <div class="item"><dt>What is gained by two different operationalizations of one construct agreeing?</dt><dd>evidence the construct, not the measure, drives results</dd></div>
+      <div class="item"><dt>A study measures "intelligence" as vocabulary size. What has it actually measured?</dt><dd>vocabulary size</dd></div>
+      <div class="item"><dt>What should a reader check before accepting a headline about a construct?</dt><dd>how the construct was operationalized</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Reliability</h3>
+    <p class="concept-claim">
+      Reliability is consistency of measurement: the same person should get
+      about the same score on retest (test&ndash;retest), from different
+      scorers (inter-rater), and across the items of one test (internal
+      consistency).
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does test&ndash;retest reliability ask?</dt><dd>does the measure give the same answer later</dd></div>
+      <div class="item"><dt>What does inter-rater reliability ask?</dt><dd>do two scorers agree on the same behavior</dd></div>
+      <div class="item"><dt>Why does an unreliable measure weaken a study even when nothing else is wrong?</dt><dd>noise in the measure hides real effects</dd></div>
+      <div class="item"><dt>A diagnosis changes with the interviewer. Which reliability failed?</dt><dd>inter-rater</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Validity</h3>
+    <p class="concept-claim">
+      Validity is whether the measure captures the construct it claims to;
+      a measure can be perfectly reliable while consistently measuring the
+      wrong thing, so reliability is necessary for validity but never
+      sufficient.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Can a measure be valid but unreliable?</dt><dd>no &mdash; an inconsistent measure cannot track anything</dd></div>
+      <div class="item"><dt>A bathroom scale always reads 3 kg heavy. Reliable, valid, both, neither?</dt><dd>reliable, not valid</dd></div>
+      <div class="item"><dt>What does it mean that a hiring test predicts later job ratings?</dt><dd>evidence of its validity for that purpose</dd></div>
+      <div class="item"><dt>Why is "the test is validated" an incomplete claim?</dt><dd>validity is always for a stated purpose and population</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Experiments, confounds, and random assignment</h3>
+    <p class="concept-claim">
+      A confound is a third factor that moves with the treatment and could
+      produce the effect; random assignment to conditions is the one move
+      that cuts every confound at once, known and unknown, and it is what
+      separates an experiment from an observational study.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does random assignment equalize across groups?</dt><dd>everything, on average, except the treatment</dd></div>
+      <div class="item"><dt>Coffee drinkers sleep worse. Why is this not evidence coffee causes bad sleep?</dt><dd>a confound could drive both</dd></div>
+      <div class="item"><dt>What makes a study an experiment rather than an observation?</dt><dd>the researcher assigns the conditions</dd></div>
+      <div class="item"><dt>When a variable cannot be assigned (e.g. age), what is lost?</dt><dd>the ability to rule out confounds by design</dd></div>
+      <div class="item"><dt>What is a control group for?</dt><dd>showing what happens without the treatment</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Self-report and its distortions</h3>
+    <p class="concept-claim">
+      Much of psychology's data is people describing themselves, and people
+      shade their answers toward what looks good (social desirability) and
+      toward what they think the study wants (demand characteristics) &mdash;
+      which is why good designs keep participants, and often experimenters,
+      blind to the hypothesis.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why do surveys overcount flossing?</dt><dd>social desirability shades answers toward the admirable</dd></div>
+      <div class="item"><dt>What are demand characteristics?</dt><dd>cues that tell participants what response is expected</dd></div>
+      <div class="item"><dt>What does a double-blind design conceal, and from whom?</dt><dd>the condition, from both participant and experimenter</dd></div>
+      <div class="item"><dt>Why blind the experimenter and not just the participant?</dt><dd>experimenters cue and score toward their hypothesis</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Sampling and the WEIRD problem</h3>
+    <p class="concept-claim">
+      A result is only as general as the sample it came from, and most
+      psychology samples are WEIRD &mdash; Western, educated, industrialized,
+      rich, democratic &mdash; so "people do X" usually means "undergraduates
+      at a Western university did X."
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What population do most psychology samples actually represent?</dt><dd>Western university students and similar groups</dd></div>
+      <div class="item"><dt>What does a larger sample fix, and what does it not fix?</dt><dd>noise, not a biased sampling frame</dd></div>
+      <div class="item"><dt>A memory effect replicates in Tokyo and Nairobi. What has grown?</dt><dd>the populations the claim generalizes to</dd></div>
+      <div class="item"><dt>Why is "random sample" different from "random assignment"?</dt><dd>sampling decides who is studied; assignment decides their condition</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Researcher degrees of freedom</h3>
+    <p class="concept-claim">
+      Between data and publication lie many small choices &mdash; which
+      measure, which exclusions, when to stop collecting &mdash; and trying
+      them until a result turns up is p-hacking; presenting an after-the-fact
+      pattern as the original prediction is HARKing (hypothesizing after the
+      results are known).
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why does analyzing the data many ways inflate false findings?</dt><dd>each extra try is another chance for noise to pass</dd></div>
+      <div class="item"><dt>What is HARKing?</dt><dd>presenting a post-hoc pattern as the original hypothesis</dd></div>
+      <div class="item"><dt>What is publication bias?</dt><dd>positive results get published; nulls get drawered</dd></div>
+      <div class="item"><dt>A result survives only one of eight outcome measures. What is the worry?</dt><dd>it was selected after the fact</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Replication and reform</h3>
+    <p class="concept-claim">
+      Preregistration &mdash; filing the hypothesis, sample size, and analysis
+      plan before seeing data &mdash; removes the degrees of freedom, and
+      large replication projects found that roughly half of sampled published
+      findings did not reproduce, which is what forced the reforms.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does preregistration fix, specifically?</dt><dd>choices can no longer be made after seeing the data</dd></div>
+      <div class="item"><dt>What does one failed replication show about the original?</dt><dd>little &mdash; either study may be off</dd></div>
+      <div class="item"><dt>What is a registered report?</dt><dd>a study accepted for publication before its results exist</dd></div>
+      <div class="item"><dt>Why does a registered report defeat publication bias?</dt><dd>the journal cannot reject it for a null result</dd></div>
+      <div class="item"><dt>What pattern across many replications does warrant doubt?</dt><dd>effects shrinking toward zero as rigor rises</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      A news story reports: "Study finds owning plants reduces anxiety.
+      Researchers surveyed 2,000 adults; plant owners scored lower on an
+      anxiety questionnaire." List what stands between this result and the
+      causal headline.
+    </p>
+    <p class="problem-drills">Drills: reading an observational claim with confounds and measurement in view.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>No assignment: people chose plant ownership, so this is observational.</li>
+        <li>Candidate confounds: income, housing, free time &mdash; each plausibly drives both plants and calm.</li>
+        <li>Reverse causation: calmer people may acquire plants, not the other way round.</li>
+        <li>Measurement: anxiety is operationalized as one self-report scale, open to social desirability.</li>
+        <li>Verdict: the data support an association among surveyed adults, nothing more.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Design the strongest feasible study to test whether a 10-minute
+      breathing exercise lowers test anxiety in students.
+    </p>
+    <p class="problem-drills">Drills: assembling assignment, control, blinding, and preregistration into one design.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Operationalize: anxiety as a validated questionnaire plus heart rate, taken right before the exam.</li>
+        <li>Randomly assign students to the breathing exercise or to an active control (10 minutes of quiet reading), so time and rest are matched.</li>
+        <li>Keep the outcome scorer blind to condition; participants cannot be fully blind, so the active control carries the expectation load.</li>
+        <li>Preregister the hypothesis, the sample size, both measures, and the analysis before any data exist.</li>
+        <li>Report both outcomes regardless of result &mdash; the preregistration makes selective reporting visible.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A lab runs a study, finds nothing, drops 12 "inattentive" participants,
+      finds an effect, and publishes with the exclusions described as planned.
+      Name each failure and what reform would have caught it.
+    </p>
+    <p class="problem-drills">Drills: diagnosing researcher degrees of freedom in a concrete case.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Choosing exclusions after seeing results is p-hacking &mdash; the exclusion rule was selected because it produced the effect.</li>
+        <li>Describing the exclusions as planned is HARKing's cousin: a post-hoc choice dressed as a prior one.</li>
+        <li>Preregistration would have fixed the exclusion rule before the data could vote on it.</li>
+        <li>A registered report would also have removed the incentive, since publication no longer depended on a positive result.</li>
+        <li>Expected downstream signature: the effect shrinks or vanishes in a preregistered replication.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A clinic's new depression screener gives nearly identical scores two
+      weeks apart, but scores barely track clinicians' diagnoses. Diagnose the
+      screener in reliability/validity terms and say what to do next.
+    </p>
+    <p class="problem-drills">Drills: separating reliability from validity on real-looking evidence.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Stable scores across two weeks: high test&ndash;retest reliability.</li>
+        <li>Weak agreement with diagnosis: poor validity against the clinical criterion.</li>
+        <li>So the screener consistently measures something &mdash; just not the construct claimed.</li>
+        <li>Check the items: a screener loaded with sleep and appetite questions may be tracking general health.</li>
+        <li>Next step: revise items toward the construct and re-validate against diagnoses, not just retest.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Keith Stanovich, <cite>How to Think Straight About Psychology</cite> &mdash; the case for psychology as measurement, written for readers of headlines.</li>
+  <li>Stuart Ritchie, <cite>Science Fictions</cite> &mdash; the replication crisis, p-hacking, and the reforms, told through the actual cases.</li>
+  <li>David G. Myers and C. Nathan DeWall, <cite>Psychology</cite> &mdash; the standard survey text; its methods chapters anchor the vocabulary here.</li>
+</ul>

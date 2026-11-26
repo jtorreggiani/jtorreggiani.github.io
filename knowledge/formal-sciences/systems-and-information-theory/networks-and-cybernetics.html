@@ -7,9 +7,260 @@ title: Networks and Cybernetics
 description: "Notes on Networks and Cybernetics in Joe Torreggiani's knowledge base: Graph structure, contagion, and governance of adaptive systems."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  This topic closes the sequence by putting its two halves together: who
+  is connected to whom, and what flows along the connections. The one
+  idea that carries it is that the shape of a network &mdash; which nodes
+  link to which &mdash; decides what spreads, what fails, and what can be
+  steered, often more than any property of the nodes themselves.
+  Cybernetics then supplies the other half: a system wired with feedback
+  can be governed, and there is a hard rule about how much variety the
+  governor must command to do it.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Networks as graphs</h3>
+    <p class="concept-claim">
+      A network is a graph: nodes joined by edges, with a node's degree
+      counting its edges &mdash; and because every edge touches two nodes,
+      the degrees across any network always sum to twice the edge count.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a node's degree?</dt><dd>the number of edges touching it</dd></div>
+      <div class="item"><dt>Why do all degrees sum to twice the edge count?</dt><dd>each edge contributes to two nodes' degrees</dd></div>
+      <div class="item"><dt>Can a network have exactly one node of odd degree?</dt><dd>no &mdash; the degree sum must be even</dd></div>
+      <div class="item"><dt>In a friendship network, what is an edge?</dt><dd>one friendship between two people</dd></div>
+      <div class="item"><dt>What does a directed edge add that an undirected one lacks?</dt><dd>a one-way direction of flow</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Paths and small worlds</h3>
+    <p class="concept-claim">
+      A path is a sequence of edges joining two nodes, and most real
+      networks are small worlds: average path lengths stay short even in
+      huge networks, because a few long-range edges shortcut the local
+      clusters.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does path length count?</dt><dd>the edges traversed between two nodes</dd></div>
+      <div class="item"><dt>What makes a large network a small world?</dt><dd>short average paths between any two nodes</dd></div>
+      <div class="item"><dt>What do a few random long-range edges do to average path length?</dt><dd>collapse it</dd></div>
+      <div class="item"><dt>What did Milgram's letter-forwarding experiment suggest?</dt><dd>strangers connect in roughly six steps</dd></div>
+      <div class="item"><dt>Why do local clusters alone not make a small world?</dt><dd>without shortcuts, paths across the network stay long</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Hubs and skewed degrees</h3>
+    <p class="concept-claim">
+      In many real networks degree is wildly unequal: most nodes have few
+      edges while a handful of hubs have enormously many, a pattern fed by
+      preferential attachment &mdash; new edges favor already-well-connected
+      nodes, a reinforcing loop.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a hub?</dt><dd>a node with far more edges than typical</dd></div>
+      <div class="item"><dt>What is preferential attachment?</dt><dd>new edges favoring already-well-connected nodes</dd></div>
+      <div class="item"><dt>Which loop type does preferential attachment embody?</dt><dd>a reinforcing loop</dd></div>
+      <div class="item"><dt>Is the typical node in a hub-dominated network well connected?</dt><dd>no &mdash; most nodes have few edges</dd></div>
+      <div class="item"><dt>Why is "average degree" misleading in such networks?</dt><dd>hubs drag the average far above the typical node</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Clustering</h3>
+    <p class="concept-claim">
+      Clustering measures how often a node's neighbors are also linked to
+      each other &mdash; whether your friends are friends &mdash; and high
+      clustering means the network is built of tight local triangles.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What question does clustering answer?</dt><dd>how often a node's neighbors link to each other</dd></div>
+      <div class="item"><dt>What shape is the signature of clustering?</dt><dd>the triangle</dd></div>
+      <div class="item"><dt>What does high clustering do to local rumor spread?</dt><dd>speeds it &mdash; then traps it locally</dd></div>
+      <div class="item"><dt>Which edges carry news between clusters?</dt><dd>the sparse bridges linking them</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Contagion</h3>
+    <p class="concept-claim">
+      Whatever spreads along edges &mdash; disease, rumor, failure &mdash;
+      takes off only when each carrier passes it to more than one other on
+      average; below that threshold it dies out, and hubs matter because
+      one infected hub reaches many nodes at once.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the takeoff condition for contagion?</dt><dd>each carrier infects more than one other on average</dd></div>
+      <div class="item"><dt>What happens when the average falls below one?</dt><dd>the spread dies out</dd></div>
+      <div class="item"><dt>Why do hubs accelerate epidemics?</dt><dd>one infected hub exposes many nodes at once</dd></div>
+      <div class="item"><dt>Why does immunizing hubs beat immunizing at random?</dt><dd>hubs carry a disproportionate share of paths</dd></div>
+      <div class="item"><dt>What does a financial contagion travel along?</dt><dd>edges of mutual exposure between institutions</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Robust yet fragile</h3>
+    <p class="concept-claim">
+      Hub-dominated networks shrug off random node failures &mdash; the
+      failed node is almost always minor &mdash; yet shatter under
+      targeted removal of hubs: robustness and fragility are two faces of
+      the same skewed structure.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why do random failures rarely hurt a hub-dominated network?</dt><dd>a random node is almost never a hub</dd></div>
+      <div class="item"><dt>What attack breaks such a network fastest?</dt><dd>removing hubs in order of degree</dd></div>
+      <div class="item"><dt>What single structural fact produces both behaviors?</dt><dd>the skewed degree distribution</dd></div>
+      <div class="item"><dt>What is the resilience cost of consolidating onto one giant hub?</dt><dd>a single point whose loss fragments the network</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Cybernetics</h3>
+    <p class="concept-claim">
+      Cybernetics is the study of steering: any system &mdash; machine,
+      body, organization &mdash; governed by sensing its state, comparing
+      to a goal, and acting on the gap, which makes the balancing loop its
+      universal unit of government.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What three steps make up cybernetic steering?</dt><dd>sense the state, compare to goal, act on the gap</dd></div>
+      <div class="item"><dt>Which loop type is the unit of cybernetic control?</dt><dd>the balancing loop</dd></div>
+      <div class="item"><dt>What claim made cybernetics a single field?</dt><dd>machines and organisms steer by the same loop</dd></div>
+      <div class="item"><dt>What does a governor need from the system it steers?</dt><dd>timely information about its state</dd></div>
+      <div class="item"><dt>What does degrading the sensing channel do to control?</dt><dd>delays correction and invites oscillation</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Requisite variety</h3>
+    <p class="concept-claim">
+      Ashby's law of requisite variety: a controller can hold a system
+      steady only if it commands at least as many distinct responses as
+      the disturbances it must absorb &mdash; only variety can destroy
+      variety.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What must a controller's variety match or exceed?</dt><dd>the variety of the disturbances</dd></div>
+      <div class="item"><dt>A thermostat with only "heat on/off" faces humidity swings too. Can it regulate them?</dt><dd>no &mdash; it lacks a response for that disturbance</dd></div>
+      <div class="item"><dt>Besides adding responses, how else can the law be satisfied?</dt><dd>filter disturbances out before they arrive</dd></div>
+      <div class="item"><dt>Why do rigid one-rule policies fail in varied environments?</dt><dd>one response cannot absorb many disturbances</dd></div>
+      <div class="item"><dt>What does delegation do for a governor's variety?</dt><dd>multiplies responses by adding local controllers</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Governing adaptive systems</h3>
+    <p class="concept-claim">
+      When the governed nodes themselves learn and adapt, control becomes
+      a moving target: agents respond to the rules, so any fixed rule gets
+      gamed, and steering shifts from commanding actions to shaping the
+      incentives and information the network carries.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why do fixed rules decay in adaptive systems?</dt><dd>agents learn the rule and adapt around it</dd></div>
+      <div class="item"><dt>A metric becomes a target and stops measuring well. Why?</dt><dd>agents optimize the metric, not the goal behind it</dd></div>
+      <div class="item"><dt>What should a governor of adaptive agents shape instead of actions?</dt><dd>incentives and information flows</dd></div>
+      <div class="item"><dt>Why must governance of an adaptive system itself adapt?</dt><dd>its disturbances keep generating new variety</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      At a party of 9 people, can everyone shake hands with exactly 3
+      others?
+    </p>
+    <p class="problem-drills">Drills: the degree-sum argument on a concrete case.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Model the party as a graph: people are nodes, handshakes are edges, and each person's handshake count is a degree.</li>
+        <li>If all 9 nodes had degree 3, the degree sum would be 27.</li>
+        <li>But the degree sum equals twice the edge count, so it must be even.</li>
+        <li>27 is odd &mdash; contradiction. The arrangement is impossible.</li>
+        <li>General moral: nodes of odd degree always come in pairs.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A flu carrier infects each unprotected contact with probability 0.1,
+      and people average 15 contacts. Does the flu take off, and what
+      vaccination fraction stops it?
+    </p>
+    <p class="problem-drills">Drills: the contagion threshold as arithmetic.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>New infections per carrier: 0.1 &times; 15 = 1.5 &mdash; above one, so it takes off.</li>
+        <li>Vaccinating a fraction <var>v</var> cuts susceptible contacts to 15(1 &minus; v).</li>
+        <li>Require 0.1 &times; 15(1 &minus; v) &lt; 1, so 1 &minus; v &lt; 2/3.</li>
+        <li>So <var>v</var> &gt; 1/3: vaccinate more than a third of contacts.</li>
+        <li>Caveat from structure: if contacts are hub-skewed, targeting the high-contact nodes stops it with far fewer doses.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      An airline flies 12 routes among 8 cities as a hub-and-spoke around
+      city H. Compare losing H to losing a random spoke city.
+    </p>
+    <p class="problem-drills">Drills: robust-yet-fragile, read off a tiny network.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Hub-and-spoke on 8 cities: H links to each of the 7 others; the 5 remaining routes connect a few spoke pairs.</li>
+        <li>Lose a random spoke city: at most its few edges vanish; every other city still reaches the rest through H. Network intact.</li>
+        <li>Lose H: all 7 of its edges vanish at once, leaving only the 5 spoke-to-spoke routes.</li>
+        <li>Five edges cannot connect 7 cities into one piece unless perfectly placed &mdash; the network almost certainly fragments.</li>
+        <li>Same structure, both outcomes: robustness to random loss and fragility to hub loss are one fact about skewed degree.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A support team answers every ticket type with one scripted reply,
+      and satisfaction keeps falling as ticket types multiply. Diagnose
+      with requisite variety and propose the two classes of fix.
+    </p>
+    <p class="problem-drills">Drills: applying Ashby's law to an organization.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Disturbance variety: the growing set of distinct ticket types arriving.</li>
+        <li>Controller variety: one scripted response &mdash; variety of one.</li>
+        <li>Ashby's law: one response cannot absorb many disturbances, so unabsorbed variety shows up as unresolved tickets and falling satisfaction.</li>
+        <li>Fix class 1 &mdash; raise controller variety: more response playbooks, or agents empowered to improvise (delegation multiplies local controllers).</li>
+        <li>Fix class 2 &mdash; cut incoming variety: standardize the product, triage tickets into fewer types, or prevent whole classes of issue upstream.</li>
+        <li>Either restores the balance the law requires; doing neither guarantees the gap persists.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Albert-L&aacute;szl&oacute; Barab&aacute;si, <cite>Linked</cite> &mdash; hubs, preferential attachment, and robust-yet-fragile, for a general reader.</li>
+  <li>Duncan Watts, <cite>Six Degrees: The Science of a Connected Age</cite> &mdash; small worlds and contagion from one of their discoverers.</li>
+  <li>W. Ross Ashby, <cite>An Introduction to Cybernetics</cite> &mdash; the original, readable statement of requisite variety.</li>
+  <li>Norbert Wiener, <cite>Cybernetics: or Control and Communication in the Animal and the Machine</cite> &mdash; the founding claim that machines and organisms steer alike.</li>
+</ul>

@@ -7,9 +7,256 @@ title: Cells and Life
 description: "Notes on Cells and Life in Joe Torreggiani's knowledge base: What distinguishes living systems, and cell structure."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  This topic answers the question biology opens with: what makes something
+  alive, and what is the smallest thing that qualifies? The single idea that
+  carries it is the cell &mdash; a compartment that keeps its inside
+  chemically different from its outside, and spends energy continuously to
+  keep it that way. Everything that follows &mdash; the membranes, the
+  internal machinery, the limits on size &mdash; is the engineering required
+  to hold that difference. Stop paying the energy bill and the inside drifts
+  to match the outside; that drift is what death is, chemically speaking.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">What counts as alive</h3>
+    <p class="concept-claim">
+      A living system runs metabolism &mdash; the full set of chemical
+      reactions it uses to extract energy and build its own parts &mdash;
+      and uses it to maintain homeostasis, grow, respond, and reproduce;
+      no single trait settles the question, the bundle does.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is metabolism?</dt><dd>all the chemical reactions a living thing runs</dd></div>
+      <div class="item"><dt>Why is a crystal that grows not alive?</dt><dd>it runs no metabolism and does not maintain itself</dd></div>
+      <div class="item"><dt>What does a cell spend most of its energy on?</dt><dd>keeping its inside different from its outside</dd></div>
+      <div class="item"><dt>Chemically, what is death?</dt><dd>the inside equilibrating with the outside</dd></div>
+      <div class="item"><dt>Why is fire not alive despite consuming fuel and growing?</dt><dd>it maintains no internal order or boundary</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Cell theory</h3>
+    <p class="concept-claim">
+      All known life is made of cells, and every cell comes from a
+      pre-existing cell &mdash; life is observed to arise only from life,
+      never assembled fresh from non-living matter today.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the smallest unit that is alive?</dt><dd>the cell</dd></div>
+      <div class="item"><dt>Where does every cell come from?</dt><dd>a pre-existing cell</dd></div>
+      <div class="item"><dt>What did cell theory rule out?</dt><dd>spontaneous generation of life from non-life</dd></div>
+      <div class="item"><dt>Is a multicellular body an exception to cell theory?</dt><dd>no &mdash; it is a cooperating colony of cells</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The membrane: a boundary made of oil</h3>
+    <p class="concept-claim">
+      The cell membrane is a bilayer of lipids &mdash; molecules with a
+      water-loving head and water-avoiding tails &mdash; that assembles
+      itself because the tails hide from water, giving the cell a flexible,
+      self-sealing boundary.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a lipid, structurally?</dt><dd>a molecule with a water-loving head and water-avoiding tails</dd></div>
+      <div class="item"><dt>Why do lipids form a bilayer in water spontaneously?</dt><dd>the tails cluster to avoid water</dd></div>
+      <div class="item"><dt>Which parts of the bilayer face the water?</dt><dd>the heads, on both surfaces</dd></div>
+      <div class="item"><dt>What passes a bare bilayer easily?</dt><dd>small uncharged molecules like oxygen</dd></div>
+      <div class="item"><dt>Why can charged particles not cross the bare bilayer?</dt><dd>the oily tail region repels them</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Proteins make the membrane selective</h3>
+    <p class="concept-claim">
+      Proteins embedded in the membrane act as channels, pumps, and
+      receptors, so what the cell admits and expels is decided by which
+      proteins it builds, not by the lipid itself.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a channel protein do?</dt><dd>lets one kind of particle flow through the membrane</dd></div>
+      <div class="item"><dt>What does a pump protein do that a channel cannot?</dt><dd>moves particles against their gradient, using energy</dd></div>
+      <div class="item"><dt>What does a receptor protein do?</dt><dd>binds an outside signal and relays it inward</dd></div>
+      <div class="item"><dt>How does a cell change what it admits?</dt><dd>by changing which membrane proteins it builds</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Prokaryotes and eukaryotes</h3>
+    <p class="concept-claim">
+      A prokaryote is a cell with no internal membrane-bound compartments;
+      a eukaryote wraps its DNA in a nucleus and divides its interior into
+      organelles &mdash; membrane-bound compartments each doing one job.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is an organelle?</dt><dd>a membrane-bound compartment inside a cell with one job</dd></div>
+      <div class="item"><dt>What defines a prokaryote?</dt><dd>no nucleus or other membrane-bound compartments</dd></div>
+      <div class="item"><dt>Where does a eukaryote keep its DNA?</dt><dd>inside the nucleus</dd></div>
+      <div class="item"><dt>Which came first in the fossil record?</dt><dd>prokaryotes, by well over a billion years</dd></div>
+      <div class="item"><dt>Are bacteria prokaryotes or eukaryotes?</dt><dd>prokaryotes</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Organelles as division of labor</h3>
+    <p class="concept-claim">
+      Compartments let incompatible chemistry run in one cell: mitochondria
+      burn fuel to charge the cell's energy supply, chloroplasts run
+      photosynthesis in plants, and both carry their own DNA &mdash; the
+      fingerprint of their origin as engulfed prokaryotes.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the mitochondrion's job?</dt><dd>burning fuel to supply the cell's usable energy</dd></div>
+      <div class="item"><dt>Which organelle runs photosynthesis?</dt><dd>the chloroplast</dd></div>
+      <div class="item"><dt>Why do mitochondria carry their own DNA?</dt><dd>they descend from engulfed free-living prokaryotes</dd></div>
+      <div class="item"><dt>What is the general advantage of compartments?</dt><dd>incompatible reactions can run separately at once</dd></div>
+      <div class="item"><dt>What is the endosymbiosis claim?</dt><dd>some organelles were once independent cells</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Why cells are small</h3>
+    <p class="concept-claim">
+      Everything a cell eats and excretes crosses its surface, but its needs
+      grow with its volume &mdash; and volume outgrows surface as size
+      increases, so past a small size the surface can no longer feed the
+      interior.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What grows faster as a cell enlarges, surface or volume?</dt><dd>volume</dd></div>
+      <div class="item"><dt>Why does that cap cell size?</dt><dd>needs scale with volume but supply crosses the surface</dd></div>
+      <div class="item"><dt>If a cube's side doubles, what happens to its surface-to-volume ratio?</dt><dd>it halves</dd></div>
+      <div class="item"><dt>How do gut-lining cells raise their surface area?</dt><dd>by folding the membrane into projections</dd></div>
+      <div class="item"><dt>Why be multicellular rather than one giant cell?</dt><dd>many small cells keep surface-to-volume high</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Diffusion, osmosis, and active transport</h3>
+    <p class="concept-claim">
+      Diffusion is the free spreading of particles from high to low
+      concentration; osmosis is the same thing for water across a membrane;
+      active transport is a pump spending energy to run traffic the other
+      way.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Which direction does diffusion move particles?</dt><dd>from high concentration to low</dd></div>
+      <div class="item"><dt>What is osmosis?</dt><dd>diffusion of water across a membrane</dd></div>
+      <div class="item"><dt>Which way does water move when a cell sits in salty water?</dt><dd>out of the cell</dd></div>
+      <div class="item"><dt>What does active transport cost that diffusion does not?</dt><dd>energy</dd></div>
+      <div class="item"><dt>How do you tell a cell is transporting actively?</dt><dd>it moves particles against their gradient</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Viruses at the boundary of life</h3>
+    <p class="concept-claim">
+      A virus is genetic instructions in a protein coat with no metabolism
+      of its own; it is inert until it enters a cell and borrows that cell's
+      machinery to copy itself.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a virus lack that every cell has?</dt><dd>its own metabolism</dd></div>
+      <div class="item"><dt>What is a virus made of, minimally?</dt><dd>genetic instructions inside a protein coat</dd></div>
+      <div class="item"><dt>How does a virus reproduce?</dt><dd>by borrowing a host cell's machinery</dd></div>
+      <div class="item"><dt>Why do antibiotics not work on viruses?</dt><dd>antibiotics target cell machinery viruses lack</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      A cubical cell of side 1 &micro;m grows to side 5 &micro;m. By what
+      factor do its surface area, its volume, and its surface-to-volume
+      ratio change?
+    </p>
+    <p class="problem-drills">Drills: the scaling argument behind why cells stay small.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Surface of a cube is <var>6s&sup2;</var>: from 6 to 150 &micro;m&sup2;, a factor of 25.</li>
+        <li>Volume is <var>s&sup3;</var>: from 1 to 125 &micro;m&sup3;, a factor of 125.</li>
+        <li>Ratio <var>6s&sup2;/s&sup3; = 6/s</var>: from 6 to 1.2, a factor of 1/5.</li>
+        <li>Supply per unit of demand fell five-fold &mdash; the interior is now five times harder to feed.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A red blood cell is dropped into pure water. Predict what happens and
+      say why, step by step.
+    </p>
+    <p class="problem-drills">Drills: reading an osmosis problem off the concentration gradient.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The cell's interior is saltier than pure water.</li>
+        <li>Water diffuses toward the saltier side &mdash; into the cell.</li>
+        <li>The membrane is flexible and cannot resist the swelling.</li>
+        <li>The cell swells and bursts.</li>
+        <li>Check against a plant cell: its rigid wall resists, so it swells firm instead of bursting.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A microscopist finds a cell with a membrane, DNA floating free in the
+      interior, no nucleus, and no other compartments. Classify it and
+      justify each step.
+    </p>
+    <p class="problem-drills">Drills: using the prokaryote/eukaryote distinction as a diagnostic key.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>It has a membrane and its own DNA, so it is a cell, not a virus.</li>
+        <li>The DNA is not wrapped in a nucleus.</li>
+        <li>No membrane-bound compartments are present at all.</li>
+        <li>No nucleus and no organelles is the definition of a prokaryote.</li>
+        <li>Conclusion: a prokaryote &mdash; most likely a bacterium.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A cell keeps its internal potassium concentration thirty times higher
+      than its surroundings. Argue from the transport concepts which
+      mechanism must be at work.
+    </p>
+    <p class="problem-drills">Drills: inferring active transport from a standing gradient.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Diffusion only runs from high concentration to low, so it drains potassium out, never in.</li>
+        <li>A channel could only speed that outward leak, not reverse it.</li>
+        <li>A standing thirty-fold excess therefore cannot be diffusion's work.</li>
+        <li>Moving potassium in, against its gradient, requires energy &mdash; a pump.</li>
+        <li>Prediction to check: poison the cell's energy supply and the gradient should decay. It does.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Bruce Alberts et al., <cite>Essential Cell Biology</cite> &mdash; the standard readable treatment of membranes, organelles, and transport.</li>
+  <li>Neil Campbell et al., <cite>Campbell Biology</cite> &mdash; the reference survey text; its cell unit is the backbone of this page.</li>
+  <li>Franklin Harold, <cite>The Way of the Cell</cite> &mdash; the argument that life is maintained order, paid for in energy.</li>
+</ul>

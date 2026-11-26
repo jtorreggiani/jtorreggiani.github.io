@@ -7,9 +7,257 @@ title: Informal Reasoning and Fallacies
 description: "Notes on Informal Reasoning and Fallacies in Joe Torreggiani's knowledge base: Argument structure and the common ways it fails, before any notation."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Before any symbols, logic is the craft of taking a passage of ordinary prose
+  and asking two separate questions of it: what exactly is being claimed, and
+  does the support offered actually reach that claim? One idea carries the
+  whole topic &mdash; keep the two questions apart. Whether the premises are
+  true is a question about the world; whether the conclusion follows from them
+  is a question about the argument alone. Nearly every named fallacy is a way
+  of smuggling an answer to one question in as an answer to the other.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Finding the argument</h3>
+    <p class="concept-claim">
+      Reconstructing an argument means isolating its conclusion first, then the
+      premises offered for it; indicator words like "therefore" and "because"
+      mark which is which, and everything else in the passage is padding.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What should be identified first in a passage, premises or conclusion?</dt><dd>the conclusion</dd></div>
+      <div class="item"><dt>What does "therefore" introduce?</dt><dd>a conclusion</dd></div>
+      <div class="item"><dt>What does "because" introduce?</dt><dd>a premise</dd></div>
+      <div class="item"><dt>Is a vivid description with no conclusion an argument?</dt><dd>no &mdash; nothing is being inferred</dd></div>
+      <div class="item"><dt>What is an explanation, as opposed to an argument?</dt><dd>it gives a cause for an accepted fact, not support for a disputed one</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Validity and soundness in plain prose</h3>
+    <p class="concept-claim">
+      An argument is valid when the truth of its premises would force the truth
+      of its conclusion, and sound when it is valid and the premises are in
+      fact true &mdash; so only soundness obliges you to accept anything.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Does validity depend on whether the premises are true?</dt><dd>no &mdash; only on whether they would force the conclusion</dd></div>
+      <div class="item"><dt>Can a valid argument have all true premises and a false conclusion?</dt><dd>no &mdash; that combination is what validity rules out</dd></div>
+      <div class="item"><dt>"All cats are reptiles; all reptiles purr; so all cats purr" &mdash; valid?</dt><dd>yes, though both premises are false</dd></div>
+      <div class="item"><dt>What single thing can make a valid argument unsound?</dt><dd>one false premise</dd></div>
+      <div class="item"><dt>How do you attack a valid argument?</dt><dd>deny a premise</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Deduction versus induction</h3>
+    <p class="concept-claim">
+      A deductive argument claims its conclusion is guaranteed; an inductive
+      argument claims only that its conclusion is made probable &mdash; so
+      inductive arguments are graded strong or weak, never valid or invalid.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a deductive argument claim for its conclusion?</dt><dd>guarantee, given the premises</dd></div>
+      <div class="item"><dt>What does an inductive argument claim for its conclusion?</dt><dd>probability, given the premises</dd></div>
+      <div class="item"><dt>Can new evidence weaken a valid deduction?</dt><dd>no &mdash; only discredit a premise</dd></div>
+      <div class="item"><dt>Can new evidence weaken a strong induction?</dt><dd>yes &mdash; inductive strength is defeasible</dd></div>
+      <div class="item"><dt>"Every raven observed so far is black, so all ravens are black" &mdash; which kind?</dt><dd>inductive</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Hidden premises and charity</h3>
+    <p class="concept-claim">
+      Most real arguments leave a premise unstated; the principle of charity
+      says to supply the most plausible missing premise that makes the
+      argument work, because refuting a weak reading refutes nothing.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is an unstated premise an argument depends on called?</dt><dd>a hidden (or suppressed) premise</dd></div>
+      <div class="item"><dt>What does the principle of charity require of a reconstruction?</dt><dd>the strongest plausible reading</dd></div>
+      <div class="item"><dt>"He's a politician, so he's lying" &mdash; what premise is hidden?</dt><dd>that politicians lie</dd></div>
+      <div class="item"><dt>Why reconstruct the strongest version of an opponent's argument?</dt><dd>only defeating that version settles anything</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Fallacies of relevance</h3>
+    <p class="concept-claim">
+      A fallacy of relevance offers premises that are psychologically
+      persuasive but logically beside the point &mdash; attacking the speaker,
+      invoking the crowd, or answering a position nobody holds.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the ad hominem move?</dt><dd>attacking the arguer instead of the argument</dd></div>
+      <div class="item"><dt>When is pointing at the speaker legitimate?</dt><dd>when the argument rests on their testimony</dd></div>
+      <div class="item"><dt>What is the straw man move?</dt><dd>refuting a distorted version of the opponent's claim</dd></div>
+      <div class="item"><dt>What is the appeal to popularity?</dt><dd>treating wide belief as evidence of truth</dd></div>
+      <div class="item"><dt>What makes an appeal to authority reasonable?</dt><dd>genuine expertise on the exact question at issue</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Fallacies of structure</h3>
+    <p class="concept-claim">
+      Some failures live in the argument's shape: from "if A then B" it is a
+      mistake to infer A from B, or not-B from not-A, because "if" was never
+      "only if".
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>"If it rained, the street is wet; the street is wet; so it rained" &mdash; what went wrong?</dt><dd>B was treated as proving A; sprinklers also wet streets</dd></div>
+      <div class="item"><dt>"If it rained, the street is wet; it didn't rain; so the street is dry" &mdash; what went wrong?</dt><dd>not-A was treated as proving not-B</dd></div>
+      <div class="item"><dt>Which two inferences from "if A then B" are safe?</dt><dd>B from A, and not-A from not-B</dd></div>
+      <div class="item"><dt>What is begging the question?</dt><dd>assuming the conclusion among the premises</dd></div>
+      <div class="item"><dt>What is a false dilemma?</dt><dd>presenting two options as the only ones when they are not</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Fallacies of induction</h3>
+    <p class="concept-claim">
+      Inductive reasoning fails in characteristic ways: generalizing from too
+      few cases, reading causation off mere sequence, and ignoring how common
+      the thing was to begin with.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a hasty generalization?</dt><dd>a general claim from an unrepresentative sample</dd></div>
+      <div class="item"><dt>What is the post hoc fallacy?</dt><dd>inferring "A caused B" from "A came before B"</dd></div>
+      <div class="item"><dt>What is base-rate neglect?</dt><dd>ignoring how common the condition is before the evidence</dd></div>
+      <div class="item"><dt>What besides "A causes B" can explain a correlation between A and B?</dt><dd>reverse causation or a common cause</dd></div>
+      <div class="item"><dt>What is cherry-picking?</dt><dd>reporting only the cases that fit the claim</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Language traps</h3>
+    <p class="concept-claim">
+      An argument can fail through its words alone: a term that silently
+      changes meaning mid-argument, or a definition rigged so no evidence
+      could ever count against the claim.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is equivocation?</dt><dd>using one word in two senses within one argument</dd></div>
+      <div class="item"><dt>"Only man is rational; no woman is a man; so no woman is rational" &mdash; which word shifts?</dt><dd>"man": species, then sex</dd></div>
+      <div class="item"><dt>What is the no-true-Scotsman move?</dt><dd>redefining a term to dismiss every counterexample</dd></div>
+      <div class="item"><dt>What is a loaded question?</dt><dd>one whose every direct answer concedes a disputed premise</dd></div>
+      <div class="item"><dt>What does shifting the burden of proof demand?</dt><dd>that the other side disprove an unargued claim</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      Reconstruct: "You can't trust the safety report. The committee that wrote
+      it was funded by the manufacturer." Supply the hidden premise and judge
+      the argument.
+    </p>
+    <p class="problem-drills">Drills: hidden premises and the line between ad hominem and legitimate source critique.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Conclusion: the safety report is not trustworthy.</li>
+        <li>Stated premise: its authors were funded by the manufacturer.</li>
+        <li>Hidden premise: funding by an interested party undermines a report's reliability.</li>
+        <li>This targets the source, but the report's force rests on the committee's testimony &mdash; so the attack is relevant, not fallacious.</li>
+        <li>Verdict: a legitimate, though inductive, credibility challenge; it lowers confidence rather than refuting the report's content.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Diagnose: "Crime rose after the city removed the statues. Removing the
+      statues clearly made the city less safe."
+    </p>
+    <p class="problem-drills">Drills: post hoc diagnosis and listing rival explanations for a correlation.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Conclusion: the removal caused the rise in crime.</li>
+        <li>Only evidence offered: the removal came before the rise.</li>
+        <li>That is sequence, not causation &mdash; the post hoc fallacy.</li>
+        <li>Rival explanations: a common cause (economic downturn drove both), coincidence with a citywide or national trend, or a change in crime reporting.</li>
+        <li>What would help: comparison with similar cities over the same period.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Classify each argument as valid, invalid, or inductive: (a) "All fish
+      swim; sharks are fish; so sharks swim." (b) "If the fuse blew, the lights
+      are out; the lights are out; so the fuse blew." (c) "The last nine
+      launches succeeded, so this one will."
+    </p>
+    <p class="problem-drills">Drills: sorting arguments by the kind of support they claim.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>(a) The premises force the conclusion; no situation makes them true and it false. Valid.</li>
+        <li>(b) Lights can be out for other reasons; the shape infers A from "if A then B" plus B. Invalid.</li>
+        <li>(c) The premises make the conclusion likely at best; it claims probability, not guarantee. Inductive, and fairly strong absent other information.</li>
+        <li>Note (a) is valid even before asking whether its premises are true &mdash; soundness is the further question.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Diagnose: "Senator Ruiz wants to cut the defense budget. My opponent
+      apparently believes we don't need a military at all. Nobody serious
+      believes that, so her plan should be rejected."
+    </p>
+    <p class="problem-drills">Drills: straw man detection and charitable reconstruction.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Ruiz's actual position: cut the budget.</li>
+        <li>Position refuted: abolish the military &mdash; a stronger, different claim.</li>
+        <li>Substituting the weaker-to-defend distortion is the straw man move.</li>
+        <li>Charitable reconstruction: "some defense spending is wasteful, and the cut targets the waste" &mdash; the speaker never addresses this.</li>
+        <li>Verdict: fallacious; the real plan survives untouched.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A test for a rare condition is 95% accurate, and the condition affects 1
+      person in 1,000. Someone tests positive and concludes they almost
+      certainly have it. Walk through why this is base-rate neglect.
+    </p>
+    <p class="problem-drills">Drills: base rates beating test accuracy at small prevalence.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Imagine 1,000 people: about 1 has the condition, 999 do not.</li>
+        <li>The 1 true case very likely tests positive: about 1 true positive.</li>
+        <li>Of the 999 without it, 5% test positive anyway: about 50 false positives.</li>
+        <li>So a positive result puts you among roughly 51 people, of whom about 1 is a true case.</li>
+        <li>Chance of having the condition given a positive: about 1 in 51 &mdash; near 2%, not "almost certain".</li>
+        <li>The error was reasoning from the test's accuracy while ignoring how rare the condition is.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Anthony Weston, <cite>A Rulebook for Arguments</cite> &mdash; the short, practical discipline of building and reading arguments.</li>
+  <li>Irving M. Copi and Carl Cohen, <cite>Introduction to Logic</cite> &mdash; the standard catalogue of fallacies with worked classifications.</li>
+  <li>Daniel Kahneman, <cite>Thinking, Fast and Slow</cite> &mdash; why base rates and sample sizes get neglected in the first place.</li>
+</ul>

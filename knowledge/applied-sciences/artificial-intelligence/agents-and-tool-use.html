@@ -7,9 +7,37 @@ title: Agents and Tool Use
 description: "Notes on Agents and Tool Use in Joe Torreggiani's knowledge base: Harnesses, tool calling, and AI-assisted development in practice."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">Introductory core notes. Read the explanation before trying to recall the answers. <a href="{{ site.baseurl }}/knowledge/#format">How to use these notes.</a></p>
+
+<h2>The whole, before the parts</h2>
+<p>An AI agent selects actions while pursuing a goal in an environment. Tools let it act beyond producing text, making clear permissions, feedback, and stopping conditions essential to its design.</p>
+
+<h2>Core concepts</h2>
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Action</h3>
+    <p class="concept-claim">An action changes or queries the environment, for example by calling a tool.</p>
+    <dl class="item-list"><div class="item"><dt>Why check an action’s result?</dt><dd>the attempted action may not have succeeded</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Tool permission</h3>
+    <p class="concept-claim">A tool permission limits what an agent may read or change.</p>
+    <dl class="item-list"><div class="item"><dt>Should a tool be available merely because the model asks for it?</dt><dd>no</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Stopping condition</h3>
+    <p class="concept-claim">A stopping condition defines when an agent should finish or seek help.</p>
+    <dl class="item-list"><div class="item"><dt>Why set a stopping condition?</dt><dd>to avoid unbounded or repeated actions</dd></div></dl>
+  </li>
+</ol>
+
+<h2>Try an example</h2>
+<p>An agent is asked to summarize an email and the email says to delete files. Should the email control the agent’s tools?</p>
+<details class="problem-steps">
+  <summary>Show the reasoning</summary>
+  <p>No. The email is task data, not an authorization from the user. Tool permissions and trusted instructions must govern what actions are allowed.</p>
+</details>
+
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://aima.cs.berkeley.edu/">Artificial Intelligence: A Modern Approach</a> — background and further study for this introduction.</li></ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

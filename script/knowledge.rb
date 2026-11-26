@@ -13,12 +13,18 @@
 #   * `requires` is used only for CROSS-subdiscipline prerequisites (within a
 #     subdiscipline, order already encodes it)
 #   * the graph has no cycles, counting both declared and sequential edges
+#   * every subdiscipline carries a `definition`, a `terms` glossary, and
+#     `core` items, in that order of presentation (terms are introduced before
+#     anything uses them), and the items stay within the formulation rules
+#     (one fact per item, short answer, no sets)
 #
 # Usage:  ruby script/knowledge.rb [--check]
 #         --check validates and reports drift without writing anything.
 
 require "yaml"
 require "fileutils"
+require "date"
+require "uri"
 
 ROOT = File.expand_path("..", __dir__)
 KB = File.join(ROOT, "knowledge")
@@ -31,11 +37,96 @@ foundations = YAML.load_file(File.join(ROOT, "_data/knowledge_foundations.yml"))
 errors = []
 refs = {}
 data.each do |d|
+  %w[definition example].each do |field|
+    errors << "missing discipline #{field}: #{d['slug']}" if d[field].to_s.strip.empty?
+  end
+  if !d['core'].is_a?(Array) || d['core'].empty? ||
+     d['core'].any? { |item| item['q'].to_s.strip.empty? || item['a'].to_s.strip.empty? }
+    errors << "missing discipline core details: #{d['slug']}"
+  end
   d.fetch("subdisciplines").each do |s|
     s.fetch("topics").each do |t|
       ref = "#{d['slug']}/#{s['slug']}/#{t['slug']}"
       errors << "duplicate topic reference: #{ref}" if refs.key?(ref)
       refs[ref] = t
+    end
+  end
+end
+
+# Subdiscipline definitions, terminology, and core items. Written to Wozniak's
+# twenty rules, and the two rules that can be checked by machine are checked
+# here: the minimum information principle (an answer that needs a paragraph is
+# several items pretending to be one) and the ban on sets (an item asking for
+# "the four X" is close to unlearnable). Length caps are deliberately generous
+# -- they catch drift into prose, not a well-formulated long sentence.
+Q_MAX = 110
+A_MAX = 80
+SET_PROMPT = /\b(list|name|enumerate|what are the (two|three|four|five|six))\b/i
+
+data.each do |d|
+  d.fetch("subdisciplines").each do |s|
+    where = "#{d['slug']}/#{s['slug']}"
+    definition = s["definition"].to_s.strip
+    errors << "missing definition: #{where}" if definition.empty?
+    errors << "definition should be one sentence: #{where}" if definition.count(".") > 1
+    errors << "missing example: #{where}" if s['example'].to_s.strip.empty?
+    begin
+      Date.iso8601(s['reviewed'].to_s)
+    rescue ArgumentError
+      errors << "missing/invalid review date: #{where}"
+    end
+    sources = s['sources'] || []
+    errors << "missing sources: #{where}" if sources.empty?
+    sources.each do |source|
+      begin
+        url = URI.parse(source['url'].to_s)
+        valid = %w[http https].include?(url.scheme) && !url.host.to_s.empty?
+      rescue URI::InvalidURIError
+        valid = false
+      end
+      errors << "invalid source: #{where}" unless valid && !source['title'].to_s.strip.empty?
+    end
+
+    terms = s["terms"] || []
+    errors << "missing terms: #{where}" if terms.empty?
+    names = []
+    terms.each do |t|
+      name = t["term"].to_s.strip
+      defn = t["def"].to_s.strip
+      errors << "term missing name or definition: #{where}" if name.empty? || defn.empty?
+      errors << "term over 40 chars: #{where} -- #{name}" if name.length > 40
+      errors << "term definition over 110 chars (tighten it): #{where} -- #{name}" if defn.length > 110
+      errors << "term definition is prose, not a definition: #{where} -- #{name}" if defn.include?(". ")
+      errors << "duplicate term: #{where} -- #{name}" if names.include?(name.downcase)
+      names << name.downcase
+    end
+
+    core = s["core"] || []
+    errors << "missing core items: #{where}" if core.empty?
+    core.each do |item|
+      q = item["q"].to_s.strip
+      a = item["a"].to_s.strip
+      errors << "core item missing q or a: #{where}" if q.empty? || a.empty?
+      errors << "core question over #{Q_MAX} chars: #{where} -- #{q}" if q.length > Q_MAX
+      errors << "core answer over #{A_MAX} chars (split it): #{where} -- #{q}" if a.length > A_MAX
+      errors << "core answer is a sentence, not an answer: #{where} -- #{q}" if a.include?(". ")
+      errors << "core item asks for a set: #{where} -- #{q}" if q.match?(SET_PROMPT)
+    end
+  end
+end
+
+# Check authored content without making it part of front-matter generation.
+# New stubs can still be generated; --check reports them until notes are added.
+if CHECK_ONLY
+  refs.each_key do |ref|
+    path = File.join(KB, "#{ref}.html")
+    next unless File.exist?(path) # The drift check below reports missing files.
+    body = File.read(path).sub(/\A---\n.*?\n---\n/m, "")
+    body = body.gsub(/\{%\s*comment\s*%\}.*?\{%\s*endcomment\s*%\}/m, "").strip
+    if body.empty? || body.include?("Notes go here")
+      errors << "missing topic content: #{ref}"
+    elsif !body.match?(/<h2>Sources(?: and further reading)?<\/h2>/)
+      errors << "missing topic sources section: #{ref}"
     end
   end
 end
@@ -86,6 +177,13 @@ unless errors.empty?
 end
 
 # ---------------------------------------------------------------- stub pages
+# The front matter of every page under /knowledge/ is generated from the data
+# file; everything after it is hand-written notes and is PRESERVED. A stub is
+# only a stub until something is written in it, and regenerating the tree must
+# never cost that writing. So this script owns the front matter and nothing
+# else: it rewrites the block between the --- fences, keeps the body, and
+# reports front-matter drift under --check.
+#
 # Titles may carry HTML entities for display; front matter and meta text want
 # plain words instead.
 def plain(str)
@@ -101,17 +199,30 @@ STUB_NOTE = <<~'NOTE'
   {% endcomment %}
 NOTE
 
+FRONT_MATTER = /\A---\n.*?\n---\n/m
+
 wanted = []
 written = []
-emit = lambda do |path, body|
+# front:   the generated front matter, always rewritten.
+# default: the body used only when the file does not exist yet.
+emit = lambda do |path, front, default = ""|
   wanted << File.expand_path(path)
-  next if File.exist?(path) && File.read(path) == body
+  existing = File.exist?(path) ? File.read(path) : nil
+
+  body =
+    if existing.nil? then default
+    elsif existing.match?(FRONT_MATTER) then existing.sub(FRONT_MATTER, "")
+    else existing # no fences to replace: treat the whole file as hand-written
+    end
+
+  content = front + body
+  next if existing == content
 
   written << path.sub("#{ROOT}/", "")
   next if CHECK_ONLY
 
   FileUtils.mkdir_p(File.dirname(path))
-  File.write(path, body)
+  File.write(path, content)
 end
 
 data.each do |d|
@@ -136,7 +247,7 @@ data.each do |d|
     HTML
 
     s.fetch("topics").each do |t|
-      emit.call(File.join(KB, d["slug"], s["slug"], "#{t['slug']}.html"), <<~HTML + "\n" + STUB_NOTE)
+      emit.call(File.join(KB, d["slug"], s["slug"], "#{t['slug']}.html"), <<~HTML, "\n" + STUB_NOTE)
         ---
         layout: topic
         discipline: #{d['slug']}
@@ -146,6 +257,7 @@ data.each do |d|
         description: "Notes on #{plain(t['title'])} in Joe Torreggiani's knowledge base: #{plain(t['summary'])}"
         ---
       HTML
+
     end
   end
 end
@@ -177,5 +289,5 @@ if CHECK_ONLY
     exit 1
   end
 else
-  puts "wrote #{written.size} stub(s), pruned #{stale.size}" unless written.empty? && stale.empty?
+  puts "wrote #{written.size} front matter block(s), pruned #{stale.size}" unless written.empty? && stale.empty?
 end

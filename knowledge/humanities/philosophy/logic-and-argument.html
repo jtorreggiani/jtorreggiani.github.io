@@ -7,9 +7,250 @@ title: Logic and Argument
 description: "Notes on Logic and Argument in Joe Torreggiani's knowledge base: Validity, soundness, and reconstructing an argument charitably."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  This topic is the working toolkit for the rest of philosophy: how to take an
+  argument out of prose, lay its premises and conclusion out straight, and say
+  precisely what would be wrong with it. One distinction carries everything
+  here &mdash; whether the premises actually support the conclusion is a
+  separate question from whether the premises are true, and keeping those two
+  questions apart is the single habit that separates argument appraisal from
+  quarrelling. The formal machinery lives in the logic subdiscipline; what is
+  here is the philosopher's daily use of it.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Standardising an argument</h3>
+    <p class="concept-claim">
+      To standardise an argument is to rewrite it as numbered premises
+      followed by a conclusion, with the rhetoric stripped out; most bad
+      arguments stop looking persuasive the moment this is done.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the first step in standardising a passage?</dt><dd>find the conclusion</dd></div>
+      <div class="item"><dt>What words typically flag a conclusion?</dt><dd>therefore, so, hence, thus</dd></div>
+      <div class="item"><dt>What words typically flag a premise?</dt><dd>because, since, for, given that</dd></div>
+      <div class="item"><dt>What gets discarded in standardising?</dt><dd>repetition, rhetoric, anything doing no logical work</dd></div>
+      <div class="item"><dt>Must the conclusion come last in the original prose?</dt><dd>no &mdash; it often comes first</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Validity</h3>
+    <p class="concept-claim">
+      An argument is valid when it is impossible for its premises to be true
+      and its conclusion false; validity is about the connection, not about
+      whether anything is actually true.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does validity guarantee?</dt><dd>true premises cannot yield a false conclusion</dd></div>
+      <div class="item"><dt>Can a valid argument have a false conclusion?</dt><dd>yes, if a premise is false</dd></div>
+      <div class="item"><dt>Can an invalid argument have a true conclusion?</dt><dd>yes &mdash; by accident</dd></div>
+      <div class="item"><dt>Is validity a property of form or of content?</dt><dd>form</dd></div>
+      <div class="item"><dt>How do you show an argument form invalid?</dt><dd>exhibit an instance with true premises and a false conclusion</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Soundness</h3>
+    <p class="concept-claim">
+      A sound argument is valid and has all true premises &mdash; the only
+      combination that forces the conclusion on you.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What two things make an argument sound?</dt><dd>validity plus all true premises</dd></div>
+      <div class="item"><dt>What follows from a sound argument?</dt><dd>its conclusion is true</dd></div>
+      <div class="item"><dt>Can a sound argument still fail to persuade?</dt><dd>yes &mdash; the hearer may doubt a true premise</dd></div>
+      <div class="item"><dt>To reject the conclusion of a valid argument, what must you do?</dt><dd>reject at least one premise</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Two workhorse forms</h3>
+    <p class="concept-claim">
+      Modus ponens infers the consequent from a conditional and its
+      antecedent; modus tollens infers the denial of the antecedent from a
+      conditional and the denial of its consequent. Most philosophical
+      arguments are one of these two, dressed up.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does modus ponens conclude from "if A then B" and "A"?</dt><dd>B</dd></div>
+      <div class="item"><dt>What does modus tollens conclude from "if A then B" and "not B"?</dt><dd>not A</dd></div>
+      <div class="item"><dt>Is "if A then B, and B, therefore A" valid?</dt><dd>no &mdash; affirming the consequent</dd></div>
+      <div class="item"><dt>Is "if A then B, and not A, therefore not B" valid?</dt><dd>no &mdash; denying the antecedent</dd></div>
+      <div class="item"><dt>Which valid form do refutations by consequences use?</dt><dd>modus tollens</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Deduction, induction, abduction</h3>
+    <p class="concept-claim">
+      Deduction guarantees its conclusion, induction makes it probable from
+      observed cases, and abduction infers the best available explanation;
+      each is answerable to its own standard, not deduction's.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a valid deduction guarantee that induction cannot?</dt><dd>the conclusion, given the premises</dd></div>
+      <div class="item"><dt>What does inductive support establish?</dt><dd>probability, not certainty</dd></div>
+      <div class="item"><dt>What is abduction?</dt><dd>inference to the best available explanation</dd></div>
+      <div class="item"><dt>What is the error in demanding certainty from an inductive argument?</dt><dd>holding it to deduction's standard</dd></div>
+      <div class="item"><dt>What most weakens an abductive inference?</dt><dd>an unconsidered rival explanation</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Counterexamples</h3>
+    <p class="concept-claim">
+      A counterexample is a case that fits a universal claim's conditions but
+      not its verdict; one genuine counterexample refutes the claim, which is
+      why philosophical definitions are tested by hunting for them.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does one counterexample do to a universal claim?</dt><dd>refutes it outright</dd></div>
+      <div class="item"><dt>What is the counterexample method for testing a definition?</dt><dd>seek a case fitting the definition but not the concept, or vice versa</dd></div>
+      <div class="item"><dt>What is a penguin to "all birds fly"?</dt><dd>a counterexample</dd></div>
+      <div class="item"><dt>Does a counterexample need to be real?</dt><dd>no &mdash; possible is enough against a claim about all possible cases</dd></div>
+      <div class="item"><dt>What is the usual response to a counterexample?</dt><dd>revise the claim to exclude the case</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Suppressed premises</h3>
+    <p class="concept-claim">
+      A suppressed premise is an unstated assumption the argument needs in
+      order to be valid; charity requires adding it, and scrutiny usually
+      finds the argument's weakness living exactly there.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a suppressed premise?</dt><dd>an unstated assumption the argument needs to work</dd></div>
+      <div class="item"><dt>How do you find one?</dt><dd>ask what must be added to make the argument valid</dd></div>
+      <div class="item"><dt>What is the suppressed premise in "it's natural, so it's safe"?</dt><dd>whatever is natural is safe</dd></div>
+      <div class="item"><dt>Why is the suppressed premise usually where the trouble is?</dt><dd>it was left unstated because stating it invites denial</dd></div>
+      <div class="item"><dt>Which version of the suppressed premise does charity demand?</dt><dd>the most plausible one that still makes the argument valid</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Consistency and reductio</h3>
+    <p class="concept-claim">
+      A set of claims is consistent when all could be true together; a
+      reductio ad absurdum refutes a claim by validly deriving an absurdity
+      from it, making inconsistency do the work of refutation.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>When is a set of claims inconsistent?</dt><dd>they cannot all be true together</dd></div>
+      <div class="item"><dt>How does a reductio refute a claim?</dt><dd>derives an absurdity from it, so the claim is false</dd></div>
+      <div class="item"><dt>What must the derivation inside a reductio be?</dt><dd>valid</dd></div>
+      <div class="item"><dt>What does catching an opponent in inconsistency show?</dt><dd>at least one of their claims is false &mdash; not which</dd></div>
+      <div class="item"><dt>Why is "that's inconsistent" stronger than "that's implausible"?</dt><dd>inconsistency cannot be true; implausibility can</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      Standardise and classify: "If determinism is true, no one ever acts
+      freely. But people obviously do act freely. So determinism is false."
+    </p>
+    <p class="problem-drills">Drills: standardising, then naming the form.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Premise 1: if determinism is true, no one acts freely.</li>
+        <li>Premise 2: someone acts freely (the denial of the consequent).</li>
+        <li>Conclusion: determinism is false.</li>
+        <li>The form is modus tollens, so the argument is valid.</li>
+        <li>All dispute must therefore target a premise &mdash; and both have been denied in the literature.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Test for validity: "All great philosophers write obscurely. Hegel writes
+      obscurely. Therefore Hegel is a great philosopher."
+    </p>
+    <p class="problem-drills">Drills: exposing an invalid form by substitution.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The form: all G are O; h is O; therefore h is G.</li>
+        <li>Build a parallel with true premises and false conclusion: all cats are mortal; Socrates is mortal; so Socrates is a cat.</li>
+        <li>Same form, absurd result, so the form is invalid.</li>
+        <li>Diagnosis: it treats "all G are O" as if it were "all O are G" &mdash; a quantified cousin of affirming the consequent.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Supply the suppressed premise, charitably: "Capital punishment is
+      irreversible, so the state should not use it."
+    </p>
+    <p class="problem-drills">Drills: the most plausible premise that makes the argument valid.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The gap: irreversibility alone implies nothing about state action.</li>
+        <li>Too strong: "the state should never do anything irreversible" &mdash; imprisonment time is irreversible too.</li>
+        <li>More plausible: "the state should not use irreversible punishments where error cannot be corrected and errors are known to occur."</li>
+        <li>With that premise the argument is valid, and the debate moves to whether the premise is true &mdash; which is where it belongs.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Refute by counterexample: "Knowledge is simply belief that happens to be
+      true."
+    </p>
+    <p class="problem-drills">Drills: the counterexample method on a definition.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Seek a case of true belief that is plainly not knowledge.</li>
+        <li>A gambler is certain, on no grounds, that the next roll is a six &mdash; and it is.</li>
+        <li>The belief was true, yet a lucky guess is not knowledge.</li>
+        <li>So truth plus belief is not enough; the definition fails.</li>
+        <li>The natural repair is to add a justification requirement &mdash; which is where epistemology, the next topic but one, begins.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Run a reductio on: "Every rule has an exception."
+    </p>
+    <p class="problem-drills">Drills: deriving an absurdity validly from the claim itself.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Suppose every rule has an exception.</li>
+        <li>That claim is itself a rule.</li>
+        <li>So it has an exception: some rule with no exception.</li>
+        <li>Then not every rule has an exception &mdash; contradicting the supposition.</li>
+        <li>The claim refutes itself read strictly; the charitable salvage is the weaker "most rules have exceptions".</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Anthony Weston, <cite>A Rulebook for Arguments</cite> &mdash; the standardising discipline in under a hundred pages.</li>
+  <li>Jay Rosenberg, <cite>The Practice of Philosophy</cite> &mdash; argument reconstruction and critique as the working method of the field.</li>
+  <li>Patrick Hurley, <cite>A Concise Introduction to Logic</cite> &mdash; validity, forms, and the deductive/inductive divide with exercises.</li>
+</ul>

@@ -7,9 +7,37 @@ title: Computational Linguistics
 description: "Notes on Computational Linguistics in Joe Torreggiani's knowledge base: Parsing, corpora, and statistical models of language."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">Introductory core notes. Read the explanation before trying to recall the answers. <a href="{{ site.baseurl }}/knowledge/#format">How to use these notes.</a></p>
+
+<h2>The whole, before the parts</h2>
+<p>Computational linguistics uses formal models and computation to study and process language. A model’s output must be evaluated against the intended task and the people whose language it represents.</p>
+
+<h2>Core concepts</h2>
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Corpus</h3>
+    <p class="concept-claim">A corpus is a collection of language examples assembled for study.</p>
+    <dl class="item-list"><div class="item"><dt>Why does corpus selection matter?</dt><dd>it shapes which language patterns the model can learn</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Tokenization</h3>
+    <p class="concept-claim">Tokenization divides text into units such as words or word pieces.</p>
+    <dl class="item-list"><div class="item"><dt>Must a token equal a complete word?</dt><dd>no</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Baseline</h3>
+    <p class="concept-claim">A baseline is a simple reference method used to judge another method.</p>
+    <dl class="item-list"><div class="item"><dt>Why compare a complex model with a baseline?</dt><dd>to check whether the complexity adds useful performance</dd></div></dl>
+  </li>
+</ol>
+
+<h2>Try an example</h2>
+<p>A system labels every review positive in a dataset where 90% are positive. Is 90% accuracy enough to call it useful?</p>
+<details class="problem-steps">
+  <summary>Show the reasoning</summary>
+  <p>No. It never identifies a negative review. Compare with this simple baseline and inspect performance on each relevant group.</p>
+</details>
+
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/">Essentials of Linguistics, 2nd edition</a> — background and further study for this introduction.</li></ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

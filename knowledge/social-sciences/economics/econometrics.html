@@ -7,9 +7,256 @@ title: Econometrics
 description: "Notes on Econometrics in Joe Torreggiani's knowledge base: Identification and estimation with observational economic data."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Economic data is almost never from an experiment: the people who got the
+  treatment &mdash; the schooling, the minimum wage, the loan &mdash; chose
+  it or were chosen for it, for reasons tangled up with the outcome.
+  Econometrics is the craft of getting a causal answer out of such data
+  anyway. The one idea that carries it is identification: before any
+  estimate means anything, you must say where the comparison-like-an-
+  experiment is hiding in your data &mdash; a lottery, a border, a policy
+  date, a cutoff &mdash; and every method below is a named place to look.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">The causal question and the missing counterfactual</h3>
+    <p class="concept-claim">
+      A causal effect is the difference between what happened and what would
+      have happened otherwise; the "otherwise" is never observed, so every
+      method is a strategy for finding a credible stand-in for it.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a counterfactual?</dt><dd>the outcome that would have occurred without the treatment</dd></div>
+      <div class="item"><dt>Why can no individual's causal effect be observed directly?</dt><dd>each person is seen under only one condition</dd></div>
+      <div class="item"><dt>What does a control group stand in for?</dt><dd>the treated group's counterfactual</dd></div>
+      <div class="item"><dt>When is a control group a bad stand-in?</dt><dd>when it differs in ways that affect the outcome</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Confounding and selection</h3>
+    <p class="concept-claim">
+      A confounder is a variable that drives both treatment and outcome, and
+      selection is people sorting into treatment by traits that matter;
+      either one makes a raw comparison measure the sorting, not the
+      treatment.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What two arrows define a confounder?</dt><dd>it affects both the treatment and the outcome</dd></div>
+      <div class="item"><dt>Why do hospital patients die more than non-patients?</dt><dd>the sick select into hospitals</dd></div>
+      <div class="item"><dt>What does a raw treated-versus-untreated gap mix together?</dt><dd>the effect and the selection</dd></div>
+      <div class="item"><dt>Ice cream sales and drownings rise together &mdash; name the confounder.</dt><dd>summer weather</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Identification versus estimation</h3>
+    <p class="concept-claim">
+      Identification asks whether the data could reveal the effect even with
+      infinite observations; estimation is the arithmetic afterward &mdash;
+      no sample size rescues a comparison that was confounded to begin with.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What question does identification settle?</dt><dd>whether the effect is recoverable from this data at all</dd></div>
+      <div class="item"><dt>Can a bigger sample fix a confounded design?</dt><dd>no &mdash; it estimates the wrong number more precisely</dd></div>
+      <div class="item"><dt>Which comes first in judging a study: the standard errors or the design?</dt><dd>the design</dd></div>
+      <div class="item"><dt>What is an identification strategy?</dt><dd>the argument for where experiment-like variation comes from</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Regression as controlled comparison</h3>
+    <p class="concept-claim">
+      Regression estimates the association between treatment and outcome
+      while holding the included variables fixed; the coefficient is causal
+      only if nothing relevant is left out &mdash; an assumption the
+      regression itself cannot check.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does "controlling for X" mean in a regression?</dt><dd>comparing observations with the same X</dd></div>
+      <div class="item"><dt>What must be true of omitted variables for a coefficient to be causal?</dt><dd>none of them drive both treatment and outcome</dd></div>
+      <div class="item"><dt>Can the data itself verify that nothing is omitted?</dt><dd>no &mdash; that is an argument, not a test</dd></div>
+      <div class="item"><dt>What is a coefficient of 0.08 on schooling in a log-wage regression?</dt><dd>about 8% higher wages per extra year, all else held</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Omitted variable bias</h3>
+    <p class="concept-claim">
+      Leaving out a confounder biases the coefficient by the omitted
+      variable's effect on the outcome times its correlation with the
+      treatment &mdash; and that formula lets you sign the bias before
+      anyone hands you better data.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What two ingredients set the direction of omitted variable bias?</dt><dd>the omitted factor's link to outcome and to treatment</dd></div>
+      <div class="item"><dt>When do the two positive links produce upward bias?</dt><dd>always &mdash; positive times positive overstates</dd></div>
+      <div class="item"><dt>Omitting ability from a schooling-wage regression biases the return which way?</dt><dd>upward, if ability raises both</dd></div>
+      <div class="item"><dt>When does omitting a variable cause no bias?</dt><dd>when it is unrelated to the treatment</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Randomized experiments</h3>
+    <p class="concept-claim">
+      Random assignment severs every link between treatment and prior traits,
+      observed or not, so the groups differ only by the treatment &mdash; the
+      benchmark every observational method imitates.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does randomization do to confounders?</dt><dd>balances them across groups, seen and unseen</dd></div>
+      <div class="item"><dt>Why does a randomized difference in means estimate the causal effect?</dt><dd>the groups' only systematic difference is treatment</dd></div>
+      <div class="item"><dt>What does a balance check on pre-treatment traits verify?</dt><dd>that the randomization worked</dd></div>
+      <div class="item"><dt>Why can a flawless experiment still mislead about policy?</dt><dd>its setting may not generalize</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Instrumental variables</h3>
+    <p class="concept-claim">
+      An instrument is a variable that nudges the treatment but touches the
+      outcome through no other door; using only the instrument-driven part
+      of the treatment discards the self-selected part &mdash; at the price
+      of defending that "no other door" claim.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What two properties must an instrument have?</dt><dd>it moves the treatment; it affects the outcome only through it</dd></div>
+      <div class="item"><dt>Which of the two properties cannot be tested in the data?</dt><dd>the only-through-the-treatment (exclusion) claim</dd></div>
+      <div class="item"><dt>Why was the Vietnam draft lottery an instrument for military service?</dt><dd>random numbers moved enlistment but nothing else</dd></div>
+      <div class="item"><dt>What is a weak instrument?</dt><dd>one that barely moves the treatment</dd></div>
+      <div class="item"><dt>Whose effect does an instrument estimate?</dt><dd>that of people the instrument actually moved</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Difference-in-differences</h3>
+    <p class="concept-claim">
+      When a policy hits one group and not another, subtracting each group's
+      before&ndash;after change and then the changes from each other removes
+      both fixed group differences and shared trends &mdash; provided the
+      groups would have trended in parallel.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does the first difference (before vs after) remove?</dt><dd>fixed differences within each group</dd></div>
+      <div class="item"><dt>What does the second difference (across groups) remove?</dt><dd>the trend both groups share</dd></div>
+      <div class="item"><dt>What is the parallel-trends assumption?</dt><dd>absent the policy, both groups change alike</dd></div>
+      <div class="item"><dt>What evidence supports parallel trends?</dt><dd>the groups tracking each other before the policy</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Regression discontinuity</h3>
+    <p class="concept-claim">
+      When a rule assigns treatment by a cutoff &mdash; a test score, an age,
+      an income line &mdash; those just above and just below are nearly
+      identical except for treatment, so the jump in outcomes at the cutoff
+      is the effect.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why are observations just either side of a cutoff comparable?</dt><dd>a hair's difference in score, nothing else</dd></div>
+      <div class="item"><dt>What estimates the effect in a discontinuity design?</dt><dd>the outcome jump exactly at the cutoff</dd></div>
+      <div class="item"><dt>What behavior would wreck the design?</dt><dd>people maneuvering themselves across the cutoff</dd></div>
+      <div class="item"><dt>What does bunching of observations just past the cutoff suggest?</dt><dd>manipulation of the assignment score</dd></div>
+      <div class="item"><dt>For whom is the estimated effect valid?</dt><dd>those near the cutoff</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      A regression of wages on years of schooling gives a return of 12% per
+      year, with no control for ability. Sign the omitted variable bias and
+      bound the honest conclusion.
+    </p>
+    <p class="problem-drills">Drills: signing bias from the two-link formula.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Link 1: ability plausibly raises wages directly &mdash; positive.</li>
+        <li>Link 2: ability plausibly raises schooling completed &mdash; positive.</li>
+        <li>Positive &times; positive: the 12% is biased upward.</li>
+        <li>Honest conclusion: the causal return is at most 12%, likely less.</li>
+        <li>To do better, find variation in schooling not driven by ability &mdash; a law, a lottery, a cutoff.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A state raises its minimum wage. Fast-food employment there goes from
+      20.4 to 21.0 per store; in a neighboring state with no change, from
+      23.3 to 21.2. Compute the difference-in-differences estimate.
+    </p>
+    <p class="problem-drills">Drills: the two subtractions, in order, and what each removes.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Treated state's change: 21.0 - 20.4 = +0.6.</li>
+        <li>Neighbor's change: 21.2 - 23.3 = -2.1 &mdash; the shared-trend estimate.</li>
+        <li>Difference-in-differences: 0.6 - (-2.1) = +2.7 jobs per store.</li>
+        <li>The first subtraction removed each state's fixed level; the second removed the common downturn.</li>
+        <li>The estimate stands or falls on parallel trends &mdash; check the two states tracked before the law.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      To estimate how military service affects earnings, a researcher
+      proposes the draft lottery number as an instrument. Walk the two
+      requirements and one threat.
+    </p>
+    <p class="problem-drills">Drills: auditing an instrument's two properties.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Relevance: low lottery numbers made service far more likely &mdash; checkable in data, and strong. &#10003;</li>
+        <li>Exclusion: the random number must touch earnings only via service.</li>
+        <li>Threat: men with low numbers stayed in college to defer &mdash; the number moved education, a second door to earnings.</li>
+        <li>The exclusion argument must address that channel; no statistic can test it for you.</li>
+        <li>If it holds, compare earnings by lottery number and scale by the effect on service &mdash; the effect for men the draft actually moved.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A scholarship goes to every student scoring 80 or above. Scholarship
+      winners later earn 30% more than non-winners overall, but earnings at
+      scores 79 and 81 differ by 4%. Which number is the effect, and why?
+    </p>
+    <p class="problem-drills">Drills: discontinuity logic against a confounded raw gap.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The 30% compares high scorers with low scorers &mdash; score is a confounder for both scholarship and earnings.</li>
+        <li>At 79 versus 81, students are nearly identical in score and everything that moves with it.</li>
+        <li>The only systematic difference across the cutoff is the scholarship itself.</li>
+        <li>So the 4% jump identifies the scholarship's effect; the 30% mostly measures who the students were.</li>
+        <li>Caveats: valid near the cutoff only, and only if no one manipulated scores across 80 &mdash; check for bunching.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Joshua Angrist and J&ouml;rn-Steffen Pischke, <cite>Mostly Harmless Econometrics</cite> &mdash; identification strategies as the heart of the subject.</li>
+  <li>Joshua Angrist and J&ouml;rn-Steffen Pischke, <cite>Mastering 'Metrics</cite> &mdash; the same toolkit at introductory altitude, with the canonical examples.</li>
+  <li>Jeffrey Wooldridge, <cite>Introductory Econometrics: A Modern Approach</cite> &mdash; regression mechanics and omitted variable bias done carefully.</li>
+  <li>Scott Cunningham, <cite>Causal Inference: The Mixtape</cite> &mdash; modern designs with worked data and code.</li>
+</ul>

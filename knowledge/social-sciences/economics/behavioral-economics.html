@@ -7,9 +7,252 @@ title: Behavioral Economics
 description: "Notes on Behavioral Economics in Joe Torreggiani's knowledge base: Where the rational-actor model breaks, and what replaces it."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  The economics so far assumed a chooser who weighs every option's costs and
+  benefits consistently. Behavioral economics documents where real people
+  depart from that chooser &mdash; not randomly, but in the same directions,
+  over and over. That is the one idea that carries the field: the errors are
+  systematic, so they can be studied, predicted, and designed around. The
+  rational model stays on as the measuring stick; the biases are the measured
+  gaps between it and us.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">The rational-actor benchmark</h3>
+    <p class="concept-claim">
+      The standard model's agent has stable preferences, uses all available
+      information, and is unmoved by how options are described; the model
+      earns its keep as a benchmark that makes deviations visible and
+      measurable.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What should never change a rational actor's choice?</dt><dd>how the options are worded</dd></div>
+      <div class="item"><dt>Why keep the rational model after documenting its failures?</dt><dd>deviations are only measurable against it</dd></div>
+      <div class="item"><dt>What makes a deviation economically interesting?</dt><dd>it is systematic, not random noise</dd></div>
+      <div class="item"><dt>Should random errors shift a market's average outcome?</dt><dd>no &mdash; they cancel; biases don't</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Loss aversion</h3>
+    <p class="concept-claim">
+      Losses hurt roughly twice as much as equal gains please; choices are
+      made relative to a reference point, so the same outcome can feel like
+      a loss or a gain depending on where you start counting.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Roughly how does a loss compare to an equal gain in felt intensity?</dt><dd>about twice as strong</dd></div>
+      <div class="item"><dt>What determines whether an outcome registers as a loss?</dt><dd>its position relative to the reference point</dd></div>
+      <div class="item"><dt>Why do people refuse a coin flip for +$150 / -$100?</dt><dd>the possible loss outweighs the larger gain</dd></div>
+      <div class="item"><dt>Why do investors hold losing stocks too long?</dt><dd>selling converts a paper loss into a felt one</dd></div>
+      <div class="item"><dt>Why does "surcharge for cash" sting more than "discount for card"?</dt><dd>a surcharge reads as a loss</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The endowment effect</h3>
+    <p class="concept-claim">
+      Owning a thing raises its value to the owner &mdash; people demand more
+      to give up an object than they would pay to acquire it &mdash; a direct
+      corollary of loss aversion, since selling is framed as a loss.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does the endowment effect predict about selling versus buying prices?</dt><dd>owners ask more than buyers would pay</dd></div>
+      <div class="item"><dt>In the classic experiment, what object did owners overprice?</dt><dd>a coffee mug</dd></div>
+      <div class="item"><dt>Why does mere ownership change valuation?</dt><dd>giving the thing up registers as a loss</dd></div>
+      <div class="item"><dt>What market prediction does the effect break?</dt><dd>that willingness to pay and to accept match</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Framing</h3>
+    <p class="concept-claim">
+      A frame is the description an option arrives in; logically identical
+      descriptions &mdash; "90% survive" versus "10% die" &mdash; produce
+      different choices, which the rational benchmark says cannot happen.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a framing effect?</dt><dd>identical options chosen differently by description</dd></div>
+      <div class="item"><dt>Which frame makes a surgery more acceptable: survival or mortality?</dt><dd>the survival frame</dd></div>
+      <div class="item"><dt>What do gain frames tend to induce toward risk?</dt><dd>caution &mdash; people lock in sure gains</dd></div>
+      <div class="item"><dt>What do loss frames tend to induce toward risk?</dt><dd>gambling to avoid a sure loss</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Present bias</h3>
+    <p class="concept-claim">
+      People discount the near future far more steeply than the far future, so
+      preferences reverse as a date approaches &mdash; tonight's dessert beats
+      the diet that was easy to choose last week.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is present bias?</dt><dd>overweighting now against every later date</dd></div>
+      <div class="item"><dt>What signature distinguishes present bias from ordinary impatience?</dt><dd>choices reverse as the moment nears</dd></div>
+      <div class="item"><dt>Why do gyms profit from unused annual memberships?</dt><dd>buyers overrate what their future selves will do</dd></div>
+      <div class="item"><dt>What is a commitment device?</dt><dd>a choice that binds your future self now</dd></div>
+      <div class="item"><dt>Why does automatic savings enrollment beat identical voluntary plans?</dt><dd>signing up keeps losing to "later"</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Mental accounting</h3>
+    <p class="concept-claim">
+      People sort money into labeled mental budgets &mdash; rent money, fun
+      money, a windfall &mdash; and spend from them differently, though money
+      is interchangeable and only the total should matter.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What property of money does mental accounting violate?</dt><dd>interchangeability &mdash; a dollar is a dollar</dd></div>
+      <div class="item"><dt>Why is a tax refund spent more freely than the same sum in salary?</dt><dd>it sits in a windfall account</dd></div>
+      <div class="item"><dt>What is odd about carrying card debt alongside a vacation fund?</dt><dd>the fund earns less than the debt costs</dd></div>
+      <div class="item"><dt>Why will someone drive across town to save $10 on $30 but not on $3,000?</dt><dd>the saving is judged against the account, not absolutely</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Anchoring and heuristic judgment</h3>
+    <p class="concept-claim">
+      Numeric judgments drag toward whatever number was seen first &mdash; the
+      anchor &mdash; even an irrelevant one; it is one of the shortcut habits
+      of judgment catalogued in the psychology this topic builds on, surfacing
+      here in prices, offers, and forecasts.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is an anchor?</dt><dd>an initial number that drags later estimates toward it</dd></div>
+      <div class="item"><dt>Must an anchor be relevant to work?</dt><dd>no &mdash; arbitrary numbers anchor too</dd></div>
+      <div class="item"><dt>Why do sellers open negotiations high?</dt><dd>the opening number anchors the counteroffers</dd></div>
+      <div class="item"><dt>What does a "was $200, now $89" tag exploit?</dt><dd>the crossed-out price as anchor</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Nudges and choice architecture</h3>
+    <p class="concept-claim">
+      Choice architecture is the layout of options &mdash; defaults, order,
+      wording; a nudge changes that layout to steer predictable biases toward
+      better outcomes while leaving every option open and prices untouched.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What may a nudge not do, by definition?</dt><dd>remove options or change prices</dd></div>
+      <div class="item"><dt>Why are defaults so powerful?</dt><dd>inertia and implied endorsement keep people in them</dd></div>
+      <div class="item"><dt>What is the standard nudge for retirement saving?</dt><dd>enrollment by default, with opt-out</dd></div>
+      <div class="item"><dt>What is the standing objection to nudging?</dt><dd>the architect's judgment replaces the chooser's</dd></div>
+      <div class="item"><dt>Why is "no nudge" impossible?</dt><dd>options must be presented somehow &mdash; some frame always wins</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Limits of the critique</h3>
+    <p class="concept-claim">
+      Biases shrink where stakes are high, feedback is fast, and markets let
+      the unbiased profit from the biased &mdash; so the question is never
+      "are people rational?" but "does this bias survive this setting?"
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What conditions grind biases down?</dt><dd>high stakes, repetition, and quick feedback</dd></div>
+      <div class="item"><dt>How can markets discipline individual bias?</dt><dd>arbitrage lets the unbiased profit from it</dd></div>
+      <div class="item"><dt>Where do biases persist most: daily purchases or once-in-life choices?</dt><dd>once-in-life choices &mdash; no feedback loop</dd></div>
+      <div class="item"><dt>What is the right question about any bias in a market?</dt><dd>whether it survives that market's pressures</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      A disease program: Frame A saves 200 of 600 for sure, or saves all 600
+      with probability 1/3. Frame B: 400 die for sure, or nobody dies with
+      probability 1/3. Reconstruct why majorities flip between frames.
+    </p>
+    <p class="problem-drills">Drills: framing plus the gain/loss asymmetry in risk attitudes.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Check equivalence: "save 200 of 600" and "400 die" are the same outcome; the gambles match too.</li>
+        <li>Frame A states outcomes as gains (lives saved); people lock in the sure gain.</li>
+        <li>Frame B states the same outcomes as losses (deaths); people gamble to avoid the sure loss.</li>
+        <li>So majorities pick the sure thing in A and the gamble in B.</li>
+        <li>A rational actor must choose identically in both &mdash; the flip is the finding.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Someone prefers $100 today over $110 tomorrow, but prefers $110 in 31
+      days over $100 in 30 days. Show these choices are inconsistent and name
+      the bias.
+    </p>
+    <p class="problem-drills">Drills: detecting present bias as a preference reversal.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Both choices compare the same pair: $100 versus $110 one day later.</li>
+        <li>Consistent discounting values a fixed delay the same wherever it sits.</li>
+        <li>Up close, the one-day wait is rejected; 30 days out, it is accepted.</li>
+        <li>Wait 30 days and the second chooser faces the first choice &mdash; and will reverse.</li>
+        <li>That reversal is present bias; a commitment device locks in the distant choice.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Half a class gets mugs; owners' median selling price comes out near $7
+      while buyers' median offer is near $3. Diagnose what standard theory
+      expected and what explains the gap.
+    </p>
+    <p class="problem-drills">Drills: reading the endowment effect out of an experiment.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Mugs were assigned at random, so tastes are the same across groups on average.</li>
+        <li>Standard theory: selling and buying prices should then roughly match, and about half the mugs should trade.</li>
+        <li>Observed: asks near double the offers, and far fewer trades than half.</li>
+        <li>Loss aversion explains it: owners price the mug as a loss, buyers as a forgone gain.</li>
+        <li>The gap is the endowment effect, measured in dollars.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A firm switches retirement saving from opt-in to opt-out and
+      participation jumps from about half to over nine in ten. Explain why,
+      when the rational model says the switch changes nothing.
+    </p>
+    <p class="problem-drills">Drills: defaults as the leading case of choice architecture.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Under either rule the options and prices are identical; only the default differs.</li>
+        <li>A rational actor enrolls if and only if saving beats not saving &mdash; same answer either way.</li>
+        <li>Present bias keeps "I'll sign up later" perpetually later under opt-in.</li>
+        <li>Under opt-out, the same inertia now works for enrollment; the default also reads as advice.</li>
+        <li>The jump measures how much the old participation gap was friction, not preference.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Daniel Kahneman, <cite>Thinking, Fast and Slow</cite> &mdash; the synthesis of the judgment research this field is built on.</li>
+  <li>Richard Thaler, <cite>Misbehaving</cite> &mdash; the field's history told through its anomalies, endowment mugs included.</li>
+  <li>Richard Thaler and Cass Sunstein, <cite>Nudge</cite> &mdash; choice architecture and the case for (and against) steering.</li>
+  <li>Daniel Kahneman and Amos Tversky, "Prospect Theory: An Analysis of Decision under Risk" &mdash; the paper that formalized reference points and loss aversion.</li>
+</ul>

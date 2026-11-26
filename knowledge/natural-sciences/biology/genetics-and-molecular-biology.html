@@ -7,9 +7,267 @@ title: Genetics and Molecular Biology
 description: "Notes on Genetics and Molecular Biology in Joe Torreggiani's knowledge base: Inheritance, DNA, transcription, and expression."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  This topic explains heredity by finding the physical thing that is
+  inherited. The single idea that carries it is that DNA is a text: a long
+  molecule whose sequence of four chemical letters spells out instructions
+  for building proteins, copied letter-for-letter when cells divide and
+  passed from parent to offspring. Mendel worked out the grammar of
+  inheritance a century before anyone could read the text; molecular
+  biology then found the text and showed why his grammar holds. Read this
+  page as that same movement &mdash; from the patterns in offspring down to
+  the molecule that produces them.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Genes and alleles</h3>
+    <p class="concept-claim">
+      A gene is an inherited instruction for one product, usually a
+      protein; an allele is one version of a gene; an organism's genotype
+      is the set of alleles it carries, and its phenotype is the observable
+      result.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a gene?</dt><dd>an inherited instruction for one product</dd></div>
+      <div class="item"><dt>What is an allele?</dt><dd>one version of a gene</dd></div>
+      <div class="item"><dt>Genotype versus phenotype?</dt><dd>the alleles carried versus the trait observed</dd></div>
+      <div class="item"><dt>Can two organisms share a phenotype but not a genotype?</dt><dd>yes &mdash; different alleles can give one look</dd></div>
+      <div class="item"><dt>What usually links a gene to its phenotype?</dt><dd>the protein it codes for</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Mendel: particles, not blending</h3>
+    <p class="concept-claim">
+      Mendel showed inheritance is particulate: each parent passes one of
+      its two alleles per gene, chosen at random (segregation), and a
+      dominant allele masks a recessive one in the phenotype without
+      altering it &mdash; which is why traits skip generations instead of
+      blending away.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>How many alleles of each gene does a parent pass on?</dt><dd>one of its two, at random</dd></div>
+      <div class="item"><dt>What does a dominant allele do to a recessive one?</dt><dd>masks it in the phenotype, unchanged</dd></div>
+      <div class="item"><dt>What is a heterozygote?</dt><dd>a carrier of two different alleles of a gene</dd></div>
+      <div class="item"><dt>Why can two unaffected parents have an affected child?</dt><dd>both carried the recessive allele masked</dd></div>
+      <div class="item"><dt>What observation refutes blending inheritance?</dt><dd>a masked trait reappearing unchanged later</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Chromosomes and meiosis</h3>
+    <p class="concept-claim">
+      Genes ride on chromosomes &mdash; the DNA-carrying bodies in the
+      nucleus, held in pairs; meiosis is the special cell division that
+      puts one chromosome of each pair into each sex cell, which is
+      Mendel's segregation made physical.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a chromosome?</dt><dd>a DNA-carrying body in the nucleus</dd></div>
+      <div class="item"><dt>What does meiosis produce?</dt><dd>sex cells with one chromosome of each pair</dd></div>
+      <div class="item"><dt>What restores the pairs?</dt><dd>fertilization, joining two sex cells</dd></div>
+      <div class="item"><dt>Where is segregation physically enforced?</dt><dd>in meiosis, when pairs are pulled apart</dd></div>
+      <div class="item"><dt>What does crossing over do in meiosis?</dt><dd>swaps segments between paired chromosomes</dd></div>
+      <div class="item"><dt>Why does crossing over matter?</dt><dd>it shuffles allele combinations each generation</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">DNA: a paired text of four letters</h3>
+    <p class="concept-claim">
+      DNA is two strands of four chemical letters &mdash; A, T, G, C &mdash;
+      wound in a double helix, with A always pairing T and G always pairing
+      C, so each strand fully determines the other.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Which letter pairs with A?</dt><dd>T</dd></div>
+      <div class="item"><dt>Which letter pairs with G?</dt><dd>C</dd></div>
+      <div class="item"><dt>What follows from strict pairing?</dt><dd>each strand determines the other completely</dd></div>
+      <div class="item"><dt>What is the complement of ATTGCA?</dt><dd>TAACGT</dd></div>
+      <div class="item"><dt>Where in a cell's DNA do two individuals differ?</dt><dd>in the letter sequence, not the pairing rules</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Replication: copying by unzipping</h3>
+    <p class="concept-claim">
+      To copy DNA, the cell unzips the helix and builds a new partner for
+      each old strand by the pairing rules, so every copy keeps one
+      original strand &mdash; and a proofreading enzyme keeps the error
+      rate near one letter per billion.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What templates each new strand?</dt><dd>one of the old strands, via the pairing rules</dd></div>
+      <div class="item"><dt>What fraction of each daughter helix is old?</dt><dd>one strand &mdash; half</dd></div>
+      <div class="item"><dt>Why does strict pairing make copying possible at all?</dt><dd>each strand carries the full message</dd></div>
+      <div class="item"><dt>What keeps copying errors rare?</dt><dd>the copying enzyme proofreads as it goes</dd></div>
+      <div class="item"><dt>When must a cell replicate its DNA?</dt><dd>before it divides</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Transcription: the working copy</h3>
+    <p class="concept-claim">
+      To use a gene, the cell transcribes it &mdash; copying that one
+      stretch of DNA into a disposable single-stranded molecule called
+      messenger RNA (mRNA), which leaves the nucleus while the DNA master
+      copy stays put.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is transcription?</dt><dd>copying one gene into messenger RNA</dd></div>
+      <div class="item"><dt>Why copy the gene instead of using DNA directly?</dt><dd>the master copy stays protected in the nucleus</dd></div>
+      <div class="item"><dt>How does mRNA differ from DNA, structurally?</dt><dd>single-stranded, with U in place of T</dd></div>
+      <div class="item"><dt>How much of the genome does one mRNA carry?</dt><dd>one gene's worth</dd></div>
+      <div class="item"><dt>What does the mRNA transcript of DNA strand TAC GGA read?</dt><dd>AUG CCU</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Translation and the genetic code</h3>
+    <p class="concept-claim">
+      A ribosome reads mRNA three letters at a time; each triplet, called a
+      codon, names one amino acid, and the ribosome chains the amino acids
+      in codon order to build the protein &mdash; the same code in nearly
+      every organism on Earth.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a codon?</dt><dd>three mRNA letters naming one amino acid</dd></div>
+      <div class="item"><dt>What machine reads the mRNA?</dt><dd>the ribosome</dd></div>
+      <div class="item"><dt>How many amino acids does a 300-letter coding stretch specify?</dt><dd>100</dd></div>
+      <div class="item"><dt>What does near-universality of the code imply?</dt><dd>all life shares one ancestor</dd></div>
+      <div class="item"><dt>What do start and stop codons mark?</dt><dd>where the ribosome begins and ends reading</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Mutation: edits to the text</h3>
+    <p class="concept-claim">
+      A mutation is any change to the DNA sequence &mdash; a swapped,
+      inserted, or deleted letter; most are neutral or harmful, a few are
+      useful, and only mutations in cells that become offspring are
+      inherited.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a mutation?</dt><dd>any change to the DNA sequence</dd></div>
+      <div class="item"><dt>Which mutations can be inherited?</dt><dd>those in cells that become sex cells</dd></div>
+      <div class="item"><dt>Why is deleting one letter usually worse than swapping one?</dt><dd>it shifts every codon after it</dd></div>
+      <div class="item"><dt>Can a mutation change a protein without changing its codon count?</dt><dd>yes &mdash; one swap can change one amino acid</dd></div>
+      <div class="item"><dt>What is a mutation's relation to new alleles?</dt><dd>mutation is the only source of new alleles</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Gene regulation: same text, different readings</h3>
+    <p class="concept-claim">
+      Every cell in a body carries the same DNA; cells differ because
+      regulation decides which genes are transcribed, when, and how much
+      &mdash; a skin cell and a nerve cell are the same text with different
+      passages switched on.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Do a nerve cell and a skin cell carry different genes?</dt><dd>no &mdash; they transcribe different ones</dd></div>
+      <div class="item"><dt>At what step is a gene most often controlled?</dt><dd>whether it gets transcribed</dd></div>
+      <div class="item"><dt>What does a regulatory protein typically bind?</dt><dd>DNA near the gene it controls</dd></div>
+      <div class="item"><dt>Why is regulation cheaper than deletion?</dt><dd>a switched-off gene can be switched back on</dd></div>
+      <div class="item"><dt>What is development, in regulatory terms?</dt><dd>a program of genes switching on and off</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      Two pea plants heterozygous for flower color (Pp, purple dominant)
+      are crossed. Work out the genotype and phenotype ratios of the
+      offspring.
+    </p>
+    <p class="problem-drills">Drills: segregation and dominance, run as a calculation.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Each parent passes P or p, each with probability 1/2.</li>
+        <li>Offspring: PP with 1/4, Pp with 1/2 (two routes), pp with 1/4.</li>
+        <li>Genotype ratio 1 : 2 : 1.</li>
+        <li>PP and Pp show purple; pp shows white.</li>
+        <li>Phenotype ratio 3 purple : 1 white &mdash; the masked allele resurfacing in a quarter.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      One DNA strand reads TAC GGT AAA. Write its complementary strand,
+      its mRNA transcript, and the number of amino acids it specifies.
+    </p>
+    <p class="problem-drills">Drills: pairing rules, transcription, and codon counting in one pass.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Complement by A&ndash;T, G&ndash;C: ATG CCA TTT.</li>
+        <li>mRNA copies the complement of the template with U for T: AUG CCA UUU.</li>
+        <li>Nine letters, read three at a time, give three codons.</li>
+        <li>Three codons specify three amino acids (AUG is also the start signal).</li>
+        <li>Check: mRNA letters pair back onto the original strand &mdash; U against A, G against C. &#10003;</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      In the sequence AUG CCU GAC, delete the fourth letter and read the
+      result. Explain why this single deletion damages the protein more
+      than swapping that letter would.
+    </p>
+    <p class="problem-drills">Drills: the frameshift argument, from the code's three-letter frame.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Original codons: AUG | CCU | GAC &mdash; three amino acids.</li>
+        <li>Delete the first C: AUG CUG AC&hellip; &mdash; the frame shifts after codon one.</li>
+        <li>Every codon downstream of the deletion is now different.</li>
+        <li>A swap instead (say C&rarr;G: AUG GCU GAC) changes at most the one codon it sits in.</li>
+        <li>Conclusion: deletion corrupts the rest of the message; substitution corrupts at most one word.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A trait appears in a child of two unaffected parents, and affects
+      sons and daughters alike across the family tree. Reconstruct the
+      inheritance pattern step by step.
+    </p>
+    <p class="problem-drills">Drills: pedigree reasoning from segregation and dominance.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Affected child, unaffected parents: the trait was present but masked, so it is recessive.</li>
+        <li>Each parent must carry one hidden copy: both are heterozygous carriers.</li>
+        <li>The child drew the recessive allele from both &mdash; probability 1/4 per child.</li>
+        <li>Sons and daughters affected alike: the gene shows no sex linkage.</li>
+        <li>Conclusion: recessive, not sex-linked, with a 1-in-4 recurrence risk for these parents.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Bruce Alberts et al., <cite>Molecular Biology of the Cell</cite> &mdash; the definitive treatment of replication, transcription, translation, and regulation.</li>
+  <li>Anthony Griffiths et al., <cite>Introduction to Genetic Analysis</cite> &mdash; Mendelian reasoning and pedigree analysis as working tools.</li>
+  <li>James Watson, <cite>The Double Helix</cite> &mdash; the discovery of the structure that made the pairing rules make sense.</li>
+  <li>Horace Freeland Judson, <cite>The Eighth Day of Creation</cite> &mdash; the history of how the code and the central dogma were actually worked out.</li>
+</ul>

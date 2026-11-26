@@ -7,9 +7,278 @@ title: Algorithms and Analysis
 description: "Notes on Algorithms and Analysis in Joe Torreggiani's knowledge base: Classic algorithms and asymptotic reasoning about cost."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Analysis of algorithms asks one question: as the input grows, how fast
+  does the cost grow? Raw seconds depend on this year's hardware; growth
+  rates do not, so the growth rate is the durable fact about an algorithm.
+  The single idea that carries the topic is that a handful of design
+  strategies &mdash; halving the problem, dividing and recombining, taking
+  the locally best step, remembering sub-answers &mdash; each stamp a
+  characteristic growth rate on whatever they touch, so you can often read
+  an algorithm's cost straight off its shape.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Big-O notation</h3>
+    <p class="concept-claim">
+      <var>f</var> is <var>O(g)</var> when, for all large enough inputs,
+      <var>f</var> is at most a constant multiple of <var>g</var> &mdash; an
+      upper bound on growth that deliberately ignores constant factors and
+      small inputs, because those are facts about machines, not algorithms.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does <var>O(g)</var> bound?</dt><dd>growth from above, up to a constant factor</dd></div>
+      <div class="item"><dt>Why does Big-O drop constant factors?</dt><dd>they reflect the machine, not the algorithm</dd></div>
+      <div class="item"><dt>Is <var>3n&sup2; + 50n</var> in <var>O(n&sup2;)</var>?</dt><dd>yes &mdash; for large <var>n</var>, 4<var>n</var>&sup2; dominates it</dd></div>
+      <div class="item"><dt>Is an <var>O(n)</var> algorithm always faster than an <var>O(n&sup2;)</var> one?</dt><dd>no &mdash; only beyond some input size</dd></div>
+      <div class="item"><dt>What does &Theta;(g) add to <var>O(g)</var>?</dt><dd>a matching lower bound &mdash; growth exactly like <var>g</var></dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Reading cost from structure</h3>
+    <p class="concept-claim">
+      Cost follows shape: a single pass is <var>O(n)</var>, a loop within a
+      loop over the same data is <var>O(n&sup2;)</var>, repeatedly halving
+      is <var>O(log n)</var>, and halving with a pass at each level is
+      <var>O(n log n)</var>.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What growth does a loop nested inside a loop over <var>n</var> items give?</dt><dd><var>O(n&sup2;)</var></dd></div>
+      <div class="item"><dt>What growth does repeated halving give?</dt><dd><var>O(log n)</var></dd></div>
+      <div class="item"><dt>What shape of algorithm costs <var>O(n log n)</var>?</dt><dd>a full pass at each of log <var>n</var> halving levels</dd></div>
+      <div class="item"><dt>An <var>O(n&sup2;)</var> algorithm takes 1 s on 1,000 items; estimate 10,000.</dt><dd>about 100 s</dd></div>
+      <div class="item"><dt>Which case &mdash; best, worst, or average &mdash; does analysis quote by default?</dt><dd>the worst case</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Binary search</h3>
+    <p class="concept-claim">
+      On sorted data, comparing against the middle discards half the
+      candidates per step, finding any item in <var>O(log n)</var> &mdash;
+      the standing proof that paying once to organise data can repay itself
+      on every later query.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What precondition does binary search demand?</dt><dd>the data is sorted</dd></div>
+      <div class="item"><dt>What does each comparison in binary search discard?</dt><dd>half the remaining candidates</dd></div>
+      <div class="item"><dt>At most how many probes into a sorted array of 1,000,000?</dt><dd>about 20</dd></div>
+      <div class="item"><dt>What does linear search cost on the same array?</dt><dd>up to 1,000,000 probes</dd></div>
+      <div class="item"><dt>When is sorting first not worth it for searching?</dt><dd>when you will search only once or twice</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Sorting, slow and fast</h3>
+    <p class="concept-claim">
+      Insertion sort grows items into a sorted prefix at <var>O(n&sup2;)</var>
+      worst case; merge sort splits, sorts halves, and merges at
+      <var>O(n log n)</var> always; quicksort partitions around a pivot at
+      <var>O(n log n)</var> on average &mdash; and no sort that works by
+      comparing items can beat <var>O(n log n)</var> in the worst case.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is insertion sort's worst-case growth?</dt><dd><var>O(n&sup2;)</var></dd></div>
+      <div class="item"><dt>When is insertion sort nonetheless excellent?</dt><dd>on small or nearly sorted inputs</dd></div>
+      <div class="item"><dt>What is merge sort's growth on every input?</dt><dd><var>O(n log n)</var></dd></div>
+      <div class="item"><dt>What triggers quicksort's <var>O(n&sup2;)</var> worst case?</dt><dd>pivots that split lopsidedly every time</dd></div>
+      <div class="item"><dt>What is the comparison-sort lower bound?</dt><dd>no comparison sort beats <var>O(n log n)</var> worst case</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Divide and conquer, and recurrences</h3>
+    <p class="concept-claim">
+      Divide and conquer splits a problem into smaller copies of itself,
+      solves them recursively, and recombines; its cost is written as a
+      <em>recurrence</em> &mdash; an equation giving the cost at size
+      <var>n</var> in terms of the cost at smaller sizes &mdash; and solving
+      the recurrence is solving the analysis.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What three steps define divide and conquer?</dt><dd>split, solve the parts recursively, recombine</dd></div>
+      <div class="item"><dt>What does a recurrence express?</dt><dd>cost at size <var>n</var> in terms of smaller sizes</dd></div>
+      <div class="item"><dt>What recurrence describes merge sort?</dt><dd><var>T(n) = 2T(n/2) + O(n)</var></dd></div>
+      <div class="item"><dt>What does <var>T(n) = T(n/2) + O(1)</var> solve to?</dt><dd><var>O(log n)</var> &mdash; binary search's cost</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Greedy algorithms</h3>
+    <p class="concept-claim">
+      A greedy algorithm takes the locally best step and never reconsiders;
+      it is fast everywhere but correct only on problems where local best
+      provably leads to global best &mdash; so a greedy answer without that
+      proof is just a guess.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a greedy algorithm never do?</dt><dd>revisit a choice already made</dd></div>
+      <div class="item"><dt>What must be proved before trusting a greedy answer?</dt><dd>that local best leads to global best here</dd></div>
+      <div class="item"><dt>Does greedy coin-change work for coins 1, 5, 10, 25?</dt><dd>yes &mdash; that system is provably greedy-safe</dd></div>
+      <div class="item"><dt>Does greedy change-making work for coins 1, 3, 4 on amount 6?</dt><dd>no &mdash; greedy gives 4+1+1, optimal is 3+3</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Dynamic programming</h3>
+    <p class="concept-claim">
+      When a recursion meets the same subproblem over and over, dynamic
+      programming stores each sub-answer the first time and reuses it ever
+      after &mdash; trading memory for time, often collapsing exponential
+      work to polynomial.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What symptom calls for dynamic programming?</dt><dd>the same subproblems recomputed many times</dd></div>
+      <div class="item"><dt>What does dynamic programming trade for speed?</dt><dd>memory to store sub-answers</dd></div>
+      <div class="item"><dt>What is naive recursive Fibonacci's growth?</dt><dd>exponential in <var>n</var></dd></div>
+      <div class="item"><dt>What is Fibonacci's growth with stored sub-answers?</dt><dd>linear in <var>n</var></dd></div>
+      <div class="item"><dt>What must subproblems have for stored answers to be reusable?</dt><dd>answers independent of how they were reached</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Graph traversal</h3>
+    <p class="concept-claim">
+      Breadth-first search explores a graph outward in rings using a queue,
+      finding fewest-edge paths; depth-first search follows one path to its
+      end using a stack before backing up, revealing structure like cycles
+      and ordering &mdash; both visiting every vertex and edge once, in
+      <var>O(V + E)</var>.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What structure drives breadth-first search?</dt><dd>a queue</dd></div>
+      <div class="item"><dt>What structure drives depth-first search?</dt><dd>a stack</dd></div>
+      <div class="item"><dt>Which traversal finds the fewest-edge path?</dt><dd>breadth-first search</dd></div>
+      <div class="item"><dt>What is the cost of either traversal?</dt><dd><var>O(V + E)</var></dd></div>
+      <div class="item"><dt>Why must visited vertices be marked?</dt><dd>otherwise cycles trap the traversal forever</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Shortest paths by greedy: Dijkstra</h3>
+    <p class="concept-claim">
+      With non-negative edge weights, Dijkstra's algorithm repeatedly
+      finalises the unvisited vertex with the smallest known distance
+      &mdash; a greedy choice that is safe precisely because no later path
+      through heavier edges could undercut it.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Which vertex does Dijkstra finalise next?</dt><dd>the unvisited one with smallest known distance</dd></div>
+      <div class="item"><dt>What edge condition makes Dijkstra's greedy choice safe?</dt><dd>no negative weights</dd></div>
+      <div class="item"><dt>Why does a negative edge break Dijkstra?</dt><dd>a finalised distance could later be undercut</dd></div>
+      <div class="item"><dt>What structure serves the smallest-distance vertex efficiently?</dt><dd>a priority queue</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">Show from the definition that <var>5n&sup2; + 3n + 20</var> is <var>O(n&sup2;)</var>.</p>
+    <p class="problem-drills">Drills: Big-O as a claim you exhibit constants for, not a vibe.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Need a constant <var>c</var> and threshold <var>n&#8320;</var> with <var>5n&sup2; + 3n + 20 &le; cn&sup2;</var> for all <var>n &ge; n&#8320;</var>.</li>
+        <li>For <var>n &ge; 1</var>: <var>3n &le; 3n&sup2;</var> and <var>20 &le; 20n&sup2;</var>.</li>
+        <li>So <var>5n&sup2; + 3n + 20 &le; 28n&sup2;</var> for all <var>n &ge; 1</var>.</li>
+        <li>Take <var>c</var> = 28, <var>n&#8320;</var> = 1. Done &mdash; the bound holds, so the claim does.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Binary-search for 23 in the sorted array 4, 9, 15, 23, 31, 42, 58, 70, counting probes.</p>
+    <p class="problem-drills">Drills: the halving loop, probe by probe.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Candidates are positions 1&ndash;8. Probe the middle, position 4: value 23.</li>
+        <li>Found in one probe &mdash; lucky. Repeat for 42 to see the general shape.</li>
+        <li>For 42: probe position 4 (23) &mdash; too small, keep 5&ndash;8. Probe position 6 (42) &mdash; found.</li>
+        <li>Worst case for 8 items: 3 probes before one candidate remains, plus the final check &mdash; matching log&#8322; 8 = 3.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Unroll <var>T(n) = 2T(n/2) + n</var>, <var>T(1) = 0</var>, and read off merge sort's growth.</p>
+    <p class="problem-drills">Drills: solving a recurrence by expanding it into levels.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Level 0 does <var>n</var> work and leaves two problems of size <var>n</var>/2.</li>
+        <li>Level 1 does 2 &times; <var>n</var>/2 = <var>n</var> work; level 2 does 4 &times; <var>n</var>/4 = <var>n</var>.</li>
+        <li>Every level does exactly <var>n</var> work.</li>
+        <li>Halving from <var>n</var> to 1 takes log&#8322; <var>n</var> levels.</li>
+        <li>Total: <var>n</var> work &times; log&#8322; <var>n</var> levels = <var>O(n log n)</var>.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Count the calls in naive recursive Fibonacci of 6, then redo it storing sub-answers.</p>
+    <p class="problem-drills">Drills: seeing the repeated subproblems that dynamic programming eliminates.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>fib(6) calls fib(5) and fib(4); fib(5) calls fib(4) and fib(3) &mdash; fib(4) is already being computed twice.</li>
+        <li>Full count: fib(6) spawns 25 calls; fib(2) alone is computed 5 times.</li>
+        <li>With a table: compute fib(2) through fib(6) once each, reading stored values &mdash; 5 computations.</li>
+        <li>25 calls versus 5, and the gap widens exponentially: naive fib(50) makes billions of calls, the table makes 49.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Run Dijkstra from A on: A&rarr;B weight 1, A&rarr;C weight 4,
+      B&rarr;C weight 2, B&rarr;D weight 6, C&rarr;D weight 3.
+    </p>
+    <p class="problem-drills">Drills: the finalise-smallest loop, and why the greedy choice is safe.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Start: A = 0; B, C, D unknown. Finalise A; relax its edges: B = 1, C = 4.</li>
+        <li>Smallest unfinalised is B (1). Finalise; relax: C = min(4, 1+2) = 3, D = 1+6 = 7.</li>
+        <li>Smallest is C (3). Finalise; relax: D = min(7, 3+3) = 6.</li>
+        <li>Finalise D (6). Distances: A 0, B 1, C 3, D 6.</li>
+        <li>Note C's first estimate (4) was undercut <em>before</em> finalising &mdash; after finalising, non-negative weights guarantee no undercut can come.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Merge the sorted lists (2, 7, 9) and (3, 5, 11), counting comparisons.</p>
+    <p class="problem-drills">Drills: the merge step that gives merge sort its linear per-level work.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Compare fronts 2 vs 3: take 2. Compare 7 vs 3: take 3.</li>
+        <li>Compare 7 vs 5: take 5. Compare 7 vs 11: take 7.</li>
+        <li>Compare 9 vs 11: take 9. One list empty &mdash; append 11 free.</li>
+        <li>Result: 2, 3, 5, 7, 9, 11 in 5 comparisons &mdash; at most <var>n</var> - 1 for <var>n</var> total items, hence linear.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Thomas Cormen, Charles Leiserson, Ronald Rivest, and Clifford Stein, <cite>Introduction to Algorithms</cite> &mdash; the standard treatment of every algorithm and bound here.</li>
+  <li>Jon Kleinberg and &Eacute;va Tardos, <cite>Algorithm Design</cite> &mdash; the design strategies as the organising idea, with the correctness proofs greedy demands.</li>
+  <li>Steven Skiena, <cite>The Algorithm Design Manual</cite> &mdash; which strategy fits which problem, from war stories.</li>
+</ul>

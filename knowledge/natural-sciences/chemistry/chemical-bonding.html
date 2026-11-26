@@ -7,9 +7,259 @@ title: Chemical Bonding
 description: "Notes on Chemical Bonding in Joe Torreggiani's knowledge base: Ionic, covalent, and metallic bonding; molecular geometry."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  A chemical bond is not glue; it is bookkeeping about energy. Atoms stick
+  together whenever the arrangement with shared or transferred electrons has
+  lower energy than the atoms apart, and every kind of bond is just a
+  different answer to one question: where do the valence electrons end up?
+  Handed over entirely, shared between two atoms, or pooled among many &mdash;
+  that single choice fixes whether a substance is a brittle crystal, a
+  discrete molecule, or a bendable conductor, and the shapes the shared
+  electrons force on molecules fix nearly everything else.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Why bonds form at all</h3>
+    <p class="concept-claim">
+      A bond forms when the bonded arrangement has lower energy than the
+      separated atoms; the difference is the bond energy, and breaking any
+      bond always costs energy.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>When do two atoms bond?</dt><dd>when bonding lowers their total energy</dd></div>
+      <div class="item"><dt>Does breaking a bond release or cost energy?</dt><dd>always costs energy</dd></div>
+      <div class="item"><dt>What does a larger bond energy mean?</dt><dd>a stronger, harder-to-break bond</dd></div>
+      <div class="item"><dt>Why don't two helium atoms bond?</dt><dd>pairing their full shells lowers no energy</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The octet heuristic</h3>
+    <p class="concept-claim">
+      Main-group atoms tend toward eight valence electrons &mdash; the full
+      shell of the nearest noble gas &mdash; by losing, gaining, or sharing;
+      it is a useful rule of thumb, not a law, and hydrogen's target is two.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What electron count does the octet heuristic aim for?</dt><dd>eight in the valence shell</dd></div>
+      <div class="item"><dt>What is hydrogen's full-shell target?</dt><dd>two electrons</dd></div>
+      <div class="item"><dt>How does chlorine reach an octet in Cl&#8322;?</dt><dd>by sharing one electron pair</dd></div>
+      <div class="item"><dt>Is the octet rule exceptionless?</dt><dd>no &mdash; it is a heuristic with known exceptions</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Ionic bonding</h3>
+    <p class="concept-claim">
+      When a metal meets a nonmetal, electrons transfer outright; the
+      resulting cations and anions attract in every direction, stacking into
+      a crystal lattice rather than discrete molecules.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What holds an ionic solid together?</dt><dd>attraction between oppositely charged ions</dd></div>
+      <div class="item"><dt>Why is "a molecule of NaCl" a misnomer for table salt?</dt><dd>the solid is a lattice, not paired molecules</dd></div>
+      <div class="item"><dt>Why are ionic solids brittle?</dt><dd>shifting a layer brings like charges together</dd></div>
+      <div class="item"><dt>Why does molten salt conduct when solid salt does not?</dt><dd>melting frees the ions to move</dd></div>
+      <div class="item"><dt>Why are ionic melting points high?</dt><dd>every ion is bound to all its neighbors</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Covalent bonding and Lewis structures</h3>
+    <p class="concept-claim">
+      Two nonmetals share electron pairs instead of transferring them; a
+      Lewis structure is the accounting diagram &mdash; dots for unshared
+      pairs, lines for shared ones &mdash; and two or three shared pairs make
+      double and triple bonds.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a line between atoms in a Lewis structure mean?</dt><dd>one shared electron pair</dd></div>
+      <div class="item"><dt>What is a lone pair?</dt><dd>a valence pair not shared in any bond</dd></div>
+      <div class="item"><dt>How many electron pairs does a triple bond share?</dt><dd>three</dd></div>
+      <div class="item"><dt>Which is shorter: a C&ndash;C single bond or a C=C double bond?</dt><dd>the double bond</dd></div>
+      <div class="item"><dt>Why is N&#8322; so unreactive?</dt><dd>its triple bond is very costly to break</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Bond polarity</h3>
+    <p class="concept-claim">
+      Sharing is rarely equal: the more electronegative atom pulls the shared
+      pair toward itself, making a polar bond with partial charges, and the
+      ionic&ndash;covalent divide is really a continuum of this unequal pull.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What makes a covalent bond polar?</dt><dd>an electronegativity difference between its atoms</dd></div>
+      <div class="item"><dt>Which end of the H&ndash;Cl bond is partially negative?</dt><dd>the chlorine end</dd></div>
+      <div class="item"><dt>What lies between pure covalent and fully ionic?</dt><dd>a continuum of increasingly polar bonds</dd></div>
+      <div class="item"><dt>Why is the C&ndash;H bond treated as nonpolar?</dt><dd>the electronegativity difference is tiny</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Molecular shape (VSEPR)</h3>
+    <p class="concept-claim">
+      Electron pairs around an atom repel and spread as far apart as they can;
+      counting the pairs &mdash; bonding and lone alike &mdash; predicts the
+      geometry, and lone pairs squeeze bond angles tighter.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What single principle predicts molecular shape?</dt><dd>electron pairs spread as far apart as possible</dd></div>
+      <div class="item"><dt>What shape do four bonding pairs give methane?</dt><dd>a tetrahedron</dd></div>
+      <div class="item"><dt>Why is water bent rather than linear?</dt><dd>two lone pairs push the two bonds together</dd></div>
+      <div class="item"><dt>What geometry do two electron pairs give CO&#8322;?</dt><dd>linear</dd></div>
+      <div class="item"><dt>Why is ammonia's bond angle smaller than methane's?</dt><dd>its lone pair repels more than a bonding pair</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Molecular polarity</h3>
+    <p class="concept-claim">
+      A molecule is polar only if its bond polarities fail to cancel; shape
+      decides, which is why bent water is strongly polar while linear CO&#8322;,
+      with two polar bonds, is not.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Can a molecule with polar bonds be nonpolar overall?</dt><dd>yes, if the pulls cancel by symmetry</dd></div>
+      <div class="item"><dt>Why is CO&#8322; nonpolar?</dt><dd>its two opposite pulls cancel along the line</dd></div>
+      <div class="item"><dt>Why is water polar?</dt><dd>its bent shape leaves a net pull toward oxygen</dd></div>
+      <div class="item"><dt>What rule of thumb links polarity to solubility?</dt><dd>like dissolves like</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Metallic bonding</h3>
+    <p class="concept-claim">
+      Metal atoms pool their valence electrons into a shared, mobile "sea"
+      around a lattice of cations; the mobility explains conduction, and the
+      nondirectional bonding explains why metals bend instead of shattering.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What holds a metal together?</dt><dd>cations in a shared sea of mobile electrons</dd></div>
+      <div class="item"><dt>Why do metals conduct electricity?</dt><dd>the pooled electrons move freely</dd></div>
+      <div class="item"><dt>Why can metals be hammered into sheets?</dt><dd>layers slide without breaking directed bonds</dd></div>
+      <div class="item"><dt>Why are metals shiny?</dt><dd>mobile electrons re-emit light that hits them</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Forces between molecules</h3>
+    <p class="concept-claim">
+      Separate molecules also attract, far more weakly than bonds: all
+      molecules feel fleeting dispersion attractions that grow with size,
+      polar molecules add dipole attractions, and an H bonded to N, O, or F
+      forms the strongest of these &mdash; the hydrogen bond.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What do boiling points measure, force-wise?</dt><dd>the strength of attractions between molecules</dd></div>
+      <div class="item"><dt>Which attraction do all molecules, even nonpolar ones, feel?</dt><dd>dispersion</dd></div>
+      <div class="item"><dt>What three partners give hydrogen bonding?</dt><dd>H bonded to N, O, or F</dd></div>
+      <div class="item"><dt>Why is water's boiling point so anomalously high?</dt><dd>extensive hydrogen bonding</dd></div>
+      <div class="item"><dt>Why does candle wax melt low despite big molecules?</dt><dd>only weak dispersion holds the molecules together</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">Draw the Lewis structure of carbon dioxide, CO&#8322;.</p>
+    <p class="problem-drills">Drills: electron counting to a valid Lewis structure.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Count valence electrons: C has 4, each O has 6, total 16.</li>
+        <li>Place C central, draw single bonds C&ndash;O twice: 4 electrons used, 12 left as lone pairs.</li>
+        <li>Check octets: each O is satisfied but C has only 4 electrons.</li>
+        <li>Convert one lone pair from each O into a bond: O=C=O.</li>
+        <li>Recount: C has 8, each O has 8, and 16 electrons total. &#10003;</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Predict the shape and approximate bond angle of ammonia, NH&#8323;.</p>
+    <p class="problem-drills">Drills: counting all pairs, then letting lone pairs distort the shape.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Nitrogen has 5 valence electrons; three go to N&ndash;H bonds, leaving one lone pair.</li>
+        <li>Four pairs total spread toward the corners of a tetrahedron (109.5&deg;).</li>
+        <li>One corner is a lone pair, so the visible shape is a three-legged pyramid.</li>
+        <li>The lone pair repels harder than bonds, squeezing the H&ndash;N&ndash;H angle to about 107&deg;.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Classify the bonding in KF, in Br&#8322;, and in HBr, using positions on
+      the periodic table.
+    </p>
+    <p class="problem-drills">Drills: reading bond type off electronegativity difference.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>KF: metal with nonmetal, huge electronegativity gap &mdash; electron transfer, ionic.</li>
+        <li>Br&#8322;: identical atoms, zero gap &mdash; equal sharing, nonpolar covalent.</li>
+        <li>HBr: two nonmetals with a modest gap &mdash; unequal sharing, polar covalent.</li>
+        <li>Order on the continuum: Br&#8322; &lt; HBr &lt; KF in electron inequality.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Methane (CH&#8324;) and water (H&#8322;O) have nearly the same molecular
+      mass, yet methane boils at &minus;162&nbsp;&deg;C and water at
+      100&nbsp;&deg;C. Explain the gap.
+    </p>
+    <p class="problem-drills">Drills: tracing a bulk property to forces between molecules.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Boiling requires pulling molecules apart, so compare intermolecular attractions, not bonds.</li>
+        <li>Methane is nonpolar: C&ndash;H gaps are tiny and the tetrahedron cancels them. Only dispersion remains.</li>
+        <li>Water is bent and strongly polar, and each H on O can hydrogen-bond.</li>
+        <li>Hydrogen bonds dwarf dispersion at this size, so water needs ~260&nbsp;&deg;C more to boil.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Predict which conducts electricity: solid copper, solid NaCl, molten
+      NaCl, and solid sugar (a molecular solid). Justify each from its bonding.
+    </p>
+    <p class="problem-drills">Drills: conduction as a question about mobile charge.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Conduction needs charges free to move.</li>
+        <li>Copper: metallic bonding, mobile electron sea &mdash; conducts.</li>
+        <li>Solid NaCl: ions present but locked in the lattice &mdash; does not conduct.</li>
+        <li>Molten NaCl: the same ions, now mobile &mdash; conducts.</li>
+        <li>Sugar: neutral molecules, no free charges in any state &mdash; does not conduct.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Linus Pauling, <cite>The Nature of the Chemical Bond</cite> &mdash; the book that made bonding a quantitative subject.</li>
+  <li>Peter Atkins and Loretta Jones, <cite>Chemical Principles: The Quest for Insight</cite> &mdash; Lewis structures, VSEPR, and intermolecular forces in one arc.</li>
+  <li>Ronald Gillespie and Istv&aacute;n Hargittai, <cite>The VSEPR Model of Molecular Geometry</cite> &mdash; the shape-prediction model from its originator.</li>
+</ul>

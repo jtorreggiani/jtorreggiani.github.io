@@ -7,9 +7,254 @@ title: Physiology and Organ Systems
 description: "Notes on Physiology and Organ Systems in Joe Torreggiani's knowledge base: Homeostasis and integrated organ function."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Physiology asks how a body of trillions of cells works as one organism.
+  The single idea that carries it is homeostasis run by negative feedback:
+  every cell needs roughly the same narrow conditions its ancestors had in
+  the sea &mdash; steady temperature, water, fuel, oxygen, acidity &mdash;
+  and each organ system is a piece of machinery for holding one or more of
+  those variables near a set value, sensing the drift and pushing back
+  against it. Read every system on this page by asking the same two
+  questions: which variable does it regulate, and where are its sensor and
+  its corrector?
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Negative feedback: the body's control loop</h3>
+    <p class="concept-claim">
+      A homeostatic loop has three parts in a fixed order: (1) a sensor
+      measures the variable, (2) a control center compares it to the set
+      point &mdash; the target value &mdash; and (3) an effector acts to
+      push the variable back; the response opposes the disturbance, which
+      is what "negative" means.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a set point?</dt><dd>the target value a loop defends</dd></div>
+      <div class="item"><dt>What is part 3 of the loop, the effector?</dt><dd>whatever acts to correct the variable</dd></div>
+      <div class="item"><dt>What makes feedback "negative"?</dt><dd>the response opposes the disturbance</dd></div>
+      <div class="item"><dt>In shivering, what is the effector?</dt><dd>the muscles, generating heat</dd></div>
+      <div class="item"><dt>What is a fever, in loop terms?</dt><dd>the temperature set point raised on purpose</dd></div>
+      <div class="item"><dt>Why does a regulated variable still oscillate slightly?</dt><dd>correction only starts after drift is sensed</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Tissues, organs, systems</h3>
+    <p class="concept-claim">
+      Cells of one specialized type working together form a tissue; organs
+      are devices built from several tissues; an organ system is the set
+      of organs cooperating on one regulatory job &mdash; so the body is
+      organized as machinery, level by level.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a tissue?</dt><dd>cells of one specialized type working together</dd></div>
+      <div class="item"><dt>What is an organ?</dt><dd>a device built from several tissues</dd></div>
+      <div class="item"><dt>What groups organs into a system?</dt><dd>cooperation on one regulatory job</dd></div>
+      <div class="item"><dt>Is blood a tissue?</dt><dd>yes &mdash; a liquid one</dd></div>
+      <div class="item"><dt>How do you identify a system's job?</dt><dd>ask which variable it regulates</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Circulation: the internal delivery network</h3>
+    <p class="concept-claim">
+      No cell in a large body touches the outside, so the heart pumps
+      blood through vessels to carry oxygen, fuel, wastes, and signals
+      between every cell and the organs that exchange with the world;
+      blood pressure is the driving force, itself a regulated variable.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why does a large body need circulation at all?</dt><dd>diffusion is far too slow beyond millimeters</dd></div>
+      <div class="item"><dt>What does blood pressure drive?</dt><dd>blood flow through the vessels</dd></div>
+      <div class="item"><dt>What carries almost all the blood's oxygen?</dt><dd>red blood cells</dd></div>
+      <div class="item"><dt>Where does blood exchange with cells, exactly?</dt><dd>across the thin walls of capillaries</dd></div>
+      <div class="item"><dt>What is cardiac output?</dt><dd>blood pumped per minute: rate &times; volume per beat</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Gas exchange rides on diffusion gradients</h3>
+    <p class="concept-claim">
+      The lungs load oxygen and unload carbon dioxide by diffusion alone;
+      all the machinery of breathing exists just to maintain the
+      gradients, refreshing air on one side of a vast thin surface and
+      blood on the other.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What force moves oxygen from air to blood?</dt><dd>diffusion down its concentration gradient</dd></div>
+      <div class="item"><dt>What does breathing actually accomplish?</dt><dd>refreshing air to maintain the gradients</dd></div>
+      <div class="item"><dt>Why is the lung surface huge and thin?</dt><dd>diffusion scales with area and shortness of path</dd></div>
+      <div class="item"><dt>Which signal mainly drives the urge to breathe?</dt><dd>rising carbon dioxide, not low oxygen</dd></div>
+      <div class="item"><dt>Why does exercise raise breathing rate?</dt><dd>burning more fuel makes CO&#8322; faster</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Digestion: disassembly before absorption</h3>
+    <p class="concept-claim">
+      Food's polymers are too large to cross any membrane, so the gut
+      breaks them to monomers with enzymes and absorbs the pieces across
+      its folded wall into the blood; what the body builds from them is
+      its own.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why must food be digested before absorption?</dt><dd>polymers cannot cross membranes; monomers can</dd></div>
+      <div class="item"><dt>What does the gut use to break polymers?</dt><dd>enzymes</dd></div>
+      <div class="item"><dt>Why is the gut wall so heavily folded?</dt><dd>more surface area for absorption</dd></div>
+      <div class="item"><dt>Where do absorbed monomers go first?</dt><dd>into the blood, toward the liver</dd></div>
+      <div class="item"><dt>Does eaten protein become body protein directly?</dt><dd>no &mdash; it is rebuilt from its amino acids</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Kidneys: regulation by filtration and reclaim</h3>
+    <p class="concept-claim">
+      The kidney filters nearly everything small out of the blood, then
+      reabsorbs exactly what the body should keep &mdash; water, salts,
+      sugar &mdash; and lets the rest leave as urine; regulating by
+      selective reclaim is what lets one organ balance water, salt, and
+      waste at once.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the kidney's two-step strategy?</dt><dd>filter almost everything, reabsorb the keepers</dd></div>
+      <div class="item"><dt>What is urine, by this account?</dt><dd>the filtered remainder not reclaimed</dd></div>
+      <div class="item"><dt>How does the body respond to dehydration?</dt><dd>reabsorbing more water, concentrating urine</dd></div>
+      <div class="item"><dt>Why does sugar in urine signal disease?</dt><dd>sugar is normally reabsorbed completely</dd></div>
+      <div class="item"><dt>Why filter first instead of excreting wastes selectively?</dt><dd>one reclaim list handles unknown wastes too</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Nerves: fast, addressed signaling</h3>
+    <p class="concept-claim">
+      A neuron is a cell shaped for signaling: it fires an action
+      potential &mdash; a brief electrical pulse that travels its length
+      undiminished &mdash; and passes the message to specific target cells
+      at junctions called synapses, giving the body a fast, point-to-point
+      channel.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is an action potential?</dt><dd>a brief electrical pulse traveling a neuron</dd></div>
+      <div class="item"><dt>What is a synapse?</dt><dd>the junction where a neuron signals its target</dd></div>
+      <div class="item"><dt>How is signal strength encoded, if pulses are all-or-nothing?</dt><dd>in the rate of firing</dd></div>
+      <div class="item"><dt>What crosses most synapses?</dt><dd>a chemical messenger, not the pulse itself</dd></div>
+      <div class="item"><dt>What kind of addressing do nerves give?</dt><dd>point-to-point, by anatomical wiring</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Hormones: slow, broadcast signaling</h3>
+    <p class="concept-claim">
+      A hormone is a chemical signal released into the blood, reaching
+      every cell but acting only on those with its receptor &mdash; a
+      slower broadcast channel suited to sustained adjustments, with
+      insulin's control of blood sugar the standard example.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>How does a hormone travel?</dt><dd>through the blood, to everywhere</dd></div>
+      <div class="item"><dt>What limits which cells respond to a broadcast hormone?</dt><dd>only cells with its receptor respond</dd></div>
+      <div class="item"><dt>When is hormonal signaling the right channel?</dt><dd>for slow, sustained, body-wide adjustment</dd></div>
+      <div class="item"><dt>What does insulin signal?</dt><dd>blood sugar is high &mdash; store it</dd></div>
+      <div class="item"><dt>Which is faster, nerve or hormone?</dt><dd>nerve, by orders of magnitude</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      You step into cold wind. Trace the temperature loop: name the
+      disturbance, sensor, set point comparison, both effectors, and what
+      ends the response.
+    </p>
+    <p class="problem-drills">Drills: walking one full negative feedback loop in order.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Disturbance: heat loss to the wind drops skin and blood temperature.</li>
+        <li>Sensors: temperature-sensitive nerve endings in skin and brain report the drop.</li>
+        <li>The brain's control center compares the reading to the ~37&deg;C set point and finds a deficit.</li>
+        <li>Effector 1: skin blood vessels narrow, cutting heat delivery to the surface.</li>
+        <li>Effector 2: muscles shiver, generating heat.</li>
+        <li>Temperature returns toward the set point; the sensed error shrinks, and the responses wind down &mdash; the loop closing is what "negative" buys.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A patient has chronically high blood sugar and sugar in the urine.
+      Diagnose the possibilities as failures in the insulin loop.
+    </p>
+    <p class="problem-drills">Drills: reading disease as a broken feedback component.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The loop: high sugar &rarr; insulin released &rarr; cells store sugar &rarr; sugar falls.</li>
+        <li>Chronically high sugar means the correction is not happening.</li>
+        <li>Failure mode A: the signal is missing &mdash; insulin is not produced (type 1 diabetes).</li>
+        <li>Failure mode B: the signal is ignored &mdash; cells' insulin receptors respond poorly (type 2).</li>
+        <li>Distinguish them by measuring insulin: absent in A, present or high in B.</li>
+        <li>The urine finding follows: sugar exceeds what the kidney can reabsorb, so the excess escapes &mdash; the reclaim list overwhelmed, not broken.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A heart beats 70 times per minute, moving 70 mL per beat. Find the
+      cardiac output, then the factor needed to reach 20 L/min in hard
+      exercise.
+    </p>
+    <p class="problem-drills">Drills: cardiac output arithmetic and where the reserve comes from.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Output = rate &times; volume per beat = 70 &times; 70 mL = 4900 mL/min &asymp; 4.9 L/min.</li>
+        <li>Required factor: 20 / 4.9 &asymp; 4.1.</li>
+        <li>Rate can roughly double (to ~140-180); volume per beat rises maybe 1.5&times;.</li>
+        <li>2 &times; 1.5 = 3&times; comes easily; the last stretch needs near-maximal rate.</li>
+        <li>Check the units: beats/min &times; mL/beat = mL/min. &#10003;</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Why does holding your breath become unbearable in under two minutes,
+      while the same body survives hours of low food intake untroubled?
+      Argue from regulation.
+    </p>
+    <p class="problem-drills">Drills: comparing variables by buffer size and loop urgency.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The body stores fuel in bulk &mdash; sugar reserves and fat &mdash; so blood fuel has a deep buffer.</li>
+        <li>Oxygen has almost no store: a minute or two of demand, carried mostly on red blood cells in transit.</li>
+        <li>Meanwhile CO&#8322; accumulates within seconds of not breathing.</li>
+        <li>The breathing loop's sensor fires on rising CO&#8322;, so the alarm is early and overwhelming by design.</li>
+        <li>Conclusion: urgency tracks buffer depth &mdash; the thinner the reserve, the fiercer the loop defending it.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Arthur Guyton and John Hall, <cite>Textbook of Medical Physiology</cite> &mdash; the standard reference, organized around regulation throughout.</li>
+  <li>Lauralee Sherwood, <cite>Human Physiology: From Cells to Systems</cite> &mdash; homeostasis-first teaching text this page's framing follows.</li>
+  <li>Knut Schmidt-Nielsen, <cite>Animal Physiology: Adaptation and Environment</cite> &mdash; the comparative view: the same loops solved differently across species.</li>
+</ul>

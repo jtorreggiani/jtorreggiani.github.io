@@ -7,9 +7,238 @@ title: What AI Is
 description: "Notes on What AI Is in Joe Torreggiani's knowledge base: The framing questions, and why they are partly philosophical."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Artificial intelligence is the project of building systems that do things
+  we would call intelligent if a person did them. The one idea that carries
+  this topic is that "intelligent" is not a technical term: every definition
+  of the field smuggles in a philosophical stance about what intelligence is
+  &mdash; behaviour, mechanism, or inner experience &mdash; and the classic
+  debates below are really arguments about which stance to take. Getting the
+  framing straight first keeps every later topic honest about what has and
+  has not been achieved.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Behaviour versus mechanism</h3>
+    <p class="concept-claim">
+      A definition of AI must choose its target: acting the way intelligent
+      beings act, or working the way intelligent minds work &mdash; and the
+      field has pursued both, with different success criteria for each.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a behavioural definition of AI judge?</dt><dd>outputs, not inner workings</dd></div>
+      <div class="item"><dt>What does a mechanism definition of AI judge?</dt><dd>whether the process resembles thought</dd></div>
+      <div class="item"><dt>Which stance does a chess engine satisfy?</dt><dd>behavioural only</dd></div>
+      <div class="item"><dt>Why can the two stances disagree about one system?</dt><dd>good outputs can come from un-mind-like processes</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The Turing test</h3>
+    <p class="concept-claim">
+      Turing replaced "can machines think?" with an operational test: if a
+      judge conversing by text cannot tell machine from human, the machine
+      passes &mdash; deliberately making the question behavioural.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What question did Turing's test replace?</dt><dd>"can machines think?"</dd></div>
+      <div class="item"><dt>What does the judge in the test see?</dt><dd>only text replies</dd></div>
+      <div class="item"><dt>Why did Turing use conversation as the medium?</dt><dd>it can probe any subject</dd></div>
+      <div class="item"><dt>What does passing the test establish, at most?</dt><dd>indistinguishable behaviour, not thought</dd></div>
+      <div class="item"><dt>What is the standard objection to the test?</dt><dd>imitation can succeed without understanding</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The Chinese Room</h3>
+    <p class="concept-claim">
+      Searle's thought experiment &mdash; a person in a room manipulating
+      Chinese symbols by rulebook, convincing outsiders while understanding
+      nothing &mdash; argues that symbol manipulation alone cannot amount to
+      understanding.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does the person in the room lack?</dt><dd>understanding of Chinese</dd></div>
+      <div class="item"><dt>What does the room nonetheless produce?</dt><dd>convincing Chinese replies</dd></div>
+      <div class="item"><dt>What is the argument's target?</dt><dd>the claim that running the right program is thinking</dd></div>
+      <div class="item"><dt>What is the systems reply?</dt><dd>the whole room understands, not the person</dd></div>
+      <div class="item"><dt>What does the argument concede about behaviour?</dt><dd>it can be perfect without understanding</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Weak AI versus strong AI</h3>
+    <p class="concept-claim">
+      Weak AI claims machines can act as if intelligent; strong AI claims a
+      suitably programmed machine literally has a mind &mdash; the engineering
+      project only needs the first claim.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does the weak AI claim assert?</dt><dd>machines can behave intelligently</dd></div>
+      <div class="item"><dt>What does the strong AI claim add?</dt><dd>that the machine really has a mind</dd></div>
+      <div class="item"><dt>Which claim does the Chinese Room attack?</dt><dd>strong AI</dd></div>
+      <div class="item"><dt>Which claim must an engineer defend to ship a useful system?</dt><dd>neither &mdash; usefulness is enough</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Narrow versus general ability</h3>
+    <p class="concept-claim">
+      Every deployed AI system so far is narrow &mdash; strong inside the task
+      it was built or trained for, brittle outside it &mdash; while general
+      intelligence means competence that transfers across unanticipated tasks.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What makes a system narrow?</dt><dd>competence confined to its task</dd></div>
+      <div class="item"><dt>What is the mark of general intelligence?</dt><dd>transfer to tasks never prepared for</dd></div>
+      <div class="item"><dt>Why is superhuman chess weak evidence of general ability?</dt><dd>the skill does not transfer</dd></div>
+      <div class="item"><dt>How does brittleness usually show itself?</dt><dd>small input changes cause large failures</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Two traditions: rules written and rules learned</h3>
+    <p class="concept-claim">
+      Symbolic AI writes the rules by hand and reasons over explicit
+      representations; machine learning fits the rules from data &mdash; the
+      field's history is largely the shifting balance between the two.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Where do a symbolic system's rules come from?</dt><dd>people write them</dd></div>
+      <div class="item"><dt>Where do a machine learning system's rules come from?</dt><dd>they are fit from data</dd></div>
+      <div class="item"><dt>Which tradition is more transparent about why it answered?</dt><dd>the symbolic one</dd></div>
+      <div class="item"><dt>What defeated hand-written rules for perception tasks?</dt><dd>the rules proved impossible to articulate</dd></div>
+      <div class="item"><dt>Where does a learned system's bias come from?</dt><dd>the data it was fit to</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Agents and environments</h3>
+    <p class="concept-claim">
+      The textbook framing calls anything that perceives its environment and
+      acts on it an agent, and defines success as acting rationally &mdash;
+      choosing actions expected to best achieve the agent's goals.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What two things must an agent do?</dt><dd>perceive and act</dd></div>
+      <div class="item"><dt>What makes an agent rational?</dt><dd>choosing actions expected to best meet its goals</dd></div>
+      <div class="item"><dt>Does rational mean omniscient?</dt><dd>no &mdash; best given what it knows</dd></div>
+      <div class="item"><dt>Why does the same agent score differently in different environments?</dt><dd>rationality is relative to the environment</dd></div>
+      <div class="item"><dt>Is a thermostat an agent under this framing?</dt><dd>yes, a very simple one</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The moving target</h3>
+    <p class="concept-claim">
+      Once a capability is achieved by machine it tends to stop being called
+      intelligence &mdash; the "AI effect" &mdash; so claims about AI progress
+      must name concrete capabilities, not the shifting word.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the AI effect?</dt><dd>solved problems stop counting as AI</dd></div>
+      <div class="item"><dt>What happened to the status of chess after 1997?</dt><dd>it was reclassified as mere search</dd></div>
+      <div class="item"><dt>What discipline does the AI effect impose on progress claims?</dt><dd>name the capability, not the label</dd></div>
+      <div class="item"><dt>Why is "is it really intelligent?" often the wrong question?</dt><dd>it debates the word, not the system</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      Reconstruct Turing's argument for replacing "can machines think?" with
+      the imitation game, and state its strongest premise and weakest premise.
+    </p>
+    <p class="problem-drills">Drills: argument reconstruction on the founding paper.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Premise 1: "think" is too vague for its ordinary meaning to settle anything.</li>
+        <li>Premise 2: we attribute thought to other people only from their behaviour.</li>
+        <li>Premise 3: a test on conversational behaviour applies the same standard to machines.</li>
+        <li>Conclusion: an operational test should replace the vague question.</li>
+        <li>Strongest premise: 1 &mdash; the word genuinely resists definition.</li>
+        <li>Weakest premise: 2 &mdash; with people we also share biology, which does extra work.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Run the Chinese Room against the systems reply: state the reply, Searle's
+      rejoinder, and what each side must bite.
+    </p>
+    <p class="problem-drills">Drills: holding both sides of a live philosophical dispute.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Searle: the person follows rules, produces good Chinese, understands none of it.</li>
+        <li>Systems reply: understanding belongs to the whole room, not its human part.</li>
+        <li>Rejoinder: let the person memorise the rulebook &mdash; now the person is the system and still understands nothing.</li>
+        <li>Searle must bite: understanding is detectable by no behavioural test at all.</li>
+        <li>The reply's side must bite: a room of paper and a clerk can understand Chinese.</li>
+        <li>Unsettled residue: whether "understanding" names anything beyond behaviour plus mechanism.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Classify each as narrow or general, behavioural or mechanism-level
+      success: a spam filter, a chess engine, a human child learning to read.
+    </p>
+    <p class="problem-drills">Drills: applying the framing distinctions to concrete cases.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Spam filter: narrow &mdash; competence is one classification task.</li>
+        <li>Its success is behavioural: it is judged only on what it flags.</li>
+        <li>Chess engine: narrow &mdash; superhuman play, zero transfer.</li>
+        <li>Also behavioural: its search resembles no human deliberation.</li>
+        <li>The child: general &mdash; reading transfers to every later task.</li>
+        <li>The child is the only case where mechanism and behaviour plausibly coincide.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A headline reads "machine passes the Turing test, so machines now
+      think." Diagnose the inference.
+    </p>
+    <p class="problem-drills">Drills: separating an operational test from the claim it replaced.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The test was proposed to replace "do machines think?", not to answer it.</li>
+        <li>Passing establishes indistinguishable conversational behaviour.</li>
+        <li>The headline converts behavioural success into a mechanism claim &mdash; the strong AI claim.</li>
+        <li>The Chinese Room shows exactly this inference is contestable.</li>
+        <li>Also check the test itself: judge quality, time limit, and topic restrictions decide how much passing means.</li>
+        <li>Correct report: the system matched human conversation under the stated conditions.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Alan Turing, <cite>Computing Machinery and Intelligence</cite> &mdash; the original reframing, still the clearest statement of the behavioural stance.</li>
+  <li>John Searle, <cite>Minds, Brains, and Programs</cite> &mdash; the Chinese Room and the replies, from the source.</li>
+  <li>Stuart Russell and Peter Norvig, <cite>Artificial Intelligence: A Modern Approach</cite> &mdash; the rational-agent framing the field actually uses.</li>
+  <li>Melanie Mitchell, <cite>Artificial Intelligence: A Guide for Thinking Humans</cite> &mdash; a sober account of narrowness, brittleness, and the AI effect.</li>
+</ul>

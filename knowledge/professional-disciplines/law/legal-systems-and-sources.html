@@ -7,9 +7,228 @@ title: Legal Systems and Sources
 description: "Notes on Legal Systems and Sources in Joe Torreggiani's knowledge base: Common vs. civil law, precedent, statutes, and how to read a case."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Before any particular rule can be learned, you have to know where rules come
+  from and which one wins when they disagree. That is this topic: the sources
+  of law, ranked, and the craft of extracting a rule from the two places it
+  lives &mdash; the written text and the decided case. One idea carries all of
+  it: law is a system of authority, so the question is never "what is the
+  fairest answer" but "what has already been settled, by whom, and does that
+  settlement bind the court in front of me." Everything else &mdash; reading
+  cases, construing statutes, comparing legal families &mdash; is technique
+  for answering that question honestly.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">The hierarchy of sources</h3>
+    <p class="concept-claim">
+      A constitution is the document that sets up a government and limits it;
+      beneath it sit statutes, then regulations (rules issued by executive
+      agencies under a statute), then case law (the accumulated holdings of
+      courts) &mdash; and when two sources conflict, the higher one prevails.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What happens to a statute that conflicts with the constitution?</dt><dd>it is invalid</dd></div>
+      <div class="item"><dt>What gives a regulation its force?</dt><dd>the statute that authorized it</dd></div>
+      <div class="item"><dt>Which yields when a regulation conflicts with its statute?</dt><dd>the regulation</dd></div>
+      <div class="item"><dt>Can a legislature override a common-law rule?</dt><dd>yes, by statute</dd></div>
+      <div class="item"><dt>What is the first question to ask of any legal rule?</dt><dd>which source it comes from</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Common law and civil law families</h3>
+    <p class="concept-claim">
+      The two great families differ in what counts as the primary source:
+      common law systems build rules case by case from holdings, civil law
+      systems start from a comprehensive written code and treat cases as
+      applications of it.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Where does a common-law judge look first for the rule?</dt><dd>prior holdings</dd></div>
+      <div class="item"><dt>Where does a civil-law judge look first?</dt><dd>the code</dd></div>
+      <div class="item"><dt>Which family treats precedent as formally binding?</dt><dd>common law</dd></div>
+      <div class="item"><dt>Does a civil-law court ignore past decisions in practice?</dt><dd>no &mdash; settled case lines carry real weight</dd></div>
+      <div class="item"><dt>Which family grew from English courts, which from Roman codes?</dt><dd>common law from England, civil law from Rome</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Jurisdiction and the court hierarchy</h3>
+    <p class="concept-claim">
+      Jurisdiction is a court's power to decide a dispute; trial courts find
+      facts and apply law, and appellate courts &mdash; the courts that review
+      decisions below them on appeal &mdash; correct errors of law, not of
+      fact.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a court without jurisdiction do with a case?</dt><dd>dismisses it without deciding the merits</dd></div>
+      <div class="item"><dt>Which court hears witnesses and weighs evidence?</dt><dd>the trial court</dd></div>
+      <div class="item"><dt>What does an appellate court mainly review?</dt><dd>errors of law</dd></div>
+      <div class="item"><dt>Why do appellate courts defer to trial courts on facts?</dt><dd>the trial court saw the evidence firsthand</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Precedent, stare decisis, and dicta</h3>
+    <p class="concept-claim">
+      Stare decisis is the practice of standing by what was decided: a holding
+      binds courts below the deciding court, while dicta &mdash; everything a
+      decision says beyond what was needed to decide it &mdash; persuades but
+      never binds.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Which courts does a holding bind?</dt><dd>courts below the one that decided it</dd></div>
+      <div class="item"><dt>Does a court's holding bind a court in a different hierarchy?</dt><dd>no &mdash; it is only persuasive</dd></div>
+      <div class="item"><dt>What force do dicta carry?</dt><dd>persuasive only</dd></div>
+      <div class="item"><dt>How do you separate holding from dicta?</dt><dd>ask what was necessary to the result</dd></div>
+      <div class="item"><dt>What value does stare decisis buy?</dt><dd>predictability &mdash; like cases decided alike</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">How precedent moves: distinguishing and overruling</h3>
+    <p class="concept-claim">
+      A court distinguishes a precedent by showing the material facts differ,
+      and overrules one by declaring it no longer law &mdash; distinguishing is
+      available to any court, overruling only to the deciding court or one
+      above it.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What must a court identify to distinguish a precedent?</dt><dd>a material difference in the facts</dd></div>
+      <div class="item"><dt>Can a lower court overrule a higher court's holding?</dt><dd>no &mdash; it can only distinguish it</dd></div>
+      <div class="item"><dt>What happens to a holding once overruled?</dt><dd>it stops binding anyone</dd></div>
+      <div class="item"><dt>Why do courts prefer distinguishing to overruling?</dt><dd>it changes less, preserving stability</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Reading a case</h3>
+    <p class="concept-claim">
+      The plaintiff is the party who sues, the defendant the party sued; a
+      case brief strips a decision to its parts in order &mdash; facts, the
+      legal issue, the holding, and the reasoning &mdash; because the holding
+      only means anything against the facts that produced it.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Who starts a lawsuit?</dt><dd>the plaintiff</dd></div>
+      <div class="item"><dt>What is step 1 of briefing a case?</dt><dd>state the material facts</dd></div>
+      <div class="item"><dt>What is step 2, after the facts?</dt><dd>frame the legal issue as a question</dd></div>
+      <div class="item"><dt>What is step 3?</dt><dd>state the holding &mdash; the issue's answer</dd></div>
+      <div class="item"><dt>Why can a holding not be stated apart from its facts?</dt><dd>the facts fix how far the rule reaches</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Statutory interpretation</h3>
+    <p class="concept-claim">
+      Interpretation starts from the ordinary meaning of the text, and only
+      when that runs out do courts reach for structure, purpose, and history
+      &mdash; the standing fight is over how soon the text runs out.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the first resort in reading a statute?</dt><dd>the ordinary meaning of its words</dd></div>
+      <div class="item"><dt>What does a purposive reader ask that a textual reader resists?</dt><dd>what problem the legislature meant to fix</dd></div>
+      <div class="item"><dt>Why read a disputed word against its neighboring words?</dt><dd>context narrows which sense was meant</dd></div>
+      <div class="item"><dt>What does "no vehicles in the park" show about plain meaning?</dt><dd>even clear words have unclear edges</dd></div>
+      <div class="item"><dt>Who fixes an interpretation the legislature dislikes?</dt><dd>the legislature, by amending the statute</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Civil and criminal tracks, and the burden of proof</h3>
+    <p class="concept-claim">
+      A civil case is one private party suing another for a remedy &mdash;
+      usually damages, money ordered paid for a wrong &mdash; while a criminal
+      case is the state prosecuting, and the burden of proof is set heavier
+      where the stakes are liberty rather than money.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Who brings a criminal case?</dt><dd>the state</dd></div>
+      <div class="item"><dt>What is the civil standard of proof?</dt><dd>preponderance &mdash; more likely than not</dd></div>
+      <div class="item"><dt>What is the criminal standard of proof?</dt><dd>beyond reasonable doubt</dd></div>
+      <div class="item"><dt>Why is the criminal standard stricter?</dt><dd>a wrong conviction costs liberty, not money</dd></div>
+      <div class="item"><dt>Can one act yield both a civil and a criminal case?</dt><dd>yes &mdash; the tracks are independent</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      Brief <cite>Donoghue v Stevenson</cite> (1932): a woman fell ill after
+      drinking ginger beer, bought for her by a friend, that allegedly
+      contained a decomposed snail; she sued the manufacturer, with whom she
+      had no contract.
+    </p>
+    <p class="problem-drills">Drills: the four-part brief, and separating holding from facts.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Facts: consumer harmed by a defective product; no contract between her and the manufacturer, since the friend bought it.</li>
+        <li>Issue: does a manufacturer owe a duty of care to the ultimate consumer despite the absence of any contract?</li>
+        <li>Holding: yes &mdash; a manufacturer owes care to those it can reasonably foresee being injured by its product.</li>
+        <li>Reasoning: you must take care to avoid acts you can reasonably foresee injuring your "neighbour" &mdash; persons closely and directly affected.</li>
+        <li>Check the scope: the broad neighbour language beyond what the result required is dicta; the holding is the manufacturer-consumer duty.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A statute bans "vehicles" from the park. Decide whether it covers (a) a
+      car, (b) a bicycle, (c) a war-memorial tank, (d) an ambulance answering
+      a call.
+    </p>
+    <p class="problem-drills">Drills: plain meaning, its edges, and purpose as a tiebreaker.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>(a) Car: core ordinary meaning of "vehicle" &mdash; covered on text alone; no need to reach purpose.</li>
+        <li>(b) Bicycle: at the edge of ordinary meaning. Ask the purpose &mdash; noise and danger suggest exclusion of motor traffic, so arguably not covered.</li>
+        <li>(c) Memorial tank: literally a vehicle, but it does not move; the purpose (safe, quiet park) is not threatened. Textualists feel the pull of the text; purposivists exclude it.</li>
+        <li>(d) Ambulance: covered by text, but reading the ban to block emergency rescue defeats any sensible purpose &mdash; the classic case for an implied exception.</li>
+        <li>Moral: the dispute in each hard case is how soon the text runs out, which is the interpretation fight in miniature.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A trial court faces a precedent from its own appellate court it believes
+      wrongly decided, and a contrary, better-reasoned decision from a court
+      in another hierarchy. What must it do, and what may it do?
+    </p>
+    <p class="problem-drills">Drills: binding vs. persuasive authority, and the limits of distinguishing.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Classify the sources: the appellate decision above it is binding; the foreign decision is persuasive only.</li>
+        <li>Binding beats persuasive, however bad the reasoning: the trial court must follow its own hierarchy's holding.</li>
+        <li>What it may do: examine the binding case's facts for a material difference &mdash; if one exists, distinguish and escape the holding honestly.</li>
+        <li>If no material difference exists, it follows the precedent and may note its disagreement, inviting the appellate court to overrule.</li>
+        <li>What it may never do: overrule the court above it.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Glanville Williams, <cite>Learning the Law</cite> &mdash; the classic primer on sources, courts, and reading cases.</li>
+  <li>Frederick Schauer, <cite>Thinking Like a Lawyer</cite> &mdash; precedent, authority, and interpretation treated as reasoning.</li>
+  <li>Karl Llewellyn, <cite>The Bramble Bush</cite> &mdash; what a holding is, from the realist who refused to romanticize it.</li>
+</ul>

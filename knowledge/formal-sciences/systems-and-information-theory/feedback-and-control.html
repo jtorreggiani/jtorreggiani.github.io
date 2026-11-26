@@ -7,9 +7,236 @@ title: Feedback and Control
 description: "Notes on Feedback and Control in Joe Torreggiani's knowledge base: Balancing and reinforcing loops, delay, and stability."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Feedback is how a system steers itself, and control is the art of
+  arranging that steering on purpose. One idea carries the topic: there are
+  only two kinds of feedback loop &mdash; balancing loops that pull a stock
+  toward a target, and reinforcing loops that amplify whatever change is
+  already under way &mdash; and every behavior a system shows over time,
+  from thermostats to bank runs, is some combination of the two plus the
+  delays between sensing and acting. Learn to spot the loop and the delay,
+  and the behavior stops being surprising.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Balancing loops</h3>
+    <p class="concept-claim">
+      A balancing loop compares a stock to a target and drives the flow in
+      whichever direction shrinks the gap, so its signature behavior is
+      goal-seeking: approach, then hold.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a balancing loop need besides a stock and a flow?</dt><dd>a target to compare against</dd></div>
+      <div class="item"><dt>What is the signature behavior of a pure balancing loop?</dt><dd>approach the target and hold there</dd></div>
+      <div class="item"><dt>A thermostat senses 18&deg;C against a 20&deg;C setting. What does the loop act on?</dt><dd>the 2-degree gap</dd></div>
+      <div class="item"><dt>What happens to a balancing loop's corrective push as the gap closes?</dt><dd>it weakens toward zero</dd></div>
+      <div class="item"><dt>Body temperature held near 37&deg;C is which kind of loop?</dt><dd>balancing</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Reinforcing loops</h3>
+    <p class="concept-claim">
+      A reinforcing loop feeds a stock's level back into its own inflow, so
+      growth breeds growth and decline breeds decline; its signature
+      behavior is the exponential curve.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the signature behavior of a reinforcing loop?</dt><dd>exponential growth or collapse</dd></div>
+      <div class="item"><dt>Why does compound interest accelerate?</dt><dd>the balance drives its own inflow</dd></div>
+      <div class="item"><dt>Can a reinforcing loop run downward?</dt><dd>yes &mdash; it amplifies decline just as well</dd></div>
+      <div class="item"><dt>A bank run is reinforcing. What feeds back?</dt><dd>withdrawals raise fear, which raises withdrawals</dd></div>
+      <div class="item"><dt>Does a reinforcing loop have a built-in target?</dt><dd>no &mdash; nothing inside it says stop</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Doubling time</h3>
+    <p class="concept-claim">
+      Exponential growth is best sized by its doubling time, and the rule of
+      70 gives it at a glance: doubling time &asymp; 70 divided by the
+      percent growth rate per period.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the doubling time at 7% growth per year?</dt><dd>about 10 years</dd></div>
+      <div class="item"><dt>What is the doubling time at 2% per year?</dt><dd>about 35 years</dd></div>
+      <div class="item"><dt>After three doublings, a stock is how many times its start?</dt><dd>8 times</dd></div>
+      <div class="item"><dt>Why does steady percentage growth deceive intuition?</dt><dd>each doubling adds more than all previous growth combined</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Equilibrium</h3>
+    <p class="concept-claim">
+      An equilibrium is a state the flows leave unchanged; it is dynamic,
+      not frozen &mdash; the flows still run, they merely cancel &mdash; and
+      a system can have several equilibria of different character.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What defines an equilibrium?</dt><dd>a state the net flows leave unchanged</dd></div>
+      <div class="item"><dt>Are the flows zero at equilibrium?</dt><dd>not necessarily &mdash; they cancel</dd></div>
+      <div class="item"><dt>Births 1000/yr and deaths 1000/yr: what is the population doing?</dt><dd>holding at equilibrium</dd></div>
+      <div class="item"><dt>Can a system sit between two equilibria indefinitely?</dt><dd>no &mdash; off equilibrium, the flows move it</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Stability</h3>
+    <p class="concept-claim">
+      An equilibrium is stable when a small push dies out and the system
+      returns, unstable when the push grows; which one you have is decided
+      by whether balancing or reinforcing feedback dominates near that
+      point.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the test for a stable equilibrium?</dt><dd>small disturbances decay back to it</dd></div>
+      <div class="item"><dt>Which loop type makes an equilibrium stable?</dt><dd>a dominant balancing loop</dd></div>
+      <div class="item"><dt>A ball on a hilltop is which kind of equilibrium?</dt><dd>unstable</dd></div>
+      <div class="item"><dt>Why can a system look stable for years and then not be?</dt><dd>stability is local &mdash; a large push can escape it</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Delay</h3>
+    <p class="concept-claim">
+      A delay is the lag between a change and its sensed effect; in a
+      balancing loop it makes correction arrive late, so the system
+      overshoots the target and oscillates &mdash; the longer the delay,
+      the wider the swing.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does delay do to a balancing loop?</dt><dd>causes overshoot and oscillation</dd></div>
+      <div class="item"><dt>Why does a delayed shower tap scald you?</dt><dd>you keep adjusting before the last adjustment arrives</dd></div>
+      <div class="item"><dt>What is the usual effect of lengthening a loop's delay?</dt><dd>larger, slower oscillations</dd></div>
+      <div class="item"><dt>Besides shortening the delay, how do you tame a delayed loop?</dt><dd>respond more gently</dd></div>
+      <div class="item"><dt>Inventory cycles in supply chains come mainly from what?</dt><dd>ordering decisions made on delayed information</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Shifting dominance</h3>
+    <p class="concept-claim">
+      Real systems carry several loops at once, and behavior changes when
+      dominance shifts from one loop to another &mdash; the S-curve is the
+      classic case: reinforcing growth early, a balancing limit late.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What produces an S-curve?</dt><dd>a reinforcing loop handing dominance to a balancing one</dd></div>
+      <div class="item"><dt>What imposes the flattening in the S-curve?</dt><dd>a limit the balancing loop enforces</dd></div>
+      <div class="item"><dt>A product's sales grow exponentially, then plateau. What shifted?</dt><dd>loop dominance, as the market saturated</dd></div>
+      <div class="item"><dt>Why is extrapolating the early exponential part dangerous?</dt><dd>it ignores the balancing loop waiting at the limit</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Open-loop and closed-loop control</h3>
+    <p class="concept-claim">
+      Open-loop control acts on a plan without checking results; closed-loop
+      control feeds the measured outcome back into the action, which is why
+      it survives disturbances the plan never anticipated.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does closed-loop control use that open-loop does not?</dt><dd>measurement of the actual outcome</dd></div>
+      <div class="item"><dt>A toaster on a fixed timer is which kind of control?</dt><dd>open-loop</dd></div>
+      <div class="item"><dt>Why does closed-loop control tolerate an imperfect model?</dt><dd>the measured gap keeps correcting the error</dd></div>
+      <div class="item"><dt>What is the cost of closing a loop?</dt><dd>a sensor, and the risk of delay-driven oscillation</dd></div>
+      <div class="item"><dt>In proportional control, what sets the strength of the correction?</dt><dd>the size of the gap</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      A population of 1,000,000 grows at 3.5% per year. Roughly when does it
+      pass 4,000,000?
+    </p>
+    <p class="problem-drills">Drills: the rule of 70 and stacked doublings.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Doubling time &asymp; 70 / 3.5 = 20 years.</li>
+        <li>4,000,000 is two doublings of 1,000,000 (&times;2, then &times;2).</li>
+        <li>Two doublings &asymp; 40 years.</li>
+        <li>Sanity check: 1.035&#8308;&#8304; is a touch under 4, so "about 40 years" is right.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A tank's inflow is fixed at 12 L/min and its drain empties 10% of the
+      current volume per minute. Find the equilibrium volume and say whether
+      it is stable.
+    </p>
+    <p class="problem-drills">Drills: equilibrium as flow balance, stability by perturbation.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>At equilibrium, inflow = outflow: 12 = 0.10 &times; <var>V</var>.</li>
+        <li>So <var>V</var> = 120 L.</li>
+        <li>Perturb upward to 130 L: outflow 13 &gt; inflow 12, so the volume falls back.</li>
+        <li>Perturb downward to 110 L: outflow 11 &lt; inflow 12, so it rises back.</li>
+        <li>Disturbances decay in both directions &mdash; the equilibrium is stable, held by a balancing loop.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Walk through why a shower with a 10-second pipe delay oscillates
+      between scalding and freezing, and name the two fixes.
+    </p>
+    <p class="problem-drills">Drills: delay-driven overshoot, step by step.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The water is cold, so you open the hot tap &mdash; a balancing correction toward the comfort target.</li>
+        <li>For 10 seconds nothing changes, because the adjusted water is still in the pipe.</li>
+        <li>Reading "still cold," you add more hot &mdash; correcting again on stale information.</li>
+        <li>The first and second corrections arrive together: overshoot, scalding.</li>
+        <li>You cut the hot tap hard, and the same lag plays out in reverse: freezing.</li>
+        <li>Fix 1: shorten the delay (sense at the showerhead). Fix 2: respond more gently &mdash; one small adjustment, then wait out the delay.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Rabbits on an island multiply at 20% per month while grass is ample,
+      but the island feeds at most 5,000. Sketch the loops behind the
+      S-curve this produces.
+    </p>
+    <p class="problem-drills">Drills: reading shifting dominance out of a growth story.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Early: births scale with population &mdash; a reinforcing loop, roughly exponential at 20%/month.</li>
+        <li>The food limit defines a carrying capacity of 5,000.</li>
+        <li>As the population nears 5,000, food per rabbit falls, raising deaths and cutting births &mdash; a balancing loop keyed to the gap below capacity.</li>
+        <li>Dominance shifts: reinforcing loop rules the early curve, balancing loop the late flattening.</li>
+        <li>The result is the S-curve; the inflection marks the handoff between loops.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Donella Meadows, <cite>Thinking in Systems: A Primer</cite> &mdash; balancing and reinforcing loops, delay, and the S-curve in plain language.</li>
+  <li>John Sterman, <cite>Business Dynamics</cite> &mdash; oscillation from delayed decisions, demonstrated with real supply chains.</li>
+  <li>Karl J. &Aring;str&ouml;m and Richard M. Murray, <cite>Feedback Systems: An Introduction for Scientists and Engineers</cite> &mdash; open- versus closed-loop control made precise.</li>
+</ul>

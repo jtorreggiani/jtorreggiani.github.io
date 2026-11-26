@@ -7,9 +7,242 @@ title: Experiment Design and Causal Inference
 description: "Notes on Experiment Design and Causal Inference in Joe Torreggiani's knowledge base: Randomization, confounding, and what earns a causal claim."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  A causal claim says that changing one thing would change another &mdash;
+  not merely that the two are found together. Data alone cannot tell the
+  difference, because a confounder can manufacture any association without a
+  shred of causation. The single idea that carries this topic is comparison
+  between groups that differ only in the treatment: randomization is the one
+  tool that makes groups comparable in everything, including what nobody
+  thought to measure, and every design in the subject is either randomization
+  or an attempt to approximate what it buys.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">The counterfactual definition of a cause</h3>
+    <p class="concept-claim">
+      The causal effect of a treatment on a person is the difference between
+      what happens with it and what would have happened without it; one of
+      the two is always unobserved, so causal inference is the art of
+      estimating a comparison no one can see directly.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What two outcomes define an individual causal effect?</dt><dd>outcome with treatment and outcome without</dd></div>
+      <div class="item"><dt>Why can an individual's causal effect never be observed?</dt><dd>only one of the two outcomes ever happens</dd></div>
+      <div class="item"><dt>What stands in for the missing outcome in a good study?</dt><dd>a comparison group like the treated in every other way</dd></div>
+      <div class="item"><dt>What does "correlation is not causation" deny?</dt><dd>that association alone shows intervening would work</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Confounding</h3>
+    <p class="concept-claim">
+      A confounder &mdash; a hidden common cause of treatment and outcome
+      &mdash; makes the treated and untreated differ in more than the
+      treatment, so the comparison mixes the treatment's effect with the
+      confounder's.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What two things must a confounder influence?</dt><dd>who gets treated and the outcome</dd></div>
+      <div class="item"><dt>Coffee drinkers smoke more; what does smoking do to a coffee&ndash;cancer association?</dt><dd>confounds it &mdash; it can create it entirely</dd></div>
+      <div class="item"><dt>Can adjusting for measured variables remove all confounding?</dt><dd>no &mdash; unmeasured confounders remain</dd></div>
+      <div class="item"><dt>Why do children with bigger feet read better?</dt><dd>age causes both</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Randomized experiments</h3>
+    <p class="concept-claim">
+      Assigning treatment by randomization makes the groups alike on average
+      in every variable, measured and unmeasured, so a difference in outcomes
+      can only come from the treatment or from chance &mdash; and chance is
+      exactly what statistical inference can price.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does randomization balance across groups?</dt><dd>every variable, including unmeasured ones</dd></div>
+      <div class="item"><dt>In what sense are randomized groups alike?</dt><dd>on average, not in any single draw</dd></div>
+      <div class="item"><dt>After randomization, what two explanations remain for a difference?</dt><dd>the treatment or chance</dd></div>
+      <div class="item"><dt>Which remaining explanation does a hypothesis test address?</dt><dd>chance</dd></div>
+      <div class="item"><dt>Why is letting subjects choose their group fatal?</dt><dd>choosers differ &mdash; confounding returns</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Controls, placebos, and blinding</h3>
+    <p class="concept-claim">
+      The control group receives everything the treated group does except the
+      active treatment &mdash; including a placebo, an inert stand-in &mdash;
+      and blinding keeps subjects and evaluators ignorant of assignments so
+      expectations cannot leak into outcomes or measurements.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What should a control group get?</dt><dd>everything but the active ingredient</dd></div>
+      <div class="item"><dt>What is the placebo effect?</dt><dd>improvement caused by expecting treatment</dd></div>
+      <div class="item"><dt>What does double-blind mean?</dt><dd>neither subjects nor assessors know assignments</dd></div>
+      <div class="item"><dt>Why blind the person measuring outcomes?</dt><dd>expectation biases judgment of outcomes</dd></div>
+      <div class="item"><dt>A drug beats no-pill but not placebo-pill; what did the drug add?</dt><dd>nothing beyond expectation</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Observational studies and selection bias</h3>
+    <p class="concept-claim">
+      An observational study watches who happened to get the treatment rather
+      than assigning it, so confounding is always on the table; selection
+      bias is its cousin &mdash; the sample reaching your data was filtered
+      in a way related to the outcome.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What separates an observational study from an experiment?</dt><dd>nobody assigns the treatment</dd></div>
+      <div class="item"><dt>What is selection bias?</dt><dd>the sample was filtered in an outcome-related way</dd></div>
+      <div class="item"><dt>Why did surveying surviving planes mislead about where to add armor?</dt><dd>planes hit elsewhere never came back</dd></div>
+      <div class="item"><dt>Does a confidence interval fix a biased sample?</dt><dd>no &mdash; it prices chance error, not bias</dd></div>
+      <div class="item"><dt>What made hormone-therapy observational findings reverse in trials?</dt><dd>healthier women had been choosing the therapy</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Simpson's paradox</h3>
+    <p class="concept-claim">
+      An association can hold in every subgroup and reverse in the pooled
+      data when group sizes are lopsided across a lurking variable &mdash;
+      so the question is never "which table is true" but which comparison
+      answers the causal question asked.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is Simpson's paradox?</dt><dd>subgroup associations reversing on pooling</dd></div>
+      <div class="item"><dt>What makes the reversal possible?</dt><dd>unequal group sizes across a lurking variable</dd></div>
+      <div class="item"><dt>In the Berkeley admissions case, what explained the pooled gender gap?</dt><dd>women applied to more competitive departments</dd></div>
+      <div class="item"><dt>Which table should you trust, pooled or split?</dt><dd>the one matching the causal question</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Natural experiments and quasi-designs</h3>
+    <p class="concept-claim">
+      When randomizing is impossible, look for nature doing it for you &mdash;
+      a lottery, a cutoff, a policy border &mdash; so that who got treated is
+      as good as random with respect to the outcome.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a natural experiment?</dt><dd>treatment assigned by an accident that mimics randomization</dd></div>
+      <div class="item"><dt>What made the draft lottery usable for causal inference?</dt><dd>birth-date numbers were drawn by chance</dd></div>
+      <div class="item"><dt>What does a regression-discontinuity design compare?</dt><dd>cases just above and just below a cutoff</dd></div>
+      <div class="item"><dt>Why are cases near a cutoff comparable?</dt><dd>which side they fall on is nearly chance</dd></div>
+      <div class="item"><dt>What did John Snow's two water companies approximate?</dt><dd>a randomized experiment on cholera</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Designing for enough evidence</h3>
+    <p class="concept-claim">
+      Design decisions &mdash; sample size, what to measure, the hypothesis,
+      the analysis plan &mdash; must be fixed before data arrive: power
+      calculations size the study to the effect sought, and a declared plan
+      is the defense against multiple comparisons dressed up as discovery.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>When must the analysis plan be fixed?</dt><dd>before the data are seen</dd></div>
+      <div class="item"><dt>What does a power calculation determine?</dt><dd>the sample size needed to detect the sought effect</dd></div>
+      <div class="item"><dt>What is wrong with stopping a trial the day results turn significant?</dt><dd>peeking inflates false positives</dd></div>
+      <div class="item"><dt>What does replication add that one significant study cannot?</dt><dd>a check against chance and selective reporting</dd></div>
+      <div class="item"><dt>Smaller hospitals show the most extreme mortality rates; why?</dt><dd>small samples swing more by chance</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">A study finds people who take vitamins live longer. List the three explanations, and design the study that separates them.</p>
+    <p class="problem-drills">Drills: treatment, chance, confounder &mdash; and what randomization buys.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Explanation 1: vitamins cause longer life.</li>
+        <li>Explanation 2: chance &mdash; priceable by a test, unlikely if the sample is large.</li>
+        <li>Explanation 3: confounding &mdash; vitamin-takers are richer, leaner, likelier to exercise.</li>
+        <li>Design: randomize vitamin versus placebo, double-blind, outcome mortality over fixed follow-up.</li>
+        <li>Randomization balances wealth and habits; blinding blocks expectation; the test prices what chance remains.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Treatment A succeeds in 81/87 easy cases and 192/263 hard ones; B succeeds in 234/270 easy and 55/80 hard. Show B wins pooled while A wins both subgroups.</p>
+    <p class="problem-drills">Drills: Simpson's paradox computed end to end.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Easy cases: A 81/87 &asymp; 93%, B 234/270 &asymp; 87% &mdash; A wins.</li>
+        <li>Hard cases: A 192/263 &asymp; 73%, B 55/80 &asymp; 69% &mdash; A wins.</li>
+        <li>Pooled: A 273/350 = 78%, B 289/350 &asymp; 83% &mdash; B wins.</li>
+        <li>The lurking variable: A was given mostly hard cases, B mostly easy ones.</li>
+        <li>For "which treatment should a patient get," the subgroup comparison is the causal one: A.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Admissions to a program require a test score of 80; admits later earn more. Build the regression-discontinuity argument for a causal effect.</p>
+    <p class="problem-drills">Drills: a cutoff as locally random assignment.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Comparing all admits to all rejects is confounded: admits score higher, and ability drives earnings too.</li>
+        <li>Restrict to scores 78&ndash;82: who lands which side of 80 is nearly chance.</li>
+        <li>These narrow bands are comparable in ability, so the groups differ only in admission.</li>
+        <li>A jump in earnings exactly at 80 is then attributable to the program.</li>
+        <li>Check: other variables (age, background) must show no jump at 80, or comparability fails.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">A clinic reports that counties with the smallest populations have both the highest and lowest kidney-cancer rates. Explain without geography.</p>
+    <p class="problem-drills">Drills: chance variation masquerading as a causal pattern.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>A rate from a small county rests on few cases; one case more or less swings it wildly.</li>
+        <li>The standard error of a rate shrinks with population, so small counties scatter widest.</li>
+        <li>The extremes of any scatter come from where the scatter is widest &mdash; both extremes, both tails.</li>
+        <li>No rural cause is needed; the pattern is the sampling distribution showing itself.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">An online firm A/B-tests 40 page tweaks in a month and ships the 2 that hit p &lt; 0.05. Six months later neither shows any effect. Diagnose.</p>
+    <p class="problem-drills">Drills: multiple comparisons and regression to the mean in a modern dress.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>With 40 true-null tests at &alpha; = 0.05, about 2 false positives are expected &mdash; the shipped 2 match that.</li>
+        <li>Selecting the best performers selects the luckiest; their later performance reverts to the mean.</li>
+        <li>The experiments were randomized &mdash; the failure is in the testing policy, not the randomization.</li>
+        <li>Fix: correct the threshold for 40 tests, or re-run the 2 winners as fresh preregistered tests.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Ronald Fisher, <cite>The Design of Experiments</cite> &mdash; randomization as the foundation of valid inference.</li>
+  <li>Judea Pearl and Dana Mackenzie, <cite>The Book of Why</cite> &mdash; counterfactuals, confounding, and Simpson's paradox.</li>
+  <li>David Freedman, Robert Pisani, and Roger Purves, <cite>Statistics</cite> &mdash; the observational-versus-experimental case studies.</li>
+  <li>Joshua Angrist and J&ouml;rn-Steffen Pischke, <cite>Mostly Harmless Econometrics</cite> &mdash; natural experiments and discontinuity designs.</li>
+</ul>

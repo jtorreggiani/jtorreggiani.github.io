@@ -7,9 +7,245 @@ title: Statistical Inference
 description: "Notes on Statistical Inference in Joe Torreggiani's knowledge base: Estimation, confidence, hypothesis testing, and their misreadings."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Inference runs probability backwards: instead of asking what data a known
+  process would produce, it asks what processes could plausibly have produced
+  the data in hand. The single idea that carries it is the sampling
+  distribution &mdash; treat your summary statistic as one draw from the
+  distribution of summaries that repeated sampling would give, and both of
+  the field's tools, the confidence interval and the hypothesis test, fall
+  out as readings of that one distribution. Most famous misuses of statistics
+  are misreadings of these two tools, so the misreadings are part of the
+  subject.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Population, sample, parameter, statistic</h3>
+    <p class="concept-claim">
+      The population is everything you want to know about; the sample is the
+      part you actually measured; a parameter is a number describing the
+      population, and a statistic is a number computed from the sample to
+      estimate it.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Is the true average height of all adults a parameter or a statistic?</dt><dd>a parameter</dd></div>
+      <div class="item"><dt>Is your sample's mean a parameter or a statistic?</dt><dd>a statistic</dd></div>
+      <div class="item"><dt>Which of the two is random across repeated sampling?</dt><dd>the statistic</dd></div>
+      <div class="item"><dt>What makes a sample representative?</dt><dd>being drawn at random from the population</dd></div>
+      <div class="item"><dt>Why does a huge biased sample stay biased?</dt><dd>size repeats the bias; it does not dilute it</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Sampling distribution and standard error</h3>
+    <p class="concept-claim">
+      The sampling distribution of a statistic is the distribution it would
+      have over endless repeated samples; its standard deviation is called the
+      standard error, and for a mean of <var>n</var> independent draws it is
+      &sigma;/&radic;n &mdash; with the central limit theorem making the shape
+      approximately normal.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What varies in the sampling distribution's imagined repetitions?</dt><dd>the sample, hence the statistic</dd></div>
+      <div class="item"><dt>What is a standard error?</dt><dd>the standard deviation of a statistic</dd></div>
+      <div class="item"><dt>What is the standard error of a mean of n independent draws?</dt><dd>&sigma;/&radic;n</dd></div>
+      <div class="item"><dt>What does quadrupling n do to the standard error of the mean?</dt><dd>halves it</dd></div>
+      <div class="item"><dt>Why is the sample mean's distribution roughly normal even for skewed data?</dt><dd>the central limit theorem</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Confidence intervals</h3>
+    <p class="concept-claim">
+      For an approximately normal estimate, a rough 95% confidence interval
+      is the estimate &plusmn; 2 standard errors;
+      the procedure covers the true parameter in 95% of repeated samples. The
+      95% describes the procedure, not any one interval &mdash; a computed
+      interval either contains the parameter or does not.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the rough recipe for a 95% interval for a mean?</dt><dd>sample mean &plusmn; 2 standard errors</dd></div>
+      <div class="item"><dt>What does the 95% apply to?</dt><dd>the procedure over repeated samples</dd></div>
+      <div class="item"><dt>Is "95% chance the parameter is in this interval" a correct reading?</dt><dd>no &mdash; the parameter is fixed, not random</dd></div>
+      <div class="item"><dt>What does a wide interval tell you?</dt><dd>the data settle little</dd></div>
+      <div class="item"><dt>With other conditions fixed, how does more data usually affect interval width?</dt><dd>it narrows the interval</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Hypothesis testing</h3>
+    <p class="concept-claim">
+      A test asks whether the data are too surprising to sit comfortably with
+      the null hypothesis: compute how many standard errors the observed
+      statistic sits from the null's prediction, and reject the null if the
+      discrepancy is beyond what chance plausibly gives.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Which hypothesis does a test assume while computing?</dt><dd>the null</dd></div>
+      <div class="item"><dt>What is the test statistic, in standard-error terms?</dt><dd>observed minus null value, over the standard error</dd></div>
+      <div class="item"><dt>What does failing to reject the null establish?</dt><dd>nothing &mdash; absence of evidence, not evidence of absence</dd></div>
+      <div class="item"><dt>What is the significance level &alpha;?</dt><dd>the surprise threshold chosen before testing</dd></div>
+      <div class="item"><dt>What is the conventional, and arbitrary, value of &alpha;?</dt><dd>0.05</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Reading a p-value</h3>
+    <p class="concept-claim">
+      The p-value is the probability, computed under the null, of data at
+      least this extreme; it is not the probability the null is true, and a
+      small p-value indicates a discrepancy with that model, not a large or important effect.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Under which hypothesis is the p-value computed?</dt><dd>the null</dd></div>
+      <div class="item"><dt>Is p = 0.03 the probability the null is true?</dt><dd>no &mdash; it conditions the wrong way</dd></div>
+      <div class="item"><dt>Does p = 0.001 mean a big effect?</dt><dd>no &mdash; a tiny effect with huge n can give it</dd></div>
+      <div class="item"><dt>Is p = 0.06 versus p = 0.04 a meaningful difference?</dt><dd>not by that threshold alone; the estimates and uncertainty matter</dd></div>
+      <div class="item"><dt>Does a p-value plus a prior determine P(null | data)?</dt><dd>no; a Bayesian analysis needs likelihood models for the hypotheses</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Two errors and power</h3>
+    <p class="concept-claim">
+      A Type I error rejects a true null (rate &alpha;); a Type II error
+      misses a real effect (rate &beta;); power = 1 &minus; &beta; is the
+      chance of detecting an effect that is really there, and it is bought
+      with sample size, effect size, or a looser &alpha;.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is a Type I error?</dt><dd>rejecting a null that is true</dd></div>
+      <div class="item"><dt>What is a Type II error?</dt><dd>failing to reject a null that is false</dd></div>
+      <div class="item"><dt>What is power?</dt><dd>the probability of detecting a real effect</dd></div>
+      <div class="item"><dt>What does an underpowered study's null result mean?</dt><dd>little &mdash; it likely could not have detected the effect</dd></div>
+      <div class="item"><dt>What happens to power as sample size grows?</dt><dd>it rises</dd></div>
+      <div class="item"><dt>What does tightening &alpha; from 0.05 to 0.01 do to power?</dt><dd>lowers it</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Significance is not importance</h3>
+    <p class="concept-claim">
+      Statistical significance means a result passes a chosen test threshold
+      under its assumptions. It does not measure practical importance. Report
+      the estimated effect and its uncertainty rather than relying on the
+      threshold alone.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does "statistically significant" literally mean?</dt><dd>the p-value meets the chosen significance threshold</dd></div>
+      <div class="item"><dt>A drug lowers blood pressure 0.2 mmHg, p &lt; 0.001 with n = 500,000; important?</dt><dd>no &mdash; detectable but clinically trivial</dd></div>
+      <div class="item"><dt>Which report conveys effect size, the p-value or the interval?</dt><dd>the interval</dd></div>
+      <div class="item"><dt>Can an effect be important but not significant?</dt><dd>yes &mdash; in a small, noisy study</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Multiple comparisons and selective reporting</h3>
+    <p class="concept-claim">
+      Test twenty true nulls at &alpha; = 0.05 and about one will "succeed"
+      by chance; running many tests and reporting only the winners
+      manufactures findings, which is why hypotheses must be declared before
+      the data are peeked at and all tests counted.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Expected false positives from 100 true nulls at &alpha; = 0.05?</dt><dd>about 5</dd></div>
+      <div class="item"><dt>What is p-hacking?</dt><dd>trying analyses until one crosses 0.05</dd></div>
+      <div class="item"><dt>What does the Bonferroni correction do for m tests?</dt><dd>tests each at &alpha;/m</dd></div>
+      <div class="item"><dt>What is publication bias?</dt><dd>significant results get published, nulls do not</dd></div>
+      <div class="item"><dt>What is preregistration for?</dt><dd>fixing the hypotheses before seeing the data</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">A sample of 100 batteries lasts a mean of 48.2 hours with standard deviation 6. Give a 95% confidence interval for the true mean life.</p>
+    <p class="problem-drills">Drills: standard error, then the &plusmn;2 recipe.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Standard error = 6/&radic;100 = 0.6.</li>
+        <li>95% interval: 48.2 &plusmn; 2 &times; 0.6.</li>
+        <li>Interval: (47.0, 49.4) hours.</li>
+        <li>Reading: the procedure that produced this interval covers the true mean 95% of the time.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">A coin is flipped 400 times and lands heads 230 times. Test whether the coin is fair.</p>
+    <p class="problem-drills">Drills: the full test &mdash; null, standard error, test statistic, verdict.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Null: p = 0.5, predicting 200 heads.</li>
+        <li>Standard deviation of the count under the null: &radic;(400 &times; 0.5 &times; 0.5) = 10.</li>
+        <li>Test statistic: (230 &minus; 200)/10 = 3.</li>
+        <li>Three standard errors out; the two-sided p-value is about 0.003.</li>
+        <li>Far beyond &alpha; = 0.05 surprise: reject fairness.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Explain what is wrong with: "p = 0.04, so there is a 96% chance our treatment works."</p>
+    <p class="problem-drills">Drills: the canonical p-value misreading.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The p-value is P(data this extreme | null true).</li>
+        <li>The quoted claim is about P(treatment works | data) &mdash; the reversed conditional.</li>
+        <li>Reversing a conditional requires Bayes' rule and a prior; none was used.</li>
+        <li>If effective treatments are rare a priori, the real P(works | data) can be far below 96%.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">A study of 20 patients finds the treatment group better, p = 0.21, and concludes "the treatment has no effect." Diagnose the conclusion.</p>
+    <p class="problem-drills">Drills: power, and what a null result does not license.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Failing to reject the null is not evidence the null is true.</li>
+        <li>With n = 20, power to detect a moderate effect is low; a miss was likely even if the effect is real.</li>
+        <li>The honest summary is the confidence interval, which here would span zero widely.</li>
+        <li>Correct conclusion: the study was too small to settle the question.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">A nutrition team tests 60 foods for association with a disease at &alpha; = 0.05 and announces the 3 that came out significant. How seriously should the 3 be taken?</p>
+    <p class="problem-drills">Drills: multiple comparisons arithmetic.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>If all 60 nulls were true, the expected number of false positives is 60 &times; 0.05 = 3.</li>
+        <li>The observed 3 significant results match pure chance exactly.</li>
+        <li>A Bonferroni threshold of 0.05/60 &asymp; 0.0008 would be needed per test.</li>
+        <li>Verdict: no evidence yet &mdash; the 3 are candidates for a fresh, preregistered study, nothing more.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>David Freedman, Robert Pisani, and Roger Purves, <cite>Statistics</cite> &mdash; the box-model account of standard errors and tests.</li>
+  <li>David Spiegelhalter, <cite>The Art of Statistics</cite> &mdash; inference and its misreadings for working readers.</li>
+  <li>Larry Wasserman, <cite>All of Statistics</cite> &mdash; the compact formal statement of everything here.</li>
+</ul>

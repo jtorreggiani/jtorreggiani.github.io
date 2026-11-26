@@ -7,9 +7,255 @@ title: Planetary Science
 description: "Notes on Planetary Science in Joe Torreggiani's knowledge base: Formation, atmospheres, and comparative planetology."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Planetary science asks why worlds differ. The solar system offers eight
+  planets and dozens of large moons built from the same original cloud at the
+  same time, yet one is a greenhouse furnace, one a frozen desert, one an
+  ocean world under ice, and one inhabited. The single idea that carries the
+  subject is that these differences are not accidents of character but
+  outcomes of a few measurable starting conditions &mdash; chiefly how far
+  from the Sun a body formed and how large it managed to grow &mdash; so
+  comparing worlds becomes a controlled experiment in what distance and size
+  do.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Planets are leftovers of star formation</h3>
+    <p class="concept-claim">
+      A collapsing cloud of gas spins up and flattens into a disk around the
+      young star; dust grains in the disk stick, grow into boulders and then
+      planetesimals &mdash; kilometer-scale building blocks &mdash; whose
+      collisions assemble planets, which is why the planets orbit in one plane
+      and one direction.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why do all planets orbit in nearly one plane?</dt><dd>they condensed from a single flattened disk</dd></div>
+      <div class="item"><dt>What is a planetesimal?</dt><dd>a kilometer-scale building block of planets</dd></div>
+      <div class="item"><dt>Why does a collapsing cloud form a disk at all?</dt><dd>its spin flattens it as it contracts</dd></div>
+      <div class="item"><dt>What are asteroids and comets, in this picture?</dt><dd>leftover planetesimals that never merged</dd></div>
+      <div class="item"><dt>What early evidence dates the solar system to 4.6 billion years?</dt><dd>radioactive dating of meteorites</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The frost line: rock inside, ice and gas outside</h3>
+    <p class="concept-claim">
+      Near the young Sun only rock and metal could condense; beyond the frost
+      line &mdash; the distance where water ice becomes stable &mdash; ices
+      joined in, giving outer planets far more solid material, enough to grab
+      and hold the disk's hydrogen: hence small rocky worlds inside, giants
+      outside.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the frost line?</dt><dd>the distance beyond which water ice condenses</dd></div>
+      <div class="item"><dt>Why are the inner planets rocky?</dt><dd>only rock and metal condensed in the inner heat</dd></div>
+      <div class="item"><dt>Why could the outer planets grow so large?</dt><dd>ice multiplied the solid material available</dd></div>
+      <div class="item"><dt>What let Jupiter capture hydrogen gas?</dt><dd>its core grew massive enough to hold it</dd></div>
+      <div class="item"><dt>What are Uranus and Neptune mostly made of?</dt><dd>ices, with modest gas envelopes</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Differentiation: worlds sort themselves by density</h3>
+    <p class="concept-claim">
+      A young planet, melted by impacts and radioactivity, separates like
+      salad dressing: iron sinks to form a core, lighter rock floats as mantle
+      and crust &mdash; differentiation &mdash; and a molten, spinning iron
+      core is also what generates a planet's magnetic field.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is differentiation?</dt><dd>a molten body sorting into layers by density</dd></div>
+      <div class="item"><dt>What does differentiation require?</dt><dd>enough heat to melt the body</dd></div>
+      <div class="item"><dt>Where did Earth's iron go?</dt><dd>it sank to form the core</dd></div>
+      <div class="item"><dt>What generates Earth's magnetic field?</dt><dd>motion in the molten iron core</dd></div>
+      <div class="item"><dt>Why does Mars lack a global magnetic field today?</dt><dd>its small core cooled and its dynamo died</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Craters as clocks</h3>
+    <p class="concept-claim">
+      Impacts rain on every surface at a roughly known rate, so crater density
+      is an age: a saturated, crater-packed surface is ancient, a smooth one
+      has been repaved by volcanism, erosion, or tectonics &mdash; reading
+      crater counts is how surfaces are dated without samples.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a heavily cratered surface indicate?</dt><dd>great age &mdash; nothing has erased the record</dd></div>
+      <div class="item"><dt>What does a smooth planetary surface imply?</dt><dd>recent resurfacing by volcanism, erosion, or tectonics</dd></div>
+      <div class="item"><dt>Why does the Moon remember impacts that Earth forgot?</dt><dd>no weather or tectonics to erase them</dd></div>
+      <div class="item"><dt>What calibrated the crater-count clock?</dt><dd>radiometric ages of Apollo lunar samples</dd></div>
+      <div class="item"><dt>Which parts of the Moon are older: dark plains or bright highlands?</dt><dd>the cratered bright highlands</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Keeping an atmosphere</h3>
+    <p class="concept-claim">
+      Gas molecules in an atmosphere move at speeds set by temperature and
+      molecular weight; any molecule that is light enough and hot enough to
+      approach the planet's escape velocity leaks to space, so holding air
+      requires enough gravity for your warmth &mdash; small or hot worlds go
+      bare.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What two properties set a molecule's thermal speed?</dt><dd>temperature and molecular weight</dd></div>
+      <div class="item"><dt>Why did the Moon keep no atmosphere?</dt><dd>its escape velocity is too low for warm gas</dd></div>
+      <div class="item"><dt>Why did Earth lose its free hydrogen but keep nitrogen?</dt><dd>hydrogen is light enough to reach escape speed</dd></div>
+      <div class="item"><dt>How does cold Titan hold an atmosphere despite its small size?</dt><dd>cold gas moves too slowly to escape</dd></div>
+      <div class="item"><dt>Besides thermal leakage, what strips atmospheres?</dt><dd>the solar wind, where no magnetic field shields</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The greenhouse effect and the Venus&ndash;Earth&ndash;Mars experiment</h3>
+    <p class="concept-claim">
+      An atmosphere transparent to sunlight but absorbing to the surface's
+      infrared glow traps heat &mdash; the greenhouse effect; Venus (runaway
+      greenhouse, 460&deg;C), Earth (moderate, habitable), and Mars (thin air,
+      frozen) are three outcomes of the same physics at three settings.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a greenhouse gas absorb?</dt><dd>the surface's outgoing infrared</dd></div>
+      <div class="item"><dt>Why is Venus hotter than closer-to-the-Sun Mercury?</dt><dd>its massive CO&#8322; atmosphere traps heat</dd></div>
+      <div class="item"><dt>Without any greenhouse effect, roughly how cold would Earth average?</dt><dd>below freezing, around -18&deg;C</dd></div>
+      <div class="item"><dt>Why is Mars frozen despite a CO&#8322; atmosphere?</dt><dd>the air is far too thin to trap much heat</dd></div>
+      <div class="item"><dt>What became of Venus's water?</dt><dd>it was lost to space as the greenhouse ran away</dd></div>
+      <div class="item"><dt>Where is most of Earth's carbon dioxide today?</dt><dd>locked in carbonate rocks and the ocean</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Moons, rings, and tidal heating</h3>
+    <p class="concept-claim">
+      The tidal stretching met in celestial mechanics can also cook: a moon on
+      a slightly eccentric orbit is kneaded by its planet's varying pull, and
+      that internal friction powers Io's volcanoes and keeps liquid oceans
+      under the ice of Europa and Enceladus &mdash; heat without sunlight.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What powers Io's volcanoes?</dt><dd>tidal kneading by Jupiter</dd></div>
+      <div class="item"><dt>Why must the heated moon's orbit be eccentric?</dt><dd>a varying distance makes the tide flex it</dd></div>
+      <div class="item"><dt>What lies beneath Europa's ice shell?</dt><dd>a global liquid-water ocean</dd></div>
+      <div class="item"><dt>Why do subsurface oceans matter for the search for life?</dt><dd>liquid water persists there without sunlight</dd></div>
+      <div class="item"><dt>What are planetary rings made of?</dt><dd>countless small orbiting particles of ice and rock</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Exoplanets: planets as a population</h3>
+    <p class="concept-claim">
+      Thousands of planets around other stars are known, almost all found
+      indirectly: a transit &mdash; the slight periodic dimming as a planet
+      crosses its star's face &mdash; gives the planet's size, and the star's
+      Doppler wobble gives its mass; together they yield density, and the
+      census shows our solar system's layout is not the default.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a transit measure?</dt><dd>the planet's size, from the dip in starlight</dd></div>
+      <div class="item"><dt>What does the star's Doppler wobble measure?</dt><dd>the planet's mass</dd></div>
+      <div class="item"><dt>What do size and mass together reveal?</dt><dd>density, hence rough composition</dd></div>
+      <div class="item"><dt>What surprised astronomers about the first exoplanets found?</dt><dd>giant planets orbiting scorchingly close to their stars</dd></div>
+      <div class="item"><dt>What is the most common planet size found &mdash; and missing from our system?</dt><dd>between Earth and Neptune</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">The Moon's escape velocity is 2.4 km/s. Explain quantitatively why it holds no air, while Earth (11.2 km/s) keeps nitrogen.</p>
+    <p class="problem-drills">Drills: the thermal-speed-versus-escape-velocity test for atmospheres.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Rule of thumb: gas leaks away over geologic time when typical thermal speed exceeds about 1/6 of escape velocity.</li>
+        <li>Lunar daytime temperature is Earth-like or hotter, so molecular speeds match Earth's.</li>
+        <li>Nitrogen at room temperature moves at roughly 0.5 km/s.</li>
+        <li>Moon's threshold: 2.4/6 = 0.4 km/s &mdash; nitrogen exceeds it and escapes.</li>
+        <li>Earth's threshold: 11.2/6 &asymp; 1.9 km/s &mdash; nitrogen is far below it and stays.</li>
+        <li>Hydrogen (about 2 km/s thermal) beats even Earth's threshold &mdash; which is why Earth has no free hydrogen.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Mars's southern highlands are saturated with craters; the northern lowlands have few. What is the reading, step by step?</p>
+    <p class="problem-drills">Drills: crater counting as stratigraphy.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Impact rate is roughly uniform across one planet's surface.</li>
+        <li>So a difference in crater density must be a difference in surface age.</li>
+        <li>Saturated highlands: ancient crust, essentially unresurfaced since the heavy early bombardment.</li>
+        <li>Sparse lowlands: something &mdash; volcanism, sediments, perhaps a former ocean &mdash; repaved them later.</li>
+        <li>Conclusion: Mars was geologically active well after its crust formed, concentrated in the north.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">A transit dims a Sun-like star by 1%. How large is the planet?</p>
+    <p class="problem-drills">Drills: transit depth as an area ratio.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The dimming fraction equals the planet's disk area over the star's disk area.</li>
+        <li>Area ratio 0.01 means radius ratio &radic;0.01 = 0.1.</li>
+        <li>The planet's radius is a tenth of the star's.</li>
+        <li>The Sun is about 10 times Jupiter's radius, so this is a Jupiter-sized planet.</li>
+        <li>An Earth-sized planet would dim the star only 0.01% &mdash; why Earth-hunting needs space telescopes.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Estimate a planet's no-atmosphere equilibrium temperature at Earth's distance, and reconcile it with Earth's actual average.</p>
+    <p class="problem-drills">Drills: energy balance, then the greenhouse correction.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Balance: sunlight absorbed = infrared radiated.</li>
+        <li>The planet intercepts sunlight on a disk (&pi;R&sup2;) but radiates from a sphere (4&pi;R&sup2;) &mdash; a factor of 4 dilution.</li>
+        <li>With Earth's reflectivity (about 0.3) the balance gives roughly 255 K, or -18&deg;C.</li>
+        <li>Earth's measured average is about +15&deg;C.</li>
+        <li>The 33-degree difference is the greenhouse effect of water vapor and CO&#8322;.</li>
+        <li>Run the same balance at Venus: even absorbing less sunlight than Earth (its clouds reflect most of it), its surface is 460&deg;C &mdash; almost entirely greenhouse.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">From mass and radius, decide what an exoplanet is made of: a world with Earth's radius but 8 times Earth's mass.</p>
+    <p class="problem-drills">Drills: density as the composition diagnostic.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Density scales as mass over radius cubed.</li>
+        <li>Same radius, 8&times; mass: density is 8 times Earth's &mdash; about 44 g/cm&sup3;.</li>
+        <li>No rock reaches that; even pure iron compressed at these pressures falls short of 8&times; Earth's mean density.</li>
+        <li>Suspect the measurements before the planet: such a world is physically implausible.</li>
+        <li>The honest reading of extreme densities is usually an error bar, not an exotic composition &mdash; a working lesson in the method.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Imke de Pater and Jack Lissauer, <cite>Planetary Sciences</cite> &mdash; the comprehensive graduate reference across the whole field.</li>
+  <li>William K. Hartmann, <cite>Moons and Planets</cite> &mdash; comparative planetology organized by process rather than by planet.</li>
+  <li>David Catling and James Kasting, <cite>Atmospheric Evolution on Inhabited and Lifeless Worlds</cite> &mdash; atmospheres, escape, and greenhouse physics in depth.</li>
+</ul>

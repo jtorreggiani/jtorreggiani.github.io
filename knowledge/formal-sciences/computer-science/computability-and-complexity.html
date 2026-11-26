@@ -7,9 +7,274 @@ title: Computability and Complexity
 description: "Notes on Computability and Complexity in Joe Torreggiani's knowledge base: Decidability, reductions, and the complexity classes."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  This topic draws the two great boundary lines of the field: between what
+  any algorithm can solve at all, and &mdash; within the solvable &mdash;
+  between what can be solved affordably and what cannot. The single idea
+  that carries both halves is the reduction: translating one problem into
+  another so that a solution to the second would solve the first. Reductions
+  let a single impossibility (the halting problem) condemn whole families of
+  problems, and a single hard problem (satisfiability) stand for thousands.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">The Turing machine</h3>
+    <p class="concept-claim">
+      A Turing machine is the field's reference model of computation: a
+      finite control reading and writing one symbol at a time on an
+      unbounded tape &mdash; deliberately minimal, so that anything proved
+      impossible for it is impossible for want of ideas, not want of parts.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What are a Turing machine's two components?</dt><dd>a finite control and an unbounded tape</dd></div>
+      <div class="item"><dt>Why is the model kept so minimal?</dt><dd>so impossibility results cannot blame missing features</dd></div>
+      <div class="item"><dt>What is unbounded in a Turing machine?</dt><dd>the tape; the control stays finite</dd></div>
+      <div class="item"><dt>Does giving a Turing machine more tapes enlarge what it can compute?</dt><dd>no &mdash; only, at most, how fast</dd></div>
+      <div class="item"><dt>What is a universal Turing machine?</dt><dd>one that runs any machine from its encoded description</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The Church-Turing thesis</h3>
+    <p class="concept-claim">
+      The Church-Turing thesis holds that everything effectively computable
+      is computable by a Turing machine; it is a thesis, not a theorem,
+      because "effectively computable" is informal &mdash; but every
+      mechanical model ever proposed has turned out exactly equivalent.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why is the Church-Turing thesis not a theorem?</dt><dd>"effectively computable" is an informal notion</dd></div>
+      <div class="item"><dt>What evidence supports the thesis?</dt><dd>every proposed mechanical model proves equivalent</dd></div>
+      <div class="item"><dt>What does the thesis let an impossibility proof claim?</dt><dd>no algorithm at all exists, in any formalism</dd></div>
+      <div class="item"><dt>Does a modern programming language outcompute a Turing machine?</dt><dd>no &mdash; it computes exactly the same functions</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Decidable and recognizable</h3>
+    <p class="concept-claim">
+      A yes/no problem is <em>decidable</em> when some algorithm answers
+      correctly and halts on every input; it is merely
+      <em>recognizable</em> when an algorithm halts with yes on every yes
+      instance but may run forever on a no &mdash; a one-sided guarantee.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a decider do on every input?</dt><dd>halts with the correct yes-or-no answer</dd></div>
+      <div class="item"><dt>Where may a recognizer fail to halt?</dt><dd>on no instances</dd></div>
+      <div class="item"><dt>Is every decidable problem recognizable?</dt><dd>yes &mdash; a decider is already a recognizer</dd></div>
+      <div class="item"><dt>If a problem and its complement are both recognizable, what follows?</dt><dd>it is decidable &mdash; run both recognizers in parallel</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The halting problem</h3>
+    <p class="concept-claim">
+      Whether a given program halts on a given input is undecidable: any
+      claimed decider can be fed a program built to do the opposite of
+      whatever the decider predicts about it, a self-reference that leaves
+      no consistent answer &mdash; possible only because programs are data.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the halting problem?</dt><dd>decide whether a given program halts on a given input</dd></div>
+      <div class="item"><dt>What move defeats every claimed halting decider?</dt><dd>a program that does the opposite of the prediction about itself</dd></div>
+      <div class="item"><dt>What earlier idea makes that self-reference possible?</dt><dd>programs are data, so a program can take itself as input</dd></div>
+      <div class="item"><dt>Is the halting problem recognizable?</dt><dd>yes &mdash; run the program and say yes if it halts</dd></div>
+      <div class="item"><dt>Can a cleverer language make halting decidable?</dt><dd>no &mdash; the diagonal argument applies to any formalism</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Reductions</h3>
+    <p class="concept-claim">
+      Problem <var>A</var> reduces to problem <var>B</var> when an algorithm
+      can translate any instance of <var>A</var> into an instance of
+      <var>B</var> with the same answer; hardness then flows backwards
+      &mdash; if <var>A</var> is undecidable and <var>A</var> reduces to
+      <var>B</var>, then <var>B</var> is undecidable too.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does a reduction from <var>A</var> to <var>B</var> provide?</dt><dd>a translation of <var>A</var>-instances to <var>B</var>-instances, answers preserved</dd></div>
+      <div class="item"><dt>Which direction does hardness flow along a reduction?</dt><dd>from the reduced problem to the target</dd></div>
+      <div class="item"><dt>If undecidable <var>A</var> reduces to <var>B</var>, what is <var>B</var>?</dt><dd>undecidable</dd></div>
+      <div class="item"><dt>If <var>A</var> reduces to decidable <var>B</var>, what is <var>A</var>?</dt><dd>decidable &mdash; translate, then decide</dd></div>
+      <div class="item"><dt>What is the usual proof that a new problem is undecidable?</dt><dd>reduce the halting problem to it</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Rice's theorem</h3>
+    <p class="concept-claim">
+      Rice's theorem generalises the halting result: every non-trivial
+      question about what a program <em>computes</em> &mdash; its
+      input/output behaviour, rather than its text &mdash; is undecidable,
+      which is why perfect automatic verification of behaviour is off the
+      table.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What kind of question does Rice's theorem cover?</dt><dd>non-trivial questions about a program's input/output behaviour</dd></div>
+      <div class="item"><dt>What does "non-trivial" mean there?</dt><dd>some programs have the property and some do not</dd></div>
+      <div class="item"><dt>Is "does this program ever output 0?" decidable?</dt><dd>no &mdash; it is a non-trivial behavioural property</dd></div>
+      <div class="item"><dt>Is "is this program longer than 100 symbols?" decidable?</dt><dd>yes &mdash; it asks about the text, not the behaviour</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">P and NP</h3>
+    <p class="concept-claim">
+      Among decidable problems, <var>P</var> holds those solvable in time
+      polynomial in the input size &mdash; the formal rendering of
+      "affordable" &mdash; while <var>NP</var> holds those whose yes
+      instances can be <em>verified</em> in polynomial time given a
+      certificate; whether finding is ever as easy as checking is the open
+      <var>P</var> vs <var>NP</var> question.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does membership in <var>P</var> mean?</dt><dd>solvable in polynomial time</dd></div>
+      <div class="item"><dt>What does membership in <var>NP</var> mean?</dt><dd>yes instances checkable in polynomial time with a certificate</dd></div>
+      <div class="item"><dt>Is <var>P</var> contained in <var>NP</var>?</dt><dd>yes &mdash; a solver is its own checker</dd></div>
+      <div class="item"><dt>What is the certificate for "this number is composite"?</dt><dd>a non-trivial factor</dd></div>
+      <div class="item"><dt>What is the status of <var>P</var> = <var>NP</var>?</dt><dd>open &mdash; neither proved nor refuted</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">NP-completeness</h3>
+    <p class="concept-claim">
+      An <var>NP</var>-complete problem is one in <var>NP</var> to which
+      every problem in <var>NP</var> reduces in polynomial time; the
+      Cook-Levin theorem showed Boolean satisfiability is such a problem, so
+      a polynomial algorithm for any one of them would collapse all of
+      <var>NP</var> into <var>P</var>.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What two conditions make a problem <var>NP</var>-complete?</dt><dd>it is in <var>NP</var>, and all of <var>NP</var> reduces to it</dd></div>
+      <div class="item"><dt>What did the Cook-Levin theorem establish?</dt><dd>Boolean satisfiability is <var>NP</var>-complete</dd></div>
+      <div class="item"><dt>What would a polynomial algorithm for one <var>NP</var>-complete problem imply?</dt><dd><var>P</var> = <var>NP</var></dd></div>
+      <div class="item"><dt>How is a new problem shown <var>NP</var>-complete in practice?</dt><dd>reduce a known <var>NP</var>-complete problem to it</dd></div>
+      <div class="item"><dt>What does an <var>NP</var>-completeness proof tell a practitioner?</dt><dd>stop seeking an exact fast algorithm; change the goal</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Living with hardness</h3>
+    <p class="concept-claim">
+      An intractable problem is not a dead end: approximation algorithms
+      trade exactness for a provable bound, heuristics trade guarantees for
+      typical-case speed, and restricting the inputs often lands the special
+      case back in <var>P</var>.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does an approximation algorithm guarantee?</dt><dd>an answer provably within a bound of optimal</dd></div>
+      <div class="item"><dt>What does a heuristic give up?</dt><dd>the guarantee &mdash; it may fail on some inputs</dd></div>
+      <div class="item"><dt>How can restricting inputs defeat hardness?</dt><dd>the special case may lie in <var>P</var></dd></div>
+      <div class="item"><dt>Does <var>NP</var>-completeness forbid solving large real instances?</dt><dd>no &mdash; real instances are often far from worst case</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">Reconstruct the diagonal argument that no halting decider exists.</p>
+    <p class="problem-drills">Drills: the self-reference move, step by step, until the contradiction is forced.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Suppose decider <var>H</var>(<var>p</var>, <var>x</var>) correctly answers whether program <var>p</var> halts on input <var>x</var>.</li>
+        <li>Build <var>D</var>(<var>p</var>): ask <var>H</var>(<var>p</var>, <var>p</var>); if yes, loop forever; if no, halt.</li>
+        <li><var>D</var> is a legitimate program &mdash; programs are data, so <var>D</var> can be built and can receive itself.</li>
+        <li>Run <var>D</var>(<var>D</var>). If <var>H</var> says it halts, <var>D</var> loops; if <var>H</var> says it loops, <var>D</var> halts.</li>
+        <li>Either way <var>H</var> was wrong about <var>D</var>(<var>D</var>). No such <var>H</var> exists.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Show that "does program <var>p</var> halt on empty input?" is undecidable, by reduction from the halting problem.</p>
+    <p class="problem-drills">Drills: building the translation, then checking hardness flows the right way.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Given any halting instance (<var>p</var>, <var>x</var>), construct program <var>q</var>: "ignore my input; run <var>p</var> on the hard-coded <var>x</var>."</li>
+        <li><var>q</var> halts on empty input exactly when <var>p</var> halts on <var>x</var> &mdash; answers are preserved.</li>
+        <li>The construction of <var>q</var> is itself an algorithm: paste <var>x</var> into a template.</li>
+        <li>So a decider for empty-input halting would decide the halting problem.</li>
+        <li>The halting problem is undecidable, so empty-input halting is too. Note the direction: the known-hard problem was reduced <em>to</em> the new one.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">Show that Boolean satisfiability is in <var>NP</var>.</p>
+    <p class="problem-drills">Drills: the certificate-and-checker pattern that defines <var>NP</var> membership.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>The problem: does some true/false assignment make a given formula true?</li>
+        <li>Certificate: the satisfying assignment itself &mdash; one truth value per variable, linear in size.</li>
+        <li>Checker: substitute the values and evaluate the formula, one pass over its symbols.</li>
+        <li>Evaluation is polynomial in the formula's length, so yes instances verify in polynomial time: satisfiability is in <var>NP</var>.</li>
+        <li>Nothing here finds the assignment &mdash; that gap between checking and finding is the whole question.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A vertex cover is a set of vertices touching every edge; an independent
+      set is a set of vertices with no edge between them. Show the two
+      problems reduce to each other.
+    </p>
+    <p class="problem-drills">Drills: a polynomial reduction where the translation is a single complement.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Claim: <var>S</var> is an independent set exactly when its complement <var>V</var> &minus; <var>S</var> is a vertex cover.</li>
+        <li>If <var>S</var> is independent, every edge has at most one end in <var>S</var>, so at least one end in <var>V</var> &minus; <var>S</var>: a cover.</li>
+        <li>If <var>V</var> &minus; <var>S</var> is a cover, no edge has both ends in <var>S</var>: independent.</li>
+        <li>So "independent set of size &ge; <var>k</var>?" translates to "vertex cover of size &le; <var>V</var> &minus; <var>k</var>?" &mdash; a constant-time rewrite.</li>
+        <li>Hardness flows both ways: each is <var>NP</var>-complete if the other is.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Classify each as decidable or undecidable: (a) does <var>p</var> contain
+      a loop statement? (b) does <var>p</var> halt within 1,000 steps on
+      <var>x</var>? (c) does <var>p</var> compute the same function as
+      <var>q</var>?
+    </p>
+    <p class="problem-drills">Drills: the text-versus-behaviour line that Rice's theorem draws.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>(a) asks about the program's text. Scan the source: decidable.</li>
+        <li>(b) bounds the run: simulate 1,000 steps and look. Always halts: decidable.</li>
+        <li>Note (b) escapes undecidability because the bound removes the "forever" from halting.</li>
+        <li>(c) asks about input/output behaviour, and is non-trivial (some pairs agree, some do not).</li>
+        <li>By Rice's theorem, (c) is undecidable &mdash; program equivalence cannot be automated in general.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Michael Sipser, <cite>Introduction to the Theory of Computation</cite> &mdash; the standard treatment of decidability, reductions, and the classes.</li>
+  <li>Sanjeev Arora and Boaz Barak, <cite>Computational Complexity: A Modern Approach</cite> &mdash; the complexity half in full depth.</li>
+  <li>Michael Garey and David Johnson, <cite>Computers and Intractability</cite> &mdash; the classic guide to <var>NP</var>-completeness and its catalogue of problems.</li>
+  <li>Charles Petzold, <cite>The Annotated Turing</cite> &mdash; Turing's 1936 paper read line by line.</li>
+</ul>

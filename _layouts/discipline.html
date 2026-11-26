@@ -15,6 +15,21 @@ layout: base
   </div>
 </header>
 
+<section class="section section--ref" aria-labelledby="definition-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading" id="definition-heading">What this is</h2>
+    <p>{{ discipline.definition }}</p>
+    <h3 class="core-heading">A concrete example</h3>
+    <p>{{ discipline.example }}</p>
+    <h3 class="core-heading">Core detail</h3>
+    <dl class="item-list">
+      {% for item in discipline.core %}
+      <div class="item"><dt>{{ item.q }}</dt><dd>{{ item.a }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+
 <section class="section section--ref" id="subdisciplines" aria-labelledby="subdisciplines-heading">
   <div class="container">
     <h2 class="section-heading" id="subdisciplines-heading">Subdisciplines</h2>

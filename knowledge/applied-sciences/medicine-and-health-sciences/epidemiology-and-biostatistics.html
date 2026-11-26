@@ -7,9 +7,37 @@ title: Epidemiology and Biostatistics
 description: "Notes on Epidemiology and Biostatistics in Joe Torreggiani's knowledge base: Study design, risk measures, and screening."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">Introductory core notes. Read the explanation before trying to recall the answers. <a href="{{ site.baseurl }}/knowledge/#format">How to use these notes.</a></p>
+
+<h2>The whole, before the parts</h2>
+<p>Epidemiology studies the distribution and causes of health events in populations. Biostatistics provides methods for analyzing health data and expressing uncertainty. Counts need a defined population and time period to be interpretable.</p>
+
+<h2>Core concepts</h2>
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Incidence proportion</h3>
+    <p class="concept-claim">Incidence proportion is the share of an initially at-risk group developing a condition during a period.</p>
+    <dl class="item-list"><div class="item"><dt>Does incidence proportion count only newly occurring cases?</dt><dd>yes</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Prevalence</h3>
+    <p class="concept-claim">Prevalence is the share of a population with a condition at a specified time.</p>
+    <dl class="item-list"><div class="item"><dt>Can prevalence include long-standing cases?</dt><dd>yes</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Confounding</h3>
+    <p class="concept-claim">Confounding occurs when another factor distorts an apparent exposure–outcome relationship.</p>
+    <dl class="item-list"><div class="item"><dt>Does an observed association alone establish causation?</dt><dd>no</dd></div></dl>
+  </li>
+</ol>
+
+<h2>Try an example</h2>
+<p>In a fixed group of 100 people initially without a condition, 5 develop it during one year. What is the one-year incidence proportion?</p>
+<details class="problem-steps">
+  <summary>Show the reasoning</summary>
+  <p>It is 5 / 100 = 5%. This is the proportion developing the condition during that year, not a measure of all existing cases.</p>
+</details>
+
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section2.html">CDC: Principles of Epidemiology, measures of risk</a> — background and further study for this introduction.</li></ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

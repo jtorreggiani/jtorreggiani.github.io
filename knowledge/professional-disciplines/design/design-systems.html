@@ -7,9 +7,37 @@ title: Design Systems
 description: "Notes on Design Systems in Joe Torreggiani's knowledge base: Tokens, components, and documentation as product."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">Introductory core notes. Read the explanation before trying to recall the answers. <a href="{{ site.baseurl }}/knowledge/#format">How to use these notes.</a></p>
+
+<h2>The whole, before the parts</h2>
+<p>A design system combines reusable components, guidance, and shared decisions. It supports consistency while requiring maintenance and judgment about where a pattern does or does not fit.</p>
+
+<h2>Core concepts</h2>
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">Component</h3>
+    <p class="concept-claim">A component is a reusable interface element with defined behavior.</p>
+    <dl class="item-list"><div class="item"><dt>Why share a component rather than just its appearance?</dt><dd>behavior also needs consistency</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Design token</h3>
+    <p class="concept-claim">A design token names a reusable design value such as spacing or color.</p>
+    <dl class="item-list"><div class="item"><dt>What does changing a shared token enable?</dt><dd>coordinated changes wherever it is used</dd></div></dl>
+  </li>
+  <li class="concept">
+    <h3 class="concept-title">Governance</h3>
+    <p class="concept-claim">Governance defines how a design system is maintained and changed.</p>
+    <dl class="item-list"><div class="item"><dt>Why define who reviews component changes?</dt><dd>to coordinate quality and compatibility</dd></div></dl>
+  </li>
+</ol>
+
+<h2>Try an example</h2>
+<p>Two teams copy a button component and later change their copies separately. What maintenance problem can appear?</p>
+<details class="problem-steps">
+  <summary>Show the reasoning</summary>
+  <p>The copies can diverge in behavior and accessibility. A maintained shared component and clear contribution process help coordinate changes.</p>
+</details>
+
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://designsystem.digital.gov/">US Web Design System</a> — background and further study for this introduction.</li></ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

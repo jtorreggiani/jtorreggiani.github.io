@@ -7,9 +7,241 @@ title: Biological Basis of Behavior
 description: "Notes on Biological Basis of Behavior in Joe Torreggiani's knowledge base: Neurons, neurotransmitters, and brain organization."
 ---
 
-{% comment %}
-  Notes go here as plain HTML sections, replacing this comment. While the body
-  is empty the layout shows a placeholder instead. Use <h2> for top-level note
-  headings -- the page <h1>, summary, and prerequisites are rendered by the
-  layout from _data/knowledge.yml.
-{% endcomment %}
+<p class="note-method">
+  One fact per item, shortest correct answer, derivation steps kept.
+  <a href="{{ site.baseurl }}/knowledge/#format">Why the notes look like this.</a>
+</p>
+
+<h2>The whole, before the parts</h2>
+
+<p>
+  Everything a mind does is carried by cells signaling other cells. This topic
+  is the hardware account of behavior: how a single brain cell fires, how the
+  firing crosses the gap to the next cell, and how billions of such cells are
+  organized into regions whose damage or chemistry changes what a person can
+  do, feel, and remember. The one idea that carries it is that the signal
+  inside a cell is electrical and the signal between cells is chemical &mdash;
+  and that nearly every drug, disorder, and therapy in later topics works by
+  touching the chemical half.
+</p>
+
+<h2>Core concepts</h2>
+
+<ol class="concept-list" role="list">
+  <li class="concept">
+    <h3 class="concept-title">The neuron and the action potential</h3>
+    <p class="concept-claim">
+      A neuron is a cell specialized for signaling: inputs arrive on its
+      dendrites, and when they push the cell past a threshold, an action
+      potential &mdash; a brief, all-or-none electrical impulse &mdash; travels
+      down its axon to the output end.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does "all-or-none" mean for an action potential?</dt><dd>it fires at full size or not at all</dd></div>
+      <div class="item"><dt>How does a neuron signal a stronger stimulus, if not with a bigger impulse?</dt><dd>by firing more often</dd></div>
+      <div class="item"><dt>Which part of the neuron receives; which part sends?</dt><dd>dendrites receive; the axon sends</dd></div>
+      <div class="item"><dt>What must inputs do to trigger a firing?</dt><dd>push the cell past its threshold</dd></div>
+      <div class="item"><dt>What does the myelin coating on many axons do?</dt><dd>speeds the impulse along the axon</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">The synapse</h3>
+    <p class="concept-claim">
+      Neurons do not touch: at the synapse, the arriving impulse releases a
+      chemical messenger &mdash; a neurotransmitter &mdash; that crosses the
+      gap and either excites or inhibits the next cell, after which it is
+      broken down or pumped back (reuptake) into the sending cell.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What converts the electrical signal to a chemical one?</dt><dd>the synapse</dd></div>
+      <div class="item"><dt>What are the two directions a neurotransmitter can push the receiving cell?</dt><dd>toward firing or away from it</dd></div>
+      <div class="item"><dt>What is reuptake?</dt><dd>the sending cell pumping the transmitter back in</dd></div>
+      <div class="item"><dt>Why does blocking reuptake strengthen a signal?</dt><dd>the transmitter stays in the gap longer</dd></div>
+      <div class="item"><dt>Why must some neurons inhibit rather than excite?</dt><dd>without inhibition, activity runs away (as in a seizure)</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Drugs act at the synapse</h3>
+    <p class="concept-claim">
+      An agonist is a drug that mimics or boosts a neurotransmitter's effect;
+      an antagonist blocks it &mdash; and this one distinction, plus knowing
+      which transmitter system a drug touches, explains most psychoactive
+      drug action.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What does an antagonist do at a receptor?</dt><dd>occupies it without activating it</dd></div>
+      <div class="item"><dt>An SSRI blocks serotonin reuptake. Agonist or antagonist in effect?</dt><dd>agonist &mdash; it boosts serotonin signaling</dd></div>
+      <div class="item"><dt>Why does repeated drug use often require higher doses?</dt><dd>the synapses adapt, reducing the drug's effect (tolerance)</dd></div>
+      <div class="item"><dt>Antipsychotics block dopamine receptors. What does that make them?</dt><dd>dopamine antagonists</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Organization of the brain</h3>
+    <p class="concept-claim">
+      The brain is organized roughly from the brainstem up: structures near
+      the spinal cord keep the body alive, the midbrain and limbic structures
+      handle alarm, reward, and memory formation, and the folded outer cortex
+      &mdash; the newest layer &mdash; carries perception, language, and
+      planning.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>Why does severe brainstem damage kill when severe cortex damage often does not?</dt><dd>the brainstem runs breathing and heartbeat</dd></div>
+      <div class="item"><dt>What is the amygdala's role, in one phrase?</dt><dd>flagging threat and emotional significance</dd></div>
+      <div class="item"><dt>Damage to the hippocampus leaves old memories but prevents new ones. What does that localize?</dt><dd>forming new long-term memories</dd></div>
+      <div class="item"><dt>Where is deliberate planning and impulse control concentrated?</dt><dd>the frontal lobes</dd></div>
+      <div class="item"><dt>What does the cerebellum coordinate?</dt><dd>balance and fine movement</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Localization and lateralization</h3>
+    <p class="concept-claim">
+      Functions are localized &mdash; specific regions carry specific jobs, as
+      strokes show &mdash; and some are lateralized to one hemisphere: in most
+      people the left hemisphere carries language, which split-brain patients
+      made vivid.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What is the classic evidence that a function lives in a region?</dt><dd>damage there removes the function</dd></div>
+      <div class="item"><dt>Broca's area damage: what is lost, what is kept?</dt><dd>producing speech is lost; understanding largely kept</dd></div>
+      <div class="item"><dt>Which hemisphere controls the left hand?</dt><dd>the right hemisphere</dd></div>
+      <div class="item"><dt>What surgery created split-brain patients, and why was it done?</dt><dd>cutting the hemispheres' connection, to stop seizures</dd></div>
+      <div class="item"><dt>Why could a split-brain patient not name an object held in the left hand?</dt><dd>the right hemisphere felt it but lacks speech</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Plasticity</h3>
+    <p class="concept-claim">
+      Localization is not fixed wiring: synapses strengthen with use &mdash;
+      the cellular basis of learning &mdash; and after injury or practice,
+      nearby tissue can take over functions, most readily in young brains.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What changes physically when something is learned?</dt><dd>the strength of synapses</dd></div>
+      <div class="item"><dt>Why do children recover language after left-hemisphere damage better than adults?</dt><dd>young brains reassign functions more readily</dd></div>
+      <div class="item"><dt>String players show enlarged cortical maps for the fingering hand. What does this show?</dt><dd>use reshapes cortical territory</dd></div>
+      <div class="item"><dt>What does plasticity imply about "the region for X" claims?</dt><dd>they describe a default, not a fixed assignment</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Hormones and the stress response</h3>
+    <p class="concept-claim">
+      Beside the fast wiring runs a slow chemical channel: glands release
+      hormones into the blood, and under threat the brain drives the adrenal
+      glands to release adrenaline and then cortisol &mdash; a system built
+      for short emergencies that damages health when run continuously.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>How do hormones differ from neurotransmitters in delivery?</dt><dd>they travel by blood, slower and body-wide</dd></div>
+      <div class="item"><dt>What is cortisol's job in an emergency?</dt><dd>mobilizing energy for a sustained response</dd></div>
+      <div class="item"><dt>Why is chronic stress harmful if the stress system is adaptive?</dt><dd>it is built for bursts, not constant activation</dd></div>
+      <div class="item"><dt>Which responds first to a sudden threat &mdash; adrenaline or cortisol?</dt><dd>adrenaline</dd></div>
+    </dl>
+  </li>
+
+  <li class="concept">
+    <h3 class="concept-title">Methods: lesions, EEG, fMRI</h3>
+    <p class="concept-claim">
+      Each brain method trades one thing for another: lesion studies show a
+      region is necessary but wait on accidents; EEG times brain activity
+      finely but places it poorly; fMRI places activity well but times it
+      poorly and shows correlation with a task, not necessity for it.
+    </p>
+    <dl class="item-list">
+      <div class="item"><dt>What can a lesion study show that fMRI cannot?</dt><dd>that the region is necessary for the function</dd></div>
+      <div class="item"><dt>What does fMRI actually measure?</dt><dd>blood-flow changes that track neural activity</dd></div>
+      <div class="item"><dt>Millisecond timing of a response: EEG or fMRI?</dt><dd>EEG</dd></div>
+      <div class="item"><dt>"Region X lit up during empathy" &mdash; what is the overreach?</dt><dd>activity is correlation, not a necessary role</dd></div>
+    </dl>
+  </li>
+</ol>
+
+<h2>Problems that prove it</h2>
+
+<ol class="problem-list">
+  <li class="problem">
+    <p class="problem-ask">
+      Trace the full path of a signal from one neuron to the next, in order,
+      starting from inputs on the dendrites.
+    </p>
+    <p class="problem-drills">Drills: the electrical-then-chemical sequence that everything else assumes.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Inputs on the dendrites sum &mdash; some pushing toward firing, some away.</li>
+        <li>The sum crosses threshold; an all-or-none action potential launches.</li>
+        <li>The impulse travels the axon, sped by myelin where present.</li>
+        <li>At the synapse, arrival triggers neurotransmitter release into the gap.</li>
+        <li>The transmitter binds receptors on the next cell, exciting or inhibiting it.</li>
+        <li>The transmitter is cleared &mdash; broken down or taken back by reuptake &mdash; resetting the synapse.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      Predict the synaptic effect of each drug: (a) a drug blocking serotonin
+      reuptake; (b) a drug blocking dopamine receptors; (c) a drug mimicking
+      endorphins at their receptors.
+    </p>
+    <p class="problem-drills">Drills: agonist/antagonist reasoning from mechanism to effect.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>(a) Blocked reuptake leaves serotonin in the gap longer, so signaling strengthens: a functional agonist. This is the SSRI mechanism.</li>
+        <li>(b) Occupied dopamine receptors cannot be activated, so signaling weakens: an antagonist. This is how classic antipsychotics act.</li>
+        <li>(c) A mimic activates the receptor itself, so signaling strengthens without the natural transmitter: a direct agonist. This is how opioids act.</li>
+        <li>Check each answer the same way: find what the drug does to the receptor or the gap, then ask whether the downstream cell hears more or less.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A patient speaks fluently but in nonsense, and cannot follow spoken
+      instructions; another speaks in effortful fragments that make sense,
+      and follows instructions well. Localize each.
+    </p>
+    <p class="problem-drills">Drills: a lesion-reasoning case &mdash; from the sparing pattern to the region.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>Separate the two abilities: producing speech and comprehending it.</li>
+        <li>Patient one produces easily but comprehends poorly &mdash; production machinery intact, comprehension damaged. That is Wernicke's area, in the left temporal lobe.</li>
+        <li>Patient two comprehends but cannot produce fluently &mdash; the reverse pattern. That is Broca's area, in the left frontal lobe.</li>
+        <li>The dissociation in both directions is the evidence that production and comprehension are distinct, separately localized functions.</li>
+      </ol>
+    </details>
+  </li>
+
+  <li class="problem">
+    <p class="problem-ask">
+      A study reports that a brain region activates in fMRI whenever subjects
+      feel regret, and concludes the region "generates regret." Grade the
+      inference.
+    </p>
+    <p class="problem-drills">Drills: matching a method's evidence to the strength of the claim.</p>
+    <details class="problem-steps">
+      <summary>Derivation steps</summary>
+      <ol>
+        <li>fMRI shows blood flow correlated with the task &mdash; the region is active during regret, nothing stronger.</li>
+        <li>The region might respond to regret, contribute one part, or compute something regret merely includes (e.g. comparing outcomes).</li>
+        <li>"Generates" claims necessity; necessity needs lesion-type evidence &mdash; does regret survive when the region is damaged?</li>
+        <li>Fair conclusion: the region's activity accompanies regret; its role is undetermined.</li>
+      </ol>
+    </details>
+  </li>
+</ol>
+
+<h2>Sources</h2>
+
+<ul class="source-list">
+  <li>Eric Kandel et&nbsp;al., <cite>Principles of Neural Science</cite> &mdash; the definitive reference for neurons, synapses, and systems.</li>
+  <li>Robert Sapolsky, <cite>Behave</cite> &mdash; brain, hormones, and behavior connected across timescales, with the stress system done properly.</li>
+  <li>Michael Gazzaniga, <cite>The Bisected Brain</cite> &mdash; the split-brain work from its principal investigator.</li>
+</ul>
