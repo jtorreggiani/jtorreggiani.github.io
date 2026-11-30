@@ -70,6 +70,34 @@ class KnowledgeNavigation(unittest.TestCase):
                 expected.append(parent + slugs[index + 1] + '/')
             self.assertEqual(Links(pager).links, expected)
 
+    def test_systems_thinking_learning_paths(self):
+        parent = '/knowledge/formal-sciences/systems-and-information-theory/systems-thinking-fundamentals/'
+        slugs = ['hard-systems', 'system-dynamics', 'cybernetics',
+                 'soft-systems', 'critical-systems', 'complexity']
+        hub = page(parent)
+        self.assertIn('<h1 class="page-title">Systems Thinking</h1>', hub)
+        for index, slug in enumerate(slugs):
+            url = parent + slug + '/'
+            self.assertIn(url, Links(hub).links)
+            text = page(url)
+            crumb = re.search(r'<nav class="breadcrumb".*?</nav>', text, re.S).group()
+            self.assertEqual(Links(crumb).links, [
+                '/knowledge/', '/knowledge/formal-sciences/',
+                '/knowledge/formal-sciences/systems-and-information-theory/', parent])
+            for stage in ('idea', 'trace', 'method', 'limits', 'practice'):
+                self.assertIn(f'id="{stage}"', text)
+                self.assertIn(f'#{stage}', Links(text).links)
+            self.assertNotIn('#code', Links(text).links)
+            self.assertNotIn('Data Structures', text)
+            self.assertNotIn('Previous algorithm', text)
+            pager = re.search(r'<nav class="topic-pager".*?</nav>', text, re.S).group()
+            expected = []
+            if index:
+                expected.append(parent + slugs[index - 1] + '/')
+            if index + 1 < len(slugs):
+                expected.append(parent + slugs[index + 1] + '/')
+            self.assertEqual(Links(pager).links, expected)
+
     def test_all_knowledge_links_resolve(self):
         pages = list((SITE / 'knowledge').rglob('*.html'))
         self.assertGreater(len(pages), 230)

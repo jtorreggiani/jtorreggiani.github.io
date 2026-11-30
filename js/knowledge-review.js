@@ -9,24 +9,189 @@
   const field = name => dialog.querySelector('[data-review-' + name + ']');
   const normalized = value => value.replace(/\s+/g, ' ').trim();
   const cards = [];
-  const seen = new Set();
-  const pageKey = 'knowledge-review:v1:' + location.pathname.replace(/\/index\.html$/, '/');
+  const byId = new Map();
+  const DAY = 86400000;
+  const page = location.pathname.replace(/\/index\.html$/, '/');
+  const pageKey = 'knowledge-review:v2:' + page;
+  const legacyKey = 'knowledge-review:v1:' + page;
   let history = {};
   let storageOK = true;
+
+  /* --- Scheduling (SM-2) ------------------------------------------------
+     Grades map onto SuperMemo's quality scale: Again is a lapse, Hard is a
+     recall that struggled, Good is correct, Easy is effortless. The ease
+     factor carries the difficulty of the item, so Hard needs no separate
+     interval penalty -- its lower quality already shrinks the ease. */
+  const GRADES = { again: 2, hard: 3, good: 4, easy: 5 };
+  const GRADE_ORDER = ['again', 'hard', 'good', 'easy'];
+  function schedule(prior, name, now) {
+    const q = GRADES[name];
+    let ease = Number(prior && prior.ease) || 2.5;
+    let reps = Number(prior && prior.reps) || 0;
+    let interval = Number(prior && prior.interval) || 0;
+    let lapses = Number(prior && prior.lapses) || 0;
+    if (q < 3) {
+      lapses += 1;
+      reps = 0;
+      interval = 0;
+      ease = Math.max(1.3, ease - 0.2);
+    } else {
+      ease = Math.max(1.3, ease + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+      reps += 1;
+      interval = reps === 1 ? 1 : reps === 2 ? 6 : Math.max(1, Math.round(interval * ease));
+    }
+    return {
+      lastReviewed: new Date(now).toISOString(),
+      // Lapsed items come back in this session; passed items wait out the interval.
+      due: new Date(now + interval * DAY).toISOString(),
+      grade: name,
+      count: (Number(prior && prior.count) || 0) + 1,
+      ease: Math.round(ease * 100) / 100,
+      reps, interval, lapses
+    };
+  }
+  function migrate(record) {
+    if (!record || typeof record !== 'object' || typeof record.lastReviewed !== 'string') return null;
+    if (typeof record.due === 'string') return record;
+    // v1 recorded only "reviewed on this date"; treat it as one passing grade.
+    const seen = Date.parse(record.lastReviewed);
+    const count = Number(record.count) || 1;
+    return {
+      lastReviewed: record.lastReviewed,
+      due: new Date((Number.isNaN(seen) ? Date.now() : seen) + DAY).toISOString(),
+      grade: 'good', count, ease: 2.5, reps: 1, interval: 1, lapses: 0
+    };
+  }
   function readHistory() {
     try {
-      const data = JSON.parse(localStorage.getItem(pageKey) || '{}');
+      const raw = localStorage.getItem(pageKey) || localStorage.getItem(legacyKey) || '{}';
+      const data = JSON.parse(raw);
       if (!data || Array.isArray(data) || typeof data !== 'object') throw new Error('Invalid history');
-      history = data;
+      history = {};
+      Object.entries(data).forEach(([id, record]) => {
+        const migrated = migrate(record);
+        if (migrated) history[id] = migrated;
+      });
     } catch (_) { storageOK = false; }
   }
   readHistory();
-  function add(node, kind, question, answer, context, hint) {
+  function save() {
+    try {
+      if (storageOK) localStorage.setItem(pageKey, JSON.stringify(history));
+    } catch (_) { storageOK = false; }
+  }
+  const reviewed = card => !!(history[card.id] && typeof history[card.id].lastReviewed === 'string');
+  const due = card => !reviewed(card) || Date.parse(history[card.id].due) <= Date.now();
+  const stamp = value => new Date(value).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  function relativeDue(record) {
+    const days = Math.round((Date.parse(record.due) - Date.now()) / DAY);
+    if (days <= 0) return 'due now';
+    if (days === 1) return 'due tomorrow';
+    return 'due in ' + days + ' days (' + stamp(record.due) + ')';
+  }
+  function scheduleText(card) {
+    const record = history[card.id];
+    if (!record) return 'New card · not yet reviewed';
+    return 'Last reviewed ' + stamp(record.lastReviewed) +
+      ' · ' + record.count + (record.count === 1 ? ' review' : ' reviews') +
+      ' · last grade ' + record.grade +
+      ' · ease ' + record.ease.toFixed(2) +
+      ' · interval ' + (record.interval ? record.interval + (record.interval === 1 ? ' day' : ' days') : 'relearning') +
+      ' · ' + relativeDue(record) +
+      (record.lapses ? ' · ' + record.lapses + (record.lapses === 1 ? ' lapse' : ' lapses') : '');
+  }
+
+  const chunks = new Map();
+  function chunkFor(node, context) {
+    const root = node.closest('.concept, .problem') || node.closest('dl') || node.closest('details') || node;
+    if (chunks.has(root)) return chunks.get(root);
+    const passage = document.createElement('div');
+    // Flat notes use heading-delimited sections; structured notes have explicit chunks.
+    if (root.matches('dl')) {
+      let start = root;
+      while (start.previousElementSibling && !start.matches('h2, h3')) start = start.previousElementSibling;
+      let current = start;
+      do {
+        passage.append(current.cloneNode(true));
+        current = current.nextElementSibling;
+      } while (current && !current.matches('h2, h3'));
+    } else {
+      const copy = root.cloneNode(true);
+      if (copy.matches('li')) passage.append(...copy.childNodes);
+      else passage.append(copy);
+    }
+    const ownSources = root.querySelectorAll('.source-list, .note-method');
+    const section = root.closest('section');
+    const sharedSources = container => Array.from(container.querySelectorAll('.source-list, .note-method'))
+      .filter(source => !source.closest('.concept, .problem'));
+    const sectionSources = section ? sharedSources(section) : [];
+    const sourceNodes = ownSources.length ? ownSources : sectionSources.length ? sectionSources : sharedSources(main);
+    const sources = document.createElement('div');
+    sourceNodes.forEach(source => sources.append(source.cloneNode(true)));
+    if (!root.id) {
+      let suffix = chunks.size + 1;
+      while (document.getElementById('knowledge-chunk-' + suffix)) suffix++;
+      root.id = 'knowledge-chunk-' + suffix;
+    }
+    const chunk = {
+      root, passage, sources, cards: [],
+      title: root.querySelector('.concept-title')?.textContent.trim() || context.replace(/ · Step \d+$/, ''),
+      sourceScope: ownSources.length ? 'Sources listed with this passage.'
+        : sectionSources.length ? 'Section references; individual claims are not separately attributed.'
+        : sourceNodes.length ? 'Page references; individual claims are not separately attributed.'
+        : 'No external sources are listed for this passage. The text comes from this page’s notes.'
+    };
+    chunks.set(root, chunk);
+    return chunk;
+  }
+  // A passage is as reviewed as its most recently reviewed item.
+  function chunkStatus(chunk) {
+    const seen = chunk.cards.filter(reviewed);
+    const outstanding = chunk.cards.filter(due).length;
+    const latest = seen.reduce((best, card) =>
+      Math.max(best, Date.parse(history[card.id].lastReviewed) || 0), 0);
+    const counted = chunk.cards.length + (chunk.cards.length === 1 ? ' item' : ' items');
+    if (!seen.length) return 'This passage has ' + counted + ', none reviewed yet.';
+    return 'Passage last reviewed ' + stamp(latest) + ' · ' + seen.length + ' of ' + counted +
+      ' reviewed · ' + (outstanding ? outstanding + ' due now' : 'nothing due');
+  }
+  function copyContent(container, original, forReview = false) {
+    const copy = original.cloneNode(true);
+    copy.querySelectorAll('.source-list, .note-method, .concept-title').forEach(node => node.remove());
+    // Triggers are page furniture; their prompt text belongs to the passage.
+    copy.querySelectorAll('.item-trigger').forEach(node => node.replaceWith(...node.childNodes));
+    if (forReview) {
+      // Context can help recall, but explicit answers and worked solutions still require Reveal.
+      copy.querySelectorAll('dl, dd, .problem-steps').forEach(node => node.remove());
+    }
+    copy.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+    copy.querySelectorAll('[aria-labelledby], [aria-describedby]').forEach(node => {
+      node.removeAttribute('aria-labelledby');
+      node.removeAttribute('aria-describedby');
+    });
+    container.replaceChildren(...copy.childNodes);
+    if (!container.textContent.trim() && !container.querySelector('img')) {
+      container.textContent = 'This passage contains the recall item itself. Use Reveal to see its answer.';
+    }
+  }
+  function copySources(container, chunk) {
+    const copy = chunk.sources.cloneNode(true);
+    copy.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+    container.replaceChildren(...copy.childNodes);
+  }
+  function add(node, kind, question, answer, context, hint, host, prompt) {
     // Content-based IDs survive reordering; changed answers become unreviewed.
     const id = JSON.stringify([kind, normalized(context), normalized(question), normalized(answer), normalized(hint || '')]);
-    if (seen.has(id)) return;
-    seen.add(id);
-    cards.push({ id, kind, question, answer, context, hint: hint || '' });
+    const existing = byId.get(id);
+    // A repeated item is one card with more than one place to click.
+    if (existing) { existing.hosts.push({ host, prompt }); return; }
+    const card = {
+      id, kind, question, answer, context, hint: hint || '',
+      chunk: chunkFor(node, context), hosts: [{ host, prompt }], triggers: []
+    };
+    byId.set(id, card);
+    cards.push(card);
+    card.chunk.cards.push(card);
   }
   let heading = title;
   const scope = main.querySelector('.topic-notes') || main;
@@ -41,13 +206,13 @@
       if (!answer || answer.tagName !== 'DD') return;
       const term = !!node.closest('.term-list');
       add(node, 'Recall', term ? 'What does “' + node.innerHTML + '” mean?' : node.innerHTML,
-        answer.innerHTML, heading);
+        answer.innerHTML, heading, '', node.closest('.item, .term') || node, node);
     } else if (node.matches('details.problem-steps') && !node.querySelector('li')) {
       const ask = node.previousElementSibling;
       const answer = node.cloneNode(true);
       answer.querySelector('summary')?.remove();
       if (ask && ask.matches('p') && answer.textContent.trim()) {
-        add(node, 'Example', ask.innerHTML, answer.innerHTML, heading);
+        add(node, 'Example', ask.innerHTML, answer.innerHTML, heading, '', node, null);
       }
     } else if (node.matches('.problem-steps li')) {
       const problem = node.closest('.problem');
@@ -57,18 +222,143 @@
       add(node, 'Worked step', 'What is the next step?', node.innerHTML,
         heading + ' · Step ' + (step + 1),
         (ask ? '<p>' + ask.innerHTML + '</p>' : '') +
-        (step ? '<p>Previous step: ' + steps[step - 1].innerHTML + '</p>' : '<p>Start the solution.</p>'));
+        (step ? '<p>Previous step: ' + steps[step - 1].innerHTML + '</p>' : '<p>Start the solution.</p>'),
+        node, null);
     }
   });
   if (!cards.length) return;
-  const sources = field('sources');
-  main.querySelectorAll('.source-list, .note-method').forEach(node => sources.append(node.cloneNode(true)));
-  if (!sources.children.length) sources.textContent = 'Source: this page’s knowledge notes.';
-  const pageLink = document.createElement('a');
-  pageLink.href = location.pathname;
-  pageLink.textContent = 'Return to ' + title;
-  pageLink.addEventListener('click', event => { event.preventDefault(); dialog.close(); });
-  sources.append(pageLink);
+
+  /* --- The item panel: one card, with everything review mode shows ------- */
+  const itemPanel = document.getElementById('knowledge-item-panel');
+  const itemField = name => itemPanel.querySelector('[data-item-' + name + ']');
+  let activeCard = null, activeTrigger = null;
+  function closeItem(restoreFocus = false) {
+    itemPanel.hidden = true;
+    document.body.classList.remove('knowledge-item-open');
+    const chunk = activeCard && activeCard.chunk;
+    const trigger = activeTrigger;
+    activeCard = null;
+    activeTrigger = null;
+    if (chunk) chunk.root.classList.remove('chunk-selected');
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.closest('[data-review-state]')?.classList.remove('item-selected');
+      if (restoreFocus) trigger.focus();
+    }
+  }
+  function renderItem() {
+    const card = activeCard;
+    if (!card) return;
+    itemField('context').textContent = card.kind + ' · ' + card.context;
+    itemField('question').innerHTML = card.question;
+    itemField('hint').innerHTML = card.hint;
+    itemField('answer').innerHTML = '';
+    itemField('answer').hidden = true;
+    itemField('reveal').hidden = false;
+    itemField('grades').hidden = true;
+    itemField('schedule').textContent = scheduleText(card);
+    itemField('storage').hidden = storageOK;
+    itemField('storage').textContent = storageOK ? ''
+      : 'Browser storage is unavailable. Grades are kept for this visit only.';
+    itemField('chunk-title').textContent = card.chunk.title;
+    copyContent(itemField('chunk'), card.chunk.passage, true);
+    itemField('chunk-status').textContent = chunkStatus(card.chunk);
+    itemField('origin').href = '#' + card.chunk.root.id;
+    copySources(itemField('sources'), card.chunk);
+    itemField('source-scope').textContent = card.chunk.sourceScope;
+  }
+  // The panel starts below the site header, whose height changes as it scrolls.
+  const siteNav = document.querySelector('.site-nav');
+  function positionPanel() {
+    if (itemPanel.hidden || !siteNav) return;
+    const height = siteNav.getBoundingClientRect().height;
+    if (height > 0) itemPanel.style.setProperty('--item-panel-top', height + 'px');
+  }
+  window.addEventListener('scroll', positionPanel, { passive: true });
+  window.addEventListener('resize', positionPanel);
+  function openItem(card, trigger) {
+    if (dialog.open) return;
+    closeItem();
+    activeCard = card;
+    activeTrigger = trigger;
+    if (storageOK) readHistory();
+    renderItem();
+    itemPanel.hidden = false;
+    positionPanel();
+    itemPanel.scrollTop = 0;
+    document.body.classList.add('knowledge-item-open');
+    card.chunk.root.classList.add('chunk-selected');
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', 'true');
+      trigger.closest('[data-review-state]')?.classList.add('item-selected');
+    }
+  }
+  itemField('reveal').addEventListener('click', () => {
+    if (!activeCard) return;
+    itemField('answer').innerHTML = activeCard.answer;
+    itemField('answer').hidden = false;
+    itemField('reveal').hidden = true;
+    itemField('grades').hidden = false;
+    itemPanel.querySelector('[data-item-grade="good"]').focus();
+  });
+  itemPanel.querySelectorAll('[data-item-grade]').forEach(button => button.addEventListener('click', () => {
+    if (!activeCard || itemField('answer').hidden) return;
+    const record = applyGrade(activeCard, button.dataset.itemGrade);
+    itemField('schedule').textContent = 'Graded ' + record.grade + ' · ' + relativeDue(record) +
+      ' · ' + record.count + (record.count === 1 ? ' review' : ' reviews') + ' · ease ' + record.ease.toFixed(2);
+    itemField('chunk-status').textContent = chunkStatus(activeCard.chunk);
+  }));
+  itemField('close').addEventListener('click', () => closeItem(true));
+  itemField('origin').addEventListener('click', event => {
+    event.preventDefault();
+    const chunk = activeCard && activeCard.chunk;
+    closeItem();
+    if (!chunk) return;
+    chunk.root.scrollIntoView({ block: 'center' });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !itemPanel.hidden && !dialog.open) {
+      event.preventDefault();
+      closeItem(true);
+    }
+  });
+
+  /* --- On-page triggers: every recall item opens its own panel ----------- */
+  cards.forEach(card => {
+    card.chunk.root.classList.add('review-linked-chunk');
+    card.hosts.forEach(({ host, prompt }) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'item-trigger';
+      button.setAttribute('aria-controls', itemPanel.id);
+      button.setAttribute('aria-expanded', 'false');
+      if (prompt) {
+        // The prompt itself is the control: click the question, get the card.
+        button.append(...prompt.childNodes);
+        prompt.append(button);
+      } else {
+        button.className = 'item-trigger item-trigger--standalone';
+        button.textContent = 'Review this item';
+        button.setAttribute('aria-label', 'Review this item: ' + normalized(host.textContent).slice(0, 80));
+        host.append(button);
+      }
+      host.classList.add('review-item');
+      card.triggers.push(button);
+      button.addEventListener('click', () => {
+        if (activeCard === card && !itemPanel.hidden) { closeItem(true); return; }
+        openItem(card, button);
+        itemField('close').focus();
+      });
+    });
+  });
+  function refreshStates() {
+    cards.forEach(card => {
+      const state = !reviewed(card) ? 'new' : due(card) ? 'due' : 'scheduled';
+      card.hosts.forEach(({ host }) => { host.dataset.reviewState = state; });
+    });
+  }
+  refreshStates();
+
   const header = main.querySelector('.page-header .container');
   const overview = document.createElement('div');
   overview.className = 'knowledge-header-content';
@@ -76,15 +366,25 @@
   header.classList.add('knowledge-header-grid');
   header.append(overview, launch);
   launch.hidden = false;
-  const reviewed = card => history[card.id] && typeof history[card.id].lastReviewed === 'string';
   function updateTotals() {
     const count = cards.filter(reviewed).length;
-    field('total').textContent = count + ' of ' + cards.length + ' cards reviewed';
+    field('total').textContent = count + ' of ' + cards.length + ' cards reviewed · ' +
+      cards.filter(due).length + ' due';
     field('storage').hidden = storageOK;
     field('storage').textContent = storageOK ? ''
       : 'Browser storage is unavailable. Progress is kept for this visit only.';
+    refreshStates();
   }
   updateTotals();
+  function applyGrade(card, name) {
+    if (storageOK) readHistory();
+    const record = schedule(history[card.id], name, Date.now());
+    history[card.id] = record;
+    save();
+    updateTotals();
+    return record;
+  }
+
   let queue = [], position = 0, opener, previousOverflow;
   const cardView = dialog.querySelector('.review-card');
   function render() {
@@ -95,34 +395,49 @@
     field('meter').max = Math.max(1, queue.length);
     field('meter').value = finished ? queue.length : position + 1;
     field('prev').disabled = position === 0;
-    ['reveal', 'mark', 'next'].forEach(name => { field(name).hidden = finished; });
+    ['reveal', 'next'].forEach(name => { field(name).hidden = finished; });
+    field('grades').hidden = true;
     field('restart').hidden = !finished;
     field('restart').textContent = empty ? 'Review all cards' : 'Review again';
     field('context').textContent = title;
+    field('chunk-title').textContent = card ? card.chunk.title : 'No active review item';
+    field('origin').hidden = finished;
+    if (card) {
+      copyContent(field('chunk'), card.chunk.passage, true);
+      copySources(field('sources'), card.chunk);
+      field('source-scope').textContent = card.chunk.sourceScope;
+      field('origin').href = '#' + card.chunk.root.id;
+      field('chunk-status').textContent = chunkStatus(card.chunk);
+    } else {
+      field('chunk').textContent = 'Choose another item to see its related passage.';
+      field('sources').replaceChildren();
+      field('source-scope').textContent = '';
+      field('chunk-status').textContent = '';
+    }
     dialog.querySelector('#review-question').innerHTML = finished ? (empty ? 'All caught up' : 'Queue complete')
       : (card.hint ? '<span class="review-prompt-context">' + card.hint.replace(/<p>/g, '<span>').replace(/<\/p>/g, '</span>') + '</span>' : '') + card.question;
     field('hint').innerHTML = empty
-      ? '<p>There are no unreviewed cards on this page. You can review all cards again or return to the page.</p>'
-      : finished ? '<p>You can review again or return to the page. Skipped cards remain unreviewed.</p>' : '';
+      ? '<p>There are no cards in this queue. You can review all cards again or return to the page.</p>'
+      : finished ? '<p>You can review again or return to the page. Skipped cards keep their schedule.</p>' : '';
     field('answer').replaceChildren();
     field('answer').hidden = true;
     field('reveal').hidden = finished;
     field('mark').disabled = true;
-    field('mark').hidden = true;
-    field('status').textContent = !finished && reviewed(card)
-      ? 'Last reviewed: ' + new Date(history[card.id].lastReviewed).toLocaleString() + ' · ' + history[card.id].count + ' reviews'
-      : finished ? '' : 'Not yet reviewed';
+    field('status').textContent = finished ? '' : scheduleText(card);
     cardView.focus();
   }
   launch.querySelectorAll('[data-review-start]').forEach(button => button.addEventListener('click', () => {
+    closeItem();
     opener = button;
     if (storageOK) readHistory();
     updateTotals();
-    queue = cards.filter(card => button.dataset.reviewStart === 'all' || !reviewed(card));
+    const mode = button.dataset.reviewStart;
+    queue = cards.filter(card => mode === 'all' || (mode === 'new' ? !reviewed(card) : due(card)));
     position = 0;
     dialog.querySelector('#review-title').textContent = title + ' · Review';
     previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    toggleDetails(false);
     dialog.showModal();
     render();
   }));
@@ -137,6 +452,16 @@
     toggleDetails(false);
     field('details').focus();
   });
+  field('origin').addEventListener('click', event => {
+    event.preventDefault();
+    const card = queue[position];
+    if (!card) return;
+    dialog.close();
+    card.chunk.root.scrollIntoView({ block: 'center' });
+    const trigger = card.triggers[0];
+    if (trigger) trigger.focus({ preventScroll: true });
+    openItem(card, trigger);
+  });
   field('close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     document.body.style.overflow = previousOverflow;
@@ -148,7 +473,7 @@
     field('answer').innerHTML = queue[position].answer;
     field('answer').hidden = false;
     field('mark').disabled = false;
-    field('mark').hidden = false;
+    field('grades').hidden = false;
     field('reveal').hidden = true;
     field('mark').focus();
   }
@@ -160,23 +485,21 @@
     position = 0;
     render();
   });
-  field('mark').addEventListener('click', () => {
+  function gradeCurrent(name) {
     const card = queue[position];
     if (!card || field('answer').hidden) return;
-    if (storageOK) readHistory();
-    const prior = history[card.id];
-    history[card.id] = { lastReviewed: new Date().toISOString(), count: (Number(prior && prior.count) || 0) + 1 };
-    try {
-      if (storageOK) localStorage.setItem(pageKey, JSON.stringify(history));
-    } catch (_) { storageOK = false; }
-    updateTotals();
+    applyGrade(card, name);
     position++;
     render();
-  });
+  }
+  dialog.querySelectorAll('[data-review-grade]').forEach(button =>
+    button.addEventListener('click', () => gradeCurrent(button.dataset.reviewGrade)));
   dialog.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('a, summary')) return;
     if (event.key === 'ArrowRight') { event.preventDefault(); field('next').click(); }
     if (event.key === 'ArrowLeft') { event.preventDefault(); field('prev').click(); }
     if (event.code === 'Space' && event.target === cardView && !field('reveal').hidden) { event.preventDefault(); reveal(); }
+    const key = GRADE_ORDER[Number(event.key) - 1];
+    if (key && !field('grades').hidden) { event.preventDefault(); gradeCurrent(key); }
   });
 })();

@@ -1,0 +1,49 @@
+---
+layout: learning_path
+discipline: formal-sciences
+subdiscipline: systems-and-information-theory
+topic: systems-thinking-fundamentals
+learning_path: system-dynamics
+title: System Dynamics
+description: "Explain behavior over time through stocks, flows, feedback, and delays."
+---
+
+<h2 id="idea">Understand the idea</h2>
+<p>System dynamics studies change over time using feedback and accumulations. A stock is a quantity held at an instant; a flow changes it per unit time. A feedback loop links a change back to its cause. A delay separates an action from its effect. Use this approach when a problem persists, grows, or oscillates over time.</p>
+<dl class="term-list">
+  <div class="term"><dt>Stock</dt><dd>an accumulated quantity</dd></div>
+  <div class="term"><dt>Flow</dt><dd>a rate that changes a stock</dd></div>
+  <div class="term"><dt>Feedback loop</dt><dd>a circular chain of influence</dd></div>
+  <div class="term"><dt>Delay</dt><dd>time between a cause and its effect</dd></div>
+</dl>
+<h2 id="method">Follow the learning sequence</h2>
+<ol>
+  <li>Sketch the behavior over time before drawing causes. Choose a time horizon long enough to see the recurring pattern.</li>
+  <li>Identify stocks and flows, with units. Draw reinforcing loops that amplify change and balancing loops that counter it.</li>
+  <li>Write a stock update rule and simulate a few steps. Add plausible delays rather than assuming immediate responses.</li>
+  <li>Compare the model with observed patterns, vary uncertain assumptions, and test an intervention over the full time horizon.</li>
+</ol>
+<h2 id="trace">Trace an example</h2>
+<p>This is a simplified teaching example.</p>
+<ol class="problem-list"><li class="problem">
+<p class="problem-ask">A backlog starts at 100 tickets. For three days, 30 tickets arrive and 20 are resolved daily. Extra staff become available on day four and resolve 40 daily. When does the backlog return to 100?</p>
+<details class="problem-steps"><summary>Reasoning steps</summary><ol>
+<li>The daily update is backlog tomorrow = backlog today + arrivals − resolutions.</li>
+<li>During the first three days the net flow is +10 tickets daily, taking the backlog to 130.</li>
+<li>From day four the net flow is −10 tickets daily, assuming arrivals stay at 30.</li>
+<li>Three more days bring the backlog back to 100, at the end of day six. The staffing delay made the backlog rise before it fell.</li>
+</ol></details>
+</li></ol>
+<h2 id="limits">Check the limits</h2>
+<p>A diagram suggests a causal hypothesis; it does not establish causation. Matching one historical pattern does not uniquely validate a model. This example prescribes staffing externally; a feedback model would make staffing respond to backlog.</p>
+<h2 id="practice">Practice and recall</h2>
+<p>Make staffing respond to backlog with a two-day delay. Predict whether aggressive hiring and firing could produce oscillation, then trace daily values to test your prediction.</p>
+<dl class="item-list">
+<div class="item"><dt>What are the units of a ticket-resolution flow?</dt><dd>tickets per unit time</dd></div>
+<div class="item"><dt>When does the backlog fall?</dt><dd>when resolutions exceed arrivals</dd></div>
+</dl>
+<h2>Sources and further reading</h2>
+<ul class="source-list">
+<li><a href="https://www4.uib.no/en/research/research-groups/system-dynamics/what-is-system-dynamics">What is System Dynamics? — University of Bergen</a></li>
+<li><a href="https://web.mit.edu/jsterman/www/BusDyn2.html">Business Dynamics — John Sterman</a></li>
+</ul>

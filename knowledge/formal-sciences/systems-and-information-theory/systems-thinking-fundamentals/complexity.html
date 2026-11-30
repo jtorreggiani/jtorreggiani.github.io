@@ -1,0 +1,49 @@
+---
+layout: learning_path
+discipline: formal-sciences
+subdiscipline: systems-and-information-theory
+topic: systems-thinking-fundamentals
+learning_path: complexity
+title: Complexity and Adaptive Systems
+description: "Investigate how local interactions and adaptation produce collective patterns."
+---
+
+<h2 id="idea">Understand the idea</h2>
+<p>A complex adaptive system contains interacting participants whose behavior can change with experience. Emergence is a collective pattern arising from interactions rather than a centrally specified plan. An agent-based model represents individual participants and their rules. Use this approach when differences among participants, local connections, and adaptation matter to the outcome.</p>
+<dl class="term-list">
+  <div class="term"><dt>Agent</dt><dd>an individual entity with a state and rules for acting</dd></div>
+  <div class="term"><dt>Emergence</dt><dd>a collective pattern arising through interactions</dd></div>
+  <div class="term"><dt>Adaptation</dt><dd>changes in behavior in response to experience or conditions</dd></div>
+  <div class="term"><dt>Agent-based model</dt><dd>a simulation of individual entities and their interactions</dd></div>
+</dl>
+<h2 id="method">Follow the learning sequence</h2>
+<ol>
+  <li>Choose a collective pattern to explain. Identify participants, their differences, and who interacts with whom.</li>
+  <li>Write explicit local rules and an update order. Start with fixed rules before introducing learning or adaptation.</li>
+  <li>Run the model repeatedly with different initial conditions and random seeds. Compare distributions of outcomes, not just one run.</li>
+  <li>Change a rule or connection pattern, assess robustness, and compare the results with observations before proposing a real intervention.</li>
+</ol>
+<h2 id="trace">Trace an example</h2>
+<p>This is a simplified teaching example.</p>
+<ol class="problem-list"><li class="problem">
+<p class="problem-ask">Three customers each choose the less busy of two help desks using yesterday’s queue lengths. Initially desk A has no waiting customers and desk B has three. Assume each queue clears at the end of each day. What happens if everyone uses the same rule?</p>
+<details class="problem-steps"><summary>Reasoning steps</summary><ol>
+<li>On the first day, all three choose A because yesterday A was less busy.</li>
+<li>The recorded daily arrival counts are now A = 3 and B = 0.</li>
+<li>On the second day, all three choose B using those recorded counts.</li>
+<li>The crowd alternates between desks even though each customer is trying to avoid crowds. No customer planned that collective oscillation.</li>
+</ol></details>
+</li></ol>
+<h2 id="limits">Check the limits</h2>
+<p>This toy example has fixed rules, not learning. Add adaptation only when the question requires it. A simulated pattern is a possible explanation, not proof of the real mechanism. Update order and information availability can change the result.</p>
+<h2 id="practice">Practice and recall</h2>
+<p>Let one customer choose randomly while the others follow yesterday’s counts. Trace several days, state a tie-breaking rule, and compare with the original pattern. Then propose a rule that learns from experienced waiting time.</p>
+<dl class="item-list">
+<div class="item"><dt>Why repeat a model with different random seeds?</dt><dd>to assess variation in outcomes</dd></div>
+<div class="item"><dt>Does a fixed-rule agent necessarily learn?</dt><dd>no</dd></div>
+</dl>
+<h2>Sources and further reading</h2>
+<ul class="source-list">
+<li><a href="https://www.santafe.edu/events/introduction-agent-based-modeling-online-course">Introduction to Agent-Based Modeling — Santa Fe Institute</a></li>
+<li><a href="/knowledge/formal-sciences/systems-and-information-theory/complexity-and-emergence/">Complexity and Emergence — related notes</a></li>
+</ul>

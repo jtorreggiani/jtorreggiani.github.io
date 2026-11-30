@@ -2,13 +2,26 @@
 {% assign path_subdiscipline = knowledge_node.subdisciplines | where: 'slug', page.subdiscipline | first %}
 {% assign path_topic = path_subdiscipline.topics | where: 'slug', page.topic | first %}
 {% assign path_ref = page.discipline | append: '/' | append: page.subdiscipline | append: '/' | append: page.topic %}
-<section class="algorithm-paths" aria-labelledby="algorithm-paths-heading">
-  <h2 id="algorithm-paths-heading">Algorithm learning paths</h2>
+{% assign is_algorithm = false %}
+{% if page.topic == 'algorithms-and-analysis' %}{% assign is_algorithm = true %}{% endif %}
+<section class="algorithm-paths" aria-labelledby="learning-paths-heading">
+  {% if is_algorithm %}
+  <h2 id="learning-paths-heading">Algorithm learning paths</h2>
   <p>Study one algorithm at a time: understand the idea, trace a small example,
     read and run the Python code, explain its cost, then solve a practice problem.
     Start with searching and sorting before moving to graphs and optimization.</p>
   <p>New to analysis? Review the <a href="#core-concepts">core concepts above</a> before choosing a path.
     These paths cover a core introductory curriculum; they are not an exhaustive catalog.</p>
+  {% else %}
+  <h2 id="learning-paths-heading">Systems thinking learning paths</h2>
+  <p>Start with the shared concepts above, then choose an approach that fits your question.
+    Each path introduces its method, walks through an example, and ends with practice.
+    The order is a suggested introduction, not a prerequisite chain.</p>
+  <p>These approaches overlap and can be combined; this is a starting selection, not an exhaustive taxonomy.
+    Use hard systems for agreed objectives, system dynamics for change over time,
+    cybernetics for regulation, soft systems for differing perspectives,
+    critical systems for boundary and power questions, and complexity for interacting, adapting agents.</p>
+  {% endif %}
   {% assign categories = path_topic.learning_paths | map: 'category' | uniq %}
   {% for category in categories %}
   <h3>{{ category }}</h3>

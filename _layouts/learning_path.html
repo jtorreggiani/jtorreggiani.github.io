@@ -6,6 +6,12 @@ layout: base
 {% assign sub = discipline.subdisciplines | where: 'slug', page.subdiscipline | first %}
 {% assign topic = sub.topics | where: 'slug', page.topic | first %}
 {% assign child = topic.learning_paths | where: 'slug', page.learning_path | first %}
+{% assign path_label = 'path' %}
+{% assign is_algorithm = false %}
+{% if page.topic == 'algorithms-and-analysis' %}
+  {% assign is_algorithm = true %}
+  {% assign path_label = 'algorithm' %}
+{% endif %}
 {% assign parent_url = '/knowledge/' | append: page.discipline | append: '/' | append: page.subdiscipline | append: '/' | append: page.topic | append: '/' %}
 {% for entry in topic.learning_paths %}
   {% if entry.slug == child.slug %}{% assign index = forloop.index0 %}{% endif %}
@@ -13,7 +19,7 @@ layout: base
 <header class="page-header page-header--ref">
   <div class="container container--ref">
     {% include knowledge_breadcrumb.html discipline=discipline subdiscipline=sub parent_topic=topic current=child.title %}
-    <p class="topic-step">{{ child.category }} · Algorithm {{ index | plus: 1 }} of {{ topic.learning_paths.size }}</p>
+    <p class="topic-step">{{ child.category }} · {{ path_label | capitalize }} {{ index | plus: 1 }} of {{ topic.learning_paths.size }}</p>
     <h1 class="page-title">{{ child.title }}</h1>
     <p class="page-subtitle">{{ child.summary }}</p>
   </div>
@@ -26,20 +32,25 @@ layout: base
           <ol>
             <li><a href="#idea">Understand the idea</a></li>
             <li><a href="#trace">Trace an example</a></li>
+            {% if is_algorithm %}
             <li><a href="#code">Implement it</a></li>
             <li><a href="#analysis">Analyze the cost</a></li>
+            {% else %}
+            <li><a href="#method">Follow the learning sequence</a></li>
+            <li><a href="#limits">Check the limits</a></li>
+            {% endif %}
             <li><a href="#practice">Practice and recall</a></li>
           </ol>
         </nav>
         <div class="topic-notes algorithm-notes">{{ content }}</div>
-        <nav class="topic-pager" aria-label="Algorithm sequence">
+        <nav class="topic-pager" aria-label="Learning path sequence">
           {% if index > 0 %}
           {% assign previous_index = index | minus: 1 %}{% assign previous = topic.learning_paths[previous_index] %}
-          <a class="topic-pager-prev" href="{{ site.baseurl }}{{ parent_url }}{{ previous.slug }}/"><span class="topic-pager-label">Previous algorithm</span><span class="topic-pager-title">{{ previous.title }}</span></a>
+          <a class="topic-pager-prev" href="{{ site.baseurl }}{{ parent_url }}{{ previous.slug }}/"><span class="topic-pager-label">Previous {{ path_label }}</span><span class="topic-pager-title">{{ previous.title }}</span></a>
           {% endif %}
           {% assign next_index = index | plus: 1 %}{% assign next = topic.learning_paths[next_index] %}
           {% if next %}
-          <a class="topic-pager-next" href="{{ site.baseurl }}{{ parent_url }}{{ next.slug }}/"><span class="topic-pager-label">Next algorithm</span><span class="topic-pager-title">{{ next.title }}</span></a>
+          <a class="topic-pager-next" href="{{ site.baseurl }}{{ parent_url }}{{ next.slug }}/"><span class="topic-pager-label">Next {{ path_label }}</span><span class="topic-pager-title">{{ next.title }}</span></a>
           {% endif %}
         </nav>
       </div>
@@ -47,14 +58,18 @@ layout: base
         <section class="topic-crossrefs">
           <h2>Before this</h2>
           <ul class="ref-list" role="list">
+            {% if is_algorithm %}
             <li><a href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ page.subdiscipline }}/data-structures/">Data Structures</a></li>
             <li><a href="{{ site.baseurl }}{{ parent_url }}#analysis-foundations">Analysis foundations</a></li>
+            {% else %}
+            <li><a href="{{ site.baseurl }}{{ parent_url }}#core-concepts">Systems thinking core concepts</a></li>
+            {% endif %}
           </ul>
         </section>
         <section class="topic-crossrefs">
-          <h2>Explore the algorithms</h2>
+          <h2>Explore the learning paths</h2>
           <ul class="ref-list" role="list">
-            <li><a href="{{ site.baseurl }}{{ parent_url }}">All algorithm learning paths</a></li>
+            <li><a href="{{ site.baseurl }}{{ parent_url }}">All learning paths</a></li>
             {% for entry in topic.learning_paths %}
             <li><a href="{{ site.baseurl }}{{ parent_url }}{{ entry.slug }}/"{% if entry.slug == child.slug %} aria-current="page"{% endif %}>{{ entry.title }}</a></li>
             {% endfor %}

@@ -1,0 +1,49 @@
+---
+layout: page
+title: Projects
+subtitle: Software, learning, and collective work.
+description: Explore Joe Torreggiani's projects in software, learning, community, and multidisciplinary research.
+permalink: /projects/
+---
+
+<section class="section" aria-label="Project gallery">
+  <div class="container">
+    <ul class="projects-grid" role="list">
+      {% for project in site.data.projects %}
+      {% assign project_url = project.url %}
+      {% assign first_character = project.url | slice: 0 %}
+      {% if first_character == '/' %}{% assign project_url = project.url | prepend: site.baseurl %}{% endif %}
+      <li>
+        {% if project.url %}
+        <a class="project-card" href="{{ project_url | escape }}">
+        {% else %}
+        <article class="project-card">
+        {% endif %}
+          {% if project.image %}
+          <img class="project-visual project-visual--image" src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: '' | escape }}" loading="lazy" width="720" height="450">
+          {% else %}
+          <div class="project-visual project-visual--{{ project.visual | escape }}" aria-hidden="true">
+            <span class="project-mark">{{ project.mark | escape }}</span>
+            <span class="project-caption">{{ project.caption | escape }}</span>
+          </div>
+          {% endif %}
+          <div class="project-details">
+            <p class="project-category">{{ project.category | escape }}</p>
+            <h2>{{ project.title | escape }}</h2>
+            <p class="project-description">{{ project.description | escape }}</p>
+            {% if project.url %}
+            <span class="project-link">{{ project.link_label | default: 'View project' | escape }}</span>
+            {% elsif project.status %}
+            <span class="project-status">{{ project.status | escape }}</span>
+            {% endif %}
+          </div>
+        {% if project.url %}
+        </a>
+        {% else %}
+        </article>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

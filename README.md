@@ -8,8 +8,11 @@ answer text. Answers are hidden until revealed, including on revisits. Queues
 follow the page's reading order: terminology, authored recall items, and individual
 worked steps with the problem and preceding step as cues. Explanatory paragraphs
 stay on the reading page; they are not automatically converted into memory tests.
-Sources, dates, and page context stay in Details. Reveal and skip do not record a
-review; “Reviewed” does.
+Sources, dates, and page context stay in Details. Reveal and skip record nothing;
+grading does. After revealing, grade the card Again, Hard, Good, or Easy (keys 1–4
+in review mode) and SM-2 schedules the next showing. Reading the page, clicking any
+recall prompt opens that one card — with the same detail as review mode — in a
+side panel, so a single item can be reviewed and graded without starting a queue.
 
 Write recall items as one essential fact or relationship per question. Include
 conditions in the prompt, use a short answer, split list-recall and multi-part
@@ -23,9 +26,12 @@ unchanged recall cards keep their history.
 `js/knowledge-review.js` extracts cards from the rendered semantic HTML. Review
 records use a versioned, page-specific localStorage key and content-based card IDs
 so reordering preserves history and changing an answer creates an unreviewed item.
-Records contain a review count and last-reviewed timestamp. Clearing browser data
-removes them; there is no sync or spaced-repetition scheduler yet. If storage fails,
-review continues for the current visit.
+Records contain the last-reviewed timestamp, review count, last grade, ease factor,
+repetitions, interval, lapse count, and due date; records in the earlier
+count-and-timestamp format are migrated as one passing grade. Passages report the
+most recent review among their own items. Queues are due, whole page, or unreviewed.
+Clearing browser data removes the records; there is no cross-device sync. If storage
+fails, review continues for the current visit.
 
 Build with `bundle exec jekyll build` and validate the taxonomy with
 `ruby script/knowledge.rb --check`. Interaction checks use jsdom 26:
@@ -46,3 +52,11 @@ stack below the introduction on small screens. Header overviews contain no revie
 counts or storage messages. Review controls remain visible and share the card's
 reading column; totals, timestamps, keyboard help, and sources live in a collapsible
 right panel (below the card on mobile). The knowledge index is navigation only.
+
+The `/projects/` gallery is driven by `_data/projects.yml`. Add or reorder entries
+there to update project titles, descriptions, categories, and destination links.
+Each entry can use an optional local `image` path and `image_alt`; otherwise
+`mark`, `caption`, and `visual` provide typographic artwork. The built-in visual
+styles are `logic`, `knowledge`, `collective`, and `research`.
+Projects without a public destination can omit `url` and set `status` (for example,
+"In development"); they render as unlinked cards until a URL is added.

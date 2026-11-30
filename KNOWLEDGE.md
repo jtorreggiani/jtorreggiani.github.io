@@ -16,7 +16,7 @@ Knowledge landing page
     └── Optional nested group (for example, Engineering)
         └── Subdiscipline (ordered learning path)
             └── Topic (canonical notes and practice)
-                └── Optional algorithm learning paths (worked study pages)
+                └── Optional child learning paths (worked study pages)
 ```
 
 Every topic has one home. Within a subdiscipline, topic order expresses what to
@@ -24,8 +24,8 @@ learn first. Across subdisciplines, explicit prerequisites connect related
 knowledge without duplicating its explanation. Together these sequences and
 links form a directed graph that must remain free of prerequisite cycles.
 
-The current map contains 247 canonical pages: one landing page, six disciplines, one nested
-group, 34 subdiscipline learning paths, 190 topics, and 15 child algorithm learning paths. Every topic has notes; depth varies from short
+The current map contains 253 canonical pages: one landing page, six disciplines, one nested
+group, 34 subdiscipline learning paths, 190 topics, and 21 child learning paths (15 algorithms and six systems thinking approaches). Every topic has notes; depth varies from short
 introductions to longer explanations and exercises. Neither the map nor an
 individual page claims exhaustive coverage. Counts below are a dated snapshot;
 the landing page computes its counts from the taxonomy.
@@ -193,18 +193,56 @@ preserves the executable source and includes syntax tokens.
 
 ## Review mode
 
-Review mode currently applies only to Formal Sciences, at discipline,
-subdiscipline, and topic levels. Cards follow rendered reading order:
+Review mode is available on knowledge pages with a discipline and authored
+review items, including child learning paths. Cards follow rendered reading order:
 terminology, authored recall items, and individual worked steps. A worked step
 uses the problem and preceding step as cues. Explanatory paragraphs are not
-automatically turned into cards. Sources, dates, and page context appear in
-Details; concept headings are kept away from prompts that they could answer.
+automatically turned into cards. Each card retains its originating concept,
+worked problem, or heading-delimited passage. The right-hand Details sidebar opens
+with review and follows the current card; explicit recall answers and worked
+solutions remain omitted from that sidebar. Hide closes it for unaided recall.
+On small screens, details appear below the card.
 
-Answers start hidden, including on revisits. Reveal and skip do not record a
-review; “Reviewed” does. A versioned, page-specific localStorage record tracks
-review count and last-reviewed time. Content-based card identity preserves
-history on reordering and starts fresh when card content changes. There is no
-sync or spaced-repetition scheduler. Clearing browser data removes history;
+While reading, every authored recall item is itself a control: its prompt is a
+button, and activating it opens that item’s card in a sidebar panel that runs
+full height from below the site header (on small screens it docks to the bottom).
+Items with no prompt of their own — worked examples and worked steps — get a
+“Review this item” button instead. Hover and focus alone never open the panel.
+The panel carries the same detail as a card in review mode: kind and heading
+trail, the prompt, its cues, Reveal, the four performance grades, the card’s
+schedule, the related passage with its own review state, the context link, and
+sources. Clicking the open prompt again, Close, or Escape dismisses it and
+returns focus. The context link returns to the original passage. Copies omit IDs
+to avoid conflicting with the original document. Each item’s inline-start marker
+shows whether it is new, due, or scheduled; the panel always states the schedule
+in words as well.
+
+Sources are taken first from a passage’s own `.source-list` and `.note-method`,
+then its enclosing section, then the page. References attached to other concepts
+or problems are excluded from shared fallbacks. The sidebar explicitly labels
+section/page references as general references rather than claim-level citations,
+and states when no external sources are provided. Dates remain attached to their
+authored source notes.
+
+Answers start hidden, including on revisits. Reveal and skip record nothing; a
+grade does. After revealing, grade the card Again, Hard, Good, or Easy — by
+button or with keys 1–4 in review mode — and the card is scheduled by SM-2.
+Grades map onto SuperMemo’s quality scale (2, 3, 4, 5). A pass advances the
+repetition count, with intervals of one day, then six, then the previous
+interval times the ease factor; the ease factor moves with the grade and never
+drops below 1.3, so Hard carries its own penalty without a separate interval
+multiplier. Again is a lapse: it clears the repetition count, lowers the ease by
+0.2, counts a lapse, and makes the card due immediately.
+
+A versioned, page-specific localStorage record tracks last-reviewed time, review
+count, last grade, ease, repetitions, interval, lapse count, and due date.
+Records written by the earlier format (last-reviewed time and count only) are
+read and migrated as one passing grade. Content-based card identity preserves
+history on reordering and starts fresh when card content changes. A passage
+reports the most recent review among its own items, how many of them have been
+reviewed, and how many are due. The launch controls offer three queues: due
+(new cards plus anything past its due date), the whole page, and unreviewed
+only. There is no sync across devices. Clearing browser data removes history;
 storage failure leaves review usable for the current visit.
 
 ## Maintenance workflow

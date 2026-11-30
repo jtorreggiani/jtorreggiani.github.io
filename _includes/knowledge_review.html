@@ -1,5 +1,6 @@
 <div id="knowledge-review-launch" class="review-launch" hidden>
   <div class="review-actions">
+    <button type="button" data-review-start="due">Review due</button>
     <button type="button" data-review-start="all">Review this page</button>
     <button type="button" data-review-start="new">Review unreviewed</button>
   </div>
@@ -20,8 +21,13 @@
           <div class="review-actions">
             <button type="button" data-review-prev aria-label="Previous card">Previous</button>
             <button type="button" data-review-reveal>Reveal</button>
-            <button type="button" data-review-mark aria-label="Mark reviewed and next card">Reviewed</button>
-            <button type="button" data-review-next aria-label="Skip card without marking reviewed">Skip</button>
+            <div class="review-grades" data-review-grades hidden>
+              <button type="button" data-review-grade="again">Again</button>
+              <button type="button" data-review-grade="hard">Hard</button>
+              <button type="button" data-review-mark data-review-grade="good" aria-label="Recalled it: schedule further out and go to the next card">Good</button>
+              <button type="button" data-review-grade="easy">Easy</button>
+            </div>
+            <button type="button" data-review-next aria-label="Skip card without grading it">Skip</button>
             <button type="button" data-review-restart hidden>Review again</button>
           </div>
           <div class="review-actions review-utilities">
@@ -33,9 +39,16 @@
     </div>
     <aside id="review-details-panel" class="review-details-panel" aria-labelledby="review-details-title" hidden>
       <div class="review-panel-header">
-        <h3 id="review-details-title">Review details</h3>
+        <h3 id="review-details-title">Related passage</h3>
         <button type="button" data-review-collapse aria-label="Collapse review details">Hide</button>
       </div>
+      <h4 data-review-chunk-title></h4>
+      <div data-review-chunk class="chunk-content"></div>
+      <p data-review-chunk-status class="review-context"></p>
+      <a href="#" data-review-origin>Read this passage in context</a>
+      <h4>Sources</h4>
+      <p data-review-source-scope class="review-context"></p>
+      <div data-review-sources></div>
       <p data-review-context class="review-context"></p>
       <p data-review-progress role="status" aria-live="polite"></p>
       <progress data-review-meter aria-label="Position in review queue"></progress>
@@ -43,9 +56,37 @@
       <p data-review-status class="review-context"></p>
       <p data-review-storage role="status" class="review-context" hidden></p>
       <h4>Keyboard</h4>
-      <p class="review-context">Left / right: previous / next<br>Space: reveal<br>Esc: close</p>
-      <h4>Sources and context</h4>
-      <div data-review-sources></div>
+      <p class="review-context">Left / right: previous / next<br>Space: reveal<br>1&ndash;4: Again / Hard / Good / Easy<br>Esc: close</p>
     </aside>
   </div>
 </dialog>
+
+<aside id="knowledge-item-panel" class="knowledge-item-panel" aria-labelledby="knowledge-item-title" hidden>
+  <div class="review-panel-header">
+    <h2 id="knowledge-item-title">Review item</h2>
+    <button type="button" data-item-close aria-label="Close review item">Close</button>
+  </div>
+  <p class="review-context" data-item-context></p>
+  <h3 data-item-question></h3>
+  <div data-item-hint class="review-context"></div>
+  <div data-item-answer hidden></div>
+  <div class="review-actions item-actions">
+    <button type="button" data-item-reveal>Reveal</button>
+    <div class="review-grades" data-item-grades hidden>
+      <button type="button" data-item-grade="again">Again</button>
+      <button type="button" data-item-grade="hard">Hard</button>
+      <button type="button" data-item-grade="good">Good</button>
+      <button type="button" data-item-grade="easy">Easy</button>
+    </div>
+  </div>
+  <p data-item-schedule class="review-context" role="status" aria-live="polite"></p>
+  <p data-item-storage class="review-context" hidden></p>
+  <h3>Related passage</h3>
+  <h4 data-item-chunk-title></h4>
+  <div data-item-chunk class="chunk-content"></div>
+  <p data-item-chunk-status class="review-context"></p>
+  <a href="#" data-item-origin>Read this passage in context</a>
+  <h3>Sources</h3>
+  <p data-item-source-scope class="review-context"></p>
+  <div data-item-sources></div>
+</aside>

@@ -453,7 +453,7 @@ p, li {
   width: 100%;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
   .nav-toggle { display: flex; }
 
   .nav-links {
@@ -987,6 +987,125 @@ p, li {
   }
 }
 
+/* Project gallery */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-lg);
+  list-style: none;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.project-card[href]:hover,
+.project-card:focus-visible {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.project-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+  aspect-ratio: 8 / 5;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--color-bg-muted);
+}
+
+.project-visual--logic {
+  color: #e0ebff;
+  background: #182a44;
+}
+
+.project-visual--knowledge {
+  color: #e6f1e6;
+  background: #254637;
+}
+
+.project-visual--collective {
+  color: #fff0e6;
+  background: #713a2a;
+}
+
+.project-visual--research {
+  color: #f0eaff;
+  background: #44385d;
+}
+
+.project-mark {
+  max-width: 100%;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+}
+
+.project-caption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.project-visual--image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  padding: 0;
+}
+
+.project-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: flex-start;
+  padding: var(--space-md);
+}
+
+.project-category {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  margin-bottom: var(--space-xs);
+}
+
+.project-details h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-xs);
+}
+
+.project-description {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.project-link {
+  margin-top: auto;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.project-status {
+  margin-top: auto;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .projects-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ============================================
    12. Page Layout
    ============================================ */
@@ -1312,7 +1431,7 @@ html.js.reveal-enabled .section.revealed {
   gap: var(--space-md);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
   .nav-brand {
     margin-right: 0;
   }
@@ -2613,7 +2732,7 @@ ol.discipline-card-topics li::before {
 .review-launch button:first-child { background: var(--color-text); color: var(--color-bg); }
 .review-actions button:disabled { opacity: .4; cursor: default; }
 
-/* Persistent controls share the exact reading column; details occupy a side rail. */
+/* Details overlay the reading workspace without changing its dimensions. */
 #knowledge-review {
   box-sizing: border-box; position: fixed; inset: 0; margin: 0;
   width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none;
@@ -2622,7 +2741,6 @@ ol.discipline-card-topics li::before {
 }
 #knowledge-review [hidden], .review-launch[hidden] { display: none; }
 .review-shell { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); }
-.review-details-open .review-shell { grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem); }
 .review-workspace { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .review-card {
   flex: 1; min-height: 0; overflow: auto; display: flex;
@@ -2645,6 +2763,9 @@ ol.discipline-card-topics li::before {
 .mechanics-diagram { display: block; width: 100%; max-width: 45rem; height: auto; margin: 1rem auto; }
 .mechanics-diagram[hidden] { display: none; }
 .mechanics-figure figcaption { font-size: 1rem; line-height: 1.7; margin-top: 1rem; }
+.measurement-figure { margin: 1.5rem 0; }
+.measurement-diagram { display: block; width: 100%; max-width: 30rem; height: auto; margin: 1rem auto; }
+.measurement-figure figcaption { font-size: 1rem; line-height: 1.7; }
 
 .review-footer {
   flex-shrink: 0;
@@ -2664,6 +2785,8 @@ ol.discipline-card-topics li::before {
   color: var(--color-text); font-weight: 600; border-color: var(--color-border-strong);
 }
 .review-details-panel {
+  position: absolute; z-index: 1; inset: 0 0 0 auto; width: min(22rem, 100%);
+  box-shadow: -8px 0 24px rgb(0 0 0 / .08);
   min-width: 0; overflow-y: auto; overflow-wrap: anywhere;
   padding: 1.5rem; background: var(--color-bg-subtle); border-left: 1px solid var(--color-border);
   font-size: .875rem;
@@ -2677,11 +2800,115 @@ ol.discipline-card-topics li::before {
 @media (max-width: 768px) {
   .knowledge-header-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .review-launch .review-actions { flex-direction: row; }
-  .review-details-open .review-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 40%); }
-  .review-details-panel { border-left: 0; border-top: 1px solid var(--color-border); }
+  .review-details-panel { inset: auto 0 0; width: 100%; max-height: 60dvh; border-left: 0; border-top: 1px solid var(--color-border); }
   .review-toolbar { gap: .5rem; }
   .review-footer button { padding-inline: .6rem; }
 }
 
 .review-prompt-context { display: block; font-size: 1rem; font-weight: 400; letter-spacing: normal; line-height: 1.6; margin-bottom: 1.5rem; color: var(--color-text-secondary); }
 .review-prompt-context > span { display: block; margin-bottom: .75rem; }
+
+/* Authored passages stay linked to their review items in reading and review modes. */
+.review-linked-chunk {
+  border-inline-start: 2px dotted var(--color-border-strong);
+  padding-inline-start: 1rem;
+  scroll-margin-top: 6rem;
+}
+.review-linked-chunk:hover, .review-linked-chunk:focus-within, .review-linked-chunk.chunk-selected {
+  border-inline-start-style: solid;
+  border-inline-start-color: var(--color-text);
+  background: var(--color-bg-subtle);
+}
+
+/* Every recall item is its own control: the prompt opens that item's card.
+   The marker on the inline-start edge carries its schedule state, so the
+   colour is a second signal -- the panel always states the schedule in words. */
+.review-item {
+  border-inline-start: 2px solid transparent;
+  padding-inline-start: .65rem;
+  margin-inline-start: -.65rem;
+  scroll-margin-top: 6rem;
+}
+.review-item[data-review-state="due"] { border-inline-start-color: var(--color-border-strong); }
+.review-item[data-review-state="scheduled"] { border-inline-start-color: var(--color-border); }
+.review-item:hover, .review-item:focus-within { background: var(--color-bg-subtle); }
+.review-item.item-selected {
+  background: var(--color-bg-subtle);
+  border-inline-start-color: var(--color-text);
+}
+.item-trigger {
+  appearance: none; display: block; width: 100%; margin: 0; padding: .15rem 0;
+  font: inherit; color: inherit; text-align: start; letter-spacing: inherit;
+  background: none; border: 0; cursor: pointer;
+}
+.item-trigger:hover, .item-trigger[aria-expanded="true"] {
+  color: var(--color-text);
+  text-decoration: underline; text-underline-offset: .2em;
+}
+.item-trigger[aria-expanded="true"] { font-weight: 600; }
+.item-trigger--standalone {
+  display: inline-block; width: auto;
+  font-size: .875rem; line-height: 1.4; min-height: 44px; margin-block: .5rem; padding: .6rem .75rem;
+  color: var(--color-text-secondary); background: var(--color-bg);
+  border: 1px solid var(--color-border-strong); border-radius: .4rem;
+}
+.item-trigger--standalone:hover, .item-trigger--standalone:focus-visible, .item-trigger--standalone[aria-expanded="true"] {
+  color: var(--color-text); background: var(--color-bg-muted);
+}
+
+/* Performance grades. Good leads: it is the common answer and the default focus. */
+.review-grades { display: flex; flex-wrap: wrap; gap: .4rem; }
+.review-grades button {
+  appearance: none; font: inherit; font-size: .875rem; line-height: 1.4;
+  min-height: 44px; padding: .6rem .8rem; cursor: pointer;
+  color: var(--color-text); background: var(--color-bg);
+  border: 1px solid var(--color-border-strong); border-radius: .4rem;
+}
+.review-grades button:hover, .review-grades button:focus-visible { background: var(--color-bg-muted); }
+.review-grades [data-review-grade="good"], .review-grades [data-item-grade="good"] {
+  font-weight: 600; background: var(--color-text); color: var(--color-bg); border-color: var(--color-text);
+}
+.review-grades[hidden] { display: none; }
+.item-actions { align-items: center; margin-block: 1.25rem; }
+.item-actions > [data-item-reveal] {
+  appearance: none; font: inherit; font-size: .875rem; min-height: 44px; padding: .6rem .9rem; cursor: pointer;
+  font-weight: 600; color: var(--color-bg); background: var(--color-text);
+  border: 1px solid var(--color-text); border-radius: .4rem;
+}
+
+/* The item panel: full height below the site header, overlaying the page. */
+.knowledge-item-panel[hidden] { display: none; }
+.knowledge-item-panel {
+  box-sizing: border-box; position: fixed; z-index: 90;
+  inset: var(--item-panel-top, 5rem) 0 0 auto; width: min(26rem, 100%);
+  overflow-y: auto; overscroll-behavior: contain; overflow-wrap: anywhere;
+  padding: 1.5rem; padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  background: var(--color-bg-subtle); color: var(--color-text);
+  border-inline-start: 1px solid var(--color-border-strong);
+  box-shadow: -8px 0 24px rgb(0 0 0 / .08);
+}
+.knowledge-item-panel .review-panel-header h2 { margin: 0; font-size: 1.125rem; }
+.knowledge-item-panel [data-item-context] { margin-bottom: .5rem; }
+.knowledge-item-panel [data-item-question] { margin: 0; font-size: 1.25rem; line-height: 1.45; font-weight: 500; }
+.knowledge-item-panel [data-item-hint]:not(:empty) { margin-top: .75rem; }
+.knowledge-item-panel [data-item-hint] p { font-size: inherit; margin: 0 0 .5rem; }
+.knowledge-item-panel [data-item-answer] { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.7; font-weight: 500; }
+.knowledge-item-panel [data-item-answer] p { font-size: inherit; line-height: inherit; margin: 0 0 .5rem; }
+.knowledge-item-panel [data-item-answer] img { max-width: 100%; height: auto; }
+.knowledge-item-panel [data-item-schedule] { margin-bottom: 1rem; }
+.knowledge-item-panel h3 { margin-block: 1.75rem .5rem; font-size: 1rem; }
+.knowledge-item-panel h4 { margin-block: .75rem .5rem; font-size: .9375rem; }
+.chunk-content { font-size: 1rem; line-height: 1.7; }
+.chunk-content h2, .chunk-content h3 { font-size: 1rem; margin-block: 1rem .75rem; }
+.chunk-content p, .chunk-content li, .chunk-content dt, .chunk-content dd { font-size: inherit; }
+.chunk-content img, .chunk-content svg { max-width: 100%; height: auto; }
+.chunk-content pre, .chunk-content table { max-width: 100%; overflow-x: auto; display: block; }
+.chunk-content .concept-title:first-child { margin-top: 0; }
+.knowledge-item-panel .source-list { font-size: .875rem; }
+[data-review-origin], [data-item-origin] { display: inline-block; margin-block: 1rem; }
+@media (max-width: 768px) {
+  .knowledge-item-panel {
+    inset: auto 0 0; width: 100%; max-height: 60dvh;
+    border-inline-start: 0; border-top: 1px solid var(--color-border-strong);
+  }
+}
