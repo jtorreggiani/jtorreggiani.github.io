@@ -1,4 +1,5 @@
-// Run after the Jekyll build with jsdom available on NODE_PATH.
+// Run after a development build using --config _config.yml,_config.local.yml,
+// with jsdom available on NODE_PATH.
 const { JSDOM } = require('jsdom');
 const { readFileSync, readdirSync } = require('node:fs');
 const { join } = require('node:path');

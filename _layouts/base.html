@@ -63,7 +63,7 @@
       {{ content }}
     </main>
 
-    {% if page.discipline %}
+    {% if page.discipline and site.knowledge_review_enabled == true and jekyll.environment == 'development' %}
       {% include knowledge_review.html %}
       <script src="{{ site.baseurl }}/js/knowledge-review.js" defer></script>
     {% endif %}

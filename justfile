@@ -2,22 +2,22 @@
 install:
     bundle install
 
-# Serve locally with live reload (http://localhost:4000)
+# Serve locally with personal review enabled (http://localhost:4077)
 start:
-    bundle exec jekyll serve
+    JEKYLL_ENV=development bundle exec jekyll serve --config _config.yml,_config.local.yml
 
 # Build static site to _site/
 build:
-    bundle exec jekyll build
+    JEKYLL_ENV=production bundle exec jekyll build
 
 # Clean generated site files
 clean:
     bundle exec jekyll clean
 
 # Build and open in browser
-open: build
-    open http://localhost:4000
-    bundle exec jekyll serve
+open:
+    open http://localhost:4077
+    JEKYLL_ENV=development bundle exec jekyll serve --config _config.yml,_config.local.yml
 
 # Regenerate the /knowledge/ page stubs from _data/knowledge.yml
 knowledge:

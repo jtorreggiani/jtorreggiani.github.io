@@ -41,6 +41,8 @@ color:
 # home page, and the feed discovery link. While false, posts in _posts/ still
 # build to their own URLs but are not linked from anywhere.
 blog_enabled: false
+# Review is opt-in for local development; GitHub Pages uses this disabled default.
+knowledge_review_enabled: false
 excerpt_separator: "\n\n"
 
 # Build settings
@@ -53,6 +55,7 @@ port: 4077
 # Without this, Jekyll renders CLAUDE.md/README.md and any Liquid-looking text
 # in them ({% ... %}) becomes a hard build error on GitHub Pages.
 exclude:
+  - _config.local.yml
   - CLAUDE.md
   - KNOWLEDGE.md
   - script

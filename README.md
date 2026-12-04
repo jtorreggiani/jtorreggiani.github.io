@@ -2,7 +2,15 @@
 
 Based on Chuck Groom's [one-page bio repo](https://github.com/chuckgroom/onepage-bio). 
 
-All knowledge disciplines have a browser-local review mode at discipline, subdiscipline,
+Review is disabled on GitHub Pages and in default builds. Use `just start` to
+enable personal review at `http://localhost:4077`. This loads `_config.local.yml`;
+the review interface and script are included only when its opt-in flag is true
+and the Jekyll environment is `development`. `just build` creates the production
+site without review controls or review storage activity. History stays in your
+browser, separately for each origin (hostname and port); production history does
+not automatically transfer to localhost.
+
+All knowledge disciplines support a browser-local review mode at discipline, subdiscipline,
 and topic levels. Each card has a question or single-gap cloze title and concise
 answer text. Answers are hidden until revealed, including on revisits. Queues
 follow the page's reading order: terminology, authored recall items, and individual
@@ -33,8 +41,10 @@ most recent review among their own items. Queues are due, whole page, or unrevie
 Clearing browser data removes the records; there is no cross-device sync. If storage
 fails, review continues for the current visit.
 
-Build with `bundle exec jekyll build` and validate the taxonomy with
-`ruby script/knowledge.rb --check`. Interaction checks use jsdom 26:
+Build with `just build` and validate the taxonomy with
+`ruby script/knowledge.rb --check`. For review interaction checks, first build with
+`JEKYLL_ENV=development bundle exec jekyll build --config _config.yml,_config.local.yml`.
+Interaction checks use jsdom 26:
 `NODE_PATH=/path/to/node_modules node script/knowledge-review.test.cjs`.
 These check every discipline, subdiscipline, and topic page; native dialog layout and keyboard focus
 should also be checked in a browser.
