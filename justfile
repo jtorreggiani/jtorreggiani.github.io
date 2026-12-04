@@ -6,6 +6,10 @@ install:
 start:
     JEKYLL_ENV=development bundle exec jekyll serve --config _config.yml,_config.local.yml
 
+# Preview production separately from personal review (http://localhost:4078)
+preview-production:
+    JEKYLL_ENV=production bundle exec jekyll serve --config _config.yml --host 127.0.0.1 --port 4078 --destination _site-production
+
 # Build static site to _site/
 build:
     JEKYLL_ENV=production bundle exec jekyll build

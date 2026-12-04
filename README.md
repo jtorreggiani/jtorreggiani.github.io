@@ -10,6 +10,10 @@ site without review controls or review storage activity. History stays in your
 browser, separately for each origin (hostname and port); production history does
 not automatically transfer to localhost.
 
+Use `just preview-production` to view the production experience at
+`http://localhost:4078`, with review disabled. It uses a separate output directory
+and port so it can run alongside `just start`. Stop either server with Ctrl+C.
+
 All knowledge disciplines support a browser-local review mode at discipline, subdiscipline,
 and topic levels. Each card has a question or single-gap cloze title and concise
 answer text. Answers are hidden until revealed, including on revisits. Queues
