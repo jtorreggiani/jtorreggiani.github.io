@@ -215,21 +215,6 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
   </li>
 
   <li class="problem">
-    <p class="problem-ask">Show the expression 5 + (if true then 1 else false) is rejected by a checker yet would run fine &mdash; then defend the rejection.</p>
-    <p class="problem-drills">Drills: why static checking approximates, and why the approximation is the safe one.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>The typing rule for if demands both branches share one type; here they are number and boolean.</li>
-        <li>So the checker rejects the program without running it.</li>
-        <li>Yet evaluation only ever takes the true branch: 5 + 1 &rarr; 6, no fault.</li>
-        <li>The checker cannot know the condition is always true &mdash; deciding that in general is a behavioural question, hence undecidable.</li>
-        <li>It must therefore approximate, and soundly: reject some good programs rather than pass one bad one.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
     <p class="problem-ask">Trace where lexical scope gets its answer: let <var>a</var> = 10; define <var>f</var>(<var>x</var>) = <var>x</var> + <var>a</var>; inside another function where <var>a</var> = 99, call <var>f</var>(1).</p>
     <p class="problem-drills">Drills: definition site versus call site, the scope question in miniature.</p>
     <details class="problem-steps">

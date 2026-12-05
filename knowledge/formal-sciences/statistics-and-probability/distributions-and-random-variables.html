@@ -206,20 +206,6 @@ description: "Notes on Distributions and Random Variables in Joe Torreggiani's k
   </li>
 
   <li class="problem">
-    <p class="problem-ask">A help desk gets 2 tickets per hour on average, independently. Find the probability of no tickets in a given hour, and of at least 2.</p>
-    <p class="problem-drills">Drills: matching the story to Poisson, then the complement trick.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Rare independent events at a steady rate: Poisson with &lambda; = 2.</li>
-        <li>P(0) = e&#8315;&sup2; &asymp; 0.135.</li>
-        <li>P(1) = 2e&#8315;&sup2; &asymp; 0.271.</li>
-        <li>P(at least 2) = 1 &minus; 0.135 &minus; 0.271 &asymp; 0.594.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
     <p class="problem-ask">Test scores are normal with mean 100 and standard deviation 15. What share of scores falls between 85 and 130?</p>
     <p class="problem-drills">Drills: z-scores plus the 68&ndash;95&ndash;99.7 rule.</p>
     <details class="problem-steps">
@@ -229,21 +215,6 @@ description: "Notes on Distributions and Random Variables in Joe Torreggiani's k
         <li>Below &minus;1 lies about 16% (half of the 32% outside &plusmn;1&sigma;).</li>
         <li>Above +2 lies about 2.5%.</li>
         <li>Between: 100% &minus; 16% &minus; 2.5% &asymp; 81.5%.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">A die is rolled 100 times. Approximate the probability that the sum exceeds 370.</p>
-    <p class="problem-drills">Drills: the central limit theorem applied to a sum.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>One roll: mean 3.5, variance 35/12 &asymp; 2.92.</li>
-        <li>Sum of 100: mean 350, variance 292, standard deviation &asymp; 17.1.</li>
-        <li>CLT: the sum is approximately normal.</li>
-        <li>z = (370 &minus; 350)/17.1 &asymp; 1.17.</li>
-        <li>The area above z = 1.17 is about 0.12, so roughly a 12% chance.</li>
       </ol>
     </details>
   </li>

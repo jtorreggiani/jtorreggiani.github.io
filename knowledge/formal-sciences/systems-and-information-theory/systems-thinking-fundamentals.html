@@ -175,24 +175,6 @@ description: "Notes on Systems Thinking in Joe Torreggiani's knowledge base: Bou
 
   <li class="problem">
     <p class="problem-ask">
-      Classify each as stock or flow: inventory on hand, monthly sales,
-      atmospheric CO&#8322;, annual emissions, employee morale.
-    </p>
-    <p class="problem-drills">Drills: the instant-versus-rate test.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Inventory on hand: measurable at an instant &mdash; stock.</li>
-        <li>Monthly sales: per unit time &mdash; flow.</li>
-        <li>Atmospheric CO&#8322;: a quantity present now &mdash; stock.</li>
-        <li>Annual emissions: per year &mdash; flow, an inflow to the CO&#8322; stock.</li>
-        <li>Morale: intangible but it accumulates and drains &mdash; stock.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
       Emissions are cut by 20% and atmospheric CO&#8322; keeps rising.
       Explain with the bathtub rules why this is not a paradox.
     </p>
@@ -208,24 +190,6 @@ description: "Notes on Systems Thinking in Joe Torreggiani's knowledge base: Bou
     </details>
   </li>
 
-  <li class="problem">
-    <p class="problem-ask">
-      A help desk keeps "fixing" the same outage every few weeks. Walk the
-      event&ndash;pattern&ndash;structure ladder and name where the durable
-      fix lives.
-    </p>
-    <p class="problem-drills">Drills: moving an explanation down the stack.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Event: tonight's outage, resolved by a restart.</li>
-        <li>Pattern: the same outage recurs every few weeks &mdash; so it is not bad luck.</li>
-        <li>Structure: ask what accumulates between failures (a log filling, a memory leak, load growth).</li>
-        <li>The durable fix drains or caps that accumulation; the restart only resets the stock.</li>
-        <li>Check: after the structural fix, the recurrence pattern &mdash; not just tonight's event &mdash; should disappear.</li>
-      </ol>
-    </details>
-  </li>
 </ol>
 
 <h2>Sources</h2>

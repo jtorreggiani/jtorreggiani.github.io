@@ -12,6 +12,10 @@ description: "Notes on Distributed Systems in Joe Torreggiani's knowledge base: 
 <h2>The whole, before the parts</h2>
 <p>A distributed system has components communicating across a network. Components can fail independently, and a delayed response can be hard to distinguish from a failed operation.</p>
 
+<p>For example, after a payment request times out, the caller may not know whether the payment happened. Retrying requires a design that accounts for this uncertainty.</p>
+
+<p>The concepts connect failure of one component, safe repetition of an operation, and keeping copies on different machines. Each addresses how the service behaves when communication or individual components fail.</p>
+
 <h2>Core concepts</h2>
 <ol class="concept-list" role="list">
   <li class="concept">

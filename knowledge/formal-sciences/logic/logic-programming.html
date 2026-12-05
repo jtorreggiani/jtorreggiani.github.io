@@ -192,25 +192,6 @@ description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Re
 
   <li class="problem">
     <p class="problem-ask">
-      Define <var>ancestor/2</var> from <var>parent/2</var>, and explain why putting
-      the recursive clause first can loop on a failing query.
-    </p>
-    <p class="problem-drills">Drills: recursion through resolution, and clause order meeting depth-first search.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Base clause: <var>ancestor(X, Y) :- parent(X, Y).</var></li>
-        <li>Recursive clause: <var>ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).</var></li>
-        <li>Declaratively the order is irrelevant: the relation defined is the same.</li>
-        <li>Procedurally, recursion-first makes every failure retry the recursive clause before giving up, re-descending the parent chain at each level.</li>
-        <li>On a cyclic or merely failing query the depth-first dive can recurse without end.</li>
-        <li>Moral: base case first &mdash; keep the procedural reading terminating without changing the declarative one.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
       With <var>append([], L, L).</var> and
       <var>append([H|T], L, [H|R]) :- append(T, L, R).</var>,
       trace <var>append(X, Y, [1,2])</var> and list every answer.
@@ -229,25 +210,6 @@ description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Re
     </details>
   </li>
 
-  <li class="problem">
-    <p class="problem-ask">
-      A program lists flights as facts and defines
-      <var>no_route(A, B) :- \+ route(A, B).</var> (with <var>\+</var> as
-      negation as failure). The database is missing one real flight. Diagnose what
-      <var>no_route</var> answers and why.
-    </p>
-    <p class="problem-drills">Drills: the closed-world assumption failing in the open world.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li><var>\+ route(A, B)</var> succeeds exactly when the search for <var>route(A, B)</var> fails.</li>
-        <li>The missing flight means some real route is underivable from the program.</li>
-        <li>So <var>no_route</var> succeeds for that pair: the program reports no route where one exists.</li>
-        <li>The logic is blameless &mdash; under the closed-world assumption the answer is correct for the database as given.</li>
-        <li>The defect is the assumption's fit: the database is not the whole world. The fix is completing the data, not the rule.</li>
-      </ol>
-    </details>
-  </li>
 </ol>
 
 <h2>Sources</h2>

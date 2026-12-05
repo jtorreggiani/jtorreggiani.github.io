@@ -20,6 +20,10 @@ description: "Notes on Mechanics of Materials in Joe Torreggiani's knowledge bas
   normalized force is largest.
 </p>
 
+<p>For example, a shelf bracket must support a load while keeping its movement within an acceptable limit. Its material matters, but so do its shape, attachments, and how the load is applied.</p>
+
+<p>Start by relating force and deformation to the size of the part, then connect those measures to material behavior. Twisting, bending, sideways collapse, and repeated loading show why the way a part is loaded matters as much as the material chosen.</p>
+
 <h2>Core concepts</h2>
 
 <ol class="concept-list" role="list">
@@ -158,27 +162,10 @@ description: "Notes on Mechanics of Materials in Joe Torreggiani's knowledge bas
 <h2>Problems that prove it</h2>
 
 <ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">
-      A steel rod, 12 mm diameter and 2 m long, hangs a 10 kN load. Find the
-      stress and the elongation (<var>E</var> = 200 GPa).
-    </p>
-    <p class="problem-drills">Drills: the stress-strain-elongation chain in one pass.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Area: &pi;(6 mm)&sup2; &asymp; 113 mm&sup2;.</li>
-        <li>Stress = 10 000 N / 113 mm&sup2; &asymp; 88 MPa.</li>
-        <li>Strain = stress / <var>E</var> = 88 / 200 000 &asymp; 0.00044.</li>
-        <li>Elongation = strain &times; length = 0.00044 &times; 2000 mm &asymp; 0.9 mm.</li>
-        <li>Sanity check: 88 MPa is well under a mild steel yield near 250 MPa, so elastic analysis was legitimate.</li>
-      </ol>
-    </details>
-  </li>
 
   <li class="problem">
     <p class="problem-ask">
-      The same 10 kN must be carried at a factor of safety of 2 against a
+      A 10 kN load must be carried at a factor of safety of 2 against a
       250 MPa yield strength. What rod diameter is needed?
     </p>
     <p class="problem-drills">Drills: sizing backwards from allowable stress.</p>
@@ -193,59 +180,6 @@ description: "Notes on Mechanics of Materials in Joe Torreggiani's knowledge bas
     </details>
   </li>
 
-  <li class="problem">
-    <p class="problem-ask">
-      Compare the bending strength of a 40 &times; 100 mm rectangular beam
-      used upright (100 mm deep) versus flat (40 mm deep).
-    </p>
-    <p class="problem-drills">Drills: strength growing with the square of depth.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>For a rectangle, bending strength scales as width &times; depth&sup2;.</li>
-        <li>Upright: 40 &times; 100&sup2; = 400 000 mm&sup3;.</li>
-        <li>Flat: 100 &times; 40&sup2; = 160 000 mm&sup3;.</li>
-        <li>Ratio: 400 / 160 = 2.5 &mdash; the same wood is 2.5&times; stronger on edge.</li>
-        <li>This is why floor joists stand upright and why depth is the cheapest strength there is.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      A workshop prop carries its load safely at 1.5 m. A worker extends it
-      to 3 m. By what factor does its buckling load fall, and what is the
-      lesson?
-    </p>
-    <p class="problem-drills">Drills: the inverse-square length law for columns.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Buckling load varies as 1/length&sup2;.</li>
-        <li>Length doubled, so the load capacity falls by 2&sup2; = 4.</li>
-        <li>A prop that held, say, 20 kN now holds about 5 kN &mdash; likely below its working load.</li>
-        <li>Lesson: lengthening a compression member is never a linear penalty; it is quadratic, and material strength does not rescue it.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      A bicycle crank snaps after two years of riding, breaking at the
-      corner of a stamped logo. Reconstruct the failure.
-    </p>
-    <p class="problem-drills">Drills: reading a fatigue failure from its clues.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>The load was far below any single-ride breaking load &mdash; the crank survived thousands of rides.</li>
-        <li>Pedaling loads the crank in repeated cycles, the signature condition for fatigue.</li>
-        <li>The stamped logo's sharp corner is a stress concentration, multiplying local stress each cycle.</li>
-        <li>A crack started there and grew a little per cycle until the remaining section could not carry one more stroke.</li>
-        <li>Fix: no sharp stamped features in high-stress regions; polish or forge instead.</li>
-      </ol>
-    </details>
-  </li>
 </ol>
 
 <h2>Sources</h2>

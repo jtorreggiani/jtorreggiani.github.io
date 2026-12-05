@@ -20,6 +20,10 @@ description: "Notes on Programming Fundamentals in Joe Torreggiani's knowledge b
   running the code, what it should do.
 </p>
 
+<p>For example, a program that totals a shopping basket must read prices, combine them according to a rule, and produce a result. Before implementing the steps, state what result is expected for a small basket and for an empty one.</p>
+
+<p>The concepts move from stored values and execution order to reusable pieces and readable names. Handling errors, stating what must remain true, and investigating failures then help check that the pieces still deliver the intended behavior.</p>
+
 <h2>Core concepts</h2>
 
 <ol class="concept-list" role="list">
@@ -186,60 +190,6 @@ description: "Notes on Programming Fundamentals in Joe Torreggiani's knowledge b
     </details>
   </li>
 
-  <li class="problem">
-    <p class="problem-ask">
-      A loop meant to process elements 1 through 10 runs with the condition
-      <var>i &lt; 10</var> starting at <var>i = 1</var>. Diagnose it.
-    </p>
-    <p class="problem-drills">Drills: catching off-by-one errors at the boundary, not in the middle.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Check the first pass: <var>i</var> = 1, condition true, element 1 processed. Fine.</li>
-        <li>Check the last pass: the loop runs while <var>i &lt; 10</var>, so the final pass has <var>i</var> = 9.</li>
-        <li>Element 10 is never processed &mdash; the loop runs 9 times, not 10.</li>
-        <li>Fix: <var>i &lt;= 10</var>, then re-check both boundaries.</li>
-        <li>Rule drilled: test a loop at its first and last iteration, never a middle one.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      A function <var>average(scores)</var> crashes on an empty list. Decide where
-      the error belongs: in the function, or in the caller.
-    </p>
-    <p class="problem-drills">Drills: placing error handling at the level that can decide.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>The crash is a divide by zero: <var>sum/count</var> with <var>count</var> = 0.</li>
-        <li>The function cannot know what an empty list means &mdash; missing data? a bug upstream?</li>
-        <li>So it cannot pick a correct answer; returning 0 would silently fabricate a score.</li>
-        <li>Right move: the function rejects the empty list explicitly, as a stated precondition.</li>
-        <li>The caller, which knows where the list came from, decides whether that is a bug or a case to skip.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      A program gives wrong output on a 2,000-line input file. Plan the
-      debugging session before touching the code.
-    </p>
-    <p class="problem-drills">Drills: shrinking the failing case and testing one hypothesis at a time.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Reproduce: run it twice on the same file and confirm the same wrong output.</li>
-        <li>Shrink: delete half the file; if it still fails, keep halving. If not, the trigger is in the removed half.</li>
-        <li>Repeat until a handful of lines still reproduce the failure.</li>
-        <li>Now form a hypothesis about those lines &mdash; say, a quote character breaks parsing.</li>
-        <li>Make one observation that could refute it: feed just that character in a minimal line.</li>
-        <li>Fix, re-run the original 2,000-line file, and keep the minimal case as a test.</li>
-      </ol>
-    </details>
-  </li>
 </ol>
 
 <h2>Sources</h2>

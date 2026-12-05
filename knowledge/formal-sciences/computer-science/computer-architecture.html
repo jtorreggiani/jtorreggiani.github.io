@@ -222,20 +222,6 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
   </li>
 
   <li class="problem">
-    <p class="problem-ask">A cache hits in 1 ns and main memory takes 100 ns. Compute the average access time at a 95% and a 99% hit rate.</p>
-    <p class="problem-drills">Drills: why the hierarchy lives or dies by the hit rate.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Average = hit rate &times; hit time + miss rate &times; miss time.</li>
-        <li>At 95%: 0.95 &times; 1 + 0.05 &times; 100 = 0.95 + 5 = 5.95 ns.</li>
-        <li>At 99%: 0.99 &times; 1 + 0.01 &times; 100 = 0.99 + 1 = 1.99 ns.</li>
-        <li>Four points of hit rate tripled the speed &mdash; the miss term dominates, which is what locality-friendly code is for.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
     <p class="problem-ask">A five-stage pipeline runs instructions that each take 5 ns unpipelined. Estimate the time for 1,000 instructions with and without the pipeline, ignoring hazards.</p>
     <p class="problem-drills">Drills: throughput versus single-instruction speed.</p>
     <details class="problem-steps">

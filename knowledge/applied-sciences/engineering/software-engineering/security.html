@@ -12,6 +12,10 @@ description: "Notes on Security in Joe Torreggiani's knowledge base: Threat mode
 <h2>The whole, before the parts</h2>
 <p>Software security reduces the chance and impact of unauthorized actions. It starts by identifying what needs protection and how boundaries could be crossed, then checks that controls actually enforce those boundaries.</p>
 
+<p>For example, a document service must let an owner read a private file while preventing another signed-in user from reading it. Recognizing a user is only one part of enforcing that rule.</p>
+
+<p>The concepts follow a request from checking identity to deciding whether the action is allowed, then limiting the access each part of the service receives. Together they connect the protection goal to enforceable boundaries.</p>
+
 <h2>Core concepts</h2>
 <ol class="concept-list" role="list">
   <li class="concept">

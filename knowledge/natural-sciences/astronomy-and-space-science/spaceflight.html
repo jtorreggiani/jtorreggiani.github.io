@@ -182,67 +182,6 @@ description: "Notes on Spaceflight in Joe Torreggiani's knowledge base: Rocketry
     </details>
   </li>
 
-  <li class="problem">
-    <p class="problem-ask">Show that two of the stages from the previous problem, stacked, beat one rocket with the same 85% propellant fraction overall.</p>
-    <p class="problem-drills">Drills: why staging wins &mdash; the log reset.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Single stage at 85% propellant: 5.7 km/s, from before.</li>
-        <li>Two-stage: the first stage burns, then its tanks and engines are dropped.</li>
-        <li>If each stage alone is 85% propellant of what remains, each contributes its own ln(6.67) burn.</li>
-        <li>Total: 5.7 + 5.7 = 11.4 km/s &mdash; delta-v adds across stages.</li>
-        <li>The single rocket cannot match this by carrying more fuel: more fuel needs more tank, and the propellant fraction stalls.</li>
-        <li>11.4 km/s clears the ~9.5 km/s cost of reaching low orbit &mdash; so orbital rockets stage.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">Why does a craft bound for Mars burn to go <em>faster</em>, yet arrive at Mars moving <em>slower</em> than Mars? Trace the Hohmann transfer's energy story.</p>
-    <p class="problem-drills">Drills: transfer orbits against speed intuition.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>The departure burn adds speed near Earth, stretching the Sun-centered orbit into an ellipse whose far end touches Mars's orbit.</li>
-        <li>Climbing outward against the Sun's gravity, the craft trades kinetic energy for potential energy the whole way.</li>
-        <li>At the top of the ellipse it moves slower than Mars does on its circle &mdash; ellipses are slowest at their far point.</li>
-        <li>So Mars overtakes the craft; the arrival burn (or the atmosphere) makes up the difference.</li>
-        <li>The same logic reversed: to reach Venus, the craft burns to slow down, then falls inward and arrives moving faster.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">Estimate the one-way radio delay to a Mars rover when Mars is 2.4 &times; 10&#8312; km away, and state the operational consequence.</p>
-    <p class="problem-drills">Drills: light-speed as an operations constraint, not trivia.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Radio travels at light speed, 3 &times; 10&#8309; km/s.</li>
-        <li>Delay = 2.4 &times; 10&#8312; / 3 &times; 10&#8309; = 800 seconds.</li>
-        <li>About 13 minutes one way; 27 for a question and its answer.</li>
-        <li>No joystick driving: the rover gets a day's plan and executes it alone.</li>
-        <li>Entry and landing &mdash; seven minutes end to end &mdash; finish before Earth even sees them start.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">Walk the delta-v budget of a minimal Moon landing and return, and locate the single decision that made Apollo feasible.</p>
-    <p class="problem-drills">Drills: delta-v budgeting as the skeleton of mission design.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Earth surface to low orbit: about 9.5 km/s with losses &mdash; the biggest single line.</li>
-        <li>Low orbit to a Moon-bound transfer: about 3.1 km/s.</li>
-        <li>Brake into lunar orbit: about 0.9 km/s; descend and land: about 2 km/s more (no atmosphere to help).</li>
-        <li>Ascend and escape back toward Earth: roughly another 3 km/s.</li>
-        <li>Returning to Earth's surface is nearly free: the atmosphere absorbs the arrival speed.</li>
-        <li>The decision: leave the return craft in lunar orbit and land only a light module &mdash; every kilogram not landed saves its landing and ascent fuel, and that fuel's launch fuel, all the way down the stack.</li>
-      </ol>
-    </details>
-  </li>
 </ol>
 
 <h2>Sources</h2>

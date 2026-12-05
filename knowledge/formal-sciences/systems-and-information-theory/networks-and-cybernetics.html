@@ -193,62 +193,6 @@ description: "Notes on Networks and Cybernetics in Joe Torreggiani's knowledge b
     </details>
   </li>
 
-  <li class="problem">
-    <p class="problem-ask">
-      A flu carrier infects each unprotected contact with probability 0.1,
-      and people average 15 contacts. Does the flu take off, and what
-      vaccination fraction stops it?
-    </p>
-    <p class="problem-drills">Drills: the contagion threshold as arithmetic.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>New infections per carrier: 0.1 &times; 15 = 1.5 &mdash; above one, so it takes off.</li>
-        <li>Vaccinating a fraction <var>v</var> cuts susceptible contacts to 15(1 &minus; v).</li>
-        <li>Require 0.1 &times; 15(1 &minus; v) &lt; 1, so 1 &minus; v &lt; 2/3.</li>
-        <li>So <var>v</var> &gt; 1/3: vaccinate more than a third of contacts.</li>
-        <li>Caveat from structure: if contacts are hub-skewed, targeting the high-contact nodes stops it with far fewer doses.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      An airline flies 12 routes among 8 cities as a hub-and-spoke around
-      city H. Compare losing H to losing a random spoke city.
-    </p>
-    <p class="problem-drills">Drills: robust-yet-fragile, read off a tiny network.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Hub-and-spoke on 8 cities: H links to each of the 7 others; the 5 remaining routes connect a few spoke pairs.</li>
-        <li>Lose a random spoke city: at most its few edges vanish; every other city still reaches the rest through H. Network intact.</li>
-        <li>Lose H: all 7 of its edges vanish at once, leaving only the 5 spoke-to-spoke routes.</li>
-        <li>Five edges cannot connect 7 cities into one piece unless perfectly placed &mdash; the network almost certainly fragments.</li>
-        <li>Same structure, both outcomes: robustness to random loss and fragility to hub loss are one fact about skewed degree.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      A support team answers every ticket type with one scripted reply,
-      and satisfaction keeps falling as ticket types multiply. Diagnose
-      with requisite variety and propose the two classes of fix.
-    </p>
-    <p class="problem-drills">Drills: applying Ashby's law to an organization.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Disturbance variety: the growing set of distinct ticket types arriving.</li>
-        <li>Controller variety: one scripted response &mdash; variety of one.</li>
-        <li>Ashby's law: one response cannot absorb many disturbances, so unabsorbed variety shows up as unresolved tickets and falling satisfaction.</li>
-        <li>Fix class 1 &mdash; raise controller variety: more response playbooks, or agents empowered to improvise (delegation multiplies local controllers).</li>
-        <li>Fix class 2 &mdash; cut incoming variety: standardize the product, triage tickets into fewer types, or prevent whole classes of issue upstream.</li>
-        <li>Either restores the balance the law requires; doing neither guarantees the gap persists.</li>
-      </ol>
-    </details>
-  </li>
 </ol>
 
 <h2>Sources</h2>

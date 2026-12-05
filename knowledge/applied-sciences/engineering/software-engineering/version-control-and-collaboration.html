@@ -20,6 +20,10 @@ description: "Notes on Version Control and Collaboration in Joe Torreggiani's kn
   &mdash; are what make the history worth reading.
 </p>
 
+<p>For example, two people editing the same project need to preserve their starting point, explain their changes, and combine the results. A useful history also helps them investigate a defect introduced later.</p>
+
+<p>Start with saved snapshots and the places changes live, then follow separate lines of work through combining and sharing them. History inspection and review turn that record into a tool for understanding and checking the project.</p>
+
 <h2>Core concepts</h2>
 
 <ol class="concept-list" role="list">
@@ -147,82 +151,6 @@ description: "Notes on Version Control and Collaboration in Joe Torreggiani's kn
       <div class="item"><dt>What does review spread through a team?</dt><dd>knowledge of code no one person owns</dd></div>
       <div class="item"><dt>What tone keeps review useful?</dt><dd>comments about the code, never the author</dd></div>
     </dl>
-  </li>
-</ol>
-
-<h2>Problems that prove it</h2>
-
-<ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">
-      Two branches both edited the same function's error message. Walk the
-      conflict from merge attempt to resolution.
-    </p>
-    <p class="problem-drills">Drills: reading conflict markers and resolving by intent, not by picking a side blindly.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>The merge stops and marks the file: your version between <var>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</var> and <var>=======</var>, theirs between <var>=======</var> and <var>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</var>.</li>
-        <li>Read both versions and ask what each author intended &mdash; one clarified wording, one added the failing filename.</li>
-        <li>Write the line that honours both intents: clear wording with the filename included.</li>
-        <li>Delete all three marker lines.</li>
-        <li>Run the tests, stage the file, and commit the merge.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      A bug exists now but not 64 commits ago. How many test runs does bisect
-      need, and how does the session go?
-    </p>
-    <p class="problem-drills">Drills: binary search over history instead of reading 64 diffs.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Mark the current commit bad and the 64-back commit good.</li>
-        <li>Bisect checks out the midpoint; you run the test and mark good or bad.</li>
-        <li>Each answer halves the range: 64 &rarr; 32 &rarr; 16 &rarr; 8 &rarr; 4 &rarr; 2 &rarr; 1.</li>
-        <li>About 6 runs (log&#8322; 64) instead of 64.</li>
-        <li>Bisect names the first bad commit; its message and diff say what to fix &mdash; the payoff of small commits.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      You committed to the wrong branch, then switched away, and the work seems
-      gone. Recover it.
-    </p>
-    <p class="problem-drills">Drills: commits are rarely lost &mdash; only unreferenced.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Nothing committed is deleted; the commit still exists, just no branch points near it.</li>
-        <li><var>git reflog</var> lists every commit your repository has recently pointed at.</li>
-        <li>Find the stray commit's hash in that list by its message.</li>
-        <li>On the branch where it belongs, <var>git cherry-pick &lt;hash&gt;</var> replays it there.</li>
-        <li>If the wrong branch should forget it, move that branch back one commit.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      Your push is rejected because a teammate pushed first. Decide between the
-      two legal responses and carry one out.
-    </p>
-    <p class="problem-drills">Drills: the push rule, and the rebase-versus-merge decision on a live example.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>The rejection means the remote has commits you lack; git refuses to discard them.</li>
-        <li>Fetch to see what arrived: one teammate commit on the same branch.</li>
-        <li>Option one: merge their commit into yours &mdash; honest history, one extra merge commit.</li>
-        <li>Option two: rebase your unshared commits onto theirs &mdash; straight line, allowed because yours were never pushed.</li>
-        <li>Either way, run the tests on the combined result, then push.</li>
-      </ol>
-    </details>
   </li>
 </ol>
 

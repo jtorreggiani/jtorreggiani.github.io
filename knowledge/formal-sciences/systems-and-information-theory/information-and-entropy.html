@@ -214,23 +214,6 @@ description: "Notes on Information and Entropy in Joe Torreggiani's knowledge ba
     </details>
   </li>
 
-  <li class="problem">
-    <p class="problem-ask">
-      Using triple repetition over a channel that flips each bit with
-      probability 0.1, what is the probability a decoded bit is wrong?
-    </p>
-    <p class="problem-drills">Drills: buying reliability with redundancy, and pricing it.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Each bit is sent three times; majority vote decodes. Decoding fails when 2 or 3 copies flip.</li>
-        <li>P(exactly 2 flips) = 3 &times; (0.1)&sup2; &times; 0.9 = 0.027.</li>
-        <li>P(all 3 flip) = (0.1)&sup3; = 0.001.</li>
-        <li>P(error) = 0.027 + 0.001 = 0.028 &mdash; down from 0.1.</li>
-        <li>The price: the rate fell to 1/3 bit per channel use. Shannon's theorem says smarter codes get the same reliability much closer to capacity.</li>
-      </ol>
-    </details>
-  </li>
 </ol>
 
 <h2>Sources</h2>

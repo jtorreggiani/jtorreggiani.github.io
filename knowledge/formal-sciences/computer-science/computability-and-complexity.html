@@ -225,44 +225,6 @@ description: "Notes on Computability and Complexity in Joe Torreggiani's knowled
     </details>
   </li>
 
-  <li class="problem">
-    <p class="problem-ask">
-      A vertex cover is a set of vertices touching every edge; an independent
-      set is a set of vertices with no edge between them. Show the two
-      problems reduce to each other.
-    </p>
-    <p class="problem-drills">Drills: a polynomial reduction where the translation is a single complement.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Claim: <var>S</var> is an independent set exactly when its complement <var>V</var> &minus; <var>S</var> is a vertex cover.</li>
-        <li>If <var>S</var> is independent, every edge has at most one end in <var>S</var>, so at least one end in <var>V</var> &minus; <var>S</var>: a cover.</li>
-        <li>If <var>V</var> &minus; <var>S</var> is a cover, no edge has both ends in <var>S</var>: independent.</li>
-        <li>So "independent set of size &ge; <var>k</var>?" translates to "vertex cover of size &le; <var>V</var> &minus; <var>k</var>?" &mdash; a constant-time rewrite.</li>
-        <li>Hardness flows both ways: each is <var>NP</var>-complete if the other is.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      Classify each as decidable or undecidable: (a) does <var>p</var> contain
-      a loop statement? (b) does <var>p</var> halt within 1,000 steps on
-      <var>x</var>? (c) does <var>p</var> compute the same function as
-      <var>q</var>?
-    </p>
-    <p class="problem-drills">Drills: the text-versus-behaviour line that Rice's theorem draws.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>(a) asks about the program's text. Scan the source: decidable.</li>
-        <li>(b) bounds the run: simulate 1,000 steps and look. Always halts: decidable.</li>
-        <li>Note (b) escapes undecidability because the bound removes the "forever" from halting.</li>
-        <li>(c) asks about input/output behaviour, and is non-trivial (some pairs agree, some do not).</li>
-        <li>By Rice's theorem, (c) is undecidable &mdash; program equivalence cannot be automated in general.</li>
-      </ol>
-    </details>
-  </li>
 </ol>
 
 <h2>Sources</h2>

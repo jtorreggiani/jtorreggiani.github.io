@@ -12,6 +12,10 @@ description: "Notes on Machine Learning Foundations in Joe Torreggiani's knowled
 <h2>The whole, before the parts</h2>
 <p>Machine learning fits a model to examples so it can perform a task on other data. A useful workflow separates fitting from evaluation and checks whether the examples resemble the intended setting.</p>
 
+<p>For example, to build a system that sorts messages, one collection of labeled messages can guide fitting and a separate collection can check the result. The check is useful only if it represents messages the system will actually encounter.</p>
+
+<p>The concepts follow this workflow: choose examples for fitting, assess performance on new examples, and prevent information from the evaluation from slipping into development. Each step protects the meaning of the final check.</p>
+
 <h2>Core concepts</h2>
 <ol class="concept-list" role="list">
   <li class="concept">

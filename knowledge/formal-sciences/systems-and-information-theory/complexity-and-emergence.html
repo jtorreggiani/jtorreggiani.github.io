@@ -181,62 +181,6 @@ description: "Notes on Complexity and Emergence in Joe Torreggiani's knowledge b
     </details>
   </li>
 
-  <li class="problem">
-    <p class="problem-ask">
-      Run the same map with <var>r = 4</var> from <var>x = 0.2</var> and
-      from <var>x = 0.2001</var> for three steps, and say what the
-      comparison demonstrates.
-    </p>
-    <p class="problem-drills">Drills: sensitive dependence, computed by hand.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>From 0.2: <var>4 &times; 0.2 &times; 0.8 = 0.64</var>; then <var>4 &times; 0.64 &times; 0.36 = 0.9216</var>; then &asymp; 0.289.</li>
-        <li>From 0.2001: &asymp; 0.64026; then &asymp; 0.92126; then &asymp; 0.29014.</li>
-        <li>The gap grew from 0.0001 to about 0.001 in three steps &mdash; roughly tenfold.</li>
-        <li>Each round of steps multiplies the gap again; soon the two runs are unrelated.</li>
-        <li>Nothing random was used: this is deterministic unpredictability &mdash; chaos.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      A simulated flock uses three local rules: avoid crowding neighbors,
-      match neighbors' headings, move toward neighbors' average position.
-      Explain where the flock's coordinated turning comes from.
-    </p>
-    <p class="problem-drills">Drills: reading emergence out of local rules.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Check the rules: none mentions the flock, a leader, or a global shape &mdash; each bird sees only neighbors.</li>
-        <li>When an edge bird swerves, heading-matching passes the turn to its neighbors.</li>
-        <li>Those neighbors' turns propagate the change onward &mdash; a wave of local copying.</li>
-        <li>Crowding-avoidance and cohesion keep spacing roughly constant while the wave passes, preserving the flock's shape.</li>
-        <li>The coordinated turn is therefore emergent: it lives in the interaction of the three rules, and no bird &mdash; or line of code &mdash; contains it.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      A shallow lake stays clear up to heavy nutrient levels, flips to
-      murky, and stays murky even after nutrients are cut below the level
-      where it flipped. Diagnose the structure.
-    </p>
-    <p class="problem-drills">Drills: tipping points, two attractors, and hysteresis.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Two attractors: clear (plants anchor sediment, water stays clear) and murky (algae block light, plants die, stirred sediment feeds more algae).</li>
-        <li>Each state is held by its own reinforcing loop, which is why both are self-sustaining.</li>
-        <li>Rising nutrients shrink the clear state's basin of attraction until a disturbance tips the lake across the threshold.</li>
-        <li>Once murky, the murky state's loop defends it, so merely returning nutrients to the flip level is not enough &mdash; that is hysteresis.</li>
-        <li>Recovery needs a push strong enough to re-enter the clear basin: cutting nutrients far below the flip level, or removing algae-stirring fish outright.</li>
-      </ol>
-    </details>
-  </li>
 </ol>
 
 <h2>Sources</h2>

@@ -12,6 +12,10 @@ description: "Notes on Data Modeling and Databases in Joe Torreggiani's knowledg
 <h2>The whole, before the parts</h2>
 <p>Data modeling describes what facts a system stores and how they relate. Databases organize those facts and provide controlled ways to read and change them.</p>
 
+<p>For example, an order system needs to distinguish customers and orders, connect each order to the right customer, and save related changes consistently.</p>
+
+<p>The concepts move from the things represented, to their identifiers, to groups of changes handled as one operation. The organizing question is how the stored facts remain meaningful as the application reads and changes them.</p>
+
 <h2>Core concepts</h2>
 <ol class="concept-list" role="list">
   <li class="concept">

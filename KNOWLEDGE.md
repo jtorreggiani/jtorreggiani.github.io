@@ -167,6 +167,14 @@ notes use a smaller set of definitions, focused recall questions, an example
 with collapsible reasoning, and further reading. Section names can fit the
 subject, subject to the validator's sources-heading requirement below.
 
+Applied Sciences uses a consistent opening on all 34 topics: **The whole,
+before the parts**, followed by **Core concepts**. The opening defines the
+subject and its organizing relationship, gives a concrete example of the whole
+system or task, and explains how the coming concepts fit that example or task.
+An orientation is teaching prose, not a list of terms or a recall exercise.
+Keep short introductions short; consistency does not require expanding every
+topic into the longer format or adding worked problems.
+
 Preserve these semantic structures when editing:
 
 - Terminology: `dl.term-list`, with `.term` entries containing `dt` and `dd`.
@@ -246,6 +254,54 @@ only. There is no sync across devices. Clearing browser data removes history;
 storage failure leaves review usable for the current visit.
 
 ## Maintenance workflow
+
+### Whole-before-parts review
+
+Work through one branch in taxonomy order, including its overview pages, before
+moving to another branch. Applied Sciences received this structural review on
+2026-12-04; other branches have not yet been reviewed against this checklist.
+
+1. Read the discipline and learning-path overviews. They should define the
+   field and give a concrete example before terminology, recall, or topic lists.
+2. Read each topic opening without its detailed concepts. It should explain
+   what is being studied, the central relationship or task, and a concrete
+   example that makes that whole understandable.
+3. Explain how the upcoming parts contribute to that whole, in their reading
+   order. Use plain language; introduce technical labels where they are taught.
+   A heading alone does not satisfy this step.
+4. Check that each concept explains an idea before asking the reader to recall
+   or apply it. Preserve existing explanations, sources, and validated worked
+   problems; an illustrative opening does not need a new exercise.
+5. Run the taxonomy check and build, then inspect rendered reading order.
+   Applied-sciences topics must open with orientation prose before core
+   concepts; `knowledge.rb --check` enforces that structural minimum. It cannot
+   establish whether the example is helpful, the parts form a coherent account,
+   or the claims are correct. Those remain editorial checks.
+
+This pass adds examples and conceptual roadmaps to all 34 applied-sciences
+topics. It is a review of teaching structure, not a new factual certification
+of their existing prose, recall items, or sources.
+
+### Worked-problem validation
+
+Keep a worked problem only when its answer and every reasoning step can be
+independently checked within its stated model, or supported by a specific public
+educational resource. Check the prompt's assumptions, units, arithmetic, intermediate
+steps, and concluding claims. A correct numerical answer does not rescue an
+unsupported diagnosis, causal explanation, or recommendation appended to it.
+Interpretations and possible mechanisms must be identified as such; do not present
+them as uniquely determined proofs. A general reading-list link alone is not
+validation of a particular solution.
+
+The 2026-12-04 audit covered all 657 `details.problem-steps` blocks then present
+across 211 source pages, including short “Show the reasoning” examples. It removed
+293 complete exercises and retained 364. Removed content remains recoverable in Git.
+
+Retained exercises received an editorial review, not a formal proof certificate.
+Method references added beside solutions support the method; they do not claim
+the authored exercise was copied from that source. Some removals identify concrete
+errors; others record that the full explanation was not sufficiently validated.
+This audit does not certify the surrounding topic prose, glossary, or recall items.
 
 ### Add or revise content
 

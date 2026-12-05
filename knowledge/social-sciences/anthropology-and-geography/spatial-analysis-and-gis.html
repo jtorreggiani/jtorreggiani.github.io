@@ -220,44 +220,6 @@ description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge b
 
   <li class="problem">
     <p class="problem-ask">
-      A planner must flag parcels for a well-protection rule: within 300 m of
-      a stream and zoned industrial. Write the GIS workflow and its checks.
-    </p>
-    <p class="problem-drills">Drills: buffer-and-overlay reasoning with datum discipline.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Check alignment first: confirm the stream layer and parcel layer share one projection and datum; reproject if not.</li>
-        <li>Buffer: build the 300 m zone around the stream lines.</li>
-        <li>Select by attribute: filter the parcel layer's attribute table to zoning = industrial.</li>
-        <li>Overlay: intersect the industrial parcels with the buffer; the intersection is the flagged set.</li>
-        <li>Verify: spot-check a flagged and an unflagged parcel against measured distance &mdash; a datum slip announces itself here.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      An analyst reports: "Precincts with more renters have more burglaries;
-      renters evidently burgle or attract burglary. The correlation is
-      significant across our 400 adjacent precincts." Find every spatial
-      error.
-    </p>
-    <p class="problem-drills">Drills: a diagnosis sweep &mdash; ecological fallacy, autocorrelation, MAUP.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Ecological fallacy: the correlation is between precincts, yet the claim is about renters &mdash; individuals. The burgled homes could be the owned ones.</li>
-        <li>Spatial autocorrelation: 400 adjacent precincts are not 400 independent observations; nearby precincts resemble each other, so "significant" overstates the evidence.</li>
-        <li>MAUP: the strength of the correlation depends on the precinct grid itself; redistricting could shrink or reverse it.</li>
-        <li>Honest restatement: "precincts with higher renter shares show higher burglary rates under this zoning" &mdash; a zone-level claim, pending autocorrelation-aware inference.</li>
-        <li>To say more: individual-level data, and a re-run under alternative zonings.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
       On a Mercator wall map, the straight line from Lisbon to New York looks
       shortest, yet flights route far north past Newfoundland. Resolve the
       paradox.

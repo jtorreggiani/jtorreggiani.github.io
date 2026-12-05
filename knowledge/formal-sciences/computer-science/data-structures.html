@@ -227,20 +227,6 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
   </li>
 
   <li class="problem">
-    <p class="problem-ask">A graph has 1,000 vertices and 5,000 edges. Compare the storage of the two representations.</p>
-    <p class="problem-drills">Drills: choosing a representation from the graph's actual density.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Adjacency matrix: 1,000&sup2; = 1,000,000 entries, regardless of edges.</li>
-        <li>Adjacency lists: one entry per edge-end. Undirected, each edge appears twice: 10,000 entries plus 1,000 list heads.</li>
-        <li>Ratio: roughly 1,000,000 to 11,000 &mdash; the matrix is about 90&times; larger.</li>
-        <li>The graph is sparse (5,000 of ~500,000 possible edges), so lists win &mdash; unless constant-time edge queries are the dominant operation.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
     <p class="problem-ask">You must check whether a long string of brackets &mdash; like ([{}]()) &mdash; is properly nested. Pick the structure and run it on ([)].</p>
     <p class="problem-drills">Drills: matching a structure's access discipline to the problem's shape.</p>
     <details class="problem-steps">
@@ -254,20 +240,6 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
     </details>
   </li>
 
-  <li class="problem">
-    <p class="problem-ask">A phone book must support: look up a person's number by name (millions of times), and print all names alphabetically (once a year). Choose between a hash table and a balanced binary search tree.</p>
-    <p class="problem-drills">Drills: the first question of the subject &mdash; what will the data be asked to do most often?</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>List the operations with frequencies: lookup dominates; ordered traversal is rare.</li>
-        <li>Hash table: constant-time average lookup, but no order &mdash; the yearly print needs a full sort.</li>
-        <li>Balanced tree: logarithmic lookup, order for free.</li>
-        <li>Millions of constant-time lookups beat millions of logarithmic ones; one yearly sort is cheap.</li>
-        <li>Choose the hash table &mdash; and note the choice flips if ordered output becomes frequent.</li>
-      </ol>
-    </details>
-  </li>
 </ol>
 
 <h2>Sources</h2>

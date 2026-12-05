@@ -204,43 +204,6 @@ description: "Notes on Genetics and Molecular Biology in Joe Torreggiani's knowl
 
   <li class="problem">
     <p class="problem-ask">
-      One DNA strand reads TAC GGT AAA. Write its complementary strand,
-      its mRNA transcript, and the number of amino acids it specifies.
-    </p>
-    <p class="problem-drills">Drills: pairing rules, transcription, and codon counting in one pass.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Complement by A&ndash;T, G&ndash;C: ATG CCA TTT.</li>
-        <li>mRNA copies the complement of the template with U for T: AUG CCA UUU.</li>
-        <li>Nine letters, read three at a time, give three codons.</li>
-        <li>Three codons specify three amino acids (AUG is also the start signal).</li>
-        <li>Check: mRNA letters pair back onto the original strand &mdash; U against A, G against C. &#10003;</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      In the sequence AUG CCU GAC, delete the fourth letter and read the
-      result. Explain why this single deletion damages the protein more
-      than swapping that letter would.
-    </p>
-    <p class="problem-drills">Drills: the frameshift argument, from the code's three-letter frame.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Original codons: AUG | CCU | GAC &mdash; three amino acids.</li>
-        <li>Delete the first C: AUG CUG AC&hellip; &mdash; the frame shifts after codon one.</li>
-        <li>Every codon downstream of the deletion is now different.</li>
-        <li>A swap instead (say C&rarr;G: AUG GCU GAC) changes at most the one codon it sits in.</li>
-        <li>Conclusion: deletion corrupts the rest of the message; substitution corrupts at most one word.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
       A trait appears in a child of two unaffected parents, and affects
       sons and daughters alike across the family tree. Reconstruct the
       inheritance pattern step by step.

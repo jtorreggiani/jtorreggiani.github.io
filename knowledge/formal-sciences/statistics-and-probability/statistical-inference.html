@@ -165,19 +165,6 @@ description: "Notes on Statistical Inference in Joe Torreggiani's knowledge base
 <h2>Problems that prove it</h2>
 
 <ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">A sample of 100 batteries lasts a mean of 48.2 hours with standard deviation 6. Give a 95% confidence interval for the true mean life.</p>
-    <p class="problem-drills">Drills: standard error, then the &plusmn;2 recipe.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Standard error = 6/&radic;100 = 0.6.</li>
-        <li>95% interval: 48.2 &plusmn; 2 &times; 0.6.</li>
-        <li>Interval: (47.0, 49.4) hours.</li>
-        <li>Reading: the procedure that produced this interval covers the true mean 95% of the time.</li>
-      </ol>
-    </details>
-  </li>
 
   <li class="problem">
     <p class="problem-ask">A coin is flipped 400 times and lands heads 230 times. Test whether the coin is fair.</p>
@@ -208,33 +195,6 @@ description: "Notes on Statistical Inference in Joe Torreggiani's knowledge base
     </details>
   </li>
 
-  <li class="problem">
-    <p class="problem-ask">A study of 20 patients finds the treatment group better, p = 0.21, and concludes "the treatment has no effect." Diagnose the conclusion.</p>
-    <p class="problem-drills">Drills: power, and what a null result does not license.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Failing to reject the null is not evidence the null is true.</li>
-        <li>With n = 20, power to detect a moderate effect is low; a miss was likely even if the effect is real.</li>
-        <li>The honest summary is the confidence interval, which here would span zero widely.</li>
-        <li>Correct conclusion: the study was too small to settle the question.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">A nutrition team tests 60 foods for association with a disease at &alpha; = 0.05 and announces the 3 that came out significant. How seriously should the 3 be taken?</p>
-    <p class="problem-drills">Drills: multiple comparisons arithmetic.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>If all 60 nulls were true, the expected number of false positives is 60 &times; 0.05 = 3.</li>
-        <li>The observed 3 significant results match pure chance exactly.</li>
-        <li>A Bonferroni threshold of 0.05/60 &asymp; 0.0008 would be needed per test.</li>
-        <li>Verdict: no evidence yet &mdash; the 3 are candidates for a fresh, preregistered study, nothing more.</li>
-      </ol>
-    </details>
-  </li>
 </ol>
 
 <h2>Sources</h2>

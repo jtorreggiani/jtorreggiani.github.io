@@ -267,21 +267,6 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
   </li>
 
   <li class="problem">
-    <p class="problem-ask">Compute <var>&int; x e&#8339; dx</var>.</p>
-    <p class="problem-drills">Drills: integration by parts, including the choice of <var>u</var>.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Choose <var>u = x</var> (it simplifies when differentiated) and <var>dv = e&#8339; dx</var>.</li>
-        <li>Then <var>du = dx</var> and <var>v = e&#8339;</var>.</li>
-        <li>Apply parts: <var>x e&#8339; - &int; e&#8339; dx</var>.</li>
-        <li><var>= x e&#8339; - e&#8339; + C = e&#8339;(x - 1) + C</var>.</li>
-        <li>Check by differentiating: <var>e&#8339;(x-1) + e&#8339; = x e&#8339;</var>. &#10003;</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
     <p class="problem-ask">Compute <var>&int; 2x(x&sup2; + 5)&sup3; dx</var>.</p>
     <p class="problem-drills">Drills: spotting that the integrand already contains the inner derivative.</p>
     <details class="problem-steps">
@@ -295,22 +280,6 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
     </details>
   </li>
 
-  <li class="problem">
-    <p class="problem-ask">
-      Use a Taylor expansion to estimate <var>e<sup>0.1</sup></var> to four decimal
-      places, and bound the error.
-    </p>
-    <p class="problem-drills">Drills: series as a numerical tool, with an honest error term.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li><var>e&#8339; = 1 + x + x&sup2;/2 + x&sup3;/6 + &hellip;</var></li>
-        <li>At <var>x = 0.1</var>: <var>1 + 0.1 + 0.005 + 0.000167 = 1.105167</var>.</li>
-        <li>Next term is <var>x&#8308;/24 &asymp; 4.2 &times; 10&#8315;&#8310;</var>, so the truncation error is below that scale.</li>
-        <li>So <var>e<sup>0.1</sup> &asymp; 1.1052</var> (true value 1.10517&hellip;). &#10003;</li>
-      </ol>
-    </details>
-  </li>
 </ol>
 
 <h2>Sources</h2>

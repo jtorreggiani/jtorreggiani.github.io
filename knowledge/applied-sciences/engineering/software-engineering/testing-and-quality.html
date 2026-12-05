@@ -7,10 +7,12 @@ title: Testing and Quality
 description: "Notes on Testing and Quality in Joe Torreggiani's knowledge base: Test design, coverage, and what tests actually buy you."
 ---
 
-
-
 <h2>The whole, before the parts</h2>
 <p>Software testing compares observed behavior with expectations to find problems and support decisions. Tests provide evidence within the cases and conditions they cover; passing tests do not prove that a system has no defects.</p>
+
+<p>For example, for a checkout feature, expected behavior includes computing a total and passing the right amount to the payment component. A test needs an expected result before it can reveal a mismatch.</p>
+
+<p>The concepts move from checking a small part, to checking connected parts, to preserving a check when the software changes. Together they build evidence about the feature while leaving the limits of that evidence visible.</p>
 
 <h2>Core concepts</h2>
 <ol class="concept-list" role="list">
@@ -30,13 +32,6 @@ description: "Notes on Testing and Quality in Joe Torreggiani's knowledge base: 
     <dl class="item-list"><div class="item"><dt>What does a test for a previously fixed bug help prevent?</dt><dd>the same failure returning unnoticed</dd></div></dl>
   </li>
 </ol>
-
-<h2>Try an example</h2>
-<p>A function passes tests for positive numbers but fails on zero. What was missing?</p>
-<details class="problem-steps">
-  <summary>Show the reasoning</summary>
-  <p>The tested cases did not cover that boundary. Add a meaningful check for zero based on the function’s intended behavior.</p>
-</details>
 
 <h2>Sources and further reading</h2>
 <ul class="source-list"><li><a href="https://abseil.io/resources/swe-book">Software Engineering at Google</a> — background and further study for this introduction.</li></ul>

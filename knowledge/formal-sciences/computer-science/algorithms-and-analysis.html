@@ -199,20 +199,6 @@ description: "Notes on Algorithms and Analysis in Joe Torreggiani's knowledge ba
   </li>
 
   <li class="problem">
-    <p class="problem-ask">Binary-search for 23 in the sorted array 4, 9, 15, 23, 31, 42, 58, 70, counting probes.</p>
-    <p class="problem-drills">Drills: the halving loop, probe by probe.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Candidates are positions 1&ndash;8. Probe the middle, position 4: value 23.</li>
-        <li>Found in one probe &mdash; lucky. Repeat for 42 to see the general shape.</li>
-        <li>For 42: probe position 4 (23) &mdash; too small, keep 5&ndash;8. Probe position 6 (42) &mdash; found.</li>
-        <li>Worst case for 8 items: 3 probes before one candidate remains, plus the final check &mdash; matching log&#8322; 8 = 3.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
     <p class="problem-ask">Unroll <var>T(n) = 2T(n/2) + n</var>, <var>T(1) = 0</var>, and read off merge sort's growth.</p>
     <p class="problem-drills">Drills: solving a recurrence by expanding it into levels.</p>
     <details class="problem-steps">

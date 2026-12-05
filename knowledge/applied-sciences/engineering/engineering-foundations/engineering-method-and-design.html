@@ -20,6 +20,10 @@ description: "Notes on Engineering Method and Design in Joe Torreggiani's knowle
   writing down the failure before the customer finds it.
 </p>
 
+<p>For example, a shelf design starts with what it must hold, where it must fit, and what it may cost. Those requirements guide the choice of material and shape and the tests used to judge the result.</p>
+
+<p>Follow the design from requirements and competing limits through models, manufacturing variation, and possible failures. Testing and the design record connect those individual checks back to whether the finished object meets its purpose.</p>
+
 <h2>Core concepts</h2>
 
 <ol class="concept-list" role="list">
@@ -152,23 +156,6 @@ description: "Notes on Engineering Method and Design in Joe Torreggiani's knowle
 <h2>Problems that prove it</h2>
 
 <ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">
-      A hoist cable must lift a 500 kg pallet. The chosen cable is rated to
-      break at 60 kN. Find the factor of safety, and judge it against a code
-      that demands 5 for lifting gear.
-    </p>
-    <p class="problem-drills">Drills: capacity over expected load, with units watched.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Expected load: weight = 500 kg &times; 9.8 m/s&sup2; &asymp; 4.9 kN.</li>
-        <li>Factor of safety = capacity / load = 60 / 4.9 &asymp; 12.2.</li>
-        <li>12.2 &gt; 5, so the cable passes the code with room to spare.</li>
-        <li>Check the margin is not waste: lifting gear codes demand large factors because loads jerk and cables wear, so the surplus is intended.</li>
-      </ol>
-    </details>
-  </li>
 
   <li class="problem">
     <p class="problem-ask">
@@ -187,41 +174,6 @@ description: "Notes on Engineering Method and Design in Joe Torreggiani's knowle
     </details>
   </li>
 
-  <li class="problem">
-    <p class="problem-ask">
-      Estimate, before any detailed analysis, whether a 1 mm steel wire can
-      hang a 75 kg person. Steel yields near 250 MPa.
-    </p>
-    <p class="problem-drills">Drills: order-of-magnitude estimation as a plausibility gate.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Load: 75 kg &times; 9.8 &asymp; 735 N, call it 750 N.</li>
-        <li>Wire cross-section: area &asymp; 0.785 mm&sup2; for a 1 mm diameter, call it 0.8 mm&sup2;.</li>
-        <li>Force per area &asymp; 750 / 0.8 &asymp; 940 N/mm&sup2; = 940 MPa.</li>
-        <li>940 MPa is nearly four times the 250 MPa the steel can take: implausible.</li>
-        <li>Conclusion before any detail: the wire fails; a diameter of 2&ndash;3 mm is the right neighborhood to analyze.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      A kettle design has one thermal cutoff switch. Walk the failure-mode
-      questions for the mode "cutoff switch sticks closed."
-    </p>
-    <p class="problem-drills">Drills: likelihood, severity, and the single point of failure.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Name the mode: the switch fails to open, so heating never stops.</li>
-        <li>Severity: boil-dry, melted plastic, possible fire &mdash; high.</li>
-        <li>Likelihood: switches do stick; moderate over product life.</li>
-        <li>The single switch is a single point of failure for a severe outcome.</li>
-        <li>Remedy: add an independent backup &mdash; a one-shot thermal fuse &mdash; so one stuck part cannot cause the fire.</li>
-      </ol>
-    </details>
-  </li>
 </ol>
 
 <h2>Sources</h2>

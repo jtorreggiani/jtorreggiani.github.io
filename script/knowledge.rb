@@ -170,6 +170,15 @@ if CHECK_ONLY
     elsif !body.match?(/<h2>Sources(?: and further reading)?<\/h2>/)
       errors << "missing topic sources section: #{ref}"
     end
+    # Applied Sciences is the first branch reviewed against this convention.
+    # Check the reading order here; example quality and conceptual coherence
+    # still require editorial review, not a paragraph-count heuristic.
+    if ref.start_with?("applied-sciences/")
+      orientation = body.match(/\A<h2>The whole, before the parts<\/h2>(.*?)<h2>Core concepts<\/h2>/m)
+      unless orientation && orientation[1].match?(/<p>\s*\S.*?<\/p>/m) && !orientation[1].match?(/<h2>|class="(?:concept-list|item-list|term-list|problem-list)"/)
+        errors << "topic must introduce the whole before core concepts: #{ref}"
+      end
+    end
   end
 end
 

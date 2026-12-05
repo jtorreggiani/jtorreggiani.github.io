@@ -170,24 +170,6 @@ description: "Notes on Econometrics in Joe Torreggiani's knowledge base: Identif
 <h2>Problems that prove it</h2>
 
 <ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">
-      A regression of wages on years of schooling gives a return of 12% per
-      year, with no control for ability. Sign the omitted variable bias and
-      bound the honest conclusion.
-    </p>
-    <p class="problem-drills">Drills: signing bias from the two-link formula.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Link 1: ability plausibly raises wages directly &mdash; positive.</li>
-        <li>Link 2: ability plausibly raises schooling completed &mdash; positive.</li>
-        <li>Positive &times; positive: the 12% is biased upward.</li>
-        <li>Honest conclusion: the causal return is at most 12%, likely less.</li>
-        <li>To do better, find variation in schooling not driven by ability &mdash; a law, a lottery, a cutoff.</li>
-      </ol>
-    </details>
-  </li>
 
   <li class="problem">
     <p class="problem-ask">
@@ -208,43 +190,6 @@ description: "Notes on Econometrics in Joe Torreggiani's knowledge base: Identif
     </details>
   </li>
 
-  <li class="problem">
-    <p class="problem-ask">
-      To estimate how military service affects earnings, a researcher
-      proposes the draft lottery number as an instrument. Walk the two
-      requirements and one threat.
-    </p>
-    <p class="problem-drills">Drills: auditing an instrument's two properties.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Relevance: low lottery numbers made service far more likely &mdash; checkable in data, and strong. &#10003;</li>
-        <li>Exclusion: the random number must touch earnings only via service.</li>
-        <li>Threat: men with low numbers stayed in college to defer &mdash; the number moved education, a second door to earnings.</li>
-        <li>The exclusion argument must address that channel; no statistic can test it for you.</li>
-        <li>If it holds, compare earnings by lottery number and scale by the effect on service &mdash; the effect for men the draft actually moved.</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      A scholarship goes to every student scoring 80 or above. Scholarship
-      winners later earn 30% more than non-winners overall, but earnings at
-      scores 79 and 81 differ by 4%. Which number is the effect, and why?
-    </p>
-    <p class="problem-drills">Drills: discontinuity logic against a confounded raw gap.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>The 30% compares high scorers with low scorers &mdash; score is a confounder for both scholarship and earnings.</li>
-        <li>At 79 versus 81, students are nearly identical in score and everything that moves with it.</li>
-        <li>The only systematic difference across the cutoff is the scholarship itself.</li>
-        <li>So the 4% jump identifies the scholarship's effect; the 30% mostly measures who the students were.</li>
-        <li>Caveats: valid near the cutoff only, and only if no one manipulated scores across 80 &mdash; check for bunching.</li>
-      </ol>
-    </details>
-  </li>
 </ol>
 
 <h2>Sources</h2>

@@ -20,6 +20,10 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
   problems get bigger.
 </p>
 
+<p>For example, a route planner represents places and allowed moves, then looks for a sequence that reaches a destination. Information about distances can help it choose which possibilities to examine first.</p>
+
+<p>Start with the represented situations and basic search, then examine ways to guide search or rule out choices. Games, constraints, and planning extend the same question: what knowledge lets a system reach a goal with less exploration?</p>
+
 <h2>Core concepts</h2>
 
 <ol class="concept-list" role="list">
@@ -217,25 +221,6 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
         <li>But <var>Y</var> and <var>Z</var> are adjacent and both forced green &mdash; a domain wipes out; no solution exists.</li>
         <li>Three colours: assign <var>X</var> = red, <var>Y</var> = green; propagation leaves <var>Z</var> only blue.</li>
         <li>Assignment (red, green, blue) satisfies every constraint. &#10003;</li>
-      </ol>
-    </details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      For the 8-puzzle, compare the heuristics "tiles out of place" and "sum
-      of tile distances from home": show both are admissible and which should
-      guide search better.
-    </p>
-    <p class="problem-drills">Drills: proving admissibility and ranking heuristics by strength.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Each misplaced tile needs at least one move, so tiles-out-of-place never overestimates. Admissible.</li>
-        <li>Each move slides one tile one square, so a tile needs at least its grid distance home; the sum never overestimates. Admissible.</li>
-        <li>A tile that is misplaced contributes 1 to the first heuristic but at least 1 to the second.</li>
-        <li>So distance-sum &ge; out-of-place on every state: it is the larger admissible estimate.</li>
-        <li>Larger admissible values expand fewer states, so distance-sum guides better.</li>
       </ol>
     </details>
   </li>
