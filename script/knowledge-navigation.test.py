@@ -27,6 +27,50 @@ def page(url):
 
 
 class KnowledgeNavigation(unittest.TestCase):
+    def test_whole_before_parts_across_all_page_types(self):
+        checked = 0
+        for source in (ROOT / 'knowledge').rglob('*.html'):
+            match = re.search(r'^layout: (discipline|subdiscipline|topic|learning_path|page)$',
+                              source.read_text(), re.M)
+            if not match:
+                continue
+            url = '/' + str(source.relative_to(ROOT).with_suffix(''))
+            if url.endswith('/index'):
+                url = url[:-6]
+            with self.subTest(page=url):
+                text = page(url)
+                headings = [unescape(re.sub('<[^>]+>', '', h)).strip()
+                            for h in re.findall(r'<h2\b[^>]*>(.*?)</h2>', text, re.S)]
+                self.assertEqual(headings[0], 'The whole, before the parts')
+                self.assertNotIn('What this is', headings)
+                if match[1] in ('topic', 'learning_path'):
+                    self.assertEqual(headings[1], 'Terminology and core concepts')
+                else:
+                    self.assertEqual(headings[1:3], ['Terminology', 'Core questions'])
+                    self.assertIn('class="term-list"', text)
+                    self.assertIn('class="item-list"', text)
+                path_title = 'Learning paths' if match[1] == 'discipline' else 'Learning path'
+                self.assertIn(path_title, headings)
+                map_marker = 'Map of related subjects' if match[1] in ('topic', 'learning_path') else 'Map of subjects'
+                self.assertLess(text.index(map_marker), text.index(headings[1] + '</h2>'))
+                # Check actual map destinations, including nested engineering paths.
+                opening = text.split(map_marker, 1)[1].split('<h2', 1)[0]
+                destinations = Links(opening).links
+                self.assertTrue(destinations)
+                if match[1] in ('topic', 'learning_path'):
+                    front = source.read_text().split('---', 2)[1]
+                    discipline = re.search(r'^discipline: (.+)$', front, re.M)[1]
+                    sub = re.search(r'^subdiscipline: (.+)$', front, re.M)[1]
+                    self.assertIn(f'/knowledge/{discipline}/{sub}/', destinations)
+                for href in destinations:
+                    self.assertTrue(href)
+                    path = urlsplit(href).path
+                    if path.startswith('/knowledge/'):
+                        self.assertNotIn('//', path)
+                        self.assertTrue((SITE / path.lstrip('/') / 'index.html').exists(), href)
+                checked += 1
+        self.assertEqual(checked, 253)
+
     def test_python_highlighting_preserves_executable_source(self):
         relative = Path('knowledge/formal-sciences/computer-science/algorithms-and-analysis')
         for source in (ROOT / relative).glob('*.html'):

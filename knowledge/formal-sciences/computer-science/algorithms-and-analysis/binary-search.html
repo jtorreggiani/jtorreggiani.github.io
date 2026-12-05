@@ -8,8 +8,15 @@ title: Binary Search
 description: "Halve a sorted search interval and reason about its boundaries."
 ---
 
-<h2 id="idea">Understand the idea</h2>
+<h2 id="idea">The whole, before the parts</h2>
+<p>Binary search finds a value in an ordered collection by repeatedly ruling out half the remaining possibilities. Think of finding a name in an alphabetized directory: the ordering tells you which side to keep.</p>
+
+{% include knowledge_topic_map.html %}
+
+<h2>Terminology and core concepts</h2>
 <p>Binary search locates a target in a sorted array by comparing it with the middle element. If the middle is too small, every element before it is too small too. The invariant (a fact preserved after every step) is that any occurrence still possible lies between low and high, inclusive. Each unsuccessful comparison removes the middle as well as one side. An empty interval means the target is absent. This version returns any matching index, not necessarily the first duplicate.</p>
+
+{% include knowledge_study_sequence.html %}
 
 <h2 id="trace">Trace an example</h2>
 <figure>

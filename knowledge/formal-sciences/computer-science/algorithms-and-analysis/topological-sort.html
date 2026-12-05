@@ -8,8 +8,15 @@ title: Topological Sort
 description: "Order dependencies and detect when a cycle makes an order impossible."
 ---
 
-<h2 id="idea">Understand the idea</h2>
+<h2 id="idea">The whole, before the parts</h2>
+<p>Topological sorting arranges tasks so that every prerequisite comes before the task that needs it. A course plan or build process is a useful example of the whole problem.</p>
+
+{% include knowledge_topic_map.html %}
+
+<h2>Terminology and core concepts</h2>
 <p>A topological order puts every prerequisite before its dependent in a directed acyclic graph (DAG), a directed graph with no directed cycles. Kahn’s algorithm counts each vertex’s incoming edges, called its indegree. A zero-indegree vertex has no unfinished prerequisites, so it is safe to emit. Removing its outgoing edges may release more vertices. If vertices remain but none is ready, the remaining graph contains a cycle.</p>
+
+{% include knowledge_study_sequence.html %}
 
 <h2 id="trace">Trace an example</h2>
 <figure>

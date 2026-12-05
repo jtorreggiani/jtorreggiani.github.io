@@ -57,6 +57,9 @@ layout: base
         </p>
         {% endif %}
 
+        <h2 id="path-heading">Learning path</h2>
+        <p>Continue through <a href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ sub.slug }}/">{{ sub.title }}</a>
+          in order, using the concepts above to connect this topic to the next.</p>
         <nav class="topic-pager" aria-label="Topic sequence">
           {% if index > 0 %}
           {% assign prev = sub.topics[prev_index] %}

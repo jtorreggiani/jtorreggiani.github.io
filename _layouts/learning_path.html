@@ -28,20 +28,6 @@ layout: base
   <div class="container container--ref">
     <div class="topic-layout">
       <div class="topic-main">
-        <nav class="algorithm-stages" aria-label="Steps in this learning path">
-          <ol>
-            <li><a href="#idea">Understand the idea</a></li>
-            <li><a href="#trace">Trace an example</a></li>
-            {% if is_algorithm %}
-            <li><a href="#code">Implement it</a></li>
-            <li><a href="#analysis">Analyze the cost</a></li>
-            {% else %}
-            <li><a href="#method">Follow the learning sequence</a></li>
-            <li><a href="#limits">Check the limits</a></li>
-            {% endif %}
-            <li><a href="#practice">Practice and recall</a></li>
-          </ol>
-        </nav>
         <div class="topic-notes algorithm-notes">{{ content }}</div>
         <nav class="topic-pager" aria-label="Learning path sequence">
           {% if index > 0 %}

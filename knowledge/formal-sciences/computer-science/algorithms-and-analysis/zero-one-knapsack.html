@@ -8,8 +8,15 @@ title: 0/1 Knapsack
 description: "Choose each item at most once while respecting a capacity limit."
 ---
 
-<h2 id="idea">Understand the idea</h2>
+<h2 id="idea">The whole, before the parts</h2>
+<p>The 0/1 knapsack problem chooses the most valuable set of items that fits a weight limit, with each item available once. It connects a whole packing decision to smaller choices about which items to include.</p>
+
+{% include knowledge_topic_map.html %}
+
+<h2>Terminology and core concepts</h2>
 <p>Each item has a positive integer weight and a value. Choose a subset with maximum total value whose weight fits a non-negative integer capacity. The “0/1” means each item is either excluded or included once. Let best[c] be the best value fitting capacity c using only items processed so far. For each item, compare skipping it with taking it plus the best value at capacity c - weight from the previous stage. Walking capacities downward preserves that previous-stage answer.</p>
+
+{% include knowledge_study_sequence.html %}
 
 <h2 id="trace">Trace an example</h2>
 <figure>

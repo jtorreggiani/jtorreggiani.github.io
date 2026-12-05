@@ -8,8 +8,15 @@ title: Breadth-First Search
 description: "Explore a graph in layers and find paths with the fewest edges."
 ---
 
-<h2 id="idea">Understand the idea</h2>
+<h2 id="idea">The whole, before the parts</h2>
+<p>Breadth-first search explores a network outward from a starting point, visiting nearby places before more distant ones. Its layers describe distance when every connection counts as one step.</p>
+
+{% include knowledge_topic_map.html %}
+
+<h2>Terminology and core concepts</h2>
 <p>Breadth-first search (BFS) visits vertices in increasing distance from a start vertex, where distance counts edges. A queue removes the oldest discovered vertex first. Mark each vertex when you add it to the queue, and record its distance as one more than its discoverer’s distance. A vertex is first discovered by a shortest unweighted route because all shorter layers were processed first. The graph below is an adjacency list: each key maps to its outgoing neighbors.</p>
+
+{% include knowledge_study_sequence.html %}
 
 <h2 id="trace">Trace an example</h2>
 <figure>

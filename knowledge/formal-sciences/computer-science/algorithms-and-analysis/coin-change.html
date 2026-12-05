@@ -8,8 +8,15 @@ title: Minimum Coin Change
 description: "Find the fewest coins even when a greedy choice fails."
 ---
 
-<h2 id="idea">Understand the idea</h2>
+<h2 id="idea">The whole, before the parts</h2>
+<p>The coin-change problem asks for the fewest coins that make an exact amount, given allowed coin values. Solving smaller amounts first lets the complete solution reuse earlier answers.</p>
+
+{% include knowledge_topic_map.html %}
+
+<h2>Terminology and core concepts</h2>
 <p>Given positive integer coin denominations and an unlimited supply of each, find the minimum number of coins for an exact non-negative integer amount. Define best[a] as the fewest coins that make amount a. If the last coin has value c, the rest must make a - c, giving candidate best[a - c] + 1. Trying every possible last coin makes the recurrence complete. Zero needs no coins; an unreachable amount starts at infinity.</p>
+
+{% include knowledge_study_sequence.html %}
 
 <h2 id="trace">Trace an example</h2>
 <figure>

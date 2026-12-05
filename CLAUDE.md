@@ -93,9 +93,9 @@ of truth; every page under `/knowledge/` renders its title, summary, and links f
   `discipline/[group/]subdiscipline/topic` reference. The reverse direction ("Relied on by") is
   computed at build time by `_includes/knowledge_dependents.html`; `_includes/knowledge_ref.html`
   renders one reference as a link plus its trail.
-- Every subdiscipline carries a `definition` (one plain sentence, rendered as "What this is"),
+- Every subdiscipline carries a `definition` (one plain sentence), an `overview` mapping related subjects,
   a concrete `example`, a `terms` glossary, and a `core` list of prompt/answer pairs, written to Wozniak's twenty
-  rules and rendered in mastery order: definition, then terminology, then core items. The
+  rules and rendered in mastery order: “The whole, before the parts” and subject map, then terminology, core questions, and learning path. The
   standing rule for all knowledge content is **introduce a term before mentioning it** —
   the glossary defines each term of art, and core items exercise terms rather than re-define
   them. One fact per item, shortest correct answer, no prompt that asks for a set.

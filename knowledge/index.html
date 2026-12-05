@@ -4,17 +4,18 @@ title: Knowledge
 subtitle: "A working map of what I'm learning, organized by discipline."
 description: "Joe Torreggiani's knowledge base: notes organized by discipline across the formal, natural, social, and applied sciences, the humanities, and professional practice."
 ---
-{%- comment -%}
-  The map leads. The orientation that used to sit in a section of its own
-  above it is now the lead paragraph beside the thing it describes -- a reader
-  who opens an index has come here to leave for somewhere else, and should not
-  have to scroll a screen of explanation to find the links.
 
-{%- endcomment -%}
 
 <section class="section" id="disciplines" aria-labelledby="disciplines-heading">
   <div class="container">
-    <h2 class="section-heading" id="disciplines-heading">Disciplines</h2>
+    <h2 class="section-heading" id="disciplines-heading">The whole, before the parts</h2>
+    <p>This knowledge base connects abstract reasoning, the natural world, human
+      societies and expression, practical applications, and professional work.
+      The disciplines below provide different ways to investigate questions;
+      shared foundations and prerequisites connect their subjects.</p>
+    <p>For example, understanding a water system can draw on mathematics to model
+      flow, natural science to explain it, engineering to design equipment, and
+      public policy to examine access and management.</p>
     <p class="section-lead">
       Within a learning path the topics are ordered so
       each one assumes the ones before it &mdash; it reads as a path, not a
@@ -23,6 +24,7 @@ description: "Joe Torreggiani's knowledge base: notes organized by discipline ac
       study, not a claim of complete coverage.
     </p>
 
+    <h3>Map of subjects</h3>
     <ul class="discipline-grid" role="list">
       {% for discipline in site.data.knowledge %}
       <li>
@@ -50,6 +52,57 @@ description: "Joe Torreggiani's knowledge base: notes organized by discipline ac
   </div>
 </section>
 
+
+<section class="section section--ref" aria-labelledby="terminology-heading">
+  <div class="container container--narrow">
+    <h2 id="terminology-heading">Terminology</h2>
+    <dl class="term-list">
+      <div class="term"><dt>Discipline</dt><dd>a broad field of study</dd></div>
+      <div class="term"><dt>Learning path</dt><dd>an ordered sequence of related topics</dd></div>
+      <div class="term"><dt>Prerequisite</dt><dd>knowledge needed before studying a topic</dd></div>
+    </dl>
+    <h2 id="core-heading">Core questions</h2>
+    <dl class="item-list">
+      <div class="item"><dt>Why follow the topic order within a learning path?</dt><dd>later topics build on earlier ones</dd></div>
+      <div class="item"><dt>Where should a prerequisite from another field be studied?</dt><dd>at its linked canonical topic</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="format" aria-labelledby="format-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading" id="format-heading">Learning path</h2>
+
+    <p class="section-lead">
+      Start with the definition and example, learn the terms, then try the
+      questions. These notes follow Piotr Wozniak’s
+      <a href="https://www.supermemo.com/en/blog/twenty-rules-of-formulating-knowledge">twenty rules of formulating knowledge</a>.
+      Short answers support review; they do not replace understanding.
+    </p>
+    <ol>
+      <li><strong>Understand first.</strong> Explain the example in your own words.
+        If it does not make sense, revisit the explanation or prerequisite.</li>
+      <li><strong>Start with the basics.</strong> Learn unfamiliar terms before
+        attempting questions that depend on them.</li>
+      <li><strong>Recall one thing at a time.</strong> Answer a focused question
+        before looking at the answer. Split an item if it asks for several
+        independent facts; keep necessary context and qualifications.</li>
+      <li><strong>Make it concrete.</strong> Try the worked example, sketch a
+        relationship when useful, or connect the idea to an experience of your own.</li>
+      <li><strong>Separate similar ideas.</strong> Notice distinctions such as
+        incidence versus prevalence, or authentication versus authorization.</li>
+      <li><strong>Review over time.</strong> Revisit difficult questions in later
+        sessions. These pages do not schedule repetitions; use your own review
+        routine or spaced-repetition tool.</li>
+      <li><strong>Check and revise.</strong> Follow the sources for context, check
+        the scope and date of changeable claims, and rewrite confusing questions.
+        Prioritize the knowledge you need.</li>
+    </ol>
+    <p>Introductory topics provide a few essential concepts and an example.
+      Longer topics add derivations and practice. Neither format is an exhaustive
+      treatment, and a short answer should always be read with its question.</p>
+  </div>
+</section>
 
 <section class="section section--alt" id="foundations" aria-labelledby="foundations-heading">
   <div class="container container--narrow">
@@ -93,40 +146,5 @@ description: "Joe Torreggiani's knowledge base: notes organized by discipline ac
       </li>
       {% endfor %}
     </ul>
-  </div>
-</section>
-
-<section class="section" id="format" aria-labelledby="format-heading">
-  <div class="container container--narrow">
-    <h2 class="section-heading" id="format-heading">How the notes are written</h2>
-
-    <p class="section-lead">
-      Start with the definition and example, learn the terms, then try the
-      questions. These notes follow Piotr Wozniak’s
-      <a href="https://www.supermemo.com/en/blog/twenty-rules-of-formulating-knowledge">twenty rules of formulating knowledge</a>.
-      Short answers support review; they do not replace understanding.
-    </p>
-    <ol>
-      <li><strong>Understand first.</strong> Explain the example in your own words.
-        If it does not make sense, revisit the explanation or prerequisite.</li>
-      <li><strong>Start with the basics.</strong> Learn unfamiliar terms before
-        attempting questions that depend on them.</li>
-      <li><strong>Recall one thing at a time.</strong> Answer a focused question
-        before looking at the answer. Split an item if it asks for several
-        independent facts; keep necessary context and qualifications.</li>
-      <li><strong>Make it concrete.</strong> Try the worked example, sketch a
-        relationship when useful, or connect the idea to an experience of your own.</li>
-      <li><strong>Separate similar ideas.</strong> Notice distinctions such as
-        incidence versus prevalence, or authentication versus authorization.</li>
-      <li><strong>Review over time.</strong> Revisit difficult questions in later
-        sessions. These pages do not schedule repetitions; use your own review
-        routine or spaced-repetition tool.</li>
-      <li><strong>Check and revise.</strong> Follow the sources for context, check
-        the scope and date of changeable claims, and rewrite confusing questions.
-        Prioritize the knowledge you need.</li>
-    </ol>
-    <p>Introductory topics provide a few essential concepts and an example.
-      Longer topics add derivations and practice. Neither format is an exhaustive
-      treatment, and a short answer should always be read with its question.</p>
   </div>
 </section>

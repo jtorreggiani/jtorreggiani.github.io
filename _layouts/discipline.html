@@ -16,27 +16,14 @@ layout: base
   </div>
 </header>
 
-<section class="section section--ref" aria-labelledby="definition-heading">
-  <div class="container container--narrow">
-    <h2 class="section-heading" id="definition-heading">What this is</h2>
-    <p>{{ discipline.definition }}</p>
-    <h3 class="core-heading">A concrete example</h3>
-    <p>{{ discipline.example }}</p>
-    <h3 class="core-heading">Core detail</h3>
-    <dl class="item-list">
-      {% for item in discipline.core %}
-      <div class="item"><dt>{{ item.q }}</dt><dd>{{ item.a }}</dd></div>
-      {% endfor %}
-    </dl>
-  </div>
-</section>
+{% include knowledge_overview.html node=discipline ref=page.discipline %}
 
 <section class="section section--ref" id="subdisciplines" aria-labelledby="subdisciplines-heading">
   <div class="container">
-    <h2 class="section-heading" id="subdisciplines-heading">Subdisciplines</h2>
+    <h2 class="section-heading" id="subdisciplines-heading">Learning paths</h2>
     <p class="section-lead">
-      Each one is a path rather than a pile: the numbered topics are in the
-      order they are meant to be read, so every topic assumes the ones above it.
+      Choose a subject from the map above. Within each learning path, follow
+      the numbered topics in order. The branches themselves are not a prerequisite sequence.
     </p>
 
     <ul class="discipline-grid" role="list">

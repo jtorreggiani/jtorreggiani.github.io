@@ -57,8 +57,12 @@ foundations = YAML.load_file(File.join(ROOT, "_data/knowledge_foundations.yml"))
 errors = []
 refs = {}
 data.each do |d|
-  %w[definition example].each do |field|
+  %w[definition overview example].each do |field|
     errors << "missing discipline #{field}: #{d['slug']}" if d[field].to_s.strip.empty?
+  end
+  if !d['terms'].is_a?(Array) || d['terms'].empty? ||
+     d['terms'].any? { |term| term['term'].to_s.strip.empty? || term['def'].to_s.strip.empty? }
+    errors << "missing discipline terminology: #{d['slug']}"
   end
   if !d['core'].is_a?(Array) || d['core'].empty? ||
      d['core'].any? { |item| item['q'].to_s.strip.empty? || item['a'].to_s.strip.empty? }
@@ -110,6 +114,7 @@ data.each do |d|
     where = "#{d['slug']}/#{s['slug']}"
     definition = s["definition"].to_s.strip
     errors << "missing definition: #{where}" if definition.empty?
+    errors << "missing subject overview: #{where}" if s['overview'].to_s.strip.empty?
     errors << "definition should be one sentence: #{where}" if definition.count(".") > 1
     errors << "missing example: #{where}" if s['example'].to_s.strip.empty?
     begin
@@ -170,14 +175,14 @@ if CHECK_ONLY
     elsif !body.match?(/<h2>Sources(?: and further reading)?<\/h2>/)
       errors << "missing topic sources section: #{ref}"
     end
-    # Applied Sciences is the first branch reviewed against this convention.
-    # Check the reading order here; example quality and conceptual coherence
-    # still require editorial review, not a paragraph-count heuristic.
-    if ref.start_with?("applied-sciences/")
-      orientation = body.match(/\A<h2>The whole, before the parts<\/h2>(.*?)<h2>Core concepts<\/h2>/m)
-      unless orientation && orientation[1].match?(/<p>\s*\S.*?<\/p>/m) && !orientation[1].match?(/<h2>|class="(?:concept-list|item-list|term-list|problem-list)"/)
-        errors << "topic must introduce the whole before core concepts: #{ref}"
-      end
+    # Every topic and child path introduces the whole and its connections
+    # before terminology/concepts. IDs are allowed for existing deep links.
+    # This checks structure, not the quality or accuracy of the explanation.
+    orientation = body.match(/\A<h2\b[^>]*>The whole, before the parts<\/h2>(.*?)<h2\b[^>]*>Terminology and core concepts<\/h2>/m)
+    unless orientation && orientation[1].match?(/<p>\s*\S.*?<\/p>/m) &&
+           orientation[1].include?("{% include knowledge_topic_map.html %}") &&
+           !orientation[1].match?(/<h2\b|class="(?:concept-list|item-list|term-list|problem-list)"/)
+      errors << "topic must introduce the whole and subject map before core concepts: #{ref}"
     end
   end
 end

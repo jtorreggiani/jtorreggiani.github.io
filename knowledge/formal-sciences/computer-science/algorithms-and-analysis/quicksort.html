@@ -8,8 +8,15 @@ title: Quicksort
 description: "Partition around a pivot and see why balance determines cost."
 ---
 
-<h2 id="idea">Understand the idea</h2>
+<h2 id="idea">The whole, before the parts</h2>
+<p>Quicksort orders a collection by separating values around a chosen value, then sorting the smaller groups. Each separation establishes which groups belong before or after others in the final result.</p>
+
+{% include knowledge_topic_map.html %}
+
+<h2>Terminology and core concepts</h2>
 <p>A pivot is a selected value used to divide a list into smaller, equal, and larger values. Recursively sorting the smaller and larger parts is enough: every smaller value belongs before the equal group, and every larger one belongs after it. This readable version uses three temporary lists and returns a new list. It chooses the middle position, which does not guarantee a median value or a balanced partition.</p>
+
+{% include knowledge_study_sequence.html %}
 
 <h2 id="trace">Trace an example</h2>
 <figure>

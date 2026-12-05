@@ -97,9 +97,9 @@ taxonomy changes. Never edit `_site/` as a source of content.
 
 ### Data fields
 
-- A discipline has `slug`, `title`, `summary`, `definition`, `example`, `core`,
+- A discipline has `slug`, `title`, `summary`, `definition`, `overview`, `example`, `terms`, `core`,
   and `subdisciplines`.
-- A subdiscipline has `slug`, `title`, `summary`, `definition`, `example`,
+- A subdiscipline has `slug`, `title`, `summary`, `definition`, `overview`, `example`,
   `terms`, `core`, `sources`, `reviewed`, and ordered `topics`.
 - A term has `term` and `def`; a core item has `q` and `a`; a source has `title`
   and `url`. The overview's `reviewed` value is an ISO date (`YYYY-MM-DD`).
@@ -167,13 +167,27 @@ notes use a smaller set of definitions, focused recall questions, an example
 with collapsible reasoning, and further reading. Section names can fit the
 subject, subject to the validator's sources-heading requirement below.
 
-Applied Sciences uses a consistent opening on all 34 topics: **The whole,
-before the parts**, followed by **Core concepts**. The opening defines the
-subject and its organizing relationship, gives a concrete example of the whole
-system or task, and explains how the coming concepts fit that example or task.
-An orientation is teaching prose, not a list of terms or a recall exercise.
-Keep short introductions short; consistency does not require expanding every
-topic into the longer format or adding worked problems.
+All canonical pages use the same teaching order:
+
+1. **The whole, before the parts** introduces the subject, purpose, and relationships,
+   with a map of related subjects before detailed study.
+2. **Terminology**, then **Core questions**, appear on overview pages. Topic and
+   child pages use **Terminology and core concepts**, teaching terms in context
+   before recall or practice instead of duplicating the explanation in a glossary.
+3. **Learning path** provides the ordered topics, study stages, or continuation
+   through the parent subject. Discipline pages offer **Learning paths** because
+   their branches are choices, not an implied prerequisite sequence.
+
+The shared `knowledge_overview.html` include renders all 41 discipline, group,
+and subdiscipline overviews from the taxonomy. Their `overview` field explains
+how the subjects relate; the map links come from the same taxonomy as the
+learning path. Topic and child bodies include `knowledge_topic_map.html` after
+orientation prose and before concepts. Child paths include
+`knowledge_study_sequence.html` after their introductory concepts.
+
+Keep existing heading IDs for deep links. Preserve worked examples, sources,
+and recall markup. Consistency does not require every page to be the same length
+or every topic to acquire a redundant glossary or a new exercise.
 
 Preserve these semantic structures when editing:
 
@@ -258,8 +272,9 @@ storage failure leaves review usable for the current visit.
 ### Whole-before-parts review
 
 Work through one branch in taxonomy order, including its overview pages, before
-moving to another branch. Applied Sciences received this structural review on
-2026-12-04; other branches have not yet been reviewed against this checklist.
+moving to another branch. All 253 canonical pages now share the structural
+sequence. This does not mean every existing explanation has received a factual
+review or that every opening already has an equally useful concrete example.
 
 1. Read the discipline and learning-path overviews. They should define the
    field and give a concrete example before terminology, recall, or topic lists.
@@ -273,14 +288,16 @@ moving to another branch. Applied Sciences received this structural review on
    or apply it. Preserve existing explanations, sources, and validated worked
    problems; an illustrative opening does not need a new exercise.
 5. Run the taxonomy check and build, then inspect rendered reading order.
-   Applied-sciences topics must open with orientation prose before core
-   concepts; `knowledge.rb --check` enforces that structural minimum. It cannot
-   establish whether the example is helpful, the parts form a coherent account,
+   Every topic and child path must open with orientation prose and a subject
+   map before concepts; `knowledge.rb --check` enforces that structural minimum.
+   The rendered navigation tests check the sequence and map links on all page types.
+   These checks cannot establish whether the example is helpful, the parts form a coherent account,
    or the claims are correct. Those remain editorial checks.
 
-This pass adds examples and conceptual roadmaps to all 34 applied-sciences
-topics. It is a review of teaching structure, not a new factual certification
-of their existing prose, recall items, or sources.
+The initial applied-sciences pass added examples and conceptual roadmaps to its
+34 topics. The subsequent shared-structure pass added relational overviews to
+all 41 overview pages and aligned topics, child paths, and the landing page.
+Neither pass certifies the factual accuracy of existing prose or recall items.
 
 ### Worked-problem validation
 

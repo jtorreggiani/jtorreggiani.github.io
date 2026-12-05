@@ -21,48 +21,8 @@ layout: base
   </div>
 </header>
 
-<section class="section section--ref" id="definition" aria-labelledby="definition-heading">
-  <div class="container container--narrow">
-    <h2 class="section-heading" id="definition-heading">What this is</h2>
-    <p class="subdiscipline-definition">{{ sub.definition }}</p>
-
-    <h3 class="core-heading">A concrete example</h3>
-    <p>{{ sub.example }}</p>
-
-    {%- comment -%}
-      Mastery order, enforced top to bottom: the definition says what the field
-      is, the terminology defines every term of art before anything uses it,
-      and only then do the core items test the terms in use. Nothing below may
-      lean on a word the glossary has not already defined.
-    {%- endcomment -%}
-    {% if sub.terms %}
-    <h3 class="core-heading">Terminology</h3>
-    <dl class="term-list">
-      {% for t in sub.terms %}
-      <div class="term"><dt>{{ t.term }}</dt><dd>{{ t.def }}</dd></div>
-      {% endfor %}
-    </dl>
-    {% endif %}
-
-    {% if sub.core %}
-    <h3 class="core-heading">Core details</h3>
-    <p>After you understand the example and terms, try answering each question before reading its answer. Review difficult items again later.</p>
-    <dl class="item-list">
-      {% for item in sub.core %}
-      <div class="item"><dt>{{ item.q }}</dt><dd>{{ item.a }}</dd></div>
-      {% endfor %}
-    </dl>
-    {% endif %}
-
-    <h3 class="core-heading">Sources and further reading</h3>
-    <ul class="source-list">
-      {% for source in sub.sources %}
-      <li><a href="{{ source.url | escape }}">{{ source.title }}</a></li>
-      {% endfor %}
-    </ul>
-    <p class="note-method">Core overview reviewed <time datetime="{{ sub.reviewed }}">{{ sub.reviewed | date: "%e %B %Y" }}</time>. Topic pages provide more specific explanations and reading.</p>
-  </div>
-</section>
+{% assign overview_ref = page.discipline | append: '/' | append: sub.slug %}
+{% include knowledge_overview.html node=sub ref=overview_ref %}
 
 <section class="section section--ref" id="path" aria-labelledby="path-heading">
   <div class="container container--narrow">
@@ -95,6 +55,18 @@ layout: base
     {% if notes != "" %}
     <div class="topic-notes">{{ content }}</div>
     {% endif %}
+  </div>
+</section>
+
+<section class="section section--ref" aria-labelledby="sources-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading" id="sources-heading">Sources and further reading</h2>
+    <ul class="source-list">
+      {% for source in sub.sources %}
+      <li><a href="{{ source.url | escape }}">{{ source.title }}</a></li>
+      {% endfor %}
+    </ul>
+    <p class="note-method">Core overview reviewed <time datetime="{{ sub.reviewed }}">{{ sub.reviewed | date: "%e %B %Y" }}</time>. Topic pages provide more specific explanations and reading.</p>
   </div>
 </section>
 

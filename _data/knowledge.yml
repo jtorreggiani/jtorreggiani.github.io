@@ -36,6 +36,14 @@
 # no page-generator plugin, so a file must exist for a URL to exist.
 
 - slug: formal-sciences
+  overview: "Mathematics describes abstract structures; logic examines valid reasoning; computer science studies computation. Probability and statistics connect models to uncertain evidence, while systems and information theory study relationships and communication."
+  terms:
+  - term: "Structure"
+    def: "objects and the relationships or rules connecting them"
+  - term: "Proof"
+    def: "a logical argument establishing a claim from stated assumptions"
+  - term: "Model"
+    def: "a representation used to reason about a system or situation"
   title: "Formal Sciences"
   summary: "The study of formal systems: what follows from what, and what can be computed."
   definition: Formal sciences study abstract structures using explicit rules and logical
@@ -53,6 +61,7 @@
     a: a proof from that system’s assumptions
   subdisciplines:
     - slug: mathematics
+      overview: "Begin with numbers and operations, then use algebra to describe unknown quantities and relationships. Geometry studies shape, calculus studies change, linear algebra organizes many quantities together, and discrete mathematics develops counting and proof for separate objects."
       title: "Mathematics"
       summary: "Structure, quantity, and proof — the algebra, analysis, and discrete mathematics the rest of this depends on."
       definition: Mathematics studies numbers, shapes, patterns, and what follows from precisely
@@ -119,6 +128,7 @@
             - formal-sciences/logic/propositional-logic
 
     - slug: logic
+      overview: "Start by identifying claims and reasons in ordinary language. Propositional and predicate logic make their structure explicit; proof theory studies formal derivations, incompleteness examines their limits, and logic programming uses proof search to compute."
       title: "Logic"
       summary: "Formal reasoning and its mechanization: propositional and predicate logic, proof theory, and logic programming."
       definition: Logic studies how reasons support a conclusion and when a conclusion must
@@ -190,6 +200,7 @@
             - formal-sciences/computer-science/programming-languages-and-type-theory
 
     - slug: computer-science
+      overview: "Computation and abstraction establish what a program does. Data structures and algorithms connect representation to efficient procedures; architecture explains the machine beneath them, while language theory and computability examine meaning, guarantees, and limits."
       title: "Computer Science"
       summary: "Computation itself — algorithms, complexity, type theory, and languages."
       definition: Computer science studies how information can be represented and processed,
@@ -328,6 +339,7 @@
             - natural-sciences/physics/electricity-and-magnetism
 
     - slug: statistics-and-probability
+      overview: "Describe the observations first, then use probability and distributions to model uncertainty. Inference and regression connect samples to broader claims; experiment design asks what evidence can support a causal explanation."
       title: "Statistics &amp; Probability"
       summary: "Reasoning under uncertainty: distributions, inference, and experiment design."
       definition: Probability studies uncertainty using models; statistics uses data to
@@ -405,6 +417,7 @@
           summary: "Randomization, confounding, and what earns a causal claim."
 
     - slug: systems-and-information-theory
+      overview: "Systems thinking establishes boundaries and relationships. Feedback explains regulation, information theory examines communication, and complexity studies collective patterns; networks and cybernetics connect those views to structure and control."
       title: "Systems &amp; Information Theory"
       summary: "Feedback, constraint, entropy, and the limits of what a channel can carry."
       definition: Systems theory studies how connected parts behave together; information
@@ -501,6 +514,14 @@
 
 
 - slug: natural-sciences
+  overview: "Physics studies matter, energy, and interactions; chemistry studies substances and transformations; biology studies living systems. Earth science connects rocks, water, air, and life, while astronomy extends observation and physical explanation beyond Earth."
+  terms:
+  - term: "Observation"
+    def: "information gathered by examining the world"
+  - term: "Hypothesis"
+    def: "a proposed explanation that can be tested against evidence"
+  - term: "Model"
+    def: "a simplified representation used to explain or predict behavior"
   title: "Natural Sciences"
   summary: "The physical world and the laws that describe it, from particles to ecosystems."
   definition: Natural sciences investigate the physical and living world through observation,
@@ -512,6 +533,7 @@
     a: to test whether the explanation fits the world
   subdisciplines:
     - slug: physics
+      overview: "Measurement makes physical claims testable. Mechanics, energy, fields, and waves explain broad patterns of behavior; relativity and quantum mechanics examine settings where everyday models need to change."
       title: "Physics"
       summary: "Matter, energy, and motion — classical mechanics through quantum theory and relativity."
       definition: Physics studies matter, energy, motion, and the interactions that shape
@@ -583,6 +605,7 @@
             - natural-sciences/chemistry/atomic-theory
 
     - slug: chemistry
+      overview: "Atomic structure and the periodic table explain patterns among elements. Bonding connects atoms to substances; reactions track their rearrangement, thermochemistry and kinetics address energy and rate, and organic chemistry explores carbon compounds."
       title: "Chemistry"
       summary: "Composition and reaction, and the bridge from physics up to biology."
       definition: Chemistry studies what substances are made of, their properties, and how
@@ -653,6 +676,7 @@
           summary: "Carbon frameworks, functional groups, and mechanisms."
 
     - slug: biology
+      overview: "Cells provide a starting point for understanding life. Genetics explains inheritance, metabolism explains chemical work, evolution connects generations, physiology connects organs, and ecology connects organisms to their surroundings."
       title: "Biology"
       summary: "Living systems across scales: molecules, cells, organisms, and ecosystems."
       definition: Biology studies living things, how they function, and how they change
@@ -730,6 +754,7 @@
           summary: "Populations, communities, and energy flow through ecosystems."
 
     - slug: earth-and-environmental-science
+      overview: "Geology explains the changing solid Earth. Air and oceans move energy and water; climate and material cycles connect these processes over time. Resource and land-use decisions depend on understanding those connections."
       title: "Earth &amp; Environmental Science"
       summary: "Climate, geology, and hydrology — the planetary systems sustainability work rests on."
       definition: Earth and environmental science studies the planet's rocks, air, water,
@@ -794,6 +819,7 @@
           summary: "Extraction, land cover, and environmental assessment."
 
     - slug: astronomy-and-space-science
+      overview: "Observation supplies evidence from distant objects. Celestial mechanics explains motion, planetary and stellar science examine different kinds of bodies, cosmology studies the universe at large, and spaceflight applies these ideas to exploration."
       title: "Astronomy &amp; Space Science"
       summary: "Cosmology, planetary science, and spaceflight."
       definition: Astronomy and space science study objects beyond Earth and how we observe
@@ -864,6 +890,14 @@
 
 
 - slug: social-sciences
+  overview: "Economics examines choices and resources; psychology studies behavior and mental processes; sociology examines relationships and institutions. Political science studies collective power, while anthropology and geography connect culture, history, place, and environment."
+  terms:
+  - term: "Institution"
+    def: "an established arrangement of rules, roles, or social practices"
+  - term: "Evidence"
+    def: "observations used to assess a claim"
+  - term: "Causal claim"
+    def: "a claim that changing one thing would change another"
   title: "Social Sciences"
   summary: "How people behave, individually and in the systems they build together."
   definition: Social sciences investigate human behavior, relationships, and institutions
@@ -875,6 +909,7 @@
     a: people act within relationships and institutions
   subdisciplines:
     - slug: economics
+      overview: "Scarcity and incentives introduce choices and tradeoffs. Microeconomics examines individual decisions and markets; macroeconomics examines aggregate activity. Finance, institutions, behavioral research, and econometrics extend and test those explanations."
       title: "Economics"
       summary: "Incentives, production, and allocation — micro, macro, and the behavioral corrections to both."
       definition: Economics studies how people and societies use limited resources and respond
@@ -951,6 +986,7 @@
             - formal-sciences/statistics-and-probability/regression-and-modeling
 
     - slug: psychology
+      overview: "Research methods connect claims about minds to evidence. Biological processes, perception, learning, and development explain different aspects of behavior; judgment and clinical psychology apply and test those accounts in consequential settings."
       title: "Psychology"
       summary: "Cognition, perception, development, and mental health."
       definition: Psychology studies behavior and mental processes using evidence and systematic
@@ -1021,6 +1057,7 @@
           summary: "Diagnosis, therapy, and the evidence base."
 
     - slug: sociology
+      overview: "Social theory introduces competing explanations of collective life. Institutions, inequality, identity, and networks examine how social arrangements work; research methods show how to investigate those explanations."
       title: "Sociology"
       summary: "Institutions, inequality, and the structure of collective life."
       definition: Sociology studies social relationships, groups, and institutions, and
@@ -1084,6 +1121,7 @@
           summary: "Ethnography, survey design, and mixed methods."
 
     - slug: political-science
+      overview: "Political theory asks how power is justified. Institutions and comparative politics examine how it is organized; political behavior studies participation, international relations studies interaction among states, and political economy connects power to resources."
       title: "Political Science"
       summary: "Power, governance, and the design of political institutions."
       definition: Political science studies political power, government, and how people
@@ -1149,6 +1187,7 @@
             - social-sciences/economics/macroeconomics
 
     - slug: anthropology-and-geography
+      overview: "Evolution and archaeology study humans over long periods. Ethnography and linguistic anthropology examine cultural life; physical and human geography connect people to places, and spatial analysis investigates patterns across locations."
       title: "Anthropology &amp; Geography"
       summary: "Culture and place: ethnography, material culture, and spatial analysis."
       definition: Anthropology studies humans across cultures and time; geography studies
@@ -1214,6 +1253,14 @@
 
 
 - slug: humanities
+  overview: "Philosophy examines reasons and values; history interprets evidence about the past. Linguistics studies language, literature studies texts and interpretation, and arts and music connect creative choices to experience and meaning."
+  terms:
+  - term: "Interpretation"
+    def: "an explanation of meaning supported by reasons and context"
+  - term: "Context"
+    def: "the circumstances relevant to understanding a work or event"
+  - term: "Argument"
+    def: "reasons offered in support of a conclusion"
   title: "Humanities"
   summary: "The interpretive disciplines: meaning, language, history, and the record we leave."
   definition: Humanities study human meanings, values, expression, and experience through
@@ -1225,6 +1272,7 @@
     a: explicit reasons and evidence
   subdisciplines:
     - slug: philosophy
+      overview: "Begin with philosophical questions and argument appraisal. Epistemology and metaphysics examine knowledge and reality; ethics and political philosophy examine values and collective life. Philosophy of mind, language, and science connect these questions to particular domains."
       title: "Philosophy"
       summary: "Epistemology, metaphysics, ethics, and the philosophy of mind and language."
       definition: Philosophy examines basic questions about knowledge, reality, value, and
@@ -1305,6 +1353,7 @@
             - social-sciences/political-science/political-theory
 
     - slug: history
+      overview: "Historical method establishes how to reason from surviving evidence. Period studies provide chronological context, while economic, social, scientific, and technological history follow themes across those periods."
       title: "History"
       summary: "How the past gets reconstructed, and the arguments about what it means."
       definition: History investigates the past by interpreting surviving evidence and comparing
@@ -1371,6 +1420,7 @@
             - social-sciences/economics/institutional-and-development-economics
 
     - slug: linguistics-and-languages
+      overview: "Sounds, word structure, and sentence structure describe how language is organized. Meaning and context explain interpretation; acquisition, social variation, and historical change explain how language develops and differs. Computation provides another way to model these patterns."
       title: "Linguistics &amp; Languages"
       summary: "Language structure and acquisition, plus working notes on Italian, Spanish, and Mandarin."
       definition: Linguistics studies how languages are structured, learned, used, and changed.
@@ -1442,6 +1492,7 @@
             - applied-sciences/artificial-intelligence/language-models-and-nlp
 
     - slug: literature
+      overview: "Close reading grounds interpretation in textual evidence. Narrative and poetics examine how works are made; theory offers interpretive frameworks, literary history supplies context, and translation connects works across languages and audiences."
       title: "Literature"
       summary: "Close reading, narrative form, and criticism."
       definition: Literature studies literary works, how they create meaning, and how readers
@@ -1504,6 +1555,7 @@
             - humanities/linguistics-and-languages/semantics-and-pragmatics
 
     - slug: arts-and-music
+      overview: "Visual composition and musical fundamentals introduce the materials of making. Art history and musical form connect choices into larger patterns; film combines image, movement, and sound, while aesthetics examines experience and judgment across forms."
       title: "Arts &amp; Music"
       summary: "Visual art, music theory, and film."
       definition: Arts and music involve making, performing, interpreting, and studying
@@ -1576,6 +1628,14 @@
 
 
 - slug: applied-sciences
+  overview: "Engineering turns requirements into working systems. Artificial intelligence develops systems that learn and reason; medicine connects evidence to health; agriculture and food systems connect biological production to dependable access to food."
+  terms:
+  - term: "Application"
+    def: "using knowledge or a method to address a practical problem"
+  - term: "Constraint"
+    def: "a condition an acceptable solution must satisfy"
+  - term: "Evaluation"
+    def: "assessing results against stated aims and evidence"
   title: "Applied Sciences"
   summary: "Scientific knowledge in practice — engineering, artificial intelligence, health, agriculture, and food systems."
   definition: Applied sciences use scientific knowledge and practical investigation
@@ -1587,6 +1647,14 @@
     a: real conditions may differ from the design assumptions
   subdisciplines:
     - slug: engineering
+      overview: "Engineering foundations establish design methods shared across branches. Mechanical, electrical, civil, and chemical engineering apply them to physical systems; software engineering applies them to programs and services. Their problems often require several branches working together."
+      terms:
+      - term: "Requirement"
+        def: "a condition a design must meet"
+      - term: "Tradeoff"
+        def: "a choice that improves one aim at the expense of another"
+      - term: "Verification"
+        def: "checking whether a design meets its stated requirements"
       title: Engineering
       summary: Designing, building, and maintaining physical and software systems under
         practical constraints.
@@ -1599,6 +1667,7 @@
         a: practical requirements and constraints
       subdisciplines:
       - slug: engineering-foundations
+        overview: "The design method connects a practical need to measurable requirements, proposed solutions, and tests. Models, manufacturing limits, and failure analysis help compare alternatives before and after construction."
         title: Engineering Foundations
         summary: 'Shared engineering methods: requirements, constraints, tolerance, and
           safety factors.'
@@ -1635,6 +1704,7 @@
           requires:
           - natural-sciences/physics/measurement-and-units
       - slug: mechanical-engineering
+        overview: "Mechanics of materials asks how parts carry forces and deform. Thermodynamics and fluid mechanics track energy and flowing material. A machine design often needs both views to work reliably."
         title: Mechanical Engineering
         summary: Mechanics, materials, heat transfer, and fluid systems.
         definition: Mechanical engineering designs and analyzes machines and systems involving
@@ -1671,6 +1741,7 @@
           - natural-sciences/physics/energy-and-thermodynamics
           - applied-sciences/engineering/engineering-foundations/engineering-method-and-design
       - slug: electrical-engineering
+        overview: "Circuits explain how electrical components transfer energy and signals. Control systems use measurements and corrective actions to guide behavior, connecting the circuit to the process it operates."
         title: Electrical Engineering
         summary: Circuits, electronics, signals, and feedback control.
         definition: Electrical engineering designs systems that transfer or process electrical
@@ -1707,6 +1778,7 @@
           - formal-sciences/systems-and-information-theory/feedback-and-control
           - applied-sciences/engineering/engineering-foundations/engineering-method-and-design
       - slug: civil-engineering
+        overview: "Civil and structural engineering connect infrastructure to the forces, ground conditions, and practical requirements it must handle. Tracing forces through the whole structure gives each component and connection a purpose."
         title: Civil Engineering
         summary: Structures, geotechnics, water systems, and infrastructure.
         definition: Civil engineering designs and maintains infrastructure such as roads,
@@ -1737,6 +1809,7 @@
           - applied-sciences/engineering/engineering-foundations/engineering-method-and-design
           - applied-sciences/engineering/mechanical-engineering/mechanics-of-materials
       - slug: chemical-engineering
+        overview: "Process engineering connects individual transformations into a working plant. Material and energy accounting link each processing step to the behavior of the whole, especially when moving from laboratory to larger equipment."
         title: Chemical Engineering
         summary: Material transformations, reactors, separations, and process design.
         definition: Chemical engineering designs processes that transform materials at
@@ -1768,6 +1841,7 @@
           - applied-sciences/engineering/engineering-foundations/engineering-method-and-design
           - applied-sciences/engineering/mechanical-engineering/thermodynamics-and-fluids
       - slug: software-engineering
+        overview: "Programming and version control establish how software is built and changed. Design and data modeling organize it; testing, distributed systems, security, and operations address how its parts work together and behave in use."
         title: Software Engineering
         summary: Architecture, testing, operations, and the craft of building systems
           that survive contact with users.
@@ -1845,6 +1919,7 @@
           requires:
           - formal-sciences/mathematics/discrete-mathematics
     - slug: artificial-intelligence
+      overview: "Start by clarifying what an intelligent system is meant to do. Symbolic search and learning offer different ways to build it; neural networks and language models develop the learning approach. Agents connect models to actions, while evaluation checks behavior against intended goals."
       title: "Artificial Intelligence &amp; Machine Learning"
       summary: "Machine learning, symbolic reasoning, agents, and AI-assisted development."
       definition: Artificial intelligence studies and builds systems that perform tasks
@@ -1926,6 +2001,7 @@
             - humanities/philosophy/critical-thinking
 
     - slug: medicine-and-health-sciences
+      overview: "Structure and normal function provide the context for biochemical processes and disease. Epidemiology examines populations, clinical evidence supports decisions about individuals, and public health connects prevention and care to the organization of services."
       title: "Medicine &amp; Health Sciences"
       summary: "Physiology, epidemiology, and public health."
       definition: Medicine and health sciences study health and illness and ways to prevent,
@@ -2000,6 +2076,7 @@
             - professional-disciplines/public-policy/policy-analysis
 
     - slug: agriculture-and-food-systems
+      overview: "Soil and plant science explain the conditions for production. Water, nutrients, pest management, and technology support field decisions; food systems connect those decisions to distribution, access, and security."
       title: "Agriculture &amp; Food Systems"
       summary: "Agronomy, soil science, and the supply chains that move food."
       definition: Agriculture produces crops and livestock; food systems connect production
@@ -2075,6 +2152,14 @@
 
 
 - slug: professional-disciplines
+  overview: "Business coordinates organizations and resources; law establishes recognized rules and procedures. Education develops learning, public policy organizes collective responses, and design shapes usable products and services."
+  terms:
+  - term: "Practice"
+    def: "the methods and activities used to carry out work"
+  - term: "Judgment"
+    def: "a reasoned decision made with the evidence and context available"
+  - term: "Accountability"
+    def: "responsibility for explaining decisions and their consequences"
   title: "Professional Disciplines"
   summary: "The practices of organized work: running things, teaching, governing, and the rules all three operate under."
   definition: Professional disciplines develop the knowledge, judgment, and practices
@@ -2086,6 +2171,7 @@
     a: the same action can have different effects in different settings
   subdisciplines:
     - slug: business-and-management
+      overview: "Accounting describes financial activity and finance examines the use of capital. Strategy, marketing, and operations connect goals to customers and delivery; organizational behavior and leadership address people, while entrepreneurship brings these concerns together under uncertainty."
       title: "Business &amp; Management"
       summary: "Strategy, finance, operations, and organizational design."
       definition: Business and management study how organizations coordinate people and
@@ -2163,6 +2249,7 @@
           summary: "Opportunity, validation, fundraising, and early-stage execution."
 
     - slug: law
+      overview: "Legal systems and sources establish where rules come from. Constitutional and administrative law address public authority; contracts, torts, and intellectual property address different kinds of claims and rights. Jurisprudence examines the reasoning and authority underlying them."
       title: "Law"
       summary: "Contracts, intellectual property, regulation, and how legal systems are structured."
       definition: Law studies the rules recognized by legal systems, their sources, and
@@ -2245,6 +2332,7 @@
             - humanities/philosophy/political-philosophy
 
     - slug: education-and-pedagogy
+      overview: "Learning theory informs instructional choices. Curriculum connects goals to activities, assessment checks what learners can do, and equity examines who can participate. Technology is evaluated by how it supports those purposes."
       title: "Education &amp; Pedagogy"
       summary: "Learning theory, curriculum design, and assessment."
       definition: Education and pedagogy study learning, teaching, and how to make learning
@@ -2318,6 +2406,7 @@
             - applied-sciences/engineering/software-engineering/programming-fundamentals
 
     - slug: public-policy
+      overview: "The policy process connects public concerns to decisions. Analysis compares alternatives; implementation turns decisions into action; evaluation checks their effects. Cost-benefit analysis and distributive justice examine different grounds for judging results."
       title: "Public Policy &amp; Administration"
       summary: "Policy analysis, program evaluation, and public administration."
       definition: Public policy studies collective problems, government responses, and the
@@ -2386,6 +2475,7 @@
             - humanities/philosophy/political-philosophy
 
     - slug: design
+      overview: "Design fundamentals establish a process of inquiry, making, and testing. Typography and interaction shape how people encounter a product; accessibility examines barriers, design systems coordinate recurring choices, and service design connects the wider experience."
       title: "Design"
       summary: "Interaction, visual, and systems design."
       definition: Design develops and tests ways for people to use products, services, and
