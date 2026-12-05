@@ -1,0 +1,13 @@
+# Groups the Jekyll toolchain into a single weekly PR instead of one per gem.
+# These gems only run locally (`just start` / `just build`) — GitHub Pages builds
+# this site with its own gem set and ignores the Gemfile.
+version: 2
+updates:
+  - package-ecosystem: bundler
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      jekyll-toolchain:
+        patterns:
+          - "*"

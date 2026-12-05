@@ -14,7 +14,7 @@ permalink: /projects/
       {% assign first_character = project.url | slice: 0 %}
       {% if first_character == '/' %}{% assign project_url = project.url | prepend: site.baseurl %}{% endif %}
       <li>
-        {% if project.url %}
+        {% if project.url and project.github_url == nil %}
         <a class="project-card" href="{{ project_url | escape }}">
         {% else %}
         <article class="project-card">
@@ -31,13 +31,18 @@ permalink: /projects/
             <p class="project-category">{{ project.category | escape }}</p>
             <h2>{{ project.title | escape }}</h2>
             <p class="project-description">{{ project.description | escape }}</p>
-            {% if project.url %}
+            {% if project.github_url %}
+            <div class="project-actions">
+              {% if project.url %}<a class="project-link" href="{{ project_url | escape }}">{{ project.link_label | default: 'View project' | escape }}</a>{% endif %}
+              <a class="project-link" href="{{ project.github_url | escape }}" aria-label="{{ project.title | escape }} on GitHub">View on GitHub</a>
+            </div>
+            {% elsif project.url %}
             <span class="project-link">{{ project.link_label | default: 'View project' | escape }}</span>
             {% elsif project.status %}
             <span class="project-status">{{ project.status | escape }}</span>
             {% endif %}
           </div>
-        {% if project.url %}
+        {% if project.url and project.github_url == nil %}
         </a>
         {% else %}
         </article>

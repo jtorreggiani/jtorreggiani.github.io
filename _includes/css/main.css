@@ -1096,6 +1096,17 @@ p, li {
   text-underline-offset: 0.25em;
 }
 
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  margin-top: auto;
+}
+
+.project-actions .project-link {
+  margin-top: 0;
+}
+
 .project-status {
   margin-top: auto;
   color: var(--color-text-muted);
