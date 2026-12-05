@@ -17,7 +17,7 @@ description: "Notes on Computability and Complexity in Joe Torreggiani's knowled
   another so that a solution to the second would solve the first. Reductions
   let a single impossibility (the halting problem) condemn whole families of
   problems, and a single hard problem (satisfiability) stand for thousands.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -31,13 +31,13 @@ description: "Notes on Computability and Complexity in Joe Torreggiani's knowled
       finite control reading and writing one symbol at a time on an
       unbounded tape &mdash; deliberately minimal, so that anything proved
       impossible for it is impossible for want of ideas, not want of parts.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What are a Turing machine's two components?</dt><dd>a finite control and an unbounded tape</dd></div>
-      <div class="item"><dt>Why is the model kept so minimal?</dt><dd>so impossibility results cannot blame missing features</dd></div>
-      <div class="item"><dt>What is unbounded in a Turing machine?</dt><dd>the tape; the control stays finite</dd></div>
-      <div class="item"><dt>Does giving a Turing machine more tapes enlarge what it can compute?</dt><dd>no &mdash; only, at most, how fast</dd></div>
-      <div class="item"><dt>What is a universal Turing machine?</dt><dd>one that runs any machine from its encoded description</dd></div>
+      <div class="item"><dt>What are a Turing machine's two components?</dt><dd>a finite control and an unbounded tape {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is the model kept so minimal?</dt><dd>so impossibility results cannot blame missing features {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is unbounded in a Turing machine?</dt><dd>the tape; the control stays finite {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does giving a Turing machine more tapes enlarge what it can compute?</dt><dd>no &mdash; only, at most, how fast {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a universal Turing machine?</dt><dd>one that runs any machine from its encoded description {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -48,12 +48,12 @@ description: "Notes on Computability and Complexity in Joe Torreggiani's knowled
       is computable by a Turing machine; it is a thesis, not a theorem,
       because "effectively computable" is informal &mdash; but every
       mechanical model ever proposed has turned out exactly equivalent.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Why is the Church-Turing thesis not a theorem?</dt><dd>"effectively computable" is an informal notion</dd></div>
-      <div class="item"><dt>What evidence supports the thesis?</dt><dd>every proposed mechanical model proves equivalent</dd></div>
-      <div class="item"><dt>What does the thesis let an impossibility proof claim?</dt><dd>no algorithm at all exists, in any formalism</dd></div>
-      <div class="item"><dt>Does a modern programming language outcompute a Turing machine?</dt><dd>no &mdash; it computes exactly the same functions</dd></div>
+      <div class="item"><dt>Why is the Church-Turing thesis not a theorem?</dt><dd>"effectively computable" is an informal notion {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What evidence supports the thesis?</dt><dd>every proposed mechanical model proves equivalent {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the thesis let an impossibility proof claim?</dt><dd>no algorithm at all exists, in any formalism {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does a modern programming language outcompute a Turing machine?</dt><dd>no &mdash; it computes exactly the same functions {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -64,12 +64,12 @@ description: "Notes on Computability and Complexity in Joe Torreggiani's knowled
       correctly and halts on every input; it is merely
       <em>recognizable</em> when an algorithm halts with yes on every yes
       instance but may run forever on a no &mdash; a one-sided guarantee.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does a decider do on every input?</dt><dd>halts with the correct yes-or-no answer</dd></div>
-      <div class="item"><dt>Where may a recognizer fail to halt?</dt><dd>on no instances</dd></div>
-      <div class="item"><dt>Is every decidable problem recognizable?</dt><dd>yes &mdash; a decider is already a recognizer</dd></div>
-      <div class="item"><dt>If a problem and its complement are both recognizable, what follows?</dt><dd>it is decidable &mdash; run both recognizers in parallel</dd></div>
+      <div class="item"><dt>What does a decider do on every input?</dt><dd>halts with the correct yes-or-no answer {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Where may a recognizer fail to halt?</dt><dd>on no instances {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is every decidable problem recognizable?</dt><dd>yes &mdash; a decider is already a recognizer {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>If a problem and its complement are both recognizable, what follows?</dt><dd>it is decidable &mdash; run both recognizers in parallel {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -80,13 +80,13 @@ description: "Notes on Computability and Complexity in Joe Torreggiani's knowled
       claimed decider can be fed a program built to do the opposite of
       whatever the decider predicts about it, a self-reference that leaves
       no consistent answer &mdash; possible only because programs are data.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is the halting problem?</dt><dd>decide whether a given program halts on a given input</dd></div>
-      <div class="item"><dt>What move defeats every claimed halting decider?</dt><dd>a program that does the opposite of the prediction about itself</dd></div>
-      <div class="item"><dt>What earlier idea makes that self-reference possible?</dt><dd>programs are data, so a program can take itself as input</dd></div>
-      <div class="item"><dt>Is the halting problem recognizable?</dt><dd>yes &mdash; run the program and say yes if it halts</dd></div>
-      <div class="item"><dt>Can a cleverer language make halting decidable?</dt><dd>no &mdash; the diagonal argument applies to any formalism</dd></div>
+      <div class="item"><dt>What is the halting problem?</dt><dd>decide whether a given program halts on a given input {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What move defeats every claimed halting decider?</dt><dd>a program that does the opposite of the prediction about itself {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What earlier idea makes that self-reference possible?</dt><dd>programs are data, so a program can take itself as input {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is the halting problem recognizable?</dt><dd>yes &mdash; run the program and say yes if it halts {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Can a cleverer language make halting decidable?</dt><dd>no &mdash; the diagonal argument applies to any formalism {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -98,13 +98,13 @@ description: "Notes on Computability and Complexity in Joe Torreggiani's knowled
       <var>B</var> with the same answer; hardness then flows backwards
       &mdash; if <var>A</var> is undecidable and <var>A</var> reduces to
       <var>B</var>, then <var>B</var> is undecidable too.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does a reduction from <var>A</var> to <var>B</var> provide?</dt><dd>a translation of <var>A</var>-instances to <var>B</var>-instances, answers preserved</dd></div>
-      <div class="item"><dt>Which direction does hardness flow along a reduction?</dt><dd>from the reduced problem to the target</dd></div>
-      <div class="item"><dt>If undecidable <var>A</var> reduces to <var>B</var>, what is <var>B</var>?</dt><dd>undecidable</dd></div>
-      <div class="item"><dt>If <var>A</var> reduces to decidable <var>B</var>, what is <var>A</var>?</dt><dd>decidable &mdash; translate, then decide</dd></div>
-      <div class="item"><dt>What is the usual proof that a new problem is undecidable?</dt><dd>reduce the halting problem to it</dd></div>
+      <div class="item"><dt>What does a reduction from <var>A</var> to <var>B</var> provide?</dt><dd>a translation of <var>A</var>-instances to <var>B</var>-instances, answers preserved {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which direction does hardness flow along a reduction?</dt><dd>from the reduced problem to the target {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>If undecidable <var>A</var> reduces to <var>B</var>, what is <var>B</var>?</dt><dd>undecidable {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>If <var>A</var> reduces to decidable <var>B</var>, what is <var>A</var>?</dt><dd>decidable &mdash; translate, then decide {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the usual proof that a new problem is undecidable?</dt><dd>reduce the halting problem to it {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -116,12 +116,12 @@ description: "Notes on Computability and Complexity in Joe Torreggiani's knowled
       input/output behaviour, rather than its text &mdash; is undecidable,
       which is why perfect automatic verification of behaviour is off the
       table.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What kind of question does Rice's theorem cover?</dt><dd>non-trivial questions about a program's input/output behaviour</dd></div>
-      <div class="item"><dt>What does "non-trivial" mean there?</dt><dd>some programs have the property and some do not</dd></div>
-      <div class="item"><dt>Is "does this program ever output 0?" decidable?</dt><dd>no &mdash; it is a non-trivial behavioural property</dd></div>
-      <div class="item"><dt>Is "is this program longer than 100 symbols?" decidable?</dt><dd>yes &mdash; it asks about the text, not the behaviour</dd></div>
+      <div class="item"><dt>What kind of question does Rice's theorem cover?</dt><dd>non-trivial questions about a program's input/output behaviour {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does "non-trivial" mean there?</dt><dd>some programs have the property and some do not {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is "does this program ever output 0?" decidable?</dt><dd>no &mdash; it is a non-trivial behavioural property {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is "is this program longer than 100 symbols?" decidable?</dt><dd>yes &mdash; it asks about the text, not the behaviour {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -134,13 +134,13 @@ description: "Notes on Computability and Complexity in Joe Torreggiani's knowled
       instances can be <em>verified</em> in polynomial time given a
       certificate; whether finding is ever as easy as checking is the open
       <var>P</var> vs <var>NP</var> question.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does membership in <var>P</var> mean?</dt><dd>solvable in polynomial time</dd></div>
-      <div class="item"><dt>What does membership in <var>NP</var> mean?</dt><dd>yes instances checkable in polynomial time with a certificate</dd></div>
-      <div class="item"><dt>Is <var>P</var> contained in <var>NP</var>?</dt><dd>yes &mdash; a solver is its own checker</dd></div>
-      <div class="item"><dt>What is the certificate for "this number is composite"?</dt><dd>a non-trivial factor</dd></div>
-      <div class="item"><dt>What is the status of <var>P</var> = <var>NP</var>?</dt><dd>open &mdash; neither proved nor refuted</dd></div>
+      <div class="item"><dt>What does membership in <var>P</var> mean?</dt><dd>solvable in polynomial time {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does membership in <var>NP</var> mean?</dt><dd>yes instances checkable in polynomial time with a certificate {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is <var>P</var> contained in <var>NP</var>?</dt><dd>yes &mdash; a solver is its own checker {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the certificate for "this number is composite"?</dt><dd>a non-trivial factor {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the status of <var>P</var> = <var>NP</var>?</dt><dd>open &mdash; neither proved nor refuted {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -152,13 +152,13 @@ description: "Notes on Computability and Complexity in Joe Torreggiani's knowled
       Cook-Levin theorem showed Boolean satisfiability is such a problem, so
       a polynomial algorithm for any one of them would collapse all of
       <var>NP</var> into <var>P</var>.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What two conditions make a problem <var>NP</var>-complete?</dt><dd>it is in <var>NP</var>, and all of <var>NP</var> reduces to it</dd></div>
-      <div class="item"><dt>What did the Cook-Levin theorem establish?</dt><dd>Boolean satisfiability is <var>NP</var>-complete</dd></div>
-      <div class="item"><dt>What would a polynomial algorithm for one <var>NP</var>-complete problem imply?</dt><dd><var>P</var> = <var>NP</var></dd></div>
-      <div class="item"><dt>How is a new problem shown <var>NP</var>-complete in practice?</dt><dd>reduce a known <var>NP</var>-complete problem to it</dd></div>
-      <div class="item"><dt>What does an <var>NP</var>-completeness proof tell a practitioner?</dt><dd>stop seeking an exact fast algorithm; change the goal</dd></div>
+      <div class="item"><dt>What two conditions make a problem <var>NP</var>-complete?</dt><dd>it is in <var>NP</var>, and all of <var>NP</var> reduces to it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What did the Cook-Levin theorem establish?</dt><dd>Boolean satisfiability is <var>NP</var>-complete {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What would a polynomial algorithm for one <var>NP</var>-complete problem imply?</dt><dd><var>P</var> = <var>NP</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How is a new problem shown <var>NP</var>-complete in practice?</dt><dd>reduce a known <var>NP</var>-complete problem to it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does an <var>NP</var>-completeness proof tell a practitioner?</dt><dd>stop seeking an exact fast algorithm; change the goal {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -169,12 +169,12 @@ description: "Notes on Computability and Complexity in Joe Torreggiani's knowled
       trade exactness for a provable bound, heuristics trade guarantees for
       typical-case speed, and restricting the inputs often lands the special
       case back in <var>P</var>.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does an approximation algorithm guarantee?</dt><dd>an answer provably within a bound of optimal</dd></div>
-      <div class="item"><dt>What does a heuristic give up?</dt><dd>the guarantee &mdash; it may fail on some inputs</dd></div>
-      <div class="item"><dt>How can restricting inputs defeat hardness?</dt><dd>the special case may lie in <var>P</var></dd></div>
-      <div class="item"><dt>Does <var>NP</var>-completeness forbid solving large real instances?</dt><dd>no &mdash; real instances are often far from worst case</dd></div>
+      <div class="item"><dt>What does an approximation algorithm guarantee?</dt><dd>an answer provably within a bound of optimal {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a heuristic give up?</dt><dd>the guarantee &mdash; it may fail on some inputs {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How can restricting inputs defeat hardness?</dt><dd>the special case may lie in <var>P</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does <var>NP</var>-completeness forbid solving large real instances?</dt><dd>no &mdash; real instances are often far from worst case {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -194,7 +194,8 @@ description: "Notes on Computability and Complexity in Joe Torreggiani's knowled
         <li>Run <var>D</var>(<var>D</var>). If <var>H</var> says it halts, <var>D</var> loops; if <var>H</var> says it loops, <var>D</var> halts.</li>
         <li>Either way <var>H</var> was wrong about <var>D</var>(<var>D</var>). No such <var>H</var> exists.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -209,7 +210,8 @@ description: "Notes on Computability and Complexity in Joe Torreggiani's knowled
         <li>So a decider for empty-input halting would decide the halting problem.</li>
         <li>The halting problem is undecidable, so empty-input halting is too. Note the direction: the known-hard problem was reduced <em>to</em> the new one.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -224,7 +226,8 @@ description: "Notes on Computability and Complexity in Joe Torreggiani's knowled
         <li>Evaluation is polynomial in the formula's length, so yes instances verify in polynomial time: satisfiability is in <var>NP</var>.</li>
         <li>Nothing here finds the assignment &mdash; that gap between checking and finding is the whole question.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
 </ol>

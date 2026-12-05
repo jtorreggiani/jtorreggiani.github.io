@@ -18,7 +18,7 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
   for evaluating an expression, and rules for assigning it a type &mdash;
   so claims like "this program cannot crash that way" become things to
   prove rather than to hope.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -33,13 +33,13 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
       bigger phrases from smaller ones; its <em>semantics</em> is what
       those programs mean, and the two are separate: a sentence can be
       grammatical and still nonsense.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does a grammar decide about a string?</dt><dd>whether it counts as a program at all</dd></div>
-      <div class="item"><dt>What does semantics assign to a syntactically valid program?</dt><dd>its meaning &mdash; what running it does</dd></div>
-      <div class="item"><dt>Can a program be grammatical yet meaningless?</dt><dd>yes &mdash; syntax does not fix sense</dd></div>
-      <div class="item"><dt>What is parsing?</dt><dd>recovering a program's phrase structure from its text</dd></div>
-      <div class="item"><dt>Why do grammars define big phrases from smaller ones?</dt><dd>so meaning can be assigned piece by piece, by structure</dd></div>
+      <div class="item"><dt>What does a grammar decide about a string?</dt><dd>whether it counts as a program at all {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does semantics assign to a syntactically valid program?</dt><dd>its meaning &mdash; what running it does {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Can a program be grammatical yet meaningless?</dt><dd>yes &mdash; syntax does not fix sense {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is parsing?</dt><dd>recovering a program's phrase structure from its text {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why do grammars define big phrases from smaller ones?</dt><dd>so meaning can be assigned piece by piece, by structure {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -51,12 +51,12 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
       expression that cannot step further; a program's meaning is the
       sequence of steps its text forces &mdash; the same step-by-step
       rule-following that defines computation, now applied to notation.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is a value in operational semantics?</dt><dd>an expression that cannot be evaluated further</dd></div>
-      <div class="item"><dt>What does one small step do?</dt><dd>rewrites the expression by exactly one rule</dd></div>
-      <div class="item"><dt>What is an expression that is not a value but has no applicable rule?</dt><dd>stuck &mdash; the formal picture of a crash</dd></div>
-      <div class="item"><dt>How does <var>(2 + 3) &times; 4</var> evaluate in small steps?</dt><dd><var>(2+3)&times;4 &rarr; 5&times;4 &rarr; 20</var></dd></div>
+      <div class="item"><dt>What is a value in operational semantics?</dt><dd>an expression that cannot be evaluated further {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does one small step do?</dt><dd>rewrites the expression by exactly one rule {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is an expression that is not a value but has no applicable rule?</dt><dd>stuck &mdash; the formal picture of a crash {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does <var>(2 + 3) &times; 4</var> evaluate in small steps?</dt><dd><var>(2+3)&times;4 &rarr; 5&times;4 &rarr; 20</var> {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -68,13 +68,13 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
       and function application, with one evaluation rule &mdash;
       <em>beta reduction</em>, substituting the argument for the bound
       variable &mdash; yet it computes everything a Turing machine can.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What are the lambda calculus's three expression forms?</dt><dd>variable, abstraction &lambda;<var>x</var>.<var>e</var>, application</dd></div>
-      <div class="item"><dt>What does beta reduction do?</dt><dd>substitutes the argument for the bound variable in the body</dd></div>
-      <div class="item"><dt>What does (&lambda;<var>x</var>.<var>x</var>+1) 5 reduce to?</dt><dd>6</dd></div>
-      <div class="item"><dt>How much can the lambda calculus compute?</dt><dd>exactly what a Turing machine can</dd></div>
-      <div class="item"><dt>How does a two-argument function appear in lambda calculus?</dt><dd>as a function returning a function &mdash; &lambda;<var>x</var>.&lambda;<var>y</var>.<var>e</var></dd></div>
+      <div class="item"><dt>What are the lambda calculus's three expression forms?</dt><dd>variable, abstraction &lambda;<var>x</var>.<var>e</var>, application {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does beta reduction do?</dt><dd>substitutes the argument for the bound variable in the body {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does (&lambda;<var>x</var>.<var>x</var>+1) 5 reduce to?</dt><dd>6 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How much can the lambda calculus compute?</dt><dd>exactly what a Turing machine can {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does a two-argument function appear in lambda calculus?</dt><dd>as a function returning a function &mdash; &lambda;<var>x</var>.&lambda;<var>y</var>.<var>e</var> {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -85,13 +85,13 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
       refers to a given binding; under <em>lexical scope</em> that region
       is read off the program's structure, so a name's meaning is fixed
       where the function is written, not where it is called.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What fixes a name's meaning under lexical scope?</dt><dd>where the function is written</dd></div>
-      <div class="item"><dt>What is a free variable?</dt><dd>one not bound within the expression at hand</dd></div>
-      <div class="item"><dt>In &lambda;<var>x</var>.<var>x</var> + <var>y</var>, which variable is free?</dt><dd><var>y</var></dd></div>
-      <div class="item"><dt>What is a closure?</dt><dd>a function packaged with the bindings it was written among</dd></div>
-      <div class="item"><dt>Why does substitution rename bound variables when needed?</dt><dd>to keep a free variable from being captured by a binder</dd></div>
+      <div class="item"><dt>What fixes a name's meaning under lexical scope?</dt><dd>where the function is written {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a free variable?</dt><dd>one not bound within the expression at hand {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>In &lambda;<var>x</var>.<var>x</var> + <var>y</var>, which variable is free?</dt><dd><var>y</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a closure?</dt><dd>a function packaged with the bindings it was written among {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does substitution rename bound variables when needed?</dt><dd>to keep a free variable from being captured by a binder {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -102,13 +102,13 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
       produce, and a <em>type system</em> is a set of rules assigning types
       from structure alone &mdash; a prediction about every run of the
       program, made without running it even once.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does an expression's type predict?</dt><dd>the kind of value every run will produce</dd></div>
-      <div class="item"><dt>What input does type checking need that testing does not?</dt><dd>none extra &mdash; only the program's text</dd></div>
-      <div class="item"><dt>What does the function type <var>A &rarr; B</var> say?</dt><dd>given an <var>A</var>, it returns a <var>B</var></dd></div>
-      <div class="item"><dt>How does checking differ from testing in coverage?</dt><dd>checking covers all runs; a test covers one</dd></div>
-      <div class="item"><dt>What is type inference?</dt><dd>the checker deducing types never written down</dd></div>
+      <div class="item"><dt>What does an expression's type predict?</dt><dd>the kind of value every run will produce {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What input does type checking need that testing does not?</dt><dd>none extra &mdash; only the program's text {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the function type <var>A &rarr; B</var> say?</dt><dd>given an <var>A</var>, it returns a <var>B</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does checking differ from testing in coverage?</dt><dd>checking covers all runs; a test covers one {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is type inference?</dt><dd>the checker deducing types never written down {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -120,13 +120,13 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
       expression is a value or can step; <em>preservation</em>: a step
       keeps the type &mdash; which together rule out ever reaching a stuck
       expression.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does progress guarantee of a well-typed expression?</dt><dd>it is a value or can take a step</dd></div>
-      <div class="item"><dt>What does preservation guarantee across a step?</dt><dd>the type stays the same</dd></div>
-      <div class="item"><dt>What do the two lemmas jointly exclude?</dt><dd>a well-typed program ever getting stuck</dd></div>
-      <div class="item"><dt>Does soundness promise a program halts?</dt><dd>no &mdash; only that it never gets stuck</dd></div>
-      <div class="item"><dt>Does soundness promise the answer is the one you wanted?</dt><dd>no &mdash; types constrain kind, not correctness</dd></div>
+      <div class="item"><dt>What does progress guarantee of a well-typed expression?</dt><dd>it is a value or can take a step {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does preservation guarantee across a step?</dt><dd>the type stays the same {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What do the two lemmas jointly exclude?</dt><dd>a well-typed program ever getting stuck {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does soundness promise a program halts?</dt><dd>no &mdash; only that it never gets stuck {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does soundness promise the answer is the one you wanted?</dt><dd>no &mdash; types constrain kind, not correctness {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -137,12 +137,12 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
       dynamic checking tags values and faults at the moment of misuse
       &mdash; a trade of early certainty against flexibility, since every
       static checker must reject some programs that would in fact run fine.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>When does a static checker catch a type error?</dt><dd>before the program runs</dd></div>
-      <div class="item"><dt>When does a dynamic check catch it?</dt><dd>at the moment the value is misused, mid-run</dd></div>
-      <div class="item"><dt>Why must a static checker reject some fine programs?</dt><dd>exact behavioural questions are undecidable, so it approximates safely</dd></div>
-      <div class="item"><dt>What does a dynamic language carry at run time that a static one can shed?</dt><dd>a type tag on every value</dd></div>
+      <div class="item"><dt>When does a static checker catch a type error?</dt><dd>before the program runs {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>When does a dynamic check catch it?</dt><dd>at the moment the value is misused, mid-run {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why must a static checker reject some fine programs?</dt><dd>exact behavioural questions are undecidable, so it approximates safely {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a dynamic language carry at run time that a static one can shed?</dt><dd>a type tag on every value {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -154,12 +154,12 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
       inside an element &mdash; and that very ignorance constrains its
       behaviour, since a function of type "for all <var>A</var>,
       <var>A &rarr; A</var>" can only be the identity.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What makes reverse work on lists of anything?</dt><dd>it never inspects the elements</dd></div>
-      <div class="item"><dt>What is the only function of type "for all <var>A</var>, <var>A &rarr; A</var>"?</dt><dd>the identity</dd></div>
-      <div class="item"><dt>Why can a polymorphic type constrain behaviour so tightly?</dt><dd>the function must work identically for every type</dd></div>
-      <div class="item"><dt>What does polymorphism save over writing one version per type?</dt><dd>one definition, checked once, reused everywhere</dd></div>
+      <div class="item"><dt>What makes reverse work on lists of anything?</dt><dd>it never inspects the elements {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the only function of type "for all <var>A</var>, <var>A &rarr; A</var>"?</dt><dd>the identity {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why can a polymorphic type constrain behaviour so tightly?</dt><dd>the function must work identically for every type {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does polymorphism save over writing one version per type?</dt><dd>one definition, checked once, reused everywhere {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -171,13 +171,13 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
       <var>A</var> into evidence of <var>B</var>, which is exactly what a
       proof of an implication is &mdash; so type checking a program is
       checking a proof, and proof assistants are built on precisely this.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does a type correspond to under Curry-Howard?</dt><dd>a proposition</dd></div>
-      <div class="item"><dt>What does a program of that type correspond to?</dt><dd>a proof of the proposition</dd></div>
-      <div class="item"><dt>Which logical connective matches the function type?</dt><dd>implication</dd></div>
-      <div class="item"><dt>Which matches the pair type?</dt><dd>conjunction</dd></div>
-      <div class="item"><dt>What does an empty type &mdash; no values &mdash; correspond to?</dt><dd>an unprovable proposition</dd></div>
+      <div class="item"><dt>What does a type correspond to under Curry-Howard?</dt><dd>a proposition {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a program of that type correspond to?</dt><dd>a proof of the proposition {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which logical connective matches the function type?</dt><dd>implication {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which matches the pair type?</dt><dd>conjunction {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does an empty type &mdash; no values &mdash; correspond to?</dt><dd>an unprovable proposition {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -197,7 +197,8 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
         <li>Reduce the outer: (&lambda;<var>y</var>.<var>y</var>+1) 4 &rarr; 5.</li>
         <li>Value: 5. The first argument was applied twice &mdash; the term is the "do it twice" function.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -213,7 +214,8 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
         <li>Assembling the three binders: (<var>B &rarr; C</var>) &rarr; (<var>A &rarr; B</var>) &rarr; (<var>A &rarr; C</var>) &mdash; for all <var>A</var>, <var>B</var>, <var>C</var>.</li>
         <li>Under Curry-Howard this is the proof that implication chains: from <var>B</var>&rArr;<var>C</var> and <var>A</var>&rArr;<var>B</var>, conclude <var>A</var>&rArr;<var>C</var>.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -228,7 +230,8 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
         <li><var>f</var>(1) = 1 + 10 = 11, not 100.</li>
         <li>Under the historical alternative &mdash; resolving names at the call site &mdash; the answer would silently depend on every caller, which is why lexical scope won.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -243,7 +246,8 @@ description: "Notes on Programming Languages and Type Theory in Joe Torreggiani'
         <li>Check: second <var>p</var> : <var>B</var>, first <var>p</var> : <var>A</var>, so the result is <var>B</var> &times; <var>A</var>. Well-typed.</li>
         <li>The program type-checks, so the proposition is proved &mdash; the checker was the proof-checker.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 </ol>
 

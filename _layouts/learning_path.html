@@ -21,7 +21,7 @@ layout: base
     {% include knowledge_breadcrumb.html discipline=discipline subdiscipline=sub parent_topic=topic current=child.title %}
     <p class="topic-step">{{ child.category }} · {{ path_label | capitalize }} {{ index | plus: 1 }} of {{ topic.learning_paths.size }}</p>
     <h1 class="page-title">{{ child.title }}</h1>
-    <p class="page-subtitle">{{ child.summary }}</p>
+    <p class="page-subtitle">{{ child.summary }} {% include knowledge_citation.html refs=child.summary_refs %}</p>
   </div>
 </header>
 <div class="section section--ref">

@@ -19,7 +19,7 @@ description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Re
   and the matches are the output. Prolog is the language where this idea
   lives, and its whole behavior falls out of one rule format and one search
   strategy.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -33,14 +33,14 @@ description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Re
       assert an atomic sentence outright, and rules, which assert a head
       conditional on a body of goals &mdash; and running the program means
       posing a query for the system to prove from them.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does the fact <var>parent(tom, bob).</var> assert?</dt><dd>that <var>tom</var> is a parent of <var>bob</var>, unconditionally</dd></div>
-      <div class="item"><dt>In <var>head :- body</var>, how does the rule read?</dt><dd>head holds if every goal in the body holds</dd></div>
-      <div class="item"><dt>What does Prolog's <var>:-</var> correspond to logically?</dt><dd>a conditional, written backwards</dd></div>
-      <div class="item"><dt>What is a query?</dt><dd>a goal the system tries to prove from the program</dd></div>
-      <div class="item"><dt>What does a comma between body goals mean?</dt><dd>"and"</dd></div>
-      <div class="item"><dt>How does Prolog spell a variable versus a constant?</dt><dd>variables capitalized, constants lowercase</dd></div>
+      <div class="item"><dt>What does the fact <var>parent(tom, bob).</var> assert?</dt><dd>that <var>tom</var> is a parent of <var>bob</var>, unconditionally {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>In <var>head :- body</var>, how does the rule read?</dt><dd>head holds if every goal in the body holds {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does Prolog's <var>:-</var> correspond to logically?</dt><dd>a conditional, written backwards {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a query?</dt><dd>a goal the system tries to prove from the program {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a comma between body goals mean?</dt><dd>"and" {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does Prolog spell a variable versus a constant?</dt><dd>variables capitalized, constants lowercase {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -51,13 +51,13 @@ description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Re
       positive conclusion; giving up full predicate logic's freedom (no
       disjunctive heads, no unrestricted negation) is what makes proof search
       efficient enough to be a programming language.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What limit defines a Horn clause?</dt><dd>at most one positive (head) literal</dd></div>
-      <div class="item"><dt>Can a Prolog rule conclude "A or B"?</dt><dd>no &mdash; one head only</dd></div>
-      <div class="item"><dt>What is a rule with an empty body?</dt><dd>a fact</dd></div>
-      <div class="item"><dt>Why accept the restriction at all?</dt><dd>it makes proof search efficient and directed</dd></div>
-      <div class="item"><dt>What do all variables in a clause implicitly carry?</dt><dd>universal quantification</dd></div>
+      <div class="item"><dt>What limit defines a Horn clause?</dt><dd>at most one positive (head) literal {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Can a Prolog rule conclude "A or B"?</dt><dd>no &mdash; one head only {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a rule with an empty body?</dt><dd>a fact {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why accept the restriction at all?</dt><dd>it makes proof search efficient and directed {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What do all variables in a clause implicitly carry?</dt><dd>universal quantification {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -69,14 +69,14 @@ description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Re
       unifies with <var>parent(tom, bob)</var> by X = tom &mdash; and it is
       the single mechanism behind parameter passing, binding, and data
       construction.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does unification produce on success?</dt><dd>a substitution making both terms identical</dd></div>
-      <div class="item"><dt>Do <var>parent(X, bob)</var> and <var>parent(tom, Y)</var> unify?</dt><dd>yes: X = tom, Y = bob</dd></div>
-      <div class="item"><dt>Do <var>foo(a)</var> and <var>foo(b)</var> unify?</dt><dd>no &mdash; distinct constants never match</dd></div>
-      <div class="item"><dt>Can two unbound variables unify?</dt><dd>yes &mdash; they become aliases of one another</dd></div>
-      <div class="item"><dt>What is the most general unifier?</dt><dd>the substitution that binds no more than necessary</dd></div>
-      <div class="item"><dt>How does unification differ from one-way pattern matching?</dt><dd>variables may appear, and bind, on both sides</dd></div>
+      <div class="item"><dt>What does unification produce on success?</dt><dd>a substitution making both terms identical {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Do <var>parent(X, bob)</var> and <var>parent(tom, Y)</var> unify?</dt><dd>yes: X = tom, Y = bob {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Do <var>foo(a)</var> and <var>foo(b)</var> unify?</dt><dd>no &mdash; distinct constants never match {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Can two unbound variables unify?</dt><dd>yes &mdash; they become aliases of one another {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the most general unifier?</dt><dd>the substitution that binds no more than necessary {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does unification differ from one-way pattern matching?</dt><dd>variables may appear, and bind, on both sides {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -87,13 +87,13 @@ description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Re
       clause head when the two unify, replacing the goal with the clause's
       body; it generalizes modus ponens, and repeating it until no goals
       remain is the entire execution model.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does one resolution step do to the current goal?</dt><dd>replaces it with the body of a unifying clause</dd></div>
-      <div class="item"><dt>When has the query been proved?</dt><dd>when no goals remain</dd></div>
-      <div class="item"><dt>What propositional rule does resolving a goal against a fact resemble?</dt><dd>modus ponens</dd></div>
-      <div class="item"><dt>What carries the answer out of the proof?</dt><dd>the accumulated variable bindings</dd></div>
-      <div class="item"><dt>How does resolution prove a query, directly or by refutation?</dt><dd>by refutation &mdash; the negated query yields a contradiction</dd></div>
+      <div class="item"><dt>What does one resolution step do to the current goal?</dt><dd>replaces it with the body of a unifying clause {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>When has the query been proved?</dt><dd>when no goals remain {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What propositional rule does resolving a goal against a fact resemble?</dt><dd>modus ponens {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What carries the answer out of the proof?</dt><dd>the accumulated variable bindings {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does resolution prove a query, directly or by refutation?</dt><dd>by refutation &mdash; the negated query yields a contradiction {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -104,14 +104,14 @@ description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Re
       depth-first; on failure it backtracks &mdash; undoes the latest bindings
       and tries the next clause &mdash; so clause order changes efficiency and
       even termination, which is where the clean logic meets the machine.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>In what order does Prolog try matching clauses?</dt><dd>top to bottom, as written</dd></div>
-      <div class="item"><dt>In what order does it attack a rule's body goals?</dt><dd>left to right</dd></div>
-      <div class="item"><dt>What does backtracking undo?</dt><dd>the bindings made since the last choice point</dd></div>
-      <div class="item"><dt>Can reordering clauses turn a terminating program into a looping one?</dt><dd>yes &mdash; depth-first search can dive forever</dd></div>
-      <div class="item"><dt>How does the user ask for another solution?</dt><dd>force backtracking after a success</dd></div>
-      <div class="item"><dt>Where should a recursive rule's base case go?</dt><dd>before the recursive clause</dd></div>
+      <div class="item"><dt>In what order does Prolog try matching clauses?</dt><dd>top to bottom, as written {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>In what order does it attack a rule's body goals?</dt><dd>left to right {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does backtracking undo?</dt><dd>the bindings made since the last choice point {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Can reordering clauses turn a terminating program into a looping one?</dt><dd>yes &mdash; depth-first search can dive forever {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does the user ask for another solution?</dt><dd>force backtracking after a success {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Where should a recursive rule's base case go?</dt><dd>before the recursive clause {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -122,13 +122,13 @@ description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Re
       about the relation) and procedural (a recipe for the search) &mdash; and
       good logic programming keeps both true at once, because a relation
       unlike a function can be queried in any direction.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is the declarative reading of a clause?</dt><dd>a true statement about the relation</dd></div>
-      <div class="item"><dt>What is the procedural reading?</dt><dd>a recipe: to prove the head, prove the body in order</dd></div>
-      <div class="item"><dt>What can <var>append(X, Y, [1,2])</var> compute that a function could not?</dt><dd>every split of the list, run backwards</dd></div>
-      <div class="item"><dt>Why can one predicate answer several differently shaped questions?</dt><dd>any argument may be left as an unbound variable</dd></div>
-      <div class="item"><dt>When do the two readings come apart?</dt><dd>when clause order makes a true relation loop</dd></div>
+      <div class="item"><dt>What is the declarative reading of a clause?</dt><dd>a true statement about the relation {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the procedural reading?</dt><dd>a recipe: to prove the head, prove the body in order {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What can <var>append(X, Y, [1,2])</var> compute that a function could not?</dt><dd>every split of the list, run backwards {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why can one predicate answer several differently shaped questions?</dt><dd>any argument may be left as an unbound variable {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>When do the two readings come apart?</dt><dd>when clause order makes a true relation loop {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -139,13 +139,13 @@ description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Re
       assumption &mdash; that the program states everything true &mdash;
       failure to prove counts as falsity, which is useful and correct exactly
       as far as that assumption is.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does negation as failure actually test?</dt><dd>that the proof search for the goal fails</dd></div>
-      <div class="item"><dt>What does the closed-world assumption say?</dt><dd>anything not derivable from the program is false</dd></div>
-      <div class="item"><dt>When does negation as failure give wrong answers?</dt><dd>when the program is missing true facts</dd></div>
-      <div class="item"><dt>Is negation as failure the logician's &not;?</dt><dd>no &mdash; unprovable is weaker than false</dd></div>
-      <div class="item"><dt>Why should a negated goal be called with its variables already bound?</dt><dd>unbound variables make its meaning shift to "no instance provable"</dd></div>
+      <div class="item"><dt>What does negation as failure actually test?</dt><dd>that the proof search for the goal fails {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the closed-world assumption say?</dt><dd>anything not derivable from the program is false {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>When does negation as failure give wrong answers?</dt><dd>when the program is missing true facts {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is negation as failure the logician's &not;?</dt><dd>no &mdash; unprovable is weaker than false {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why should a negated goal be called with its variables already bound?</dt><dd>unbound variables make its meaning shift to "no instance provable" {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -171,7 +171,8 @@ description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Re
         <li>No goals remain: answer Who = ann.</li>
         <li>Forcing backtracking retries the last choice: Who = pat. No further matches, so two answers in all.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -189,7 +190,8 @@ description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Re
         <li>Argument 3: a against W &mdash; bind W = a.</li>
         <li>Unifier: {X = b, Y = Z, W = a}. It is most general: Y and Z stay unconstrained beyond aliasing.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -209,7 +211,8 @@ description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Re
         <li>Clause 1: T' = [], Y = [] &mdash; so X = [1,2], Y = []. Third answer.</li>
         <li>Clause 2 cannot match an empty third list, so search ends: exactly the three splits of [1,2].</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
 </ol>

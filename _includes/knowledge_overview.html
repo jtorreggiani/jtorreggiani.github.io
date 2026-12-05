@@ -2,10 +2,10 @@
 <section class="section section--ref" id="definition" aria-labelledby="definition-heading">
   <div class="container container--narrow">
     <h2 class="section-heading" id="definition-heading">The whole, before the parts</h2>
-    <p>{{ overview_node.definition }}</p>
-    <p>{{ overview_node.overview }}</p>
+    <p>{{ overview_node.definition }} {% include knowledge_citation.html refs=overview_node.definition_refs %}</p>
+    <p>{{ overview_node.overview }} {% include knowledge_citation.html refs=overview_node.overview_refs %}</p>
     <h3 class="core-heading">A concrete example</h3>
-    <p>{{ overview_node.example }}</p>
+    <p>{{ overview_node.example }} {% include knowledge_citation.html refs=overview_node.example_refs %}</p>
     <nav aria-labelledby="subject-map-heading">
       <h3 class="core-heading" id="subject-map-heading">Map of subjects</h3>
       <ul class="ref-list" role="list">
@@ -27,7 +27,7 @@
     <h2 class="section-heading" id="terminology-heading">Terminology</h2>
     <dl class="term-list">
       {% for term in overview_node.terms %}
-      <div class="term"><dt>{{ term.term }}</dt><dd>{{ term.def }}</dd></div>
+      <div class="term"><dt>{{ term.term }}</dt><dd>{{ term.def }} {% include knowledge_citation.html refs=term.refs %}</dd></div>
       {% endfor %}
     </dl>
   </div>
@@ -39,7 +39,7 @@
     <p>Use the overview and terminology to answer each question before reading its answer.</p>
     <dl class="item-list">
       {% for item in overview_node.core %}
-      <div class="item"><dt>{{ item.q }}</dt><dd>{{ item.a }}</dd></div>
+      <div class="item"><dt>{{ item.q }}</dt><dd>{{ item.a }} {% include knowledge_citation.html refs=item.refs %}</dd></div>
       {% endfor %}
     </dl>
   </div>

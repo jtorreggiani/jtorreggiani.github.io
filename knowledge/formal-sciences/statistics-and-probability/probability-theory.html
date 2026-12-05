@@ -16,7 +16,7 @@ description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: S
   that carries the subject is conditioning &mdash; recomputing those shares
   when something becomes known &mdash; and nearly every famous blunder in
   reasoning about chance is a conditioning done backwards or not at all.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -29,12 +29,12 @@ description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: S
       The sample space is the set of all possible outcomes of an experiment,
       and an event is any subset of it &mdash; the event "happens" when the
       actual outcome falls inside the subset.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is the sample space for two coin flips?</dt><dd>{HH, HT, TH, TT}</dd></div>
-      <div class="item"><dt>As a subset, what is the event "at least one head"?</dt><dd>{HH, HT, TH}</dd></div>
-      <div class="item"><dt>When has an event occurred?</dt><dd>when the outcome lies in its subset</dd></div>
-      <div class="item"><dt>Why must the sample space be written before computing anything?</dt><dd>probabilities are shares of its outcomes</dd></div>
+      <div class="item"><dt>What is the sample space for two coin flips?</dt><dd>{HH, HT, TH, TT} {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>As a subset, what is the event "at least one head"?</dt><dd>{HH, HT, TH} {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>When has an event occurred?</dt><dd>when the outcome lies in its subset {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why must the sample space be written before computing anything?</dt><dd>probabilities are shares of its outcomes {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -44,14 +44,14 @@ description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: S
       A probability assigns each event a number between 0 and 1; the whole
       sample space gets 1, and the probability of either of two events that
       cannot co-occur is the sum of their probabilities.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is the probability of the whole sample space?</dt><dd>1</dd></div>
-      <div class="item"><dt>When may you add two events' probabilities directly?</dt><dd>when they cannot both occur</dd></div>
-      <div class="item"><dt>What is P(not A)?</dt><dd>1 &minus; P(A)</dd></div>
-      <div class="item"><dt>What does P(A or B) subtract from P(A) + P(B)?</dt><dd>P(A and B)</dd></div>
-      <div class="item"><dt>Why subtract P(A and B) when calculating P(A or B)?</dt><dd>the overlap was counted twice</dd></div>
-      <div class="item"><dt>For equally likely outcomes, what is P(A)?</dt><dd>outcomes in A divided by all outcomes</dd></div>
+      <div class="item"><dt>What is the probability of the whole sample space?</dt><dd>1 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>When may you add two events' probabilities directly?</dt><dd>when they cannot both occur {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is P(not A)?</dt><dd>1 &minus; P(A) {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does P(A or B) subtract from P(A) + P(B)?</dt><dd>P(A and B) {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why subtract P(A and B) when calculating P(A or B)?</dt><dd>the overlap was counted twice {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>For equally likely outcomes, what is P(A)?</dt><dd>outcomes in A divided by all outcomes {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -61,12 +61,12 @@ description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: S
       When outcomes are equally likely, probability reduces to counting, and
       the counting tools are the multiplication principle, permutations for
       ordered picks, and combinations for unordered ones.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>How many outcomes do three choices with 4, 5, 2 options give?</dt><dd>40</dd></div>
-      <div class="item"><dt>When do you use a combination rather than a permutation?</dt><dd>when the order of the picks does not matter</dd></div>
-      <div class="item"><dt>How many 2-card hands come from 5 cards?</dt><dd>10</dd></div>
-      <div class="item"><dt>What trick computes "at least one" probabilities fastest?</dt><dd>1 minus the probability of none</dd></div>
+      <div class="item"><dt>How many outcomes do three choices with 4, 5, 2 options give?</dt><dd>40 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>When do you use a combination rather than a permutation?</dt><dd>when the order of the picks does not matter {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How many 2-card hands come from 5 cards?</dt><dd>10 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What trick computes "at least one" probabilities fastest?</dt><dd>1 minus the probability of none {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -76,13 +76,13 @@ description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: S
       P(A | B), the probability of A given B, is the share of B's probability
       that also lies in A &mdash; conditioning shrinks the sample space to B
       and renormalizes.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is the formula for P(A | B)?</dt><dd>P(A and B) / P(B)</dd></div>
-      <div class="item"><dt>What does conditioning on B do to the sample space?</dt><dd>shrinks it to B</dd></div>
-      <div class="item"><dt>Given two flips landed differently, what is P(first was heads)?</dt><dd>1/2</dd></div>
-      <div class="item"><dt>Are P(A | B) and P(B | A) generally equal?</dt><dd>no</dd></div>
-      <div class="item"><dt>What everyday error treats P(A | B) as P(B | A)?</dt><dd>confusing P(evidence | innocent) with P(innocent | evidence)</dd></div>
+      <div class="item"><dt>What is the formula for P(A | B)?</dt><dd>P(A and B) / P(B) {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does conditioning on B do to the sample space?</dt><dd>shrinks it to B {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Given two flips landed differently, what is P(first was heads)?</dt><dd>1/2 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Are P(A | B) and P(B | A) generally equal?</dt><dd>no {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What everyday error treats P(A | B) as P(B | A)?</dt><dd>confusing P(evidence | innocent) with P(innocent | evidence) {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -92,13 +92,13 @@ description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: S
       Events are independent when learning one does not change the probability
       of the other &mdash; P(A | B) = P(A) &mdash; and only then does
       P(A and B) factor into P(A)P(B).
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is the test for independence of A and B?</dt><dd>P(A and B) = P(A)P(B)</dd></div>
-      <div class="item"><dt>Are "mutually exclusive" and "independent" the same?</dt><dd>no &mdash; exclusive events are maximally dependent</dd></div>
-      <div class="item"><dt>Does a fair coin remember five heads in a row?</dt><dd>no &mdash; the next flip is still 1/2</dd></div>
-      <div class="item"><dt>What is the gambler's fallacy?</dt><dd>expecting independent trials to self-correct</dd></div>
-      <div class="item"><dt>Are two draws without replacement independent?</dt><dd>no &mdash; the first changes the pool</dd></div>
+      <div class="item"><dt>What is the test for independence of A and B?</dt><dd>P(A and B) = P(A)P(B) {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Are "mutually exclusive" and "independent" the same?</dt><dd>no &mdash; exclusive events are maximally dependent {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does a fair coin remember five heads in a row?</dt><dd>no &mdash; the next flip is still 1/2 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the gambler's fallacy?</dt><dd>expecting independent trials to self-correct {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Are two draws without replacement independent?</dt><dd>no &mdash; the first changes the pool {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -108,12 +108,12 @@ description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: S
       P(A and B) = P(A) &times; P(B | A) always, and longer chains multiply on,
       each factor conditioned on everything before it &mdash; this is how
       sequential experiments are priced.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is P(two aces) drawing twice from 52 cards without replacement?</dt><dd>4/52 &times; 3/51 = 1/221</dd></div>
-      <div class="item"><dt>What is each factor in a chain conditioned on?</dt><dd>all the events before it</dd></div>
-      <div class="item"><dt>When does the chain collapse to a plain product of marginals?</dt><dd>when the events are independent</dd></div>
-      <div class="item"><dt>What diagram organizes a chain computation?</dt><dd>a probability tree</dd></div>
+      <div class="item"><dt>What is P(two aces) drawing twice from 52 cards without replacement?</dt><dd>4/52 &times; 3/51 = 1/221 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is each factor in a chain conditioned on?</dt><dd>all the events before it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>When does the chain collapse to a plain product of marginals?</dt><dd>when the events are independent {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What diagram organizes a chain computation?</dt><dd>a probability tree {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -123,12 +123,12 @@ description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: S
       If scenarios B&#8321;, B&#8322;, &hellip; split the sample space without
       overlap, then P(A) is the weighted average of P(A | B&#7522;) with
       weights P(B&#7522;) &mdash; compute the hard event scenario by scenario.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What must the scenarios B&#7522; do to the sample space?</dt><dd>cover it all with no overlap</dd></div>
-      <div class="item"><dt>What is P(A) in terms of two scenarios B and not-B?</dt><dd>P(A|B)P(B) + P(A|not B)P(not B)</dd></div>
-      <div class="item"><dt>What kind of average is the law of total probability?</dt><dd>a weighted average over scenarios</dd></div>
-      <div class="item"><dt>Two factories make 60% and 40% of parts with defect rates 1% and 5%; overall defect rate?</dt><dd>0.6 &times; 0.01 + 0.4 &times; 0.05 = 2.6%</dd></div>
+      <div class="item"><dt>What must the scenarios B&#7522; do to the sample space?</dt><dd>cover it all with no overlap {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is P(A) in terms of two scenarios B and not-B?</dt><dd>P(A|B)P(B) + P(A|not B)P(not B) {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What kind of average is the law of total probability?</dt><dd>a weighted average over scenarios {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Two factories make 60% and 40% of parts with defect rates 1% and 5%; overall defect rate?</dt><dd>0.6 &times; 0.01 + 0.4 &times; 0.05 = 2.6% {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -138,13 +138,13 @@ description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: S
       Bayes' rule reverses a conditional: P(B | A) = P(A | B)P(B) / P(A). It
       is how evidence updates belief, and the prior P(B) &mdash; the base rate
       &mdash; is the term intuition habitually drops.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Which conditional does Bayes' rule convert P(A | B) into?</dt><dd>P(B | A)</dd></div>
-      <div class="item"><dt>What is the base rate in a diagnostic problem?</dt><dd>the prevalence of the condition before testing</dd></div>
-      <div class="item"><dt>What is base rate neglect?</dt><dd>judging from the test alone, ignoring prevalence</dd></div>
-      <div class="item"><dt>What usually computes the denominator P(A)?</dt><dd>the law of total probability</dd></div>
-      <div class="item"><dt>Why can a reliable test still yield mostly false alarms?</dt><dd>when the condition is rare, false positives dominate</dd></div>
+      <div class="item"><dt>Which conditional does Bayes' rule convert P(A | B) into?</dt><dd>P(B | A) {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the base rate in a diagnostic problem?</dt><dd>the prevalence of the condition before testing {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is base rate neglect?</dt><dd>judging from the test alone, ignoring prevalence {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What usually computes the denominator P(A)?</dt><dd>the law of total probability {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why can a reliable test still yield mostly false alarms?</dt><dd>when the condition is rare, false positives dominate {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -164,7 +164,8 @@ description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: S
         <li>Of those, only (3,4) sums to 7, so P = 1/6.</li>
         <li>The two answers agree &mdash; the sum's chance of being 7 is independent of the first die.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -178,7 +179,8 @@ description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: S
         <li>(5/6)&#8308; = 625/1296 &asymp; 0.482.</li>
         <li>P(at least one six) = 1 &minus; 0.482 &asymp; 0.518.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -193,7 +195,8 @@ description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: S
         <li>P(disease | positive) = 99 / (99 + 4,995) &asymp; 0.019.</li>
         <li>Under 2% &mdash; the rarity of the disease outweighs the quality of the test.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -207,7 +210,8 @@ description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: S
         <li>Total: 3/5 &times; 2/4 + 2/5 &times; 3/4 = 6/20 + 6/20 = 12/20 = 3/5.</li>
         <li>Same as the first draw &mdash; symmetry: with nothing observed, every position is alike.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -221,7 +225,8 @@ description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: S
         <li>= 0.3 + 0.5 &minus; 0.15 = 0.65.</li>
         <li>Check by complement: P(neither) = 0.7 &times; 0.5 = 0.35, and 1 &minus; 0.35 = 0.65. &#10003;</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 </ol>
 

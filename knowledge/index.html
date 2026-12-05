@@ -12,10 +12,10 @@ description: "Joe Torreggiani's knowledge base: notes organized by discipline ac
     <p>This knowledge base connects abstract reasoning, the natural world, human
       societies and expression, practical applications, and professional work.
       The disciplines below provide different ways to investigate questions;
-      shared foundations and prerequisites connect their subjects.</p>
+      shared foundations and prerequisites connect their subjects. {% include knowledge_citation.html %}</p>
     <p>For example, understanding a water system can draw on mathematics to model
       flow, natural science to explain it, engineering to design equipment, and
-      public policy to examine access and management.</p>
+      public policy to examine access and management. {% include knowledge_citation.html %}</p>
     <p class="section-lead">
       Within a learning path the topics are ordered so
       each one assumes the ones before it &mdash; it reads as a path, not a
@@ -32,7 +32,7 @@ description: "Joe Torreggiani's knowledge base: notes organized by discipline ac
           <h3 class="discipline-card-title">
             <a href="{{ site.baseurl }}/knowledge/{{ discipline.slug }}/">{{ discipline.title }}</a>
           </h3>
-          <p class="discipline-card-summary">{{ discipline.summary }}</p>
+          <p class="discipline-card-summary">{{ discipline.summary }} {% include knowledge_citation.html %}</p>
           <ul class="discipline-card-topics" role="list">
             {% for sub in discipline.subdisciplines %}
             <li>
@@ -42,7 +42,7 @@ description: "Joe Torreggiani's knowledge base: notes organized by discipline ac
               {% else %}
               <span class="topic-count">{{ sub.topics | size }} topics</span>
               {% endif %}
-            </li>
+             {% include knowledge_citation.html %}</li>
             {% endfor %}
           </ul>
         </article>
@@ -57,14 +57,14 @@ description: "Joe Torreggiani's knowledge base: notes organized by discipline ac
   <div class="container container--narrow">
     <h2 id="terminology-heading">Terminology</h2>
     <dl class="term-list">
-      <div class="term"><dt>Discipline</dt><dd>a broad field of study</dd></div>
-      <div class="term"><dt>Learning path</dt><dd>an ordered sequence of related topics</dd></div>
-      <div class="term"><dt>Prerequisite</dt><dd>knowledge needed before studying a topic</dd></div>
+      <div class="term"><dt>Discipline</dt><dd>a broad field of study {% include knowledge_citation.html %}</dd></div>
+      <div class="term"><dt>Learning path</dt><dd>an ordered sequence of related topics {% include knowledge_citation.html %}</dd></div>
+      <div class="term"><dt>Prerequisite</dt><dd>knowledge needed before studying a topic {% include knowledge_citation.html %}</dd></div>
     </dl>
     <h2 id="core-heading">Core questions</h2>
     <dl class="item-list">
-      <div class="item"><dt>Why follow the topic order within a learning path?</dt><dd>later topics build on earlier ones</dd></div>
-      <div class="item"><dt>Where should a prerequisite from another field be studied?</dt><dd>at its linked canonical topic</dd></div>
+      <div class="item"><dt>Why follow the topic order within a learning path?</dt><dd>later topics build on earlier ones {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Where should a prerequisite from another field be studied?</dt><dd>at its linked canonical topic {% include knowledge_citation.html %}</dd></div>
     </dl>
   </div>
 </section>
@@ -81,26 +81,26 @@ description: "Joe Torreggiani's knowledge base: notes organized by discipline ac
     </p>
     <ol>
       <li><strong>Understand first.</strong> Explain the example in your own words.
-        If it does not make sense, revisit the explanation or prerequisite.</li>
+        If it does not make sense, revisit the explanation or prerequisite. {% include knowledge_citation.html %}</li>
       <li><strong>Start with the basics.</strong> Learn unfamiliar terms before
-        attempting questions that depend on them.</li>
+        attempting questions that depend on them. {% include knowledge_citation.html %}</li>
       <li><strong>Recall one thing at a time.</strong> Answer a focused question
         before looking at the answer. Split an item if it asks for several
-        independent facts; keep necessary context and qualifications.</li>
+        independent facts; keep necessary context and qualifications. {% include knowledge_citation.html %}</li>
       <li><strong>Make it concrete.</strong> Try the worked example, sketch a
-        relationship when useful, or connect the idea to an experience of your own.</li>
+        relationship when useful, or connect the idea to an experience of your own. {% include knowledge_citation.html %}</li>
       <li><strong>Separate similar ideas.</strong> Notice distinctions such as
-        incidence versus prevalence, or authentication versus authorization.</li>
+        incidence versus prevalence, or authentication versus authorization. {% include knowledge_citation.html %}</li>
       <li><strong>Review over time.</strong> Revisit difficult questions in later
         sessions. These pages do not schedule repetitions; use your own review
-        routine or spaced-repetition tool.</li>
+        routine or spaced-repetition tool. {% include knowledge_citation.html %}</li>
       <li><strong>Check and revise.</strong> Follow the sources for context, check
         the scope and date of changeable claims, and rewrite confusing questions.
-        Prioritize the knowledge you need.</li>
+        Prioritize the knowledge you need. {% include knowledge_citation.html %}</li>
     </ol>
     <p>Introductory topics provide a few essential concepts and an example.
       Longer topics add derivations and practice. Neither format is an exhaustive
-      treatment, and a short answer should always be read with its question.</p>
+      treatment, and a short answer should always be read with its question. {% include knowledge_citation.html %}</p>
   </div>
 </section>
 
@@ -126,8 +126,8 @@ description: "Joe Torreggiani's knowledge base: notes organized by discipline ac
         <h3 class="foundation-title">
           <a href="{{ site.baseurl }}/knowledge/{{ foundation.ref }}/">{{ ft.title }}</a>
         </h3>
-        <p class="foundation-home">Filed under {{ knowledge_trail }}</p>
-        <p class="foundation-note">{{ foundation.note }}</p>
+        <p class="foundation-home">Filed under {{ knowledge_trail }} {% include knowledge_citation.html %}</p>
+        <p class="foundation-note">{{ foundation.note }} {% include knowledge_citation.html %}</p>
 
         {%- comment -%}
           Reverse lookup, deduplicated to subdiscipline level: every topic in
@@ -141,7 +141,7 @@ description: "Joe Torreggiani's knowledge base: notes organized by discipline ac
         <p class="foundation-reliant">
           <span class="requires-label">Relied on by</span>
           {{ reliant | join: ", " }}
-        </p>
+         {% include knowledge_citation.html %}</p>
         {% endif %}
       </li>
       {% endfor %}

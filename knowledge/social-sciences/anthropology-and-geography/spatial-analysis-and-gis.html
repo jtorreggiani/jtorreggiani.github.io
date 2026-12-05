@@ -19,7 +19,7 @@ description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge b
   location, where the first lesson is that location itself breaks the usual
   statistical assumptions. Master the choices and you can read any map the
   way you would read a syllogism &mdash; checking the premises.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -32,12 +32,12 @@ description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge b
       No map can show everything, so every map omits, simplifies, and
       emphasizes &mdash; which means a map is read properly only by asking
       who made it, for what purpose, and what its choices hide.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Why must every map omit?</dt><dd>showing everything would reproduce the territory, not map it</dd></div>
-      <div class="item"><dt>What two questions open any map reading?</dt><dd>who made it, and for what purpose</dd></div>
-      <div class="item"><dt>Is a distorted map necessarily a dishonest map?</dt><dd>no &mdash; all maps distort; honesty is matching choices to purpose</dd></div>
-      <div class="item"><dt>What does a subway map sacrifice for usability?</dt><dd>true distance and direction</dd></div>
+      <div class="item"><dt>Why must every map omit?</dt><dd>showing everything would reproduce the territory, not map it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What two questions open any map reading?</dt><dd>who made it, and for what purpose {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is a distorted map necessarily a dishonest map?</dt><dd>no &mdash; all maps distort; honesty is matching choices to purpose {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a subway map sacrifice for usability?</dt><dd>true distance and direction {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -48,14 +48,14 @@ description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge b
       preserve: conformal projections keep local shapes and angles,
       equal-area projections keep relative areas, and no flat map does both
       &mdash; Mercator is conformal, which is why Greenland balloons on it.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does a conformal projection preserve?</dt><dd>local shapes and angles</dd></div>
-      <div class="item"><dt>What does an equal-area projection preserve?</dt><dd>relative areas</dd></div>
-      <div class="item"><dt>Can one flat map be both conformal and equal-area?</dt><dd>no</dd></div>
-      <div class="item"><dt>Why does Greenland look continent-sized on Mercator?</dt><dd>Mercator inflates areas toward the poles to keep angles</dd></div>
-      <div class="item"><dt>What navigational virtue made Mercator standard?</dt><dd>constant compass bearings plot as straight lines</dd></div>
-      <div class="item"><dt>Which family suits a map comparing land areas of countries?</dt><dd>equal-area</dd></div>
+      <div class="item"><dt>What does a conformal projection preserve?</dt><dd>local shapes and angles {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does an equal-area projection preserve?</dt><dd>relative areas {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Can one flat map be both conformal and equal-area?</dt><dd>no {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does Greenland look continent-sized on Mercator?</dt><dd>Mercator inflates areas toward the poles to keep angles {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What navigational virtue made Mercator standard?</dt><dd>constant compass bearings plot as straight lines {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which family suits a map comparing land areas of countries?</dt><dd>equal-area {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -66,12 +66,12 @@ description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge b
       reference model of the Earth's shape and its anchoring &mdash; is fixed;
       the same coordinates under different datums can land meters or hundreds
       of meters apart, which is why layers that disagree on datum misalign.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is a datum?</dt><dd>a reference model of Earth's shape that anchors coordinates</dd></div>
-      <div class="item"><dt>Why can identical coordinates mark two different spots?</dt><dd>they assume different datums</dd></div>
-      <div class="item"><dt>What is the first suspect when two map layers misalign?</dt><dd>a datum or projection mismatch</dd></div>
-      <div class="item"><dt>Which datum does GPS report by default?</dt><dd>WGS84</dd></div>
+      <div class="item"><dt>What is a datum?</dt><dd>a reference model of Earth's shape that anchors coordinates {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why can identical coordinates mark two different spots?</dt><dd>they assume different datums {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the first suspect when two map layers misalign?</dt><dd>a datum or projection mismatch {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which datum does GPS report by default?</dt><dd>WGS84 {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -83,13 +83,13 @@ description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge b
       of cells each holding a value &mdash; vector suits discrete things like
       roads and parcels, raster suits continuous fields like elevation and
       rainfall.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What are the three vector geometries?</dt><dd>points, lines, and polygons</dd></div>
-      <div class="item"><dt>What is raster data?</dt><dd>a grid of cells, each holding a value</dd></div>
-      <div class="item"><dt>What is an attribute table?</dt><dd>the data attached to each vector feature</dd></div>
-      <div class="item"><dt>Which model suits elevation, and why?</dt><dd>raster &mdash; elevation varies continuously</dd></div>
-      <div class="item"><dt>Which model suits land parcels, and why?</dt><dd>vector &mdash; parcels are discrete bounded objects</dd></div>
+      <div class="item"><dt>What are the three vector geometries?</dt><dd>points, lines, and polygons {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is raster data?</dt><dd>a grid of cells, each holding a value {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is an attribute table?</dt><dd>the data attached to each vector feature {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which model suits elevation, and why?</dt><dd>raster &mdash; elevation varies continuously {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which model suits land parcels, and why?</dt><dd>vector &mdash; parcels are discrete bounded objects {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -100,12 +100,12 @@ description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge b
       find where conditions coincide &mdash; and buffering, drawing a zone of
       given distance around a feature; chained together they answer "where"
       questions the way algebra answers "what" questions.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does overlay find?</dt><dd>where conditions from different layers coincide</dd></div>
-      <div class="item"><dt>What is a buffer?</dt><dd>a zone of given distance around a feature</dd></div>
-      <div class="item"><dt>"Homes within 500 m of the floodplain" calls for which two operations?</dt><dd>buffer the floodplain, then overlay with homes</dd></div>
-      <div class="item"><dt>What must all layers share before an honest overlay?</dt><dd>the same projection and datum</dd></div>
+      <div class="item"><dt>What does overlay find?</dt><dd>where conditions from different layers coincide {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a buffer?</dt><dd>a zone of given distance around a feature {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>"Homes within 500 m of the floodplain" calls for which two operations?</dt><dd>buffer the floodplain, then overlay with homes {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What must all layers share before an honest overlay?</dt><dd>the same projection and datum {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -117,14 +117,14 @@ description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge b
       autocorrelation the norm; because nearby observations resemble each
       other, they are not independent, and statistics that assume independent
       observations overstate their confidence on spatial data.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does Tobler's first law say?</dt><dd>near things are more related than distant things</dd></div>
-      <div class="item"><dt>Why does spatial autocorrelation undermine standard inference?</dt><dd>nearby observations are not independent</dd></div>
-      <div class="item"><dt>What do 100 autocorrelated points carry versus 100 independent ones?</dt><dd>less evidence &mdash; fewer effectively independent observations</dd></div>
-      <div class="item"><dt>What does positive spatial autocorrelation look like on a map?</dt><dd>clusters &mdash; likes near likes</dd></div>
-      <div class="item"><dt>What would negative spatial autocorrelation look like?</dt><dd>a checkerboard &mdash; unlikes adjacent</dd></div>
-      <div class="item"><dt>What does Moran's I summarize?</dt><dd>the degree of spatial autocorrelation in a variable</dd></div>
+      <div class="item"><dt>What does Tobler's first law say?</dt><dd>near things are more related than distant things {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does spatial autocorrelation undermine standard inference?</dt><dd>nearby observations are not independent {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What do 100 autocorrelated points carry versus 100 independent ones?</dt><dd>less evidence &mdash; fewer effectively independent observations {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does positive spatial autocorrelation look like on a map?</dt><dd>clusters &mdash; likes near likes {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What would negative spatial autocorrelation look like?</dt><dd>a checkerboard &mdash; unlikes adjacent {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does Moran's I summarize?</dt><dd>the degree of spatial autocorrelation in a variable {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -136,12 +136,12 @@ description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge b
       that results change when the zones do: both their scale and where their
       boundaries fall can strengthen, weaken, or reverse a finding, which is
       also the engine of gerrymandering.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is the MAUP?</dt><dd>results changing when zone size or boundaries change</dd></div>
-      <div class="item"><dt>What are the MAUP's two faces?</dt><dd>the scale of zones, and the placement of their boundaries</dd></div>
-      <div class="item"><dt>Which practice weaponizes boundary placement?</dt><dd>gerrymandering</dd></div>
-      <div class="item"><dt>What is the basic defense against a MAUP artifact?</dt><dd>re-run the analysis under different zonings</dd></div>
+      <div class="item"><dt>What is the MAUP?</dt><dd>results changing when zone size or boundaries change {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What are the MAUP's two faces?</dt><dd>the scale of zones, and the placement of their boundaries {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which practice weaponizes boundary placement?</dt><dd>gerrymandering {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the basic defense against a MAUP artifact?</dt><dd>re-run the analysis under different zonings {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -152,13 +152,13 @@ description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge b
       ways: mapping raw counts instead of rates &mdash; which mostly maps
       population &mdash; and choosing class breaks that manufacture or erase
       contrasts; the discipline is normalize first, then justify the breaks.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is a choropleth map?</dt><dd>a map shading zones by a value</dd></div>
-      <div class="item"><dt>Why not map raw counts by zone?</dt><dd>counts mostly re-map population size</dd></div>
-      <div class="item"><dt>What does normalizing mean here?</dt><dd>dividing by population, area, or another base to get a rate</dd></div>
-      <div class="item"><dt>How can class breaks alone change a map's message?</dt><dd>different groupings create or erase visible contrasts</dd></div>
-      <div class="item"><dt>Why do large empty zones visually lie on choropleths?</dt><dd>area dominates the eye, but area is not people</dd></div>
+      <div class="item"><dt>What is a choropleth map?</dt><dd>a map shading zones by a value {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why not map raw counts by zone?</dt><dd>counts mostly re-map population size {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does normalizing mean here?</dt><dd>dividing by population, area, or another base to get a rate {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How can class breaks alone change a map's message?</dt><dd>different groupings create or erase visible contrasts {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why do large empty zones visually lie on choropleths?</dt><dd>area dominates the eye, but area is not people {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -169,13 +169,13 @@ description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge b
       statistics of their zones: a district-level correlation can vanish or
       reverse at the person level, so zone maps support conclusions about
       zones &mdash; crossing down a level requires individual data.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is the ecological fallacy?</dt><dd>inferring individual facts from zone-level statistics</dd></div>
-      <div class="item"><dt>Rich districts vote for party X &mdash; do rich voters?</dt><dd>not necessarily; the individual pattern can even reverse</dd></div>
-      <div class="item"><dt>What level of conclusion does a zone-level map license?</dt><dd>conclusions about zones</dd></div>
-      <div class="item"><dt>What is required to conclude about individuals?</dt><dd>individual-level data</dd></div>
-      <div class="item"><dt>How do the MAUP and the ecological fallacy compound?</dt><dd>the zone-level pattern itself depends on the zoning chosen</dd></div>
+      <div class="item"><dt>What is the ecological fallacy?</dt><dd>inferring individual facts from zone-level statistics {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Rich districts vote for party X &mdash; do rich voters?</dt><dd>not necessarily; the individual pattern can even reverse {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What level of conclusion does a zone-level map license?</dt><dd>conclusions about zones {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is required to conclude about individuals?</dt><dd>individual-level data {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How do the MAUP and the ecological fallacy compound?</dt><dd>the zone-level pattern itself depends on the zoning chosen {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -198,7 +198,8 @@ description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge b
         <li>(c) Surveying and local shape fidelity need true angles over small zones: conformal, applied in narrow bands to keep distortion small.</li>
         <li>Rule recovered: name the property the purpose depends on, preserve that, and accept distortion elsewhere.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -217,7 +218,8 @@ description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge b
         <li>Fix: shade by rate per 100,000, stating the base and the class breaks.</li>
         <li>Moral: the raw-count map was a population map wearing a flu costume.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -236,7 +238,8 @@ description: "Notes on Spatial Analysis and GIS in Joe Torreggiani's knowledge b
         <li>The flight path only looks longer because Mercator stretches the high latitudes it passes through.</li>
         <li>Moral: the "paradox" is a property of the projection, not of the flight &mdash; ask what the map preserves before trusting what it shows.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 </ol>
 

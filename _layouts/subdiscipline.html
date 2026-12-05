@@ -17,7 +17,7 @@ layout: base
     {% include knowledge_breadcrumb.html discipline=discipline current=sub.title %}
     <p class="topic-step">{{ sub.topics | size }} topics, in order</p>
     <h1 class="page-title">{{ sub.title }}</h1>
-    <p class="page-subtitle">{{ sub.summary }}</p>
+    <p class="page-subtitle">{{ sub.summary }} {% include knowledge_citation.html refs=sub.summary_refs %}</p>
   </div>
 </header>
 
@@ -39,7 +39,7 @@ layout: base
         <h3 class="learning-path-title">
           <a href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ sub.slug }}/{{ topic.slug }}/">{{ topic.title }}</a>
         </h3>
-        <p class="learning-path-summary">{{ topic.summary }}</p>
+        <p class="learning-path-summary">{{ topic.summary }} {% include knowledge_citation.html refs=topic.summary_refs %}</p>
         {% if topic.requires %}
         <p class="learning-path-requires">
           <span class="requires-label">Also needs</span>

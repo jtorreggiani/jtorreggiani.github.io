@@ -19,7 +19,7 @@ description: "Notes on Statistical Inference in Joe Torreggiani's knowledge base
   out as readings of that one distribution. Most famous misuses of statistics
   are misreadings of these two tools, so the misreadings are part of the
   subject.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -33,13 +33,13 @@ description: "Notes on Statistical Inference in Joe Torreggiani's knowledge base
       part you actually measured; a parameter is a number describing the
       population, and a statistic is a number computed from the sample to
       estimate it.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Is the true average height of all adults a parameter or a statistic?</dt><dd>a parameter</dd></div>
-      <div class="item"><dt>Is your sample's mean a parameter or a statistic?</dt><dd>a statistic</dd></div>
-      <div class="item"><dt>Which of the two is random across repeated sampling?</dt><dd>the statistic</dd></div>
-      <div class="item"><dt>What makes a sample representative?</dt><dd>being drawn at random from the population</dd></div>
-      <div class="item"><dt>Why does a huge biased sample stay biased?</dt><dd>size repeats the bias; it does not dilute it</dd></div>
+      <div class="item"><dt>Is the true average height of all adults a parameter or a statistic?</dt><dd>a parameter {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is your sample's mean a parameter or a statistic?</dt><dd>a statistic {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which of the two is random across repeated sampling?</dt><dd>the statistic {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What makes a sample representative?</dt><dd>being drawn at random from the population {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does a huge biased sample stay biased?</dt><dd>size repeats the bias; it does not dilute it {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -51,13 +51,13 @@ description: "Notes on Statistical Inference in Joe Torreggiani's knowledge base
       standard error, and for a mean of <var>n</var> independent draws it is
       &sigma;/&radic;n &mdash; with the central limit theorem making the shape
       approximately normal.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What varies in the sampling distribution's imagined repetitions?</dt><dd>the sample, hence the statistic</dd></div>
-      <div class="item"><dt>What is a standard error?</dt><dd>the standard deviation of a statistic</dd></div>
-      <div class="item"><dt>What is the standard error of a mean of n independent draws?</dt><dd>&sigma;/&radic;n</dd></div>
-      <div class="item"><dt>What does quadrupling n do to the standard error of the mean?</dt><dd>halves it</dd></div>
-      <div class="item"><dt>Why is the sample mean's distribution roughly normal even for skewed data?</dt><dd>the central limit theorem</dd></div>
+      <div class="item"><dt>What varies in the sampling distribution's imagined repetitions?</dt><dd>the sample, hence the statistic {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a standard error?</dt><dd>the standard deviation of a statistic {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the standard error of a mean of n independent draws?</dt><dd>&sigma;/&radic;n {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does quadrupling n do to the standard error of the mean?</dt><dd>halves it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is the sample mean's distribution roughly normal even for skewed data?</dt><dd>the central limit theorem {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -69,13 +69,13 @@ description: "Notes on Statistical Inference in Joe Torreggiani's knowledge base
       the procedure covers the true parameter in 95% of repeated samples. The
       95% describes the procedure, not any one interval &mdash; a computed
       interval either contains the parameter or does not.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is the rough recipe for a 95% interval for a mean?</dt><dd>sample mean &plusmn; 2 standard errors</dd></div>
-      <div class="item"><dt>What does the 95% apply to?</dt><dd>the procedure over repeated samples</dd></div>
-      <div class="item"><dt>Is "95% chance the parameter is in this interval" a correct reading?</dt><dd>no &mdash; the parameter is fixed, not random</dd></div>
-      <div class="item"><dt>What does a wide interval tell you?</dt><dd>the data settle little</dd></div>
-      <div class="item"><dt>With other conditions fixed, how does more data usually affect interval width?</dt><dd>it narrows the interval</dd></div>
+      <div class="item"><dt>What is the rough recipe for a 95% interval for a mean?</dt><dd>sample mean &plusmn; 2 standard errors {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the 95% apply to?</dt><dd>the procedure over repeated samples {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is "95% chance the parameter is in this interval" a correct reading?</dt><dd>no &mdash; the parameter is fixed, not random {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a wide interval tell you?</dt><dd>the data settle little {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>With other conditions fixed, how does more data usually affect interval width?</dt><dd>it narrows the interval {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -86,13 +86,13 @@ description: "Notes on Statistical Inference in Joe Torreggiani's knowledge base
       the null hypothesis: compute how many standard errors the observed
       statistic sits from the null's prediction, and reject the null if the
       discrepancy is beyond what chance plausibly gives.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Which hypothesis does a test assume while computing?</dt><dd>the null</dd></div>
-      <div class="item"><dt>What is the test statistic, in standard-error terms?</dt><dd>observed minus null value, over the standard error</dd></div>
-      <div class="item"><dt>What does failing to reject the null establish?</dt><dd>nothing &mdash; absence of evidence, not evidence of absence</dd></div>
-      <div class="item"><dt>What is the significance level &alpha;?</dt><dd>the surprise threshold chosen before testing</dd></div>
-      <div class="item"><dt>What is the conventional, and arbitrary, value of &alpha;?</dt><dd>0.05</dd></div>
+      <div class="item"><dt>Which hypothesis does a test assume while computing?</dt><dd>the null {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the test statistic, in standard-error terms?</dt><dd>observed minus null value, over the standard error {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does failing to reject the null establish?</dt><dd>nothing &mdash; absence of evidence, not evidence of absence {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the significance level &alpha;?</dt><dd>the surprise threshold chosen before testing {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the conventional, and arbitrary, value of &alpha;?</dt><dd>0.05 {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -102,13 +102,13 @@ description: "Notes on Statistical Inference in Joe Torreggiani's knowledge base
       The p-value is the probability, computed under the null, of data at
       least this extreme; it is not the probability the null is true, and a
       small p-value indicates a discrepancy with that model, not a large or important effect.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Under which hypothesis is the p-value computed?</dt><dd>the null</dd></div>
-      <div class="item"><dt>Is p = 0.03 the probability the null is true?</dt><dd>no &mdash; it conditions the wrong way</dd></div>
-      <div class="item"><dt>Does p = 0.001 mean a big effect?</dt><dd>no &mdash; a tiny effect with huge n can give it</dd></div>
-      <div class="item"><dt>Is p = 0.06 versus p = 0.04 a meaningful difference?</dt><dd>not by that threshold alone; the estimates and uncertainty matter</dd></div>
-      <div class="item"><dt>Does a p-value plus a prior determine P(null | data)?</dt><dd>no; a Bayesian analysis needs likelihood models for the hypotheses</dd></div>
+      <div class="item"><dt>Under which hypothesis is the p-value computed?</dt><dd>the null {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is p = 0.03 the probability the null is true?</dt><dd>no &mdash; it conditions the wrong way {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does p = 0.001 mean a big effect?</dt><dd>no &mdash; a tiny effect with huge n can give it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is p = 0.06 versus p = 0.04 a meaningful difference?</dt><dd>not by that threshold alone; the estimates and uncertainty matter {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does a p-value plus a prior determine P(null | data)?</dt><dd>no; a Bayesian analysis needs likelihood models for the hypotheses {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -119,14 +119,14 @@ description: "Notes on Statistical Inference in Joe Torreggiani's knowledge base
       misses a real effect (rate &beta;); power = 1 &minus; &beta; is the
       chance of detecting an effect that is really there, and it is bought
       with sample size, effect size, or a looser &alpha;.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is a Type I error?</dt><dd>rejecting a null that is true</dd></div>
-      <div class="item"><dt>What is a Type II error?</dt><dd>failing to reject a null that is false</dd></div>
-      <div class="item"><dt>What is power?</dt><dd>the probability of detecting a real effect</dd></div>
-      <div class="item"><dt>What does an underpowered study's null result mean?</dt><dd>little &mdash; it likely could not have detected the effect</dd></div>
-      <div class="item"><dt>What happens to power as sample size grows?</dt><dd>it rises</dd></div>
-      <div class="item"><dt>What does tightening &alpha; from 0.05 to 0.01 do to power?</dt><dd>lowers it</dd></div>
+      <div class="item"><dt>What is a Type I error?</dt><dd>rejecting a null that is true {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a Type II error?</dt><dd>failing to reject a null that is false {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is power?</dt><dd>the probability of detecting a real effect {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does an underpowered study's null result mean?</dt><dd>little &mdash; it likely could not have detected the effect {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What happens to power as sample size grows?</dt><dd>it rises {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does tightening &alpha; from 0.05 to 0.01 do to power?</dt><dd>lowers it {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -137,12 +137,12 @@ description: "Notes on Statistical Inference in Joe Torreggiani's knowledge base
       under its assumptions. It does not measure practical importance. Report
       the estimated effect and its uncertainty rather than relying on the
       threshold alone.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does "statistically significant" literally mean?</dt><dd>the p-value meets the chosen significance threshold</dd></div>
-      <div class="item"><dt>A drug lowers blood pressure 0.2 mmHg, p &lt; 0.001 with n = 500,000; important?</dt><dd>no &mdash; detectable but clinically trivial</dd></div>
-      <div class="item"><dt>Which report conveys effect size, the p-value or the interval?</dt><dd>the interval</dd></div>
-      <div class="item"><dt>Can an effect be important but not significant?</dt><dd>yes &mdash; in a small, noisy study</dd></div>
+      <div class="item"><dt>What does "statistically significant" literally mean?</dt><dd>the p-value meets the chosen significance threshold {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>A drug lowers blood pressure 0.2 mmHg, p &lt; 0.001 with n = 500,000; important?</dt><dd>no &mdash; detectable but clinically trivial {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which report conveys effect size, the p-value or the interval?</dt><dd>the interval {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Can an effect be important but not significant?</dt><dd>yes &mdash; in a small, noisy study {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -153,13 +153,13 @@ description: "Notes on Statistical Inference in Joe Torreggiani's knowledge base
       by chance; running many tests and reporting only the winners
       manufactures findings, which is why hypotheses must be declared before
       the data are peeked at and all tests counted.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Expected false positives from 100 true nulls at &alpha; = 0.05?</dt><dd>about 5</dd></div>
-      <div class="item"><dt>What is p-hacking?</dt><dd>trying analyses until one crosses 0.05</dd></div>
-      <div class="item"><dt>What does the Bonferroni correction do for m tests?</dt><dd>tests each at &alpha;/m</dd></div>
-      <div class="item"><dt>What is publication bias?</dt><dd>significant results get published, nulls do not</dd></div>
-      <div class="item"><dt>What is preregistration for?</dt><dd>fixing the hypotheses before seeing the data</dd></div>
+      <div class="item"><dt>Expected false positives from 100 true nulls at &alpha; = 0.05?</dt><dd>about 5 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is p-hacking?</dt><dd>trying analyses until one crosses 0.05 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the Bonferroni correction do for m tests?</dt><dd>tests each at &alpha;/m {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is publication bias?</dt><dd>significant results get published, nulls do not {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is preregistration for?</dt><dd>fixing the hypotheses before seeing the data {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -180,7 +180,8 @@ description: "Notes on Statistical Inference in Joe Torreggiani's knowledge base
         <li>Three standard errors out; the two-sided p-value is about 0.003.</li>
         <li>Far beyond &alpha; = 0.05 surprise: reject fairness.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -194,7 +195,8 @@ description: "Notes on Statistical Inference in Joe Torreggiani's knowledge base
         <li>Reversing a conditional requires Bayes' rule and a prior; none was used.</li>
         <li>If effective treatments are rare a priori, the real P(works | data) can be far below 96%.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
 </ol>

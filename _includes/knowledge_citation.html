@@ -1,0 +1,13 @@
+{%- comment -%}
+An explicit reference belongs to the containing answer, paragraph, or worked
+solution. No page-bibliography fallback: absence is visible and not reviewable.
+Pass comma-separated registry IDs only after checking their support.
+{%- endcomment -%}
+{%- assign citation_ids = include.refs | default: '' | split: ',' -%}
+{%- assign citation_valid = true -%}
+{%- if citation_ids.size == 0 -%}{%- assign citation_valid = false -%}{%- endif -%}
+{%- for citation_id in citation_ids -%}
+  {%- assign citation_key = citation_id | strip -%}
+  {%- unless site.data.knowledge_sources[citation_key] -%}{%- assign citation_valid = false -%}{%- endunless -%}
+{%- endfor -%}
+ <span class="knowledge-citation" data-citation-status="{% if citation_valid %}cited{% else %}needed{% endif %}">{% if citation_valid %}<span class="citation-label">{% if include.kind == 'method' %}Method{% else %}Reference{% endif %}:</span> {% for citation_id in citation_ids %}{% assign citation_key = citation_id | strip %}{% assign citation_source = site.data.knowledge_sources[citation_key] %}<a data-source-id="{{ citation_key | escape }}" href="{{ citation_source.url | escape }}" title="{{ citation_source.author | escape }} — {{ citation_source.work | escape }}, {{ citation_source.locator | escape }}">{{ citation_source.publisher | escape }}: {{ citation_source.title | escape }}</a>{% unless forloop.last %}; {% endunless %}{% endfor %}{% else %}<span title="This passage still needs a specific supporting reference.">Citation needed</span>{% endif %}</span>

@@ -19,7 +19,7 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
   prove only what is really valid (soundness of the system), and does it
   prove everything that is (completeness)? For first-order logic the answer
   to both, remarkably, is yes.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -33,13 +33,13 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
       symbols count as well-formed formulas), axioms (formulas accepted
       outright), and inference rules (patterns for producing a new formula
       from old ones) &mdash; all defined by shape alone, never by meaning.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does the formal language of a system fix?</dt><dd>which symbol strings are well-formed formulas</dd></div>
-      <div class="item"><dt>What is an axiom's status inside the system?</dt><dd>derivable with no premises &mdash; a free starting point</dd></div>
-      <div class="item"><dt>What does an inference rule license?</dt><dd>writing a new formula given formulas of the right shape</dd></div>
-      <div class="item"><dt>What may a rule inspect about a formula?</dt><dd>only its shape, never its meaning</dd></div>
-      <div class="item"><dt>Why must the axioms and rules be mechanically recognizable?</dt><dd>so a machine can check any claimed proof</dd></div>
+      <div class="item"><dt>What does the formal language of a system fix?</dt><dd>which symbol strings are well-formed formulas {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is an axiom's status inside the system?</dt><dd>derivable with no premises &mdash; a free starting point {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does an inference rule license?</dt><dd>writing a new formula given formulas of the right shape {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What may a rule inspect about a formula?</dt><dd>only its shape, never its meaning {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why must the axioms and rules be mechanically recognizable?</dt><dd>so a machine can check any claimed proof {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -50,13 +50,13 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
       axiom, a premise, or follows from earlier lines by a rule; a theorem of
       the system is any formula derivable from the axioms alone, written
       &#8866; <var>A</var>.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What may justify a line of a derivation?</dt><dd>axiom, premise, or a rule applied to earlier lines</dd></div>
-      <div class="item"><dt>How long may a derivation be?</dt><dd>any finite length</dd></div>
-      <div class="item"><dt>What does &#8866; <var>A</var> assert?</dt><dd><var>A</var> is derivable from the axioms alone</dd></div>
-      <div class="item"><dt>What does &Gamma; &#8866; <var>A</var> assert?</dt><dd><var>A</var> is derivable from the premises in &Gamma;</dd></div>
-      <div class="item"><dt>What skill does checking a derivation require?</dt><dd>none but pattern matching, line by line</dd></div>
+      <div class="item"><dt>What may justify a line of a derivation?</dt><dd>axiom, premise, or a rule applied to earlier lines {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How long may a derivation be?</dt><dd>any finite length {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does &#8866; <var>A</var> assert?</dt><dd><var>A</var> is derivable from the axioms alone {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does &Gamma; &#8866; <var>A</var> assert?</dt><dd><var>A</var> is derivable from the premises in &Gamma; {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What skill does checking a derivation require?</dt><dd>none but pattern matching, line by line {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -67,13 +67,13 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
       consequence (&#8872;) &mdash; truth of the conclusion in every model of
       the premises &mdash; is a fact about meaning; proof theory lives in
       keeping the two notions separate and then asking how they relate.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Which side of the divide is &#8866; on?</dt><dd>syntax &mdash; symbol manipulation</dd></div>
-      <div class="item"><dt>Which side is &#8872; on?</dt><dd>semantics &mdash; truth in models</dd></div>
-      <div class="item"><dt>What does &Gamma; &#8872; <var>A</var> say?</dt><dd>every model of &Gamma; makes <var>A</var> true</dd></div>
-      <div class="item"><dt>Could a badly chosen system derive a formula that is not a consequence?</dt><dd>yes &mdash; nothing in syntax alone prevents it</dd></div>
-      <div class="item"><dt>What question does the &#8866;/&#8872; split make precise?</dt><dd>whether proof and truth coincide</dd></div>
+      <div class="item"><dt>Which side of the divide is &#8866; on?</dt><dd>syntax &mdash; symbol manipulation {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which side is &#8872; on?</dt><dd>semantics &mdash; truth in models {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does &Gamma; &#8872; <var>A</var> say?</dt><dd>every model of &Gamma; makes <var>A</var> true {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Could a badly chosen system derive a formula that is not a consequence?</dt><dd>yes &mdash; nothing in syntax alone prevents it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What question does the &#8866;/&#8872; split make precise?</dt><dd>whether proof and truth coincide {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -84,14 +84,14 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
       (&#8866; implies &#8872;) &mdash; a stricter cousin of the soundness of a
       single argument &mdash; and it is proved by showing each axiom valid and
       each rule truth-preserving, so validity passes down every derivation.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does soundness of a system guarantee?</dt><dd>whatever it derives is a real consequence</dd></div>
-      <div class="item"><dt>For a proof system to be sound, what must be true of its axioms?</dt><dd>they are valid</dd></div>
-      <div class="item"><dt>For a proof system to be sound, what must its inference rules preserve?</dt><dd>truth</dd></div>
-      <div class="item"><dt>Why does checking rules one at a time suffice?</dt><dd>derivations are built one rule application at a time</dd></div>
-      <div class="item"><dt>What would one derivable non-consequence show?</dt><dd>the system is unsound</dd></div>
-      <div class="item"><dt>What does soundness imply about deriving a contradiction?</dt><dd>impossible &mdash; so the system is consistent</dd></div>
+      <div class="item"><dt>What does soundness of a system guarantee?</dt><dd>whatever it derives is a real consequence {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>For a proof system to be sound, what must be true of its axioms?</dt><dd>they are valid {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>For a proof system to be sound, what must its inference rules preserve?</dt><dd>truth {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does checking rules one at a time suffice?</dt><dd>derivations are built one rule application at a time {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What would one derivable non-consequence show?</dt><dd>the system is unsound {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does soundness imply about deriving a contradiction?</dt><dd>impossible &mdash; so the system is consistent {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -102,13 +102,13 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
       (&#8872; implies &#8866;); G&ouml;del's completeness theorem says
       first-order predicate logic has a sound and complete proof system, so
       for it, derivability and consequence are one relation seen from two sides.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does completeness of a system guarantee?</dt><dd>every real consequence has a derivation</dd></div>
-      <div class="item"><dt>Which direction is soundness, &#8866; to &#8872; or &#8872; to &#8866;?</dt><dd>&#8866; to &#8872;</dd></div>
-      <div class="item"><dt>What did G&ouml;del's completeness theorem establish?</dt><dd>first-order logic has a sound, complete proof system</dd></div>
-      <div class="item"><dt>Given both properties, when does a valid formula lack a proof?</dt><dd>never</dd></div>
-      <div class="item"><dt>Is the completeness theorem the same as G&ouml;del's incompleteness results?</dt><dd>no &mdash; a different theorem about a different question</dd></div>
+      <div class="item"><dt>What does completeness of a system guarantee?</dt><dd>every real consequence has a derivation {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which direction is soundness, &#8866; to &#8872; or &#8872; to &#8866;?</dt><dd>&#8866; to &#8872; {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What did G&ouml;del's completeness theorem establish?</dt><dd>first-order logic has a sound, complete proof system {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Given both properties, when does a valid formula lack a proof?</dt><dd>never {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is the completeness theorem the same as G&ouml;del's incompleteness results?</dt><dd>no &mdash; a different theorem about a different question {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -119,13 +119,13 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
       negation; the price of failure is total, because from a contradiction
       the standard rules derive every formula whatsoever &mdash; the principle
       of explosion.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does an inconsistent system derive?</dt><dd>everything</dd></div>
-      <div class="item"><dt>What is the principle of explosion?</dt><dd>from a contradiction, any formula follows</dd></div>
-      <div class="item"><dt>Why is an inconsistent system useless rather than half-useful?</dt><dd>its theorems no longer distinguish anything</dd></div>
-      <div class="item"><dt>How does explosion run, from <var>p</var> &and; &not;<var>p</var> to arbitrary <var>q</var>?</dt><dd>from <var>p</var> infer <var>p</var> &or; <var>q</var>; with &not;<var>p</var>, infer <var>q</var></dd></div>
-      <div class="item"><dt>What is the semantic twin of consistency?</dt><dd>satisfiability &mdash; having at least one model</dd></div>
+      <div class="item"><dt>What does an inconsistent system derive?</dt><dd>everything {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the principle of explosion?</dt><dd>from a contradiction, any formula follows {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is an inconsistent system useless rather than half-useful?</dt><dd>its theorems no longer distinguish anything {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does explosion run, from <var>p</var> &and; &not;<var>p</var> to arbitrary <var>q</var>?</dt><dd>from <var>p</var> infer <var>p</var> &or; <var>q</var>; with &not;<var>p</var>, infer <var>q</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the semantic twin of consistency?</dt><dd>satisfiability &mdash; having at least one model {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -136,14 +136,14 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
       elimination rules per connective, plus the device of a subproof &mdash;
       assume <var>A</var> temporarily, derive <var>B</var>, discharge the
       assumption, and conclude <var>A</var> &rarr; <var>B</var>.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>In natural deduction, which kind of rule establishes a compound statement?</dt><dd>an introduction rule</dd></div>
-      <div class="item"><dt>In natural deduction, which kind of rule uses a compound statement to derive consequences?</dt><dd>an elimination rule</dd></div>
-      <div class="item"><dt>What does the &rarr;-introduction rule do with an assumption?</dt><dd>discharges it into the conditional's antecedent</dd></div>
-      <div class="item"><dt>What is modus ponens, in this vocabulary?</dt><dd>the elimination rule for &rarr;</dd></div>
-      <div class="item"><dt>How does proof by contradiction run as a subproof?</dt><dd>assume &not;<var>A</var>, derive a contradiction, conclude <var>A</var></dd></div>
-      <div class="item"><dt>Why "natural"?</dt><dd>its rules mirror how mathematicians actually argue</dd></div>
+      <div class="item"><dt>In natural deduction, which kind of rule establishes a compound statement?</dt><dd>an introduction rule {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>In natural deduction, which kind of rule uses a compound statement to derive consequences?</dt><dd>an elimination rule {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the &rarr;-introduction rule do with an assumption?</dt><dd>discharges it into the conditional's antecedent {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is modus ponens, in this vocabulary?</dt><dd>the elimination rule for &rarr; {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does proof by contradiction run as a subproof?</dt><dd>assume &not;<var>A</var>, derive a contradiction, conclude <var>A</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why "natural"?</dt><dd>its rules mirror how mathematicians actually argue {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -154,13 +154,13 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
       finite time, whether any given formula is valid; propositional logic has
       one (truth tables), and whether richer systems do is a genuine open
       question at this point in the sequence, settled in the next topic.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What must a decision procedure guarantee?</dt><dd>a correct yes/no answer in finite time, always</dd></div>
-      <div class="item"><dt>What is propositional logic's decision procedure?</dt><dd>the truth table</dd></div>
-      <div class="item"><dt>Is searching for a derivation a decision procedure?</dt><dd>no &mdash; failure to find one never terminates the question</dd></div>
-      <div class="item"><dt>What does completeness guarantee about a valid first-order formula?</dt><dd>a proof exists and search will find it</dd></div>
-      <div class="item"><dt>What does completeness not guarantee for an invalid formula?</dt><dd>that any search will ever come back and say so</dd></div>
+      <div class="item"><dt>What must a decision procedure guarantee?</dt><dd>a correct yes/no answer in finite time, always {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is propositional logic's decision procedure?</dt><dd>the truth table {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is searching for a derivation a decision procedure?</dt><dd>no &mdash; failure to find one never terminates the question {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does completeness guarantee about a valid first-order formula?</dt><dd>a proof exists and search will find it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does completeness not guarantee for an invalid formula?</dt><dd>that any search will ever come back and say so {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -183,7 +183,8 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
         <li>&rarr;-elimination on premise 2 with <var>q</var>: get <var>r</var>.</li>
         <li>Close the subproof, discharging <var>p</var>: conclude <var>p</var> &rarr; <var>r</var>.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -202,7 +203,8 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
         <li>Close the subproof: the assumption is to blame, so conclude &not;<var>p</var>.</li>
         <li>This derivation is exactly modus tollens, now built from smaller rules.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -220,7 +222,8 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
         <li>Disjunctive syllogism on <var>p</var> &or; <var>q</var> and &not;<var>p</var>: infer <var>q</var>.</li>
         <li><var>q</var> was arbitrary &mdash; any formula at all is derivable once both <var>p</var> and &not;<var>p</var> are.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -239,7 +242,8 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
         <li>So <var>B</var> is true in every row &mdash; a tautology &mdash; and the property passes down the whole derivation.</li>
         <li>Hence nothing non-valid is ever derivable: the system is sound.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -258,7 +262,8 @@ description: "Notes on Proof Theory and Formal Systems in Joe Torreggiani's know
         <li>Conclusion <var>p</var> &rarr; <var>q</var>: T &rarr; F, so false.</li>
         <li>Premise true, conclusion false: not a consequence. So the system is unsound &mdash; some axiom or rule fails to preserve truth.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 </ol>
 

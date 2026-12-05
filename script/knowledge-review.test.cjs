@@ -17,6 +17,16 @@ function open(file, stored, broken = false, prepare) {
   w.HTMLElement.prototype.scrollIntoView = function () {};
   if (stored) Object.entries(stored).forEach(([key, value]) => w.localStorage.setItem(key, value));
   if (broken) Object.defineProperty(w, 'localStorage', { get() { throw new Error('Blocked'); } });
+  // Scheduler/interaction fixtures explicitly cite every item. Real-site
+  // eligibility and missing-reference behavior are tested separately below.
+  w.document.querySelectorAll('.knowledge-citation').forEach(node => node.remove());
+  w.document.querySelectorAll('#main-content dd, #main-content details.problem-steps').forEach(node => {
+    const citation = w.document.createElement('span');
+    citation.className = 'knowledge-citation';
+    citation.dataset.citationStatus = 'cited';
+    citation.innerHTML = '<a data-source-id="test-fixture" href="https://example.test/fixture">Test fixture reference</a>';
+    node.append(citation);
+  });
   if (prepare) prepare(w.document);
   w.eval(code);
   return dom;
@@ -268,13 +278,15 @@ for (const broken of [true, false]) {
   assert.equal(item('chunk-title').textContent, concepts[0].querySelector('h3').textContent);
   assert.equal(item('chunk').querySelector('dd, .problem-steps'), null, 'the passage withholds answers');
   assert.match(item('chunk-status').textContent, /none reviewed yet/);
-  assert.match(item('sources').textContent, /Meadows/);
-  assert.match(item('source-scope').textContent, /Page references/);
+  assert.match(item('sources').textContent, /Test fixture reference/);
+  assert.match(item('source-scope').textContent, /References attached to this answer/);
   assert.equal(item('origin').getAttribute('href'), '#' + concepts[0].id);
   assert.equal(panel.querySelectorAll('[id]').length, 1, 'copied passage adds no duplicate IDs');
   item('reveal').click();
   assert.equal(item('answer').hidden, false);
-  assert.equal(item('answer').textContent.trim(), prompt.nextElementSibling.textContent.trim());
+  const expectedAnswer = prompt.nextElementSibling.cloneNode(true);
+  expectedAnswer.querySelectorAll('.knowledge-citation').forEach(node => node.remove());
+  assert.equal(item('answer').textContent.trim(), expectedAnswer.textContent.trim());
   assert.equal(item('grades').hidden, false);
   assert.equal(d.activeElement, d.querySelector('[data-item-grade="good"]'));
   d.querySelector('[data-item-grade="good"]').click();
@@ -322,28 +334,26 @@ for (const broken of [true, false]) {
 {
   const file = '_site/knowledge/formal-sciences/systems-and-information-theory/systems-thinking-fundamentals/index.html';
   const dom = open(file, null, false, d => {
-    const sources = d.createElement('ul');
-    sources.className = 'source-list';
-    sources.innerHTML = '<li><a href="https://example.test/specific-source">Passage-specific reference</a></li>';
-    d.querySelector('.concept').append(sources);
+    d.querySelector('.concept dd .knowledge-citation').innerHTML = '<a data-source-id="specific" href="https://example.test/specific-source">Answer-specific reference</a>';
   });
   const d = dom.window.document;
   d.querySelector('[data-review-start="all"]').click();
   const sources = d.querySelector('[data-review-sources]');
-  assert.match(sources.textContent, /Passage-specific reference/);
+  assert.match(sources.textContent, /Answer-specific reference/);
   assert.doesNotMatch(sources.textContent, /Meadows/);
-  assert.equal(d.querySelector('[data-review-source-scope]').textContent, 'Sources listed with this passage.');
+  assert.equal(d.querySelector('[data-review-source-scope]').textContent, 'References attached to this answer.');
   for (let i = 0; i < d.querySelector('.concept').querySelectorAll('dt').length; i++) {
     d.querySelector('[data-review-next]').click();
   }
-  assert.match(sources.textContent, /Meadows/);
-  assert.doesNotMatch(sources.textContent, /Passage-specific reference/);
+  assert.match(sources.textContent, /Test fixture reference/);
+  assert.doesNotMatch(sources.textContent, /Answer-specific reference/);
   dom.window.close();
   const missing = open(file, null, false, d => {
-    d.querySelectorAll('.source-list, .note-method').forEach(node => node.remove());
+    d.querySelectorAll('.knowledge-citation').forEach(node => node.remove());
   });
-  missing.window.document.querySelector('[data-review-start="all"]').click();
-  assert.match(missing.window.document.querySelector('[data-review-source-scope]').textContent, /No external sources/);
+  assert.equal(missing.window.document.querySelector('#knowledge-review-launch').hidden, true);
+  assert.equal(missing.window.document.querySelectorAll('.item-trigger').length, 0);
+  assert.match(missing.window.document.querySelector('.review-eligibility').textContent, /No items are ready/);
   missing.window.close();
 }
 console.log(`Verified ${pages} pages and ${cards} cards: recall coverage, per-item panels, passage state, SM-2 grading and intervals, due queues, v1 migration, unavailable/malformed storage.`);

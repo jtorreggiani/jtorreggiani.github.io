@@ -29,8 +29,8 @@ just knowledge        # regenerate /knowledge/ page stubs from _data/knowledge.y
 just knowledge-check   # validate the taxonomy without writing (exits non-zero on drift)
 ```
 
-There are no tests, linters, or CI. GitHub Pages builds on push to `main`, so a broken
-Liquid tag is only caught by building locally — run `just build` after template edits.
+Knowledge checks and tests live in `script/`; see `KNOWLEDGE.md` for commands.
+GitHub Pages builds on push to `main` — run `just build` after template edits.
 
 Any new root-level development file (notes, scripts, markdown) must be added to `exclude`
 in `_config.yml`. Otherwise Jekyll processes it as a Liquid template and stray `{% ... %}`
@@ -80,6 +80,15 @@ nav item, a `.visually-hidden` helper that must never hide real content, a
 leave the page blank.
 
 ### Knowledge base (`/knowledge/`)
+
+References are required content. Use `_data/knowledge_sources.yml` and the
+`knowledge_citation.html` include to attach specific supporting references to
+explanations, recall answers, and worked solutions. Read the source before assigning
+it; a general bibliography does not validate a claim. An include without `refs`
+marks unfinished sourcing as “Citation needed”; such answers and solutions cannot
+enter local review. Preserve these markers until actual support has been checked.
+Full sourcing is still unfinished. Do not claim that structural coverage certifies
+the content. See the reference policy and strict citation check in `KNOWLEDGE.md`.
 
 Hierarchy: discipline > optional nested group > subdiscipline > topic.
 Engineering is nested under Applied Sciences, with Mechanical, Electrical, Civil,

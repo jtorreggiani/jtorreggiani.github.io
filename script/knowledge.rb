@@ -55,6 +55,36 @@ foundations = YAML.load_file(File.join(ROOT, "_data/knowledge_foundations.yml"))
 
 # ---------------------------------------------------------------- validation
 errors = []
+citation_registry = YAML.load_file(File.join(ROOT, '_data/knowledge_sources.yml'))
+citation_registry.each do |id, source|
+  errors << "invalid citation ID: #{id}" unless id.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
+  %w[title author work publisher locator url accessed].each do |field|
+    errors << "missing citation #{field}: #{id}" if source[field].to_s.strip.empty?
+  end
+  begin
+    url = URI.parse(source['url'].to_s)
+    errors << "citation URL must be HTTP(S): #{id}" unless %w[http https].include?(url.scheme) && url.host
+    Date.iso8601(source['accessed'].to_s)
+  rescue URI::InvalidURIError, Date::Error
+    errors << "invalid citation URL or access date: #{id}"
+  end
+end
+check_source_ids = lambda do |value, where|
+  value.to_s.split(',').each do |id|
+    errors << "unknown citation #{id.strip}: #{where}" unless citation_registry.key?(id.strip)
+  end
+end
+check_data_citations = lambda do |value|
+  if value.is_a?(Hash)
+    value.each do |key, child|
+      check_source_ids.call(child, "taxonomy #{key}") if key == 'refs' || key.end_with?('_refs')
+      check_data_citations.call(child)
+    end
+  elsif value.is_a?(Array)
+    value.each { |child| check_data_citations.call(child) }
+  end
+end
+check_data_citations.call(tree)
 refs = {}
 data.each do |d|
   %w[definition overview example].each do |field|
@@ -165,6 +195,18 @@ end
 # Check authored content without making it part of front-matter generation.
 # New stubs can still be generated; --check reports them until notes are added.
 if CHECK_ONLY
+  Dir.glob(File.join(KB, '**/*.html')).each do |path|
+    html = File.read(path)
+    html.scan(/\{%\s*include knowledge_citation\.html\s+refs=(["'])(.*?)\1/).each do |_, ids|
+      check_source_ids.call(ids, path)
+    end
+    html.scan(/<dd\b[^>]*>(.*?)<\/dd>/m).flatten.each do |answer|
+      errors << "answer missing citation status: #{path}" unless answer.include?('include knowledge_citation.html')
+    end
+    html.scan(/<details class="problem-steps">(.*?)<\/details>/m).flatten.each do |solution|
+      errors << "solution missing citation status: #{path}" unless solution.include?('include knowledge_citation.html')
+    end
+  end
   (refs.keys + learning_paths.keys).each do |ref|
     path = File.join(KB, "#{ref}.html")
     next unless File.exist?(path) # The drift check below reports missing files.

@@ -9,18 +9,18 @@
   <h2 id="learning-paths-heading">Algorithm learning paths</h2>
   <p>Study one algorithm at a time: understand the idea, trace a small example,
     read and run the Python code, explain its cost, then solve a practice problem.
-    Start with searching and sorting before moving to graphs and optimization.</p>
+    Start with searching and sorting before moving to graphs and optimization. {% include knowledge_citation.html %}</p>
   <p>New to analysis? Review the <a href="#core-concepts">core concepts above</a> before choosing a path.
-    These paths cover a core introductory curriculum; they are not an exhaustive catalog.</p>
+    These paths cover a core introductory curriculum; they are not an exhaustive catalog. {% include knowledge_citation.html %}</p>
   {% else %}
   <h2 id="learning-paths-heading">Systems thinking learning paths</h2>
   <p>Start with the shared concepts above, then choose an approach that fits your question.
     Each path introduces its method, walks through an example, and ends with practice.
-    The order is a suggested introduction, not a prerequisite chain.</p>
+    The order is a suggested introduction, not a prerequisite chain. {% include knowledge_citation.html %}</p>
   <p>These approaches overlap and can be combined; this is a starting selection, not an exhaustive taxonomy.
     Use hard systems for agreed objectives, system dynamics for change over time,
     cybernetics for regulation, soft systems for differing perspectives,
-    critical systems for boundary and power questions, and complexity for interacting, adapting agents.</p>
+    critical systems for boundary and power questions, and complexity for interacting, adapting agents. {% include knowledge_citation.html %}</p>
   {% endif %}
   {% assign categories = path_topic.learning_paths | map: 'category' | uniq %}
   {% for category in categories %}
@@ -29,7 +29,7 @@
     {% for child in path_topic.learning_paths %}{% if child.category == category %}
     <li class="learning-path-item">
       <h4 class="learning-path-title"><a href="{{ site.baseurl }}/knowledge/{{ path_ref }}/{{ child.slug }}/">{{ child.title }}</a></h4>
-      <p class="learning-path-summary">{{ child.summary }}</p>
+      <p class="learning-path-summary">{{ child.summary }} {% include knowledge_citation.html %}</p>
     </li>
     {% endif %}{% endfor %}
   </ol>

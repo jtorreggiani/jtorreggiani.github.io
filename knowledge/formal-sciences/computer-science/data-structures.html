@@ -17,7 +17,7 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
   will actually perform</em>. Learning the catalogue below is really
   learning to ask one question first &mdash; what will this data be asked to
   do most often? &mdash; and to read each structure as an answer to it.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -32,13 +32,13 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
       <em>logarithmic time</em> grows like the number of halvings of
       <var>n</var>, and <em>linear time</em> grows in proportion to
       <var>n</var>.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What happens to a constant-time operation as the data doubles?</dt><dd>nothing &mdash; its cost stays the same</dd></div>
-      <div class="item"><dt>What happens to a logarithmic cost when <var>n</var> doubles?</dt><dd>it grows by one step</dd></div>
-      <div class="item"><dt>What happens to a linear cost when <var>n</var> doubles?</dt><dd>it doubles</dd></div>
-      <div class="item"><dt>Roughly how many halvings take 1,000,000 down to 1?</dt><dd>about 20</dd></div>
-      <div class="item"><dt>Which grows slower for large <var>n</var>: logarithmic or linear?</dt><dd>logarithmic, by an enormous margin</dd></div>
+      <div class="item"><dt>What happens to a constant-time operation as the data doubles?</dt><dd>nothing &mdash; its cost stays the same {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What happens to a logarithmic cost when <var>n</var> doubles?</dt><dd>it grows by one step {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What happens to a linear cost when <var>n</var> doubles?</dt><dd>it doubles {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Roughly how many halvings take 1,000,000 down to 1?</dt><dd>about 20 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which grows slower for large <var>n</var>: logarithmic or linear?</dt><dd>logarithmic, by an enormous margin {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -49,12 +49,12 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
       <var>i</var> is computable by arithmetic &mdash; which makes access by
       position constant time, and insertion in the middle linear time,
       because everything after the gap must shift.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Why is array access by index constant time?</dt><dd>the address is computed by arithmetic, not search</dd></div>
-      <div class="item"><dt>Why is inserting at the front of an array linear time?</dt><dd>every existing item must shift one place</dd></div>
-      <div class="item"><dt>What does contiguous storage cost you?</dt><dd>cheap insertion and growth</dd></div>
-      <div class="item"><dt>What is the address of item <var>i</var> given base <var>b</var> and item size <var>s</var>?</dt><dd><var>b + i &times; s</var></dd></div>
+      <div class="item"><dt>Why is array access by index constant time?</dt><dd>the address is computed by arithmetic, not search {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is inserting at the front of an array linear time?</dt><dd>every existing item must shift one place {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does contiguous storage cost you?</dt><dd>cheap insertion and growth {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the address of item <var>i</var> given base <var>b</var> and item size <var>s</var>?</dt><dd><var>b + i &times; s</var> {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -66,13 +66,13 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
       next node &mdash; so insertion anywhere you already stand is constant
       time, but reaching position <var>i</var> means walking <var>i</var>
       pointers.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is a pointer?</dt><dd>a stored address of another piece of data</dd></div>
-      <div class="item"><dt>Why is linked-list insertion at a known node constant time?</dt><dd>only two pointers change; nothing shifts</dd></div>
-      <div class="item"><dt>Why is access by position linear in a linked list?</dt><dd>you must walk the pointers one by one</dd></div>
-      <div class="item"><dt>Which wins for random access by index: array or linked list?</dt><dd>array</dd></div>
-      <div class="item"><dt>Which wins for splicing an item into the middle, position in hand?</dt><dd>linked list</dd></div>
+      <div class="item"><dt>What is a pointer?</dt><dd>a stored address of another piece of data {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is linked-list insertion at a known node constant time?</dt><dd>only two pointers change; nothing shifts {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is access by position linear in a linked list?</dt><dd>you must walk the pointers one by one {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which wins for random access by index: array or linked list?</dt><dd>array {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which wins for splicing an item into the middle, position in hand?</dt><dd>linked list {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -83,13 +83,13 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
       most recently added item first (last in, first out), a queue the
       oldest first (first in, first out) &mdash; and the restriction is the
       feature, because it matches how nesting and waiting actually behave.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Which item does a stack serve next?</dt><dd>the most recently added one</dd></div>
-      <div class="item"><dt>Which item does a queue serve next?</dt><dd>the oldest one still waiting</dd></div>
-      <div class="item"><dt>Why does a stack match nested procedure calls?</dt><dd>the call entered last must finish first</dd></div>
-      <div class="item"><dt>What structure keeps tasks in arrival order?</dt><dd>a queue</dd></div>
-      <div class="item"><dt>What do you get by pushing a sequence onto a stack and popping it all?</dt><dd>the sequence reversed</dd></div>
+      <div class="item"><dt>Which item does a stack serve next?</dt><dd>the most recently added one {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which item does a queue serve next?</dt><dd>the oldest one still waiting {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does a stack match nested procedure calls?</dt><dd>the call entered last must finish first {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What structure keeps tasks in arrival order?</dt><dd>a queue {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What do you get by pushing a sequence onto a stack and popping it all?</dt><dd>the sequence reversed {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -101,13 +101,13 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
       constant-time lookup on average &mdash; degraded only by
       <em>collisions</em>, two keys sent to the same position, which must be
       resolved and multiply as the table fills.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>How does a hash table locate a key?</dt><dd>computes its position with the hash function</dd></div>
-      <div class="item"><dt>What is a collision?</dt><dd>two keys hashed to the same position</dd></div>
-      <div class="item"><dt>Why do lookups slow as a hash table fills?</dt><dd>collisions multiply, lengthening each probe</dd></div>
-      <div class="item"><dt>What is the average-case cost of hash lookup?</dt><dd>constant time</dd></div>
-      <div class="item"><dt>What can a hash table not do that a sorted structure can?</dt><dd>serve keys in order</dd></div>
+      <div class="item"><dt>How does a hash table locate a key?</dt><dd>computes its position with the hash function {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a collision?</dt><dd>two keys hashed to the same position {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why do lookups slow as a hash table fills?</dt><dd>collisions multiply, lengthening each probe {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the average-case cost of hash lookup?</dt><dd>constant time {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What can a hash table not do that a sorted structure can?</dt><dd>serve keys in order {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -119,13 +119,13 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
       left and larger to its right, so each comparison discards half the
       remaining tree &mdash; logarithmic search, <em>if</em> the tree stays
       balanced.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What ordering rule defines a binary search tree?</dt><dd>smaller keys left of a node, larger keys right</dd></div>
-      <div class="item"><dt>Why is balanced search logarithmic?</dt><dd>each comparison discards half the tree</dd></div>
-      <div class="item"><dt>What happens to search cost when a tree degenerates into a chain?</dt><dd>it becomes linear</dd></div>
-      <div class="item"><dt>What produces a degenerate tree?</dt><dd>inserting keys in sorted order, unrebalanced</dd></div>
-      <div class="item"><dt>What do self-balancing trees guarantee that plain ones do not?</dt><dd>logarithmic height regardless of insertion order</dd></div>
+      <div class="item"><dt>What ordering rule defines a binary search tree?</dt><dd>smaller keys left of a node, larger keys right {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is balanced search logarithmic?</dt><dd>each comparison discards half the tree {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What happens to search cost when a tree degenerates into a chain?</dt><dd>it becomes linear {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What produces a degenerate tree?</dt><dd>inserting keys in sorted order, unrebalanced {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What do self-balancing trees guarantee that plain ones do not?</dt><dd>logarithmic height regardless of insertion order {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -137,13 +137,13 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
       exactly cheap enough to serve the current minimum (or maximum) fast;
       it is the structure behind the priority queue, which serves the most
       urgent item rather than the oldest.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What single invariant does a min-heap maintain?</dt><dd>each node is no larger than its children</dd></div>
-      <div class="item"><dt>Where does a min-heap keep its smallest item?</dt><dd>at the root</dd></div>
-      <div class="item"><dt>What does a priority queue serve next?</dt><dd>the most urgent item, not the oldest</dd></div>
-      <div class="item"><dt>Why not keep a priority queue fully sorted?</dt><dd>the heap's weaker promise is cheaper and suffices</dd></div>
-      <div class="item"><dt>What is the cost of removing the minimum from a heap of <var>n</var> items?</dt><dd>logarithmic time</dd></div>
+      <div class="item"><dt>What single invariant does a min-heap maintain?</dt><dd>each node is no larger than its children {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Where does a min-heap keep its smallest item?</dt><dd>at the root {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a priority queue serve next?</dt><dd>the most urgent item, not the oldest {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why not keep a priority queue fully sorted?</dt><dd>the heap's weaker promise is cheaper and suffices {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the cost of removing the minimum from a heap of <var>n</var> items?</dt><dd>logarithmic time {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -155,13 +155,13 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
       edge?" in constant time at quadratic space &mdash; or as
       <em>adjacency lists</em> &mdash; per-vertex lists of neighbours,
       paying only for edges that exist.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does an adjacency matrix answer in constant time?</dt><dd>whether an edge joins two given vertices</dd></div>
-      <div class="item"><dt>What space does an adjacency matrix take for <var>V</var> vertices?</dt><dd><var>V</var>&sup2; entries, edges or not</dd></div>
-      <div class="item"><dt>What does an adjacency list store per vertex?</dt><dd>only its actual neighbours</dd></div>
-      <div class="item"><dt>Which representation suits a sparse graph?</dt><dd>adjacency lists</dd></div>
-      <div class="item"><dt>Which is cheaper for "visit all neighbours of <var>v</var>" in a sparse graph?</dt><dd>the adjacency list</dd></div>
+      <div class="item"><dt>What does an adjacency matrix answer in constant time?</dt><dd>whether an edge joins two given vertices {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What space does an adjacency matrix take for <var>V</var> vertices?</dt><dd><var>V</var>&sup2; entries, edges or not {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does an adjacency list store per vertex?</dt><dd>only its actual neighbours {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which representation suits a sparse graph?</dt><dd>adjacency lists {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which is cheaper for "visit all neighbours of <var>v</var>" in a sparse graph?</dt><dd>the adjacency list {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -172,12 +172,12 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
       ones; <em>amortized</em> cost is the average over the whole sequence
       &mdash; the dynamic array doubles its block when full, and that
       occasional linear copy averages out to constant time per append.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does amortized cost average over?</dt><dd>a whole sequence of operations, not one</dd></div>
-      <div class="item"><dt>What does a dynamic array do when its block is full?</dt><dd>allocates double the space and copies everything</dd></div>
-      <div class="item"><dt>What is the amortized cost of one append?</dt><dd>constant time</dd></div>
-      <div class="item"><dt>Why double rather than grow by a fixed amount?</dt><dd>fixed growth forces copies too often, making appends linear</dd></div>
+      <div class="item"><dt>What does amortized cost average over?</dt><dd>a whole sequence of operations, not one {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a dynamic array do when its block is full?</dt><dd>allocates double the space and copies everything {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the amortized cost of one append?</dt><dd>constant time {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why double rather than grow by a fixed amount?</dt><dd>fixed growth forces copies too often, making appends linear {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -197,7 +197,8 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
         <li>60 &gt; 50, &lt; 70: left of 70. 80 &gt; 50, &gt; 70: right of 70.</li>
         <li>Find 40: at 50 go left (40 &lt; 50), at 30 go right (40 &gt; 30), found. Three comparisons for seven keys &mdash; the halving at work.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -211,7 +212,8 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
         <li>Finding 80 walks all seven nodes: seven comparisons, versus three in the balanced tree.</li>
         <li>Same keys, same structure type, linear instead of logarithmic &mdash; which is the case for self-balancing trees.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -225,7 +227,8 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
         <li>So 32 appends cost 32 writes + 31 copies = 63 operations.</li>
         <li>Per append: 63/32 &lt; 2 &mdash; constant amortized cost, despite the 16-item copy near the end.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -239,7 +242,8 @@ description: "Notes on Data Structures in Joe Torreggiani's knowledge base: How 
         <li>Run on ([)]: push ( ; push [ ; see ) and pop [ &mdash; mismatch.</li>
         <li>Verdict: improperly nested, detected at the third symbol without reading the rest.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
 </ol>

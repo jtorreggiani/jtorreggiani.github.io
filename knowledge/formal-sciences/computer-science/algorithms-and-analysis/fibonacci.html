@@ -9,12 +9,12 @@ description: "Replace repeated recursive work with stored subproblem answers."
 ---
 
 <h2 id="idea">The whole, before the parts</h2>
-<p>This path uses Fibonacci numbers to show how saving earlier answers avoids repeating work. The sequence gives a small example of a broader method: build a result from smaller results that are already known.</p>
+<p>This path uses Fibonacci numbers to show how saving earlier answers avoids repeating work. The sequence gives a small example of a broader method: build a result from smaller results that are already known. {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
 <h2>Terminology and core concepts</h2>
-<p>Dynamic programming solves overlapping subproblems once and reuses their answers. Fibonacci numbers start with F(0) = 0 and F(1) = 1, then F(n) = F(n - 1) + F(n - 2). Naive recursion recalculates the same values many times. Bottom-up tabulation fills a table from the base cases toward the requested index, so each addition uses answers already available. The table is deliberately kept here to make the subproblems visible.</p>
+<p>Dynamic programming solves overlapping subproblems once and reuses their answers. Fibonacci numbers start with F(0) = 0 and F(1) = 1, then F(n) = F(n - 1) + F(n - 2). Naive recursion recalculates the same values many times. Bottom-up tabulation fills a table from the base cases toward the requested index, so each addition uses answers already available. The table is deliberately kept here to make the subproblems visible. {% include knowledge_citation.html %}</p>
 
 {% include knowledge_study_sequence.html %}
 
@@ -31,7 +31,7 @@ F(6) reads F(5)=5 and F(4)=3, then stores 8</pre>
 <h2 id="code">Implement it in Python</h2>
 <p>Read the loop alongside the trace, then run this self-contained example with Python 3.
 The assertions show expected results. Inputs use ordinary Python lists and dictionaries;
-comparisons and numeric operations are assumed to behave normally.</p>
+comparisons and numeric operations are assumed to behave normally. {% include knowledge_citation.html %}</p>
 <div class="code-example" tabindex="0" role="region" aria-label="Python implementation of Fibonacci by Dynamic Programming">
 {% highlight python %}
 def fibonacci(n):
@@ -49,18 +49,20 @@ assert fibonacci(6) == 8
 assert fibonacci(0) == 0
 assert fibonacci(1) == 1
 {% endhighlight %}
+
+<p class="code-reference">{% include knowledge_citation.html %}</p>
 </div>
 
 <h2 id="analysis">Analyze the cost</h2>
-<p>The table uses O(n) additions and O(n) stored numbers. Under the constant-cost arithmetic model this is O(n) time and space. Python integers grow with n: F(n) has Θ(n) bits, so this implementation takes O(n²) bit operations and O(n²) bits of table storage. Keeping just the last two values reduces the number of stored integers to O(1).</p>
+<p>The table uses O(n) additions and O(n) stored numbers. Under the constant-cost arithmetic model this is O(n) time and space. Python integers grow with n: F(n) has Θ(n) bits, so this implementation takes O(n²) bit operations and O(n²) bits of table storage. Keeping just the last two values reduces the number of stored integers to O(1). {% include knowledge_citation.html %}</p>
 <h3>A mistake to watch for</h3>
-<p>A cache is useful only if each stored state has a precise meaning. Here the index fully identifies the subproblem. Do not confuse linear additions with constant-sized integer arithmetic for very large n.</p>
+<p>A cache is useful only if each stored state has a precise meaning. Here the index fully identifies the subproblem. Do not confuse linear additions with constant-sized integer arithmetic for very large n. {% include knowledge_citation.html %}</p>
 
 <h2 id="practice">Practice and recall</h2>
 <ol class="problem-list">
   <li class="problem">
     <p class="problem-ask">What two values are sufficient to compute F(7) after F(6)?</p>
-    <p>Work it out before opening the solution.</p>
+    <p>Work it out before opening the solution. {% include knowledge_citation.html %}</p>
     <details class="problem-steps">
       <summary>Show the reasoning</summary>
       <ol>
@@ -68,14 +70,15 @@ assert fibonacci(1) == 1
     <li>Add them to obtain F(7) = 13.</li>
     <li>For the next step retain 8 and 13; earlier values are no longer needed.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 </ol>
 <dl class="item-list">
-  <div class="item"><dt>What repeated work does the table eliminate?</dt><dd>Recomputing the same Fibonacci subproblem.</dd></div>
+  <div class="item"><dt>What repeated work does the table eliminate?</dt><dd>Recomputing the same Fibonacci subproblem. {% include knowledge_citation.html %}</dd></div>
 </dl>
 <p>To check your understanding, reproduce the implementation without looking, explain why
-its main step is safe, and test an edge case before moving to the next algorithm.</p>
+its main step is safe, and test an edge case before moving to the next algorithm. {% include knowledge_citation.html %}</p>
 
 <h2>Sources</h2>
 <ul class="source-list">

@@ -18,7 +18,7 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
   two questions are inverse to each other &mdash; which is the result the whole
   subject exists to deliver, and the reason differentiation is worth learning
   before integration.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -31,13 +31,13 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
       A limit says what a function approaches, which is a different question
       from what it does at the point &mdash; and the difference is the whole
       reason limits exist.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does <var>lim f(x) = L</var> as <var>x &rarr; a</var> claim?</dt><dd><var>f(x)</var> can be kept as close to <var>L</var> as you like by keeping <var>x</var> near <var>a</var></dd></div>
-      <div class="item"><dt>Must <var>f</var> be defined at <var>a</var> for the limit at <var>a</var> to exist?</dt><dd>no</dd></div>
-      <div class="item"><dt>When does a two-sided limit fail to exist?</dt><dd>when the one-sided limits disagree</dd></div>
-      <div class="item"><dt>What is <var>lim (sin x)/x</var> as <var>x &rarr; 0</var>?</dt><dd>1</dd></div>
-      <div class="item"><dt>What does the squeeze theorem let you do?</dt><dd>pin a limit between two functions sharing it</dd></div>
+      <div class="item"><dt>What does <var>lim f(x) = L</var> as <var>x &rarr; a</var> claim?</dt><dd><var>f(x)</var> can be kept as close to <var>L</var> as you like by keeping <var>x</var> sufficiently near, but unequal to, <var>a</var> {% include knowledge_citation.html refs="calculus-limits" %}</dd></div>
+      <div class="item"><dt>Must <var>f</var> be defined at <var>a</var> for the limit at <var>a</var> to exist?</dt><dd>no {% include knowledge_citation.html refs="calculus-limits" %}</dd></div>
+      <div class="item"><dt>If both finite one-sided limits exist, when does the two-sided limit fail to exist?</dt><dd>when the one-sided limits disagree {% include knowledge_citation.html refs="calculus-limits" %}</dd></div>
+      <div class="item"><dt>What is <var>lim (sin x)/x</var> as <var>x &rarr; 0</var>?</dt><dd>1 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the squeeze theorem let you do?</dt><dd>pin a limit between two functions sharing it {% include knowledge_citation.html refs="calculus-limit-laws" %}</dd></div>
     </dl>
   </li>
 
@@ -46,15 +46,15 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
     <p class="concept-claim">
       Continuity is the limit agreeing with the value; the big existence
       theorems all need it, and they are what make continuity worth naming.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Continuity at <var>a</var> requires the limit to equal […].</dt><dd><var>f(a)</var></dd></div>
-      <div class="item"><dt>Can a function be continuous at <var>a</var> if <var>f(a)</var> is undefined?</dt><dd>no</dd></div>
-      <div class="item"><dt>Can a function be continuous at <var>a</var> if its limit there does not exist?</dt><dd>no</dd></div>
-      <div class="item"><dt>What does the intermediate value theorem guarantee?</dt><dd>a continuous function hits every value between its endpoint values</dd></div>
-      <div class="item"><dt>What does the extreme value theorem guarantee?</dt><dd>a continuous function on a closed interval attains a max and a min</dd></div>
-      <div class="item"><dt>Does differentiability imply continuity, or the reverse?</dt><dd>differentiability implies continuity, not the reverse</dd></div>
-      <div class="item"><dt>What function is continuous at 0 but not differentiable there?</dt><dd><var>|x|</var> at 0</dd></div>
+      <div class="item"><dt>Continuity at <var>a</var> requires the limit to equal […].</dt><dd><var>f(a)</var> {% include knowledge_citation.html refs="calculus-continuity" %}</dd></div>
+      <div class="item"><dt>Can a function be continuous at <var>a</var> if <var>f(a)</var> is undefined?</dt><dd>no {% include knowledge_citation.html refs="calculus-continuity" %}</dd></div>
+      <div class="item"><dt>Can a function be continuous at <var>a</var> if its limit there does not exist?</dt><dd>no {% include knowledge_citation.html refs="calculus-continuity" %}</dd></div>
+      <div class="item"><dt>What does the intermediate value theorem guarantee?</dt><dd>a function continuous on [a,b] takes every value between f(a) and f(b) {% include knowledge_citation.html refs="calculus-continuity" %}</dd></div>
+      <div class="item"><dt>What does the extreme value theorem guarantee?</dt><dd>a continuous function on a closed bounded interval attains a maximum and minimum {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does differentiability imply continuity, or the reverse?</dt><dd>differentiability implies continuity, not the reverse {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What function is continuous at 0 but not differentiable there?</dt><dd><var>|x|</var> at 0 {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -64,31 +64,31 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
       The derivative is the limit of the difference quotient, which means it is
       simultaneously a slope, an instantaneous rate, and the best linear
       approximation nearby.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is the definition of <var>f&prime;(x)</var>?</dt><dd><var>lim [f(x+h) - f(x)]/h</var> as <var>h &rarr; 0</var></dd></div>
-      <div class="item"><dt>What does the derivative mean geometrically?</dt><dd>the slope of the tangent line</dd></div>
-      <div class="item"><dt>What does the derivative of position with respect to time give?</dt><dd>velocity</dd></div>
-      <div class="item"><dt>What does a second derivative measure?</dt><dd>the rate of change of the rate &mdash; concavity</dd></div>
-      <div class="item"><dt>What is the linear approximation of <var>f</var> near <var>a</var>?</dt><dd><var>f(a) + f&prime;(a)(x - a)</var></dd></div>
+      <div class="item"><dt>What is the definition of <var>f&prime;(x)</var>?</dt><dd><var>lim [f(x+h) - f(x)]/h</var> as <var>h &rarr; 0</var> {% include knowledge_citation.html refs="calculus-derivative" %}</dd></div>
+      <div class="item"><dt>What does the derivative mean geometrically?</dt><dd>the slope of the tangent line {% include knowledge_citation.html refs="calculus-derivative" %}</dd></div>
+      <div class="item"><dt>What does the derivative of position with respect to time give?</dt><dd>velocity {% include knowledge_citation.html refs="calculus-derivative" %}</dd></div>
+      <div class="item"><dt>What does a second derivative measure?</dt><dd>the rate of change of the rate &mdash; concavity {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the linear approximation of <var>f</var> near <var>a</var>?</dt><dd><var>f(a) + f&prime;(a)(x - a)</var> {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
   <li class="concept">
     <h3 class="concept-title">Differentiation rules</h3>
     <p class="concept-claim">
-      Four rules cover nearly every function you will meet; the chain rule is
-      the one that actually requires understanding.
-    </p>
+      The power, product, quotient, and chain rules help differentiate
+      functions built from simpler ones.
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is the derivative of <var>x&#8319;</var>?</dt><dd><var>nx<sup>n-1</sup></var></dd></div>
-      <div class="item"><dt>What is the product rule?</dt><dd><var>f&prime;g + fg&prime;</var></dd></div>
-      <div class="item"><dt>What is the quotient rule?</dt><dd><var>(f&prime;g - fg&prime;)/g&sup2;</var></dd></div>
-      <div class="item"><dt>What is the chain rule?</dt><dd><var>f&prime;(g(x)) &middot; g&prime;(x)</var></dd></div>
-      <div class="item"><dt>What is the derivative of <var>e&#8339;</var>?</dt><dd><var>e&#8339;</var></dd></div>
-      <div class="item"><dt>What is the derivative of <var>ln x</var>?</dt><dd><var>1/x</var></dd></div>
-      <div class="item"><dt>What is the derivative of <var>sin x</var>?</dt><dd><var>cos x</var></dd></div>
-      <div class="item"><dt>What is the derivative of <var>cos x</var>?</dt><dd><var>-sin x</var></dd></div>
+      <div class="item"><dt>What is the derivative of <var>x&#8319;</var>?</dt><dd><var>nx<sup>n-1</sup></var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>For differentiable f and g, what is the derivative of fg?</dt><dd><var>f&prime;g + fg&prime;</var> {% include knowledge_citation.html refs="calculus-derivative-rules" %}</dd></div>
+      <div class="item"><dt>For differentiable f and g with g ≠ 0, what is the derivative of f/g?</dt><dd><var>(f&prime;g - fg&prime;)/g&sup2;</var> {% include knowledge_citation.html refs="calculus-derivative-rules" %}</dd></div>
+      <div class="item"><dt>What is the chain rule?</dt><dd><var>f&prime;(g(x)) &middot; g&prime;(x)</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the derivative of <var>e&#8339;</var>?</dt><dd><var>e&#8339;</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the derivative of <var>ln x</var>?</dt><dd><var>1/x</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the derivative of <var>sin x</var>?</dt><dd><var>cos x</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the derivative of <var>cos x</var>?</dt><dd><var>-sin x</var> {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -97,13 +97,13 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
     <p class="concept-claim">
       At an interior maximum or minimum of a differentiable function the
       derivative is zero, which converts optimisation into equation-solving.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is a critical point?</dt><dd>where the derivative is zero or undefined</dd></div>
-      <div class="item"><dt>Does a zero derivative guarantee an extremum?</dt><dd>no &mdash; consider <var>x&sup3;</var> at 0</dd></div>
-      <div class="item"><dt>What does a positive second derivative indicate?</dt><dd>concave up, so a local minimum at a critical point</dd></div>
-      <div class="item"><dt>What does the mean value theorem assert?</dt><dd>some interior point's slope equals the average slope</dd></div>
-      <div class="item"><dt>What must also be checked in a closed-interval optimisation?</dt><dd>the endpoints</dd></div>
+      <div class="item"><dt>What is a critical point?</dt><dd>where the derivative is zero or undefined {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does a zero derivative guarantee an extremum?</dt><dd>no &mdash; consider <var>x&sup3;</var> at 0 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a positive second derivative indicate?</dt><dd>concave up, so a local minimum at a critical point {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>For f continuous on [a,b] and differentiable on (a,b), what does the mean value theorem assert?</dt><dd>some interior point's slope equals the average slope {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What must also be checked in a closed-interval optimisation?</dt><dd>the endpoints {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -113,14 +113,14 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
       A definite integral is the limit of Riemann sums: the total of many small
       products, which is why it measures area, distance, mass, and work with
       one piece of machinery.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is a Riemann sum?</dt><dd>a sum of function values times subinterval widths</dd></div>
-      <div class="item"><dt>What does a definite integral of velocity give?</dt><dd>displacement</dd></div>
-      <div class="item"><dt>What does the integral sign's <var>dx</var> stand for?</dt><dd>the width of the vanishing slice</dd></div>
-      <div class="item"><dt>What does a negative definite integral mean?</dt><dd>the function was below the axis over that interval</dd></div>
-      <div class="item"><dt>What kind of result does a definite integral give?</dt><dd>a number</dd></div>
-      <div class="item"><dt>What kind of result does an indefinite integral give?</dt><dd>a family of antiderivatives</dd></div>
+      <div class="item"><dt>What is a Riemann sum?</dt><dd>a sum of function values times subinterval widths {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a definite integral of velocity give?</dt><dd>displacement {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the integral sign's <var>dx</var> stand for?</dt><dd>the width of the vanishing slice {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a negative definite integral mean for signed area?</dt><dd>area below the axis outweighs area above it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What kind of result does a definite integral give?</dt><dd>a number {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What kind of result does an indefinite integral give?</dt><dd>a family of antiderivatives {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -129,42 +129,44 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
     <p class="concept-claim">
       Differentiation and integration are inverse operations; this is the
       result that makes integrals computable instead of merely definable.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does the first part of the FTC say?</dt><dd>the derivative of the area-so-far function is the integrand</dd></div>
-      <div class="item"><dt>What does the second part let you compute?</dt><dd>a definite integral as <var>F(b) - F(a)</var></dd></div>
-      <div class="item"><dt>What is an antiderivative?</dt><dd>a function whose derivative is the given one</dd></div>
-      <div class="item"><dt>Why does an indefinite integral carry <var>+ C</var>?</dt><dd>constants differentiate to zero, so antiderivatives are a family</dd></div>
+      <div class="item"><dt>For continuous f, what is the derivative of F(x) = ∫ₐˣ f(t) dt?</dt><dd>f(x) {% include knowledge_citation.html refs="calculus-ftc" %}</dd></div>
+      <div class="item"><dt>If f is continuous on [a,b] and F is an antiderivative of f, how is ∫ₐᵇ f(x) dx evaluated?</dt><dd>a definite integral as <var>F(b) - F(a)</var> {% include knowledge_citation.html refs="calculus-ftc" %}</dd></div>
+      <div class="item"><dt>What is an antiderivative?</dt><dd>a function whose derivative is the given one {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does an indefinite integral carry <var>+ C</var>?</dt><dd>constants differentiate to zero, so antiderivatives are a family {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
   <li class="concept">
     <h3 class="concept-title">Techniques of integration</h3>
     <p class="concept-claim">
-      Integration has no algorithm; the techniques are pattern recognition,
-      and substitution plus parts covers most of what appears in practice.
-    </p>
+      Substitution and integration by parts reverse differentiation rules.
+      These methods can simplify integrals, although not every elementary
+      integrand has an elementary antiderivative.
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Which differentiation rule does <var>u</var>-substitution reverse?</dt><dd>the chain rule</dd></div>
-      <div class="item"><dt>Which rule does integration by parts reverse?</dt><dd>the product rule</dd></div>
-      <div class="item"><dt>What is the integration by parts formula?</dt><dd><var>&int;u dv = uv - &int;v du</var></dd></div>
-      <div class="item"><dt>What is <var>&int;1/x dx</var>?</dt><dd><var>ln|x| + C</var></dd></div>
-      <div class="item"><dt>What must change when substituting in a definite integral?</dt><dd>the limits, or convert back before evaluating</dd></div>
+      <div class="item"><dt>Which differentiation rule does <var>u</var>-substitution reverse?</dt><dd>the chain rule {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which rule does integration by parts reverse?</dt><dd>the product rule {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the integration by parts formula?</dt><dd><var>&int;u dv = uv - &int;v du</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is <var>&int;1/x dx</var>?</dt><dd><var>ln|x| + C</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What must change when substituting in a definite integral?</dt><dd>the limits, or convert back before evaluating {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
   <li class="concept">
     <h3 class="concept-title">Series and Taylor approximation</h3>
     <p class="concept-claim">
-      A smooth function can be rebuilt from its derivatives at a single point,
-      which is how transcendental functions get computed at all.
-    </p>
+      Taylor polynomials use derivatives at one point to approximate a function.
+      A Taylor series equals that function only where its remainder tends to zero;
+      smoothness alone does not guarantee this.
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does a Taylor series expand a function in terms of?</dt><dd>its derivatives at one point</dd></div>
-      <div class="item"><dt>What is the Taylor series of <var>e&#8339;</var> about 0?</dt><dd><var>1 + x + x&sup2;/2! + x&sup3;/3! + &hellip;</var></dd></div>
-      <div class="item"><dt>What is the first-order Taylor approximation also called?</dt><dd>the linearisation, or tangent line</dd></div>
-      <div class="item"><dt>What does a geometric series <var>&Sigma;r&#8319;</var> converge to for <var>|r| &lt; 1</var>?</dt><dd><var>1/(1-r)</var></dd></div>
-      <div class="item"><dt>What does the radius of convergence bound?</dt><dd>where the series represents the function</dd></div>
+      <div class="item"><dt>What does a Taylor series expand a function in terms of?</dt><dd>its derivatives at one point {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the Taylor series of <var>e&#8339;</var> about 0?</dt><dd><var>1 + x + x&sup2;/2! + x&sup3;/3! + &hellip;</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the first-order Taylor approximation also called?</dt><dd>the linearisation, or tangent line {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a geometric series <var>&Sigma;r&#8319;</var> converge to for <var>|r| &lt; 1</var>?</dt><dd><var>1/(1-r)</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the radius of convergence specify for a power series?</dt><dd>the distance from its center inside which it converges; check endpoints separately {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -174,12 +176,12 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
       With more than one input, the derivative becomes a vector of partial
       derivatives pointing uphill; this is the form calculus takes in physics,
       statistics, and machine learning.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is a partial derivative?</dt><dd>the derivative in one variable, holding the others fixed</dd></div>
-      <div class="item"><dt>What does the gradient point toward?</dt><dd>the direction of steepest increase</dd></div>
-      <div class="item"><dt>What is true of the gradient at an interior extremum?</dt><dd>it is the zero vector</dd></div>
-      <div class="item"><dt>What does a double integral accumulate?</dt><dd>a quantity over a region of the plane</dd></div>
+      <div class="item"><dt>What is a partial derivative?</dt><dd>the derivative in one variable, holding the others fixed {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the gradient point toward?</dt><dd>the direction of steepest increase {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>For a differentiable function, what is true of the gradient at an interior local extremum?</dt><dd>it is the zero vector {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a double integral accumulate?</dt><dd>a quantity over a region of the plane {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -198,7 +200,8 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
         <li>Cancel <var>h</var> (legal, since <var>h &ne; 0</var> in the limit process): <var>2x + h</var>.</li>
         <li>Let <var>h &rarr; 0</var>: <var>f&prime;(x) = 2x</var>.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html refs="calculus-derivative" kind="method" %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -212,7 +215,8 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
         <li>Derivative of inner: <var>6x</var>.</li>
         <li>Multiply: <var>y&prime; = 6x cos(3x&sup2; + 1)</var>.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html refs="calculus-chain-rule" kind="method" %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -230,7 +234,8 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
         <li><var>dy/dt = -x(dx/dt)/y = -(3)(0.5)/4 = -0.375</var> m/s.</li>
         <li>Negative, so the top is falling &mdash; at 0.375 m/s.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -247,7 +252,8 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
         <li><var>A&Prime; = -2 &lt; 0</var>, so it is a maximum; endpoints give area 0.</li>
         <li>The square, 10 &times; 10, area 100 m&sup2;.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -265,7 +271,8 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
         <li>As <var>n &rarr; &infin;</var> this tends to <var>2/6 = 1/3</var>.</li>
         <li>By the FTC: antiderivative <var>x&sup3;/3</var>, so the integral is <var>1/3 - 0 = 1/3</var>. &#10003;</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -279,7 +286,8 @@ description: "Notes on Calculus in Joe Torreggiani's knowledge base: Limits, der
         <li><var>= u&#8308;/4 + C</var>.</li>
         <li>Back-substitute: <var>(x&sup2; + 5)&#8308;/4 + C</var>.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
 </ol>

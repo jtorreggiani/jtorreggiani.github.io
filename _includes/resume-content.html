@@ -1,0 +1,66 @@
+<header class="page-header">
+  <div class="container container--narrow resume-intro">
+    <h1 class="page-title">{{ site.name }}</h1>
+    <p class="resume-headline">{{ site.data.resume.headline | escape }}</p>
+
+    <ul class="resume-contact" role="list">
+      <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+      {% for network in site.social %}
+      <li><a href="{{ network.url }}">{{ network.title | capitalize }}</a></li>
+      {% endfor %}
+    </ul>
+    {% unless include.print %}
+    <p class="resume-downloads">
+      <a class="btn btn-primary" href="{{ '/downloads/joe-torreggiani-resume.pdf' | relative_url }}" download>Download PDF</a>
+      <a class="btn" href="{{ '/downloads/joe-torreggiani-resume.txt' | relative_url }}" download>Plain text</a>
+    </p>
+    {% endunless %}
+  </div>
+</header>
+
+<div class="page-content">
+
+<section class="section" id="resume-summary" aria-labelledby="resume-summary-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading resume-section-heading" id="resume-summary-heading">Summary</h2>
+    <p class="resume-summary">{{ site.data.resume.summary | escape }}</p>
+  </div>
+</section>
+
+<section class="section section--alt" id="resume-skills" aria-labelledby="resume-skills-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading resume-section-heading" id="resume-skills-heading">Core Skills</h2>
+    <dl class="resume-skills">
+      {% for skill in site.data.resume.skills %}
+      <div class="resume-skill-group"><dt>{{ skill.label | escape }}</dt><dd>{{ skill.value | escape }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="resume-experience" aria-labelledby="resume-experience-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading resume-section-heading" id="resume-experience-heading">Professional Experience</h2>
+
+    {% include resume-entries.html entries=site.data.resume.experience %}
+  </div>
+</section>
+
+<section class="section section--alt" id="resume-education" aria-labelledby="resume-education-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading resume-section-heading" id="resume-education-heading">Education</h2>
+
+    {% include resume-entries.html entries=site.data.resume.education %}
+  </div>
+</section>
+
+{% unless include.print %}
+<section class="section" id="resume-contact" aria-labelledby="resume-contact-heading">
+  <div class="container container--narrow page-cta">
+    <h2 class="section-heading" id="resume-contact-heading">Interested in working together?</h2>
+    <p><a href="{{ site.baseurl }}/#contact" class="btn btn-primary">Get in touch</a></p>
+  </div>
+</section>
+{% endunless %}
+
+</div>

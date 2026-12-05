@@ -9,12 +9,12 @@ description: "Choose each item at most once while respecting a capacity limit."
 ---
 
 <h2 id="idea">The whole, before the parts</h2>
-<p>The 0/1 knapsack problem chooses the most valuable set of items that fits a weight limit, with each item available once. It connects a whole packing decision to smaller choices about which items to include.</p>
+<p>The 0/1 knapsack problem chooses the most valuable set of items that fits a weight limit, with each item available once. It connects a whole packing decision to smaller choices about which items to include. {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
 <h2>Terminology and core concepts</h2>
-<p>Each item has a positive integer weight and a value. Choose a subset with maximum total value whose weight fits a non-negative integer capacity. The “0/1” means each item is either excluded or included once. Let best[c] be the best value fitting capacity c using only items processed so far. For each item, compare skipping it with taking it plus the best value at capacity c - weight from the previous stage. Walking capacities downward preserves that previous-stage answer.</p>
+<p>Each item has a positive integer weight and a value. Choose a subset with maximum total value whose weight fits a non-negative integer capacity. The “0/1” means each item is either excluded or included once. Let best[c] be the best value fitting capacity c using only items processed so far. For each item, compare skipping it with taking it plus the best value at capacity c - weight from the previous stage. Walking capacities downward preserves that previous-stage answer. {% include knowledge_citation.html %}</p>
 
 {% include knowledge_study_sequence.html %}
 
@@ -32,7 +32,7 @@ after (4,5)       0  0  3  4  5  7</pre>
 <h2 id="code">Implement it in Python</h2>
 <p>Read the loop alongside the trace, then run this self-contained example with Python 3.
 The assertions show expected results. Inputs use ordinary Python lists and dictionaries;
-comparisons and numeric operations are assumed to behave normally.</p>
+comparisons and numeric operations are assumed to behave normally. {% include knowledge_citation.html %}</p>
 <div class="code-example" tabindex="0" role="region" aria-label="Python implementation of 0/1 Knapsack">
 {% highlight python %}
 def knapsack(items, capacity):
@@ -51,18 +51,20 @@ assert knapsack([(2, 3)], 4) == 3  # Cannot use the item twice.
 assert knapsack([], 5) == 0
 assert knapsack([(2, 3)], 0) == 0
 {% endhighlight %}
+
+<p class="code-reference">{% include knowledge_citation.html %}</p>
 </div>
 
 <h2 id="analysis">Analyze the cost</h2>
-<p>For n items and capacity C, the bound is O(nC) time plus input validation, and O(C) extra space. This is pseudo-polynomial because C is a numeric capacity rather than its encoded length. It returns an optimal value; recovering the chosen items requires storing additional decisions.</p>
+<p>For n items and capacity C, the bound is O(nC) time plus input validation, and O(C) extra space. This is pseudo-polynomial because C is a numeric capacity rather than its encoded length. It returns an optimal value; recovering the chosen items requires storing additional decisions. {% include knowledge_citation.html %}</p>
 <h3>A mistake to watch for</h3>
-<p>Ascending capacity order lets the current item feed its own update, solving the unlimited-copy problem instead. This formulation allows unused capacity and an empty subset; it does not require an exact fill.</p>
+<p>Ascending capacity order lets the current item feed its own update, solving the unlimited-copy problem instead. This formulation allows unused capacity and an empty subset; it does not require an exact fill. {% include knowledge_citation.html %}</p>
 
 <h2 id="practice">Practice and recall</h2>
 <ol class="problem-list">
   <li class="problem">
     <p class="problem-ask">With only item (2, 3) and capacity 4, why must the answer be 3 rather than 6?</p>
-    <p>Work it out before opening the solution.</p>
+    <p>Work it out before opening the solution. {% include knowledge_citation.html %}</p>
     <details class="problem-steps">
       <summary>Show the reasoning</summary>
       <ol>
@@ -70,14 +72,15 @@ assert knapsack([(2, 3)], 0) == 0
     <li>The update uses zero plus 3, representing one copy.</li>
     <li>Capacity 2 is updated later, so its new value cannot feed capacity 4 in the same pass.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 </ol>
 <dl class="item-list">
-  <div class="item"><dt>Why are capacities processed in descending order?</dt><dd>To avoid using the current item more than once.</dd></div>
+  <div class="item"><dt>Why are capacities processed in descending order?</dt><dd>To avoid using the current item more than once. {% include knowledge_citation.html %}</dd></div>
 </dl>
 <p>To check your understanding, reproduce the implementation without looking, explain why
-its main step is safe, and test an edge case before moving to the next algorithm.</p>
+its main step is safe, and test an edge case before moving to the next algorithm. {% include knowledge_citation.html %}</p>
 
 <h2>Sources</h2>
 <ul class="source-list">

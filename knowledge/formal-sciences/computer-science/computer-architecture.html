@@ -18,7 +18,7 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
   and the instructions are the interface on which all software stands.
   Every layer can be understood &mdash; and verified &mdash; while
   ignoring the ones beneath it.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -32,13 +32,13 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
       <em>two's complement</em>: a number's negation is its bits flipped
       plus one, which lets a single adder circuit serve addition and
       subtraction alike.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>How is a number negated in two's complement?</dt><dd>flip every bit, then add one</dd></div>
-      <div class="item"><dt>Why does two's complement exist at all?</dt><dd>so one adder handles addition and subtraction</dd></div>
-      <div class="item"><dt>What does the leading bit indicate in two's complement?</dt><dd>the sign &mdash; 1 means negative</dd></div>
-      <div class="item"><dt>What is the range of an 8-bit two's complement integer?</dt><dd>-128 to 127</dd></div>
-      <div class="item"><dt>What is overflow?</dt><dd>a result too large for the bits, wrapping around</dd></div>
+      <div class="item"><dt>How is a number negated in two's complement?</dt><dd>flip every bit, then add one {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does two's complement exist at all?</dt><dd>so one adder handles addition and subtraction {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the leading bit indicate in two's complement?</dt><dd>the sign &mdash; 1 means negative {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the range of an 8-bit two's complement integer?</dt><dd>-128 to 127 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is overflow?</dt><dd>a result too large for the bits, wrapping around {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -49,13 +49,13 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
       connective on voltages read as true and false &mdash; AND, OR, NOT in
       hardware &mdash; and the NAND gate alone suffices, since every
       truth-functional connective can be built from it.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does a gate compute?</dt><dd>one truth-functional connective, in voltage</dd></div>
-      <div class="item"><dt>What does a NAND gate output?</dt><dd>false only when both inputs are true</dd></div>
-      <div class="item"><dt>How is NOT built from NAND?</dt><dd>feed the input to both NAND inputs</dd></div>
-      <div class="item"><dt>Why does NAND's sufficiency matter to manufacturing?</dt><dd>a chip needs only one perfected gate type</dd></div>
-      <div class="item"><dt>What does a truth table specify about a circuit?</dt><dd>its output for every combination of inputs</dd></div>
+      <div class="item"><dt>What does a gate compute?</dt><dd>one truth-functional connective, in voltage {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a NAND gate output?</dt><dd>false only when both inputs are true {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How is NOT built from NAND?</dt><dd>feed the input to both NAND inputs {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does NAND's sufficiency matter to manufacturing?</dt><dd>a chip needs only one perfected gate type {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a truth table specify about a circuit?</dt><dd>its output for every combination of inputs {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -67,13 +67,13 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
       <em>full adder</em>, which adds two bits plus a carry; chained,
       full adders add whole numbers, and with two's complement the same
       chain subtracts.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What defines a combinational circuit?</dt><dd>outputs depend only on current inputs</dd></div>
-      <div class="item"><dt>What are a full adder's three inputs?</dt><dd>two addend bits and a carry in</dd></div>
-      <div class="item"><dt>What are its two outputs?</dt><dd>a sum bit and a carry out</dd></div>
-      <div class="item"><dt>How do full adders add 32-bit numbers?</dt><dd>32 of them chained, each carry feeding the next</dd></div>
-      <div class="item"><dt>What does a multiplexer do?</dt><dd>selects one of several inputs by a control value</dd></div>
+      <div class="item"><dt>What defines a combinational circuit?</dt><dd>outputs depend only on current inputs {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What are a full adder's three inputs?</dt><dd>two addend bits and a carry in {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What are its two outputs?</dt><dd>a sum bit and a carry out {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How do full adders add 32-bit numbers?</dt><dd>32 of them chained, each carry feeding the next {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a multiplexer do?</dt><dd>selects one of several inputs by a control value {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -84,13 +84,13 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
       &mdash; that loop is the <em>flip-flop</em>, the unit of hardware
       memory; a <em>clock</em> then beats time, letting every flip-flop
       update once per tick so the machine moves in discrete, orderly steps.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What circuit trick lets hardware remember?</dt><dd>feeding a circuit's output back into itself</dd></div>
-      <div class="item"><dt>What does a flip-flop store?</dt><dd>one bit</dd></div>
-      <div class="item"><dt>What does the clock impose on the circuit?</dt><dd>discrete steps &mdash; state changes only on the tick</dd></div>
-      <div class="item"><dt>What is a register?</dt><dd>a row of flip-flops holding one machine word</dd></div>
-      <div class="item"><dt>What bounds how fast the clock may tick?</dt><dd>the slowest signal path between flip-flops</dd></div>
+      <div class="item"><dt>What circuit trick lets hardware remember?</dt><dd>feeding a circuit's output back into itself {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a flip-flop store?</dt><dd>one bit {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the clock impose on the circuit?</dt><dd>discrete steps &mdash; state changes only on the tick {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a register?</dt><dd>a row of flip-flops holding one machine word {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What bounds how fast the clock may tick?</dt><dd>the slowest signal path between flip-flops {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -102,15 +102,15 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
       endless <em>fetch-decode-execute</em> cycle: fetch the instruction
       the program counter points at, decode what it asks, execute it, and
       advance the counter.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Where does a stored-program machine keep instructions?</dt><dd>in the same memory as data</dd></div>
-      <div class="item"><dt>What does the program counter hold?</dt><dd>the address of the next instruction</dd></div>
-      <div class="item"><dt>Which step begins the basic instruction cycle?</dt><dd>fetch</dd></div>
-      <div class="item"><dt>In the basic instruction cycle: fetch, […], execute.</dt><dd>decode</dd></div>
-      <div class="item"><dt>Which step follows decoding in the basic instruction cycle?</dt><dd>execute</dd></div>
-      <div class="item"><dt>How does a jump instruction change the cycle?</dt><dd>it writes the program counter instead of advancing it</dd></div>
-      <div class="item"><dt>What earlier idea does storing programs in memory embody?</dt><dd>programs are data</dd></div>
+      <div class="item"><dt>Where does a stored-program machine keep instructions?</dt><dd>in the same memory as data {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the program counter hold?</dt><dd>the address of the next instruction {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which step begins the basic instruction cycle?</dt><dd>fetch {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>In the basic instruction cycle: fetch, […], execute.</dt><dd>decode {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which step follows decoding in the basic instruction cycle?</dt><dd>execute {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does a jump instruction change the cycle?</dt><dd>it writes the program counter instead of advancing it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What earlier idea does storing programs in memory embody?</dt><dd>programs are data {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -122,13 +122,13 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
       &mdash; so chips can be redesigned freely underneath while old
       programs keep running, the clearest industrial payoff of abstraction
       there is.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does an instruction set architecture specify?</dt><dd>the instructions, registers, and memory model software may use</dd></div>
-      <div class="item"><dt>What does it deliberately hide?</dt><dd>the circuit-level implementation</dd></div>
-      <div class="item"><dt>Why do decades-old programs run on new chips?</dt><dd>the instruction set interface was kept stable</dd></div>
-      <div class="item"><dt>What typically distinguishes a RISC-style design?</dt><dd>few simple instructions, uniform in format</dd></div>
-      <div class="item"><dt>What does a compiler target?</dt><dd>the instruction set, not the circuitry</dd></div>
+      <div class="item"><dt>What does an instruction set architecture specify?</dt><dd>the instructions, registers, and memory model software may use {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does it deliberately hide?</dt><dd>the circuit-level implementation {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why do decades-old programs run on new chips?</dt><dd>the instruction set interface was kept stable {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What typically distinguishes a RISC-style design?</dt><dd>few simple instructions, uniform in format {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a compiler target?</dt><dd>the instruction set, not the circuitry {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -140,14 +140,14 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
       recently used memory), main memory, disk &mdash; and the scheme works
       because programs exhibit <em>locality</em>: they reuse what they just
       touched and what sits next to it.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What trade-off forces a memory hierarchy?</dt><dd>fast memory is small; large memory is slow</dd></div>
-      <div class="item"><dt>What does a cache hold?</dt><dd>copies of recently used memory</dd></div>
-      <div class="item"><dt>What is temporal locality?</dt><dd>what was just used will likely be used again</dd></div>
-      <div class="item"><dt>What is spatial locality?</dt><dd>neighbours of what was used will likely be used</dd></div>
-      <div class="item"><dt>What is a cache miss?</dt><dd>a lookup not found in the cache, fetched from below</dd></div>
-      <div class="item"><dt>Why does traversing an array beat chasing pointers, in the hardware's eyes?</dt><dd>contiguous access rides spatial locality; scattered nodes miss</dd></div>
+      <div class="item"><dt>What trade-off forces a memory hierarchy?</dt><dd>fast memory is small; large memory is slow {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a cache hold?</dt><dd>copies of recently used memory {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is temporal locality?</dt><dd>what was just used will likely be used again {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is spatial locality?</dt><dd>neighbours of what was used will likely be used {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a cache miss?</dt><dd>a lookup not found in the cache, fetched from below {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does traversing an array beat chasing pointers, in the hardware's eyes?</dt><dd>contiguous access rides spatial locality; scattered nodes miss {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -159,13 +159,13 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
       fetched &mdash; multiplying throughput without speeding any single
       instruction, at the price of <em>hazards</em> when one instruction
       needs a result its neighbour has not produced.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does pipelining overlap?</dt><dd>the cycle stages of consecutive instructions</dd></div>
-      <div class="item"><dt>Does pipelining speed up a single instruction?</dt><dd>no &mdash; it raises throughput, not instruction speed</dd></div>
-      <div class="item"><dt>What is a hazard?</dt><dd>an instruction needing a result not yet produced</dd></div>
-      <div class="item"><dt>Why are branches costly in a pipeline?</dt><dd>until the branch resolves, the fetched successors may be wrong</dd></div>
-      <div class="item"><dt>What does branch prediction gamble on?</dt><dd>which way the branch will go, to keep the pipeline full</dd></div>
+      <div class="item"><dt>What does pipelining overlap?</dt><dd>the cycle stages of consecutive instructions {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does pipelining speed up a single instruction?</dt><dd>no &mdash; it raises throughput, not instruction speed {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a hazard?</dt><dd>an instruction needing a result not yet produced {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why are branches costly in a pipeline?</dt><dd>until the branch resolves, the fetched successors may be wrong {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does branch prediction gamble on?</dt><dd>which way the branch will go, to keep the pipeline full {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -185,7 +185,8 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
         <li>00001101 = 13, and 50 - 37 = 13. &#10003;</li>
         <li>No subtractor was used &mdash; the adder did it, which is the design's whole point.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -200,7 +201,8 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
         <li>Carry-out is 1 when at least two inputs are 1: (<var>a</var> AND <var>b</var>) OR (<var>c</var> AND (<var>a</var> XOR <var>b</var>)).</li>
         <li>Both are truth-functional, so both are gates &mdash; the adder is logic, nothing more.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -220,7 +222,8 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
         <li>Decode and execute: R1 &larr; R1 + R2 = 7 + 5 = 12.</li>
         <li>State after two cycles: counter 2, R1 = 12, R2 = 5 &mdash; and the instructions were just bytes in the same memory as the 7.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -235,7 +238,8 @@ description: "Notes on Computer Architecture in Joe Torreggiani's knowledge base
         <li>Total &asymp; 1,004 ns &mdash; nearly 5&times; throughput, though each instruction still takes 5 ns start to finish.</li>
         <li>Hazards would insert stalls and eat into the 5&times;; the estimate is the ceiling.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 </ol>
 

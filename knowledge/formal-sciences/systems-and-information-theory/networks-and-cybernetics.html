@@ -18,7 +18,7 @@ description: "Notes on Networks and Cybernetics in Joe Torreggiani's knowledge b
   Cybernetics then supplies the other half: a system wired with feedback
   can be governed, and there is a hard rule about how much variety the
   governor must command to do it.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -31,13 +31,13 @@ description: "Notes on Networks and Cybernetics in Joe Torreggiani's knowledge b
       A network is a graph: nodes joined by edges, with a node's degree
       counting its edges &mdash; and because every edge touches two nodes,
       the degrees across any network always sum to twice the edge count.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is a node's degree?</dt><dd>the number of edges touching it</dd></div>
-      <div class="item"><dt>Why do all degrees sum to twice the edge count?</dt><dd>each edge contributes to two nodes' degrees</dd></div>
-      <div class="item"><dt>Can a network have exactly one node of odd degree?</dt><dd>no &mdash; the degree sum must be even</dd></div>
-      <div class="item"><dt>In a friendship network, what is an edge?</dt><dd>one friendship between two people</dd></div>
-      <div class="item"><dt>What does a directed edge add that an undirected one lacks?</dt><dd>a one-way direction of flow</dd></div>
+      <div class="item"><dt>What is a node's degree?</dt><dd>the number of edges touching it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why do all degrees sum to twice the edge count?</dt><dd>each edge contributes to two nodes' degrees {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Can a network have exactly one node of odd degree?</dt><dd>no &mdash; the degree sum must be even {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>In a friendship network, what is an edge?</dt><dd>one friendship between two people {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a directed edge add that an undirected one lacks?</dt><dd>a one-way direction of flow {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -48,13 +48,13 @@ description: "Notes on Networks and Cybernetics in Joe Torreggiani's knowledge b
       networks are small worlds: average path lengths stay short even in
       huge networks, because a few long-range edges shortcut the local
       clusters.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does path length count?</dt><dd>the edges traversed between two nodes</dd></div>
-      <div class="item"><dt>What makes a large network a small world?</dt><dd>short average paths between any two nodes</dd></div>
-      <div class="item"><dt>What do a few random long-range edges do to average path length?</dt><dd>collapse it</dd></div>
-      <div class="item"><dt>What did Milgram's letter-forwarding experiment suggest?</dt><dd>strangers connect in roughly six steps</dd></div>
-      <div class="item"><dt>Why do local clusters alone not make a small world?</dt><dd>without shortcuts, paths across the network stay long</dd></div>
+      <div class="item"><dt>What does path length count?</dt><dd>the edges traversed between two nodes {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What makes a large network a small world?</dt><dd>short average paths between any two nodes {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What do a few random long-range edges do to average path length?</dt><dd>collapse it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What did Milgram's letter-forwarding experiment suggest?</dt><dd>strangers connect in roughly six steps {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why do local clusters alone not make a small world?</dt><dd>without shortcuts, paths across the network stay long {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -65,13 +65,13 @@ description: "Notes on Networks and Cybernetics in Joe Torreggiani's knowledge b
       edges while a handful of hubs have enormously many, a pattern fed by
       preferential attachment &mdash; new edges favor already-well-connected
       nodes, a reinforcing loop.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is a hub?</dt><dd>a node with far more edges than typical</dd></div>
-      <div class="item"><dt>What is preferential attachment?</dt><dd>new edges favoring already-well-connected nodes</dd></div>
-      <div class="item"><dt>Which loop type does preferential attachment embody?</dt><dd>a reinforcing loop</dd></div>
-      <div class="item"><dt>Is the typical node in a hub-dominated network well connected?</dt><dd>no &mdash; most nodes have few edges</dd></div>
-      <div class="item"><dt>Why is "average degree" misleading in such networks?</dt><dd>hubs drag the average far above the typical node</dd></div>
+      <div class="item"><dt>What is a hub?</dt><dd>a node with far more edges than typical {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is preferential attachment?</dt><dd>new edges favoring already-well-connected nodes {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which loop type does preferential attachment embody?</dt><dd>a reinforcing loop {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is the typical node in a hub-dominated network well connected?</dt><dd>no &mdash; most nodes have few edges {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is "average degree" misleading in such networks?</dt><dd>hubs drag the average far above the typical node {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -81,12 +81,12 @@ description: "Notes on Networks and Cybernetics in Joe Torreggiani's knowledge b
       Clustering measures how often a node's neighbors are also linked to
       each other &mdash; whether your friends are friends &mdash; and high
       clustering means the network is built of tight local triangles.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What question does clustering answer?</dt><dd>how often a node's neighbors link to each other</dd></div>
-      <div class="item"><dt>What shape is the signature of clustering?</dt><dd>the triangle</dd></div>
-      <div class="item"><dt>What does high clustering do to local rumor spread?</dt><dd>speeds it &mdash; then traps it locally</dd></div>
-      <div class="item"><dt>Which edges carry news between clusters?</dt><dd>the sparse bridges linking them</dd></div>
+      <div class="item"><dt>What question does clustering answer?</dt><dd>how often a node's neighbors link to each other {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What shape is the signature of clustering?</dt><dd>the triangle {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does high clustering do to local rumor spread?</dt><dd>speeds it &mdash; then traps it locally {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which edges carry news between clusters?</dt><dd>the sparse bridges linking them {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -97,13 +97,13 @@ description: "Notes on Networks and Cybernetics in Joe Torreggiani's knowledge b
       takes off only when each carrier passes it to more than one other on
       average; below that threshold it dies out, and hubs matter because
       one infected hub reaches many nodes at once.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is the takeoff condition for contagion?</dt><dd>each carrier infects more than one other on average</dd></div>
-      <div class="item"><dt>What happens when the average falls below one?</dt><dd>the spread dies out</dd></div>
-      <div class="item"><dt>Why do hubs accelerate epidemics?</dt><dd>one infected hub exposes many nodes at once</dd></div>
-      <div class="item"><dt>Why does immunizing hubs beat immunizing at random?</dt><dd>hubs carry a disproportionate share of paths</dd></div>
-      <div class="item"><dt>What does a financial contagion travel along?</dt><dd>edges of mutual exposure between institutions</dd></div>
+      <div class="item"><dt>What is the takeoff condition for contagion?</dt><dd>each carrier infects more than one other on average {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What happens when the average falls below one?</dt><dd>the spread dies out {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why do hubs accelerate epidemics?</dt><dd>one infected hub exposes many nodes at once {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does immunizing hubs beat immunizing at random?</dt><dd>hubs carry a disproportionate share of paths {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a financial contagion travel along?</dt><dd>edges of mutual exposure between institutions {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -114,12 +114,12 @@ description: "Notes on Networks and Cybernetics in Joe Torreggiani's knowledge b
       failed node is almost always minor &mdash; yet shatter under
       targeted removal of hubs: robustness and fragility are two faces of
       the same skewed structure.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Why do random failures rarely hurt a hub-dominated network?</dt><dd>a random node is almost never a hub</dd></div>
-      <div class="item"><dt>What attack breaks such a network fastest?</dt><dd>removing hubs in order of degree</dd></div>
-      <div class="item"><dt>What single structural fact produces both behaviors?</dt><dd>the skewed degree distribution</dd></div>
-      <div class="item"><dt>What is the resilience cost of consolidating onto one giant hub?</dt><dd>a single point whose loss fragments the network</dd></div>
+      <div class="item"><dt>Why do random failures rarely hurt a hub-dominated network?</dt><dd>a random node is almost never a hub {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What attack breaks such a network fastest?</dt><dd>removing hubs in order of degree {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What single structural fact produces both behaviors?</dt><dd>the skewed degree distribution {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the resilience cost of consolidating onto one giant hub?</dt><dd>a single point whose loss fragments the network {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -130,13 +130,13 @@ description: "Notes on Networks and Cybernetics in Joe Torreggiani's knowledge b
       body, organization &mdash; governed by sensing its state, comparing
       to a goal, and acting on the gap, which makes the balancing loop its
       universal unit of government.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What three steps make up cybernetic steering?</dt><dd>sense the state, compare to goal, act on the gap</dd></div>
-      <div class="item"><dt>Which loop type is the unit of cybernetic control?</dt><dd>the balancing loop</dd></div>
-      <div class="item"><dt>What claim made cybernetics a single field?</dt><dd>machines and organisms steer by the same loop</dd></div>
-      <div class="item"><dt>What does a governor need from the system it steers?</dt><dd>timely information about its state</dd></div>
-      <div class="item"><dt>What does degrading the sensing channel do to control?</dt><dd>delays correction and invites oscillation</dd></div>
+      <div class="item"><dt>What three steps make up cybernetic steering?</dt><dd>sense the state, compare to goal, act on the gap {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which loop type is the unit of cybernetic control?</dt><dd>the balancing loop {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What claim made cybernetics a single field?</dt><dd>machines and organisms steer by the same loop {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a governor need from the system it steers?</dt><dd>timely information about its state {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does degrading the sensing channel do to control?</dt><dd>delays correction and invites oscillation {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -147,13 +147,13 @@ description: "Notes on Networks and Cybernetics in Joe Torreggiani's knowledge b
       steady only if it commands at least as many distinct responses as
       the disturbances it must absorb &mdash; only variety can destroy
       variety.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What must a controller's variety match or exceed?</dt><dd>the variety of the disturbances</dd></div>
-      <div class="item"><dt>A thermostat with only "heat on/off" faces humidity swings too. Can it regulate them?</dt><dd>no &mdash; it lacks a response for that disturbance</dd></div>
-      <div class="item"><dt>Besides adding responses, how else can the law be satisfied?</dt><dd>filter disturbances out before they arrive</dd></div>
-      <div class="item"><dt>Why do rigid one-rule policies fail in varied environments?</dt><dd>one response cannot absorb many disturbances</dd></div>
-      <div class="item"><dt>What does delegation do for a governor's variety?</dt><dd>multiplies responses by adding local controllers</dd></div>
+      <div class="item"><dt>What must a controller's variety match or exceed?</dt><dd>the variety of the disturbances {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>A thermostat with only "heat on/off" faces humidity swings too. Can it regulate them?</dt><dd>no &mdash; it lacks a response for that disturbance {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Besides adding responses, how else can the law be satisfied?</dt><dd>filter disturbances out before they arrive {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why do rigid one-rule policies fail in varied environments?</dt><dd>one response cannot absorb many disturbances {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does delegation do for a governor's variety?</dt><dd>multiplies responses by adding local controllers {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -164,12 +164,12 @@ description: "Notes on Networks and Cybernetics in Joe Torreggiani's knowledge b
       a moving target: agents respond to the rules, so any fixed rule gets
       gamed, and steering shifts from commanding actions to shaping the
       incentives and information the network carries.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Why do fixed rules decay in adaptive systems?</dt><dd>agents learn the rule and adapt around it</dd></div>
-      <div class="item"><dt>A metric becomes a target and stops measuring well. Why?</dt><dd>agents optimize the metric, not the goal behind it</dd></div>
-      <div class="item"><dt>What should a governor of adaptive agents shape instead of actions?</dt><dd>incentives and information flows</dd></div>
-      <div class="item"><dt>Why must governance of an adaptive system itself adapt?</dt><dd>its disturbances keep generating new variety</dd></div>
+      <div class="item"><dt>Why do fixed rules decay in adaptive systems?</dt><dd>agents learn the rule and adapt around it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>A metric becomes a target and stops measuring well. Why?</dt><dd>agents optimize the metric, not the goal behind it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What should a governor of adaptive agents shape instead of actions?</dt><dd>incentives and information flows {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why must governance of an adaptive system itself adapt?</dt><dd>its disturbances keep generating new variety {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -192,7 +192,8 @@ description: "Notes on Networks and Cybernetics in Joe Torreggiani's knowledge b
         <li>27 is odd &mdash; contradiction. The arrangement is impossible.</li>
         <li>General moral: nodes of odd degree always come in pairs.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
 </ol>

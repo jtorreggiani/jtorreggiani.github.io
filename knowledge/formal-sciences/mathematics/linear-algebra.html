@@ -20,7 +20,7 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
   It is also the one topic here whose payoff is immediate everywhere else:
   quantum mechanics, statistics, graphics, and machine learning are all this
   material in different notation.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -32,13 +32,13 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
     <p class="concept-claim">
       A vector space is any set where adding and scaling behave as expected, so
       the theory applies at once to arrows, polynomials, and functions.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What two operations define a vector space?</dt><dd>vector addition and scalar multiplication</dd></div>
-      <div class="item"><dt>What is a linear combination?</dt><dd>a sum of scaled vectors</dd></div>
-      <div class="item"><dt>What is the span of a set of vectors?</dt><dd>the set of all their linear combinations</dd></div>
-      <div class="item"><dt>What is a subspace?</dt><dd>a subset closed under addition and scaling</dd></div>
-      <div class="item"><dt>Must every subspace contain the zero vector?</dt><dd>yes</dd></div>
+      <div class="item"><dt>What two operations define a vector space?</dt><dd>vector addition and scalar multiplication {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a linear combination?</dt><dd>a sum of scaled vectors {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the span of a set of vectors?</dt><dd>the set of all their linear combinations {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a subspace?</dt><dd>a subset closed under addition and scaling {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Must every subspace contain the zero vector?</dt><dd>yes {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -47,13 +47,13 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
     <p class="concept-claim">
       A basis is a minimal spanning set, and dimension is how many vectors that
       takes &mdash; the count is the same whichever basis you pick.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>When is a set of vectors linearly dependent?</dt><dd>when one is a linear combination of the others</dd></div>
-      <div class="item"><dt>What is a basis?</dt><dd>a linearly independent spanning set</dd></div>
-      <div class="item"><dt>What is the dimension of a space?</dt><dd>the number of vectors in any basis</dd></div>
-      <div class="item"><dt>How many vectors can be independent in <var>&#8477;&sup3;</var>?</dt><dd>at most three</dd></div>
-      <div class="item"><dt>What do coordinates of a vector depend on?</dt><dd>the chosen basis</dd></div>
+      <div class="item"><dt>When is a set of vectors linearly dependent?</dt><dd>when one is a linear combination of the others {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a basis?</dt><dd>a linearly independent spanning set {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the dimension of a space?</dt><dd>the number of vectors in any basis {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How many vectors can be independent in <var>&#8477;&sup3;</var>?</dt><dd>at most three {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What do coordinates of a vector depend on?</dt><dd>the chosen basis {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -63,13 +63,13 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
       Every matrix is a function satisfying <var>A(cx + y) = cAx + Ay</var>, and
       its columns are the images of the basis vectors &mdash; which is the one
       fact that makes matrix multiplication guessable rather than memorised.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What do the columns of <var>A</var> represent?</dt><dd>where <var>A</var> sends each basis vector</dd></div>
-      <div class="item"><dt>What does matrix multiplication correspond to?</dt><dd>composition of the two maps</dd></div>
-      <div class="item"><dt>Why is matrix multiplication not commutative?</dt><dd>composing functions in the other order is a different function</dd></div>
-      <div class="item"><dt>What shape must <var>A</var> and <var>B</var> have for <var>AB</var> to exist?</dt><dd>columns of <var>A</var> must match rows of <var>B</var></dd></div>
-      <div class="item"><dt>What does the identity matrix do?</dt><dd>leaves every vector unchanged</dd></div>
+      <div class="item"><dt>What do the columns of <var>A</var> represent?</dt><dd>where <var>A</var> sends each basis vector {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does matrix multiplication correspond to?</dt><dd>composition of the two maps {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is matrix multiplication not commutative?</dt><dd>composing functions in the other order is a different function {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What shape must <var>A</var> and <var>B</var> have for <var>AB</var> to exist?</dt><dd>columns of <var>A</var> must match rows of <var>B</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the identity matrix do?</dt><dd>leaves every vector unchanged {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -78,13 +78,13 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
     <p class="concept-claim">
       Rank is the dimension of the output; everything about solvability of
       <var>Ax = b</var> is read off rank and the null space.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is the column space of <var>A</var>?</dt><dd>the span of its columns &mdash; all reachable outputs</dd></div>
-      <div class="item"><dt>What is the null space of <var>A</var>?</dt><dd>all <var>x</var> with <var>Ax = 0</var></dd></div>
-      <div class="item"><dt>What is the rank of <var>A</var>?</dt><dd>the dimension of its column space</dd></div>
-      <div class="item"><dt>What does the rank-nullity theorem state?</dt><dd>rank + nullity = number of columns</dd></div>
-      <div class="item"><dt>What does a non-trivial null space mean for solutions of <var>Ax = b</var>?</dt><dd>if one solution exists, infinitely many do</dd></div>
+      <div class="item"><dt>What is the column space of <var>A</var>?</dt><dd>the span of its columns &mdash; all reachable outputs {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the null space of <var>A</var>?</dt><dd>all <var>x</var> with <var>Ax = 0</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the rank of <var>A</var>?</dt><dd>the dimension of its column space {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the rank-nullity theorem state?</dt><dd>rank + nullity = number of columns {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a non-trivial null space mean for solutions of <var>Ax = b</var>?</dt><dd>if one solution exists, infinitely many do {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -93,13 +93,13 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
     <p class="concept-claim">
       Gaussian elimination is the algorithm; the interesting part is what the
       shape of the result tells you about existence and uniqueness.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does row reduction preserve?</dt><dd>the solution set</dd></div>
-      <div class="item"><dt>When is <var>Ax = b</var> solvable?</dt><dd>when <var>b</var> lies in the column space of <var>A</var></dd></div>
-      <div class="item"><dt>What is a pivot?</dt><dd>the leading non-zero entry of a row after reduction</dd></div>
-      <div class="item"><dt>What does a free variable correspond to?</dt><dd>a column without a pivot &mdash; a direction in the null space</dd></div>
-      <div class="item"><dt>What is the general solution's structure?</dt><dd>one particular solution plus anything in the null space</dd></div>
+      <div class="item"><dt>What does row reduction preserve?</dt><dd>the solution set {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>When is <var>Ax = b</var> solvable?</dt><dd>when <var>b</var> lies in the column space of <var>A</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a pivot?</dt><dd>the leading non-zero entry of a row after reduction {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a free variable correspond to?</dt><dd>a column without a pivot &mdash; a direction in the null space {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the general solution's structure?</dt><dd>one particular solution plus anything in the null space {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -108,13 +108,13 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
     <p class="concept-claim">
       The determinant is the signed volume scaling factor of the map, so it is
       zero exactly when the map collapses space and cannot be undone.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does the determinant measure geometrically?</dt><dd>the factor by which volume is scaled</dd></div>
-      <div class="item"><dt>What does a determinant of zero mean?</dt><dd>the matrix is singular &mdash; not invertible</dd></div>
-      <div class="item"><dt>What does a negative determinant indicate?</dt><dd>the map reverses orientation</dd></div>
-      <div class="item"><dt>What is <var>det(AB)</var> in terms of the factors?</dt><dd><var>det(A)det(B)</var></dd></div>
-      <div class="item"><dt>What is the determinant of a 2&times;2 matrix [[a,b],[c,d]]?</dt><dd><var>ad - bc</var></dd></div>
+      <div class="item"><dt>What does the determinant measure geometrically?</dt><dd>the factor by which volume is scaled {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a determinant of zero mean?</dt><dd>the matrix is singular &mdash; not invertible {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a negative determinant indicate?</dt><dd>the map reverses orientation {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is <var>det(AB)</var> in terms of the factors?</dt><dd><var>det(A)det(B)</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the determinant of a 2&times;2 matrix [[a,b],[c,d]]?</dt><dd><var>ad - bc</var> {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -124,14 +124,14 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
       An eigenvector is a direction the map only stretches, and its eigenvalue
       is the stretch &mdash; which turns repeated application of a matrix into
       multiplication by a number.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What equation defines an eigenvector?</dt><dd><var>Av = &lambda;v</var> with <var>v &ne; 0</var></dd></div>
-      <div class="item"><dt>How are eigenvalues found?</dt><dd>from <var>det(A - &lambda;I) = 0</var></dd></div>
-      <div class="item"><dt>What does diagonalisation express?</dt><dd><var>A = PDP&#8315;&sup1;</var> &mdash; the same map in an eigenbasis</dd></div>
-      <div class="item"><dt>Why does diagonalisation make <var>A&#8319;</var> easy?</dt><dd>only the diagonal entries get raised to the power</dd></div>
-      <div class="item"><dt>What is special about the eigenvalues of a symmetric real matrix?</dt><dd>they are real, with orthogonal eigenvectors</dd></div>
-      <div class="item"><dt>What does an eigenvalue of 1 mean for the long-run behaviour of a transition matrix?</dt><dd>a steady state in that direction</dd></div>
+      <div class="item"><dt>What equation defines an eigenvector?</dt><dd><var>Av = &lambda;v</var> with <var>v &ne; 0</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How are eigenvalues found?</dt><dd>from <var>det(A - &lambda;I) = 0</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does diagonalisation express?</dt><dd><var>A = PDP&#8315;&sup1;</var> &mdash; the same map in an eigenbasis {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does diagonalisation make <var>A&#8319;</var> easy?</dt><dd>only the diagonal entries get raised to the power {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is special about the eigenvalues of a symmetric real matrix?</dt><dd>they are real, with orthogonal eigenvectors {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does an eigenvalue of 1 mean for the long-run behaviour of a transition matrix?</dt><dd>a steady state in that direction {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -140,14 +140,14 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
     <p class="concept-claim">
       Projection finds the closest point in a subspace, which is why least
       squares &mdash; the engine of regression &mdash; is a geometry problem.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does a dot product of zero mean?</dt><dd>the vectors are orthogonal</dd></div>
-      <div class="item"><dt>What does the dot product compute, geometrically?</dt><dd>length times length times the cosine of the angle</dd></div>
-      <div class="item"><dt>What does projecting <var>b</var> onto a subspace find?</dt><dd>the closest point in that subspace to <var>b</var></dd></div>
-      <div class="item"><dt>What are the normal equations for least squares?</dt><dd><var>A&#7488;Ax = A&#7488;b</var></dd></div>
-      <div class="item"><dt>Why is the least-squares residual orthogonal to the column space?</dt><dd>otherwise part of it could be removed, giving a closer point</dd></div>
-      <div class="item"><dt>What is an orthonormal basis?</dt><dd>mutually orthogonal unit vectors</dd></div>
+      <div class="item"><dt>What does a dot product of zero mean?</dt><dd>the vectors are orthogonal {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the dot product compute, geometrically?</dt><dd>length times length times the cosine of the angle {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does projecting <var>b</var> onto a subspace find?</dt><dd>the closest point in that subspace to <var>b</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What are the normal equations for least squares?</dt><dd><var>A&#7488;Ax = A&#7488;b</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is the least-squares residual orthogonal to the column space?</dt><dd>otherwise part of it could be removed, giving a closer point {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is an orthonormal basis?</dt><dd>mutually orthogonal unit vectors {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -157,12 +157,12 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
       One map has many matrices, one per basis; choosing the right basis is
       most of applied linear algebra, and the singular value decomposition is
       the general-purpose answer.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does a change-of-basis matrix do?</dt><dd>re-expresses the same vector in different coordinates</dd></div>
-      <div class="item"><dt>What does the SVD factor a matrix into?</dt><dd>a rotation, a scaling, and another rotation</dd></div>
-      <div class="item"><dt>What do the singular values rank?</dt><dd>the directions by how much the map stretches them</dd></div>
-      <div class="item"><dt>What is a low-rank approximation used for?</dt><dd>keeping the dominant structure and discarding the rest</dd></div>
+      <div class="item"><dt>What does a change-of-basis matrix do?</dt><dd>re-expresses the same vector in different coordinates {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the SVD factor a matrix into?</dt><dd>a rotation, a scaling, and another rotation {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What do the singular values rank?</dt><dd>the directions by how much the map stretches them {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a low-rank approximation used for?</dt><dd>keeping the dominant structure and discarding the rest {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -183,7 +183,8 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
         <li>Dependent &mdash; and no row reduction was needed.</li>
         <li>Their span is therefore 2-dimensional, a plane, not all of <var>&#8477;&sup3;</var>.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -201,7 +202,8 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
         <li>Row 2 gives <var>x&#8323; = 0</var>; row 1 gives <var>x&#8321; + 2 = 0</var>, so <var>x&#8321; = -2</var>.</li>
         <li>Null space basis: (-2, 1, 0). Check rank-nullity: 2 + 1 = 3 columns. &#10003;</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -219,7 +221,8 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
         <li>det <var>A</var> = (1)(-1) - (1)(1) = -2, so <var>A</var> is invertible and orientation-reversing.</li>
         <li>It scales areas by 2 and reflects; the inverse undoes both.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -236,7 +239,8 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
         <li>For <var>&lambda; = 1</var>: <var>v&#8321; + v&#8322; = 0</var>, so <var>v</var> = (1,-1).</li>
         <li>The matrix is symmetric, and indeed the eigenvectors are orthogonal. &#10003;</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -253,7 +257,8 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
         <li>Residual <var>= b - proj = (1 - 33/25, 2 - 44/25) = (-8/25, 6/25)</var>.</li>
         <li>Dot with <var>a</var>: <var>3(-8/25) + 4(6/25) = (-24 + 24)/25 = 0</var>. &#10003;</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -271,7 +276,8 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
         <li>Double the first and subtract: <var>2m = 1</var>, so <var>m = 0.5</var>; then <var>c = (5 - 3)/3 = 2/3</var>.</li>
         <li>Line: <var>y = 2/3 + x/2</var>. Residuals (-1/6, 1/3, -1/6) sum to zero, as projection requires. &#10003;</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -288,7 +294,8 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
         <li><var>= -24 + 40 - 15 = 1</var>.</li>
         <li>Non-zero, so invertible; magnitude 1, so it preserves volume; positive, so it preserves orientation.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -305,7 +312,8 @@ description: "Notes on Linear Algebra in Joe Torreggiani's knowledge base: Vecto
         <li>Normalise so the parts sum to 1: <var>v</var> = (2/3, 1/3).</li>
         <li>So two thirds end up in the first city, regardless of the starting split.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 </ol>
 

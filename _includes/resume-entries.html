@@ -1,0 +1,19 @@
+<ol class="timeline" role="list">
+  {% for entry in include.entries %}
+  <li class="timeline-item">
+    <div class="timeline-header">
+      <h3 class="timeline-org">{% if entry.url %}<a href="{{ entry.url | escape }}">{{ entry.organization | escape }}</a>{% else %}{{ entry.organization | escape }}{% endif %}</h3>
+      <p class="timeline-meta">{{ entry.meta | escape }}</p>
+    </div>
+    {% for role in entry.roles %}
+    <p class="timeline-role{% unless forloop.first %} timeline-role--subsequent{% endunless %}">{{ role.title | escape }}</p>
+    {% if role.description %}<p class="timeline-desc">{{ role.description | escape }}</p>{% endif %}
+    {% if role.highlights %}
+    <ul class="timeline-highlights" role="list">
+      {% for highlight in role.highlights %}<li>{{ highlight | escape }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% endfor %}
+  </li>
+  {% endfor %}
+</ol>

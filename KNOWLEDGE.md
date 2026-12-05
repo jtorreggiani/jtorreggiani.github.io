@@ -149,8 +149,9 @@ slash, or a file extension. For example:
 8. **Preserve explanations and reasoning.** Short recall answers supplement
    understanding. Keep contextual prose, worked examples, and derivation steps
    on the reading page. A worked review step should test one inference.
-9. **Keep evidence near the content.** Subdiscipline overviews have titled
-   source URLs and a review date. Topic notes have their own sources section.
+9. **Keep evidence with each claim.** Every recall answer and worked solution
+   needs an explicit supporting reference before it can enter review. Explanatory
+   prose needs references too; a page bibliography is only further reading.
    The overview review date does not certify every topic or linked source.
    Check scope and dates when revising changeable claims.
 10. **Keep structure in data and presentation in shared templates.** Generate
@@ -239,12 +240,17 @@ to avoid conflicting with the original document. Each item’s inline-start mark
 shows whether it is new, due, or scheduled; the panel always states the schedule
 in words as well.
 
-Sources are taken first from a passage’s own `.source-list` and `.note-method`,
-then its enclosing section, then the page. References attached to other concepts
-or problems are excluded from shared fallbacks. The sidebar explicitly labels
-section/page references as general references rather than claim-level citations,
-and states when no external sources are provided. Dates remain attached to their
-authored source notes.
+References are attached to each recall answer or complete worked solution using
+`knowledge_citation.html`. Only items with explicit references enter local review.
+A missing or unresolved reference excludes the item, including from the individual
+item panel. Page reading lists do not qualify an item. A worked solution's method
+references apply to its individual steps; they support the rules used, not a claim
+that the source authored the example. Citations remain visible in production even
+though review and usage tracking remain local-only.
+
+The card's sources show its own references, never references borrowed from another
+answer in the same concept. Citation text is excluded from the recall answer and
+card identity, so changing a source label does not reset learning history.
 
 Answers start hidden, including on revisits. Reveal and skip record nothing; a
 grade does. After revealing, grade the card Again, Hard, Good, or Easy — by
@@ -298,6 +304,43 @@ The initial applied-sciences pass added examples and conceptual roadmaps to its
 34 topics. The subsequent shared-structure pass added relational overviews to
 all 41 overview pages and aligned topics, child paths, and the landing page.
 Neither pass certifies the factual accuracy of existing prose or recall items.
+
+### References are part of the content
+
+Every factual explanation, definition, recall answer, and worked solution needs a
+specific supporting reference. References are not an audit log. Keep the source
+with the content, and keep reusable bibliographic details in
+`_data/knowledge_sources.yml` (JSON syntax, valid YAML).
+
+A source record has an ID, title, author, work, publisher, URL, section/page locator,
+and access date. Link to a public educational section where possible. Read the
+source and check the entire claim, including assumptions, before attaching it;
+an existing book title or related subject is not evidence for an individual claim.
+An access date says when the source was consulted, not when the content became true.
+
+In HTML, append `{% include knowledge_citation.html refs="source-id" %}` to the
+answer (`dd`) or explanatory paragraph. Multiple IDs are comma-separated. For a
+worked solution, put the include in a `p.problem-reference` inside its `details`,
+using `kind="method"`; check every step against the referenced rules and the stated
+assumptions. Overview data supports `definition_refs`, `overview_refs`,
+`example_refs`, `summary_refs`, and `refs` on each terminology/core item.
+
+Until specific support has been checked, use the include without `refs`. It renders
+**Citation needed** and excludes the affected answer/solution from memorization.
+Do not assign an unrelated reference to clear that marker. Existing general source
+lists remain further reading. Pending markers are intentionally visible in
+production; they are not certifications or citations themselves. Full sourcing of
+the existing knowledge base is unfinished. Do not describe citation-needed markers
+as completed citations or treat structural coverage as factual verification.
+
+Run `NODE_PATH=/path/to/node_modules node script/knowledge-citations.test.cjs`
+after building (jsdom 26). For a production build in `_site-production`, append
+`--production _site-production` to also enforce the absence of review controls and
+tracking code. This checks registry links and explicit citation status
+on answers, solutions, and teaching prose. Add `--strict` to require zero pending
+markers; that check intentionally fails until sourcing is complete. It reports to
+the terminal and creates no audit log. These checks cannot establish whether a
+source actually supports a claim: that requires reading and editorial review.
 
 ### Worked-problem validation
 

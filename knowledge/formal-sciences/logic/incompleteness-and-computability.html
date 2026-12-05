@@ -20,7 +20,7 @@ description: "Notes on Incompleteness and Computability in Joe Torreggiani's kno
   describe its own proofs, and a machine that runs programs can be fed a
   description of itself, and in each case a diagonal twist turns that
   self-description into a hard limit.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -34,13 +34,13 @@ description: "Notes on Incompleteness and Computability in Joe Torreggiani's kno
       natural number, so statements about proofs become statements about
       numbers &mdash; and a system that can talk about numbers can therefore
       talk about itself.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does a G&ouml;del numbering assign to each formula?</dt><dd>a unique natural number</dd></div>
-      <div class="item"><dt>What do statements about proofs become under the coding?</dt><dd>statements about numbers</dd></div>
-      <div class="item"><dt>Why does coding give a system self-reference?</dt><dd>its own formulas become objects it can talk about</dd></div>
-      <div class="item"><dt>What must be mechanically checkable for "y codes a proof of x" to be arithmetic?</dt><dd>proof-checking itself</dd></div>
-      <div class="item"><dt>What modern fact makes arithmetization unsurprising?</dt><dd>programs and data are both just bytes</dd></div>
+      <div class="item"><dt>What does a G&ouml;del numbering assign to each formula?</dt><dd>a unique natural number {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What do statements about proofs become under the coding?</dt><dd>statements about numbers {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does coding give a system self-reference?</dt><dd>its own formulas become objects it can talk about {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What must be mechanically checkable for "y codes a proof of x" to be arithmetic?</dt><dd>proof-checking itself {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What modern fact makes arithmetization unsurprising?</dt><dd>programs and data are both just bytes {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -51,14 +51,14 @@ description: "Notes on Incompleteness and Computability in Joe Torreggiani's kno
       says "this sentence is not provable in this system"; if the system is
       consistent it can prove neither <var>G</var> nor &not;<var>G</var>, so
       any consistent formal system containing enough arithmetic is incomplete.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does the G&ouml;del sentence <var>G</var> assert, informally?</dt><dd>its own unprovability in the system</dd></div>
-      <div class="item"><dt>What follows if the system proved <var>G</var>?</dt><dd>it would prove a falsehood about itself</dd></div>
-      <div class="item"><dt>What is a sentence the system proves neither way called?</dt><dd>undecidable in (independent of) the system</dd></div>
-      <div class="item"><dt>Which systems does the theorem bite?</dt><dd>consistent ones containing enough arithmetic</dd></div>
-      <div class="item"><dt>Does adding <var>G</var> as a new axiom finish the job?</dt><dd>no &mdash; the enlarged system has its own G&ouml;del sentence</dd></div>
-      <div class="item"><dt>Does the theorem contradict first-order completeness?</dt><dd>no &mdash; that concerns logic alone, this concerns arithmetic theories</dd></div>
+      <div class="item"><dt>What does the G&ouml;del sentence <var>G</var> assert, informally?</dt><dd>its own unprovability in the system {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What follows if the system proved <var>G</var>?</dt><dd>it would prove a falsehood about itself {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a sentence the system proves neither way called?</dt><dd>undecidable in (independent of) the system {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which systems does the theorem bite?</dt><dd>consistent ones containing enough arithmetic {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does adding <var>G</var> as a new axiom finish the job?</dt><dd>no &mdash; the enlarged system has its own G&ouml;del sentence {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does the theorem contradict first-order completeness?</dt><dd>no &mdash; that concerns logic alone, this concerns arithmetic theories {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -69,13 +69,13 @@ description: "Notes on Incompleteness and Computability in Joe Torreggiani's kno
       arithmetic sentence, and G&ouml;del's second theorem says a consistent
       system of the required strength cannot prove it &mdash; a system cannot
       certify its own reliability.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What can a consistent system of sufficient strength not prove about itself?</dt><dd>its own consistency</dd></div>
-      <div class="item"><dt>How is "the system is consistent" made into arithmetic?</dt><dd>no number codes a proof of a contradiction</dd></div>
-      <div class="item"><dt>What ambition of Hilbert's did this undercut?</dt><dd>proving mathematics consistent by elementary means</dd></div>
-      <div class="item"><dt>Can a stronger system prove a weaker one consistent?</dt><dd>yes &mdash; the bar is only on self-certification</dd></div>
-      <div class="item"><dt>What would a system proving its own consistency actually reveal?</dt><dd>that it is inconsistent</dd></div>
+      <div class="item"><dt>What can a consistent system of sufficient strength not prove about itself?</dt><dd>its own consistency {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How is "the system is consistent" made into arithmetic?</dt><dd>no number codes a proof of a contradiction {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What ambition of Hilbert's did this undercut?</dt><dd>proving mathematics consistent by elementary means {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Can a stronger system prove a weaker one consistent?</dt><dd>yes &mdash; the bar is only on self-certification {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What would a system proving its own consistency actually reveal?</dt><dd>that it is inconsistent {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -85,13 +85,13 @@ description: "Notes on Incompleteness and Computability in Joe Torreggiani's kno
       A Turing machine is a finite table of states driving a read/write head
       over an unbounded tape; it is the simplest honest model of "mechanical
       procedure", and computable means computable by some Turing machine.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What are a Turing machine's two components?</dt><dd>a finite state table and an unbounded tape</dd></div>
-      <div class="item"><dt>What does the machine do at each step?</dt><dd>read, write, move one cell, change state</dd></div>
-      <div class="item"><dt>What does "computable" mean after Turing?</dt><dd>some Turing machine computes it</dd></div>
-      <div class="item"><dt>Why an unbounded tape rather than a fixed memory?</dt><dd>no fixed bound fits every computation</dd></div>
-      <div class="item"><dt>What is a universal machine?</dt><dd>one that runs any machine from its description</dd></div>
+      <div class="item"><dt>What are a Turing machine's two components?</dt><dd>a finite state table and an unbounded tape {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the machine do at each step?</dt><dd>read, write, move one cell, change state {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does "computable" mean after Turing?</dt><dd>some Turing machine computes it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why an unbounded tape rather than a fixed memory?</dt><dd>no fixed bound fits every computation {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a universal machine?</dt><dd>one that runs any machine from its description {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -102,13 +102,13 @@ description: "Notes on Incompleteness and Computability in Joe Torreggiani's kno
       Turing machines, Church's lambda calculus, recursive functions &mdash;
       turned out to compute exactly the same functions; the thesis takes this
       convergence as evidence that the informal notion has been captured.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What did the rival formalizations of computability turn out to share?</dt><dd>exactly the same computable functions</dd></div>
-      <div class="item"><dt>What does the Church&ndash;Turing thesis claim?</dt><dd>mechanical computability is Turing computability</dd></div>
-      <div class="item"><dt>Why is the thesis not a theorem?</dt><dd>one side is informal &mdash; nothing to prove from</dd></div>
-      <div class="item"><dt>What licenses the thesis anyway?</dt><dd>every proposed model has agreed with the rest</dd></div>
-      <div class="item"><dt>What does the thesis let an impossibility proof conclude?</dt><dd>no machine means no algorithm of any kind</dd></div>
+      <div class="item"><dt>What did the rival formalizations of computability turn out to share?</dt><dd>exactly the same computable functions {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the Church&ndash;Turing thesis claim?</dt><dd>mechanical computability is Turing computability {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is the thesis not a theorem?</dt><dd>one side is informal &mdash; nothing to prove from {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What licenses the thesis anyway?</dt><dd>every proposed model has agreed with the rest {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does the thesis let an impossibility proof conclude?</dt><dd>no machine means no algorithm of any kind {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -119,13 +119,13 @@ description: "Notes on Incompleteness and Computability in Joe Torreggiani's kno
       eventually halts; the proof feeds a hypothetical halting-decider a
       twisted copy of itself and derives a contradiction &mdash; the same
       diagonal move as G&ouml;del's, run on machines.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What question does the halting problem ask?</dt><dd>will this program on this input ever halt?</dd></div>
-      <div class="item"><dt>What is the verdict?</dt><dd>no algorithm decides it for all cases</dd></div>
-      <div class="item"><dt>What is the proof's key construction?</dt><dd>a program that does the opposite of its predicted behavior on itself</dd></div>
-      <div class="item"><dt>Does undecidability forbid deciding halting for many particular programs?</dt><dd>no &mdash; only for all programs uniformly</dd></div>
-      <div class="item"><dt>Which earlier result shares the halting problem's diagonal engine?</dt><dd>the first incompleteness theorem</dd></div>
+      <div class="item"><dt>What question does the halting problem ask?</dt><dd>will this program on this input ever halt? {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the verdict?</dt><dd>no algorithm decides it for all cases {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the proof's key construction?</dt><dd>a program that does the opposite of its predicted behavior on itself {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does undecidability forbid deciding halting for many particular programs?</dt><dd>no &mdash; only for all programs uniformly {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which earlier result shares the halting problem's diagonal engine?</dt><dd>the first incompleteness theorem {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -136,13 +136,13 @@ description: "Notes on Incompleteness and Computability in Joe Torreggiani's kno
       let you solve the halting problem, then B is undecidable too &mdash; and
       by this route undecidability spreads to program equivalence, first-order
       validity, and almost every interesting question about program behavior.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>How does a reduction prove B undecidable?</dt><dd>a B-solver would solve the halting problem</dd></div>
-      <div class="item"><dt>Which way must the reduction run?</dt><dd>from the known-hard problem to B</dd></div>
-      <div class="item"><dt>Is "do these two programs behave identically?" decidable?</dt><dd>no &mdash; halting reduces to it</dd></div>
-      <div class="item"><dt>What did Church and Turing show about first-order validity?</dt><dd>it is undecidable &mdash; no decision procedure exists</dd></div>
-      <div class="item"><dt>How does first-order logic remain complete yet undecidable?</dt><dd>valid formulas get found; invalid ones may search forever</dd></div>
+      <div class="item"><dt>How does a reduction prove B undecidable?</dt><dd>a B-solver would solve the halting problem {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which way must the reduction run?</dt><dd>from the known-hard problem to B {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is "do these two programs behave identically?" decidable?</dt><dd>no &mdash; halting reduces to it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What did Church and Turing show about first-order validity?</dt><dd>it is undecidable &mdash; no decision procedure exists {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does first-order logic remain complete yet undecidable?</dt><dd>valid formulas get found; invalid ones may search forever {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -154,13 +154,13 @@ description: "Notes on Incompleteness and Computability in Joe Torreggiani's kno
       (yes, no, give up), restricting the programs considered, or settling for
       time limits &mdash; which is why type checkers and static analyzers exist
       despite Turing.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What do the limit theorems constrain?</dt><dd>uniform mechanical methods, not knowledge itself</dd></div>
-      <div class="item"><dt>What is the three-way-answer dodge?</dt><dd>allow "yes", "no", and "cannot tell"</dd></div>
-      <div class="item"><dt>How does restricting the input language help?</dt><dd>the restricted question can become decidable</dd></div>
-      <div class="item"><dt>Why is a timeout not a halting-problem solver?</dt><dd>a timeout proves slowness, not non-halting</dd></div>
-      <div class="item"><dt>Did incompleteness halt mathematics?</dt><dd>no &mdash; it mapped the limits of formalization</dd></div>
+      <div class="item"><dt>What do the limit theorems constrain?</dt><dd>uniform mechanical methods, not knowledge itself {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the three-way-answer dodge?</dt><dd>allow "yes", "no", and "cannot tell" {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does restricting the input language help?</dt><dd>the restricted question can become decidable {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is a timeout not a halting-problem solver?</dt><dd>a timeout proves slowness, not non-halting {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Did incompleteness halt mathematics?</dt><dd>no &mdash; it mapped the limits of formalization {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -184,7 +184,8 @@ description: "Notes on Incompleteness and Computability in Joe Torreggiani's kno
         <li>If <var>H</var> says <var>D</var>(<var>D</var>) loops, then <var>D</var>(<var>D</var>) halts &mdash; wrong again.</li>
         <li>Every candidate <var>H</var> fails on some input, so no halting decider exists.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -204,7 +205,8 @@ description: "Notes on Incompleteness and Computability in Joe Torreggiani's kno
         <li>So S proves neither <var>G</var> nor &not;<var>G</var>: a true sentence of arithmetic lies beyond S's proofs.</li>
         <li>G&ouml;del's actual proof replaces "proves only truths" with consistency conditions, but this is the skeleton.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -223,7 +225,8 @@ description: "Notes on Incompleteness and Computability in Joe Torreggiani's kno
         <li>No halting decider exists, so <var>E</var> cannot exist either.</li>
         <li>The same template kills almost any question about what a program will eventually do.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -241,7 +244,8 @@ description: "Notes on Incompleteness and Computability in Joe Torreggiani's kno
         <li>Either it misses some infinite loops (false negatives), or it flags some terminating code (false alarms), or it answers "unknown" sometimes.</li>
         <li>Honest tools pick a lane: restricted patterns caught soundly, or heuristics with false alarms. The right question for the vendor is which.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -259,7 +263,8 @@ description: "Notes on Incompleteness and Computability in Joe Torreggiani's kno
         <li>So the certificate is exactly what a broken system would also hand you; from inside, it carries no weight.</li>
         <li>Confidence in S must come from outside: a stronger system, or informal mathematical judgment.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 </ol>
 

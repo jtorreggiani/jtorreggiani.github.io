@@ -2472,6 +2472,17 @@ ol.discipline-card-topics li::before {
   margin-bottom: var(--space-lg);
 }
 
+.knowledge-citation {
+  display: block;
+  margin-top: .35rem;
+  font-size: .8rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+.knowledge-citation[data-citation-status="needed"] { font-style: italic; }
+.review-eligibility { font-size: .85rem; color: var(--color-text-muted); }
+
 .concept-list {
   list-style: none;
   padding: 0;

@@ -19,7 +19,7 @@ description: "Notes on Information and Entropy in Joe Torreggiani's knowledge ba
   These are limits in the same sense as the speed of light &mdash; no
   cleverness gets past them, and knowing where they sit tells you what an
   engineering effort can and cannot achieve.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -33,13 +33,13 @@ description: "Notes on Information and Entropy in Joe Torreggiani's knowledge ba
       <var>log&#8322;(1/p)</var>, measured in bits &mdash; one bit is the
       information in a fair coin flip &mdash; so halving an outcome's
       probability adds exactly one bit of surprise.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>How much information is in a fair coin flip?</dt><dd>1 bit</dd></div>
-      <div class="item"><dt>How much information is in an outcome of probability 1/8?</dt><dd>3 bits</dd></div>
-      <div class="item"><dt>How much information is in an outcome that was certain?</dt><dd>zero</dd></div>
-      <div class="item"><dt>Why a logarithm rather than 1/<var>p</var> directly?</dt><dd>so independent surprises add instead of multiply</dd></div>
-      <div class="item"><dt>Does information theory weigh a message's meaning?</dt><dd>no &mdash; only its probability</dd></div>
+      <div class="item"><dt>How much information is in a fair coin flip?</dt><dd>1 bit {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How much information is in an outcome of probability 1/8?</dt><dd>3 bits {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How much information is in an outcome that was certain?</dt><dd>zero {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why a logarithm rather than 1/<var>p</var> directly?</dt><dd>so independent surprises add instead of multiply {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does information theory weigh a message's meaning?</dt><dd>no &mdash; only its probability {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -49,13 +49,13 @@ description: "Notes on Information and Entropy in Joe Torreggiani's knowledge ba
       Entropy is the average surprise per message: weight each outcome's
       <var>log&#8322;(1/p)</var> by its probability and sum, written
       <var>H = &Sigma; p log&#8322;(1/p)</var>.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is the entropy of a fair coin?</dt><dd>1 bit per flip</dd></div>
-      <div class="item"><dt>What is the entropy of a two-headed coin?</dt><dd>0 bits</dd></div>
-      <div class="item"><dt>What is the entropy of a fair eight-sided die?</dt><dd>3 bits per roll</dd></div>
-      <div class="item"><dt>What does each outcome contribute to entropy?</dt><dd>its surprise, weighted by its probability</dd></div>
-      <div class="item"><dt>What does high entropy say about predicting the source?</dt><dd>it is hard to predict</dd></div>
+      <div class="item"><dt>What is the entropy of a fair coin?</dt><dd>1 bit per flip {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the entropy of a two-headed coin?</dt><dd>0 bits {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the entropy of a fair eight-sided die?</dt><dd>3 bits per roll {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does each outcome contribute to entropy?</dt><dd>its surprise, weighted by its probability {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does high entropy say about predicting the source?</dt><dd>it is hard to predict {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -65,12 +65,12 @@ description: "Notes on Information and Entropy in Joe Torreggiani's knowledge ba
       For a fixed number of outcomes, entropy is largest when they are
       equally likely and shrinks as the distribution skews &mdash; bias is
       predictability, and predictability is low entropy.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Which distribution over <var>n</var> outcomes maximizes entropy?</dt><dd>the uniform one</dd></div>
-      <div class="item"><dt>What is the maximum entropy over <var>n</var> outcomes?</dt><dd><var>log&#8322; n</var> bits</dd></div>
-      <div class="item"><dt>Which has higher entropy: a 90/10 coin or a 60/40 coin?</dt><dd>the 60/40 coin</dd></div>
-      <div class="item"><dt>What does skewing a distribution do to its entropy?</dt><dd>lowers it</dd></div>
+      <div class="item"><dt>Which distribution over <var>n</var> outcomes maximizes entropy?</dt><dd>the uniform one {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the maximum entropy over <var>n</var> outcomes?</dt><dd><var>log&#8322; n</var> bits {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which has higher entropy: a 90/10 coin or a 60/40 coin?</dt><dd>the 60/40 coin {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does skewing a distribution do to its entropy?</dt><dd>lowers it {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -80,13 +80,13 @@ description: "Notes on Information and Entropy in Joe Torreggiani's knowledge ba
       Redundancy is the gap between a source's actual entropy and the
       maximum its alphabet allows; English text is heavily redundant, which
       is why you can read a sentence with its vowels removed.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is redundancy the gap between?</dt><dd>actual entropy and the alphabet's maximum</dd></div>
-      <div class="item"><dt>Why is "q is almost always followed by u" redundancy?</dt><dd>the u is nearly predictable, so it carries little information</dd></div>
-      <div class="item"><dt>What does redundancy make possible when a message is damaged?</dt><dd>reconstruction from what remains</dd></div>
-      <div class="item"><dt>What does a compressor do to redundancy?</dt><dd>removes it</dd></div>
-      <div class="item"><dt>Is redundancy always waste?</dt><dd>no &mdash; it is the raw material of error correction</dd></div>
+      <div class="item"><dt>What is redundancy the gap between?</dt><dd>actual entropy and the alphabet's maximum {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is "q is almost always followed by u" redundancy?</dt><dd>the u is nearly predictable, so it carries little information {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does redundancy make possible when a message is damaged?</dt><dd>reconstruction from what remains {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a compressor do to redundancy?</dt><dd>removes it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is redundancy always waste?</dt><dd>no &mdash; it is the raw material of error correction {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -98,13 +98,13 @@ description: "Notes on Information and Entropy in Joe Torreggiani's knowledge ba
       bits per symbol without losing information &mdash; entropy is the
       floor, and good codes approach it by giving likely symbols the short
       codewords.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What sets the floor on lossless compression?</dt><dd>the source's entropy</dd></div>
-      <div class="item"><dt>Why do good codes give frequent symbols short codewords?</dt><dd>frequent symbols carry fewer bits of surprise</dd></div>
-      <div class="item"><dt>What happens if you compress a file twice?</dt><dd>almost nothing &mdash; the redundancy is already gone</dd></div>
-      <div class="item"><dt>Why will random data not compress?</dt><dd>its entropy already equals its length</dd></div>
-      <div class="item"><dt>How does lossy compression beat the entropy floor?</dt><dd>by discarding information, not by encoding it</dd></div>
+      <div class="item"><dt>What sets the floor on lossless compression?</dt><dd>the source's entropy {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why do good codes give frequent symbols short codewords?</dt><dd>frequent symbols carry fewer bits of surprise {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What happens if you compress a file twice?</dt><dd>almost nothing &mdash; the redundancy is already gone {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why will random data not compress?</dt><dd>its entropy already equals its length {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does lossy compression beat the entropy floor?</dt><dd>by discarding information, not by encoding it {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -115,12 +115,12 @@ description: "Notes on Information and Entropy in Joe Torreggiani's knowledge ba
       channel delivers is the sent information minus what the noise
       destroys, so the useful rate of a channel is a property of the pair:
       signal and noise together.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does noise do to a transmitted symbol?</dt><dd>randomly corrupts it</dd></div>
-      <div class="item"><dt>What is the receiver uncertain about on a noisy channel?</dt><dd>which sent symbol produced what arrived</dd></div>
-      <div class="item"><dt>A channel flipping every bit with certainty: how noisy is it, informationally?</dt><dd>not at all &mdash; flip them back</dd></div>
-      <div class="item"><dt>Which binary channel is informationally worst?</dt><dd>one flipping bits with probability 1/2</dd></div>
+      <div class="item"><dt>What does noise do to a transmitted symbol?</dt><dd>randomly corrupts it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the receiver uncertain about on a noisy channel?</dt><dd>which sent symbol produced what arrived {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>A channel flipping every bit with certainty: how noisy is it, informationally?</dt><dd>not at all &mdash; flip them back {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which binary channel is informationally worst?</dt><dd>one flipping bits with probability 1/2 {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -131,13 +131,13 @@ description: "Notes on Information and Entropy in Joe Torreggiani's knowledge ba
       &mdash; and Shannon's noisy channel coding theorem says errors can be
       made as rare as desired at any rate below capacity, while above it
       some errors are unavoidable no matter the scheme.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is possible at rates below capacity?</dt><dd>arbitrarily low error rates</dd></div>
-      <div class="item"><dt>What is guaranteed at rates above capacity?</dt><dd>some errors, no matter the code</dd></div>
-      <div class="item"><dt>What is the capacity of a noiseless binary channel per use?</dt><dd>1 bit</dd></div>
-      <div class="item"><dt>What was surprising in Shannon's result?</dt><dd>noise limits rate, not achievable accuracy</dd></div>
-      <div class="item"><dt>What is the price of pushing error rates down near capacity?</dt><dd>long block codes and coding delay</dd></div>
+      <div class="item"><dt>What is possible at rates below capacity?</dt><dd>arbitrarily low error rates {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is guaranteed at rates above capacity?</dt><dd>some errors, no matter the code {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the capacity of a noiseless binary channel per use?</dt><dd>1 bit {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What was surprising in Shannon's result?</dt><dd>noise limits rate, not achievable accuracy {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the price of pushing error rates down near capacity?</dt><dd>long block codes and coding delay {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -148,14 +148,14 @@ description: "Notes on Information and Entropy in Joe Torreggiani's knowledge ba
       the receiver can detect and repair corrupted symbols &mdash;
       compression and error correction are opposite moves: one strips
       redundancy, the other installs it.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does an error-correcting code add to a message?</dt><dd>structured redundancy</dd></div>
-      <div class="item"><dt>How does triple repetition (send each bit three times) decide a bit?</dt><dd>majority vote</dd></div>
-      <div class="item"><dt>How many single-bit flips can triple repetition correct per bit?</dt><dd>one</dd></div>
-      <div class="item"><dt>In what order do real systems compress and encode?</dt><dd>compress first, then add code redundancy</dd></div>
-      <div class="item"><dt>Can a parity bit detect a single flipped bit?</dt><dd>yes</dd></div>
-      <div class="item"><dt>Can a parity bit locate a flipped bit?</dt><dd>no</dd></div>
+      <div class="item"><dt>What does an error-correcting code add to a message?</dt><dd>structured redundancy {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does triple repetition (send each bit three times) decide a bit?</dt><dd>majority vote {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How many single-bit flips can triple repetition correct per bit?</dt><dd>one {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>In what order do real systems compress and encode?</dt><dd>compress first, then add code redundancy {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Can a parity bit detect a single flipped bit?</dt><dd>yes {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Can a parity bit locate a flipped bit?</dt><dd>no {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -177,7 +177,8 @@ description: "Notes on Information and Entropy in Joe Torreggiani's knowledge ba
         <li>Sum: <var>H &asymp; 0.811</var> bits per flip.</li>
         <li>The fair coin gives 1 bit; bias toward heads made the source more predictable, so entropy fell.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -195,7 +196,8 @@ description: "Notes on Information and Entropy in Joe Torreggiani's knowledge ba
         <li>Strategy: halve each time &mdash; 64 &rarr; 32 &rarr; 16 &rarr; 8 &rarr; 4 &rarr; 2 &rarr; 1 in exactly 6 questions.</li>
         <li>Any lopsided question averages less than a bit and wastes part of a question.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -213,7 +215,8 @@ description: "Notes on Information and Entropy in Joe Torreggiani's knowledge ba
         <li>Average length: <var>(1/2)(1) + (1/4)(2) + (1/8)(3) + (1/8)(3) = 1.75</var> bits &mdash; the entropy floor, achieved.</li>
         <li>A naive fixed 2-bit code uses 2.00 bits per symbol; the saved 0.25 was pure redundancy.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
 </ol>

@@ -10,11 +10,11 @@ description: "Notes on Operations and Observability in Joe Torreggiani's knowled
 
 
 <h2>The whole, before the parts</h2>
-<p>Operations keeps a running service useful to its users. Observability provides evidence about its behavior so people can investigate failures, performance, and unexpected results.</p>
+<p>Operations keeps a running service useful to its users. Observability provides evidence about its behavior so people can investigate failures, performance, and unexpected results. {% include knowledge_citation.html %}</p>
 
-<p>For example, when users report a slow checkout, a team needs to know how widespread the delay is, what happened during affected requests, and where time was spent.</p>
+<p>For example, when users report a slow checkout, a team needs to know how widespread the delay is, what happened during affected requests, and where time was spent. {% include knowledge_citation.html %}</p>
 
-<p>The concepts connect numerical measurements, records of individual events, and the path of a request through components. These views work together to investigate the behavior users experience.</p>
+<p>The concepts connect numerical measurements, records of individual events, and the path of a request through components. These views work together to investigate the behavior users experience. {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -22,26 +22,27 @@ description: "Notes on Operations and Observability in Joe Torreggiani's knowled
 <ol class="concept-list" role="list">
   <li class="concept">
     <h3 class="concept-title">Metric</h3>
-    <p class="concept-claim">A metric is a numerical measurement tracked over time.</p>
-    <dl class="item-list"><div class="item"><dt>What can a latency metric reveal?</dt><dd>changes in response time</dd></div></dl>
+    <p class="concept-claim">A metric is a numerical measurement tracked over time. {% include knowledge_citation.html %}</p>
+    <dl class="item-list"><div class="item"><dt>What can a latency metric reveal?</dt><dd>changes in response time {% include knowledge_citation.html %}</dd></div></dl>
   </li>
   <li class="concept">
     <h3 class="concept-title">Log</h3>
-    <p class="concept-claim">A log is a record of an event with relevant context.</p>
-    <dl class="item-list"><div class="item"><dt>Why include a request identifier in logs?</dt><dd>to connect events belonging to one request</dd></div></dl>
+    <p class="concept-claim">A log is a record of an event with relevant context. {% include knowledge_citation.html %}</p>
+    <dl class="item-list"><div class="item"><dt>Why include a request identifier in logs?</dt><dd>to connect events belonging to one request {% include knowledge_citation.html %}</dd></div></dl>
   </li>
   <li class="concept">
     <h3 class="concept-title">Trace</h3>
-    <p class="concept-claim">A trace follows an operation across steps or services.</p>
-    <dl class="item-list"><div class="item"><dt>What can a trace reveal about a slow request?</dt><dd>which part consumed the time</dd></div></dl>
+    <p class="concept-claim">A trace follows an operation across steps or services. {% include knowledge_citation.html %}</p>
+    <dl class="item-list"><div class="item"><dt>What can a trace reveal about a slow request?</dt><dd>which part consumed the time {% include knowledge_citation.html %}</dd></div></dl>
   </li>
 </ol>
 
 <h2>Try an example</h2>
-<p>A service reports many successful requests but users cannot finish checkout. What should monitoring examine?</p>
+<p>A service reports many successful requests but users cannot finish checkout. What should monitoring examine? {% include knowledge_citation.html %}</p>
 <details class="problem-steps">
   <summary>Show the reasoning</summary>
   <p>Measure the user outcome, such as completed checkouts, rather than relying only on successful responses from individual components.</p>
+ <p class="problem-reference">{% include knowledge_citation.html %}</p>
 </details>
 
 <h2>Sources and further reading</h2>

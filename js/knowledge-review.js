@@ -120,26 +120,14 @@
       if (copy.matches('li')) passage.append(...copy.childNodes);
       else passage.append(copy);
     }
-    const ownSources = root.querySelectorAll('.source-list, .note-method');
-    const section = root.closest('section');
-    const sharedSources = container => Array.from(container.querySelectorAll('.source-list, .note-method'))
-      .filter(source => !source.closest('.concept, .problem'));
-    const sectionSources = section ? sharedSources(section) : [];
-    const sourceNodes = ownSources.length ? ownSources : sectionSources.length ? sectionSources : sharedSources(main);
-    const sources = document.createElement('div');
-    sourceNodes.forEach(source => sources.append(source.cloneNode(true)));
     if (!root.id) {
       let suffix = chunks.size + 1;
       while (document.getElementById('knowledge-chunk-' + suffix)) suffix++;
       root.id = 'knowledge-chunk-' + suffix;
     }
     const chunk = {
-      root, passage, sources, cards: [],
-      title: root.querySelector('.concept-title')?.textContent.trim() || context.replace(/ · Step \d+$/, ''),
-      sourceScope: ownSources.length ? 'Sources listed with this passage.'
-        : sectionSources.length ? 'Section references; individual claims are not separately attributed.'
-        : sourceNodes.length ? 'Page references; individual claims are not separately attributed.'
-        : 'No external sources are listed for this passage. The text comes from this page’s notes.'
+      root, passage, cards: [],
+      title: root.querySelector('.concept-title')?.textContent.trim() || context.replace(/ · Step \d+$/, '')
     };
     chunks.set(root, chunk);
     return chunk;
@@ -157,7 +145,7 @@
   }
   function copyContent(container, original, forReview = false) {
     const copy = original.cloneNode(true);
-    copy.querySelectorAll('.source-list, .note-method, .concept-title').forEach(node => node.remove());
+    copy.querySelectorAll('.source-list, .note-method, .concept-title, .knowledge-citation').forEach(node => node.remove());
     // Triggers are page furniture; their prompt text belongs to the passage.
     copy.querySelectorAll('.item-trigger').forEach(node => node.replaceWith(...node.childNodes));
     if (forReview) {
@@ -180,6 +168,21 @@
     container.replaceChildren(...copy.childNodes);
   }
   function add(node, kind, question, answer, context, hint, host, prompt) {
+    // A reading list is not evidence for a card. Only references attached to
+    // this answer or its complete worked solution make it eligible to review.
+    const evidenceRoot = node.matches('dt') ? node.nextElementSibling : node.closest('.problem-steps');
+    const citations = evidenceRoot ? Array.from(evidenceRoot.querySelectorAll('.knowledge-citation')) : [];
+    if (!citations.length || citations.some(citation => citation.dataset.citationStatus !== 'cited' ||
+      !citation.querySelector('a[data-source-id][href^="https://"], a[data-source-id][href^="http://"]'))) return;
+    const clean = html => {
+      const element = document.createElement('div');
+      element.innerHTML = html;
+      element.querySelectorAll('.knowledge-citation, .problem-reference').forEach(citation => citation.remove());
+      return element.innerHTML.trim();
+    };
+    question = clean(question); answer = clean(answer); hint = clean(hint || '');
+    const sources = document.createElement('div');
+    citations.forEach(citation => sources.append(citation.cloneNode(true)));
     // Content-based IDs survive reordering; changed answers become unreviewed.
     const id = JSON.stringify([kind, normalized(context), normalized(question), normalized(answer), normalized(hint || '')]);
     const existing = byId.get(id);
@@ -187,7 +190,10 @@
     if (existing) { existing.hosts.push({ host, prompt }); return; }
     const card = {
       id, kind, question, answer, context, hint: hint || '',
-      chunk: chunkFor(node, context), hosts: [{ host, prompt }], triggers: []
+      chunk: chunkFor(node, context), sources,
+      sourceScope: kind === 'Recall' ? 'References attached to this answer.'
+        : 'Method references attached to this worked solution; the example is authored here.',
+      hosts: [{ host, prompt }], triggers: []
     };
     byId.set(id, card);
     cards.push(card);
@@ -198,7 +204,7 @@
   // Explanatory prose teaches the whole; authored prompts test its essential parts.
   const selector = 'h2, h3, dt, details.problem-steps, .problem-steps li';
   scope.querySelectorAll(selector).forEach(node => {
-    if (node.closest('nav, aside, .source-list, .note-method, .topic-pager, #other-disciplines') ||
+    if (node.closest('nav, aside, .source-list, .note-method, .knowledge-citation, .problem-reference, .topic-pager, #other-disciplines') ||
         node.matches('.section-lead, .topic-step, .learning-path-requires, .problem-drills')) return;
     if (/^H[23]$/.test(node.tagName)) { heading = node.textContent.trim(); return; }
     if (node.matches('dt')) {
@@ -226,6 +232,11 @@
         node, null);
     }
   });
+  const eligibility = document.createElement('p');
+  eligibility.className = 'review-eligibility';
+  eligibility.textContent = cards.length ? 'Review includes only items with specific supporting references.'
+    : 'No items are ready for review: add specific supporting references first.';
+  launch.before(eligibility);
   if (!cards.length) return;
 
   /* --- The item panel: one card, with everything review mode shows ------- */
@@ -264,8 +275,8 @@
     copyContent(itemField('chunk'), card.chunk.passage, true);
     itemField('chunk-status').textContent = chunkStatus(card.chunk);
     itemField('origin').href = '#' + card.chunk.root.id;
-    copySources(itemField('sources'), card.chunk);
-    itemField('source-scope').textContent = card.chunk.sourceScope;
+    copySources(itemField('sources'), card);
+    itemField('source-scope').textContent = card.sourceScope;
   }
   // The panel starts below the site header, whose height changes as it scrolls.
   const siteNav = document.querySelector('.site-nav');
@@ -404,8 +415,8 @@
     field('origin').hidden = finished;
     if (card) {
       copyContent(field('chunk'), card.chunk.passage, true);
-      copySources(field('sources'), card.chunk);
-      field('source-scope').textContent = card.chunk.sourceScope;
+      copySources(field('sources'), card);
+      field('source-scope').textContent = card.sourceScope;
       field('origin').href = '#' + card.chunk.root.id;
       field('chunk-status').textContent = chunkStatus(card.chunk);
     } else {

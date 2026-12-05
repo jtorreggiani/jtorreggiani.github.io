@@ -9,12 +9,12 @@ description: "Choose the largest compatible set of activities by earliest finish
 ---
 
 <h2 id="idea">The whole, before the parts</h2>
-<p>Interval scheduling chooses as many non-overlapping activities as possible for one shared resource. A meeting room provides the whole problem: selecting one booking limits which other bookings can fit.</p>
+<p>Interval scheduling chooses as many non-overlapping activities as possible for one shared resource. A meeting room provides the whole problem: selecting one booking limits which other bookings can fit. {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
 <h2>Terminology and core concepts</h2>
-<p>Given activities with start and finish times, choose as many non-overlapping activities as possible. Greedy interval scheduling chooses the available activity that finishes first. The exchange argument explains why: replace the first activity in an optimal solution with the earliest-finishing activity. This leaves at least as much room for every later activity, so the replacement cannot reduce the count. Repeating the argument proves the greedy rule. Intervals here are half-open: an activity may start exactly when another finishes.</p>
+<p>Given activities with start and finish times, choose as many non-overlapping activities as possible. Greedy interval scheduling chooses the available activity that finishes first. The exchange argument explains why: replace the first activity in an optimal solution with the earliest-finishing activity. This leaves at least as much room for every later activity, so the replacement cannot reduce the count. Repeating the argument proves the greedy rule. Intervals here are half-open: an activity may start exactly when another finishes. {% include knowledge_citation.html %}</p>
 
 {% include knowledge_study_sequence.html %}
 
@@ -33,7 +33,7 @@ take (4,6)      three compatible activities</pre>
 <h2 id="code">Implement it in Python</h2>
 <p>Read the loop alongside the trace, then run this self-contained example with Python 3.
 The assertions show expected results. Inputs use ordinary Python lists and dictionaries;
-comparisons and numeric operations are assumed to behave normally.</p>
+comparisons and numeric operations are assumed to behave normally. {% include knowledge_citation.html %}</p>
 <div class="code-example" tabindex="0" role="region" aria-label="Python implementation of Interval Scheduling">
 {% highlight python %}
 def interval_schedule(intervals):
@@ -52,18 +52,20 @@ assert interval_schedule([(0, 3), (1, 2), (2, 4), (3, 5), (4, 6)]) == [
     (1, 2), (2, 4), (4, 6)]
 assert interval_schedule([]) == []
 {% endhighlight %}
+
+<p class="code-reference">{% include knowledge_citation.html %}</p>
 </div>
 
 <h2 id="analysis">Analyze the cost</h2>
-<p>Sorting n activities takes O(n log n); the scan takes O(n). This version uses O(n) extra space for the sorted copy and selected output. If activities are already sorted by finish time, selection alone is linear.</p>
+<p>Sorting n activities takes O(n log n); the scan takes O(n). This version uses O(n) extra space for the sorted copy and selected output. If activities are already sorted by finish time, selection alone is linear. {% include knowledge_citation.html %}</p>
 <h3>A mistake to watch for</h3>
-<p>Choosing earliest start or shortest duration does not generally maximize the count. If activities carry different rewards, maximizing total reward is a different problem that needs more than this greedy rule.</p>
+<p>Choosing earliest start or shortest duration does not generally maximize the count. If activities carry different rewards, maximizing total reward is a different problem that needs more than this greedy rule. {% include knowledge_citation.html %}</p>
 
 <h2 id="practice">Practice and recall</h2>
 <ol class="problem-list">
   <li class="problem">
     <p class="problem-ask">Why is choosing earliest start wrong for [(0, 10), (1, 2), (2, 3)]?</p>
-    <p>Work it out before opening the solution.</p>
+    <p>Work it out before opening the solution. {% include knowledge_citation.html %}</p>
     <details class="problem-steps">
       <summary>Show the reasoning</summary>
       <ol>
@@ -71,14 +73,15 @@ assert interval_schedule([]) == []
     <li>Earliest finish chooses (1, 2), then (2, 3).</li>
     <li>Two activities beat one, so earliest start is not a safe rule.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 </ol>
 <dl class="item-list">
-  <div class="item"><dt>Which compatible activity does the greedy rule choose next?</dt><dd>The one with the earliest finish time.</dd></div>
+  <div class="item"><dt>Which compatible activity does the greedy rule choose next?</dt><dd>The one with the earliest finish time. {% include knowledge_citation.html %}</dd></div>
 </dl>
 <p>To check your understanding, reproduce the implementation without looking, explain why
-its main step is safe, and test an edge case before moving to the next algorithm.</p>
+its main step is safe, and test an edge case before moving to the next algorithm. {% include knowledge_citation.html %}</p>
 
 <h2>Sources</h2>
 <ul class="source-list">

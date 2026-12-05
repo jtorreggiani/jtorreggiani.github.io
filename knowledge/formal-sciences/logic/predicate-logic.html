@@ -19,7 +19,7 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
   chosen universe of objects, so the same formula can hold in one world and
   fail in another, and showing an argument invalid means building a world
   where it breaks.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -33,13 +33,13 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
       an atomic sentence applies a predicate to enough terms &mdash;
       <var>Mortal(socrates)</var>, <var>Loves(ana, ben)</var> &mdash; giving
       logic its first look inside the proposition.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does a one-place predicate express?</dt><dd>a property of a single object</dd></div>
-      <div class="item"><dt>What does a two-place predicate express?</dt><dd>a relation between two objects</dd></div>
-      <div class="item"><dt>In <var>Loves(ana, ben)</var>, what are <var>ana</var> and <var>ben</var>?</dt><dd>terms naming objects</dd></div>
-      <div class="item"><dt>Does argument order matter in <var>Loves(ana, ben)</var>?</dt><dd>yes &mdash; loving is not always mutual</dd></div>
-      <div class="item"><dt>What could propositional logic see in "Socrates is mortal"?</dt><dd>only an unanalyzed letter</dd></div>
+      <div class="item"><dt>What does a one-place predicate express?</dt><dd>a property of a single object {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a two-place predicate express?</dt><dd>a relation between two objects {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>In <var>Loves(ana, ben)</var>, what are <var>ana</var> and <var>ben</var>?</dt><dd>terms naming objects {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does argument order matter in <var>Loves(ana, ben)</var>?</dt><dd>yes &mdash; loving is not always mutual {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What could propositional logic see in "Socrates is mortal"?</dt><dd>only an unanalyzed letter {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -50,14 +50,14 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
       many objects make the formula true: &forall;<var>x</var> ("for all")
       claims every object does, &exist;<var>x</var> ("there exists") claims at
       least one does.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does &forall;<var>x</var> <var>P</var>(<var>x</var>) claim?</dt><dd>every object has property <var>P</var></dd></div>
-      <div class="item"><dt>What does &exist;<var>x</var> <var>P</var>(<var>x</var>) claim?</dt><dd>at least one object has <var>P</var></dd></div>
-      <div class="item"><dt>How many objects make &exist;<var>x</var> <var>P</var>(<var>x</var>) true?</dt><dd>one is enough</dd></div>
-      <div class="item"><dt>What single thing refutes &forall;<var>x</var> <var>P</var>(<var>x</var>)?</dt><dd>one counterexample object</dd></div>
-      <div class="item"><dt>What is a variable with no quantifier binding it called?</dt><dd>a free variable</dd></div>
-      <div class="item"><dt>Is a formula with a free variable true or false by itself?</dt><dd>neither &mdash; it awaits a value</dd></div>
+      <div class="item"><dt>What does &forall;<var>x</var> <var>P</var>(<var>x</var>) claim?</dt><dd>every object has property <var>P</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does &exist;<var>x</var> <var>P</var>(<var>x</var>) claim?</dt><dd>at least one object has <var>P</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How many objects make &exist;<var>x</var> <var>P</var>(<var>x</var>) true?</dt><dd>one is enough {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What single thing refutes &forall;<var>x</var> <var>P</var>(<var>x</var>)?</dt><dd>one counterexample object {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a variable with no quantifier binding it called?</dt><dd>a free variable {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is a formula with a free variable true or false by itself?</dt><dd>neither &mdash; it awaits a value {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -68,13 +68,13 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
       is &forall;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)),
       while "some A are B" is &exist;<var>x</var>(<var>A</var>(<var>x</var>) &and; <var>B</var>(<var>x</var>))
       &mdash; swapping the connectives is the classic translation blunder.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Which connective goes with &forall; in "all A are B"?</dt><dd>&rarr;</dd></div>
-      <div class="item"><dt>Which connective goes with &exist; in "some A are B"?</dt><dd>&and;</dd></div>
-      <div class="item"><dt>What does &exist;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)) wrongly allow?</dt><dd>truth via any non-<var>A</var> object</dd></div>
-      <div class="item"><dt>When is &forall;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)) true with no <var>A</var>s at all?</dt><dd>always &mdash; it is vacuously true</dd></div>
-      <div class="item"><dt>How does "no A are B" translate?</dt><dd>&forall;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; &not;<var>B</var>(<var>x</var>))</dd></div>
+      <div class="item"><dt>Which connective goes with &forall; in "all A are B"?</dt><dd>&rarr; {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which connective goes with &exist; in "some A are B"?</dt><dd>&and; {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does &exist;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)) wrongly allow?</dt><dd>truth via any non-<var>A</var> object {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>When is &forall;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)) true with no <var>A</var>s at all?</dt><dd>always &mdash; it is vacuously true {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does "no A are B" translate?</dt><dd>&forall;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; &not;<var>B</var>(<var>x</var>)) {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -86,13 +86,13 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
       says everyone loves someone or other, while
       &exist;<var>y</var>&forall;<var>x</var> <var>Loves</var>(<var>x</var>,<var>y</var>)
       says one person is loved by everyone &mdash; the second claim is far stronger.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>In &forall;<var>x</var>&exist;<var>y</var>, may <var>y</var> depend on <var>x</var>?</dt><dd>yes &mdash; each <var>x</var> gets its own <var>y</var></dd></div>
-      <div class="item"><dt>In &exist;<var>y</var>&forall;<var>x</var>, may <var>y</var> depend on <var>x</var>?</dt><dd>no &mdash; one <var>y</var> must serve all <var>x</var></dd></div>
-      <div class="item"><dt>Which implies which: &exist;&forall; or &forall;&exist;?</dt><dd>&exist;&forall; implies &forall;&exist;</dd></div>
-      <div class="item"><dt>Does swapping two adjacent &forall;s change meaning?</dt><dd>no &mdash; like quantifiers commute</dd></div>
-      <div class="item"><dt>"Every number has a larger number" &mdash; which shape?</dt><dd>&forall;<var>x</var>&exist;<var>y</var></dd></div>
+      <div class="item"><dt>In &forall;<var>x</var>&exist;<var>y</var>, may <var>y</var> depend on <var>x</var>?</dt><dd>yes &mdash; each <var>x</var> gets its own <var>y</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>In &exist;<var>y</var>&forall;<var>x</var>, may <var>y</var> depend on <var>x</var>?</dt><dd>no &mdash; one <var>y</var> must serve all <var>x</var> {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Which implies which: &exist;&forall; or &forall;&exist;?</dt><dd>&exist;&forall; implies &forall;&exist; {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does swapping two adjacent &forall;s change meaning?</dt><dd>no &mdash; like quantifiers commute {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>"Every number has a larger number" &mdash; which shape?</dt><dd>&forall;<var>x</var>&exist;<var>y</var> {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -102,13 +102,13 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
       A negation pushes through a quantifier by flipping it: &not;&forall; becomes
       &exist;&not;, and &not;&exist; becomes &forall;&not; &mdash; De Morgan's laws scaled up,
       because &forall; behaves like a large conjunction and &exist; like a large disjunction.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is &not;&forall;<var>x</var> <var>P</var>(<var>x</var>) equivalent to?</dt><dd>&exist;<var>x</var> &not;<var>P</var>(<var>x</var>)</dd></div>
-      <div class="item"><dt>What is &not;&exist;<var>x</var> <var>P</var>(<var>x</var>) equivalent to?</dt><dd>&forall;<var>x</var> &not;<var>P</var>(<var>x</var>)</dd></div>
-      <div class="item"><dt>What is the negation of "everyone passed"?</dt><dd>someone failed</dd></div>
-      <div class="item"><dt>Why does &forall; negate like a conjunction?</dt><dd>it asserts <var>P</var> of every object at once</dd></div>
-      <div class="item"><dt>What is &not;&forall;<var>x</var>&exist;<var>y</var> <var>R</var>(<var>x</var>,<var>y</var>) after pushing negation fully in?</dt><dd>&exist;<var>x</var>&forall;<var>y</var> &not;<var>R</var>(<var>x</var>,<var>y</var>)</dd></div>
+      <div class="item"><dt>What is &not;&forall;<var>x</var> <var>P</var>(<var>x</var>) equivalent to?</dt><dd>&exist;<var>x</var> &not;<var>P</var>(<var>x</var>) {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is &not;&exist;<var>x</var> <var>P</var>(<var>x</var>) equivalent to?</dt><dd>&forall;<var>x</var> &not;<var>P</var>(<var>x</var>) {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the negation of "everyone passed"?</dt><dd>someone failed {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does &forall; negate like a conjunction?</dt><dd>it asserts <var>P</var> of every object at once {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is &not;&forall;<var>x</var>&exist;<var>y</var> <var>R</var>(<var>x</var>,<var>y</var>) after pushing negation fully in?</dt><dd>&exist;<var>x</var>&forall;<var>y</var> &not;<var>R</var>(<var>x</var>,<var>y</var>) {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -119,14 +119,14 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
       every predicate and name; a formula is true or false only in a model,
       and an argument is valid exactly when no model makes its premises true
       and conclusion false.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What two things does a model fix?</dt><dd>a universe of objects and the predicates' meanings</dd></div>
-      <div class="item"><dt>What does it take to show a predicate-logic argument invalid?</dt><dd>one model: premises true, conclusion false</dd></div>
-      <div class="item"><dt>What is such a model called?</dt><dd>a countermodel</dd></div>
-      <div class="item"><dt>Can the same formula be true in one model and false in another?</dt><dd>yes &mdash; unless it is valid or unsatisfiable</dd></div>
-      <div class="item"><dt>What does "satisfiable" mean?</dt><dd>true in at least one model</dd></div>
-      <div class="item"><dt>How small may a countermodel's universe be?</dt><dd>as small as one object, if that breaks the argument</dd></div>
+      <div class="item"><dt>What two things does a model fix?</dt><dd>a universe of objects and the predicates' meanings {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does it take to show a predicate-logic argument invalid?</dt><dd>one model: premises true, conclusion false {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is such a model called?</dt><dd>a countermodel {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Can the same formula be true in one model and false in another?</dt><dd>yes &mdash; unless it is valid or unsatisfiable {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does "satisfiable" mean?</dt><dd>true in at least one model {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How small may a countermodel's universe be?</dt><dd>as small as one object, if that breaks the argument {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -137,14 +137,14 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
       object, which is what lets logic count ("at least two", "exactly one");
       relations themselves are classified by whether each object bears them to
       itself (reflexive), both ways (symmetric), or along chains (transitive).
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does <var>a</var> = <var>b</var> assert?</dt><dd>that <var>a</var> and <var>b</var> name the same object</dd></div>
-      <div class="item"><dt>How does "there are at least two <var>P</var>s" use identity?</dt><dd>&exist;<var>x</var>&exist;<var>y</var>(<var>P</var>(<var>x</var>) &and; <var>P</var>(<var>y</var>) &and; <var>x</var> &ne; <var>y</var>)</dd></div>
-      <div class="item"><dt>What makes a relation reflexive?</dt><dd>every object bears it to itself</dd></div>
-      <div class="item"><dt>What makes a relation symmetric?</dt><dd><var>R</var>(<var>x</var>,<var>y</var>) always yields <var>R</var>(<var>y</var>,<var>x</var>)</dd></div>
-      <div class="item"><dt>What makes a relation transitive?</dt><dd><var>R</var>(<var>x</var>,<var>y</var>) and <var>R</var>(<var>y</var>,<var>z</var>) yield <var>R</var>(<var>x</var>,<var>z</var>)</dd></div>
-      <div class="item"><dt>Is "taller than" symmetric?</dt><dd>no &mdash; it is transitive but asymmetric</dd></div>
+      <div class="item"><dt>What does <var>a</var> = <var>b</var> assert?</dt><dd>that <var>a</var> and <var>b</var> name the same object {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How does "there are at least two <var>P</var>s" use identity?</dt><dd>&exist;<var>x</var>&exist;<var>y</var>(<var>P</var>(<var>x</var>) &and; <var>P</var>(<var>y</var>) &and; <var>x</var> &ne; <var>y</var>) {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What makes a relation reflexive?</dt><dd>every object bears it to itself {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What makes a relation symmetric?</dt><dd><var>R</var>(<var>x</var>,<var>y</var>) always yields <var>R</var>(<var>y</var>,<var>x</var>) {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What makes a relation transitive?</dt><dd><var>R</var>(<var>x</var>,<var>y</var>) and <var>R</var>(<var>y</var>,<var>z</var>) yield <var>R</var>(<var>x</var>,<var>z</var>) {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is "taller than" symmetric?</dt><dd>no &mdash; it is transitive but asymmetric {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -155,12 +155,12 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
       infinite, so there is no finite list of rows to scan; validity can still
       be demonstrated by derivation, but there is no all-purpose mechanical
       test that settles every predicate-logic question either way.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Why can't truth tables decide quantified formulas?</dt><dd>a universe may be infinite &mdash; no finite rows</dd></div>
-      <div class="item"><dt>How is a predicate-logic argument shown valid without tables?</dt><dd>by a derivation from the premises</dd></div>
-      <div class="item"><dt>How is it shown invalid?</dt><dd>by exhibiting a countermodel</dd></div>
-      <div class="item"><dt>Does predicate logic have a counterexample search guaranteed to finish?</dt><dd>no &mdash; unlike the propositional case</dd></div>
+      <div class="item"><dt>Why can't truth tables decide quantified formulas?</dt><dd>a universe may be infinite &mdash; no finite rows {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How is a predicate-logic argument shown valid without tables?</dt><dd>by a derivation from the premises {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How is it shown invalid?</dt><dd>by exhibiting a countermodel {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does predicate logic have a counterexample search guaranteed to finish?</dt><dd>no &mdash; unlike the propositional case {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -183,7 +183,8 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
         <li>(d) &exist;<var>x</var>(<var>Dog</var>(<var>x</var>) &and; &not;<var>Bites</var>(<var>x</var>)).</li>
         <li>Check (b): writing &rarr; instead of &and; would be true in a dogless world &mdash; wrong claim.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -200,7 +201,8 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
         <li>Result: &exist;<var>x</var>(<var>P</var>(<var>x</var>) &and; &not;<var>Q</var>(<var>x</var>)).</li>
         <li>Reading: "not all P are Q" says exactly "some P is not Q".</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -219,7 +221,8 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
         <li>Conclusion: false &mdash; nothing is <var>A</var>.</li>
         <li>Premises true, conclusion false in this model, so the argument is invalid.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -238,7 +241,8 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
         <li>So the implication fails: this model is a countermodel.</li>
         <li>The reverse implication does hold: one universally loved <var>y</var> serves every <var>x</var>.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -255,7 +259,8 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
         <li>Combine: &exist;<var>x</var>(<var>EP</var>(<var>x</var>) &and; &forall;<var>y</var>(<var>EP</var>(<var>y</var>) &rarr; <var>y</var> = <var>x</var>)).</li>
         <li>Reading back: some object is an even prime, and anything that is one is it.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -272,7 +277,8 @@ description: "Notes on Predicate Logic in Joe Torreggiani's knowledge base: Quan
         <li>Transitive? An ancestor of my ancestor is my ancestor. Transitive.</li>
         <li>Summary: transitive only &mdash; like "taller than", unlike "sibling of".</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 </ol>
 

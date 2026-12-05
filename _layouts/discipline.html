@@ -12,7 +12,7 @@ layout: base
   <div class="container">
     {% include knowledge_breadcrumb.html current=discipline.title %}
     <h1 class="page-title">{{ discipline.title }}</h1>
-    <p class="page-subtitle">{{ discipline.summary }}</p>
+    <p class="page-subtitle">{{ discipline.summary }} {% include knowledge_citation.html refs=discipline.summary_refs %}</p>
   </div>
 </header>
 

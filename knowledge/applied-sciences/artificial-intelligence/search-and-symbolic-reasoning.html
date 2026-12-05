@@ -18,11 +18,11 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
   planning &mdash; is a way of spending knowledge to avoid exploration. The
   standing enemy is combinatorial explosion, the brutal growth in paths as
   problems get bigger.
-</p>
+ {% include knowledge_citation.html %}</p>
 
-<p>For example, a route planner represents places and allowed moves, then looks for a sequence that reaches a destination. Information about distances can help it choose which possibilities to examine first.</p>
+<p>For example, a route planner represents places and allowed moves, then looks for a sequence that reaches a destination. Information about distances can help it choose which possibilities to examine first. {% include knowledge_citation.html %}</p>
 
-<p>Start with the represented situations and basic search, then examine ways to guide search or rule out choices. Games, constraints, and planning extend the same question: what knowledge lets a system reach a goal with less exploration?</p>
+<p>Start with the represented situations and basic search, then examine ways to guide search or rule out choices. Games, constraints, and planning extend the same question: what knowledge lets a system reach a goal with less exploration? {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -36,13 +36,13 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
       every state reachable by legal actions from the start, and solving the
       problem means finding a path of actions from start state to a goal
       state.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does a state capture?</dt><dd>everything relevant about the situation now</dd></div>
-      <div class="item"><dt>What connects two states in the space?</dt><dd>a legal action</dd></div>
-      <div class="item"><dt>What counts as a solution in state-space terms?</dt><dd>a path from start to a goal state</dd></div>
-      <div class="item"><dt>What decides a formulation's state space size?</dt><dd>what the state chooses to represent</dd></div>
-      <div class="item"><dt>In the 8-puzzle, what is a state?</dt><dd>one arrangement of the tiles</dd></div>
+      <div class="item"><dt>What does a state capture?</dt><dd>everything relevant about the situation now {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What connects two states in the space?</dt><dd>a legal action {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What counts as a solution in state-space terms?</dt><dd>a path from start to a goal state {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What decides a formulation's state space size?</dt><dd>what the state chooses to represent {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>In the 8-puzzle, what is a state?</dt><dd>one arrangement of the tiles {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -53,13 +53,13 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
       order: breadth-first search expands shallowest states first and finds a
       shortest path; depth-first search dives down one branch and saves
       memory at the cost of guarantees.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Which states does breadth-first search expand first?</dt><dd>the shallowest unexpanded ones</dd></div>
-      <div class="item"><dt>What does breadth-first search guarantee with unit-cost actions?</dt><dd>a shortest solution</dd></div>
-      <div class="item"><dt>What is depth-first search's advantage?</dt><dd>memory linear in depth</dd></div>
-      <div class="item"><dt>What is depth-first search's danger?</dt><dd>diving forever down a fruitless branch</dd></div>
-      <div class="item"><dt>Why track already-visited states?</dt><dd>to avoid re-exploring loops</dd></div>
+      <div class="item"><dt>Which states does breadth-first search expand first?</dt><dd>the shallowest unexpanded ones {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does breadth-first search guarantee with unit-cost actions?</dt><dd>a shortest solution {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is depth-first search's advantage?</dt><dd>memory linear in depth {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is depth-first search's danger?</dt><dd>diving forever down a fruitless branch {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why track already-visited states?</dt><dd>to avoid re-exploring loops {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -70,14 +70,14 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
       expands states in order of path cost so far plus heuristic, and finds
       an optimal path whenever the heuristic is admissible &mdash; never
       overestimating the true remaining cost.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does a heuristic estimate?</dt><dd>remaining cost from a state to the goal</dd></div>
-      <div class="item"><dt>What quantity does A* expand lowest-first?</dt><dd>cost so far plus heuristic estimate</dd></div>
-      <div class="item"><dt>What makes a heuristic admissible?</dt><dd>it never overestimates true remaining cost</dd></div>
-      <div class="item"><dt>What does admissibility buy A*?</dt><dd>an optimal solution</dd></div>
-      <div class="item"><dt>Of two admissible heuristics, which searches less?</dt><dd>the one with larger values</dd></div>
-      <div class="item"><dt>Why is straight-line distance admissible for road routes?</dt><dd>no road is shorter than the straight line</dd></div>
+      <div class="item"><dt>What does a heuristic estimate?</dt><dd>remaining cost from a state to the goal {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What quantity does A* expand lowest-first?</dt><dd>cost so far plus heuristic estimate {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What makes a heuristic admissible?</dt><dd>it never overestimates true remaining cost {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does admissibility buy A*?</dt><dd>an optimal solution {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Of two admissible heuristics, which searches less?</dt><dd>the one with larger values {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is straight-line distance admissible for road routes?</dt><dd>no road is shorter than the straight line {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -88,13 +88,13 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
       the opponent plays best and values a position by the outcome of perfect
       play, while alpha&ndash;beta pruning skips branches that provably cannot
       change the decision.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does minimax assume about the opponent?</dt><dd>it plays its best move</dd></div>
-      <div class="item"><dt>What is a position's minimax value?</dt><dd>the outcome under perfect play by both</dd></div>
-      <div class="item"><dt>What does alpha&ndash;beta pruning cut?</dt><dd>branches that cannot affect the choice</dd></div>
-      <div class="item"><dt>Does pruning change the move minimax picks?</dt><dd>no, only the work to find it</dd></div>
-      <div class="item"><dt>Why do game programs cut off search and estimate?</dt><dd>full game trees are too large</dd></div>
+      <div class="item"><dt>What does minimax assume about the opponent?</dt><dd>it plays its best move {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a position's minimax value?</dt><dd>the outcome under perfect play by both {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does alpha&ndash;beta pruning cut?</dt><dd>branches that cannot affect the choice {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does pruning change the move minimax picks?</dt><dd>no, only the work to find it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why do game programs cut off search and estimate?</dt><dd>full game trees are too large {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -105,13 +105,13 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
       constraints; its power move is propagation &mdash; deducing from each
       constraint which values are impossible &mdash; so that deduction
       shrinks the space before search touches it.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What three things define a constraint satisfaction problem?</dt><dd>variables, domains of values, constraints</dd></div>
-      <div class="item"><dt>What does propagation do to a variable's domain?</dt><dd>removes values no constraint allows</dd></div>
-      <div class="item"><dt>What does an emptied domain signal?</dt><dd>the current partial assignment is doomed</dd></div>
-      <div class="item"><dt>What is backtracking?</dt><dd>undoing the last choice when stuck</dd></div>
-      <div class="item"><dt>Why fill the most constrained variable first?</dt><dd>failures surface earliest there</dd></div>
+      <div class="item"><dt>What three things define a constraint satisfaction problem?</dt><dd>variables, domains of values, constraints {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does propagation do to a variable's domain?</dt><dd>removes values no constraint allows {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does an emptied domain signal?</dt><dd>the current partial assignment is doomed {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is backtracking?</dt><dd>undoing the last choice when stuck {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why fill the most constrained variable first?</dt><dd>failures surface earliest there {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -122,13 +122,13 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
       typically a logic &mdash; so that inference can derive what is implied
       but never stated; the craft is choosing a representation expressive
       enough for the domain yet cheap enough to reason over.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does a knowledge base contain?</dt><dd>facts and rules in a formal language</dd></div>
-      <div class="item"><dt>What does inference add to a knowledge base?</dt><dd>consequences that were implied, not stated</dd></div>
-      <div class="item"><dt>What is the standing trade in choosing a representation?</dt><dd>expressiveness against cost of inference</dd></div>
-      <div class="item"><dt>Why prefer rules over enumerating cases?</dt><dd>one rule covers unboundedly many cases</dd></div>
-      <div class="item"><dt>What breaks when the knowledge base holds a contradiction?</dt><dd>inference can derive anything</dd></div>
+      <div class="item"><dt>What does a knowledge base contain?</dt><dd>facts and rules in a formal language {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does inference add to a knowledge base?</dt><dd>consequences that were implied, not stated {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the standing trade in choosing a representation?</dt><dd>expressiveness against cost of inference {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why prefer rules over enumerating cases?</dt><dd>one rule covers unboundedly many cases {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What breaks when the knowledge base holds a contradiction?</dt><dd>inference can derive anything {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -139,13 +139,13 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
       must hold to act, and what the action changes &mdash; so a planner can
       chain actions into a sequence that transforms the initial state into
       one satisfying the goal.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is an action's precondition?</dt><dd>what must hold for it to apply</dd></div>
-      <div class="item"><dt>What is an action's effect?</dt><dd>what it makes true or false</dd></div>
-      <div class="item"><dt>What is a plan?</dt><dd>an action sequence from start to goal</dd></div>
-      <div class="item"><dt>How can a planner work backwards?</dt><dd>from the goal to actions achieving it</dd></div>
-      <div class="item"><dt>Why is planning still search?</dt><dd>action choices branch like moves</dd></div>
+      <div class="item"><dt>What is an action's precondition?</dt><dd>what must hold for it to apply {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is an action's effect?</dt><dd>what it makes true or false {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a plan?</dt><dd>an action sequence from start to goal {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How can a planner work backwards?</dt><dd>from the goal to actions achieving it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is planning still search?</dt><dd>action choices branch like moves {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -156,12 +156,12 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
       the frame problem &mdash; stating compactly what an action leaves
       unchanged &mdash; plus the sheer bulk of common-sense knowledge is what
       pushed much of the field toward learning rules from data instead.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>How does the state space grow with problem size?</dt><dd>exponentially</dd></div>
-      <div class="item"><dt>What is the frame problem?</dt><dd>compactly stating what an action does not change</dd></div>
-      <div class="item"><dt>Why did hand-coding common sense stall?</dt><dd>the needed knowledge proved vast and tacit</dd></div>
-      <div class="item"><dt>Where do symbolic methods still dominate?</dt><dd>well-formalised domains with exact rules</dd></div>
+      <div class="item"><dt>How does the state space grow with problem size?</dt><dd>exponentially {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the frame problem?</dt><dd>compactly stating what an action does not change {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why did hand-coding common sense stall?</dt><dd>the needed knowledge proved vast and tacit {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Where do symbolic methods still dominate?</dt><dd>well-formalised domains with exact rules {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -186,7 +186,8 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
         <li>Solution: <var>S &rarr; B &rarr; G</var> with cost 6.</li>
         <li>Optimality check: the other route <var>S &rarr; A &rarr; G</var> costs 8, and <var>h</var> never overestimated. &#10003;</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -205,7 +206,8 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
         <li>Pruning: evaluate right branch's outcomes in order 2 first &mdash; the branch value is already &le; 2 &lt; 3.</li>
         <li>The outcome 8 need never be examined; the decision is unchanged.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -224,7 +226,8 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
         <li>Three colours: assign <var>X</var> = red, <var>Y</var> = green; propagation leaves <var>Z</var> only blue.</li>
         <li>Assignment (red, green, blue) satisfies every constraint. &#10003;</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -244,7 +247,8 @@ description: "Notes on Search and Symbolic Reasoning in Joe Torreggiani's knowle
         <li><var>have-key</var> already holds in the start state &mdash; the chain bottoms out.</li>
         <li>Plan: [<var>unlock</var>]. Executing it from the start state satisfies the goal. &#10003;</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 </ol>
 

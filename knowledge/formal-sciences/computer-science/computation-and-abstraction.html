@@ -18,7 +18,7 @@ description: "Notes on Computation and Abstraction in Joe Torreggiani's knowledg
   build the next layer on top. Everything a computer does is layers of
   procedures each trusting the one below, and the discipline of computer
   science is largely the discipline of drawing those layer boundaries well.
-</p>
+ {% include knowledge_citation.html %}</p>
 
 {% include knowledge_topic_map.html %}
 
@@ -32,13 +32,13 @@ description: "Notes on Computation and Abstraction in Joe Torreggiani's knowledg
       by the current <em>state</em> &mdash; the total information the process
       holds at an instant &mdash; and a fixed rule; no step requires insight,
       only obedience.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What determines the next step of a computation?</dt><dd>the current state and the fixed rule</dd></div>
-      <div class="item"><dt>What is the state of a computation?</dt><dd>all the information the process holds at that instant</dd></div>
-      <div class="item"><dt>Why can a machine run a computation without understanding it?</dt><dd>every step is fixed by rule, none by judgment</dd></div>
-      <div class="item"><dt>Is long division by hand a computation?</dt><dd>yes &mdash; fixed rules transform input digits to output digits</dd></div>
-      <div class="item"><dt>Does a computation need electronics?</dt><dd>no &mdash; any rule-follower can run one</dd></div>
+      <div class="item"><dt>What determines the next step of a computation?</dt><dd>the current state and the fixed rule {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the state of a computation?</dt><dd>all the information the process holds at that instant {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why can a machine run a computation without understanding it?</dt><dd>every step is fixed by rule, none by judgment {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is long division by hand a computation?</dt><dd>yes &mdash; fixed rules transform input digits to output digits {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Does a computation need electronics?</dt><dd>no &mdash; any rule-follower can run one {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -49,13 +49,13 @@ description: "Notes on Computation and Abstraction in Joe Torreggiani's knowledg
       unambiguous at every step, and guaranteed to halt with the right answer
       on every valid input &mdash; which separates it from a mere heuristic,
       a rule of thumb that usually helps but promises nothing.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What must an algorithm do on every valid input?</dt><dd>halt with a correct answer</dd></div>
-      <div class="item"><dt>What does a heuristic lack that an algorithm has?</dt><dd>a guarantee of correctness</dd></div>
-      <div class="item"><dt>Why must an algorithm's description be finite?</dt><dd>an infinite recipe could never be communicated or run</dd></div>
-      <div class="item"><dt>Is "stir until it looks right" a step of an algorithm?</dt><dd>no &mdash; it is ambiguous, needing judgment</dd></div>
-      <div class="item"><dt>Can one problem have many algorithms?</dt><dd>yes &mdash; differing in cost, not in answers</dd></div>
+      <div class="item"><dt>What must an algorithm do on every valid input?</dt><dd>halt with a correct answer {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does a heuristic lack that an algorithm has?</dt><dd>a guarantee of correctness {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why must an algorithm's description be finite?</dt><dd>an infinite recipe could never be communicated or run {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Is "stir until it looks right" a step of an algorithm?</dt><dd>no &mdash; it is ambiguous, needing judgment {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Can one problem have many algorithms?</dt><dd>yes &mdash; differing in cost, not in answers {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -66,13 +66,13 @@ description: "Notes on Computation and Abstraction in Joe Torreggiani's knowledg
       must first be encoded &mdash; written as symbols under an agreed
       convention; the smallest symbol is the <em>bit</em>, a single two-way
       distinction, and <var>n</var> bits distinguish 2&#8319; cases.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What is a bit?</dt><dd>one two-way distinction: 0 or 1</dd></div>
-      <div class="item"><dt>How many cases can 8 bits distinguish?</dt><dd>256</dd></div>
-      <div class="item"><dt>How many bits are needed to distinguish 1000 cases?</dt><dd>10, since 2&sup1;&#8304; = 1024</dd></div>
-      <div class="item"><dt>What makes a string of bits mean a number rather than a letter?</dt><dd>the agreed encoding convention, nothing in the bits</dd></div>
-      <div class="item"><dt>Why must data be encoded before it is computed on?</dt><dd>rules operate on symbols, not on things</dd></div>
+      <div class="item"><dt>What is a bit?</dt><dd>one two-way distinction: 0 or 1 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How many cases can 8 bits distinguish?</dt><dd>256 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>How many bits are needed to distinguish 1000 cases?</dt><dd>10, since 2&sup1;&#8304; = 1024 {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What makes a string of bits mean a number rather than a letter?</dt><dd>the agreed encoding convention, nothing in the bits {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why must data be encoded before it is computed on?</dt><dd>rules operate on symbols, not on things {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -83,13 +83,13 @@ description: "Notes on Computation and Abstraction in Joe Torreggiani's knowledg
       &mdash; what it promises &mdash; and hides its implementation &mdash;
       how it delivers; callers who depend only on the promise survive any
       change to the insides.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does an interface state?</dt><dd>what a component promises, not how it works</dd></div>
-      <div class="item"><dt>What is an implementation?</dt><dd>the hidden mechanism that delivers the promise</dd></div>
-      <div class="item"><dt>When can an implementation be swapped without breaking callers?</dt><dd>when callers depend only on the interface</dd></div>
-      <div class="item"><dt>What goes wrong when code depends on hidden detail?</dt><dd>any internal change can break it</dd></div>
-      <div class="item"><dt>Why is abstraction called deliberate forgetting?</dt><dd>it lets you use a part while ignoring its insides</dd></div>
+      <div class="item"><dt>What does an interface state?</dt><dd>what a component promises, not how it works {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is an implementation?</dt><dd>the hidden mechanism that delivers the promise {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>When can an implementation be swapped without breaking callers?</dt><dd>when callers depend only on the interface {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What goes wrong when code depends on hidden detail?</dt><dd>any internal change can break it {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why is abstraction called deliberate forgetting?</dt><dd>it lets you use a part while ignoring its insides {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -100,12 +100,12 @@ description: "Notes on Computation and Abstraction in Joe Torreggiani's knowledg
       terms of the one below and presenting a cleaner interface to the one
       above; this is why a programmer can be productive knowing almost
       nothing about electrons.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does each layer in a tower of abstractions rely on?</dt><dd>the interface of the layer just below</dd></div>
-      <div class="item"><dt>Why can a programmer ignore the physics of the machine?</dt><dd>lower layers hide it behind stable interfaces</dd></div>
-      <div class="item"><dt>What is a leaky abstraction?</dt><dd>a layer whose hidden detail still shows through</dd></div>
-      <div class="item"><dt>What is the cost of adding a layer?</dt><dd>some overhead, paid for in simplicity above</dd></div>
+      <div class="item"><dt>What does each layer in a tower of abstractions rely on?</dt><dd>the interface of the layer just below {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why can a programmer ignore the physics of the machine?</dt><dd>lower layers hide it behind stable interfaces {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is a leaky abstraction?</dt><dd>a layer whose hidden detail still shows through {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is the cost of adding a layer?</dt><dd>some overhead, paid for in simplicity above {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -116,12 +116,12 @@ description: "Notes on Computation and Abstraction in Joe Torreggiani's knowledg
       inputs and output; composition &mdash; feeding one procedure's output
       to another &mdash; is how small correct parts become large correct
       wholes.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What does naming a procedure buy?</dt><dd>reuse without restating the steps</dd></div>
-      <div class="item"><dt>What is composition of procedures?</dt><dd>one procedure's output becomes another's input</dd></div>
-      <div class="item"><dt>Why does composition preserve correctness?</dt><dd>each part meets its interface, so the whole meets its spec</dd></div>
-      <div class="item"><dt>What is decomposition?</dt><dd>splitting a problem into procedures solved separately</dd></div>
+      <div class="item"><dt>What does naming a procedure buy?</dt><dd>reuse without restating the steps {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is composition of procedures?</dt><dd>one procedure's output becomes another's input {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>Why does composition preserve correctness?</dt><dd>each part meets its interface, so the whole meets its spec {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is decomposition?</dt><dd>splitting a problem into procedures solved separately {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -131,13 +131,13 @@ description: "Notes on Computation and Abstraction in Joe Torreggiani's knowledg
       A recursive procedure solves a problem by calling itself on a smaller
       instance, and it is sound for the same reason induction is: a base case
       anchors it, and each call strictly shrinks toward that base.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>What anchors a recursive procedure?</dt><dd>a base case solved without further calls</dd></div>
-      <div class="item"><dt>What must each recursive call do to guarantee halting?</dt><dd>strictly shrink toward the base case</dd></div>
-      <div class="item"><dt>What proof technique justifies recursion?</dt><dd>induction</dd></div>
-      <div class="item"><dt>What happens to a recursion with no base case?</dt><dd>it never halts</dd></div>
-      <div class="item"><dt>What is factorial of <var>n</var>, written recursively?</dt><dd><var>n</var> &times; factorial(<var>n</var> - 1), with factorial(0) = 1</dd></div>
+      <div class="item"><dt>What anchors a recursive procedure?</dt><dd>a base case solved without further calls {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What must each recursive call do to guarantee halting?</dt><dd>strictly shrink toward the base case {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What proof technique justifies recursion?</dt><dd>induction {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What happens to a recursion with no base case?</dt><dd>it never halts {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What is factorial of <var>n</var>, written recursively?</dt><dd><var>n</var> &times; factorial(<var>n</var> - 1), with factorial(0) = 1 {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 
@@ -148,12 +148,12 @@ description: "Notes on Computation and Abstraction in Joe Torreggiani's knowledg
       symbols, it can be encoded and handed to another program as input; an
       <em>interpreter</em> is a program that reads such a description and
       runs it, which is why one machine can run every program.
-    </p>
+     {% include knowledge_citation.html %}</p>
     <dl class="item-list">
-      <div class="item"><dt>Why can a program be input to another program?</dt><dd>its description is a finite string of symbols</dd></div>
-      <div class="item"><dt>What does an interpreter do?</dt><dd>reads a program's description and carries out its steps</dd></div>
-      <div class="item"><dt>What makes a general-purpose computer general?</dt><dd>it interprets any encoded program, needing no rebuild</dd></div>
-      <div class="item"><dt>What single idea do interpreters rest on?</dt><dd>programs are data</dd></div>
+      <div class="item"><dt>Why can a program be input to another program?</dt><dd>its description is a finite string of symbols {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What does an interpreter do?</dt><dd>reads a program's description and carries out its steps {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What makes a general-purpose computer general?</dt><dd>it interprets any encoded program, needing no rebuild {% include knowledge_citation.html %}</dd></div>
+      <div class="item"><dt>What single idea do interpreters rest on?</dt><dd>programs are data {% include knowledge_citation.html %}</dd></div>
     </dl>
   </li>
 </ol>
@@ -172,7 +172,8 @@ description: "Notes on Computation and Abstraction in Joe Torreggiani's knowledg
         <li>Decode by place value: 32 + 0 + 8 + 4 + 0 + 1 = 45. &#10003;</li>
         <li>Note the convention did the work: the same bits under a different encoding would mean something else entirely.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -188,7 +189,8 @@ description: "Notes on Computation and Abstraction in Joe Torreggiani's knowledg
         <li>Answer: 21. Check: 252 = 21 &times; 12 and 105 = 21 &times; 5. &#10003;</li>
         <li>It halts because the second number strictly shrinks &mdash; the same shrinking argument that justifies recursion.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -203,7 +205,8 @@ description: "Notes on Computation and Abstraction in Joe Torreggiani's knowledg
         <li>Return upward: 1 &times; 1 = 1, then 2 &times; 1 = 2, then 3 &times; 2 = 6, then 4 &times; 6 = 24.</li>
         <li>Answer: 24. Each shrinking call was anchored by the base case, as induction demands.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -222,7 +225,8 @@ description: "Notes on Computation and Abstraction in Joe Torreggiani's knowledg
         <li>The defect is the caller's; the implementation owes nothing on invalid input.</li>
         <li>Moral: an interface binds both sides &mdash; the promise and the preconditions are equally part of it.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 
   <li class="problem">
@@ -236,7 +240,8 @@ description: "Notes on Computation and Abstraction in Joe Torreggiani's knowledg
         <li>2&#8309; = 32 is too few; 2&#8310; = 64 suffices.</li>
         <li>Answer: 6 bits, with 8 patterns to spare.</li>
       </ol>
-    </details>
+     <p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
   </li>
 </ol>
 
