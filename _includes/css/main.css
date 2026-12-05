@@ -52,6 +52,9 @@
   --skip-bg: #171717;
   --skip-fg: #ffffff;
 
+  /* Hero lattice ink — decorative only, deliberately below contrast minimums */
+  --hero-field: rgba(23, 23, 23, 0.07);
+
   /* Footer (always a dark surface, both themes) */
   --footer-fg: #ffffff;
   --footer-fg-muted: #d4d4d4;
@@ -94,6 +97,9 @@
   --color-primary-light: #ffffff;
   --color-primary-dark: #a3a3a3;
   --color-primary-rgb: 229, 229, 229;
+
+  /* Inverted: light ink on the dark surface, same weight */
+  --hero-field: rgba(255, 255, 255, 0.08);
 
   --color-text: #f5f5f5;
   --color-text-secondary: #a3a3a3;
@@ -503,6 +509,23 @@ p, li {
   );
   pointer-events: none;
   z-index: 0;
+  animation: heroBreathe 20s ease-in-out infinite;
+}
+
+/* Drifting dot lattice. Decorative: masked out behind the copy so it never
+   competes with the text, and one cell of travel so the loop is seamless. */
+.hero::after {
+  content: '';
+  position: absolute;
+  /* Bleed past the hero so the drift never exposes an edge (.hero clips). */
+  inset: -40px;
+  background-image: radial-gradient(var(--hero-field) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, transparent 20%, #000 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, transparent 20%, #000 75%);
+  pointer-events: none;
+  z-index: 0;
+  animation: heroDrift 60s linear infinite;
 }
 
 .hero .container {
@@ -541,6 +564,17 @@ p, li {
   gap: var(--space-sm);
   justify-content: center;
   flex-wrap: wrap;
+}
+
+/* One grid cell of travel, so the end state is pixel-identical to the start. */
+@keyframes heroDrift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(40px, 40px); }
+}
+
+@keyframes heroBreathe {
+  0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
 }
 
 @keyframes fadeInUp {
@@ -1610,6 +1644,11 @@ html.js.reveal-enabled .section.revealed {
     background: CanvasText;
   }
 
+  /* A grid of CanvasText dots would be noise in a forced palette. */
+  .hero::after {
+    display: none;
+  }
+
   .nav-toggle-icon,
   .nav-toggle-icon::before,
   .nav-toggle-icon::after {
@@ -1649,6 +1688,13 @@ html.js.reveal-enabled .section.revealed {
   padding: 0;
   margin: 0 0 var(--space-lg);
   font-size: 0.95rem;
+}
+
+.resume-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 0;
 }
 
 .resume-contact a {
@@ -2365,6 +2411,15 @@ ol.discipline-card-topics li::before {
 .site-footer { text-align: left; }
 .site-footer .footer-nav ul,
 .site-footer .footer-social { justify-content: flex-start; }
+
+.knowledge-intro {
+  max-width: var(--max-width-narrow);
+  margin-bottom: var(--space-xl);
+}
+
+.knowledge-intro p + p {
+  margin-top: var(--space-md);
+}
 
 /* Keep numbered prose inside its reading column after the reset. */
 .knowledge-main #format ol {

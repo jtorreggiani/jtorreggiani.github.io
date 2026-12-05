@@ -30,3 +30,7 @@ knowledge:
 # Validate the knowledge taxonomy without writing anything
 knowledge-check:
     ruby script/knowledge.rb --check
+
+# Regenerate downloadable resumes (first run: npm ci && npx playwright install chromium)
+resume:
+    npm run resume

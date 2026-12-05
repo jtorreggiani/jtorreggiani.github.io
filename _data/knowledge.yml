@@ -41,6 +41,7 @@
   - term: "Structure"
     def: "objects and the relationships or rules connecting them"
   - term: "Proof"
+    refs: "mathematics-proof"
     def: "a logical argument establishing a claim from stated assumptions"
   - term: "Model"
     def: "a representation used to reason about a system or situation"
@@ -54,10 +55,12 @@
   - q: "What kind of structures do formal sciences study?"
     a: "abstract structures"
   - q: "Formal reasoning derives conclusions from explicit rules and […]."
+    refs: "mathematics-proof"
     a: "assumptions"
   - q: "Why can one triangle proof apply to many triangles?"
     a: "each triangle satisfies the same assumptions"
   - q: What establishes a theorem within a formal system?
+    refs: "mathematics-proof"
     a: a proof from that system’s assumptions
   subdisciplines:
     - slug: mathematics
@@ -71,14 +74,18 @@
         made from those tiles.
       terms:
       - term: axiom
+        refs: "mathematics-proof"
         def: a starting rule accepted without proof
       - term: theorem
+        refs: "mathematics-proof"
         def: a statement proved from the axioms
       - term: proof
-        def: a chain of steps, each forced by the one before
+        refs: "mathematics-proof"
+        def: "a sequence of valid deductions from assumptions and previously established results"
       - term: conjecture
         def: a statement believed true but not yet proved
       - term: counterexample
+        refs: "logic-counterexamples"
         def: one case that shows a general claim false
       core:
       - q: "What distinguishes a mathematical proof from checking examples?"
@@ -90,10 +97,13 @@
       - q: What settles a mathematical claim?
         a: a proof, not an observation
       - q: What does a proof start from?
+        refs: "mathematics-proof"
         a: axioms and already-proved theorems
       - q: What turns a conjecture into a theorem?
+        refs: "mathematics-proof"
         a: a proof
-      - q: What does a single counterexample do to a conjecture?
+      - q: "What does one counterexample do to a universal conjecture?"
+        refs: "logic-counterexamples"
         a: refutes it outright
       - q: Can an experiment settle a mathematical claim?
         a: no — only a proof can
@@ -128,6 +138,7 @@
             - formal-sciences/logic/propositional-logic
 
     - slug: logic
+      definition_refs: "logic-arguments"
       overview: "Start by identifying claims and reasons in ordinary language. Propositional and predicate logic make their structure explicit; proof theory studies formal derivations, incompleteness examines their limits, and logic programming uses proof search to compute."
       title: "Logic"
       summary: "Formal reasoning and its mechanization: propositional and predicate logic, proof theory, and logic programming."
@@ -137,10 +148,13 @@
         a mammal. The conclusion follows from the two starting statements.
       terms:
       - term: argument
+        refs: "logic-arguments"
         def: premises offered in support of a conclusion
       - term: premise
+        refs: "logic-arguments"
         def: a statement an argument starts from
       - term: conclusion
+        refs: "logic-arguments"
         def: the statement an argument is meant to establish
       - term: validity
         def: the premises cannot be true while the conclusion is false
@@ -151,23 +165,29 @@
       - term: consistency
         def: never proving both a statement and its negation
       - term: axiom
+        refs: "mathematics-proof"
         def: a starting statement accepted within a formal system
       - term: inference rule
+        refs: "mathematics-proof"
         def: a rule for deriving a statement from other statements
       core:
       - q: "What relationship does logic study in an argument?"
+        refs: "logic-arguments"
         a: "whether the premises support the conclusion"
       - q: "All whales are mammals; a blue whale is a whale. What follows?"
         a: "a blue whale is a mammal"
       - q: What is a premise's role in an argument?
+        refs: "logic-arguments"
         a: it provides a starting reason for the conclusion
       - q: Can a valid argument have a false conclusion?
         a: yes, if at least one premise is false
       - q: Can an invalid argument have a true conclusion?
+        refs: "logic-arguments"
         a: yes; its premises do not guarantee that conclusion
       - q: What does soundness guarantee about a conclusion?
         a: it is true
       - q: What makes a formal proof checkable?
+        refs: "mathematics-proof"
         a: each step follows a specified inference rule
       - q: Does consistency alone guarantee every truth can be proved?
         a: 'no'
@@ -200,6 +220,7 @@
             - formal-sciences/computer-science/programming-languages-and-type-theory
 
     - slug: computer-science
+      definition_refs: "cs-computation"
       overview: "Computation and abstraction establish what a program does. Data structures and algorithms connect representation to efficient procedures; architecture explains the machine beneath them, while language theory and computability examine meaning, guarantees, and limits."
       title: "Computer Science"
       summary: "Computation itself — algorithms, complexity, type theory, and languages."
@@ -211,6 +232,7 @@
       - term: computation
         def: transforming input to output by fixed rules
       - term: algorithm
+        refs: "cs-computation"
         def: a precisely described procedure for solving a class of problems
       - term: abstraction
         def: using a simplified description while leaving out irrelevant detail
@@ -226,9 +248,11 @@
       - q: "Which property of a directory lets binary search discard half at each step?"
         a: "the entries are sorted"
       - q: "Why can an algorithm be studied without running it on a computer?"
+        refs: "cs-computation"
         a: "its rules can be followed independently of the hardware"
-      - q: Is computer science the study of computers?
-        a: no — of computation, which computers merely run
+      - q: "Is computer science limited to studying computer hardware?"
+        refs: "cs-computation"
+        a: "no; it also studies algorithms, computation, and their limits"
       - q: What resource does time complexity measure?
         a: how computation time grows with input size
       - q: What resource does space complexity measure?
@@ -356,13 +380,17 @@
         def: under the null model, the probability of a test result at least as extreme
           as the observed one
       - term: confidence interval
+        refs: "statistics-confidence"
         def: an estimated range from a method with a stated long-run coverage rate
       - term: confounder
+        refs: "psychology-research-terms"
         def: a common cause that can distort an apparent cause-and-effect relationship
       - term: randomization
+        refs: "psychology-research-terms"
         def: assigning treatment by chance
       - term: correlation
-        def: two variables moving together
+        refs: "psychology-research-terms"
+        def: "a statistical association between variables"
       - term: variable
         def: a characteristic whose value can differ across observations
       core:
@@ -377,12 +405,14 @@
       - q: Does a p-value give the probability that the null hypothesis is true?
         a: 'no'
       - q: Why can correlation occur without direct causation?
+        refs: "psychology-research-terms"
         a: both variables may share a cause
       - q: What does randomization balance across groups on average?
         a: factors that could affect the outcome
       - q: Does randomization guarantee identical groups in one study?
         a: 'no'
       - q: What does 95% confidence describe over repeated samples?
+        refs: "statistics-confidence"
         a: about 95% of intervals cover the true value, if assumptions hold
       - q: What usually makes an estimate's confidence interval wider?
         a: greater uncertainty in the estimate
@@ -426,6 +456,7 @@
         is warm enough. Its output changes the next measurement, creating a feedback loop.
       terms:
       - term: system
+        refs: "engineering-systems"
         def: parts connected so they behave as a whole
       - term: feedback loop
         def: an output that returns as an input
@@ -438,11 +469,13 @@
       - term: channel
         def: a means of transmitting information
       - term: emergence
+        refs: "engineering-systems"
         def: a whole-system pattern arising from interactions among its parts
       - term: channel capacity
         def: the highest rate of reliable communication allowed by a channel model
       core:
       - q: "What does systems theory study about connected parts?"
+        refs: "engineering-systems"
         a: "how their interactions shape the behavior of the whole"
       - q: "What makes a thermostat a feedback system?"
         a: "its heating output changes the temperature it next measures"
@@ -514,13 +547,17 @@
 
 
 - slug: natural-sciences
+  definition_refs: "biology-science"
   overview: "Physics studies matter, energy, and interactions; chemistry studies substances and transformations; biology studies living systems. Earth science connects rocks, water, air, and life, while astronomy extends observation and physical explanation beyond Earth."
   terms:
   - term: "Observation"
+    refs: "physics-models"
     def: "information gathered by examining the world"
   - term: "Hypothesis"
+    refs: "biology-science"
     def: "a proposed explanation that can be tested against evidence"
   - term: "Model"
+    refs: "physics-models"
     def: "a simplified representation used to explain or predict behavior"
   title: "Natural Sciences"
   summary: "The physical world and the laws that describe it, from particles to ecosystems."
@@ -530,9 +567,11 @@
     A mismatch can reveal a limit of the model.
   core:
   - q: Why compare a scientific prediction with observations?
+    refs: "physics-models"
     a: to test whether the explanation fits the world
   subdisciplines:
     - slug: physics
+      definition_refs: "physics-models"
       overview: "Measurement makes physical claims testable. Mechanics, energy, fields, and waves explain broad patterns of behavior; relativity and quantum mechanics examine settings where everyday models need to change."
       title: "Physics"
       summary: "Matter, energy, and motion — classical mechanics through quantum theory and relativity."
@@ -542,6 +581,7 @@
         moves into its surroundings rather than simply disappearing.
       terms:
       - term: physical law
+        refs: "physics-models"
         def: a mathematical relationship supported by observations within its tested range
       - term: energy
         def: the conserved quantity that measures capacity to cause change
@@ -556,8 +596,9 @@
       - term: quantum mechanics
         def: the theory of physical states and measurement at quantum scales
       core:
-      - q: What is the test of a physical law?
-        a: a quantitative prediction that could fail
+      - q: "How is a proposed physical law tested?"
+        refs: "physics-models"
+        a: "compare its predictions with observations within its claimed domain"
       - q: What never changes in an isolated system?
         a: its total energy
       - q: When is a system’s total momentum conserved?
@@ -615,11 +656,14 @@
         of atoms.
       terms:
       - term: atom
-        def: the smallest unit of an element
+        refs: "chemistry-matter"
+        def: "the smallest unit retaining the chemical identity of an element"
       - term: element
+        refs: "chemistry-matter"
         def: a substance made of one kind of atom
       - term: molecule
-        def: atoms held together by bonds
+        refs: "chemistry-matter"
+        def: "a discrete group of two or more chemically bonded atoms"
       - term: chemical bond
         def: an attraction that holds atoms or ions together
       - term: reaction
@@ -676,6 +720,7 @@
           summary: "Carbon frameworks, functional groups, and mechanisms."
 
     - slug: biology
+      definition_refs: "biology-science"
       overview: "Cells provide a starting point for understanding life. Genetics explains inheritance, metabolism explains chemical work, evolution connects generations, physiology connects organs, and ecology connects organisms to their surroundings."
       title: "Biology"
       summary: "Living systems across scales: molecules, cells, organisms, and ecosystems."
@@ -763,6 +808,7 @@
         downstream. One event connects several Earth systems.
       terms:
       - term: plate tectonics
+        refs: "geology-plates"
         def: the slow motion of the rigid plates that form Earth's surface
       - term: rock cycle
         def: processes that transform rocks through formation, breakdown, and recycling
@@ -776,7 +822,8 @@
         def: one element's route through rock, air, water, and life
       core:
       - q: What drives plate tectonics?
-        a: heat escaping the Earth's interior
+        refs: "geology-plates"
+        a: "mantle motion and gravitational forces, including slab pull and ridge push"
       - q: What drives circulation in the atmosphere and oceans?
         a: uneven solar heating
       - q: What makes deep time explanatory?
@@ -828,6 +875,7 @@
         light takes time to travel, we see the star as it was when that light left.
       terms:
       - term: spectrum
+        refs: "astronomy-spectroscopy"
         def: light split by wavelength
       - term: nuclear fusion
         def: light nuclei merging and releasing energy
@@ -843,6 +891,7 @@
       - q: What is nearly all astronomical evidence made of?
         a: light collected from far away
       - q: How can a spectrum help identify a star’s composition?
+        refs: "astronomy-spectroscopy"
         a: elements leave characteristic patterns of spectral lines
       - q: What powers a main-sequence star such as the Sun?
         a: nuclear fusion in its core
@@ -906,6 +955,7 @@
     policies alongside individual choices.
   core:
   - q: Why consider social context when explaining behavior?
+    refs: "sociology-perspective"
     a: people act within relationships and institutions
   subdisciplines:
     - slug: economics
@@ -932,8 +982,10 @@
       - term: institution
         def: the durable rules a society's exchanges run under
       - term: microeconomics
+        refs: "economics-micro-macro"
         def: the study of choices by households and firms and their market interactions
       - term: macroeconomics
+        refs: "economics-micro-macro"
         def: the study of the economy as a whole
       - term: behavioral economics
         def: the study of how psychological factors affect economic choices
@@ -945,8 +997,10 @@
       - q: What work does a price do beyond charging?
         a: it carries information and rations scarcity
       - q: What does microeconomics study?
+        refs: "economics-micro-macro"
         a: single markets, firms, and households
       - q: What does macroeconomics study?
+        refs: "economics-micro-macro"
         a: output, employment, and inflation economy-wide
       - q: What does behavioral economics correct?
         a: the assumption of fully rational choice
@@ -997,18 +1051,23 @@
       - term: construct
         def: a concept such as anxiety that researchers study using observable indicators
       - term: validity
+        refs: "psychology-research-terms"
         def: whether a measure captures what it claims to
       - term: reliability
-        def: whether a measure gives the same answer again
+        refs: "psychology-research-terms"
+        def: "consistency of measurement under comparable conditions"
       - term: sample
-        def: the people actually studied, standing in for everyone
+        refs: "psychology-research-terms"
+        def: "the subset of a population selected for a study"
       - term: replication
-        def: getting the same finding again in a fresh study
+        refs: "psychology-research-terms"
+        def: "repeating a study with new data to assess whether its findings recur"
       - term: heuristic
         def: a mental shortcut that can help decisions but may produce errors
       - term: bias
         def: a systematic error in one direction
       - term: operationalization
+        refs: "psychology-research-terms"
         def: specifying how a concept will be measured or changed in a study
       core:
       - q: What makes psychology empirical?
@@ -1057,6 +1116,7 @@
           summary: "Diagnosis, therapy, and the evidence base."
 
     - slug: sociology
+      definition_refs: "sociology-perspective"
       overview: "Social theory introduces competing explanations of collective life. Institutions, inequality, identity, and networks examine how social arrangements work; research methods show how to investigate those explanations."
       title: "Sociology"
       summary: "Institutions, inequality, and the structure of collective life."
@@ -1078,10 +1138,12 @@
       - term: social network
         def: who is connected to whom
       core:
-      - q: What does sociology explain behavior by?
-        a: position in a social structure
-      - q: Why distrust purely individual explanations?
-        a: the same person acts differently in a different structure
+      - q: "What does a sociological perspective add to explanations of behavior?"
+        refs: "sociology-perspective"
+        a: "attention to social relationships, institutions, and historical context"
+      - q: "Why can a purely individual explanation of behavior be incomplete?"
+        refs: "sociology-perspective"
+        a: "social circumstances can influence individual choices"
       - q: How can a group enforce a norm informally?
         a: through approval or disapproval
       - q: What does stratification distribute?
@@ -1130,8 +1192,10 @@
         rules. Studying those rules helps explain who gains authority.
       terms:
       - term: power
+        refs: "politics-legitimacy"
         def: getting others to do what they otherwise would not
       - term: legitimacy
+        refs: "politics-legitimacy"
         def: being accepted as entitled to rule
       - term: institution
         def: a rule of politics that outlasts whoever holds office
@@ -1146,8 +1210,9 @@
       core:
       - q: What does political science study?
         a: how power is gained, used, and limited
-      - q: Why does rule by force alone cost so much?
-        a: it has no legitimacy to draw on
+      - q: "How can perceived legitimacy reduce reliance on coercion?"
+        refs: "politics-legitimacy"
+        a: "people may accept authority without being forced to comply"
       - q: What is separation of powers for?
         a: keeping power from concentrating
       - q: Why do identical votes yield different parliaments?
@@ -1196,6 +1261,7 @@
         a geographer studies its location and transport connections.
       terms:
       - term: culture
+        refs: "anthropology-culture"
         def: learned, shared ways of living
       - term: ethnography
         def: research describing social life through sustained engagement and observation
@@ -1209,6 +1275,7 @@
         def: a pattern in which values at nearby locations are related
       core:
       - q: How are cultural practices usually transmitted?
+        refs: "anthropology-culture"
         a: through social learning
       - q: Why does ethnography require time in the field?
         a: what people say and what they do diverge
@@ -1256,10 +1323,12 @@
   overview: "Philosophy examines reasons and values; history interprets evidence about the past. Linguistics studies language, literature studies texts and interpretation, and arts and music connect creative choices to experience and meaning."
   terms:
   - term: "Interpretation"
+    refs: "literature-close-reading"
     def: "an explanation of meaning supported by reasons and context"
   - term: "Context"
     def: "the circumstances relevant to understanding a work or event"
   - term: "Argument"
+    refs: "logic-arguments"
     def: "reasons offered in support of a conclusion"
   title: "Humanities"
   summary: "The interpretive disciplines: meaning, language, history, and the record we leave."
@@ -1269,6 +1338,7 @@
     words support their reading.
   core:
   - q: What makes an interpretation open to evaluation?
+    refs: "literature-close-reading"
     a: explicit reasons and evidence
   subdisciplines:
     - slug: philosophy
@@ -1282,6 +1352,7 @@
         value judgment.
       terms:
       - term: argument
+        refs: "logic-arguments"
         def: reasons offered in support of a conclusion
       - term: epistemology
         def: the study of what makes a belief knowledge
@@ -1295,6 +1366,7 @@
         def: engaging the strongest version an argument's words allow
       core:
       - q: Why make the reasons for a philosophical claim explicit?
+        refs: "logic-arguments"
         a: so others can examine the argument
       - q: What counts as progress in philosophy?
         a: sharper questions and clearly mapped positions
@@ -1365,10 +1437,13 @@
       - term: source
         def: anything surviving from the past that carries evidence
       - term: primary source
-        def: evidence made at the time studied
+        refs: "history-firsthand"
+        def: "firsthand evidence related to the question studied, including later eyewitness recollections"
       - term: secondary source
-        def: a later account built from primary sources
+        refs: "history-primary-sources"
+        def: "an interpretation or analysis of primary evidence"
       - term: historiography
+        refs: "history-primary-sources"
         def: the study of how histories get written
       - term: anachronism
         def: reading a later idea into an earlier time
@@ -1376,9 +1451,11 @@
         def: the recognition that events could have gone otherwise
       core:
       - q: Why ask who produced a historical source?
+        refs: "history-primary-sources"
         a: their position may shape what they could observe
       - q: What does a source's purpose tell you?
-        a: what it had reason to distort
+        refs: "history-primary-sources"
+        a: "which messages its creator wanted to emphasize or omit"
       - q: Does silence in surviving records prove an event never happened?
         a: no; records may never have been made or may have been lost
       - q: Why is anachronism so hard to avoid?
@@ -1428,8 +1505,10 @@
         such as Can you pass the salt? also shows how context adds meaning.
       terms:
       - term: descriptive
+        refs: "language-descriptive"
         def: recording what speakers actually do
       - term: prescriptive
+        refs: "language-descriptive"
         def: dictating what speakers supposedly should do
       - term: phonology
         def: the system of sound contrasts a language uses
@@ -1445,6 +1524,7 @@
         def: a variety of a language, defined by its speakers, not its worth
       core:
       - q: Is linguistics descriptive or prescriptive?
+        refs: "language-descriptive"
         a: descriptive
       - q: How many morphemes are in “untouchables”?
         a: 'four: un-touch-able-s'
@@ -1501,6 +1581,7 @@
         question it. An interpretation needs evidence from the language and context.
       terms:
       - term: close reading
+        refs: "literature-close-reading"
         def: attending to the words actually on the page
       - term: form
         def: the arrangement that shapes a text's meaning
@@ -1509,11 +1590,13 @@
       - term: genre
         def: the conventions a text inherits and plays against
       - term: interpretation
+        refs: "literature-close-reading"
         def: a claim about meaning, answerable to the text
       - term: critical theory
         def: a declared lens for reading — historical, feminist, psychoanalytic
       core:
       - q: What makes an interpretation good?
+        refs: "literature-close-reading"
         a: textual evidence that supports it
       - q: Why separate the narrator from the author?
         a: the voice may be partial, lying, or invented
@@ -1580,6 +1663,7 @@
       - term: aesthetics
         def: the study of art, beauty, and aesthetic experience and judgment
       - term: octave
+        refs: "music-octaves"
         def: the interval between pitches with a frequency ratio of two to one
       core:
       - q: What does composition control?
@@ -1587,6 +1671,7 @@
       - q: What can viewing an image in grayscale help reveal?
         a: its pattern of light and dark values
       - q: What interval doubles the vibration rate?
+        refs: "music-octaves"
         a: the octave
       - q: What gives a chord its function?
         a: its relation to the key
@@ -1628,13 +1713,16 @@
 
 
 - slug: applied-sciences
+  definition_refs: "biology-science"
   overview: "Engineering turns requirements into working systems. Artificial intelligence develops systems that learn and reason; medicine connects evidence to health; agriculture and food systems connect biological production to dependable access to food."
   terms:
   - term: "Application"
+    refs: "biology-science"
     def: "using knowledge or a method to address a practical problem"
   - term: "Constraint"
     def: "a condition an acceptable solution must satisfy"
   - term: "Evaluation"
+    refs: "policy-evaluation"
     def: "assessing results against stated aims and evidence"
   title: "Applied Sciences"
   summary: "Scientific knowledge in practice — engineering, artificial intelligence, health, agriculture, and food systems."
@@ -1644,16 +1732,20 @@
     how the filter performs in use.
   core:
   - q: Why test a proposed solution in its intended setting?
+    refs: "policy-evaluation"
     a: real conditions may differ from the design assumptions
   subdisciplines:
     - slug: engineering
       overview: "Engineering foundations establish design methods shared across branches. Mechanical, electrical, civil, and chemical engineering apply them to physical systems; software engineering applies them to programs and services. Their problems often require several branches working together."
       terms:
       - term: "Requirement"
+        refs: "engineering-systems"
         def: "a condition a design must meet"
       - term: "Tradeoff"
+        refs: "engineering-systems"
         def: "a choice that improves one aim at the expense of another"
       - term: "Verification"
+        refs: "engineering-systems"
         def: "checking whether a design meets its stated requirements"
       title: Engineering
       summary: Designing, building, and maintaining physical and software systems under
@@ -1664,6 +1756,7 @@
         and plans for handling failure.
       core:
       - q: What must an engineering design satisfy beyond technical feasibility?
+        refs: "engineering-systems"
         a: practical requirements and constraints
       subdisciplines:
       - slug: engineering-foundations
@@ -1677,6 +1770,7 @@
           materials. Engineers compare designs and check how each could fail.
         terms:
         - term: constraint
+          refs: "engineering-systems"
           def: a condition the design must satisfy — cost, weight, code, deadline
         - term: load
           def: the force a structure must carry
@@ -1685,10 +1779,12 @@
         - term: factor of safety
           def: the ratio of a specified failure limit to an expected working load or stress
         core:
-        - q: What separates engineering from physics?
-          a: it must satisfy constraints, not just be true
-        - q: Why does every design trade something away?
-          a: its constraints conflict
+        - q: "What must an engineering design satisfy beyond scientific plausibility?"
+          refs: "engineering-systems"
+          a: "the requirements and constraints of its intended use"
+        - q: "Why can design decisions require tradeoffs?"
+          refs: "engineering-systems"
+          a: "improving one objective can worsen another under the available constraints"
         - q: Why hold a factor of safety?
           a: the load and the material are both uncertain
         - q: Why do tighter tolerances cost more?
@@ -1713,13 +1809,16 @@
           load.
         terms:
         - term: stress
+          refs: "mechanics-stress"
           def: force per unit area inside a material
         - term: strain
+          refs: "mechanics-stress"
           def: deformation relative to original size
         - term: control volume
           def: a chosen region used to account for flows and stored quantities
         core:
         - q: Why use stress rather than total force to compare loads on parts?
+          refs: "mechanics-stress"
           a: stress accounts for the area carrying the force
         - q: Why draw a control-volume boundary?
           a: to identify what crosses it
@@ -1750,13 +1849,16 @@
           maintain a target speed.
         terms:
         - term: current
+          refs: "circuits-current"
           def: the rate at which charge passes a point
         - term: voltage
+          refs: "circuits-potential"
           def: electric potential energy difference per unit charge
         - term: feedback control
           def: control that adjusts action using a measurement of the result
         core:
         - q: What does voltage compare between two points?
+          refs: "circuits-potential"
           a: potential energy per unit charge
         - q: What does feedback control use to adjust its action?
           a: a measurement of the result
@@ -1789,6 +1891,7 @@
         - term: load path
           def: the route through which forces pass to supports and the ground
         - term: equilibrium
+          refs: "statics-equilibrium"
           def: a state with zero net force and zero net turning effect
         - term: buckling
           def: loss of stability in which a compressed member bends sideways
@@ -1818,6 +1921,7 @@
           and mixing change with size.
         terms:
         - term: mass balance
+          refs: "chemical-mass-balance"
           def: an account of mass entering, leaving, and accumulating
         - term: unit operation
           def: a basic processing step such as mixing or separation
@@ -1825,6 +1929,7 @@
           def: adapting a process to a larger operating size
         core:
         - q: In steady operation without accumulation, how do total mass flows compare?
+          refs: "chemical-mass-balance"
           a: total mass in equals total mass out
         - q: Why can larger equipment behave differently?
           a: heat transfer, mixing, and flow do not scale identically
@@ -1866,6 +1971,7 @@
           def: a named account of who attacks what, and how
         core:
         - q: What does software engineering add to programming?
+          refs: "software-time"
           a: keeping a system changeable over time
         - q: Why is high coupling expensive?
           a: one change ripples everywhere
@@ -1934,9 +2040,11 @@
       - term: loss function
         def: the definition of how wrong a prediction is
       - term: generalization
+        refs: "ai-overfitting"
         def: performing on data never seen in training
       - term: overfitting
-        def: fitting the noise in the training data
+        refs: "ai-overfitting"
+        def: "learning training-set details that do not generalize well to new data"
       - term: token
         def: the unit of text a language model reads and writes
       - term: benchmark
@@ -1944,6 +2052,7 @@
       - term: autoregressive
         def: predicting the next part of a sequence from the parts already available
       - term: held-out data
+        refs: "ai-overfitting"
         def: examples reserved for evaluation rather than used to fit the model
       core:
       - q: What separates machine learning from ordinary programming?
@@ -1951,8 +2060,10 @@
       - q: What does training actually minimise?
         a: the loss on the training data
       - q: What does good performance on new examples demonstrate?
+        refs: "ai-overfitting"
         a: evidence of generalization
       - q: What pattern suggests overfitting?
+        refs: "ai-overfitting"
         a: training improves while performance on held-out data worsens
       - q: What does an autoregressive language model predict at each step?
         a: a distribution over the next token
@@ -2014,8 +2125,10 @@
       - term: dose-response
         def: how a drug's effect changes with its dose
       - term: incidence
+        refs: "epidemiology-frequency"
         def: new cases arising in a population during a specified period
       - term: prevalence
+        refs: "epidemiology-frequency"
         def: the proportion of a population with a condition at a specified time
       - term: randomized trial
         def: a study assigning people to intervention groups by chance
@@ -2031,6 +2144,7 @@
       - q: Does understanding a mechanism prove that a treatment works?
         a: no; outcomes also need evidence
       - q: Can prevalence rise while new-case incidence falls?
+        refs: "epidemiology-frequency"
         a: yes, if people live with the condition for longer
       - q: What does random treatment assignment reduce on average?
         a: systematic differences between comparison groups
@@ -2093,6 +2207,7 @@
       - term: crop rotation
         def: changing the crop on a field from year to year
       - term: integrated pest management
+        refs: "agriculture-ipm"
         def: combining monitoring and suitable control methods to limit pest damage and
           risks
       - term: irrigation
@@ -2109,6 +2224,7 @@
       - q: Where does unabsorbed fertilizer nitrogen go?
         a: into water and the air
       - q: Why monitor pest numbers before choosing a treatment?
+        refs: "agriculture-ipm"
         a: to judge whether intervention is needed
       - q: When does irrigation deplete a water store?
         a: when withdrawals exceed replenishment
@@ -2168,6 +2284,7 @@
     using that evidence.
   core:
   - q: Why does professional judgment need context?
+    refs: "policy-evaluation"
     a: the same action can have different effects in different settings
   subdisciplines:
     - slug: business-and-management
@@ -2180,14 +2297,19 @@
         enough cash to pay its staff and suppliers on time.
       terms:
       - term: revenue
+        refs: "business-statements"
         def: income earned from ordinary business activities before expenses
       - term: asset
+        refs: "business-statements"
         def: an economic resource controlled by a business
       - term: liability
+        refs: "business-statements"
         def: what the business owes
       - term: equity
+        refs: "business-statements"
         def: assets minus liabilities — the owners' residual
       - term: cash flow
+        refs: "business-statements"
         def: money actually moving, as opposed to profit booked
       - term: throughput
         def: what the whole system produces per unit time
@@ -2197,8 +2319,10 @@
         def: what lets a firm earn returns rivals cannot copy away
       core:
       - q: What does the income statement report?
+        refs: "business-statements"
         a: revenue minus expenses over a period
       - q: What does the balance sheet report?
+        refs: "business-statements"
         a: assets, liabilities, and equity on one date
       - q: Why can a profitable company still fail?
         a: profit is booked; payroll is paid in cash
@@ -2270,6 +2394,7 @@
       - term: contract
         def: an agreement the law will enforce
       - term: consideration
+        refs: "law-consideration"
         def: a bargained-for exchange required for many common-law contracts
       - term: tort
         def: a civil wrong for which law provides a remedy
@@ -2289,6 +2414,7 @@
       - q: Which part of a precedent contains the rule needed for its decision?
         a: the holding
       - q: In many common-law contracts, what does consideration require?
+        refs: "law-consideration"
         a: a bargained-for exchange
       - q: Does consideration alone establish an enforceable contract?
         a: no; other requirements and exceptions apply
@@ -2341,6 +2467,7 @@
         A quiz on vocabulary alone would not show whether they reached that goal.
       terms:
       - term: learning objective
+        refs: "education-backward-design"
         def: an observable thing the learner will be able to do
       - term: assessment
         def: gathering evidence of what was learned
@@ -2355,9 +2482,11 @@
       - term: retrieval practice
         def: strengthening memory by recalling, not rereading
       - term: backward design
+        refs: "education-backward-design"
         def: fixing the goal first, then planning toward it
       core:
       - q: Why must a learning objective be observable?
+        refs: "education-backward-design"
         a: otherwise no assessment can detect it
       - q: When is an assessment formative rather than summative?
         a: when the teaching still changes because of it
@@ -2368,8 +2497,10 @@
       - q: Why spread practice across separate sessions?
         a: to support retention beyond the current session
       - q: What does backward design identify first?
+        refs: "education-backward-design"
         a: the desired learning outcomes
       - q: Why align an assessment with the learning objective?
+        refs: "education-backward-design"
         a: to test the intended learning rather than a different skill
       sources:
       - title: 'IES: Organizing Instruction and Study to Improve Student Learning'
@@ -2423,8 +2554,10 @@
       - term: discounting
         def: counting later costs and benefits as worth less than present ones
       - term: counterfactual
+        refs: "policy-evaluation"
         def: what would have happened without the program
       - term: implementation
+        refs: "policy-evaluation"
         def: the machinery that turns a decision into delivery
       core:
       - q: What is the first step of policy analysis?
@@ -2436,8 +2569,10 @@
       - q: What does a higher discount rate do to the present value of a future benefit?
         a: reduces it
       - q: Why does an impact evaluation need a counterfactual?
+        refs: "policy-evaluation"
         a: the improvement may have happened anyway
       - q: Why evaluate policy implementation as well as policy design?
+        refs: "policy-evaluation"
         a: a policy may not be delivered as intended
       - q: What does a distributional question ask?
         a: who bears the cost and who gets the benefit
@@ -2492,6 +2627,7 @@
       - term: usability testing
         def: watching real users attempt real tasks
       - term: accessibility
+        refs: "design-accessibility"
         def: design that enables people with disabilities to perceive, understand, and use
           something
       - term: design system

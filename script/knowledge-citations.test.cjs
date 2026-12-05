@@ -16,6 +16,19 @@ for (const file of files(join(root, 'knowledge'))) {
   const d = dom.window.document, main = d.querySelector('main');
   if (!main || d.querySelector('meta[http-equiv="refresh"]')) { dom.window.close(); continue; }
   pages++;
+  // The index is a site guide, not a collection of sourced recall material.
+  if (file === join(root, 'knowledge', 'index.html')) {
+    assert.equal(main.querySelector('.knowledge-citation[data-citation-status="needed"]'), null,
+      'The knowledge index must not display pending citation labels');
+    assert.equal(d.querySelector('#knowledge-review-launch'), null,
+      'The site guide must not offer recall review');
+    if (process.argv.includes('--production')) {
+      assert.equal(d.querySelector('script[src$="/js/knowledge-review.js"]'), null,
+        'Production must not load usage tracking on the index');
+    }
+    dom.window.close();
+    continue;
+  }
   for (const citation of main.querySelectorAll('.knowledge-citation')) {
     assert.ok(['cited', 'needed'].includes(citation.dataset.citationStatus), file);
     if (citation.dataset.citationStatus === 'needed') { pending++; continue; }

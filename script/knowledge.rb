@@ -76,6 +76,14 @@ check_source_ids = lambda do |value, where|
 end
 check_data_citations = lambda do |value|
   if value.is_a?(Hash)
+    if value.key?('subdisciplines') || value.key?('topics')
+      overview_refs = %w[definition_refs summary_refs overview_refs example_refs].map { |key| value[key] }
+      overview_items = value.fetch('terms', []) + value.fetch('core', [])
+      overview_refs.concat(overview_items.map { |item| item['refs'] })
+      unless overview_refs.any? { |refs| !refs.to_s.strip.empty? }
+        errors << "overview needs a specific reference on at least one teaching item: #{value['slug']}"
+      end
+    end
     value.each do |key, child|
       check_source_ids.call(child, "taxonomy #{key}") if key == 'refs' || key.end_with?('_refs')
       check_data_citations.call(child)
@@ -200,6 +208,8 @@ if CHECK_ONLY
     html.scan(/\{%\s*include knowledge_citation\.html\s+refs=(["'])(.*?)\1/).each do |_, ids|
       check_source_ids.call(ids, path)
     end
+    # The landing page explains site organization, including its navigation terms.
+    next if path == File.join(KB, 'index.html')
     html.scan(/<dd\b[^>]*>(.*?)<\/dd>/m).flatten.each do |answer|
       errors << "answer missing citation status: #{path}" unless answer.include?('include knowledge_citation.html')
     end

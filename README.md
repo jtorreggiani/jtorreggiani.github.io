@@ -74,3 +74,38 @@ Each entry can use an optional local `image` path and `image_alt`; otherwise
 styles are `logic`, `knowledge`, `collective`, and `research`.
 Projects without a public destination can omit `url` and set `status` (for example,
 "In development"); they render as unlinked cards until a URL is added.
+
+### Resume downloads
+
+Edit `_data/resume.yml` for resume content and `_config.yml` for the name, email,
+and social links. The web page and dedicated `/resume/print/` layout share Liquid
+partials. The print layout uses bundled, OFL-licensed Inter fonts and does not
+load the site's navigation, theme, animations, or external font services.
+
+Install the pinned export dependencies once:
+
+```sh
+npm ci
+npx playwright install chromium
+```
+
+After editing resume content, templates, print styles, or contact details:
+
+```sh
+just resume
+just build
+```
+
+`just resume` builds production HTML in a temporary directory, renders it with
+Chromium, and generates `downloads/joe-torreggiani-resume.pdf` and `.txt`.
+It copies the pinned fonts and their license into `assets/fonts/`. It requires
+Ruby/Bundler, Node.js, and permission to start a local loopback server.
+The text export contains the full resume, explicit URLs, and ordinary bullets.
+Review both PDF pages for pagination and check text selection after changes;
+longer content can increase the page count. Tagged output is enabled, but is not
+in itself a certification of PDF accessibility.
+
+Commit the generated downloads and fonts with content changes. GitHub Pages
+serves these static assets without Node.js or a custom deployment workflow.
+`just build` alone does not regenerate downloads. Download links work without
+JavaScript and respect the configured `baseurl`.

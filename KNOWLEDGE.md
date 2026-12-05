@@ -307,10 +307,26 @@ Neither pass certifies the factual accuracy of existing prose or recall items.
 
 ### References are part of the content
 
+Site descriptions, navigation, and illustrative introductions that explain how
+this knowledge base is organized do not need external citations. Check them
+against the current site. This includes the landing-page introduction and its
+water-system example; these orient the reader rather than teach a technical
+claim or provide an answer to memorize.
+The knowledge landing page is a site guide throughout: its subject summaries,
+counts, navigation terminology, study instructions, and foundation listings
+do not display pending citation markers. Keep direct source links where useful,
+such as the attribution for the study instructions. Citation checks for teaching
+content apply to the discipline and topic pages.
+
 Every factual explanation, definition, recall answer, and worked solution needs a
 specific supporting reference. References are not an audit log. Keep the source
 with the content, and keep reusable bibliographic details in
 `_data/knowledge_sources.yml` (JSON syntax, valid YAML).
+
+Every discipline, group, and subject-area overview must have a specific reference
+attached to at least one teaching item; the taxonomy checker enforces this minimum
+so no branch has only a general reading list. This minimum is not full coverage:
+each remaining claim still needs its own check and citation.
 
 A source record has an ID, title, author, work, publisher, URL, section/page locator,
 and access date. Link to a public educational section where possible. Read the
