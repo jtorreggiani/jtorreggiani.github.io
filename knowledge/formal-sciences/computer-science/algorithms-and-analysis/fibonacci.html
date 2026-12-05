@@ -12,6 +12,7 @@ knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/fibonacc
 {% include knowledge_locale.html %}
 <h2 id="idea">The whole, before the parts</h2>
 <p>This path uses Fibonacci numbers to show how saving earlier answers avoids repeating work. The sequence gives a small example of a broader method: build a result from smaller results that are already known. {% include knowledge_citation.html %}</p>
+<p>The central question is how many times the same smaller question is answered. A direct recursive procedure repeats those questions; storing their results changes the work required. Comparing recursion, a table, and a small running state separates the mathematical definition from the way a program evaluates it. {% include knowledge_citation.html %}</p>
 {% include knowledge_topic_map.html %}
 <h2>Terminology and core concepts</h2>
 <p>Dynamic programming solves overlapping subproblems once and reuses their answers. Fibonacci numbers start with F(0) = 0 and F(1) = 1, then F(n) = F(n - 1) + F(n - 2). Naive recursion recalculates the same values many times. Bottom-up tabulation fills a table from the base cases toward the requested index, so each addition uses answers already available. The table is deliberately kept here to make the subproblems visible. {% include knowledge_citation.html %}</p>

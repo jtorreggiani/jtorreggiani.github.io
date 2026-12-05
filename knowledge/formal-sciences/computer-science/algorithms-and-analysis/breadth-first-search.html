@@ -12,6 +12,7 @@ knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/breadth-
 {% include knowledge_locale.html %}
 <h2 id="idea">The whole, before the parts</h2>
 <p>Breadth-first search explores a network outward from a starting point, visiting nearby places before more distant ones. Its layers describe distance when every connection counts as one step. {% include knowledge_citation.html %}</p>
+<p>A queue keeps the exploration in layer order, while a record of visited places prevents repeated work. These two pieces connect the traversal procedure to its distance guarantee. The important distinction is between finding a route with the fewest connections and finding one with the lowest weighted cost. {% include knowledge_citation.html %}</p>
 {% include knowledge_topic_map.html %}
 <h2>Terminology and core concepts</h2>
 <p>Breadth-first search (BFS) visits vertices in increasing distance from a start vertex, where distance counts edges. A queue removes the oldest discovered vertex first. Mark each vertex when you add it to the queue, and record its distance as one more than its discoverer’s distance. A vertex is first discovered by a shortest unweighted route because all shorter layers were processed first. The graph below is an adjacency list: each key maps to its outgoing neighbors. {% include knowledge_citation.html %}</p>

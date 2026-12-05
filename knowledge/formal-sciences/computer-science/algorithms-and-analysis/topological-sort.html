@@ -12,6 +12,7 @@ knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/topologi
 {% include knowledge_locale.html %}
 <h2 id="idea">The whole, before the parts</h2>
 <p>Topological sorting arranges tasks so that every prerequisite comes before the task that needs it. A course plan or build process is a useful example of the whole problem. {% include knowledge_citation.html %}</p>
+<p>The organizing condition is that the dependency network must contain no directed cycle. A task becomes available when its unmet prerequisites are exhausted. Tracking those remaining prerequisites produces an order and also reveals when no complete order is possible. Different valid orders may represent the same dependency requirements. {% include knowledge_citation.html %}</p>
 {% include knowledge_topic_map.html %}
 <h2>Terminology and core concepts</h2>
 <p>A topological order puts every prerequisite before its dependent in a directed acyclic graph (DAG), a directed graph with no directed cycles. Kahn’s algorithm counts each vertex’s incoming edges, called its indegree. A zero-indegree vertex has no unfinished prerequisites, so it is safe to emit. Removing its outgoing edges may release more vertices. If vertices remain but none is ready, the remaining graph contains a cycle. {% include knowledge_citation.html %}</p>

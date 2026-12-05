@@ -1,0 +1,37 @@
+{%- comment -%}
+Page bodies render before layouts. Number the final assembled content here so
+header citations precede body citations and repeated sources share a number.
+Only explicit citation IDs enter this bibliography; reading lists stay separate.
+{%- endcomment -%}
+{%- assign numbered_content = include.content -%}
+{%- assign citation_fragments = include.content | split: 'data-source-id="' -%}
+{%- assign reference_seen = '|' -%}
+{%- assign reference_count = 0 -%}
+{%- capture reference_entries -%}
+  {%- for fragment in citation_fragments offset:1 -%}
+    {%- assign reference_key = fragment | split: '"' | first -%}
+    {%- assign reference_identity = reference_key | prepend: '|' | append: '|' -%}
+    {%- unless reference_seen contains reference_identity -%}
+      {%- assign reference_source = kb_sources[reference_key] -%}
+      {%- if reference_source -%}
+        {%- assign reference_seen = reference_seen | append: reference_key | append: '|' -%}
+        {%- assign reference_count = reference_count | plus: 1 -%}
+        {%- assign reference_marker = reference_key | prepend: '@@citation:' | append: '@@' -%}
+        {%- assign numbered_content = numbered_content | replace: reference_marker, reference_count -%}
+        <li id="reference-{{ reference_key | escape }}" tabindex="-1" data-reference-number="{{ reference_count }}">
+          <a class="reference-source" href="{{ reference_source.url | escape }}">{{ reference_source.title | escape }}</a>.
+          {{ reference_source.author | escape }}. <cite>{{ reference_source.work | escape }}</cite>, {{ reference_source.locator | escape }}. {{ reference_source.publisher | escape }}.
+        </li>
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{{ numbered_content }}
+{% if reference_count > 0 %}
+<section class="section section--ref knowledge-references" id="references" aria-labelledby="references-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading" id="references-heading">{{ kb_ui.references }}</h2>
+    <ol class="source-list reference-list">{{ reference_entries }}</ol>
+  </div>
+</section>
+{% endif %}

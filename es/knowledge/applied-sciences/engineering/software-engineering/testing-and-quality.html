@@ -1,0 +1,44 @@
+---
+layout: topic
+topic: testing-and-quality
+subdiscipline: software-engineering
+discipline: applied-sciences/engineering
+lang: es
+knowledge_ref: applied-sciences/engineering/software-engineering/testing-and-quality
+title: Pruebas y calidad
+description: Diseño de pruebas, cobertura y qué pruebas te compran.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>Las pruebas de software comparan el comportamiento observado con las expectativas de encontrar problemas y apoyar decisiones.Las pruebas proporcionan evidencia dentro de los casos y condiciones que cubren; las pruebas de aprobación no prueban que un sistema no tiene defectos. {% include knowledge_citation.html %}</p>
+<p>Por ejemplo, para una función de pago, el comportamiento esperado incluye calcular un total y pasar la cantidad correcta al componente de pago. Una prueba necesita un resultado esperado antes de que pueda revelar un desajuste. {% include knowledge_citation.html %}</p>
+<p>Los conceptos pasan de verificar una pequeña parte, a revisar partes conectadas, a preservar una comprobación cuando el software cambia. Juntos construyen evidencia sobre la característica mientras dejan visibles los límites de esa evidencia. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Ensayo unitario</h3>
+<p class="concept-claim">Una prueba de unidad comprueba una pequeña parte de un programa en aislamiento o con dependencias controladas. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué mantiene una prueba de unidad relativamente estrecha?</dt>
+<dd>el comportamiento que se examina {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Ensayo de integración</h3>
+<p class="concept-claim">Una prueba de integración comprueba si los componentes funcionan juntos. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿ Por qué pueden fallar juntos las partes individualmente?</dt>
+<dd>sus supuestos o interfaces pueden estar en desacuerdo {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Ensayo de regresión</h3>
+<p class="concept-claim">Una prueba de regresión comprueba que el comportamiento todavía funciona después de un cambio. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué ayuda a prevenir una prueba para un fallo previamente corregido?</dt>
+<dd>el mismo fallo que regresa desapercibida {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li><a href="https://abseil.io/resources/swe-book">Ingeniería de software en Google</a> — los antecedentes y el estudio ulterior de esta introducción.</li>
+</ul>
+<p class="note-method">Notas básicas examinadas <time datetime="2026-11-25">25 de noviembre de 2026</time>.</p>

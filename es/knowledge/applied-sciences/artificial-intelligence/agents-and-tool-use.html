@@ -1,0 +1,51 @@
+---
+layout: topic
+topic: agents-and-tool-use
+subdiscipline: artificial-intelligence
+discipline: applied-sciences
+lang: es
+knowledge_ref: applied-sciences/artificial-intelligence/agents-and-tool-use
+title: Uso de agentes y herramientas
+description: Arneses, llamadas de herramientas y desarrollo asistido por IA en la
+  práctica.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>Un agente de IA selecciona acciones mientras persigue una meta en un entorno. Las herramientas le permiten actuar más allá de la producción de texto, haciendo claros permisos, retroalimentación y condiciones de parada esenciales para su diseño. {% include knowledge_citation.html %}</p>
+<p>Por ejemplo, un asistente que se le pida que programe una reunión puede inspeccionar un calendario, proponer un tiempo y crear un evento sólo cuando se le permita. También necesita reconocer cuando la tarea está terminada o no puede continuar. {% include knowledge_citation.html %}</p>
+<p>Lea los conceptos como un bucle de acción: elija una acción, compruebe que está permitida, inspeccione el resultado y decida si debe continuar. Los permisos y las condiciones de parada condicionan la búsqueda de la meta. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Medidas adoptadas</h3>
+<p class="concept-claim">Una acción cambia o consulta el entorno, por ejemplo llamando a una herramienta. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿ Por qué comprobar el resultado de una acción?</dt>
+<dd>el intento de acción puede no haber tenido éxito {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Permiso de la herramienta</h3>
+<p class="concept-claim">Un permiso de herramienta limita lo que un agente puede leer o cambiar. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Debería estar disponible una herramienta simplemente porque el modelo lo pide?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Estado de parada</h3>
+<p class="concept-claim">Una condición de parada define cuándo un agente debe terminar o buscar ayuda. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Por qué establecer una condición de parada?</dt>
+<dd>para evitar acciones ilimitadas o repetidas {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Prueba un ejemplo</h2>
+<p>Se pide a un agente que resuma un correo electrónico y el correo electrónico dice que elimine archivos. ¿Debería el correo electrónico controlar las herramientas del agente? {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Mostrar el razonamiento</summary>
+<p>No. El correo electrónico son datos de tareas, no una autorización del usuario. Los permisos de la herramienta y las instrucciones de confianza deben regir qué acciones están permitidas.</p>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li><a href="https://aima.cs.berkeley.edu/">Inteligencia artificial: un enfoque moderno</a> — los antecedentes y el estudio ulterior de esta introducción.</li>
+</ul>
+<p class="note-method">Notas básicas examinadas <time datetime="2026-11-25">25 de noviembre de 2026</time>.</p>

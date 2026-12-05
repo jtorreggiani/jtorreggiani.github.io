@@ -16,42 +16,23 @@ knowledge_ref: ''
       <ul role="list">
         <li><a href="#disciplines">{{ kb_ui.map_of_subjects }}</a></li>
         <li><a href="#foundations">{{ kb_ui.shared_foundations }}</a></li>
-        <li><a href="#format">{{ kb_ui.using_these_notes }}</a></li>
       </ul>
     </nav>
   </div>
-
-{% if kb_lang == 'es' %}
-<section class="section">
-  <div class="container">
-    <h2>{{ kb_ui.available_spanish }}</h2>
-    <ul>
-      {% for route in site.data.knowledge_routes.es %}
-      {% unless route[0] == '' %}
-      {% assign translated_ref = route[0] %}
-      {% include knowledge_resolve.html ref=translated_ref %}
-      <li><a href="{{ site.baseurl }}{{ route[1] }}">{{ knowledge_node.title }}</a></li>
-      {% endunless %}
-      {% endfor %}
-    </ul>
-    <p>{{ kb_ui.english_content }}: English</p>
-  </div>
-</section>
-{% endif %}
 
 <section class="section" id="disciplines" aria-labelledby="disciplines-heading">
   <div class="container">
     <h2 class="section-heading" id="disciplines-heading">{{ kb_ui.map_of_subjects }}</h2>
     <p class="section-lead">{{ kb_ui.choose_a_discipline_for_an_overview_or_open_a_subject_to_see_its }}</p>
     <ul class="discipline-grid" role="list">
-      {% for discipline in site.data.knowledge %}
+      {% for discipline in kb_tree %}
       <li>
-        <article class="discipline-card" lang="en">
+        <article class="discipline-card">
           <h3 class="discipline-card-title">
             <a href="{{ site.baseurl }}/knowledge/{{ discipline.slug }}/">{{ discipline.title }}</a>
           </h3>
           <p class="discipline-card-summary">{{ discipline.summary }}</p>
-          <ul class="discipline-card-{{ kb_ui.topics }}" role="list">
+          <ul class="discipline-card-topics" role="list">
             {% for sub in discipline.subdisciplines %}
             <li>
               <a href="{{ site.baseurl }}/knowledge/{{ discipline.slug }}/{{ sub.slug }}/">{{ sub.title }}</a>
@@ -79,18 +60,17 @@ knowledge_ref: ''
     </p>
 
     <ul class="foundations-list" role="list">
-      {% assign kb_tree = site.data.knowledge %}
       {% for foundation in site.data.knowledge_foundations %}
       {% include knowledge_resolve.html ref=foundation.ref %}
       {% assign ft = knowledge_node %}
       {% assign foundation_parent = foundation.ref | split: '/' | pop | join: '/' %}
       {% include knowledge_resolve.html ref=foundation_parent %}
-      <li class="foundation" lang="en">
+      <li class="foundation">
         <h3 class="foundation-title">
           <a href="{{ site.baseurl }}/knowledge/{{ foundation.ref }}/">{{ ft.title }}</a>
         </h3>
         <p class="foundation-home">{{ kb_ui.filed_under }} {{ knowledge_trail }}</p>
-        <p class="foundation-note">{{ foundation.note }}</p>
+        <p class="foundation-note">{{ site.data.knowledge_foundation_translations[kb_lang][foundation.ref] | default: foundation.note }}</p>
 
         {%- comment -%}
           Reverse lookup, deduplicated to subdiscipline level: every topic in
@@ -112,16 +92,4 @@ knowledge_ref: ''
   </div>
 </section>
 
-<section class="section" id="format" aria-labelledby="format-heading">
-  <div class="container container--narrow">
-    <h2 class="section-heading" id="format-heading">{{ kb_ui.using_these_notes }}</h2>
-    <ol class="knowledge-index-guide">
-      <li><strong>{{ kb_ui.choose_a_learning_path }}</strong> {{ kb_ui.each_subject_lists_its_topics_in_a_suggested_order_start_at_the_b }}</li>
-      <li><strong>{{ kb_ui.follow_prerequisite_links }}</strong> {{ kb_ui.topic_pages_link_to_earlier_material_they_use_including_foundatio }}</li>
-      <li><strong>{{ kb_ui.study_and_check_your_understanding }}</strong> {{ kb_ui.read_the_explanation_work_through_the_examples_and_try_the_questi }}</li>
-    </ol>
-    <p class="knowledge-index-method">{{ kb_ui.the_review_questions_draw_on_piotr_wozniak_s }}
-      <a href="https://www.supermemo.com/en/blog/twenty-rules-of-formulating-knowledge">{{ kb_ui.twenty_rules_of_formulating_knowledge }}</a>.</p>
-  </div>
-</section>
 </div>

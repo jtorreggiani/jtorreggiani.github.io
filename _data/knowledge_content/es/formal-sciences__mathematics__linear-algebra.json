@@ -1,0 +1,1488 @@
+{
+  "id": "formal-sciences__mathematics__linear-algebra",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "álgebra lineal es el estudio de la estructura de línea recta en cualquier número de dimensiones, y casi todo ello se deriva de una decisión: permitir sólo dos operaciones, añadiendo vectores y escalarlos. Una matriz no es una cuadrícula de números, sino una función que respeta esas dos operaciones; multiplicación de la matriz es la composición de dos de tales funciones; resolver\n  <var>Ax = b</var> es preguntar si <var>b</var> es accesible por la función\n  <var>A</var>. Sostenga que la lectura y el tema deja de ser contabilidad. También es el tema que paga aquí es inmediato en todas partes: la mecánica cuántica, estadísticas, gráficos, y el aprendizaje automático son todo este material en notación diferente.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Vectores y espacios vectoriales",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un espacio vectorial es cualquier conjunto donde la adición y el escalado se comportan como se esperaba, por lo que la teoría se aplica de inmediato a flechas, polinomios y funciones.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dos operaciones definen un espacio vectorial?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "adición de vectores y multiplicación escalar {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una combinación lineal?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una suma de vectores escalados {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el lapso de un conjunto de vectores?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el conjunto de todas sus combinaciones lineales {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es un subespacio?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un subconjunto cerrado en adición y escala {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Todos los subespacios deben contener el vector cero?",
+                      "id": "block_5_1_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Sí {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_5"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Independencia, base, dimensión",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una base es un conjunto mínimo que abarca, y la dimensión es cuántos vectores que toma - el conteo es la misma base que elija.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuándo depende un conjunto de vectores linealmente?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cuando uno es una combinación lineal de los otros {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una base?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un conjunto de longitud linealmente independiente {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la dimensión de un espacio?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el número de vectores en cualquier base {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuántos vectores pueden ser independientes en <var>&#8477;&sup3;</var>?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "como máximo tres {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿De qué dependen las coordenadas de un vector?",
+                      "id": "block_5_2_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la base elegida {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_5"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "La matriz como mapa lineal",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Cada matriz es una función satisfactoria <var>A(cx + y) = cAx + Ay</var>, y sus columnas son las imágenes de los vectores de base — que es el único hecho que hace la multiplicación de matriz adivinable en lugar de memorizado.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hacen las columnas de <var>A</var> ¿representar?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "donde <var>A</var> envía cada vector de base {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿A qué corresponde la multiplicación de la matriz?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "composición de los dos mapas {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué la multiplicación de matrices no es conmutativa?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "componer funciones en el otro orden es una función diferente {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué forma debe <var>A</var> y <var>B</var> tener para <var>AB</var> existir?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "columnas de <var>A</var> debe coincidir con filas de <var>B</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace la matriz de identidad?",
+                      "id": "block_5_3_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "deja cada vector sin cambios {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_5"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Rango, espacio de columna, espacio nulo",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Rango es la dimensión de la salida; todo sobre la solvabilidad de\n      <var>Ax = b</var> se lee el rango y el espacio nulo.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el espacio de la columna de <var>A</var>?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el espacio de sus columnas — todas las salidas accesibles {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el espacio nulo de <var>A</var>?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "todos <var>x</var> con <var>Ax = 0</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el rango de <var>A</var>?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la dimensión de su espacio de columna {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dice el teorema de la nulidad?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "rango + nulidad = número de columnas {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué significa un espacio nulo no trivial para las soluciones de <var>Ax = b</var>?",
+                      "id": "block_5_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "si existe una solución, infinitamente muchos lo hacen {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_5"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Resolver <var>Ax = b</var>",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La eliminación gaussiana es el algoritmo; la parte interesante es lo que la forma del resultado te dice acerca de la existencia y la unicidad.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué preserva la reducción de filas?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el conjunto de solución {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuándo es <var>Ax = b</var> ¿Solvable?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cuando <var>b</var> yace en el espacio de la columna de <var>A</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es un pivote?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la entrada principal de una fila después de la reducción que no sea cero {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿A qué corresponde una variable libre?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una columna sin pivote — una dirección en el espacio nulo {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la estructura de la solución general?",
+                      "id": "block_5_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una solución particular más cualquier cosa en el espacio nulo {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_5"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Determinante e invertibilidad",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "El determinante es el factor de escalado de volumen firmado del mapa, por lo que es cero exactamente cuando el mapa colapsa el espacio y no se puede deshacer.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué mide el determinante geométricamente?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el factor por el cual se escala el volumen {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué significa un determinante de cero?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la matriz es singular — no invertible {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué indica un determinante negativo?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el mapa invierte la orientación {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es <var>det(AB)</var> en términos de los factores?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>det(A)det(B)</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el determinante de una matriz 2×2 [[a,b],[c,d]]?",
+                      "id": "block_5_6_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>ad - bc</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_5"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Valores y vectores propios",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un vector propio es una dirección que el mapa sólo se extiende, y su valor propio es el estiramiento, que convierte la aplicación repetida de una matriz en multiplicación por un número.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué ecuación define un vector propio?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>Av = &lambda;v</var> con <var>v &ne; 0</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se encuentran los valores propios?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "desde <var>det(A - &lambda;I) = 0</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué expresa la diagonalización?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>A = PDP&#8315;&sup1;</var> — el mismo mapa en una eigenbasis {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué la diagonalización hace <var>A&#8319;</var> ¿Fácil?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sólo las entradas diagonales se elevan a la potencia {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué tiene de especial el valor propio de una matriz simétrica real?",
+                      "id": "block_5_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "son reales, con autóctonos ortogonales {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué significa un valor propio de 1 para el comportamiento a largo plazo de una matriz de transición?",
+                      "id": "block_5_7_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un estado de equilibrio en esa dirección {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_6"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Ortogonalidad y proyección",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La proyección encuentra el punto más cercano en un subespacio, por lo que los mínimos cuadrados —el motor de regresión— es un problema de geometría.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué significa un punto producto de cero?",
+                      "id": "block_5_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "los vectores son ortogonales {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué calcula geométricamente el producto punto?",
+                      "id": "block_5_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "longitud veces la longitud veces el coseno del ángulo {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es proyectar? <var>b</var> ¿En un hallazgo subespacial?",
+                      "id": "block_5_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el punto más cercano en ese subespacio a <var>b</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuáles son las ecuaciones normales para los mínimos cuadrados?",
+                      "id": "block_5_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>A&#7488;Ax = A&#7488;b</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué es el mínimo cuadrado residual ortogonal al espacio de la columna?",
+                      "id": "block_5_8_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "de lo contrario parte de ella podría ser eliminado, dando un punto más cercano {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una base ortonormal?",
+                      "id": "block_5_8_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "vectores de unidades ortogonales mutuamente {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_6"
+                }
+              ],
+              "id": "block_5_8_3"
+            }
+          ],
+          "id": "block_5_8"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Cambio de base, y el SVD en el esquema",
+              "id": "block_5_9_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un mapa tiene muchas matrices, una por base; elegir la base correcta es la mayoría de álgebra lineal aplicada, y la descomposición de valor singular es la respuesta de propósito general.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_9_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace una matriz de cambio de base?",
+                      "id": "block_5_9_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "re-expresa el mismo vector en diferentes coordenadas {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿En qué factor de SVD una matriz?",
+                      "id": "block_5_9_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una rotación, una escala y otra rotación {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el rango de los valores singulares?",
+                      "id": "block_5_9_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "las direcciones por cuánto el mapa las extiende {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Para qué se utiliza una aproximación de rango bajo?",
+                      "id": "block_5_9_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "mantener la estructura dominante y descartar el resto {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_4"
+                }
+              ],
+              "id": "block_5_9_3"
+            }
+          ],
+          "id": "block_5_9"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problemas que lo prueban",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Decidir si (1,2,3), (2,4,6) y (1,0,1) son linealmente independientes.",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: reconocer la dependencia sin calcular nada pesado.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Observar (2,4,6) = 2 × (1,2,3).",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Así que una combinación no trivial da cero: <var>2v&#8321; - v&#8322; = 0</var>.",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Depende — y no se necesita una reducción de filas.",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Su alcance es, por lo tanto, 2-dimensional, un plano, no todo de <var>&#8477;&sup3;</var>.",
+                      "id": "block_7_1_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Encontrar el rango y una base para el espacio nulo de\n      <var>A</var> = [[1, 2, 1], [2, 4, 3]].",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "drills",
+              "content": "Taladros: reducción de filas, pivotes, variables libres, ranke-nullity como un cheque.",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Reduce la fila: restar 2×fila 1 de la fila 2 para obtener [[1,2,1],[0,0,1]].",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Pivotes en las columnas 1 y 3, así que rango = 2.",
+                      "id": "block_7_2_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La columna 2 es libre; set <var>x&#8322; = 1</var>.",
+                      "id": "block_7_2_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La fila 2 da <var>x&#8323; = 0</var>; la fila 1 da <var>x&#8321; + 2 = 0</var>, so <var>x&#8321; = -2</var>.",
+                      "id": "block_7_2_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Base de espacio nulo: (-2, 1, 0). Comprobar la neutralidad de rango: 2 + 1 = 3 columnas. ✓",
+                      "id": "block_7_2_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_2_3_3"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Resolver <var>Ax = b</var> para <var>A</var> = [[1, 1], [1, -1]] y\n      <var>b</var> = (4, 0), entonces indicar lo que el inverso de <var>A</var> lo hace geométricamente.",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "drills",
+              "content": "Taladros: eliminación, luego interpretar el mapa en lugar de sólo los números.",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Añádanse las ecuaciones: <var>2x&#8321; = 4</var>, so <var>x&#8321; = 2</var>.",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Resta: <var>2x&#8322; = 4</var>, so <var>x&#8322; = 2</var>.",
+                      "id": "block_7_3_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "det <var>A</var> = (1)(-1) - (1)(1) = -2, so <var>A</var> es invertible y orientativo.",
+                      "id": "block_7_3_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Escala las áreas por 2 y refleja; la inversa deshace ambas.",
+                      "id": "block_7_3_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_3_3_3"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Encuentre los valores propios y los vectores propios de <var>A</var> = [[2, 1], [1, 2]].",
+              "id": "block_7_4_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: el polinomio característico, y la lectura de los autovectores.",
+              "id": "block_7_4_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_4_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "<var>det(A - &lambda;I) = (2-&lambda;)&sup2; - 1 = 0</var>.",
+                      "id": "block_7_4_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "So <var>(2-&lambda;)&sup2; = 1</var>, dando <var>&lambda; = 1</var> or <var>&lambda; = 3</var>.",
+                      "id": "block_7_4_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Por <var>&lambda; = 3</var>: <var>(A - 3I)v = 0</var> da <var>-v&#8321; + v&#8322; = 0</var>, so <var>v</var> = (1,1).",
+                      "id": "block_7_4_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Por <var>&lambda; = 1</var>: <var>v&#8321; + v&#8322; = 0</var>, so <var>v</var> = (1,-1).",
+                      "id": "block_7_4_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La matriz es simétrica, y de hecho los vectores propios son ortogonales. ✓",
+                      "id": "block_7_4_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_4_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_4_3_3"
+                }
+              ],
+              "id": "block_7_4_3"
+            }
+          ],
+          "id": "block_7_4"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Proyecto <var>b</var> = (1, 2) en la línea atravesada por <var>a</var> = (3, 4), y verificar que el residual es ortogonal a <var>a</var>.",
+              "id": "block_7_5_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: proyección como \"punto más cercano\", con la comprobación ortogonal que lo demuestra.",
+              "id": "block_7_5_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_5_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "<var>a&middot;b = 3 + 8 = 11</var>; <var>a&middot;a = 9 + 16 = 25</var>.",
+                      "id": "block_7_5_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Proyección <var>= (11/25)a = (33/25, 44/25)</var>.",
+                      "id": "block_7_5_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Residual <var>= b - proj = (1 - 33/25, 2 - 44/25) = (-8/25, 6/25)</var>.",
+                      "id": "block_7_5_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Punto con <var>a</var>: <var>3(-8/25) + 4(6/25) = (-24 + 24)/25 = 0</var>. &#10003;",
+                      "id": "block_7_5_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_5_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_5_3_3"
+                }
+              ],
+              "id": "block_7_5_3"
+            }
+          ],
+          "id": "block_7_5"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Ajuste la línea de mínimos cuadrados a través de (1,1), (2,2), (3,2) utilizando las ecuaciones normales.",
+              "id": "block_7_6_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: regresión como proyección — el puente a las estadísticas.",
+              "id": "block_7_6_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_6_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Modelo <var>y = c + mx</var>, so <var>A</var> tiene columnas (1,1,1) y (1,2,3), y <var>b</var> = (1,2,2).",
+                      "id": "block_7_6_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>A&#7488;A</var> = [[3, 6], [6, 14]]; <var>A&#7488;b</var> = (5, 11).",
+                      "id": "block_7_6_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Resuelve: <var>3c + 6m = 5</var> y <var>6c + 14m = 11</var>.",
+                      "id": "block_7_6_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Doble el primero y restar: <var>2m = 1</var>, so <var>m = 0.5</var>; entonces <var>c = (5 - 3)/3 = 2/3</var>.",
+                      "id": "block_7_6_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Línea: <var>y = 2/3 + x/2</var>. Residuales (-1/6, 1/3, -1/6) suma a cero, según lo requiera la proyección. ✓",
+                      "id": "block_7_6_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_6_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_6_3_3"
+                }
+              ],
+              "id": "block_7_6_3"
+            }
+          ],
+          "id": "block_7_6"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Calcular el determinante de [[1,2,3],[0,1,4],[5,6,0] y decir lo que le dice sobre el mapa.",
+              "id": "block_7_7_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: expansión del cofactor, más la lectura geométrica.",
+              "id": "block_7_7_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_7_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Expandir a lo largo de la primera fila: <var>1(1&middot;0 - 4&middot;6) - 2(0&middot;0 - 4&middot;5) + 3(0&middot;6 - 1&middot;5)</var>.",
+                      "id": "block_7_7_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>= 1(-24) - 2(-20) + 3(-5)</var>.",
+                      "id": "block_7_7_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>= -24 + 40 - 15 = 1</var>.",
+                      "id": "block_7_7_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "No-cero, tan invertible; magnitud 1, por lo que conserva el volumen; positivo, por lo que preserva la orientación.",
+                      "id": "block_7_7_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_7_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_7_3_3"
+                }
+              ],
+              "id": "block_7_7_3"
+            }
+          ],
+          "id": "block_7_7"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Una población se mueve entre dos ciudades con matriz de transición [[0.9, 0.2], [0.1, 0.8]]. Encuentre la distribución a largo plazo.",
+              "id": "block_7_8_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: el estado estacionario de valor propio-1, que es lo que las cadenas de Markov y PageRank funcionan.",
+              "id": "block_7_8_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_8_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Un estado estacionario satisface <var>Av = v</var>, es decir, es un vector independiente para <var>&lambda; = 1</var>.",
+                      "id": "block_7_8_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Desde la primera fila: <var>0.9v&#8321; + 0.2v&#8322; = v&#8321;</var>, so <var>0.2v&#8322; = 0.1v&#8321;</var>, dando <var>v&#8321; = 2v&#8322;</var>.",
+                      "id": "block_7_8_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Normalizar para que las partes suman a 1: <var>v</var> = (2/3, 1/3).",
+                      "id": "block_7_8_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Así que dos tercios terminan en la primera ciudad, independientemente de la división inicial.",
+                      "id": "block_7_8_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_8_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_8_3_3"
+                }
+              ],
+              "id": "block_7_8_3"
+            }
+          ],
+          "id": "block_7_8"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Gilbert Strang, <cite>Introducción al Álgebra Lineal</cite> y las conferencias del MIT 18.06 — el marco de cuatro subespacios utilizado anteriormente.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Sheldon Axler, <cite>Álgebra lineal hecha bien</cite> — el tratamiento cartográfico, los determinantes duran.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Grant Sanderson, <cite>Esencia de Álgebra Lineal</cite> (3Blue1Brown) — la lectura geométrica del determinante y el vector propio.",
+          "id": "block_9_3"
+        }
+      ],
+      "id": "block_9"
+    }
+  ],
+  "source_revision": "043e526907d8427f1fe721adb9efaceac997d831476b7b3c7661f1a3a835e152",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

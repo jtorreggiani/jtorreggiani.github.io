@@ -12,6 +12,7 @@ knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/kruskal
 {% include knowledge_locale.html %}
 <h2 id="idea">The whole, before the parts</h2>
 <p>Kruskal’s algorithm connects all the points in a network with the least total connection cost, without making loops. Connecting a set of sites is a different task from finding the shortest route out of one site. {% include knowledge_citation.html %}</p>
+<p>The method considers connections from cheapest to most expensive and accepts one only when it joins previously separate groups. Keeping track of those groups prevents cycles. The connection between a local choice and the final network is the central idea behind both the implementation and its correctness argument. {% include knowledge_citation.html %}</p>
 {% include knowledge_topic_map.html %}
 <h2>Terminology and core concepts</h2>
 <p>A spanning tree connects every vertex of an undirected graph without a cycle. A minimum spanning tree minimizes the sum of its edge weights, rather than distances from one start vertex. Kruskal’s algorithm considers edges from lightest to heaviest and accepts an edge only when it joins different components. A disjoint-set structure tracks which vertices are already connected. The cut property justifies the greedy choice: a lightest edge crossing a separation of components is safe to add to some minimum spanning tree. {% include knowledge_citation.html %}</p>

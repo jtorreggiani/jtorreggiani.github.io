@@ -1,0 +1,50 @@
+---
+layout: topic
+topic: evaluation-and-alignment
+subdiscipline: artificial-intelligence
+discipline: applied-sciences
+lang: es
+knowledge_ref: applied-sciences/artificial-intelligence/evaluation-and-alignment
+title: Evaluación y alineación
+description: Parámetros, modos de fallo, seguridad y las cuestiones normativas.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>La evaluación de IA mide el comportamiento contra objetivos declarados; la alineación se refiere a hacer que el comportamiento se ajuste a metas y limitaciones. Ni un punto de referencia ni unas pocas demostraciones exitosas establecen un comportamiento confiable en cada escenario. {% include knowledge_citation.html %}</p>
+<p>Por ejemplo, un asistente de texto puede responder bien a un conjunto de preguntas preparadas pero falla cuando los usuarios piden frases de manera diferente. Evaluarla requiere una cuenta clara de comportamiento aceptable y casos que sondeen ese comportamiento. {% include knowledge_citation.html %}</p>
+<p>Los conceptos conectan los casos utilizados para la medición, las diferencias entre la prueba y el uso real, y los objetivos que el sistema está destinado a seguir. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Conjunto de evaluación</h3>
+<p class="concept-claim">Un conjunto de evaluaciones es una colección de casos utilizados para evaluar un sistema. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Por qué mantener los casos de evaluación separados del ajuste del modelo?</dt>
+<dd>reducir el rendimiento engañoso de la memorización {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Cambio de distribución</h3>
+<p class="concept-claim">El cambio de distribución se produce cuando los datos de uso real difieren de los datos utilizados para desarrollar un sistema. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Puede sobrevivir a cada cambio de distribución un fuerte rendimiento de prueba?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Alineación</h3>
+<p class="concept-claim">La alineación se refiere a si el comportamiento de un sistema se ajusta a las metas y limitaciones previstas. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿La optimización de una puntuación conveniente garantiza la alineación?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Prueba un ejemplo</h2>
+<p>Un asistente contesta bien las preguntas fácticas, pero sigue instrucciones maliciosas dentro de los documentos recuperados. {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Mostrar el razonamiento</summary>
+<p>Falla un fallo claro bajo la entrada adversaria. La evaluación necesita casos que pongan a prueba los límites de instrucción del sistema y el entorno previsto.</p>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li><a href="https://aima.cs.berkeley.edu/">Inteligencia artificial: un enfoque moderno</a> — los antecedentes y el estudio ulterior de esta introducción.</li>
+</ul>
+<p class="note-method">Notas básicas examinadas <time datetime="2026-11-25">25 de noviembre de 2026</time>.</p>

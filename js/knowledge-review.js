@@ -175,7 +175,13 @@
     const evidenceRoot = node.matches('dt') ? node.nextElementSibling : node.closest('.problem-steps');
     const citations = evidenceRoot ? Array.from(evidenceRoot.querySelectorAll('.knowledge-citation')) : [];
     if (!citations.length || citations.some(citation => citation.dataset.citationStatus !== 'cited' ||
-      !citation.querySelector('a[data-source-id][href^="https://"], a[data-source-id][href^="http://"]'))) return;
+      !Array.from(citation.querySelectorAll('a[data-source-id]')).some(link => {
+        const href = link.getAttribute('href') || '';
+        if (/^https?:\/\//.test(href)) return true;
+        if (!href.startsWith('#reference-')) return false;
+        return !!document.getElementById(href.slice(1))?.querySelector(
+          'a.reference-source[href^="https://"], a.reference-source[href^="http://"]');
+      }))) return;
     const clean = html => {
       const element = document.createElement('div');
       element.innerHTML = html;
@@ -474,6 +480,21 @@
     const trigger = card.triggers[0];
     if (trigger) trigger.focus({ preventScroll: true });
     openItem(card, trigger);
+  });
+  // A citation in a review overlay still leads to the page's numbered source.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('.knowledge-citation a[href^="#reference-"]');
+    if (!link || (!dialog.contains(link) && !itemPanel.contains(link))) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    if (dialog.open) dialog.close();
+    closeItem(false);
+    requestAnimationFrame(() => {
+      target.scrollIntoView({ block: 'start' });
+      target.focus({ preventScroll: true });
+      window.history.replaceState(null, '', link.hash);
+    });
   });
   field('close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {

@@ -140,3 +140,14 @@ also require `script/knowledge-localization.test.cjs` against a development buil
 writing: every `requires` and foundation reference resolves, `requires` is only used across
 subdisciplines, no duplicate topic refs, and the prerequisite graph (declared *and*
 sequential edges) has no cycles.
+
+## Site languages
+
+`_data/languages.yml` drives the language select beside the theme toggle. All
+published pages currently have English and Spanish routes. `script/site.rb`
+generates ordinary localized pages and `_data/site_routes.json`; `just knowledge`
+runs both generators. Shared UI/prose lives in `_data/site_copy/`, page metadata in
+`_data/site_pages/`, and localized résumé/project data in their `*_localized/`
+directories. Edit source data, not generated `es/` pages. See `TRANSLATIONS.md`.
+Machine translations require editorial review; source hashes certify freshness,
+not translation accuracy. Preserve code, formulas, citations, and identifiers.

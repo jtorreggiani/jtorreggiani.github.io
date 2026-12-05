@@ -1,3 +1,14 @@
 {%- assign kb_lang = page.lang | default: 'en' -%}
 {%- assign kb_ui = site.data.knowledge_ui[kb_lang] -%}
 {%- assign kb_tree = site.data.knowledge_localized[kb_lang] | default: site.data.knowledge -%}
+{%- assign site_copy = site.data.site_copy[kb_lang] | default: site.data.site_copy.en -%}
+{%- assign resume_data = site.data.resume_localized[kb_lang] | default: site.data.resume -%}
+{%- assign projects_data = site.data.projects_localized[kb_lang] | default: site.data.projects -%}
+{%- assign kb_sources = site.data.knowledge_sources_localized[kb_lang] | default: site.data.knowledge_sources -%}
+{%- assign locale_config = site.data.languages | where: 'code', kb_lang | first -%}
+{%- assign locale_prefix = locale_config.prefix -%}
+{%- assign canonical_path = page.translation_key | default: page.url | replace: 'index.html', '' -%}
+{%- if page.knowledge_ref != nil -%}
+  {%- assign canonical_path = '/knowledge/' | append: page.knowledge_ref -%}
+  {%- unless page.knowledge_ref == '' -%}{%- assign canonical_path = canonical_path | append: '/' -%}{%- endunless -%}
+{%- endif -%}

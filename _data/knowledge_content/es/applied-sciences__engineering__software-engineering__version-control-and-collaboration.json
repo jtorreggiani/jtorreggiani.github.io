@@ -1,0 +1,837 @@
+{
+  "id": "applied-sciences__engineering__software-engineering__version-control-and-collaboration",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "El control de versiones permite comparar, coordinar e investigar la historia de un proyecto. Los cambios guardados registran su desarrollo y las líneas de trabajo separadas permiten explorar o contribuir sin sustituir de inmediato cambios ajenos. La idea central es que una historia útil explica decisiones además de conservar estados anteriores. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "Los temas conectan instantáneas y áreas de trabajo con ramas, integración, publicación y revisión. Examinar el registro ayuda a localizar cambios y entender efectos. Las contribuciones pequeñas y claras permiten seguir tanto qué cambió como por qué. {% include knowledge_citation.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_6"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Commits: historia como instantáneas",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un commit es una instantánea guardada de todo el proyecto más un mensaje y un puntero al commit antes de él, por lo que la historia forma una cadena — y, una vez que el trabajo se divide, un gráfico.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es un registro de confirmación del proyecto?",
+                      "id": "block_7_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una instantánea de todos sus archivos {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué vincula a uno a la historia?",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un puntero a su comisión principal {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se identifica un compromiso en git?",
+                      "id": "block_7_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "por un hash de su contenido {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué cambiar un viejo compromiso cambia su identidad?",
+                      "id": "block_7_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el hash cubre el contenido {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué produce la comparación de dos commits?",
+                      "id": "block_7_1_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una diferencia de lo que cambió entre ellos {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_5"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Las tres áreas",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Git separa sus archivos editables (el árbol de trabajo), el conjunto de cambios que ha marcado para el siguiente commit (el área de puesta en escena), y el historial permanente (el repositorio) — la puesta en escena es lo que permite que una sesión se convierta en varios commits limpio.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Dónde viven sus ediciones antes de cualquier comando git?",
+                      "id": "block_7_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el árbol de trabajo {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace? <var>git add</var> do?",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "mueve un cambio en el área de puesta en escena {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace? <var>git commit</var> tomar su contenido de?",
+                      "id": "block_7_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el área de parada, no el árbol de trabajo {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué poner en escena sólo una parte de tus ediciones?",
+                      "id": "block_7_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "dividir una sesión en compromisos centrados {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_4"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Sucursales",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una rama es sólo un nombre móvil apuntando a un commit; crear uno es libre, y cometer mueve el nombre hacia adelante — que es por lo que líneas paralelas de trabajo no cuestan nada hasta que deben ser combinados.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una rama, concretamente?",
+                      "id": "block_7_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un puntero nombrado a una confirmación {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué sucede con la rama actual cuando se compromete?",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "avanza hacia el nuevo compromiso {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué crear una sucursal es barato?",
+                      "id": "block_7_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "escribe un puntero, no copia nada {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es lo que cambia al revisar una sucursal?",
+                      "id": "block_7_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el árbol de trabajo, a la instantánea de ese commit {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es un buen alcance para una sucursal?",
+                      "id": "block_7_3_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un cambio con un propósito {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_5"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Fusión y conflictos",
+              "id": "block_7_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una fusión crea un compromiso con dos padres, combinando dos líneas de trabajo; un conflicto es git admitir que ambas líneas cambiaron el mismo texto y sólo un humano sabe qué significado sobrevive.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuántos padres tiene un commit de fusión?",
+                      "id": "block_7_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "dos {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuándo ocurre un conflicto de fusión?",
+                      "id": "block_7_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "ambas ramas cambiaron las mismas líneas {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Puede git resolver un conflicto en sí?",
+                      "id": "block_7_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — no puede juzgar la intención {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué debe verificar después de resolver un conflicto?",
+                      "id": "block_7_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el código combinado sigue construyendo y supera las pruebas {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace que los conflictos sean más raros?",
+                      "id": "block_7_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "pequeñas ramas se fusionan a menudo {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_5"
+                }
+              ],
+              "id": "block_7_4_3"
+            }
+          ],
+          "id": "block_7_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Rebase versus fusión",
+              "id": "block_7_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Rebase reproduce sus compromisos en la parte superior de otra rama, reescribiéndolos en nuevos compromisos con una historia de línea recta; el comercio es una historia más limpia contra la regla de que la historia compartida nunca debe ser reescrita.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace la rebase a sus compromisos?",
+                      "id": "block_7_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "los recrea en una nueva base {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué rebase da que la fusión no?",
+                      "id": "block_7_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un historial en línea recta {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué nunca rebase compromete otros ya tienen?",
+                      "id": "block_7_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "su historia y la tuya ahora no están de acuerdo {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué registros de lo que realmente sucedió: fusión o rebase?",
+                      "id": "block_7_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "fusión {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_4"
+                }
+              ],
+              "id": "block_7_5_3"
+            }
+          ],
+          "id": "block_7_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Remotas y sincronización",
+              "id": "block_7_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Cada clon es una copia completa de la historia; un remoto es otra copia con la que se compromete el intercambio: la búsqueda te trae sus compromisos, empuja envía el tuyo, y nada se sincroniza a menos que lo pidas.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué contiene un clon?",
+                      "id": "block_7_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la historia completa, no sólo los últimos archivos {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace? <var>fetch</var> do?",
+                      "id": "block_7_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "descarga el control remoto sin cambiar su trabajo {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es <var>pull</var>?",
+                      "id": "block_7_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "obtener seguido de la fusión en su rama {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué puede rechazarse un empujón?",
+                      "id": "block_7_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el control remoto te ha comprometido a faltar {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_4"
+                }
+              ],
+              "id": "block_7_6_3"
+            }
+          ],
+          "id": "block_7_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "La historia como herramienta",
+              "id": "block_7_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un mensaje de confirmación indica por qué se hizo un cambio, porque el diff ya muestra qué; buenos mensajes convierten la historia en la mejor documentación del sistema y le permiten buscar como evidencia.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué debería explicar un mensaje de confirmación?",
+                      "id": "block_7_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "por qué se hizo el cambio {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace? <var>git blame</var> ¿Te hablo de una línea?",
+                      "id": "block_7_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la comisión y autor que por última vez la tocó {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace? <var>git bisect</var> ¿Encontrar?",
+                      "id": "block_7_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el primer delito en el que se ha producido una ruptura {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace que el bisectriz se desvíe rápidamente? <var>n</var> ¿Compromisos?",
+                      "id": "block_7_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "búsqueda binaria - sobre registro <var>n</var> controles {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué responde el control de la versión en un incidente?",
+                      "id": "block_7_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "lo que cambió justo antes de que esto se rompiera {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_5"
+                }
+              ],
+              "id": "block_7_7_3"
+            }
+          ],
+          "id": "block_7_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Revisión del código",
+              "id": "block_7_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Review es un segundo lector que comprueba un cambio antes de unirse a la historia compartida; su rendimiento es más alto en pequeños cambios, y sus productos reales son conocimientos compartidos y un estándar legible, no sólo los errores capturados.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué los cambios pequeños obtienen mejores críticas?",
+                      "id": "block_7_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el revisor puede realmente mantenerlos en mente {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué debería comentar un revisor además de los errores?",
+                      "id": "block_7_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "claridad para el siguiente lector {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Quién aprende de una crítica?",
+                      "id": "block_7_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "autor y revisor {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es lo que la revisión se difunde a través de un equipo?",
+                      "id": "block_7_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "conocimiento del código que nadie posee {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué tono mantiene útil la revisión?",
+                      "id": "block_7_8_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "comentarios sobre el código, nunca el autor {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_5"
+                }
+              ],
+              "id": "block_7_8_3"
+            }
+          ],
+          "id": "block_7_8"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Scott Chacon y Ben Straub, <cite>Pro Git</cite> — la referencia estándar, más fuerte sobre lo que git realmente almacena.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Titus Winters, Tom Manshreck, y Hyrum Wright, <cite>Ingeniería de software en Google</cite> — revisión de códigos y colaboración como práctica de ingeniería a escala.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "David Thomas y Andrew Hunt, <cite>El programador pragmático</cite> — control de versiones como disciplina diaria, no como herramienta de emergencia.",
+          "id": "block_9_3"
+        }
+      ],
+      "id": "block_9"
+    }
+  ],
+  "source_revision": "75bb1e689c20a33287e8c2fd506d04472f447b44953e806ab4cc727180a3b5dc",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

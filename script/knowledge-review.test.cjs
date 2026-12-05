@@ -356,4 +356,26 @@ for (const broken of [true, false]) {
   assert.match(missing.window.document.querySelector('.review-eligibility').textContent, /No items are ready/);
   missing.window.close();
 }
+{
+  const file = '_site/knowledge/formal-sciences/systems-and-information-theory/systems-thinking-fundamentals/index.html';
+  const dom = open(file, null, false, d => {
+    d.defaultView.requestAnimationFrame = callback => callback();
+    const entry = d.createElement('li');
+    entry.id = 'reference-test-numbered';
+    entry.tabIndex = -1;
+    entry.innerHTML = '<a class="reference-source" href="https://example.test/reference">Source details</a>';
+    d.querySelector('main').append(entry);
+    d.querySelector('.concept dd .knowledge-citation').innerHTML =
+      '<a data-source-id="test-numbered" href="#reference-test-numbered">[1]</a>';
+  });
+  const d = dom.window.document;
+  d.querySelector('[data-review-start="all"]').click();
+  const link = d.querySelector('[data-review-sources] a');
+  assert.equal(link.textContent, '[1]');
+  link.click();
+  assert.equal(d.querySelector('#knowledge-review').open, false, 'reference navigation closes the review dialog');
+  assert.equal(dom.window.location.hash, '#reference-test-numbered');
+  assert.equal(d.activeElement.id, 'reference-test-numbered', 'reference navigation moves focus to the source');
+  dom.window.close();
+}
 console.log(`Verified ${pages} pages and ${cards} cards: recall coverage, per-item panels, passage state, SM-2 grading and intervals, due queues, v1 migration, unavailable/malformed storage.`);

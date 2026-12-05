@@ -44,3 +44,13 @@ p { orphans: 3; widows: 3; }
 .timeline-header h3 { min-width: 0; }
 .timeline-meta { flex-shrink: 0; white-space: nowrap; }
 .timeline-item { break-inside: avoid; }
+
+/* The HTML preview must reflow independently of the printed page. */
+@media screen {
+  body { padding: clamp(1rem, 5vw, 0.55in) clamp(1rem, 5vw, 0.6in); overflow-wrap: anywhere; }
+  .resume-contact { flex-wrap: wrap; }
+  .timeline-header { flex-wrap: wrap; gap: 3pt 12pt; }
+  .timeline-meta { white-space: normal; flex-shrink: 1; }
+  .resume-skill-group { flex-wrap: wrap; }
+  dd { min-width: 0; }
+}

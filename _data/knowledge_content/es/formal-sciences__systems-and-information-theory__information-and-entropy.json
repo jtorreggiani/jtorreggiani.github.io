@@ -1,0 +1,1059 @@
+{
+  "id": "formal-sciences__systems-and-information-theory__information-and-entropy",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "La teoría de la información mide los mensajes de la manera en que una escala mide el peso: sin importar lo que signifiquen. La única idea de Claude Shannon lo lleva todo: la información en un mensaje es lo sorprendente que es, así que cuanto menos probable es el mensaje, más te dice. Desde ese solo movimiento seguir límites numéricos duros: hasta dónde se pueden comprimir los datos, hasta qué punto cualquier canal puede llevar mensajes, y cuando los errores se vuelven inevitables.Estos son límites en el mismo sentido que la velocidad de la luz — ninguna astucia los supera, y saber dónde se sientan te dice lo que un esfuerzo de ingeniería puede y no puede lograr.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "La información como sorpresa",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La información en un resultado de probabilidad <var>p</var> is\n      <var>log&#8322;(1/p)</var>, medido en bits — un bit es la información en un cambio de moneda justo — por lo que reducir a la mitad la probabilidad de un resultado añade exactamente un bit de sorpresa.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuánta información hay en una moneda justa?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "1 bit {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuánta información hay en un resultado de probabilidad 1/8?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "3 bits {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuánta información hay en un resultado que era seguro?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cero {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué un logaritmo en lugar de 1/<var>p</var> ¿Directamente?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sorpresas independientes añadir en lugar de multiplicar {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿La teoría de la información pesa el significado de un mensaje?",
+                      "id": "block_5_1_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — sólo su probabilidad {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_5"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Entropía de una fuente",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La entropía es la sorpresa promedio por mensaje: ponderar cada resultado\n      <var>log&#8322;(1/p)</var> por su probabilidad y suma, escrito\n      <var>H = &Sigma; p log&#8322;(1/p)</var>.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la entropía de una moneda justa?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "1 bit por vuelta {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la entropía de una moneda de dos cabezas?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "0 bits {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la entropía de una justa muerte de ocho caras?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "3 bits por rollo {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué contribuye cada resultado a la entropía?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "su sorpresa, ponderada por su probabilidad {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dice la alta entropía sobre predecir la fuente?",
+                      "id": "block_5_2_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "es difícil predecir {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_5"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Cuando la entropía alcanza sus picos",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Para un número fijo de resultados, la entropía es mayor cuando es igual de probable y se reduce a medida que la distribución se desvia — el sesgo es predictibilidad y la previsibilidad es baja.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Sobre qué distribución <var>n</var> ¿Los resultados maximizan la entropía?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el uniforme {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la entropía máxima sobre <var>n</var> ¿Resultados?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>log&#8322; n</var> bits {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué tiene mayor entropía: una moneda 90/10 o una moneda 60/40?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la moneda 60/40 {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace una distribución sesgada a su entropía?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "lo baja {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Redundancia",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Redundancia es la brecha entre la entropía real de una fuente y el máximo que su alfabeto permite; el texto en inglés es muy redundante, por lo que se puede leer una oración con sus vocales eliminadas.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la redundancia de la brecha entre?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la entropía real y el máximo del alfabeto {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué \"q es casi siempre seguido por la redundancia u\"?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la u es casi predecible, por lo que lleva poca información {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace posible la redundancia cuando un mensaje está dañado?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "reconstrucción de lo que queda {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace un compresor a la redundancia?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "lo quita {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿La redundancia es siempre un desperdicio?",
+                      "id": "block_5_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — es la materia prima de la corrección de errores {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_5"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "El límite de compresión",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Teorema de código fuente de Shannon: una fuente de entropía <var>H</var>\n      bits por símbolo no se puede comprimir por debajo de un promedio de <var>H</var>\n      bits por símbolo sin perder información — la entropía es el suelo, y los buenos códigos se acercan a él dando símbolos probables las palabras clave cortas.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué pone el piso en compresión sin pérdidas?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la entropía de la fuente {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué los buenos códigos dan símbolos frecuentes palabras clave cortas?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "símbolos frecuentes llevan menos bits de sorpresa {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué pasa si comprimes un archivo dos veces?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "casi nada, la redundancia ya se ha ido {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué los datos aleatorios no se comprimen?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "su entropía ya es igual a su longitud {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo la compresión con pérdidas vence al suelo de la entropía?",
+                      "id": "block_5_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "al desechar la información, no al codificarla {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_5"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "El ruido y el canal",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "El ruido es lo que al azar corrompe símbolos en tránsito; lo que un canal ruidoso entrega es la información enviada menos lo que el ruido destruye, por lo que la tasa útil de un canal es una propiedad del par: señal y ruido juntos.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace el ruido a un símbolo transmitido?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Al azar lo corrompe {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es lo incierto del receptor en un canal ruidoso?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "que envió el símbolo produjo lo que llegó {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Un canal que da vuelta con certeza: ¿qué tan ruidoso es, informativamente?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "No, en absoluto... voltéalos. {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué canal binario es el peor de la información?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "uno volteando bits con probabilidad 1/2 {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Capacidad del canal",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Cada canal tiene una capacidad —una velocidad máxima en bits por uso— y el teorema de codificación de canal ruidoso de Shannon dice que los errores pueden ser hechos tan raros como se desee a cualquier velocidad por debajo de la capacidad, mientras que por encima de ellos algunos errores son inevitables no importa el esquema.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es posible a tasas inferiores a la capacidad?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Tasas de error arbitrariamente bajas {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué se garantiza a precios superiores a la capacidad?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "algunos errores, no importa el código {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la capacidad de un canal binario silencioso por uso?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "1 bit {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué fue sorprendente en el resultado de Shannon?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Tasa de límites de ruido, exactitud no alcanzable {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el precio de empujar tasas de error hacia abajo cerca de la capacidad?",
+                      "id": "block_5_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "códigos de bloque largo y retraso de codificación {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_5"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Códigos de corrección de errores",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un código de corrección de errores añade redundancia estructurada a propósito, por lo que el receptor puede detectar y reparar símbolos corruptos — compresión y corrección de errores son movimientos opuestos: una tira redundancia, la otra lo instala.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué añade un código de corrección de errores a un mensaje?",
+                      "id": "block_5_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "redundancia estructurada {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo decide un poco la repetición triple (enviar cada bit tres veces)?",
+                      "id": "block_5_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Votación por mayoría {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuántos giros de un solo bits pueden triplicar la repetición correcta por bit?",
+                      "id": "block_5_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "uno {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿En qué orden comprimen y codifican los sistemas reales?",
+                      "id": "block_5_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "comprimir primero, luego añadir redundancia de código {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Puede un bit de paridad detectar un solo bit volteado?",
+                      "id": "block_5_8_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Sí {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Puede un bit de paridad localizar un bit volteado?",
+                      "id": "block_5_8_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_6"
+                }
+              ],
+              "id": "block_5_8_3"
+            }
+          ],
+          "id": "block_5_8"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problemas que lo prueban",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Calcular la entropía de una moneda con P(cabezas) = 3/4, y compararla con una moneda justa.",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: la suma de la entropía, término por término.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Cabezas: sorpresa <var>log&#8322;(4/3) &asymp; 0.415</var> bits, ponderados por 3/4 → 0.311.",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Cruz: sorpresa <var>log&#8322; 4 = 2</var> bits, ponderados por 1/4 → 0.5.",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Suma: <var>H &asymp; 0.811</var> partes por vuelta.",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La moneda justa da 1 bit; el sesgo hacia las cabezas hizo la fuente más predecible, así que la entropía cayó.",
+                      "id": "block_7_1_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Usted debe encontrar una tarjeta marcada entre 64 usando preguntas sí/no. ¿Cuál es el número mínimo de preguntas, y qué estrategia lo logra?",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: la entropía como una pregunta-contabilidad limitada.",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Con las 64 cartas igualmente probables, la entropía es <var>log&#8322; 64 = 6</var> partes.",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Una respuesta sí/no entrega como máximo 1 bit, y exactamente 1 sólo cuando la pregunta divide las cartas restantes por la mitad.",
+                      "id": "block_7_2_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Así que al menos 6 preguntas son necesarias.",
+                      "id": "block_7_2_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Estrategia: mitad cada vez — 64 → 32 → 16 → 8 → 4 → 2 → 1 en exactamente 6 preguntas.",
+                      "id": "block_7_2_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Cualquier pregunta desequilibrada tiene un promedio inferior a un poco y desperdicia parte de una pregunta.",
+                      "id": "block_7_2_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_2_3_3"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Una fuente emite la mitad del tiempo, B un cuarto, y C y D un octavo cada uno. Encuentre la entropía y un código que la cumpla exactamente.",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: el teorema de codificación de la fuente hizo concreto.",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Entropía: <var>(1/2)(1) + (1/4)(2) + (1/8)(3) + (1/8)(3) = 1.75</var> bits por símbolo.",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Dar a cada símbolo una palabra clave siempre y cuando su sorpresa: A → 0, B → 10, C → 110, D → 111.",
+                      "id": "block_7_3_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Ninguna palabra clave es un prefijo de otra, por lo que la corriente decodifica sin ambigüedades.",
+                      "id": "block_7_3_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Longitud media: <var>(1/2)(1) + (1/4)(2) + (1/8)(3) + (1/8)(3) = 1.75</var> bits — el suelo de entropía, conseguido.",
+                      "id": "block_7_3_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Un código de 2 bits fijo ingenuo utiliza 2.00 bits por símbolo; el 0.25 guardado era pura redundancia.",
+                      "id": "block_7_3_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_3_3_3"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Claude Shannon y Warren Weaver, <cite>La teoría matemática de la comunicación</cite> — el documento fundacional, todavía legible, con la suave introducción de Weaver.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "John R. Pierce, <cite>Introducción a la teoría de la información: símbolos, señales y ruido</cite> — el mejor tratamiento no especializado de sorpresa, capacidad y codificación.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Thomas M. Cover y Joy A. Thomas, <cite>Elementos de la Teoría de la Información</cite> — el libro de texto estándar riguroso, cuando las notas son demasiado finas.",
+          "id": "block_9_3"
+        }
+      ],
+      "id": "block_9"
+    }
+  ],
+  "source_revision": "6f952309eb597363363c0183e608fa87edd4377cd593fa591dd232802e0a5e8b",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

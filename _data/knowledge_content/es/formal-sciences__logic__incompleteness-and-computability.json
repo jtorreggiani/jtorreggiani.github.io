@@ -1,0 +1,1242 @@
+{
+  "id": "formal-sciences__logic__incompleteness-and-computability",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "El tema anterior terminó en un triunfo: porque la lógica de primer orden, la prueba y la verdad coinciden. Este tema se trata de donde se detiene el triunfo. Pida a un sistema formal que capture no sólo la lógica sino la aritmética —las verdades ordinarias sobre números enteros— y Gödel mostró que debe dejar verdades sin probar; pida un método mecánico que resuelva cada pregunta acerca de lo que hacen los programas, y Turing no mostró ninguna. Una idea lleva ambos resultados: la autorreferencia. Un sistema lo suficientemente rico como para describir aritmética puede describir sus propias pruebas, y una máquina que ejecuta programas puede ser alimentada con una descripción de sí misma, y en cada caso un giro diagonal convierte esa auto-descripción en un límite duro.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Aritmetización: fórmulas como números",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La numeración de Gödel asigna a cada fórmula y a cada derivación un número natural único, por lo que las declaraciones sobre las pruebas se convierten en declaraciones sobre los números, y un sistema que puede hablar de números puede hablar de sí mismo.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué asigna una numeración de Gödel a cada fórmula?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un número natural único {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿En qué se convierten las declaraciones sobre pruebas bajo la codificación?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "declaraciones sobre números {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué la codificación da un sistema de autorreferencia?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sus propias fórmulas se convierten en objetos de los que puede hablar {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué debe ser mecánicamente verificable para que \"y códigos una prueba de x\" sea aritmética?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "prueba-control de sí mismo {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿ Qué hecho moderno hace que la arithmetización no sea sorprendente?",
+                      "id": "block_5_1_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "programas y datos son sólo bytes {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_5"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "El primer teorema incompleto",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Usando la codificación, Gödel construyó una frase <var>G</var> que en efecto dice \"esta frase no es demostrable en este sistema\"; si el sistema es coherente puede probar que ninguno de los dos <var>G</var> nor ¬<var>G</var>, por lo que cualquier sistema formal consistente que contenga suficiente aritmética es incompleto.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace la sentencia Gödel <var>G</var> ¿Afirmar, informalmente?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "su propia improbabilidad en el sistema {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué sigue si el sistema demostró <var>G</var>?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "probaría una falsedad sobre sí mismo {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es una frase que el sistema prueba que no se llama de ninguna manera?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "indecibles en (independientemente de) el sistema {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué sistemas muerde el teorema?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "consistentes que contienen suficiente aritmética {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Agregar? <var>G</var> como un nuevo axioma terminar el trabajo?",
+                      "id": "block_5_2_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — el sistema ampliado tiene su propia sentencia Gödel {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿El teorema contradice la integridad de primer orden?",
+                      "id": "block_5_2_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "No —que se refiere únicamente a la lógica, se refiere a las teorías aritméticas {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_6"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "El segundo teorema de la incompletitud",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La declaración \"este sistema es consistente\" puede ser escrita como una frase aritmética, y el segundo teorema de Gödel dice que un sistema consistente de la fuerza requerida no puede probarlo — un sistema no puede certificar su propia fiabilidad.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué puede no probar un sistema consistente de fuerza suficiente sobre sí mismo?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "su propia coherencia {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se hace \"el sistema es consistente\" en aritmética?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "ningún código de número prueba de una contradicción {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué ambición de Hilbert hizo esto?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Demostrar que las matemáticas son consistentes por medios elementales {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Puede un sistema más fuerte demostrar ser coherente?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Sí — la barra está sólo en la auto-certificación {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué revelaría realmente un sistema que demuestra su propia consistencia?",
+                      "id": "block_5_3_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "que es inconsistente {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_5"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Algoritmos hechos precisos: la máquina Turing",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una máquina de Turing es una tabla finita de estados que conduce una cabeza de lectura/escritura sobre una cinta sin acotar; es el modelo honesto más simple de \"procedimiento mecánico\", y medios computables computables por alguna máquina de Turing.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuáles son los dos componentes de una máquina Turing?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una tabla de estado finito y una cinta sin acotar {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace la máquina en cada paso?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "leer, escribir, mover una celda, cambiar de estado {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué significa \"computable\" después de Turing?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "alguna máquina de Turing lo calcula {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué una cinta sin acotar en lugar de una memoria fija?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "ningún límite fijo se ajusta a cada cálculo {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una máquina universal?",
+                      "id": "block_5_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "uno que funciona cualquier máquina de su descripción {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_5"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "La Iglesia–Tesis de Turing",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Cada intento independiente de formalizar \"mecánicamente computable\" — máquinas Turing, cálculo lambda de Church, funciones recursivas — resultó calcular exactamente las mismas funciones; la tesis toma esta convergencia como evidencia de que la noción informal ha sido capturada.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué resultó compartir la formalización rival de la computabilidad?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "exactamente las mismas funciones computables {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es lo que la Iglesia-Tesis Turista reclama?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "computabilidad mecánica es computabilidad Turing {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué la tesis no es un teorema?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un lado es informal, nada que probar de {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué licencias de la tesis de todos modos?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "todos los modelos propuestos han estado de acuerdo con el resto {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué permite la tesis concluir una prueba de imposibilidad?",
+                      "id": "block_5_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "ninguna máquina significa ningún algoritmo de cualquier tipo {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_5"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "El problema de la detención",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Ningún programa puede decidir, para cada programa y entrada, si ese programa eventualmente se detiene; la prueba alimenta una hipotética copia de detener-decidir una copia retorcida de sí mismo y deriva una contradicción — el mismo movimiento diagonal que Gödel, ejecutar en máquinas.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿ Qué pregunta se hace el problema de detenerse?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "¿Se detendrá este programa en esta entrada? {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el veredicto?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Ningún algoritmo lo decide para todos los casos {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la construcción clave de la prueba?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un programa que hace lo contrario de su comportamiento predicho en sí mismo {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Prohíbe la indecibilidad decidir detenerse para muchos programas en particular?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — sólo para todos los programas de manera uniforme {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué resultado anterior comparte el motor diagonal del problema de frenado?",
+                      "id": "block_5_6_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el primer teorema de incompletitud {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_5"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Reducción: propagación de la indecibilidad",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una reducción convierte un problema en otro: si resolver el problema B le permitiría resolver el problema de detener, entonces B es indecible también — y por esta ruta la indecibilidad se propaga a equivalencia de programa, validez de primer orden, y casi todas las preguntas interesantes sobre el comportamiento del programa.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo una reducción es indecisa?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a B-solver resolvería el problema de detener {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por dónde debe correr la reducción?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "del problema conocido-duro a B {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Es \"estos dos programas se comportan de manera idéntica?\"",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — el desbloqueo se reduce {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué mostraron Church y Turing acerca de la validez de primer orden?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "es indecible — no existe un procedimiento de decisión {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo es que la lógica de primer orden permanece completa pero indecisa?",
+                      "id": "block_5_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "fórmulas válidas se encuentran; las inválidas pueden buscar para siempre {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_5"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Vivir con los límites",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Los teoremas ataron lo que los métodos mecánicos uniformes pueden hacer, no lo que se puede saber: herramientas prácticas esquivan la pared aceptando respuestas de tres vías (sí, no, renunciar), restringiendo los programas considerados, o estableciendo límites de tiempo, por lo que existen chequeras de tipo y analizadores estáticos a pesar de Turing.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué limitan los teoremas límite?",
+                      "id": "block_5_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "métodos mecánicos uniformes, no el conocimiento mismo {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la respuesta de tres vías esquivar?",
+                      "id": "block_5_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "permitir que \"sí\", \"no\", y \"no puede decir\" {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo ayuda restringir el lenguaje de entrada?",
+                      "id": "block_5_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la pregunta restringida puede ser decidible {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué un tiempo muerto no es un solucionador de problemas que se detienen?",
+                      "id": "block_5_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un tiempo de espera demuestra lentitud, no no {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿La incompletitud detuvo las matemáticas?",
+                      "id": "block_5_8_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — mapeó los límites de la formalización {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_5"
+                }
+              ],
+              "id": "block_5_8_3"
+            }
+          ],
+          "id": "block_5_8"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problemas que lo prueban",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Caminar la prueba diagonal de que no hay programa <var>H</var>(<var>prog</var>, <var>input</var>) decide correctamente la interrupción en cada caso.",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: el giro de autorreferencia, paso a paso.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Supón <var>H</var> existe: devuelve \"altos\" o \"loops\", siempre correctamente.",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Construir <var>D</var>(<var>x</var>): ejecutar <var>H</var>(<var>x</var>, <var>x</var>); si dice \"altos\", bucle para siempre; si \"loops\", parada.",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Los programas son datos, así que <var>D</var> se puede alimentar con su propia descripción: considerar <var>D</var>(<var>D</var>).",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "If <var>H</var> dice <var>D</var>(<var>D</var>) se detiene, entonces <var>D</var>(<var>D</var>) bucles — <var>H</var> Estaba equivocado.",
+                      "id": "block_7_1_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "If <var>H</var> dice <var>D</var>(<var>D</var>) bucles, entonces <var>D</var>(<var>D</var>) se detiene — se equivoca de nuevo.",
+                      "id": "block_7_1_3_2_5"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Cada candidato <var>H</var> falla en alguna entrada, por lo que no existe un detector.",
+                      "id": "block_7_1_3_2_6"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Reconstruir el primer argumento de incompletitud de la frase\n      <var>G</var> = \"G no es demostrable en el sistema S\", asumiendo que S es consistente y prueba sólo verdades de aritmética.",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "drills",
+              "content": "Taladros: el tenedor que deja <var>G</var> cierto pero no demostrable.",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Caso 1: prueba S <var>G</var>Entonces <var>G</var> Es verdad, pero <var>G</var> dice que es imposible — contradicción.",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Así que S no prueba <var>G</var>.",
+                      "id": "block_7_2_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Pero eso es exactamente lo que <var>G</var> afirma que así es <var>G</var> es cierto.",
+                      "id": "block_7_2_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Caso 2: ¿podría probar S ¬<var>G</var>Eso sería probar una falsedad, que S nunca hace.",
+                      "id": "block_7_2_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Así que S no prueba nada. <var>G</var> nor ¬<var>G</var>: una verdadera frase de aritmética yace más allá de las pruebas de S.",
+                      "id": "block_7_2_3_2_5"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La prueba real de Gödel reemplaza \"proba solo verdades\" con condiciones de consistencia, pero este es el esqueleto.",
+                      "id": "block_7_2_3_2_6"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_2_3_3"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Mostrar por reducción que \"hace programa\" <var>P</var> ¿Alguna vez imprimió la palabra ERROR?\" es indecisa.",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: reducciones como portadores indecibles.",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Supongamos que un decisor <var>E</var>(<var>P</var>) responde a la pregunta ERROR para cada programa.",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Dado cualquier programa <var>Q</var> e insumos <var>i</var>, construir <var>P</var>: \"run <var>Q</var> on <var>i</var>, imprimir nada; cuando termine, imprimir ERROR\".",
+                      "id": "block_7_3_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>P</var> imprime ERROR exactamente cuando <var>Q</var> paros en <var>i</var>.",
+                      "id": "block_7_3_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "So <var>E</var>(<var>P</var>) responde si <var>Q</var> paros en <var>i</var> — un detentor.",
+                      "id": "block_7_3_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "No existe un detentor, así que <var>E</var> tampoco puede existir.",
+                      "id": "block_7_3_3_2_5"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La misma plantilla mata casi cualquier pregunta sobre lo que un programa eventualmente hará.",
+                      "id": "block_7_3_3_2_6"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_3_3_3"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Un vendedor afirma que su analizador \"detecta todos los bucles infinitos en cualquier código JavaScript, sin falsas alarmas\". Diagnostique la reclamación.",
+              "id": "block_7_4_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: aplicar los teoremas límite a una reclamación del mundo real.",
+              "id": "block_7_4_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_4_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Señalar todas y sólo las ejecuciones sin corte de aire está decidiendo el problema de frenado, ya que JavaScript puede expresar cualquier máquina Turing.",
+                      "id": "block_7_4_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Por el teorema de Turing y la tesis Iglesia-Turing, no existe tal analizador en ningún idioma o cadena de herramientas.",
+                      "id": "block_7_4_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Así que la afirmación es falsa. ¿Qué podría ser cierto en su lugar?",
+                      "id": "block_7_4_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "O bien se pierde algunos bucles infinitos (falsos negativos), o marca algún código de terminación (falsas alarmas), o responde \"desconocido\" a veces.",
+                      "id": "block_7_4_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Las herramientas honestas escogen un carril: patrones restringidos captados con sonido, o heurística con falsas alarmas. La pregunta correcta para el vendedor es cuál.",
+                      "id": "block_7_4_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_4_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_4_3_3"
+                }
+              ],
+              "id": "block_7_4_3"
+            }
+          ],
+          "id": "block_7_4"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Explicar por qué un sistema S que demuestra \"S es consistente\" sería malas noticias, no buenas noticias, utilizando el segundo teorema de la incompletitud.",
+              "id": "block_7_5_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: leer el contrapositivo del segundo teorema.",
+              "id": "block_7_5_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_5_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "El teorema: si S es consistente (y lo suficientemente fuerte), S no puede demostrar su propia consistencia.",
+                      "id": "block_7_5_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Contrapositivo: si S demuestra su propia consistencia, S es inconsistente.",
+                      "id": "block_7_5_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Un sistema inconsistente lo prueba todo, incluida su propia consistencia, por explosión.",
+                      "id": "block_7_5_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Así que el certificado es exactamente lo que un sistema roto también le daría; desde dentro, no tiene peso.",
+                      "id": "block_7_5_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La confianza en S debe venir de fuera: un sistema más fuerte, o juicio matemático informal.",
+                      "id": "block_7_5_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_5_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_5_3_3"
+                }
+              ],
+              "id": "block_7_5_3"
+            }
+          ],
+          "id": "block_7_5"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Torkel Franzén, <cite>Teorema de Gödel: Una guía incompleta sobre su uso y abuso</cite> — lo que los teoremas hacen y no dicen, contra el folklore.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "George Boolos, John Burgess, y Richard Jeffrey, <cite>Computabilidad y lógica</cite> — la rigurosa ruta estándar a través de las máquinas Turing hasta su incompletitud.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Charles Petzold, <cite>El Turing anotado</cite> — El documento de Turing de 1936, leído línea por línea.",
+          "id": "block_9_3"
+        },
+        {
+          "type": "list_item",
+          "content": "Douglas Hofstadter, <cite>Gödel, Escher, Bach</cite> — el motor de autoreferencia vívido.",
+          "id": "block_9_4"
+        }
+      ],
+      "id": "block_9"
+    }
+  ],
+  "source_revision": "adc0bd936e499669dbd8282b06e4b126783caf47a297219c71f619e1ec633d31",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

@@ -1,0 +1,251 @@
+{
+  "id": "formal-sciences__computer-science__algorithms-and-analysis__dijkstra",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "idea"
+      },
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "El algoritmo de Dijkstra encuentra las distancias más cortas desde un punto de partida en una red cuyos costos de conexión no son negativos. Un mapa de ruta ilustra el objetivo: comparar los costos totales de ruta, no sólo el número de conexiones. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "El método mantiene distancias provisionales y fija repetidamente el punto pendiente más cercano. Los costes no negativos hacen segura esa decisión: un desvío posterior no puede mejorar la distancia fijada. La cola de prioridad, las actualizaciones y las condiciones de parada implementan esa relación entre estimación y resultado. {% include knowledge_citation.html %}",
+      "id": "orientation_connections"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "paragraph",
+      "content": "Relajar un borde significa comprobar si llegar a su destino a través del vértice actual mejora la distancia más conocida. El algoritmo de Dijkstra siempre procesa la distancia tentativa más pequeña siguiente. Una cola de prioridad mínima, implementada aquí como un montón, hace que la elección sea eficiente. Con pesos no negativos, ninguna ruta a través de un vértice más distante puede mejorar la distancia finalizada. Este ejemplo devuelve distancias, no rutas reconstruidas. {% include knowledge_citation.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_study_sequence.html %}",
+      "id": "block_6"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "trace"
+      },
+      "content": "Rastrear un ejemplo",
+      "id": "block_7"
+    },
+    {
+      "type": "figure",
+      "blocks": [
+        {
+          "type": "code",
+          "attributes": {
+            "tabindex": "0",
+            "aria-label": "Trazado trabajado para el algoritmo de Dijkstra"
+          },
+          "content": "edges: A-B 1, A-C 4, B-C 2, B-D 6, C-D 3 (directed)\nprocess     best distances after relaxation\nA (0)       A:0 B:1 C:4\nB (1)       A:0 B:1 C:3 D:7\nC (3)       A:0 B:1 C:3 D:6\nC (4)       stale entry: skip\nD (6)       shortest distance to D finalized\nD (7)       stale entry: skip",
+          "id": "block_8_1"
+        },
+        {
+          "type": "caption",
+          "content": "Las distancias mejoradas dejan las entradas viejas del montón detrás; el código las reconoce y las omite.",
+          "id": "block_8_2"
+        }
+      ],
+      "id": "block_8"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "code"
+      },
+      "content": "Implementarlo en Python",
+      "id": "block_9"
+    },
+    {
+      "type": "paragraph",
+      "content": "Lea el bucle junto con el trazo, luego ejecute este ejemplo con contenido propio con Python 3. Las aserciones muestran resultados esperados. Las entradas utilizan listas y diccionarios ordinarios de Python; las comparaciones y las operaciones numéricas se asumen que se comportan normalmente. {% include knowledge_citation.html %}",
+      "id": "block_10"
+    },
+    {
+      "type": "group",
+      "attributes": {
+        "class": "code-example",
+        "tabindex": "0",
+        "role": "region",
+        "aria-label": "Implementación en Python del algoritmo de Dijkstra"
+      },
+      "blocks": [
+        {
+          "type": "template",
+          "content": "{% highlight python %}\nfrom heapq import heappush, heappop\nfrom itertools import count\n\ndef dijkstra(graph, start):\n    if any(w < 0 for edges in graph.values() for _, w in edges):\n        raise ValueError('Dijkstra requires non-negative weights')\n    distance = {start: 0}\n    serial = count()\n    heap = [(0, next(serial), start)]\n    while heap:\n        cost, _, vertex = heappop(heap)\n        if cost != distance[vertex]:\n            continue\n        for neighbor, weight in graph.get(vertex, []):\n            candidate = cost + weight\n            if candidate < distance.get(neighbor, float('inf')):\n                distance[neighbor] = candidate\n                heappush(heap, (candidate, next(serial), neighbor))\n    return distance\n\ngraph = {'A': [('B', 1), ('C', 4)], 'B': [('C', 2), ('D', 6)],\n         'C': [('D', 3)], 'D': []}\nassert dijkstra(graph, 'A') == {'A': 0, 'B': 1, 'C': 3, 'D': 6}\nassert dijkstra({}, 'A') == {'A': 0}\n{% endhighlight %}",
+          "id": "block_11_1"
+        },
+        {
+          "type": "paragraph",
+          "attributes": {
+            "class": "code-reference"
+          },
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_11_2"
+        }
+      ],
+      "id": "block_11"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "analysis"
+      },
+      "content": "Analizar el costo",
+      "id": "block_12"
+    },
+    {
+      "type": "paragraph",
+      "content": "Esta implementación de montón perezoso puede almacenar entradas en cola de O(E). Incluyendo la validación de todos los bordes, el tiempo es O(V + E log(E + 1)) y el espacio adicional es O(V + E). En gráficos simples, esto es comúnmente escrito O(V + E) log V. Se omiten vértices inalcanzables. Asumimos pesos numéricos finitos y operaciones esperadas de diccionario en tiempo constante. {% include knowledge_citation.html %}",
+      "id": "block_13"
+    },
+    {
+      "type": "heading",
+      "content": "Un error para mirar",
+      "id": "block_14"
+    },
+    {
+      "type": "paragraph",
+      "content": "Los pesos negativos invalidan el argumento codicioso. El número de serie rompe los lazos de distancia igual sin comparar las etiquetas vértices. No marque los vértices terminados cuando los descubra por primera vez. {% include knowledge_citation.html %}",
+      "id": "block_15"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "practice"
+      },
+      "content": "Practicar y recordar",
+      "id": "block_16"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "¿Por qué la estimación de C cambia de 4 a 3 en el rastro?",
+              "id": "block_17_1_1"
+            },
+            {
+              "type": "paragraph",
+              "content": "Arréglalo antes de abrir la solución. {% include knowledge_citation.html %}",
+              "id": "block_17_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Mostrar el razonamiento",
+                  "id": "block_17_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Una primera ofrece la ruta directa a C con el costo 4.",
+                      "id": "block_17_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "B se procesa a distancia 1 y ofrece su borde a C con peso 2.",
+                      "id": "block_17_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "El candidato 1 + 2 = 3 mejora C antes de que C se finalice.",
+                      "id": "block_17_1_3_2_3"
+                    }
+                  ],
+                  "id": "block_17_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_17_1_3_3"
+                }
+              ],
+              "id": "block_17_1_3"
+            }
+          ],
+          "id": "block_17_1"
+        }
+      ],
+      "id": "block_17"
+    },
+    {
+      "type": "recall",
+      "blocks": [
+        {
+          "type": "recall_item",
+          "blocks": [
+            {
+              "type": "question",
+              "content": "¿Qué suposición de peso de ventaja hace seguro el paso codicioso de Dijkstra?",
+              "id": "block_18_1_1"
+            },
+            {
+              "type": "answer",
+              "content": "Todos los pesos de borde no son negativos. {% include knowledge_citation.html %}",
+              "id": "block_18_1_2"
+            }
+          ],
+          "id": "block_18_1"
+        }
+      ],
+      "id": "block_18"
+    },
+    {
+      "type": "paragraph",
+      "content": "Para comprobar su comprensión, reproduzca la implementación sin mirar, explique por qué su paso principal es seguro, y pruebe un caso de borde antes de pasar al siguiente algoritmo. {% include knowledge_citation.html %}",
+      "id": "block_19"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_20"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/\">MIT OpenCourseWare: Introducción a los algoritmos — notas de conferencia</a> — estudio más a fondo del algoritmo y análisis subyacente.",
+          "id": "block_21_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest y Clifford Stein,\n    <cite>Introducción a los algoritmos</cite> — argumentos de corrección y análisis de complejidad.",
+          "id": "block_21_2"
+        }
+      ],
+      "id": "block_21"
+    }
+  ],
+  "source_revision": "7301e75dddc5774791ef3d89ebccfe3ab95b9a275e1b8e83c726bfade2c5ce57",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

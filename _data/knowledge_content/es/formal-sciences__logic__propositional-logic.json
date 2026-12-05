@@ -1,0 +1,1328 @@
+{
+  "id": "formal-sciences__logic__propositional-logic",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "La lógica propositiva toma el juicio de validez —que hasta ahora descansaba sobre un oído entrenado— y lo hace mecánico. La única idea es que las declaraciones enteras pueden ser tratadas como letras no analizadas, verdaderas o falsas y nada más, y que las palabras que las unen (\"y\", \"o\", \"no\", \"si\") pueden ser dadas tablas exactas diciendo cómo la verdad de un compuesto depende de la verdad de sus partes. Una vez hecho esto, comprobar un argumento es un cálculo finito: escribir todas las formas en que las letras podrían ser verdaderas o falsas y mirar.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Proposiciones y conectivos",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una proposición es una afirmación que es verdadera o falsa; un conectivo construye una proposición compuesta a partir de las más simples, y la lógica proposicional estudia sólo los conectivos, ignorando todo lo que hay dentro de las letras.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué propiedad debe tener una sentencia que contar como una proposición?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un valor de la verdad — es verdadero o falso {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿\"Cierre la puerta!\" es una proposición?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — las órdenes no son ni verdaderas ni falsas {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una carta como <var>p</var> ¿Qué?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "toda una propuesta, estructura interna ignorada {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace un conectivo?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "construye una proposición compuesta de las más simples {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el valor de la verdad?",
+                      "id": "block_5_1_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "verdadero o falso — las únicas dos opciones aquí {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_5"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Negación, conjunción, disyunción",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Cada conectivo se define por una tabla de la verdad — una lista del valor de verdad del compuesto para cada valor de verdad de sus partes: ¬<var>p</var>\n      flips <var>p</var>, <var>p</var> &and; <var>q</var> (\"y\") necesita ambos verdad, <var>p</var> &or; <var>q</var> (\"o\") necesita al menos una verdad.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuándo es <var>p</var> &and; <var>q</var> ¿Verdad?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sólo cuando ambos son verdaderos {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuándo es <var>p</var> &or; <var>q</var> ¿falso?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sólo cuando ambos son falsos {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿El lógico es \"o\" exclusivo o inclusivo?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "inclusive — verdadero cuando ambos son verdaderos {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es?<var>p</var> ¿Equivalente a?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>p</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuántas filas tiene una tabla de la verdad para 3 letras?",
+                      "id": "block_5_2_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "8 {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuántas filas para <var>n</var> ¿Cartas?",
+                      "id": "block_5_2_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "2&#8319; {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_6"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "El condicional",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "<var>p</var> &rarr; <var>q</var> (\"if <var>p</var> entonces <var>q</var>\") se define como falso en exactamente un caso: <var>p</var> Cierto, <var>q</var>\n      falso — que lo hace verdad siempre que su antecedente <var>p</var>\n      es falso, una convención que se siente extraña pero se ve obligada por querer que el condicional signifique \"ningún contraejemplo\".\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "En qué caso <var>p</var> &rarr; <var>q</var> ¿falso?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>p</var> verdad y <var>q</var> falso {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el valor de la verdad de <var>p</var> &rarr; <var>q</var> cuando <var>p</var> ¿Es falso?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cierto, lo que sea <var>q</var> is {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "In <var>p</var> &rarr; <var>q</var>, ¿qué parte es el antecedente?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>p</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se traduce \"p sólamente si q\"?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>p</var> &rarr; <var>q</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se traduce \"p if q\"?",
+                      "id": "block_5_3_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>q</var> &rarr; <var>p</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace el bicondicional <var>p</var> &harr; <var>q</var> ¿Afirmar?",
+                      "id": "block_5_3_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "que <var>p</var> y <var>q</var> tienen el mismo valor de la verdad {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_6"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Tautología, contradicción, contingencia",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una tautología es verdadera en cada fila de su tabla de la verdad, una contradicción falsa en cada fila, y una contingencia verdadera en unos y falsa en otros — por lo que el estado lógico de una fórmula se lee escaneando una columna.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una tautología?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una fórmula verdadera en cada fila {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una contradicción?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una fórmula falsa en cada fila {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es <var>p</var> &or; &not;<var>p</var>?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una tautología {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es <var>p</var> &and; &not;<var>p</var>?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una contradicción {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la negación de una tautología?",
+                      "id": "block_5_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una contradicción {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Is <var>p</var> &rarr; <var>q</var> ¿Una tautología?",
+                      "id": "block_5_4_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "No — es contingente {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_6"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Equivalencia lógica",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Dos fórmulas son lógicamente equivalentes cuando sus tablas de la verdad coinciden fila por fila; las equivalencias del caballo de trabajo son las leyes de De Morgan, que empujan una negación a través de \"y\" y \"o\" intercambiándolas, y el contrapositivo, que invierte un condicional al negar ambas partes.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es ¬(<var>p</var> &and; <var>q</var>) equivalente a?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "&not;<var>p</var> &or; &not;<var>q</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es ¬(<var>p</var> &or; <var>q</var>) equivalente a?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "&not;<var>p</var> &and; &not;<var>q</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es el contrapositivo de <var>p</var> &rarr; <var>q</var>?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "&not;<var>q</var> &rarr; &not;<var>p</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Es un condicional equivalente a su contrario <var>q</var> &rarr; <var>p</var>?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es <var>p</var> &rarr; <var>q</var> ¿reescrito sin la flecha?",
+                      "id": "block_5_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "&not;<var>p</var> &or; <var>q</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se verifica una equivalencia mecánicamente?",
+                      "id": "block_5_5_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "comparar las dos columnas de la tabla de la verdad fila por fila {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_6"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Validez por tabla de la verdad",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una forma de argumento es válida exactamente cuando ninguna fila de la tabla de la verdad hace verdadera cada premisa y la conclusión falsa — por lo que la prueba de validez es una búsqueda finita de una fila de contraejemplo.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué muestra una fila de contraejemplo?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "todas las premisas verdaderas, conclusión falsa — tan inválida {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué significa si no existe una fila de contraejemplo?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el formulario de argumento es válido {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Siempre es posible verificar la validez en la lógica proposicional?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sí — finitamente muchas filas para comprobar {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la manera más rápida de buscar un contraejemplo?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "asumir conclusiones falsas, premisas verdaderas, y perseguir valores forzados {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué prueba válidamente un argumento con premisas contradictorias?",
+                      "id": "block_5_6_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "nada — ninguna fila hace sus premisas todo verdadero {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_5"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Los formularios básicos válidos",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un puñado de pequeñas formas válidas hacen la mayoría del trabajo deductivo: modus ponens (de <var>p</var> &rarr; <var>q</var> y <var>p</var>, inferir <var>q</var>), modus tollens (desde <var>p</var> &rarr; <var>q</var> y ¬<var>q</var>, inferir ¬<var>p</var>), el silogismo hipotético (condiciones de encadenamiento), y el silogismo disyuntivo (eliminar un disjunto).\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué deduce el modus pons de <var>p</var> &rarr; <var>q</var> y <var>p</var>?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>q</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué deduce el modus tollens de <var>p</var> &rarr; <var>q</var> y ¬<var>q</var>?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "&not;<var>p</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué deduce el silogismo hipotético de <var>p</var> &rarr; <var>q</var> y <var>q</var> &rarr; <var>r</var>?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>p</var> &rarr; <var>r</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué deduce el silogismo disyuntivo de <var>p</var> &or; <var>q</var> y ¬<var>p</var>?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>q</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué forma inválida imita el modus ponens?",
+                      "id": "block_5_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Afirmando lo consiguiente: inferir <var>p</var> desde <var>q</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué forma inválida imita el modus tollens?",
+                      "id": "block_5_7_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "negándose el antecedente: inferir ¬<var>q</var> de ¬<var>p</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_6"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Exhaustividad expresa",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Cada tabla de la verdad posible — cualquier función de los valores de la verdad a un valor de la verdad — se puede escribir usando sólo ¬, ­, y â € ¬, por lo que esos tres suficientes y por qué los circuitos digitales se pueden construir a partir de un pequeño kit de puertas.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué tres conectivos bastan para expresar alguna tabla de la verdad?",
+                      "id": "block_5_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "&not;, &and;, &or; {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se construye una fórmula para una tabla de la verdad dada?",
+                      "id": "block_5_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una cláusula por fila verdadera, unidas por la cláusula {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Puede expresarlo todo una sola conexión?",
+                      "id": "block_5_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Sí — La NAND por sí sola lo hace (al igual que NOR) {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el beneficio del diseño de circuitos de expresividad completa?",
+                      "id": "block_5_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cualquier función lógica de un tipo de puerta {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_4"
+                }
+              ],
+              "id": "block_5_8_3"
+            }
+          ],
+          "id": "block_5_8"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problemas que lo prueban",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Construir la tabla de la verdad para (<var>p</var> &rarr; <var>q</var>) &and; (<var>q</var> &rarr; <var>p</var>) e identificar lo que expresa.",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Taladros: construcción de mesa y reconocimiento de la bicondicional.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Filas (p, q): TT, TF, FT, FF",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>p</var> &rarr; <var>q</var> por fila: T, F, T, T.",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>q</var> &rarr; <var>p</var> por fila: T, T, F, T.",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Conjunción por fila: T, F, F, T.",
+                      "id": "block_7_1_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Verdad exactamente cuando <var>p</var> y <var>q</var> partido — el cuadro de <var>p</var> &harr; <var>q</var>.",
+                      "id": "block_7_1_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Verificar la ley de De Morgan ¬(<var>p</var> &or; <var>q</var>) &equiv; &not;<var>p</var> &and; &not;<var>q</var> por la mesa de la verdad.",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: equivalencia como acuerdo fila a fila.",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "<var>p</var> &or; <var>q</var> Por fila (TT, TF, FT, FF): T, T, T, F.",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Negarlo: F, F, F, T.",
+                      "id": "block_7_2_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "&not;<var>p</var> por fila: F, F, T, T; ¬<var>q</var>: F, T, F, T.",
+                      "id": "block_7_2_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Su conjunción: F, F, F, T.",
+                      "id": "block_7_2_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Las dos columnas finales coinciden en cada fila, por lo que las fórmulas son equivalentes.",
+                      "id": "block_7_2_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_2_3_3"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Ensayo de validez: locales <var>p</var> &rarr; <var>q</var> y\n      <var>q</var>; conclusión <var>p</var>.",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "drills",
+              "content": "Taladros: caza contraejemplo; afirmación de la consecuente expuesta por una fila.",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Busca una fila con ambas premisas verdadero y conclusión falso.",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Conclusión falso medio <var>p</var> = F.",
+                      "id": "block_7_3_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Con <var>p</var> = F, la premisa <var>p</var> &rarr; <var>q</var> es automáticamente cierto.",
+                      "id": "block_7_3_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Conjunto <var>q</var> = T para hacer la segunda premisa verdadera.",
+                      "id": "block_7_3_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Fila <var>p</var> = F, <var>q</var> = T es un contraejemplo: la forma es inválida, afirmando lo consiguiente.",
+                      "id": "block_7_3_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_3_3_3"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Traducir y evaluar: \"Si la copia de seguridad se ejecuta, el registro existe. Si el registro existe, el tablero es verde. El tablero no es verde. Así que la copia de seguridad no se ejecuta.\"",
+              "id": "block_7_4_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: traducción, luego encadenamiento hipotético silogismo con modus tollens.",
+              "id": "block_7_4_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_4_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Vamos. <var>b</var> = ejecución de respaldo, <var>l</var> = existe un registro, <var>g</var> = panel verde.",
+                      "id": "block_7_4_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Locales: <var>b</var> &rarr; <var>l</var>, <var>l</var> &rarr; <var>g</var>, &not;<var>g</var>Conclusión: ¬<var>b</var>.",
+                      "id": "block_7_4_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Silogismo hipotético en los dos primeros: <var>b</var> &rarr; <var>g</var>.",
+                      "id": "block_7_4_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Modus tollens with ¬<var>g</var>: &not;<var>b</var>.",
+                      "id": "block_7_4_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La solidez es una pregunta separada sobre las tres premisas.",
+                      "id": "block_7_4_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_4_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_4_3_3"
+                }
+              ],
+              "id": "block_7_4_3"
+            }
+          ],
+          "id": "block_7_4"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Construir una fórmula en <var>p</var>, <var>q</var> cuya tabla de la verdad es: verdadero sólo en las filas TF y FT (exclusivo o).",
+              "id": "block_7_5_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: el método de las hileras verdaderas detrás de la expresividad.",
+              "id": "block_7_5_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_5_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Fila 1: <var>p</var> = T, <var>q</var> = F — cláusula <var>p</var> &and; &not;<var>q</var>.",
+                      "id": "block_7_5_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Fila verdadera 2: <var>p</var> = F, <var>q</var> = T — cláusula ¬<var>p</var> &and; <var>q</var>.",
+                      "id": "block_7_5_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Únase a las cláusulas con: (<var>p</var> &and; &not;<var>q</var>) &or; (&not;<var>p</var> &and; <var>q</var>).",
+                      "id": "block_7_5_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Compruebe las cuatro filas: true exactamente en TF y FT. ✓",
+                      "id": "block_7_5_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La misma receta funciona para cualquier mesa, que prueba ¬, ­, · expresivamente completa.",
+                      "id": "block_7_5_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_5_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_5_3_3"
+                }
+              ],
+              "id": "block_7_5_3"
+            }
+          ],
+          "id": "block_7_5"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Demostrar que el local <var>p</var> &or; <var>q</var>, &not;<var>p</var>, y\n      <var>q</var> &rarr; <var>r</var> rendimiento válido <var>r</var>.",
+              "id": "block_7_6_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: encadenar el silogismo disyuntivo en el modus ponens.",
+              "id": "block_7_6_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_6_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Desde <var>p</var> &or; <var>q</var> y ¬<var>p</var>, el silogismo disyuntivo da <var>q</var>.",
+                      "id": "block_7_6_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Desde <var>q</var> &rarr; <var>r</var> y <var>q</var>, modus ponens da <var>r</var>.",
+                      "id": "block_7_6_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Comprobación de la tabla de la verdad: conclusiones falsas necesidades <var>r</var> = F; entonces premisa 3 fuerzas <var>q</var> = F; entonces premisa 1 fuerzas <var>p</var> = T, contradiciendo ¬<var>p</var>.",
+                      "id": "block_7_6_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "No existe ninguna fila de contraejemplo, confirmando la validez.",
+                      "id": "block_7_6_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_6_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_6_3_3"
+                }
+              ],
+              "id": "block_7_6_3"
+            }
+          ],
+          "id": "block_7_6"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Patrick Suppes, <cite>Introducción a la lógica</cite> — tratamiento cuidadoso y clásico de los conectivos, traducción y formas válidas.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Dirk van Dalen, <cite>Lógica y estructura</cite> — el camino conciso estándar desde las tablas de la verdad hasta el rigor formal.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Wilfrid Hodges, <cite>Lógica</cite> — un puente legible desde el lenguaje ordinario hasta la maquinaria formal.",
+          "id": "block_9_3"
+        }
+      ],
+      "id": "block_9"
+    }
+  ],
+  "source_revision": "cd031099f9a74ea4af1ab322c62120a7549717f286b844df37fea19d8ad0ba89",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

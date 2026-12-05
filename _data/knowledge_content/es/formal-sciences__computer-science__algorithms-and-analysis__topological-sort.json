@@ -1,0 +1,251 @@
+{
+  "id": "formal-sciences__computer-science__algorithms-and-analysis__topological-sort",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "idea"
+      },
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "La clasificación topológica organiza las tareas para que cada requisito previo se presente antes de la tarea que la necesita. Un plan de curso o proceso de construcción es un ejemplo útil de todo el problema. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "La condición organizadora es que la red de dependencias no contenga ciclos dirigidos. Una tarea queda disponible cuando ya no tiene requisitos pendientes. Registrar esos requisitos produce un orden y revela cuándo no puede completarse. Distintos órdenes válidos pueden satisfacer las mismas dependencias. {% include knowledge_citation.html %}",
+      "id": "orientation_connections"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "paragraph",
+      "content": "Un orden topológico pone cada prerrequisito antes que su dependiente en un gráfico acíclico dirigido (DAG), un gráfico dirigido sin ciclos dirigidos. El algoritmo de Kahn cuenta los bordes entrantes de cada vértice, llamados sus grados. Un vértice de cero-ingrado no tiene prerrequisitos inacabados, por lo que es seguro para emitir. La eliminación de sus bordes salientes puede liberar más vértices. Si los vértices permanecen pero ninguno está listo, el gráfico restante contiene un ciclo. {% include knowledge_citation.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_study_sequence.html %}",
+      "id": "block_6"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "trace"
+      },
+      "content": "Rastrear un ejemplo",
+      "id": "block_7"
+    },
+    {
+      "type": "figure",
+      "blocks": [
+        {
+          "type": "code",
+          "attributes": {
+            "tabindex": "0",
+            "aria-label": "Rastro trabajado para clasificación topológica"
+          },
+          "content": "dependencies: read -&gt; parse -&gt; compile\n              fetch ---------&gt; compile\ninitial indegrees: read 0, fetch 0, parse 1, compile 2\nemit read       parse becomes 0\nemit fetch      compile becomes 1\nemit parse      compile becomes 0\nemit compile    all four emitted",
+          "id": "block_8_1"
+        },
+        {
+          "type": "caption",
+          "content": "Tanto la lectura como la búsqueda están disponibles inicialmente; los pedidos válidos no tienen que ser únicos.",
+          "id": "block_8_2"
+        }
+      ],
+      "id": "block_8"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "code"
+      },
+      "content": "Implementarlo en Python",
+      "id": "block_9"
+    },
+    {
+      "type": "paragraph",
+      "content": "Lea el bucle junto con el trazo, luego ejecute este ejemplo con contenido propio con Python 3. Las aserciones muestran resultados esperados. Las entradas utilizan listas y diccionarios ordinarios de Python; las comparaciones y las operaciones numéricas se asumen que se comportan normalmente. {% include knowledge_citation.html %}",
+      "id": "block_10"
+    },
+    {
+      "type": "group",
+      "attributes": {
+        "class": "code-example",
+        "tabindex": "0",
+        "role": "region",
+        "aria-label": "Implementación en Python del Sort Topológico"
+      },
+      "blocks": [
+        {
+          "type": "template",
+          "content": "{% highlight python %}\nfrom collections import deque\n\ndef topological_sort(graph):\n    indegree = {v: 0 for v in graph}\n    for neighbors in graph.values():\n        for v in neighbors:\n            indegree[v] = indegree.get(v, 0) + 1\n    ready = deque(v for v in indegree if indegree[v] == 0)\n    order = []\n    while ready:\n        vertex = ready.popleft()\n        order.append(vertex)\n        for neighbor in graph.get(vertex, []):\n            indegree[neighbor] -= 1\n            if indegree[neighbor] == 0:\n                ready.append(neighbor)\n    if len(order) != len(indegree):\n        raise ValueError('Directed cycle: no topological order')\n    return order\n\ngraph = {'read': ['parse'], 'fetch': ['compile'], 'parse': ['compile']}\nassert topological_sort(graph) == ['read', 'fetch', 'parse', 'compile']\nassert topological_sort({}) == []\n{% endhighlight %}",
+          "id": "block_11_1"
+        },
+        {
+          "type": "paragraph",
+          "attributes": {
+            "class": "code-reference"
+          },
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_11_2"
+        }
+      ],
+      "id": "block_11"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "analysis"
+      },
+      "content": "Analizar el costo",
+      "id": "block_12"
+    },
+    {
+      "type": "paragraph",
+      "content": "Contar bordes y luego eliminar cada uno una vez cuesta O(V + E). La tabla de grados, cola y salida ocupan espacio adicional O(V). Los componentes desconectados se incluyen cuando sus vértices aparecen como teclas o vecinos. {% include knowledge_citation.html %}",
+      "id": "block_13"
+    },
+    {
+      "type": "heading",
+      "content": "Un error para mirar",
+      "id": "block_14"
+    },
+    {
+      "type": "paragraph",
+      "content": "Un borde debe apuntar desde el prerrequisito a dependiente para que la salida tenga este significado. Si existe un ciclo, una salida parcial no es un orden válido completo. {% include knowledge_citation.html %}",
+      "id": "block_15"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "practice"
+      },
+      "content": "Practicar y recordar",
+      "id": "block_16"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "¿Qué pasa con los bordes A a B y B a A?",
+              "id": "block_17_1_1"
+            },
+            {
+              "type": "paragraph",
+              "content": "Arréglalo antes de abrir la solución. {% include knowledge_citation.html %}",
+              "id": "block_17_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Mostrar el razonamiento",
+                  "id": "block_17_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Ambos vértices tienen grado 1.",
+                      "id": "block_17_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La cola lista está vacía al principio.",
+                      "id": "block_17_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Cero de dos vértices se emiten, por lo que el algoritmo plantea un error de ciclo.",
+                      "id": "block_17_1_3_2_3"
+                    }
+                  ],
+                  "id": "block_17_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_17_1_3_3"
+                }
+              ],
+              "id": "block_17_1_3"
+            }
+          ],
+          "id": "block_17_1"
+        }
+      ],
+      "id": "block_17"
+    },
+    {
+      "type": "recall",
+      "blocks": [
+        {
+          "type": "recall_item",
+          "blocks": [
+            {
+              "type": "question",
+              "content": "¿Qué hace que un vértice esté listo en el algoritmo de Kahn?",
+              "id": "block_18_1_1"
+            },
+            {
+              "type": "answer",
+              "content": "Su grado restante es cero. {% include knowledge_citation.html %}",
+              "id": "block_18_1_2"
+            }
+          ],
+          "id": "block_18_1"
+        }
+      ],
+      "id": "block_18"
+    },
+    {
+      "type": "paragraph",
+      "content": "Para comprobar su comprensión, reproduzca la implementación sin mirar, explique por qué su paso principal es seguro, y pruebe un caso de borde antes de pasar al siguiente algoritmo. {% include knowledge_citation.html %}",
+      "id": "block_19"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_20"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/\">MIT OpenCourseWare: Introducción a los algoritmos — notas de conferencia</a> — estudio más a fondo del algoritmo y análisis subyacente.",
+          "id": "block_21_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest y Clifford Stein,\n    <cite>Introducción a los algoritmos</cite> — argumentos de corrección y análisis de complejidad.",
+          "id": "block_21_2"
+        }
+      ],
+      "id": "block_21"
+    }
+  ],
+  "source_revision": "b1a8dd41caf13e4d5a218ca118fb9c3846ad5fdccd3525da9758ec4a83227c7f",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

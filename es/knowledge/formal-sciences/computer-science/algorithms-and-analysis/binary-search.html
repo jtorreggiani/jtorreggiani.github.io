@@ -1,0 +1,75 @@
+---
+layout: learning_path
+learning_path: binary-search
+topic: algorithms-and-analysis
+subdiscipline: computer-science
+discipline: formal-sciences
+lang: es
+knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/binary-search
+title: Búsqueda binaria
+description: Reducir a la mitad un intervalo de búsqueda ordenado y razonar sobre
+  sus límites.
+---
+{% include knowledge_locale.html %}
+<h2 id="idea">El todo, antes de las partes</h2>
+<p>La búsqueda binaria encuentra un valor en una colección ordenada al descartar repetidamente la mitad de las posibilidades restantes. Piense en encontrar un nombre en un directorio alfabético: el pedido le indica qué lado guardar. {% include knowledge_citation.html %}</p>
+<p>La clave es mantener una afirmación clara sobre dónde puede estar todavía la respuesta. Cada comparación debe reducir esa región sin descartar una coincidencia posible. El seguimiento, la implementación y el análisis del coste se derivan de esa regla, incluido el caso en que el valor no aparece. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<p>La búsqueda binaria localiza un objetivo en una matriz ordenada comparándolo con el elemento medio. Si el medio es demasiado pequeño, cada elemento antes de que sea demasiado pequeño también. El invariante (un hecho preservado después de cada paso) es que cualquier ocurrencia aún posible se encuentra entre bajo y alto, inclusive. Cada comparación sin éxito elimina el medio así como un lado. Un intervalo vacío significa que el objetivo está ausente. Esta versión devuelve cualquier índice que coincida, no necesariamente el primer duplicado. {% include knowledge_citation.html %}</p>
+{% include knowledge_study_sequence.html %}
+<h2 id="trace">Rastrear un ejemplo</h2>
+<figure><pre tabindex="0" aria-label="Rastreo trabajado para búsqueda binaria">Find 31 in [4, 9, 15, 23, 31, 42, 58]
+indices       low   mid   high   comparison
+0..6           0     3     6     23 &lt; 31: keep 4..6
+4..6           4     5     6     42 &gt; 31: keep 4..4
+4..4           4     4     4     31 = 31: return 4</pre>
+<figcaption>Tres sondas reducen siete candidatos a un partido; los índices comienzan en cero.</figcaption>
+</figure>
+<h2 id="code">Implementarlo en Python</h2>
+<p>Lea el bucle junto con el trazo, luego ejecute este ejemplo con contenido propio con Python 3. Las aserciones muestran resultados esperados. Las entradas utilizan listas y diccionarios ordinarios de Python; las comparaciones y las operaciones numéricas se asumen que se comportan normalmente. {% include knowledge_citation.html %}</p>
+<div class="code-example" tabindex="0" role="region" aria-label="Python implementación de la búsqueda binaria">{% highlight python %}
+def binary_search(values, target):
+    low, high = 0, len(values) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if values[mid] == target:
+            return mid
+        if values[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+assert binary_search([4, 9, 15, 23, 31, 42, 58], 31) == 4
+assert binary_search([], 31) == -1
+assert binary_search([1, 3], 2) == -1
+{% endhighlight %}
+<p class="code-reference">{% include knowledge_citation.html %}</p>
+</div>
+<h2 id="analysis">Analizar el costo</h2>
+<p>Cada iteración al menos reduce a la mitad a los candidatos: O(log n) el peor de los casos y O(1) el espacio adicional para los arrays de acceso aleatorio. El mejor caso es O(1). {% include knowledge_citation.html %}</p>
+<h3>Un error para mirar</h3>
+<p>Usar bajo = medio en lugar de medio + 1 puede dejar el intervalo sin cambios. La búsqueda binaria no es válida en datos no clasificados. {% include knowledge_citation.html %}</p>
+<h2 id="practice">Practicar y recordar</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Rastrear una búsqueda de 10 en [2, 4, 6, 8]. ¿Qué es lo que devuelve?</p>
+<p>Arréglalo antes de abrir la solución. {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Mostrar el razonamiento</summary>
+<ol><li>Índice de sonda 1: 4 es demasiado pequeño, por lo que baja se convierte en 2.</li>
+<li>Índice de sonda 2: 6 es demasiado pequeño, por lo que lo bajo se convierte en 3.</li>
+<li>Índice de sonda 3: 8 es demasiado pequeño, por lo que baja se convierte en 4. El intervalo está vacío; retorno -1.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+<dl class="item-list"><div class="item"><dt>¿Por qué es seguro descartar la mitad izquierda cuando el medio es demasiado pequeño?</dt>
+<dd>El orden clasificado hace cada elemento en esa mitad demasiado pequeño. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+<p>Para comprobar su comprensión, reproduzca la implementación sin mirar, explique por qué su paso principal es seguro, y pruebe un caso de borde antes de pasar al siguiente algoritmo. {% include knowledge_citation.html %}</p>
+<h2>Fuentes</h2>
+<ul class="source-list"><li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/">MIT OpenCourseWare: Introducción a los algoritmos — notas de conferencia</a> — estudio más a fondo del algoritmo y análisis subyacente.</li>
+<li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest y Clifford Stein,
+    <cite>Introducción a los algoritmos</cite> — argumentos de corrección y análisis de complejidad.</li>
+</ul>

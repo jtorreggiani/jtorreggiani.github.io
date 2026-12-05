@@ -1,0 +1,1416 @@
+{
+  "id": "formal-sciences__mathematics__geometry-and-trigonometry",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "La geometría es donde las matemáticas se vuelven primero deductivas: un puñado de definiciones y postulados, y todo lo demás ganado por la prueba. La trigonometría es la mitad de la medida del mismo sujeto — convierte la geometría del triángulo derecho y el círculo en números que se pueden calcular con. El puente entre las dos mitades es el círculo unitario, que es por lo que las relaciones definidas en un triángulo siguen trabajando para ángulos que un triángulo no puede contener.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Definición, postulado, teorema",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una afirmación geométrica vale exactamente tanto como su prueba; el punto de la geometría escolar es este hábito, no los hechos sobre triángulos.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es un postulado?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una declaración supuesta sin pruebas {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es un teorema?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una declaración derivada de postulados y teoremas anteriores {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué afirma el postulado paralelo de Euclides?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "exactamente un paralelo a través de un punto no en una línea {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué sucede con la geometría si el postulado paralelo se cae?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Aparecen geometrías no euclidianas coherentes {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Ángulos y líneas paralelas",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un transversal a través de dos paralelos fija cada ángulo en la figura, que es el motor detrás de las pruebas más elementales.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿A qué se suman los ángulos en línea recta?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "180&deg; {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es cierto de los ángulos interiores alternativos a través de paralelos?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "son iguales {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿A qué se suman los ángulos interiores de un triángulo en el plano?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "180&deg; {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hacen los ángulos interiores de un <var>n</var>- ¿A qué se dedica?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "(<var>n</var> - 2) &times; 180&deg; {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Congruencia y similitud",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Congruente es la misma forma y tamaño; similar es la misma forma, y la similitud es la más útil de las dos porque licencia escalar.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué requiere la congruencia SAS?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "dos lados y el ángulo entre ellos igual {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué el SSA no es un criterio de congruencia?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "dos triángulos diferentes pueden satisfacerlo {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué sigue de dos triángulos siendo similares?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "los lados correspondientes están en una relación constante {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el mínimo necesario para establecer la similitud?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "dos ángulos iguales {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "El teorema pitagórico",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "El único teorema más reutilizado en matemáticas; la fórmula de distancia, la ecuación del círculo, y <var>sin&sup2; + cos&sup2; = 1</var> Todo está disfrazado.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dice el teorema de Pitágoras?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "en un triángulo recto, <var>a&sup2; + b&sup2; = c&sup2;</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿De qué lado está? <var>c</var>?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la hipotenusa, frente al ángulo recto {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es lo contrario, y es cierto?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "if <var>a&sup2; + b&sup2; = c&sup2;</var> el triángulo es correcto — y sí {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es un triple pitagórico que 3-4-5?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "5-12-13 {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Círculos",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Cada hecho de círculo se deriva de una definición: el conjunto de puntos a una distancia fija de un centro.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la definición de un círculo?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "todos los puntos a una distancia fija del centro {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dice el teorema de ángulo inscrito?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un ángulo inscrito es la mitad del ángulo central en el mismo arco {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el ángulo en un semicírculo?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "90&deg; {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la ecuación de un círculo de radio <var>r</var> centrado en (<var>h</var>, <var>k</var>)?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>(x-h)&sup2; + (y-k)&sup2; = r&sup2;</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué ángulo hace una tangente con el radio en el punto de contacto?",
+                      "id": "block_5_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "90&deg; {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_5"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Cómo medir las escalas",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Escalar una cifra por <var>k</var> y longitudes van como <var>k</var>, áreas como\n      <var>k&sup2;</var>, volúmenes como <var>k&sup3;</var> — el hecho de que los animales grandes no tengan la forma de animales pequeños.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Doble cada longitud de un sólido. ¿Qué pasa con su volumen?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "se multiplica por 8 {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Doble cada longitud. ¿Qué le pasa a la superficie?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "se multiplica por 4 {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué sucede con la relación superficie-área-volumen a medida que crece una forma?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cae, como 1/<var>k</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el volumen de una esfera de radio <var>r</var>?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>(4/3)&pi;r&sup3;</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Geometría de coordenadas",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Poner coordenadas en el plano convierte las cuestiones geométricas en algebraicas, que es la contribución de Descartes y la razón por la que las dos asignaturas se enseñan juntas.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la distancia entre (<var>x&#8321;</var>,<var>y&#8321;</var>) y (<var>x&#8322;</var>,<var>y&#8322;</var>)?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>&radic;((&Delta;x)&sup2; + (&Delta;y)&sup2;)</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿De dónde viene la fórmula de la distancia?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Pitágoras en el triángulo derecho de las dos diferencias {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el punto medio de un segmento?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la media de las coordenadas de los puntos finales {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué describe una ecuación lineal en el plano?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una línea recta {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "El círculo unitario y los radianes",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La medida radiana define el ángulo como el arco que corta en el círculo unitario, que es lo que hace que el cálculo de las funciones trigonométricas salgan limpios.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es un radián?",
+                      "id": "block_5_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el ángulo que substituye un arco igual al radio {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuántos radianes hay en 180°?",
+                      "id": "block_5_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>&pi;</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la longitud del arco para el ángulo <var>&theta;</var> en radianes en radio <var>r</var>?",
+                      "id": "block_5_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>r&theta;</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el área de un sector de ángulo <var>&theta;</var> ¿En radianes?",
+                      "id": "block_5_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>&frac12;r&sup2;&theta;</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuáles son las coordenadas del punto en ángulo <var>&theta;</var> ¿En el círculo de la unidad?",
+                      "id": "block_5_8_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "(<var>cos &theta;</var>, <var>sin &theta;</var>) {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_5"
+                }
+              ],
+              "id": "block_5_8_3"
+            }
+          ],
+          "id": "block_5_8"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Las relaciones trigonométricas y las identidades",
+              "id": "block_5_9_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Tres relaciones y sus recíprocas, más una identidad de Pitágoras, generan todo lo demás; aprender las derivaciones, no la tabla.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_9_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es <var>tan &theta;</var> en términos de seno y coseno?",
+                      "id": "block_5_9_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>sin &theta; / cos &theta;</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es <var>sin 30&deg;</var>?",
+                      "id": "block_5_9_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "1/2 {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es <var>cos 60&deg;</var>?",
+                      "id": "block_5_9_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "1/2 {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es <var>sin&sup2;&theta; + cos&sup2;&theta;</var>?",
+                      "id": "block_5_9_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "1 {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿De dónde viene esa identidad?",
+                      "id": "block_5_9_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Pitágoras aplicadas al círculo unitario {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el período de <var>sin</var>?",
+                      "id": "block_5_9_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>2&pi;</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_6"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el período de <var>tan</var>?",
+                      "id": "block_5_9_3_7_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>&pi;</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_7_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_7"
+                }
+              ],
+              "id": "block_5_9_3"
+            }
+          ],
+          "id": "block_5_9"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Resolver triángulos generales",
+              "id": "block_5_10_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Las reglas seno y coseno extienden la trigonometría más allá del triángulo derecho; la regla coseno es Pitágoras con un término de corrección para el ángulo.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_10_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dice la ley de los senos?",
+                      "id": "block_5_10_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>a/sin A = b/sin B = c/sin C</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_10_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_10_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dice la ley de los cosinos?",
+                      "id": "block_5_10_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>c&sup2; = a&sup2; + b&sup2; - 2ab cos C</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_10_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_10_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué reduce la regla del coseno a cuándo <var>C</var> = 90&deg;?",
+                      "id": "block_5_10_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el teorema de Pitágoras {% include knowledge_citation.html %}",
+                      "id": "block_5_10_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_10_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué caso de la regla seno es ambiguo?",
+                      "id": "block_5_10_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "dos lados y un ángulo no incluido (SSA) {% include knowledge_citation.html %}",
+                      "id": "block_5_10_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_10_3_4"
+                }
+              ],
+              "id": "block_5_10_3"
+            }
+          ],
+          "id": "block_5_10"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problemas que lo prueban",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Demostrar que los ángulos de base de un triángulo isósceles son iguales.",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Taladros: escribir una prueba en absoluto — la habilidad real en este tema.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Dejar triángulo <var>ABC</var> tener <var>AB = AC</var>; soltar el bisectriz del ángulo <var>A</var> a reunirse <var>BC</var> at <var>D</var>.",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>AB = AC</var> (dado), ángulo <var>BAD</var> = ángulo <var>CAD</var> (construcción), <var>AD = AD</var> (compartido).",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Así que triángulos <var>ABD</var> y <var>ACD</var> son congruentes por SAS.",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Los ángulos correspondientes de triángulos congruentes son iguales, así que ángulo <var>B</var> = ángulo <var>C</var>.",
+                      "id": "block_7_1_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Derive la fórmula de distancia del teorema pitagórico.",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: ver la geometría de coordenadas como geometría, no un conjunto separado de fórmulas.",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Dados dos puntos, dibuje los segmentos horizontales y verticales que los unen.",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Sus longitudes son <var>|x&#8322; - x&#8321;|</var> y <var>|y&#8322; - y&#8321;|</var>, y se encuentran en un ángulo recto.",
+                      "id": "block_7_2_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "El segmento entre los puntos es la hipotenusa.",
+                      "id": "block_7_2_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Por Pitágoras, <var>d&sup2; = (x&#8322; - x&#8321;)&sup2; + (y&#8322; - y&#8321;)&sup2;</var>.",
+                      "id": "block_7_2_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_2_3_3"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Una persona de 2 m proyecta una sombra de 1.5 m, mientras que una torre proyecta una sombra de 24 m. ¿Qué altura tiene la torre?",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: similitud como herramienta para medir lo inalcanzable.",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "El ángulo del Sol es el mismo para ambos, por lo que los dos triángulos son similares (AA).",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Los lados correspondientes están en una proporción fija: <var>h/24 = 2/1.5</var>.",
+                      "id": "block_7_3_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>h = 24 &times; 4/3 = 32</var> m.",
+                      "id": "block_7_3_3_2_3"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_3_3_3"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Probar <var>sin&sup2;&theta; + cos&sup2;&theta; = 1</var> del círculo de la unidad.",
+              "id": "block_7_4_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: la identidad como consecuencia, no un hecho para memorizar.",
+              "id": "block_7_4_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_4_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "El punto en ángulo <var>&theta;</var> en el círculo de la unidad es (<var>cos &theta;</var>, <var>sin &theta;</var>).",
+                      "id": "block_7_4_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Cada punto del círculo de unidad satisface <var>x&sup2; + y&sup2; = 1</var>.",
+                      "id": "block_7_4_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Sustitución de da <var>cos&sup2;&theta; + sin&sup2;&theta; = 1</var>.",
+                      "id": "block_7_4_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Note lo que es esto: la ecuación del círculo, que es en sí mismo Pitágoras.",
+                      "id": "block_7_4_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_4_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_4_3_3"
+                }
+              ],
+              "id": "block_7_4_3"
+            }
+          ],
+          "id": "block_7_4"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Encuentra la longitud del arco y el área del sector cortada por un ángulo de 40° en un círculo de radio de 9 cm.",
+              "id": "block_7_5_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: convertir a radianes antes de usar fórmulas de arco.",
+              "id": "block_7_5_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_5_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Convertir: <var>40&deg; = 40&pi;/180 = 2&pi;/9</var> Los radianes.",
+                      "id": "block_7_5_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Longitud del arco <var>= r&theta; = 9 &times; 2&pi;/9 = 2&pi; &asymp; 6.28</var> cm.",
+                      "id": "block_7_5_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Sector <var>= &frac12;r&sup2;&theta; = &frac12; &times; 81 &times; 2&pi;/9 = 9&pi; &asymp; 28.3</var> cm&sup2;.",
+                      "id": "block_7_5_3_2_3"
+                    }
+                  ],
+                  "id": "block_7_5_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_5_3_3"
+                }
+              ],
+              "id": "block_7_5_3"
+            }
+          ],
+          "id": "block_7_5"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "En un triángulo, <var>a</var> = 7, <var>b</var> = 9, y el ángulo entre ellos es de 62°. <var>c</var>.",
+              "id": "block_7_6_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: elegir la regla del coseno porque se incluye el ángulo conocido.",
+              "id": "block_7_6_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_6_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "El ángulo conocido se encuentra entre los lados conocidos, así que use la ley de los cosinos.",
+                      "id": "block_7_6_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>c&sup2; = 49 + 81 - 2(7)(9)cos 62&deg;</var>.",
+                      "id": "block_7_6_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>cos 62&deg; &asymp; 0.4695</var>, so <var>c&sup2; &asymp; 130 - 126(0.4695) &asymp; 130 - 59.2 = 70.8</var>.",
+                      "id": "block_7_6_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>c &asymp; 8.4</var>. Comprobación de la sanidad: debe estar entre 9-7 = 2 y 16. ✓",
+                      "id": "block_7_6_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_6_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_6_3_3"
+                }
+              ],
+              "id": "block_7_6_3"
+            }
+          ],
+          "id": "block_7_6"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Identificar el centro y el radio de <var>x&sup2; + y&sup2; - 6x + 4y - 12 = 0</var>.",
+              "id": "block_7_7_1"
+            },
+            {
+              "type": "drills",
+              "content": "Taladros: completar el cuadrado en dos variables a la vez.",
+              "id": "block_7_7_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_7_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Grupo: <var>(x&sup2; - 6x) + (y&sup2; + 4y) = 12</var>.",
+                      "id": "block_7_7_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Completar ambos cuadrados: añadir 9 y 4 a cada lado.",
+                      "id": "block_7_7_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>(x - 3)&sup2; + (y + 2)&sup2; = 25</var>.",
+                      "id": "block_7_7_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Centro (3,-2), radio 5.",
+                      "id": "block_7_7_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_7_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_7_3_3"
+                }
+              ],
+              "id": "block_7_7_3"
+            }
+          ],
+          "id": "block_7_7"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Euclides, <cite>Elementos</cite>, los libros I y III — todavía la demostración más clara de lo que es una prueba para.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Serge Lang y Gene Murrow, <cite>Geometría</cite> — un tratamiento moderno que mantenga la deducción.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Eli Maor, <cite>Delicias trigonométricas</cite> — por qué el círculo unitario unifica las proporciones.",
+          "id": "block_9_3"
+        },
+        {
+          "type": "list_item",
+          "content": "D'Arcy Thompson, <cite>En crecimiento y forma</cite>, cap. 2 — los exponentes de escala aplicada a los seres vivos.",
+          "id": "block_9_4"
+        }
+      ],
+      "id": "block_9"
+    }
+  ],
+  "source_revision": "d1a72f7933f427e6144e8fdf07c8747efb12456b05c404458455eb0c86e33b99",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

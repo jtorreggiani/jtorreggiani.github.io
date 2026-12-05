@@ -1,0 +1,15 @@
+<div class="language-control">
+  <label class="visually-hidden" for="language-select">{{ site_copy.select_language }}</label>
+  <select id="language-select" class="language-select" aria-label="{{ site_copy.select_language }}">
+    {% for language in site.data.languages %}
+      {% assign destination = site.data.site_routes[canonical_path][language.code] %}
+      <option value="{{ site.baseurl }}{{ destination }}" lang="{{ language.code }}"{% if language.code == kb_lang %} selected{% endif %}{% unless destination %} disabled{% endunless %}>{{ language.name }}</option>
+    {% endfor %}
+  </select>
+  <noscript>
+    {% for language in site.data.languages %}
+      {% assign destination = site.data.site_routes[canonical_path][language.code] %}
+      {% if destination %}<a href="{{ site.baseurl }}{{ destination }}" lang="{{ language.code }}" hreflang="{{ language.code }}">{{ language.name }}</a>{% endif %}
+    {% endfor %}
+  </noscript>
+</div>

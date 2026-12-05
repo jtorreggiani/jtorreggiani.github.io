@@ -1,0 +1,82 @@
+---
+layout: learning_path
+learning_path: heapsort
+topic: algorithms-and-analysis
+subdiscipline: computer-science
+discipline: formal-sciences
+lang: es
+knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/heapsort
+title: Heapsort
+description: Utilice un máximo de peso para colocar el elemento restante más grande
+  al final.
+---
+{% include knowledge_locale.html %}
+<h2 id="idea">El todo, antes de las partes</h2>
+<p>Heapsort ordena una colección seleccionando repetidamente su mayor valor restante. Organiza la porción inacabada para que el siguiente valor más grande se mantenga fácil de encontrar. {% include knowledge_citation.html %}</p>
+<p>La estructura organizadora es un montículo: cada padre es al menos tan grande como sus hijos. Mover el mayor valor al extremo terminado altera temporalmente esa estructura, por lo que el paso siguiente la restablece. El algoritmo alterna ambas operaciones hasta vaciar la parte pendiente. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<p>Un max-heap es una matriz que representa un árbol binario completo en el que cada padre es al menos tan grande como sus hijos. En el índice i, los niños están en 2i + 1 y 2i + 2. La raíz es por lo tanto el máximo. Construir un montón, intercambiar su raíz con el último valor sin clasificar, reducir el límite del montón, y tamizar la nueva raíz hacia abajo hasta que se restaure la propiedad del montón. El sufijo clasificado crece de derecha a izquierda. {% include knowledge_citation.html %}</p>
+{% include knowledge_study_sequence.html %}
+<h2 id="trace">Rastrear un ejemplo</h2>
+<figure><pre tabindex="0" aria-label="Rastreo trabajado para Heapsort">input             [4, 1, 3, 2]
+build max-heap    [4, 2, 3, 1]
+extract 4         [3, 2, 1 | 4]
+extract 3         [2, 1 | 3, 4]
+extract 2         [1 | 2, 3, 4]</pre>
+<figcaption>El prefijo es un montón, no una lista ordenada; el sufijo está en su orden ordenado final.</figcaption>
+</figure>
+<h2 id="code">Implementarlo en Python</h2>
+<p>Lea el bucle junto con el trazo, luego ejecute este ejemplo con contenido propio con Python 3. Las aserciones muestran resultados esperados. Las entradas utilizan listas y diccionarios ordinarios de Python; las comparaciones y las operaciones numéricas se asumen que se comportan normalmente. {% include knowledge_citation.html %}</p>
+<div class="code-example" tabindex="0" role="region" aria-label="Python implementación de Heapsort">{% highlight python %}
+def heapsort(values):
+    def sift(root, end):
+        while 2 * root + 1 < end:
+            child = 2 * root + 1
+            if child + 1 < end and values[child] < values[child + 1]:
+                child += 1
+            if values[root] >= values[child]:
+                break
+            values[root], values[child] = values[child], values[root]
+            root = child
+
+    n = len(values)
+    for root in range(n // 2 - 1, -1, -1):
+        sift(root, n)
+    for end in range(n - 1, 0, -1):
+        values[0], values[end] = values[end], values[0]
+        sift(0, end)
+    return values
+
+assert heapsort([4, 1, 3, 2]) == [1, 2, 3, 4]
+assert heapsort([]) == []
+assert heapsort([2, 2, 1]) == [1, 2, 2]
+{% endhighlight %}
+<p class="code-reference">{% include knowledge_citation.html %}</p>
+</div>
+<h2 id="analysis">Analizar el costo</h2>
+<p>La construcción del montón ascendente toma O(n) porque la mayoría de los nodos tienen poca distancia para tamizar. Cada una de las extracciones de n cuesta a lo sumo O(log n), dando O(n log n) el peor tiempo posible. Esta versión iterativa en el lugar utiliza O(1) espacio adicional. No es estable. {% include knowledge_citation.html %}</p>
+<h3>Un error para mirar</h3>
+<p>El límite final es exclusivo. Si se mira en el sufijo ordenado movería los valores ya colocados correctamente. {% include knowledge_citation.html %}</p>
+<h2 id="practice">Practicar y recordar</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">¿Cuál es la primera extracción de max-heap [9, 4, 7, 1]?</p>
+<p>Arréglalo antes de abrir la solución. {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Mostrar el razonamiento</summary>
+<ol><li>Cambiar la raíz 9 con el valor final 1. El sufijo ahora contiene 9.</li>
+<li>Compara la raíz 1 con los niños 4 y 7; cambia con 7.</li>
+<li>El montón restante es [7, 4, 1], seguido de sufijo clasificado [9].</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+<dl class="item-list"><div class="item"><dt>¿Por qué es el máximo en la raíz de un máximo-peso?</dt>
+<dd>Cada padre es al menos tan grande como sus hijos. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+<p>Para comprobar su comprensión, reproduzca la implementación sin mirar, explique por qué su paso principal es seguro, y pruebe un caso de borde antes de pasar al siguiente algoritmo. {% include knowledge_citation.html %}</p>
+<h2>Fuentes</h2>
+<ul class="source-list"><li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/">MIT OpenCourseWare: Introducción a los algoritmos — notas de conferencia</a> — estudio más a fondo del algoritmo y análisis subyacente.</li>
+<li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest y Clifford Stein,
+    <cite>Introducción a los algoritmos</cite> — argumentos de corrección y análisis de complejidad.</li>
+</ul>

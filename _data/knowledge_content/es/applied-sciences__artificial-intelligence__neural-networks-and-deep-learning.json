@@ -1,0 +1,214 @@
+{
+  "id": "applied-sciences__artificial-intelligence__neural-networks-and-deep-learning",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Una red neuronal es un modelo construido a partir de capas conectadas de cálculos ajustables. El entrenamiento cambia los parámetros numéricos para reducir una medida de error elegida; añadir capas no elimina la necesidad de buenos datos y evaluación. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "Por ejemplo, un modelo que predice un número produce una salida, la compara con una respuesta de ejemplo y ajusta sus números internos. Repetir este proceso es cómo el modelo se ajusta a los ejemplos. {% include knowledge_citation.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "paragraph",
+      "content": "Los conceptos explican lo que puede cambiar, cómo se mide el error y cómo se calcula el efecto de los cambios internos a través de las capas. Juntos describen el bucle de entrenamiento; la evaluación de datos separados todavía comprueba si el resultado es útil. {% include knowledge_citation.html %}",
+      "id": "block_4"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_6"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Parámetro",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un parámetro es un valor numérico ajustado durante el ajuste del modelo. {% include knowledge_citation.html %}",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué cambia el entrenamiento en una red neuronal?",
+                      "id": "block_7_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sus parámetros {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_1"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Pérdida",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una pérdida es una medida numérica de lo mal que un modelo cumple su objetivo de entrenamiento. {% include knowledge_citation.html %}",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dirección busca el entrenamiento ordinario de minimización de pérdidas?",
+                      "id": "block_7_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "menor pérdida {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_1"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Backpropagation",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La retropropagación calcula eficientemente cómo los parámetros contribuyen a los cambios en la pérdida. {% include knowledge_citation.html %}",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué información proporciona la retropropagación para una actualización?",
+                      "id": "block_7_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "gradientes de la pérdida {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_1"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Prueba un ejemplo",
+      "id": "block_8"
+    },
+    {
+      "type": "paragraph",
+      "content": "El error de entrenamiento sigue cayendo mientras aumenta el error en los datos de retenciones. ¿Debería preferirse automáticamente más entrenamiento? {% include knowledge_citation.html %}",
+      "id": "block_9"
+    },
+    {
+      "type": "solution",
+      "blocks": [
+        {
+          "type": "summary",
+          "content": "Mostrar el razonamiento",
+          "id": "block_10_1"
+        },
+        {
+          "type": "paragraph",
+          "content": "No. Este patrón sugiere un exceso de adecuación: el modelo está mejorando en sus ejemplos de entrenamiento sin mejorar la generalización prevista.",
+          "id": "block_10_2"
+        },
+        {
+          "type": "reference",
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_10_3"
+        }
+      ],
+      "id": "block_10"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes y lecturas complementarias",
+      "id": "block_11"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://aima.cs.berkeley.edu/\">Inteligencia artificial: un enfoque moderno</a> — los antecedentes y el estudio ulterior de esta introducción.",
+          "id": "block_12_1"
+        }
+      ],
+      "id": "block_12"
+    },
+    {
+      "type": "review_note",
+      "content": "Notas básicas examinadas <time datetime=\"2026-11-25\">25 de noviembre de 2026</time>.",
+      "id": "block_13"
+    }
+  ],
+  "source_revision": "a62e06d9681f3fe30fc7620d76fb4ca257574e26810776120fd8ed5edaa9850b",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

@@ -42,7 +42,7 @@ class KnowledgeNavigation(unittest.TestCase):
                 headings = [unescape(re.sub('<[^>]+>', '', h)).strip()
                             for h in re.findall(r'<h2\b[^>]*>(.*?)</h2>', text, re.S)]
                 if url == '/knowledge':
-                    self.assertEqual(headings[:3], ['Map of subjects', 'Shared foundations', 'Using these notes'])
+                    self.assertEqual(headings[:2], ['Map of subjects', 'Shared foundations'])
                     self.assertNotIn('class="term-list"', text)
                     self.assertNotIn('class="item-list"', text)
                     map_marker = 'id="disciplines-heading">Map of subjects'
@@ -57,7 +57,7 @@ class KnowledgeNavigation(unittest.TestCase):
                         self.assertIn('class="item-list"', text)
                     path_title = 'Learning paths' if match[1] == 'discipline' else 'Learning path'
                     self.assertIn(path_title, headings)
-                    map_marker = 'Map of related subjects' if match[1] in ('topic', 'learning_path') else 'Map of subjects'
+                    map_marker = 'Subject guide'
                     self.assertLess(text.index(map_marker), text.index(headings[1] + '</h2>'))
                 # Check actual map destinations, including nested engineering paths.
                 opening = text.split(map_marker, 1)[1].split('<h2', 1)[0]
@@ -179,15 +179,13 @@ class KnowledgeNavigation(unittest.TestCase):
             ENGINEERING + 'software-engineering/'])
         self.assertIn('Software Design &amp; Architecture', crumb)
 
-    def test_nested_prerequisites_and_reverse_links(self):
+    def test_nested_prerequisites(self):
         mechanical = ENGINEERING + 'mechanical-engineering/mechanics-of-materials/'
         civil = ENGINEERING + 'civil-engineering/civil-and-structural/'
         self.assertIn(mechanical, Links(page(civil)).links)
-        self.assertIn(civil, Links(page(mechanical)).links)
         design = ENGINEERING + 'software-engineering/software-design-and-architecture/'
         agents = '/knowledge/applied-sciences/artificial-intelligence/agents-and-tool-use/'
         self.assertIn(design, Links(page(agents)).links)
-        self.assertIn(agents, Links(page(design)).links)
         self.assertIn('Applied Sciences &rsaquo; Engineering &rsaquo; Software Engineering', page(agents))
         self.assertIn('Mechanical Engineering', page('/knowledge/'))
 

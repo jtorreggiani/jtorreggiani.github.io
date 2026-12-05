@@ -1,0 +1,949 @@
+{
+  "id": "social-sciences__economics__econometrics",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Los datos económicos casi nunca son de un experimento: las personas que recibieron el tratamiento —la escolarización, el salario mínimo, el préstamo— lo eligieron o fueron elegidos por él, por razones enredadas con el resultado. La econometría es el arte de obtener una respuesta causal de estos datos de todos modos. La única idea que lo lleva es la identificación: antes de que cualquier estimación signifique algo, hay que decir dónde se esconde el experimento de comparación-como-un- en sus datos —una lotería, una frontera, una fecha de la póliza, un corte — y cada método abajo es un lugar nombrado para buscar.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "La cuestión causal y la falta de contrafactualidad",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un efecto causal es la diferencia entre lo que sucedió y lo que habría sucedido de otra manera; el \"de lo contrario\" nunca se observa, por lo que cada método es una estrategia para encontrar un stand-in creíble para él.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es un contrafactual?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el resultado que habría ocurrido sin el tratamiento {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué no se puede observar directamente el efecto causal de ningún individuo?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cada persona es vista bajo una sola condición {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué representa un grupo de control?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "contrafáctica del grupo tratado {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuándo un grupo de control es un mal sustituto?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cuando difiere en formas que afectan el resultado {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Confundición y selección",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un confundador es una variable que impulsa tanto el tratamiento como el resultado, y la selección es personas que clasifican en tratamiento por rasgos que importan; cualquiera de los dos hace una comparación cruda mide la clasificación, no el tratamiento.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dos flechas definen a un confundador?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "afecta tanto al tratamiento como al resultado {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué los pacientes del hospital mueren más que los no pacientes?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "los enfermos seleccionan en los hospitales {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué se mezcla una brecha cruda tratada-contra-no tratada?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el efecto y la selección {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Las ventas de helados y los ahogamientos aumentan juntas — nombre el confundador.",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "tiempo de verano {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Identificación frente a estimación",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La identificación pregunta si los datos podrían revelar el efecto incluso con observaciones infinitas; la estimación es la aritmética después — ningún tamaño de muestra rescata una comparación que fue confundida para empezar.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué pregunta resuelve la identificación?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "si el efecto es recuperable de estos datos en absoluto {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Puede una muestra más grande arreglar un diseño confuso?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — estima el número equivocado con más precisión {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué viene primero a juzgar un estudio: los errores estándar o el diseño?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el diseño {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una estrategia de identificación?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el argumento para donde la variación experimental viene de {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Regresión como comparación controlada",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La regresión estima la asociación entre el tratamiento y el resultado mientras se mantienen fijas las variables incluidas; el coeficiente es causal sólo si no se deja nada de relevante, una suposición que la regresión misma no puede verificar.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué significa \"controlar para X\" en una regresión?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "comparando observaciones con la misma X {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué debe ser cierto de las variables omitidas para que un coeficiente sea causal?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "ninguno de ellos conduce tanto el tratamiento como el resultado {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Pueden los propios datos verificar que no se omite nada?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "No, eso es un argumento, no una prueba. {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es un coeficiente de 0.08 sobre la escolarización en una regresión de salario logarítmico?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "alrededor de 8% más salarios por año adicional, todo lo demás se mantuvo {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Sesgo variable omitido",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Dejando de lado un sesgo de confusión el coeficiente por el efecto de la variable omitida en el resultado veces su correlación con el tratamiento — y esa fórmula le permite firmar el sesgo antes de que alguien le entregue mejores datos.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dos ingredientes marcan la dirección de sesgo variable omitido?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la relación del factor omitido con el resultado y el tratamiento {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuándo los dos vínculos positivos producen sesgo ascendente?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "siempre — tiempos positivos exageran positivos {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Omitir la capacidad de una regresión de la escolaridad-salario sesga el retorno de qué manera?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "hacia arriba, si la capacidad aumenta ambos {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuándo omitir una variable no causa ningún sesgo?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cuando no esté relacionado con el tratamiento {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Experimentos aleatorios",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La asignación al azar separa cada vínculo entre el tratamiento y los rasgos anteriores, observados o no, por lo que los grupos difieren sólo por el tratamiento — el punto de referencia que imita cada método observacional.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace la aleatorización a los confundadores?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "los equilibra entre grupos, vistos e invisibles {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué una diferencia aleatoria en los medios estima el efecto causal?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la única diferencia sistemática de los grupos es el tratamiento {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué verifica un balance de los rasgos previos al tratamiento?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "que la aleatorización funcionó {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué puede un experimento impecable todavía engañar sobre la política?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "su configuración no puede generalizar {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Variables instrumentales",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un instrumento es una variable que empuja el tratamiento, pero toca el resultado a través de ninguna otra puerta; el uso sólo de la parte impulsada por el instrumento del tratamiento descarta la parte autoseleccionada, al precio de defender esa afirmación de \"ninguna otra puerta\".\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dos propiedades debe tener un instrumento?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "mueve el tratamiento; afecta el resultado sólo a través de él {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál de las dos propiedades no se puede probar en los datos?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la única solicitud de tratamiento (exclusión) {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué la lotería de Vietnam era un instrumento para el servicio militar?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "números aleatorios se desplazaron alistamiento pero nada más {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es un instrumento débil?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "uno que apenas mueve el tratamiento {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿De quién es el efecto estimado por un instrumento?",
+                      "id": "block_5_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "que de las personas el instrumento realmente se movió {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_5"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Diferencias entre diferencias",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Cuando una política golpea a un grupo y no a otro, restando el de cada grupo antes-después del cambio y luego los cambios entre sí eliminan tanto las diferencias de grupo fijas como las tendencias compartidas, siempre que los grupos hubieran tendido en paralelo.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la primera diferencia (antes vs después) que elimina?",
+                      "id": "block_5_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "diferencias fijas dentro de cada grupo {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué elimina la segunda diferencia (grupos cruzados)?",
+                      "id": "block_5_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la tendencia que comparten ambos grupos {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la suposición de las tendencias paralelas?",
+                      "id": "block_5_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "en ausencia de la política, ambos grupos cambian por igual {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué evidencia apoya las tendencias paralelas?",
+                      "id": "block_5_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "los grupos que se siguen mutuamente antes de la política {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_4"
+                }
+              ],
+              "id": "block_5_8_3"
+            }
+          ],
+          "id": "block_5_8"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Discontinuidad de regresión",
+              "id": "block_5_9_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Cuando una regla asigna el tratamiento por un corte — una puntuación de prueba, una edad, una línea de ingresos — los justo arriba y justo abajo son casi idénticos excepto para el tratamiento, por lo que el salto en los resultados en el corte es el efecto.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_9_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué son comparables las observaciones de ambos lados de un corte?",
+                      "id": "block_5_9_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una diferencia en la puntuación de un pelo, nada más {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué estima el efecto en un diseño de discontinuidad?",
+                      "id": "block_5_9_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el resultado salta exactamente en el corte {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué comportamiento arruinaría el diseño?",
+                      "id": "block_5_9_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "gente maniobrando a través del corte {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué sugiere el agrupamiento de observaciones justo después del corte?",
+                      "id": "block_5_9_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "manipulación de la puntuación de asignación {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Para quién es válido el efecto estimado?",
+                      "id": "block_5_9_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "los que están cerca del corte {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_5"
+                }
+              ],
+              "id": "block_5_9_3"
+            }
+          ],
+          "id": "block_5_9"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problemas que lo prueban",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Un estado aumenta su salario mínimo. El empleo de comida rápida allí va de 20.4 a 21.0 por tienda; en un estado vecino sin cambios, de 23.3 a 21.2. Calcular la diferencia-en-diferencias estima.",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: las dos sustracciones, en orden, y lo que cada uno elimina.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Cambio de estado tratado: 21.0 - 20.4 = +0.6.",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Cambio del vecino: 21.2 - 23.3 = -2.1 — la estimación de la tendencia compartida.",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Diferencias en diferencias: 0.6 - (-2.1) = +2.7 puestos de trabajo por tienda.",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La primera resta eliminó el nivel fijo de cada estado; la segunda eliminó la recesión común.",
+                      "id": "block_7_1_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La estimación se mantiene o cae en tendencias paralelas — verifique los dos estados seguidos ante la ley.",
+                      "id": "block_7_1_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Joshua Angrist y Jörn-Steffen Pischke, <cite>Econometría sin daños</cite> — identificación de las estrategias como el núcleo del tema.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Joshua Angrist y Jörn-Steffen Pischke, <cite>Mastering 'Metrics</cite> — el mismo conjunto de herramientas a altitud introductoria, con ejemplos canónicos.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Jeffrey Wooldridge, <cite>Econometría de introducción: un enfoque moderno</cite> — Mecánica de regresión y sesgo variable omitido cuidadosamente.",
+          "id": "block_9_3"
+        },
+        {
+          "type": "list_item",
+          "content": "Scott Cunningham, <cite>Inferencia causal: La mezcla</cite> — diseños modernos con datos y códigos trabajados.",
+          "id": "block_9_4"
+        }
+      ],
+      "id": "block_9"
+    }
+  ],
+  "source_revision": "5d0df51a2f59f233cecdec2fe1ebd3e67c1bf4746eb5ded27bfaf9bc97da6d24",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

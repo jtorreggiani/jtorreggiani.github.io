@@ -1,0 +1,1270 @@
+{
+  "id": "natural-sciences__physics__classical-mechanics",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "La mecánica clásica responde a una pregunta: dado dónde están las cosas y cómo se mueven ahora, ¿dónde serán las siguientes? La única idea que la lleva es la segunda ley de Newton — el movimiento no necesita una causa, pero\n  <em>cambio</em> El cambio es exactamente proporcional al empuje. Todo lo demás aquí —momento, su conservación, gravedad, fricción— es que una ley se lee desde diferentes ángulos, y las leyes de conservación son lo que la segunda ley garantiza cuando los empujes se cancelan.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "attributes": {
+                "id": "position-velocity-acceleration"
+              },
+              "content": "Posición, velocidad, aceleración",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La velocidad es la tasa de cambio de posición, y la aceleración es la tasa de cambio de velocidad — los dos primeros derivados de donde está una cosa, y todo el vocabulario del movimiento.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "figure",
+              "attributes": {
+                "class": "mechanics-figure",
+                "data-ball-flight": null
+              },
+              "blocks": [
+                {
+                  "type": "image",
+                  "attributes": {
+                    "class": "mechanics-diagram",
+                    "src": "{{ site.baseurl }}/img/knowledge/physics/ball-flight.svg",
+                    "width": "720",
+                    "height": "390",
+                    "alt": "Snapshots sucesivos: la velocidad apunta hacia arriba mientras sube, es cero en el punto más alto, y apunta hacia abajo mientras cae. La aceleración apunta hacia abajo con igual magnitud en las tres instantáneas."
+                  },
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "rich_media",
+                  "content": "<svg class=\"mechanics-diagram\" data-flight-live hidden viewBox=\"0 0 720 390\" role=\"img\" aria-label=\"Animated vertical throw: velocity changes throughout flight while acceleration stays downward and constant.\">\n        <rect width=\"720\" height=\"390\" rx=\"16\" fill=\"#f5f7fa\"/>\n        <defs>\n          <marker id=\"flight-v\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6\" fill=\"#09675f\"/></marker>\n          <marker id=\"flight-a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6\" fill=\"#9c3f16\"/></marker>\n        </defs>\n        <g font-family=\"Arial, sans-serif\" font-size=\"18\" fill=\"#17202b\">\n          <text x=\"28\" y=\"35\">Cerca de la Tierra · ninguna resistencia al aire</text>\n          <path d=\"M300 85V300\" stroke=\"#94a3b8\" stroke-dasharray=\"4 6\"/>\n          <path d=\"M160 315H470\" stroke=\"#64748b\"/>\n          <circle data-flight-ball cx=\"300\" cy=\"300\" r=\"13\" fill=\"#334155\"/>\n          <path data-flight-velocity stroke=\"#09675f\" stroke-width=\"4\" marker-end=\"url(#flight-v)\"/>\n          <path data-flight-acceleration stroke=\"#9c3f16\" stroke-width=\"4\" marker-end=\"url(#flight-a)\"/>\n          <text data-flight-v-label x=\"230\" fill=\"#09675f\">v</text>\n          <text data-flight-a-label x=\"360\" fill=\"#9c3f16\">a</text>\n          <text x=\"485\" y=\"140\" fill=\"#09675f\">v = velocidad</text>\n          <text x=\"485\" y=\"175\" fill=\"#9c3f16\">a = aceleración</text>\n          <text data-flight-readout x=\"28\" y=\"365\"></text>\n        </g>\n      </svg>",
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "group",
+                  "attributes": {
+                    "class": "review-actions",
+                    "data-flight-controls": null,
+                    "hidden": null
+                  },
+                  "content": "<button type=\"button\" data-flight-play>Reproducir animación</button>\n        <button type=\"button\" data-flight-restart>Reiniciar</button>\n        <button type=\"button\" data-flight-static>Mostrar instantáneas</button>",
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "caption",
+                  "content": "La gravedad cambia su velocidad durante todo el vuelo. En el punto más alto, la velocidad es momentáneamente cero, pero la aceleración sigue bajando. Las instantáneas muestran diferentes veces lado a lado, no movimiento lateral. Las longitudes de flecha comparan cada cantidad con el tiempo; la velocidad y la aceleración tienen diferentes unidades, por lo que sus longitudes no pueden compararse entre sí.",
+                  "id": "block_5_1_3_4"
+                }
+              ],
+              "id": "block_5_1_3"
+            },
+            {
+              "type": "script",
+              "attributes": {
+                "src": "{{ site.baseurl }}/js/ball-flight.js",
+                "defer": null
+              },
+              "content": "",
+              "id": "block_5_1_4"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es la velocidad, en términos de cálculo?",
+                      "id": "block_5_1_5_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la derivada de la posición con respecto al tiempo {% include knowledge_citation.html %}",
+                      "id": "block_5_1_5_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_5_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es la aceleración, en términos de cálculo?",
+                      "id": "block_5_1_5_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la derivada de la velocidad con respecto al tiempo {% include knowledge_citation.html %}",
+                      "id": "block_5_1_5_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_5_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "En el punto más alto de este lanzamiento vertical, ¿cuál es la velocidad de la bola?\n          <img class=\"mechanics-diagram\" src=\"{{ site.baseurl }}/img/knowledge/physics/ball-apex-velocity.svg\" width=\"720\" height=\"390\" alt=\"Ball at the highest point of a vertical throw; downward acceleration is shown, velocity is omitted.\">",
+                      "id": "block_5_1_5_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Cero. {% include knowledge_citation.html %}",
+                      "id": "block_5_1_5_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_5_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "En el punto más alto de este lanzamiento vertical, ¿en qué dirección se acelera la bola?\n          <img class=\"mechanics-diagram\" src=\"{{ site.baseurl }}/img/knowledge/physics/ball-apex-acceleration.svg\" width=\"720\" height=\"390\" alt=\"Ball at the highest point of a vertical throw; acceleration is omitted.\">",
+                      "id": "block_5_1_5_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Abajo. {% include knowledge_citation.html %}",
+                      "id": "block_5_1_5_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_5_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo cambia la aceleración gravitacional durante este vuelo?\n          <img class=\"mechanics-diagram\" src=\"{{ site.baseurl }}/img/knowledge/physics/ball-flight-acceleration.svg\" width=\"720\" height=\"390\" alt=\"Three successive stages of a vertical throw: rising, highest point, falling. Acceleration arrows are omitted.\">",
+                      "id": "block_5_1_5_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Se mantiene constante. {% include knowledge_citation.html %}",
+                      "id": "block_5_1_5_5_2"
+                    }
+                  ],
+                  "id": "block_5_1_5_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Puede un cuerpo con velocidad cero tener una aceleración no cero?",
+                      "id": "block_5_1_5_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sí — una bola en la parte superior de su lanzamiento {% include knowledge_citation.html %}",
+                      "id": "block_5_1_5_6_2"
+                    }
+                  ],
+                  "id": "block_5_1_5_6"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Se está acelerando un coche redondeando una curva a velocidad constante?",
+                      "id": "block_5_1_5_7_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sí — su dirección de velocidad está cambiando {% include knowledge_citation.html %}",
+                      "id": "block_5_1_5_7_2"
+                    }
+                  ],
+                  "id": "block_5_1_5_7"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué distingue la velocidad de la velocidad?",
+                      "id": "block_5_1_5_8_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "velocidad tiene dirección; la velocidad es su magnitud {% include knowledge_citation.html %}",
+                      "id": "block_5_1_5_8_2"
+                    }
+                  ],
+                  "id": "block_5_1_5_8"
+                }
+              ],
+              "id": "block_5_1_5"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Primera ley de Newton: inercia",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Dejado solo, un cuerpo mantiene su velocidad —el reposo o el movimiento en línea recta por igual— por lo que el movimiento uniforme no necesita explicación; sólo la desviación de él lo hace.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace un cuerpo cuando nada actúa sobre él?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "mantiene su velocidad sin cambios {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué, en este punto de vista, necesita una causa: movimiento o cambio de movimiento?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cambio de movimiento {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué se detiene una bola rodante en la Tierra?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la fricción actúa sobre él — no se deja solo {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es inercia?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la tendencia de un cuerpo a mantener su velocidad actual {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Fuerza y segunda ley de Newton",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una fuerza es un empuje o un tirón, y la segunda ley la hace cuantitativa: la fuerza neta en un cuerpo iguala su masa por su aceleración,\n      <var>F = ma</var>, con la masa que mide cuánto resiste el cuerpo.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace la duplicación de la fuerza neta a la aceleración?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Lo dobla. {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace la duplicación de la masa a la aceleración, a la fuerza fija?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "lo reduce a la mitad {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la aceleración cuando las fuerzas en un cuerpo cancelan?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cero — la velocidad se mantiene constante {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué fuerza entra <var>F = ma</var> Cuando varios actos?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "su suma vectorial, la fuerza neta {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué mide la masa en la segunda ley?",
+                      "id": "block_5_3_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "resistencia a la aceleración {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la unidad de fuerza SI, en unidades de base?",
+                      "id": "block_5_3_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "kg·m/s², el newton {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_6"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Tercera ley de Newton",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Las fuerzas vienen sólo en parejas: si A empuja sobre B, entonces B empuja hacia atrás sobre A igualmente duro de la otra manera — y las dos fuerzas actúan sobre diferentes cuerpos, por lo que nunca se cancelan entre sí.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Dónde están las dos fuerzas de una pareja de tercera ley?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sobre los dos órganos diferentes {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué no cancelan un par de terceras leyes?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "actúan sobre diferentes órganos {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Cuando un caballo tira de un carro, ¿qué tira del caballo hacia atrás?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el carro, con la misma fuerza {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo acelera un cohete en el espacio vacío?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "empuja el escape hacia atrás; el escape lo empuja hacia adelante {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Diagramas de peso, fricción y cuerpo libre",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "El peso es la fuerza gravitatoria <var>mg</var> en una masa cerca de la Tierra, la fricción es la fuerza superficial opuesta a deslizarse, y un diagrama de cuerpo libre —un cuerpo, cada fuerza sobre él— es cómo se aplica la segunda ley.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el peso de una masa? <var>m</var> ¿cerca de la superficie de la Tierra?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>mg</var>con <var>g</var> &asymp; 9.8 m/s&sup2; {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿En qué difieren la masa y el peso?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la masa es intrínseca; el peso es la fuerza gravitatoria local {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿De qué manera actúa la fricción sobre un bloque deslizante?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "contra el deslizamiento {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué entra en un diagrama de cuerpo libre?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un cuerpo y cada fuerza actuando en él {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué una pluma y un martillo caen juntos en la Luna?",
+                      "id": "block_5_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "ninguna resistencia al aire — la gravedad da a todas las masas la misma aceleración {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_5"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Momento e impulso",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La segunda ley repitió: la fuerza neta es la tasa de cambio de impulso, por lo que una fuerza que actúa durante un tiempo genera un impulso —tiempos de fuerza— igual al cambio de impulso que causa.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se lee la segunda ley en términos de impulso?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "fuerza neta igual a la tasa de cambio de impulso {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es el impulso?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "fuerza veces el tiempo que actúa {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es igual a un impulso?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el cambio de impulso que produce {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué doblar las rodillas suaviza un aterrizaje?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el mismo cambio de impulso con más tiempo significa menos fuerza {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el impulso de una bola de 2 kg moviéndose a 3 m/s?",
+                      "id": "block_5_6_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "6 kg&middot;m/s {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_5"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Conservación del impulso",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Debido a que las fuerzas internas cancelan en parejas de terceras leyes, el impulso total de un sistema aislado nunca cambia, razón por la cual las colisiones se pueden resolver sin conocer las fuerzas en absoluto.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué las fuerzas internas dejan en paz el impulso total?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cancelan en parejas de tercera ley {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuándo se conserva el impulso total de un sistema?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cuando ninguna fuerza exterior actúa sobre ella {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace que las leyes de conservación sean útiles en colisiones?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "que pasan por alto las fuerzas de colisión desconocidas {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Un cañón dispara hacia adelante; ¿qué debe hacer el cañón?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "retroceso hacia atrás con igual impulso {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Movimiento circular y gravitación universal",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Circunferencia constante es la aceleración constante hacia el centro, de tamaño\n      <var>v&sup2;/r</var>; la ley de la gravitación de Newton —cada par de masas se atrae como el producto de las masas sobre el cuadrado de su separación— suministra suministros que tiran de planetas y manzanas por igual.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿De qué manera la aceleración del punto de movimiento circular uniforme?",
+                      "id": "block_5_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "hacia el centro {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué tan grande es esa aceleración que apunta al centro?",
+                      "id": "block_5_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>v&sup2;/r</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo cambia la gravedad cuando la separación se duplica?",
+                      "id": "block_5_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cae a un cuarto {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué impide que la Luna se vaya volando en línea recta?",
+                      "id": "block_5_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "La gravedad de la Tierra, tirando hacia el centro {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué única afirmación de movimiento celestial y terrenal unificado?",
+                      "id": "block_5_8_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la misma gravedad tira planetas y manzanas caídas {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_5"
+                }
+              ],
+              "id": "block_5_8_3"
+            }
+          ],
+          "id": "block_5_8"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problemas que lo prueban",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Una bola se lanza directamente a 20 m/s. ¿Qué altura sube, y cuándo vuelve? <var>g</var> = 10 m/s&sup2;.",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: aceleración constante trabajada a partir de las definiciones de velocidad y aceleración.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Velocidad en aceleración constante: <var>v = 20 - 10t</var>.",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La parte superior del vuelo cuando <var>v = 0</var>: <var>t = 2</var> s.",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Altura es la integral de la velocidad: <var>h = 20t - 5t&sup2;</var>, so <var>h(2) = 20</var> m.",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Por simetría la caída toma otros 2 s; volver en <var>t = 4</var> s.",
+                      "id": "block_7_1_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Comprobación: <var>h(4) = 80 - 80 = 0</var>. &#10003;",
+                      "id": "block_7_1_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Se empuja una caja de 10 kg con 60 N contra 20 N de fricción. Encuentre su aceleración y la distancia cubierta del descanso en 3 s.",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "drills",
+              "content": "Taladros: fuerza neta primero, luego <var>F = ma</var>, luego cinemática.",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Fuerza neta: 60 - 20 = 40 N.",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Segunda ley: <var>a = F/m = 40/10 = 4</var> m/s&sup2;.",
+                      "id": "block_7_2_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "From rest, distance = ½<var>at&sup2;</var> = &frac12; &times; 4 &times; 9 = 18 m.",
+                      "id": "block_7_2_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Error común comprobado: usar 60 N en lugar de la red 40 N da 27 m — mal.",
+                      "id": "block_7_2_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_2_3_3"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Un carro de 4 kg a 5 m/s atrapa y se acopla a un carro de 6 kg estacionario. Encuentra su velocidad común después.",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: conservación del impulso donde las fuerzas son desconocidas.",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "No hay fuerza horizontal exterior, por lo que se conserva el impulso total.",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Antes: 4 × 5 + 6 × 0 = 20 kg·m/s.",
+                      "id": "block_7_3_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Después: (4 + 6)<var>v</var> = 10<var>v</var>.",
+                      "id": "block_7_3_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Establecer igual: <var>v</var> = 2 m/s.",
+                      "id": "block_7_3_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Note que la fuerza de acoplamiento nunca apareció, ese es el poder de la ley.",
+                      "id": "block_7_3_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_3_3_3"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Una bola de 0.15 kg golpea una pared a 12 m/s y rebotes a 10 m/s; el contacto dura 0.02 s. Encuentra la fuerza media en la bola.",
+              "id": "block_7_4_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: impulso a medida que cambia el impulso, con signos mantenidos honestos.",
+              "id": "block_7_4_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_4_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Tome la dirección de rebote como positivo.",
+                      "id": "block_7_4_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Cambio momentáneo: 0.15 × (10 - (-12)) = 0.15 × 22 = 3.3 kg·m/s.",
+                      "id": "block_7_4_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Impulso es igual a ese cambio: <var>F</var> &times; 0.02 = 3.3.",
+                      "id": "block_7_4_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>F</var> = 165 N, dirigido lejos de la pared.",
+                      "id": "block_7_4_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "El paso de la señal es el problema completo: 10 - 12 = -2 sería el error clásico.",
+                      "id": "block_7_4_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_4_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_4_3_3"
+                }
+              ],
+              "id": "block_7_4_3"
+            }
+          ],
+          "id": "block_7_4"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Un satélite rodea un planeta de masa <var>M</var> en radio <var>r</var>. Derive su velocidad orbital de la segunda ley y gravitación.",
+              "id": "block_7_5_1"
+            },
+            {
+              "type": "drills",
+              "content": "Taladros: emparejando la aceleración de apuntamiento central necesaria con la tracción disponible.",
+              "id": "block_7_5_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_5_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "El movimiento circular necesita aceleración <var>v&sup2;/r</var> hacia el centro.",
+                      "id": "block_7_5_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Fuerza de suministro de gravedad <var>GMm/r&sup2;</var> en el satélite de masa <var>m</var>.",
+                      "id": "block_7_5_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Segunda ley: <var>GMm/r&sup2; = mv&sup2;/r</var>.",
+                      "id": "block_7_5_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La masa del satélite cancela: <var>v&sup2; = GM/r</var>.",
+                      "id": "block_7_5_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>v = &radic;(GM/r)</var> — las órbitas superiores son más lentas.",
+                      "id": "block_7_5_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_5_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_5_3_3"
+                }
+              ],
+              "id": "block_7_5_3"
+            }
+          ],
+          "id": "block_7_5"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Richard P. Feynman, Robert B. Leighton y Matthew Sands, <cite>Las conferencias de Feynman sobre Física</cite>, Vol. I — las leyes de movimiento explicadas desde el principio, con el porqué se mantuvo.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "David Kleppner y Robert Kolenkow, <cite>Introducción a la mecánica</cite> — el primer curso riguroso; la disciplina del cuerpo libre y el impulso se hacen correctamente.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Isaac Newton, <cite>Principia</cite> — la declaración original de las tres leyes y la gravitación universal.",
+          "id": "block_9_3"
+        }
+      ],
+      "id": "block_9"
+    }
+  ],
+  "source_revision": "add1d136a8024fe5568dad35b5d0ae444141702bcba07faa2d2ca5881e365d8e",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

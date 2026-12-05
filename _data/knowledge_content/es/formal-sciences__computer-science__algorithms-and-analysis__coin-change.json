@@ -1,0 +1,251 @@
+{
+  "id": "formal-sciences__computer-science__algorithms-and-analysis__coin-change",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "idea"
+      },
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "El problema de cambio de moneda pide la menor cantidad de monedas que hacen una cantidad exacta, dados los valores de moneda permitidos. Resolver cantidades más pequeñas primero permite que la solución completa reutilice las respuestas anteriores. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "Cada cantidad se trata como una pregunta cuya respuesta depende de cantidades menores. La elección de la última moneda conecta esas preguntas. Definir con cuidado el caso inicial y las cantidades imposibles permite que la recurrencia, la tabla y la respuesta final describan el mismo problema. {% include knowledge_citation.html %}",
+      "id": "orientation_connections"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "paragraph",
+      "content": "Dado las denominaciones de moneda entera positiva y una oferta ilimitada de cada uno, encontrar el número mínimo de monedas para un número entero no negativo exacto. Definir mejor[a] como las monedas menos que hacen la cantidad a. Si la última moneda tiene valor c, el resto debe hacer a - c, dando mejor candidato[a - c] + 1. Probar cada moneda posible hace que la repetición completa. Cero no necesita monedas; una cantidad inalcanzable comienza en el infinito. {% include knowledge_citation.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_study_sequence.html %}",
+      "id": "block_6"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "trace"
+      },
+      "content": "Rastrear un ejemplo",
+      "id": "block_7"
+    },
+    {
+      "type": "figure",
+      "blocks": [
+        {
+          "type": "code",
+          "attributes": {
+            "tabindex": "0",
+            "aria-label": "Rastro trabajado para cambio de moneda mínimo"
+          },
+          "content": "coins [1, 3, 4]\namount           0  1  2  3  4  5  6\nfewest coins     0  1  2  1  1  2  2\nfor amount 6:\nlast 1: best[5] + 1 = 3\nlast 3: best[3] + 1 = 2  (choose 3 + 3)\nlast 4: best[2] + 1 = 3",
+          "id": "block_8_1"
+        },
+        {
+          "type": "caption",
+          "content": "Intentando todas las últimas monedas encuentra dos monedas; codicioso mayor-primero utilizaría 4 + 1 + 1.",
+          "id": "block_8_2"
+        }
+      ],
+      "id": "block_8"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "code"
+      },
+      "content": "Implementarlo en Python",
+      "id": "block_9"
+    },
+    {
+      "type": "paragraph",
+      "content": "Lea el bucle junto con el trazo, luego ejecute este ejemplo con contenido propio con Python 3. Las aserciones muestran resultados esperados. Las entradas utilizan listas y diccionarios ordinarios de Python; las comparaciones y las operaciones numéricas se asumen que se comportan normalmente. {% include knowledge_citation.html %}",
+      "id": "block_10"
+    },
+    {
+      "type": "group",
+      "attributes": {
+        "class": "code-example",
+        "tabindex": "0",
+        "role": "region",
+        "aria-label": "Implementación en Python de Cambio de Moneda Mínimo"
+      },
+      "blocks": [
+        {
+          "type": "template",
+          "content": "{% highlight python %}\ndef min_coins(coins, amount):\n    if not isinstance(amount, int) or amount < 0:\n        raise ValueError('amount must be a non-negative integer')\n    if any(not isinstance(c, int) or c <= 0 for c in coins):\n        raise ValueError('coin values must be positive integers')\n    best = [float('inf')] * (amount + 1)\n    best[0] = 0\n    for total in range(1, amount + 1):\n        for coin in coins:\n            if coin <= total:\n                best[total] = min(best[total], best[total - coin] + 1)\n    return -1 if best[amount] == float('inf') else best[amount]\n\nassert min_coins([1, 3, 4], 6) == 2\nassert min_coins([2], 3) == -1\nassert min_coins([], 0) == 0\n{% endhighlight %}",
+          "id": "block_11_1"
+        },
+        {
+          "type": "paragraph",
+          "attributes": {
+            "class": "code-reference"
+          },
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_11_2"
+        }
+      ],
+      "id": "block_11"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "analysis"
+      },
+      "content": "Analizar el costo",
+      "id": "block_12"
+    },
+    {
+      "type": "paragraph",
+      "content": "Para las denominaciones k y la cantidad A, hay estados A con opciones k cada uno: tiempo O(kA) y espacio O(A), aparte de la validación de entrada. Esto es pseudo-polinomio: depende de la cantidad numérica, que puede ser mucho mayor que su número de dígitos. {% include knowledge_citation.html %}",
+      "id": "block_13"
+    },
+    {
+      "type": "heading",
+      "content": "Un error para mirar",
+      "id": "block_14"
+    },
+    {
+      "type": "paragraph",
+      "content": "Esto devuelve la cuenta, no las monedas reales. Para reconstruir una solución, almacenar que última moneda logró cada mejor valor. Cero o valores negativos de moneda rompen el razonamiento de subproblema más pequeño. {% include knowledge_citation.html %}",
+      "id": "block_15"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "practice"
+      },
+      "content": "Practicar y recordar",
+      "id": "block_16"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Para las monedas [2, 5], ¿qué es lo que devuelve la cantidad 6?",
+              "id": "block_17_1_1"
+            },
+            {
+              "type": "paragraph",
+              "content": "Arréglalo antes de abrir la solución. {% include knowledge_citation.html %}",
+              "id": "block_17_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Mostrar el razonamiento",
+                  "id": "block_17_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "La cantidad 4 es alcanzable con dos monedas de valor 2.",
+                      "id": "block_17_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Terminar con 2 da mejor[4] + 1 = 3; terminando con 5 hojas cantidad inalcanzable 1.",
+                      "id": "block_17_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "El mínimo son tres monedas: 2 + 2 + 2.",
+                      "id": "block_17_1_3_2_3"
+                    }
+                  ],
+                  "id": "block_17_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_17_1_3_3"
+                }
+              ],
+              "id": "block_17_1_3"
+            }
+          ],
+          "id": "block_17_1"
+        }
+      ],
+      "id": "block_17"
+    },
+    {
+      "type": "recall",
+      "blocks": [
+        {
+          "type": "recall_item",
+          "blocks": [
+            {
+              "type": "question",
+              "content": "¿Qué es lo mejor[0] igual?",
+              "id": "block_18_1_1"
+            },
+            {
+              "type": "answer",
+              "content": "Cero: hacer la cantidad cero no necesita monedas. {% include knowledge_citation.html %}",
+              "id": "block_18_1_2"
+            }
+          ],
+          "id": "block_18_1"
+        }
+      ],
+      "id": "block_18"
+    },
+    {
+      "type": "paragraph",
+      "content": "Para comprobar su comprensión, reproduzca la implementación sin mirar, explique por qué su paso principal es seguro, y pruebe un caso de borde antes de pasar al siguiente algoritmo. {% include knowledge_citation.html %}",
+      "id": "block_19"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_20"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/\">MIT OpenCourseWare: Introducción a los algoritmos — notas de conferencia</a> — estudio más a fondo del algoritmo y análisis subyacente.",
+          "id": "block_21_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest y Clifford Stein,\n    <cite>Introducción a los algoritmos</cite> — argumentos de corrección y análisis de complejidad.",
+          "id": "block_21_2"
+        }
+      ],
+      "id": "block_21"
+    }
+  ],
+  "source_revision": "5a439db0880bb9531cbaba63ccc68368817f8ec0a8416fb995ea9eea6caa046b",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

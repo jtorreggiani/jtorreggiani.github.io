@@ -2,10 +2,10 @@
   <div class="container">
     <nav class="footer-nav" aria-label="{{ kb_ui.footer }}">
       <ul role="list">
-        <li><a href="{{ site.baseurl }}/">{{ kb_ui.home }}</a></li>
-        <li><a href="{{ site.baseurl }}/#about">{{ kb_ui.about }}</a></li>
-        <li><a href="{{ site.baseurl }}/work/">{{ kb_ui.work }}</a></li>
-        <li><a href="{{ site.baseurl }}/projects/">{{ kb_ui.projects }}</a></li>
+        <li><a href="{{ site.baseurl }}{{ locale_prefix }}/">{{ kb_ui.home }}</a></li>
+        <li><a href="{{ site.baseurl }}{{ locale_prefix }}/#about">{{ kb_ui.about }}</a></li>
+        <li><a href="{{ site.baseurl }}{{ locale_prefix }}/work/">{{ kb_ui.work }}</a></li>
+        <li><a href="{{ site.baseurl }}{{ locale_prefix }}/projects/">{{ kb_ui.projects }}</a></li>
         <li><a href="mailto:{{ site.email }}">{{ kb_ui.email }}</a></li>
       </ul>
     </nav>

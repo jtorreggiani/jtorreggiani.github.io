@@ -12,6 +12,7 @@ knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/quicksor
 {% include knowledge_locale.html %}
 <h2 id="idea">The whole, before the parts</h2>
 <p>Quicksort orders a collection by separating values around a chosen value, then sorting the smaller groups. Each separation establishes which groups belong before or after others in the final result. {% include knowledge_citation.html %}</p>
+<p>The central operation is partitioning: move values into groups according to how they compare with the chosen pivot. The recursive calls then handle each group independently. Partition balance determines the depth of that work, connecting the pivot choice to the difference between typical and worst-case performance. {% include knowledge_citation.html %}</p>
 {% include knowledge_topic_map.html %}
 <h2>Terminology and core concepts</h2>
 <p>A pivot is a selected value used to divide a list into smaller, equal, and larger values. Recursively sorting the smaller and larger parts is enough: every smaller value belongs before the equal group, and every larger one belongs after it. This readable version uses three temporary lists and returns a new list. It chooses the middle position, which does not guarantee a median value or a balanced partition. {% include knowledge_citation.html %}</p>

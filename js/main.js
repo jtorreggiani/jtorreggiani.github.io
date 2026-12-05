@@ -21,7 +21,11 @@
 
   if (nav && navToggle) {
     navToggle.addEventListener('click', function() {
-      setNavOpen(!nav.classList.contains('nav-open'));
+      var isOpen = !nav.classList.contains('nav-open');
+      setNavOpen(isOpen);
+      // The links precede the toggle in source order. Move into the opened
+      // menu so forward keyboard navigation reaches every destination.
+      if (isOpen && navLinks) navLinks.querySelector('a').focus();
     });
 
     // Escape closes the menu and returns focus to the control that opened it,

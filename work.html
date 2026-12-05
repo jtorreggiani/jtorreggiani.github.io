@@ -3,98 +3,86 @@ layout: page
 title: Work
 description: "What Joe Torreggiani does: software engineering, engineering management, technology program management, teaching and mentoring, and AI."
 ---
-
-<section class="section" id="skills" aria-label="Core skills">
+{% include knowledge_locale.html %}
+<section class="section" id="skills" aria-label="{{ site_copy.text_be127e338ec5 }}">
   <div class="container">
     <div class="story">
 
       <article class="story-chapter" id="software-engineering">
-        <h2>Software Engineering</h2>
+        <h2>{{ site_copy.text_b2bc073a22ac }}</h2>
         <p>
           <!-- TODO: one or two sentences on how you approach building software — what you
                reach for, what you care about, what kind of problem you want handed to you. -->
-          Most of my career has been spent on the parts of a product that other people's
-          work depends on: the APIs, the data models, and the surfaces that have to stay
-          fast while the system behind them changes.
+          {{ site_copy.text_f8f16b188729 }}
         </p>
         <ul class="timeline-highlights" role="list">
-          <li>Led the overhaul of Square's Payroll overview page and action center end to end &mdash; a team of three moving a legacy JavaScript client to TypeScript React and Protobuf APIs, cutting page loads from 10&ndash;20 seconds to under 3. I wrote the engineering design, the pay runs Protobuf API, and the client data-fetching architecture, and the patterns became the basis for the rest of Payroll's React migration.</li>
-          <li>Architected the frontend of Payroll's setup guide, raising the rate at which new sellers sent their first payroll by 10&ndash;15%; the implementation became the template other Square teams used for their own setup guides.</li>
-          <li>Spearheaded breaking up Artemis's Rails monolith behind a JSON:API, led development of its React Native app for growers, and wrote the open-source data-fetching and state management library shared across its web and mobile clients.</li>
-          <li>Migrated Verba's flagship course-materials client from Backbone to React, built the student-facing portal, and integrated billing with an enterprise student information system &mdash; automating reconciliation for university accounts receivable departments moving millions of dollars.</li>
-          <li>Built a Ruby GIS application for a citizen-science project in Plymouth, England: volunteers photographed trees in the city's central park, the app derived coordinates from the images, and MapboxGL rendered the spatial data.</li>
+          <li>{{ site_copy.text_ac5ad0250039 }}</li>
+          <li>{{ site_copy.text_80b73a5f74b5 }}</li>
+          <li>{{ site_copy.text_8debf7d59f89 }}</li>
+          <li>{{ site_copy.text_fd56d7e5a2ad }}</li>
+          <li>{{ site_copy.text_b582dd28d337 }}</li>
           <!-- TODO: a current Serspace Labs project, and anything from Integrative R&D you can talk about publicly. -->
         </ul>
       </article>
 
       <article class="story-chapter" id="engineering-management">
-        <h2>Engineering Management</h2>
+        <h2>{{ site_copy.text_0987d0e976c1 }}</h2>
         <p>
           <!-- TODO: your management philosophy in your own words — two or three sentences. -->
-          I came away from managing convinced that most "technical" problems on a team are
-          really communication problems wearing a disguise, and that the manager's job is
-          mostly to make the real constraints visible to everyone at once.
+          {{ site_copy.text_44cf019bf14d }}
         </p>
         <ul class="timeline-highlights" role="list">
-          <li>Ran a team of ten as engineering manager at Artemis &mdash; interviews, mentorship, training, and performance reviews &mdash; and ran the daily meeting that kept priorities aligned across product, customer success, and sales.</li>
-          <li>Refined how that team gathered requirements, estimated work, and handled QA, with engineering effort pointed at platform stability, performance, and UX.</li>
-          <li>Led a team of three at Square through a multi-quarter rewrite of a revenue-critical payroll surface, and reviewed more than 750 pull requests across the Payroll codebase.</li>
-          <li>Coordinate SPEC's distributed contributor teams as collective administrator &mdash; engineers, designers, project managers, curators, and researchers working across more than a dozen open-source and research projects.</li>
+          <li>{{ site_copy.text_02dbadda90ac }}</li>
+          <li>{{ site_copy.text_6c6e13dd8eb1 }}</li>
+          <li>{{ site_copy.text_859eff3ac766 }}</li>
+          <li>{{ site_copy.text_bce122ffcd2b }}</li>
           <!-- TODO: how you hire, run 1:1s, or handle underperformance — this is what hiring
                managers read this section for. -->
         </ul>
       </article>
 
       <article class="story-chapter" id="program-management">
-        <h2>Technology Program Management</h2>
+        <h2>{{ site_copy.text_5038a975d6ed }}</h2>
         <p>
           <!-- TODO: how you think about running a program vs. shipping a project. -->
-          The work I enjoy most sits between teams: figuring out what a program is actually
-          trying to prove, who has to agree for it to land, and what the first measurable
-          step is.
+          {{ site_copy.text_000816839906 }}
         </p>
         <ul class="timeline-highlights" role="list">
-          <li>Administer SPEC, a nonprofit collective run with full financial transparency from day one: $290K raised and distributed to community members, 28 career placements, 15 completed projects, and 7 partner organizations.</li>
-          <li>Established and ran a two-year partnership between SPEC and the RAND Corporation's Center to Advance Racial Equity Policy, covering microcredentials, socio-cultural gaming research, and a research intern program.</li>
-          <li>Led Square's Payroll free trial experiment end to end &mdash; introducing A/B testing with Optimizely and partnering with the SaaS team on subscription flows &mdash; driving a ~20% increase in monthly recurring revenue.</li>
-          <li>Joined a stalled cross-team payroll program months behind schedule, restructured it around iterative milestones with frontend and backend built in parallel, and shipped it three months ahead of the revised forecast &mdash; cutting onboarding support tickets 20&ndash;30%.</li>
-          <li>Delivered an automated, FDA-compliant interactive voice response system for a Fortune 500 pharmaceutical product release &mdash; two months ahead of schedule and $15K under budget.</li>
+          <li>{{ site_copy.text_7d80734bd447 }}</li>
+          <li>{{ site_copy.text_eb6aa6d1647f }}</li>
+          <li>{{ site_copy.text_820e0aa8dde4 }}</li>
+          <li>{{ site_copy.text_b85466c091e7 }}</li>
+          <li>{{ site_copy.text_64ccb88ca7a4 }}</li>
         </ul>
       </article>
 
       <article class="story-chapter" id="teaching-mentoring">
-        <h2>Teaching &amp; Mentoring</h2>
+        <h2>{{ site_copy.text_67e5c7af5160 }}</h2>
         <p>
           <!-- TODO: why teaching matters to you, and who you most want to teach. -->
-          Teaching is the thread that runs through everything else I do &mdash; most of the
-          projects I'm proudest of exist to get someone else their first real shot at this
-          work.
+          {{ site_copy.text_0fdf8ee0b34c }}
         </p>
         <ul class="timeline-highlights" role="list">
-          <li>Co-founded SPEC in 2020 with Dr. Rhianna Rogers, after COVID cut the funding for her decade-long Buffalo Project research into how cultural data shapes learning. I covered a student researcher's salary to keep the work going, and we built an organization around it.</li>
-          <li>SPEC has since placed 28 people in careers through paid internships, microcredentials, and game-based learning programs. I've personally donated $80K toward funding those opportunities.</li>
-          <li>Started staff-level DRI office hours at Square, and mentored engineers across teams there &mdash; including three through the Socially Responsible Engineering Mentorship Circle, and a junior engineer who went on to ship critical components of the Payroll setup guide independently.</li>
-          <li>Grew Square's Neurodiversity Community from 100 to 1,000 members as Bay Area chair, running events on mental health, LGBTQ+ experience, and psychological safety at work.</li>
-          <li>Guest lectured on environmental physics and sustainable technologies at the State University of New York at Albany.</li>
+          <li>{{ site_copy.text_8675b7f3734c }}</li>
+          <li>{{ site_copy.text_faa48f5d4be7 }}</li>
+          <li>{{ site_copy.text_ccd4b0ba7707 }}</li>
+          <li>{{ site_copy.text_b0ced581ad2e }}</li>
+          <li>{{ site_copy.text_016abf5bc696 }}</li>
         </ul>
       </article>
 
       <article class="story-chapter" id="ai-ml">
-        <h2>AI &amp; Machine Learning</h2>
+        <h2>{{ site_copy.text_357f89858ca7 }}</h2>
         <p>
           <!-- TODO: in your own words — what drew you to AI in college, and what you
                think about it now that it's the thing everyone works on. -->
-          I've been interested in AI since college, when it was still a question about
-          minds and meaning rather than a product category. The philosophy background
-          shows in what I work on now: logic programming and symbolic reasoning on one
-          side, AI-assisted development and what it does to how teams build software on
-          the other.
+          {{ site_copy.text_b497b320e355 }}
         </p>
         <ul class="timeline-highlights" role="list">
-          <li>Early contributor to <a href="https://github.com/block/goose">Goose</a>, Block's open-source AI agent harness.</li>
-          <li>Built <a href="https://github.com/jtorreggiani/lam">LAM</a>, an abstract machine for logic programming and automated reasoning, in Rust.</li>
-          <li>Contributor to <a href="http://tau-prolog.org">Tau Prolog</a>, a Prolog interpreter for JavaScript.</li>
-          <li>Developing the domain model at Serspace Labs.<!-- TODO: what the domain model is for — this is your current work and the most interesting item here. --></li>
+          <li>{{ site_copy.text_498417f960ca }} <a href="https://github.com/block/goose">{{ site_copy.text_ed6ffd091f05 }}</a>{{ site_copy.text_5f14983f4f45 }}</li>
+          <li>{{ site_copy.text_cfe0e6cbcf5c }} <a href="https://github.com/jtorreggiani/lam">{{ site_copy.text_1895ed463d1c }}</a>{{ site_copy.text_c993cac1d21a }}</li>
+          <li>{{ site_copy.text_0c5a9871782f }} <a href="http://tau-prolog.org">{{ site_copy.text_7876a60583ec }}</a>{{ site_copy.text_411733067b5b }}</li>
+          <li>{{ site_copy.text_8f626c906742 }}<!-- TODO: what the domain model is for — this is your current work and the most interesting item here. --></li>
         </ul>
       </article>
 
@@ -104,42 +92,42 @@ description: "What Joe Torreggiani does: software engineering, engineering manag
 
 <section class="section section--alt" id="interests" aria-labelledby="interests-heading">
   <div class="container">
-    <h2 class="section-heading" id="interests-heading">Research &amp; interests</h2>
+    <h2 class="section-heading" id="interests-heading">{{ site_copy.text_be20f1e2ff63 }}</h2>
     <div class="interests-grid">
       <section class="interest-category" aria-labelledby="interests-projects">
-        <h3 id="interests-projects">Projects &amp; organizations</h3>
+        <h3 id="interests-projects">{{ site_copy.text_bd205d07c4b3 }}</h3>
         <ul role="list">
-          <li><a href="https://opencollective.com/spec">SPEC</a> — co-founder</li>
-          <li><a href="https://integrativernd.com">Integrative R&amp;D</a> — founder, consulting</li>
-          <li><a href="https://www.effectivealtruism.org/">Effective Altruism</a></li>
-          <li><a href="https://www.givingwhatwecan.org/">Giving What We Can</a></li>
+          <li><a href="https://opencollective.com/spec">{{ site_copy.text_662eb493ee96 }}</a> {{ site_copy.text_a5799c7e2f1d }}</li>
+          <li><a href="https://integrativernd.com">{{ site_copy.text_28d4bffd762d }}</a> {{ site_copy.text_52c406be52cc }}</li>
+          <li><a href="https://www.effectivealtruism.org/">{{ site_copy.text_3a0f994232d3 }}</a></li>
+          <li><a href="https://www.givingwhatwecan.org/">{{ site_copy.text_68ea36589c36 }}</a></li>
         </ul>
       </section>
 
       <section class="interest-category" aria-labelledby="interests-research">
-        <h3 id="interests-research">Research areas</h3>
+        <h3 id="interests-research">{{ site_copy.text_e5ddbee68e48 }}</h3>
         <ul role="list">
-          <li>AI &amp; AI-Assisted Development</li>
-          <li>Open Source &amp; Open Science</li>
-          <li>Systems Thinking &amp; Complexity</li>
-          <li>Sustainable Development &amp; Agriculture</li>
-          <li>Citizen Science &amp; Engineering</li>
-          <li>Global Existential Risk &amp; Climate</li>
-          <li>Social Justice &amp; Equity</li>
-          <li>STEAM Education</li>
+          <li>{{ site_copy.text_28ba0305ce88 }}</li>
+          <li>{{ site_copy.text_f3a586bef304 }}</li>
+          <li>{{ site_copy.text_e6a530a22481 }}</li>
+          <li>{{ site_copy.text_035af5130442 }}</li>
+          <li>{{ site_copy.text_8dc295a534b2 }}</li>
+          <li>{{ site_copy.text_f1d7709e10eb }}</li>
+          <li>{{ site_copy.text_7e8aa58129f8 }}</li>
+          <li>{{ site_copy.text_524f3ef91914 }}</li>
         </ul>
       </section>
 
       <section class="interest-category" aria-labelledby="interests-personal">
-        <h3 id="interests-personal">Personal interests</h3>
+        <h3 id="interests-personal">{{ site_copy.text_ef4df3f2a3fd }}</h3>
         <ul role="list">
-          <li>History &amp; Philosophy</li>
-          <li>Languages (Italian, Spanish, Mandarin)</li>
-          <li>Hiking &amp; Gardening</li>
-          <li>Music &amp; Film</li>
-          <li>Cooking</li>
-          <li>Martial Arts</li>
-          <li>Space Exploration</li>
+          <li>{{ site_copy.text_fd955d22655c }}</li>
+          <li>{{ site_copy.text_63a3e579dc32 }}</li>
+          <li>{{ site_copy.text_32922cd9fb45 }}</li>
+          <li>{{ site_copy.text_308a97da4349 }}</li>
+          <li>{{ site_copy.text_d3bdb65e5d82 }}</li>
+          <li>{{ site_copy.text_7dc1d981910d }}</li>
+          <li>{{ site_copy.text_5bffeeea08a1 }}</li>
         </ul>
       </section>
     </div>
@@ -148,7 +136,7 @@ description: "What Joe Torreggiani does: software engineering, engineering manag
 
 <section class="section" id="work-contact" aria-labelledby="work-contact-heading">
   <div class="container container--narrow page-cta">
-    <h2 class="section-heading" id="work-contact-heading">Interested in working together?</h2>
-    <p><a href="{{ site.baseurl }}/#contact" class="btn btn-primary">Get in touch</a></p>
+    <h2 class="section-heading" id="work-contact-heading">{{ site_copy.text_ed672caaae92 }}</h2>
+    <p><a href="{{ site.baseurl }}/#contact" class="btn btn-primary">{{ site_copy.text_115e410f01dc }}</a></p>
   </div>
 </section>

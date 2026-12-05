@@ -1,0 +1,214 @@
+{
+  "id": "applied-sciences__engineering__software-engineering__security",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "La seguridad del software reduce la posibilidad y el impacto de las acciones no autorizadas. Comienza identificando lo que necesita protección y cómo se pueden cruzar los límites, luego verifica que los controles realmente hacen cumplir esos límites. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "Por ejemplo, un servicio de documentos debe permitir que un propietario lea un archivo privado mientras impide que otro usuario que se inscriba lo lea. Reconocer a un usuario es sólo una parte de hacer cumplir esa regla. {% include knowledge_citation.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "paragraph",
+      "content": "Los conceptos siguen una solicitud de verificación de identidad para decidir si la acción está permitida, luego limitando el acceso que recibe cada parte del servicio. Juntos conectan el objetivo de protección a límites ejecutables. {% include knowledge_citation.html %}",
+      "id": "block_4"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_6"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Autenticación",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La autenticación comprueba una identidad reclamada. {% include knowledge_citation.html %}",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Sabe saber quién es alguien que prueba que puede leer algún registro?",
+                      "id": "block_7_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_1"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Autorización",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La autorización determina si un actor puede realizar una acción sobre un recurso. {% include knowledge_citation.html %}",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué debería verificar una solicitud de registro privado después de la identidad?",
+                      "id": "block_7_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "permiso para acceder a ese registro {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_1"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Privilegio mínimo",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "El menos privilegio sólo da los permisos necesarios para una tarea. {% include knowledge_citation.html %}",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué evitar dar acceso a todos los administradores de servicios?",
+                      "id": "block_7_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "limitar los daños causados por errores o compromisos {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_1"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Prueba un ejemplo",
+      "id": "block_8"
+    },
+    {
+      "type": "paragraph",
+      "content": "Un usuario iniciado cambia un número de pedido en una URL y ve el pedido de otro cliente. ¿Qué cheque falta? {% include knowledge_citation.html %}",
+      "id": "block_9"
+    },
+    {
+      "type": "solution",
+      "blocks": [
+        {
+          "type": "summary",
+          "content": "Mostrar el razonamiento",
+          "id": "block_10_1"
+        },
+        {
+          "type": "paragraph",
+          "content": "El servicio verificó la identidad pero no verificó el permiso para acceder a esa orden en particular. La autorización debe ser ejecutada para el recurso solicitado.",
+          "id": "block_10_2"
+        },
+        {
+          "type": "reference",
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_10_3"
+        }
+      ],
+      "id": "block_10"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes y lecturas complementarias",
+      "id": "block_11"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://abseil.io/resources/swe-book\">Ingeniería de software en Google</a> — los antecedentes y el estudio ulterior de esta introducción.",
+          "id": "block_12_1"
+        }
+      ],
+      "id": "block_12"
+    },
+    {
+      "type": "review_note",
+      "content": "Notas básicas examinadas <time datetime=\"2026-11-25\">25 de noviembre de 2026</time>.",
+      "id": "block_13"
+    }
+  ],
+  "source_revision": "e704a4560b6377caf17c7f3ecaefeaa80aab3fc80d9dad8eeb991c5a630d9df4",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

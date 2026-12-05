@@ -36,15 +36,29 @@
 # GitHub Pages serves those generated files without a page-generator plugin.
 
 - slug: formal-sciences
-  overview: "Mathematics describes abstract structures; logic examines valid reasoning; computer science studies computation. Probability and statistics connect models to uncertain evidence, while systems and information theory study relationships and communication."
+  overview: "Mathematics describes abstract structures; logic examines valid reasoning; computer science studies computation. Probability and statistics connect models to uncertain evidence, while systems and information theory study relationships and communication. Across these fields, the central question is what follows from a clearly stated starting point. Learning to separate assumptions, representations, and conclusions makes it easier to move between a proof, a program, and a model of uncertainty."
   terms:
   - term: "Structure"
     def: "objects and the relationships or rules connecting them"
+  - term: "Assumption"
+    def: "a statement taken as a starting point for reasoning"
   - term: "Proof"
     refs: "mathematics-proof"
     def: "a logical argument establishing a claim from stated assumptions"
   - term: "Model"
     def: "a representation used to reason about a system or situation"
+  - term: "Variable"
+    def: "a symbol that can stand for different values"
+  - term: "Function"
+    def: "a rule that assigns exactly one output to each allowed input"
+  - term: "Set"
+    def: "a collection of distinct objects considered together"
+  - term: "Algorithm"
+    def: "a finite sequence of precise instructions for carrying out a task"
+  - term: "Probability"
+    def: "a numerical measure of how likely an event is, from zero to one"
+  - term: "Information"
+    def: "content that distinguishes among possibilities and can reduce uncertainty"
   title: "Formal Sciences"
   summary: "The study of formal systems: what follows from what, and what can be computed."
   definition: Formal sciences study abstract structures using explicit rules and logical
@@ -64,7 +78,7 @@
     a: a proof from that system’s assumptions
   subdisciplines:
     - slug: mathematics
-      overview: "Begin with numbers and operations, then use algebra to describe unknown quantities and relationships. Geometry studies shape, calculus studies change, linear algebra organizes many quantities together, and discrete mathematics develops counting and proof for separate objects."
+      overview: "Begin with numbers and operations, then use algebra to describe unknown quantities and relationships. Geometry studies shape, calculus studies change, linear algebra organizes many quantities together, and discrete mathematics develops counting and proof for separate objects. These branches share a concern with relationships that can be stated precisely and checked by reasoning. The learning path moves from calculating with particular values to expressing general rules, then explaining why those rules hold and where they apply."
       title: "Mathematics"
       summary: "Structure, quantity, and proof — the algebra, analysis, and discrete mathematics the rest of this depends on."
       definition: Mathematics studies numbers, shapes, patterns, and what follows from precisely
@@ -73,20 +87,26 @@
         area of twelve square metres; the same multiplication works for a floor of any shape
         made from those tiles.
       terms:
-      - term: axiom
+      - term: "number"
+        def: "a mathematical object used to express quantity or position"
+      - term: "variable"
+        def: "a symbol representing a value that can change or is not yet known"
+      - term: "function"
+        def: "a rule assigning exactly one output to each allowed input"
+      - term: "axiom"
         refs: "mathematics-proof"
-        def: a starting rule accepted without proof
-      - term: theorem
-        refs: "mathematics-proof"
-        def: a statement proved from the axioms
-      - term: proof
+        def: "a starting rule accepted without proof"
+      - term: "proof"
         refs: "mathematics-proof"
         def: "a sequence of valid deductions from assumptions and previously established results"
-      - term: conjecture
-        def: a statement believed true but not yet proved
-      - term: counterexample
+      - term: "theorem"
+        refs: "mathematics-proof"
+        def: "a statement proved from the axioms"
+      - term: "conjecture"
+        def: "a statement believed true but not yet proved"
+      - term: "counterexample"
         refs: "logic-counterexamples"
-        def: one case that shows a general claim false
+        def: "one case that shows a general claim false"
       core:
       - q: "What distinguishes a mathematical proof from checking examples?"
         a: "it covers every case satisfying its assumptions"
@@ -139,7 +159,7 @@
 
     - slug: logic
       definition_refs: "logic-arguments"
-      overview: "Start by identifying claims and reasons in ordinary language. Propositional and predicate logic make their structure explicit; proof theory studies formal derivations, incompleteness examines their limits, and logic programming uses proof search to compute."
+      overview: "Start by identifying claims and reasons in ordinary language. Propositional and predicate logic make their structure explicit; proof theory studies formal derivations, incompleteness examines their limits, and logic programming uses proof search to compute. The connecting task is to make the steps of reasoning visible. Distinguishing a statement's truth from an argument's structure helps explain both why some conclusions are guaranteed and why plausible reasoning can still fail."
       title: "Logic"
       summary: "Formal reasoning and its mechanization: propositional and predicate logic, proof theory, and logic programming."
       definition: Logic studies how reasons support a conclusion and when a conclusion must
@@ -147,29 +167,29 @@
       example: All whales are mammals; a blue whale is a whale; therefore a blue whale is
         a mammal. The conclusion follows from the two starting statements.
       terms:
-      - term: argument
+      - term: "premise"
         refs: "logic-arguments"
-        def: premises offered in support of a conclusion
-      - term: premise
+        def: "a statement an argument starts from"
+      - term: "conclusion"
         refs: "logic-arguments"
-        def: a statement an argument starts from
-      - term: conclusion
+        def: "the statement an argument is meant to establish"
+      - term: "argument"
         refs: "logic-arguments"
-        def: the statement an argument is meant to establish
-      - term: validity
-        def: the premises cannot be true while the conclusion is false
-      - term: soundness
-        def: validity plus all premises actually true
-      - term: formal system
-        def: precisely specified statements, starting assumptions, and rules of inference
-      - term: consistency
-        def: never proving both a statement and its negation
-      - term: axiom
+        def: "premises offered in support of a conclusion"
+      - term: "validity"
+        def: "the premises cannot be true while the conclusion is false"
+      - term: "soundness"
+        def: "validity plus all premises actually true"
+      - term: "axiom"
         refs: "mathematics-proof"
-        def: a starting statement accepted within a formal system
-      - term: inference rule
+        def: "a starting statement accepted within a formal system"
+      - term: "inference rule"
         refs: "mathematics-proof"
-        def: a rule for deriving a statement from other statements
+        def: "a rule for deriving a statement from other statements"
+      - term: "formal system"
+        def: "precisely specified statements, starting assumptions, and rules of inference"
+      - term: "consistency"
+        def: "never proving both a statement and its negation"
       core:
       - q: "What relationship does logic study in an argument?"
         refs: "logic-arguments"
@@ -221,7 +241,7 @@
 
     - slug: computer-science
       definition_refs: "cs-computation"
-      overview: "Computation and abstraction establish what a program does. Data structures and algorithms connect representation to efficient procedures; architecture explains the machine beneath them, while language theory and computability examine meaning, guarantees, and limits."
+      overview: "Computation and abstraction establish what a program does. Data structures and algorithms connect representation to efficient procedures; architecture explains the machine beneath them, while language theory and computability examine meaning, guarantees, and limits. The same problem can have many representations and procedures, with different costs and limitations. Following that connection from an input to a result gives the separate topics a common purpose: explaining what computation can accomplish and how to organize it."
       title: "Computer Science"
       summary: "Computation itself — algorithms, complexity, type theory, and languages."
       definition: Computer science studies how information can be represented and processed,
@@ -363,7 +383,7 @@
             - natural-sciences/physics/electricity-and-magnetism
 
     - slug: statistics-and-probability
-      overview: "Describe the observations first, then use probability and distributions to model uncertainty. Inference and regression connect samples to broader claims; experiment design asks what evidence can support a causal explanation."
+      overview: "Describe the observations first, then use probability and distributions to model uncertainty. Inference and regression connect samples to broader claims; experiment design asks what evidence can support a causal explanation. The central distinction is between what the data directly show and what a model allows us to infer. Sampling, measurement, and assumptions determine how far a conclusion can extend beyond the observations that produced it."
       title: "Statistics &amp; Probability"
       summary: "Reasoning under uncertainty: distributions, inference, and experiment design."
       definition: Probability studies uncertainty using models; statistics uses data to
@@ -372,27 +392,26 @@
         whether that model fits the coin; a short run of heads alone does not settle the
         question.
       terms:
-      - term: model
-        def: a simplified mathematical account of a process
-      - term: null hypothesis
-        def: a specific claim used as the starting point for a statistical test
-      - term: p-value
-        def: under the null model, the probability of a test result at least as extreme
-          as the observed one
-      - term: confidence interval
-        refs: "statistics-confidence"
-        def: an estimated range from a method with a stated long-run coverage rate
-      - term: confounder
-        refs: "psychology-research-terms"
-        def: a common cause that can distort an apparent cause-and-effect relationship
-      - term: randomization
-        refs: "psychology-research-terms"
-        def: assigning treatment by chance
-      - term: correlation
+      - term: "variable"
+        def: "a characteristic whose value can differ across observations"
+      - term: "model"
+        def: "a simplified mathematical account of a process"
+      - term: "correlation"
         refs: "psychology-research-terms"
         def: "a statistical association between variables"
-      - term: variable
-        def: a characteristic whose value can differ across observations
+      - term: "confounder"
+        refs: "psychology-research-terms"
+        def: "a common cause that can distort an apparent cause-and-effect relationship"
+      - term: "randomization"
+        refs: "psychology-research-terms"
+        def: "assigning treatment by chance"
+      - term: "null hypothesis"
+        def: "a specific claim used as the starting point for a statistical test"
+      - term: "p-value"
+        def: "under the null model, the probability of a test result at least as extreme as the observed one"
+      - term: "confidence interval"
+        refs: "statistics-confidence"
+        def: "an estimated range from a method with a stated long-run coverage rate"
       core:
       - q: "A coin model predicts the chance of heads. Is this probability or statistics?"
         a: "probability"
@@ -447,7 +466,7 @@
           summary: "Randomization, confounding, and what earns a causal claim."
 
     - slug: systems-and-information-theory
-      overview: "Systems thinking establishes boundaries and relationships. Feedback explains regulation, information theory examines communication, and complexity studies collective patterns; networks and cybernetics connect those views to structure and control."
+      overview: "Systems thinking establishes boundaries and relationships. Feedback explains regulation, information theory examines communication, and complexity studies collective patterns; networks and cybernetics connect those views to structure and control. The shared perspective looks beyond isolated components to their connections. Choosing a boundary, tracing what crosses it, and identifying how information changes behavior make it possible to compare systems that otherwise seem unrelated."
       title: "Systems &amp; Information Theory"
       summary: "Feedback, constraint, entropy, and the limits of what a channel can carry."
       definition: Systems theory studies how connected parts behave together; information
@@ -548,7 +567,7 @@
 
 - slug: natural-sciences
   definition_refs: "biology-science"
-  overview: "Physics studies matter, energy, and interactions; chemistry studies substances and transformations; biology studies living systems. Earth science connects rocks, water, air, and life, while astronomy extends observation and physical explanation beyond Earth."
+  overview: "Physics studies matter, energy, and interactions; chemistry studies substances and transformations; biology studies living systems. Earth science connects rocks, water, air, and life, while astronomy extends observation and physical explanation beyond Earth. The branches differ in scale and subject, but connect observations to explanations that can be questioned and tested. Following matter, energy, and change across those scales helps connect an individual process to the larger systems in which it occurs."
   terms:
   - term: "Observation"
     refs: "physics-models"
@@ -559,6 +578,20 @@
   - term: "Model"
     refs: "physics-models"
     def: "a simplified representation used to explain or predict behavior"
+  - term: "Measurement"
+    def: "a comparison that expresses a property as a value with a unit or agreed scale"
+  - term: "Variable"
+    def: "a property that can take different values, such as temperature or mass"
+  - term: "Experiment"
+    def: "a planned test that changes or controls conditions to examine what happens"
+  - term: "Theory"
+    def: "a broad explanation supported by evidence that connects observations and makes testable predictions"
+  - term: "System"
+    def: "a set of interacting parts considered together, with a boundary separating it from its surroundings"
+  - term: "Matter"
+    def: "anything that has mass and occupies space"
+  - term: "Energy"
+    def: "a conserved physical quantity that can be transferred between systems and transformed between forms"
   title: "Natural Sciences"
   summary: "The physical world and the laws that describe it, from particles to ecosystems."
   definition: Natural sciences investigate the physical and living world through observation,
@@ -572,7 +605,7 @@
   subdisciplines:
     - slug: physics
       definition_refs: "physics-models"
-      overview: "Measurement makes physical claims testable. Mechanics, energy, fields, and waves explain broad patterns of behavior; relativity and quantum mechanics examine settings where everyday models need to change."
+      overview: "Measurement makes physical claims testable. Mechanics, energy, fields, and waves explain broad patterns of behavior; relativity and quantum mechanics examine settings where everyday models need to change. The connecting method is to describe a system, identify its interactions, and compare a prediction with measurement. Units, conservation principles, and the limits of a model recur across the subject, even when the objects and scales being studied change."
       title: "Physics"
       summary: "Matter, energy, and motion — classical mechanics through quantum theory and relativity."
       definition: Physics studies matter, energy, motion, and the interactions that shape
@@ -646,7 +679,7 @@
             - natural-sciences/chemistry/atomic-theory
 
     - slug: chemistry
-      overview: "Atomic structure and the periodic table explain patterns among elements. Bonding connects atoms to substances; reactions track their rearrangement, thermochemistry and kinetics address energy and rate, and organic chemistry explores carbon compounds."
+      overview: "Atomic structure and the periodic table explain patterns among elements. Bonding connects atoms to substances; reactions track their rearrangement, thermochemistry and kinetics address energy and rate, and organic chemistry explores carbon compounds. The subject links what can be observed in a substance to the arrangement and behavior of its particles. Keeping track of composition, structure, and energy explains why materials differ and why a possible transformation may proceed quickly, slowly, or hardly at all."
       title: "Chemistry"
       summary: "Composition and reaction, and the bridge from physics up to biology."
       definition: Chemistry studies what substances are made of, their properties, and how
@@ -721,7 +754,7 @@
 
     - slug: biology
       definition_refs: "biology-science"
-      overview: "Cells provide a starting point for understanding life. Genetics explains inheritance, metabolism explains chemical work, evolution connects generations, physiology connects organs, and ecology connects organisms to their surroundings."
+      overview: "Cells provide a starting point for understanding life. Genetics explains inheritance, metabolism explains chemical work, evolution connects generations, physiology connects organs, and ecology connects organisms to their surroundings. The organizing connection runs from molecules to cells, organisms, and populations. Function explains how living systems operate now; evolutionary history helps explain how their shared features and differences arose. Both perspectives matter when moving between levels of organization."
       title: "Biology"
       summary: "Living systems across scales: molecules, cells, organisms, and ecosystems."
       definition: Biology studies living things, how they function, and how they change
@@ -730,28 +763,26 @@
         an antibiotic. Their descendants can become more common; the bacteria do not choose
         to adapt.
       terms:
-      - term: cell
-        def: the smallest unit that is alive
-      - term: DNA
-        def: deoxyribonucleic acid — a molecule that stores inherited information in its sequence
-      - term: protein
-        def: a chain of amino acids folded to perform a biological role
-      - term: heredity
-        def: offspring resembling their parents
-      - term: variation
-        def: individuals of a kind differing from one another
-      - term: natural selection
-        def: change driven by inherited differences in reproductive success
-      - term: homeostasis
-        def: holding internal conditions steady
-      - term: photosynthesis
-        def: capturing sunlight as chemical energy
-      - term: metabolism
-        def: the chemical reactions that sustain a living system
-      - term: genome
-        def: an organism’s complete set of genetic material
-      - term: pH
-        def: a measure of how acidic or basic a solution is
+      - term: "cell"
+        def: "the smallest unit that is alive"
+      - term: "DNA"
+        def: "deoxyribonucleic acid — a molecule that stores inherited information in its sequence"
+      - term: "protein"
+        def: "a chain of amino acids folded to perform a biological role"
+      - term: "variation"
+        def: "individuals of a kind differing from one another"
+      - term: "natural selection"
+        def: "change driven by inherited differences in reproductive success"
+      - term: "homeostasis"
+        def: "holding internal conditions steady"
+      - term: "photosynthesis"
+        def: "capturing sunlight as chemical energy"
+      - term: "metabolism"
+        def: "the chemical reactions that sustain a living system"
+      - term: "genome"
+        def: "an organism’s complete set of genetic material"
+      - term: "pH"
+        def: "a measure of how acidic or basic a solution is"
       core:
       - q: What is biology's organizing theory?
         a: evolution by natural selection
@@ -799,7 +830,7 @@
           summary: "Populations, communities, and energy flow through ecosystems."
 
     - slug: earth-and-environmental-science
-      overview: "Geology explains the changing solid Earth. Air and oceans move energy and water; climate and material cycles connect these processes over time. Resource and land-use decisions depend on understanding those connections."
+      overview: "Geology explains the changing solid Earth. Air and oceans move energy and water; climate and material cycles connect these processes over time. Resource and land-use decisions depend on understanding those connections. The planet is studied as connected systems operating over different timescales. A change in one part can affect conditions elsewhere, so explanations need both local observations and an account of how materials and energy move between places."
       title: "Earth &amp; Environmental Science"
       summary: "Climate, geology, and hydrology — the planetary systems sustainability work rests on."
       definition: Earth and environmental science studies the planet's rocks, air, water,
@@ -807,19 +838,23 @@
       example: Rain can wear away rock, carry soil into a river, and change the habitat
         downstream. One event connects several Earth systems.
       terms:
-      - term: plate tectonics
+      - term: "plate tectonics"
         refs: "geology-plates"
-        def: the slow motion of the rigid plates that form Earth's surface
-      - term: rock cycle
-        def: processes that transform rocks through formation, breakdown, and recycling
-      - term: deep time
-        def: the billions of years that let slow processes do large work
-      - term: climate forcing
-        def: an imposed change in Earth's energy balance
-      - term: climate feedback
-        def: a response that amplifies or damps a forcing
-      - term: biogeochemical cycle
-        def: one element's route through rock, air, water, and life
+        def: "the slow motion of the rigid plates that form Earth's surface"
+      - term: "rock cycle"
+        def: "processes that transform rocks through formation, breakdown, and recycling"
+      - term: "deep time"
+        def: "the billions of years that let slow processes do large work"
+      - term: "climate forcing"
+        def: "an imposed change in Earth's energy balance"
+      - term: "climate feedback"
+        def: "a response that amplifies or damps a forcing"
+      - term: "biogeochemical cycle"
+        def: "one element's route through rock, air, water, and life"
+      - term: "watershed"
+        def: "an area of land that drains water toward a shared outlet"
+      - term: "ecosystem"
+        def: "organisms and their physical surroundings interacting as a system"
       core:
       - q: What drives plate tectonics?
         refs: "geology-plates"
@@ -866,7 +901,7 @@
           summary: "Extraction, land cover, and environmental assessment."
 
     - slug: astronomy-and-space-science
-      overview: "Observation supplies evidence from distant objects. Celestial mechanics explains motion, planetary and stellar science examine different kinds of bodies, cosmology studies the universe at large, and spaceflight applies these ideas to exploration."
+      overview: "Observation supplies evidence from distant objects. Celestial mechanics explains motion, planetary and stellar science examine different kinds of bodies, cosmology studies the universe at large, and spaceflight applies these ideas to exploration. Much of the subject depends on connecting limited observations to physical models of distant systems. Light, motion, and time provide complementary evidence, while the scale of the question determines whether we study an individual object or the evolution of the universe."
       title: "Astronomy &amp; Space Science"
       summary: "Cosmology, planetary science, and spaceflight."
       definition: Astronomy and space science study objects beyond Earth and how we observe
@@ -874,19 +909,23 @@
       example: Light from a star carries clues about its temperature and composition. Because
         light takes time to travel, we see the star as it was when that light left.
       terms:
-      - term: spectrum
+      - term: "spectrum"
         refs: "astronomy-spectroscopy"
-        def: light split by wavelength
-      - term: nuclear fusion
-        def: light nuclei merging and releasing energy
-      - term: orbit
-        def: a path followed under gravity around another body or shared center
-      - term: redshift
-        def: a shift of observed light toward longer wavelengths
-      - term: galaxy
-        def: a large system of stars, gas, dust, and other matter held together by gravity
-      - term: cosmic microwave background
-        def: light left over from the early universe
+        def: "light split by wavelength"
+      - term: "nuclear fusion"
+        def: "light nuclei merging and releasing energy"
+      - term: "orbit"
+        def: "a path followed under gravity around another body or shared center"
+      - term: "redshift"
+        def: "a shift of observed light toward longer wavelengths"
+      - term: "galaxy"
+        def: "a large system of stars, gas, dust, and other matter held together by gravity"
+      - term: "cosmic microwave background"
+        def: "light left over from the early universe"
+      - term: "light-year"
+        def: "the distance light travels in a vacuum in one year"
+      - term: "luminosity"
+        def: "the total energy an astronomical object emits per unit time"
       core:
       - q: What is nearly all astronomical evidence made of?
         a: light collected from far away
@@ -939,7 +978,7 @@
 
 
 - slug: social-sciences
-  overview: "Economics examines choices and resources; psychology studies behavior and mental processes; sociology examines relationships and institutions. Political science studies collective power, while anthropology and geography connect culture, history, place, and environment."
+  overview: "Economics examines choices and resources; psychology studies behavior and mental processes; sociology examines relationships and institutions. Political science studies collective power, while anthropology and geography connect culture, history, place, and environment. A shared challenge is connecting individual actions with wider patterns without treating every person or society as interchangeable. Research therefore considers how evidence was collected, which groups it describes, and whether an explanation fits the social setting being studied."
   terms:
   - term: "Institution"
     def: "an established arrangement of rules, roles, or social practices"
@@ -947,6 +986,20 @@
     def: "observations used to assess a claim"
   - term: "Causal claim"
     def: "a claim that changing one thing would change another"
+  - term: "Behavior"
+    def: "what people do, individually or in interaction with others"
+  - term: "Culture"
+    def: "learned meanings, practices, and ways of life shared and contested within groups"
+  - term: "Norm"
+    def: "a shared expectation about how people should behave in a particular setting"
+  - term: "Incentive"
+    def: "an expected benefit or cost that can influence a choice"
+  - term: "Population"
+    def: "the complete group of people or cases a study aims to understand"
+  - term: "Sample"
+    def: "the part of a population selected for study"
+  - term: "Correlation"
+    def: "a pattern in which two measured properties vary together; by itself, it does not establish that one causes the other"
   title: "Social Sciences"
   summary: "How people behave, individually and in the systems they build together."
   definition: Social sciences investigate human behavior, relationships, and institutions
@@ -959,7 +1012,7 @@
     a: people act within relationships and institutions
   subdisciplines:
     - slug: economics
-      overview: "Scarcity and incentives introduce choices and tradeoffs. Microeconomics examines individual decisions and markets; macroeconomics examines aggregate activity. Finance, institutions, behavioral research, and econometrics extend and test those explanations."
+      overview: "Scarcity and incentives introduce choices and tradeoffs. Microeconomics examines individual decisions and markets; macroeconomics examines aggregate activity. Finance, institutions, behavioral research, and econometrics extend and test those explanations. The common thread is that choices have consequences for both the decision-maker and others. Models make those connections explicit, while evidence tests how well they describe behavior. Moving between households, firms, and whole economies requires keeping the level of analysis clear."
       title: "Economics"
       summary: "Incentives, production, and allocation — micro, macro, and the behavioral corrections to both."
       definition: Economics studies how people and societies use limited resources and respond
@@ -1040,7 +1093,7 @@
             - formal-sciences/statistics-and-probability/regression-and-modeling
 
     - slug: psychology
-      overview: "Research methods connect claims about minds to evidence. Biological processes, perception, learning, and development explain different aspects of behavior; judgment and clinical psychology apply and test those accounts in consequential settings."
+      overview: "Research methods connect claims about minds to evidence. Biological processes, perception, learning, and development explain different aspects of behavior; judgment and clinical psychology apply and test those accounts in consequential settings. The same behavior can be examined through bodily processes, personal experience, and social circumstances. Connecting those levels requires clear definitions and measurements rather than assuming that an everyday label already supplies an explanation."
       title: "Psychology"
       summary: "Cognition, perception, development, and mental health."
       definition: Psychology studies behavior and mental processes using evidence and systematic
@@ -1048,27 +1101,27 @@
       example: To investigate memory, researchers compare later recall after different study
         methods. They need comparable groups before attributing a difference to the method.
       terms:
-      - term: construct
-        def: a concept such as anxiety that researchers study using observable indicators
-      - term: validity
+      - term: "construct"
+        def: "a concept such as anxiety that researchers study using observable indicators"
+      - term: "operationalization"
         refs: "psychology-research-terms"
-        def: whether a measure captures what it claims to
-      - term: reliability
+        def: "specifying how a concept will be measured or changed in a study"
+      - term: "validity"
+        refs: "psychology-research-terms"
+        def: "whether a measure captures what it claims to"
+      - term: "reliability"
         refs: "psychology-research-terms"
         def: "consistency of measurement under comparable conditions"
-      - term: sample
+      - term: "sample"
         refs: "psychology-research-terms"
         def: "the subset of a population selected for a study"
-      - term: replication
+      - term: "replication"
         refs: "psychology-research-terms"
         def: "repeating a study with new data to assess whether its findings recur"
-      - term: heuristic
-        def: a mental shortcut that can help decisions but may produce errors
-      - term: bias
-        def: a systematic error in one direction
-      - term: operationalization
-        refs: "psychology-research-terms"
-        def: specifying how a concept will be measured or changed in a study
+      - term: "heuristic"
+        def: "a mental shortcut that can help decisions but may produce errors"
+      - term: "bias"
+        def: "a systematic error in one direction"
       core:
       - q: What makes psychology empirical?
         a: claims are tested against measured behavior
@@ -1117,7 +1170,7 @@
 
     - slug: sociology
       definition_refs: "sociology-perspective"
-      overview: "Social theory introduces competing explanations of collective life. Institutions, inequality, identity, and networks examine how social arrangements work; research methods show how to investigate those explanations."
+      overview: "Social theory introduces competing explanations of collective life. Institutions, inequality, identity, and networks examine how social arrangements work; research methods show how to investigate those explanations. The central connection is between personal experience and the social arrangements within which people act. Comparing groups and institutions helps distinguish an individual circumstance from a recurring pattern, while attention to history shows how those arrangements can change."
       title: "Sociology"
       summary: "Institutions, inequality, and the structure of collective life."
       definition: Sociology studies social relationships, groups, and institutions, and
@@ -1125,18 +1178,22 @@
       example: Two equally qualified people may hear about different jobs because their
         networks differ. Relationships can affect opportunity alongside individual skills.
       terms:
-      - term: social structure
-        def: the arrangement of positions people act from
-      - term: institution
-        def: a durable pattern that organizes behavior — family, work, law
-      - term: norm
-        def: an expected behavior that others enforce
-      - term: stratification
-        def: unequal access arranged in persistent layers
-      - term: social capital
-        def: resources reachable through relationships
-      - term: social network
-        def: who is connected to whom
+      - term: "social structure"
+        def: "the arrangement of positions people act from"
+      - term: "institution"
+        def: "a durable pattern that organizes behavior — family, work, law"
+      - term: "norm"
+        def: "an expected behavior that others enforce"
+      - term: "stratification"
+        def: "unequal access arranged in persistent layers"
+      - term: "social capital"
+        def: "resources reachable through relationships"
+      - term: "social network"
+        def: "who is connected to whom"
+      - term: "socialization"
+        def: "the process of learning the norms, roles, and practices of social life"
+      - term: "social role"
+        def: "the behaviors expected of someone occupying a particular social position"
       core:
       - q: "What does a sociological perspective add to explanations of behavior?"
         refs: "sociology-perspective"
@@ -1183,7 +1240,7 @@
           summary: "Ethnography, survey design, and mixed methods."
 
     - slug: political-science
-      overview: "Political theory asks how power is justified. Institutions and comparative politics examine how it is organized; political behavior studies participation, international relations studies interaction among states, and political economy connects power to resources."
+      overview: "Political theory asks how power is justified. Institutions and comparative politics examine how it is organized; political behavior studies participation, international relations studies interaction among states, and political economy connects power to resources. These topics connect decisions to the rules and relationships that make them possible. Studying who can act, whose preferences count, and how authority is challenged helps explain both the stability of political arrangements and the pressures that change them."
       title: "Political Science"
       summary: "Power, governance, and the design of political institutions."
       definition: Political science studies political power, government, and how people
@@ -1252,7 +1309,7 @@
             - social-sciences/economics/macroeconomics
 
     - slug: anthropology-and-geography
-      overview: "Evolution and archaeology study humans over long periods. Ethnography and linguistic anthropology examine cultural life; physical and human geography connect people to places, and spatial analysis investigates patterns across locations."
+      overview: "Evolution and archaeology study humans over long periods. Ethnography and linguistic anthropology examine cultural life; physical and human geography connect people to places, and spatial analysis investigates patterns across locations. Together, these perspectives connect ways of life to the settings in which they develop. Field observation, material evidence, and maps answer different questions, so their usefulness depends on the people, places, and timescales included in the inquiry."
       title: "Anthropology &amp; Geography"
       summary: "Culture and place: ethnography, material culture, and spatial analysis."
       definition: Anthropology studies humans across cultures and time; geography studies
@@ -1260,19 +1317,23 @@
       example: To understand a market, an anthropologist might study trading customs while
         a geographer studies its location and transport connections.
       terms:
-      - term: culture
+      - term: "culture"
         refs: "anthropology-culture"
-        def: learned, shared ways of living
-      - term: ethnography
-        def: research describing social life through sustained engagement and observation
-      - term: reflexivity
-        def: accounting for the observer's effect on what is observed
-      - term: material record
-        def: the objects and remains a people leaves behind
-      - term: map projection
-        def: a rule for flattening the globe — each distorts something
-      - term: spatial autocorrelation
-        def: a pattern in which values at nearby locations are related
+        def: "learned, shared ways of living"
+      - term: "ethnography"
+        def: "research describing social life through sustained engagement and observation"
+      - term: "reflexivity"
+        def: "accounting for the observer's effect on what is observed"
+      - term: "material record"
+        def: "the objects and remains a people leaves behind"
+      - term: "map projection"
+        def: "a rule for flattening the globe — each distorts something"
+      - term: "spatial autocorrelation"
+        def: "a pattern in which values at nearby locations are related"
+      - term: "place"
+        def: "a location understood through its physical features and human meanings"
+      - term: "scale"
+        def: "the spatial or temporal extent at which a pattern is examined"
       core:
       - q: How are cultural practices usually transmitted?
         refs: "anthropology-culture"
@@ -1320,16 +1381,30 @@
 
 
 - slug: humanities
-  overview: "Philosophy examines reasons and values; history interprets evidence about the past. Linguistics studies language, literature studies texts and interpretation, and arts and music connect creative choices to experience and meaning."
+  overview: "Philosophy examines reasons and values; history interprets evidence about the past. Linguistics studies language, literature studies texts and interpretation, and arts and music connect creative choices to experience and meaning. The shared task is to explain how meaning is made and how an interpretation can be supported. Close attention to language, form, and context connects individual works or arguments to wider traditions without assuming that every reader must reach the same judgment."
   terms:
+  - term: "Context"
+    def: "the circumstances relevant to understanding a work or event"
   - term: "Interpretation"
     refs: "literature-close-reading"
     def: "an explanation of meaning supported by reasons and context"
-  - term: "Context"
-    def: "the circumstances relevant to understanding a work or event"
   - term: "Argument"
     refs: "logic-arguments"
     def: "reasons offered in support of a conclusion"
+  - term: "Source"
+    def: "a text, object, testimony, or record used to support inquiry"
+  - term: "Primary source"
+    def: "material examined directly as evidence of the subject being studied, such as a letter, artwork, or recording"
+  - term: "Perspective"
+    def: "a point of view shaped by a person’s position, experience, and assumptions"
+  - term: "Form"
+    def: "the arrangement and expressive features of a work, such as its structure, rhythm, or composition"
+  - term: "Genre"
+    def: "a category of works recognized through shared conventions of form, purpose, or subject"
+  - term: "Language"
+    def: "a system of signs and rules used to express and communicate meaning"
+  - term: "Value"
+    def: "a quality or principle regarded as important, desirable, or worthy of protection"
   title: "Humanities"
   summary: "The interpretive disciplines: meaning, language, history, and the record we leave."
   definition: Humanities study human meanings, values, expression, and experience through
@@ -1342,7 +1417,7 @@
     a: explicit reasons and evidence
   subdisciplines:
     - slug: philosophy
-      overview: "Begin with philosophical questions and argument appraisal. Epistemology and metaphysics examine knowledge and reality; ethics and political philosophy examine values and collective life. Philosophy of mind, language, and science connect these questions to particular domains."
+      overview: "Begin with philosophical questions and argument appraisal. Epistemology and metaphysics examine knowledge and reality; ethics and political philosophy examine values and collective life. Philosophy of mind, language, and science connect these questions to particular domains. The branches share a method of making assumptions explicit and testing whether conclusions follow. Learning to distinguish a question about facts from one about concepts or values helps explain why different philosophical problems call for different kinds of argument."
       title: "Philosophy"
       summary: "Epistemology, metaphysics, ethics, and the philosophy of mind and language."
       definition: Philosophy examines basic questions about knowledge, reality, value, and
@@ -1351,19 +1426,23 @@
         in deciding what to do; knowing the facts helps, but does not by itself settle the
         value judgment.
       terms:
-      - term: argument
+      - term: "premise"
+        def: "a statement offered as a reason for accepting a conclusion"
+      - term: "argument"
         refs: "logic-arguments"
-        def: reasons offered in support of a conclusion
-      - term: epistemology
-        def: the study of what makes a belief knowledge
-      - term: metaphysics
-        def: the study of what exists and what it is
-      - term: ethics
-        def: the study of what one ought to do
-      - term: thought experiment
-        def: an imagined case built to test a principle
-      - term: principle of charity
-        def: engaging the strongest version an argument's words allow
+        def: "reasons offered in support of a conclusion"
+      - term: "counterexample"
+        def: "a case that shows a general claim is false"
+      - term: "thought experiment"
+        def: "an imagined case built to test a principle"
+      - term: "principle of charity"
+        def: "engaging the strongest version an argument's words allow"
+      - term: "epistemology"
+        def: "the study of what makes a belief knowledge"
+      - term: "metaphysics"
+        def: "the study of what exists and what it is"
+      - term: "ethics"
+        def: "the study of what one ought to do"
       core:
       - q: Why make the reasons for a philosophical claim explicit?
         refs: "logic-arguments"
@@ -1425,7 +1504,7 @@
             - social-sciences/political-science/political-theory
 
     - slug: history
-      overview: "Historical method establishes how to reason from surviving evidence. Period studies provide chronological context, while economic, social, scientific, and technological history follow themes across those periods."
+      overview: "Historical method establishes how to reason from surviving evidence. Period studies provide chronological context, while economic, social, scientific, and technological history follow themes across those periods. The central task is to connect claims about change with evidence that survives unevenly. Establishing sequence, comparing sources, and considering alternative explanations helps separate what is known from what is inferred, while keeping later expectations from replacing the circumstances of the time."
       title: "History"
       summary: "How the past gets reconstructed, and the arguments about what it means."
       definition: History investigates the past by interpreting surviving evidence and comparing
@@ -1434,21 +1513,25 @@
         produced for a different purpose, so historians compare them rather than trusting
         either alone.
       terms:
-      - term: source
-        def: anything surviving from the past that carries evidence
-      - term: primary source
+      - term: "source"
+        def: "anything surviving from the past that carries evidence"
+      - term: "primary source"
         refs: "history-firsthand"
         def: "firsthand evidence related to the question studied, including later eyewitness recollections"
-      - term: secondary source
+      - term: "secondary source"
         refs: "history-primary-sources"
         def: "an interpretation or analysis of primary evidence"
-      - term: historiography
+      - term: "historiography"
         refs: "history-primary-sources"
-        def: the study of how histories get written
-      - term: anachronism
-        def: reading a later idea into an earlier time
-      - term: contingency
-        def: the recognition that events could have gone otherwise
+        def: "the study of how histories get written"
+      - term: "anachronism"
+        def: "reading a later idea into an earlier time"
+      - term: "contingency"
+        def: "the recognition that events could have gone otherwise"
+      - term: "chronology"
+        def: "the ordering of events by when they occurred"
+      - term: "corroboration"
+        def: "checking a claim by comparing it with independent evidence"
       core:
       - q: Why ask who produced a historical source?
         refs: "history-primary-sources"
@@ -1497,7 +1580,7 @@
             - social-sciences/economics/institutional-and-development-economics
 
     - slug: linguistics-and-languages
-      overview: "Sounds, word structure, and sentence structure describe how language is organized. Meaning and context explain interpretation; acquisition, social variation, and historical change explain how language develops and differs. Computation provides another way to model these patterns."
+      overview: "Sounds, word structure, and sentence structure describe how language is organized. Meaning and context explain interpretation; acquisition, social variation, and historical change explain how language develops and differs. Computation provides another way to model these patterns. The connecting aim is to explain patterns in actual language use. A sound, word, or sentence gains significance through its relationships to other elements, while speakers and settings show why one description cannot capture every variety or situation."
       title: "Linguistics &amp; Languages"
       summary: "Language structure and acquisition, plus working notes on Italian, Spanish, and Mandarin."
       definition: Linguistics studies how languages are structured, learned, used, and changed.
@@ -1572,7 +1655,7 @@
             - applied-sciences/artificial-intelligence/language-models-and-nlp
 
     - slug: literature
-      overview: "Close reading grounds interpretation in textual evidence. Narrative and poetics examine how works are made; theory offers interpretive frameworks, literary history supplies context, and translation connects works across languages and audiences."
+      overview: "Close reading grounds interpretation in textual evidence. Narrative and poetics examine how works are made; theory offers interpretive frameworks, literary history supplies context, and translation connects works across languages and audiences. The subject connects the details of a work with the larger meanings readers propose. Attention to voice, structure, and language grounds that connection; comparison across periods and cultures reveals how conventions change and why interpretations may differ."
       title: "Literature"
       summary: "Close reading, narrative form, and criticism."
       definition: Literature studies literary works, how they create meaning, and how readers
@@ -1580,20 +1663,24 @@
       example: A story's narrator may praise an action while details invite the reader to
         question it. An interpretation needs evidence from the language and context.
       terms:
-      - term: close reading
+      - term: "close reading"
         refs: "literature-close-reading"
-        def: attending to the words actually on the page
-      - term: form
-        def: the arrangement that shapes a text's meaning
-      - term: narrator
-        def: the voice telling the story, distinct from the author
-      - term: genre
-        def: the conventions a text inherits and plays against
-      - term: interpretation
+        def: "attending to the words actually on the page"
+      - term: "form"
+        def: "the arrangement that shapes a text's meaning"
+      - term: "narrator"
+        def: "the voice telling the story, distinct from the author"
+      - term: "genre"
+        def: "the conventions a text inherits and plays against"
+      - term: "interpretation"
         refs: "literature-close-reading"
-        def: a claim about meaning, answerable to the text
-      - term: critical theory
-        def: a declared lens for reading — historical, feminist, psychoanalytic
+        def: "a claim about meaning, answerable to the text"
+      - term: "critical theory"
+        def: "a declared lens for reading — historical, feminist, psychoanalytic"
+      - term: "imagery"
+        def: "language that evokes sensory experience"
+      - term: "theme"
+        def: "a recurring idea or question developed through a work"
       core:
       - q: What makes an interpretation good?
         refs: "literature-close-reading"
@@ -1638,7 +1725,7 @@
             - humanities/linguistics-and-languages/semantics-and-pragmatics
 
     - slug: arts-and-music
-      overview: "Visual composition and musical fundamentals introduce the materials of making. Art history and musical form connect choices into larger patterns; film combines image, movement, and sound, while aesthetics examines experience and judgment across forms."
+      overview: "Visual composition and musical fundamentals introduce the materials of making. Art history and musical form connect choices into larger patterns; film combines image, movement, and sound, while aesthetics examines experience and judgment across forms. The common task is to connect choices in a work with what an audience can perceive and interpret. Looking and listening closely provides the evidence, while historical and cultural context helps explain the conventions those choices use or challenge."
       title: "Arts &amp; Music"
       summary: "Visual art, music theory, and film."
       definition: Arts and music involve making, performing, interpreting, and studying
@@ -1714,7 +1801,7 @@
 
 - slug: applied-sciences
   definition_refs: "biology-science"
-  overview: "Engineering turns requirements into working systems. Artificial intelligence develops systems that learn and reason; medicine connects evidence to health; agriculture and food systems connect biological production to dependable access to food."
+  overview: "Engineering turns requirements into working systems. Artificial intelligence develops systems that learn and reason; medicine connects evidence to health; agriculture and food systems connect biological production to dependable access to food. The common task is to connect an explanation with an intervention that works under real constraints. Models guide choices, tests reveal limitations, and observed outcomes determine whether a proposed solution meets its purpose in the setting where it will be used."
   terms:
   - term: "Application"
     refs: "biology-science"
@@ -1724,6 +1811,20 @@
   - term: "Evaluation"
     refs: "policy-evaluation"
     def: "assessing results against stated aims and evidence"
+  - term: "System"
+    def: "interacting parts considered together when studying or solving a problem"
+  - term: "Model"
+    def: "a simplified representation used to explain, predict, or test how something works"
+  - term: "Design"
+    def: "the process of choosing how a solution will work to meet stated needs and constraints"
+  - term: "Variable"
+    def: "a property that can change or be measured, such as dose, temperature, or crop yield"
+  - term: "Intervention"
+    def: "a deliberate change intended to influence an outcome"
+  - term: "Risk"
+    def: "the possibility of harm, considered in terms of both its likelihood and its consequences"
+  - term: "Trade-off"
+    def: "a choice in which improving one aim requires giving up something valuable in another"
   title: "Applied Sciences"
   summary: "Scientific knowledge in practice — engineering, artificial intelligence, health, agriculture, and food systems."
   definition: Applied sciences use scientific knowledge and practical investigation
@@ -1736,17 +1837,27 @@
     a: real conditions may differ from the design assumptions
   subdisciplines:
     - slug: engineering
-      overview: "Engineering foundations establish design methods shared across branches. Mechanical, electrical, civil, and chemical engineering apply them to physical systems; software engineering applies them to programs and services. Their problems often require several branches working together."
+      overview: "Engineering foundations establish design methods shared across branches. Mechanical, electrical, civil, and chemical engineering apply them to physical systems; software engineering applies them to programs and services. Their problems often require several branches working together. Across branches, a component is useful only in relation to the system it serves. Requirements establish what success means, models predict behavior, and testing checks the result. Maintenance and changing conditions extend that reasoning beyond the first working design."
       terms:
+      - term: "System"
+        def: "interacting parts organized to perform a function"
       - term: "Requirement"
         refs: "engineering-systems"
         def: "a condition a design must meet"
+      - term: "Model"
+        def: "a simplified representation used to predict or analyze behavior"
+      - term: "Prototype"
+        def: "an early version built to test a design idea"
       - term: "Tradeoff"
         refs: "engineering-systems"
         def: "a choice that improves one aim at the expense of another"
       - term: "Verification"
         refs: "engineering-systems"
         def: "checking whether a design meets its stated requirements"
+      - term: "Validation"
+        def: "checking whether a solution meets its intended users’ needs in its intended setting"
+      - term: "Reliability"
+        def: "the probability of performing a required function under stated conditions for a stated time"
       title: Engineering
       summary: Designing, building, and maintaining physical and software systems under
         practical constraints.
@@ -1760,7 +1871,7 @@
         a: practical requirements and constraints
       subdisciplines:
       - slug: engineering-foundations
-        overview: "The design method connects a practical need to measurable requirements, proposed solutions, and tests. Models, manufacturing limits, and failure analysis help compare alternatives before and after construction."
+        overview: "The design method connects a practical need to measurable requirements, proposed solutions, and tests. Models, manufacturing limits, and failure analysis help compare alternatives before and after construction. The central task is to make design decisions traceable to their purpose. Requirements describe what must be achieved; constraints limit the available choices. Comparing alternatives and recording test results allows later changes to be judged against the same goals."
         title: Engineering Foundations
         summary: 'Shared engineering methods: requirements, constraints, tolerance, and
           safety factors.'
@@ -1769,15 +1880,23 @@
         example: A bridge must carry expected traffic while meeting limits on cost and
           materials. Engineers compare designs and check how each could fail.
         terms:
-        - term: constraint
+        - term: "requirement"
+          def: "a stated capability or condition a solution must meet"
+        - term: "constraint"
           refs: "engineering-systems"
-          def: a condition the design must satisfy — cost, weight, code, deadline
-        - term: load
-          def: the force a structure must carry
-        - term: tolerance
-          def: how far a dimension may deviate and still work
-        - term: factor of safety
-          def: the ratio of a specified failure limit to an expected working load or stress
+          def: "a condition the design must satisfy — cost, weight, code, deadline"
+        - term: "design criterion"
+          def: "a measure used to compare how well alternative designs meet a goal"
+        - term: "prototype"
+          def: "an early version built to test a design idea"
+        - term: "verification"
+          def: "checking whether a design meets its stated requirements"
+        - term: "load"
+          def: "the force a structure must carry"
+        - term: "tolerance"
+          def: "how far a dimension may deviate and still work"
+        - term: "factor of safety"
+          def: "the ratio of a specified failure limit to an expected working load or stress"
         core:
         - q: "What must an engineering design satisfy beyond scientific plausibility?"
           refs: "engineering-systems"
@@ -1800,7 +1919,7 @@
           requires:
           - natural-sciences/physics/measurement-and-units
       - slug: mechanical-engineering
-        overview: "Mechanics of materials asks how parts carry forces and deform. Thermodynamics and fluid mechanics track energy and flowing material. A machine design often needs both views to work reliably."
+        overview: "Mechanics of materials asks how parts carry forces and deform. Thermodynamics and fluid mechanics track energy and flowing material. A machine design often needs both views to work reliably. The shared method is to identify the system, its loads, and the exchanges across its boundary. Geometry and material properties then connect forces to deformation, while energy and flow accounting connect individual parts to the performance of the machine."
         title: Mechanical Engineering
         summary: Mechanics, materials, heat transfer, and fluid systems.
         definition: Mechanical engineering designs and analyzes machines and systems involving
@@ -1808,14 +1927,24 @@
         example: A pump design must move enough water while its shaft withstands the applied
           load.
         terms:
-        - term: stress
+        - term: "force"
+          def: "a push or pull that can change motion or deform a body"
+        - term: "torque"
+          def: "the turning effect of a force about an axis"
+        - term: "work"
+          def: "energy transferred when a force acts through a displacement"
+        - term: "heat"
+          def: "energy transferred because of a temperature difference"
+        - term: "pressure"
+          def: "normal force per unit area on a surface"
+        - term: "stress"
           refs: "mechanics-stress"
-          def: force per unit area inside a material
-        - term: strain
+          def: "force per unit area inside a material"
+        - term: "strain"
           refs: "mechanics-stress"
-          def: deformation relative to original size
-        - term: control volume
-          def: a chosen region used to account for flows and stored quantities
+          def: "deformation relative to original size"
+        - term: "control volume"
+          def: "a chosen region used to account for flows and stored quantities"
         core:
         - q: Why use stress rather than total force to compare loads on parts?
           refs: "mechanics-stress"
@@ -1840,7 +1969,7 @@
           - natural-sciences/physics/energy-and-thermodynamics
           - applied-sciences/engineering/engineering-foundations/engineering-method-and-design
       - slug: electrical-engineering
-        overview: "Circuits explain how electrical components transfer energy and signals. Control systems use measurements and corrective actions to guide behavior, connecting the circuit to the process it operates."
+        overview: "Circuits explain how electrical components transfer energy and signals. Control systems use measurements and corrective actions to guide behavior, connecting the circuit to the process it operates. The subject connects physical behavior with useful functions such as powering, measuring, and regulating. Understanding an individual component is the starting point; understanding how connected components exchange energy and information explains the behavior of the complete device."
         title: Electrical Engineering
         summary: Circuits, electronics, signals, and feedback control.
         definition: Electrical engineering designs systems that transfer or process electrical
@@ -1848,14 +1977,24 @@
         example: A motor controller measures speed and adjusts its electrical input to
           maintain a target speed.
         terms:
-        - term: current
+        - term: "charge"
+          def: "a property of matter that determines its electric interactions"
+        - term: "current"
           refs: "circuits-current"
-          def: the rate at which charge passes a point
-        - term: voltage
+          def: "the rate at which charge passes a point"
+        - term: "voltage"
           refs: "circuits-potential"
-          def: electric potential energy difference per unit charge
-        - term: feedback control
-          def: control that adjusts action using a measurement of the result
+          def: "electric potential energy difference per unit charge"
+        - term: "resistance"
+          def: "opposition to current, expressed as voltage divided by current for a resistive element"
+        - term: "circuit"
+          def: "connected electrical components forming paths through which current can flow"
+        - term: "power"
+          def: "the rate at which electrical energy is transferred or converted"
+        - term: "signal"
+          def: "a changing quantity that represents or carries information"
+        - term: "feedback control"
+          def: "control that adjusts action using a measurement of the result"
         core:
         - q: What does voltage compare between two points?
           refs: "circuits-potential"
@@ -1880,7 +2019,7 @@
           - formal-sciences/systems-and-information-theory/feedback-and-control
           - applied-sciences/engineering/engineering-foundations/engineering-method-and-design
       - slug: civil-engineering
-        overview: "Civil and structural engineering connect infrastructure to the forces, ground conditions, and practical requirements it must handle. Tracing forces through the whole structure gives each component and connection a purpose."
+        overview: "Civil and structural engineering connect infrastructure to the forces, ground conditions, and practical requirements it must handle. Tracing forces through the whole structure gives each component and connection a purpose. The design must connect the behavior of materials and components to the performance of infrastructure in use. Ground, loading, construction, and maintenance conditions all matter, so analyzing an isolated member is only one step toward understanding the complete structure."
         title: Civil Engineering
         summary: Structures, geotechnics, water systems, and infrastructure.
         definition: Civil engineering designs and maintains infrastructure such as roads,
@@ -1888,13 +2027,23 @@
         example: A bridge design must carry forces through its connections and supports
           into the ground.
         terms:
-        - term: load path
-          def: the route through which forces pass to supports and the ground
-        - term: equilibrium
+        - term: "load"
+          def: "an applied force or other action that a structure must withstand"
+        - term: "load path"
+          def: "the route through which forces pass to supports and the ground"
+        - term: "equilibrium"
           refs: "statics-equilibrium"
-          def: a state with zero net force and zero net turning effect
-        - term: buckling
-          def: loss of stability in which a compressed member bends sideways
+          def: "a state with zero net force and zero net turning effect"
+        - term: "stress"
+          def: "internal force per unit area in a material"
+        - term: "strain"
+          def: "deformation measured relative to an original dimension"
+        - term: "buckling"
+          def: "loss of stability in which a compressed member bends sideways"
+        - term: "foundation"
+          def: "the part of a structure that transfers its loads to soil or rock"
+        - term: "serviceability"
+          def: "the ability to remain usable without excessive deformation, vibration, or damage"
         core:
         - q: Why inspect connections in a load path?
           a: forces must pass through them
@@ -1912,7 +2061,7 @@
           - applied-sciences/engineering/engineering-foundations/engineering-method-and-design
           - applied-sciences/engineering/mechanical-engineering/mechanics-of-materials
       - slug: chemical-engineering
-        overview: "Process engineering connects individual transformations into a working plant. Material and energy accounting link each processing step to the behavior of the whole, especially when moving from laboratory to larger equipment."
+        overview: "Process engineering connects individual transformations into a working plant. Material and energy accounting link each processing step to the behavior of the whole, especially when moving from laboratory to larger equipment. The central question is how a desired transformation can operate as part of a repeatable process. Flows connect equipment, and operating conditions affect what each step can accomplish. Studying those links makes it possible to reason about the plant as a system."
         title: Chemical Engineering
         summary: Material transformations, reactors, separations, and process design.
         definition: Chemical engineering designs processes that transform materials at
@@ -1920,13 +2069,23 @@
         example: Scaling up a mixer requires tracking material flows and how heat transfer
           and mixing change with size.
         terms:
-        - term: mass balance
+        - term: "process"
+          def: "a sequence of operations that transforms materials into desired products"
+        - term: "unit operation"
+          def: "a basic processing step such as mixing or separation"
+        - term: "flow rate"
+          def: "the amount of material passing a point per unit time"
+        - term: "mass balance"
           refs: "chemical-mass-balance"
-          def: an account of mass entering, leaving, and accumulating
-        - term: unit operation
-          def: a basic processing step such as mixing or separation
-        - term: scale-up
-          def: adapting a process to a larger operating size
+          def: "an account of mass entering, leaving, and accumulating"
+        - term: "energy balance"
+          def: "an account of energy entering, leaving, and accumulating in a system"
+        - term: "heat transfer"
+          def: "energy movement driven by a temperature difference"
+        - term: "reaction rate"
+          def: "how quickly a chemical reaction consumes reactants or forms products"
+        - term: "scale-up"
+          def: "adapting a process to a larger operating size"
         core:
         - q: In steady operation without accumulation, how do total mass flows compare?
           refs: "chemical-mass-balance"
@@ -1946,7 +2105,7 @@
           - applied-sciences/engineering/engineering-foundations/engineering-method-and-design
           - applied-sciences/engineering/mechanical-engineering/thermodynamics-and-fluids
       - slug: software-engineering
-        overview: "Programming and version control establish how software is built and changed. Design and data modeling organize it; testing, distributed systems, security, and operations address how its parts work together and behave in use."
+        overview: "Programming and version control establish how software is built and changed. Design and data modeling organize it; testing, distributed systems, security, and operations address how its parts work together and behave in use. The connecting problem is managing change without losing an understanding of behavior. Clear boundaries, shared records, and evidence from tests and operation let people reason about a system that is too large to hold in mind all at once."
         title: Software Engineering
         summary: Architecture, testing, operations, and the craft of building systems
           that survive contact with users.
@@ -2025,7 +2184,7 @@
           requires:
           - formal-sciences/mathematics/discrete-mathematics
     - slug: artificial-intelligence
-      overview: "Start by clarifying what an intelligent system is meant to do. Symbolic search and learning offer different ways to build it; neural networks and language models develop the learning approach. Agents connect models to actions, while evaluation checks behavior against intended goals."
+      overview: "Start by clarifying what an intelligent system is meant to do. Symbolic search and learning offer different ways to build it; neural networks and language models develop the learning approach. Agents connect models to actions, while evaluation checks behavior against intended goals. The connecting questions concern the task, the available information, and the evidence of success. Keeping these explicit helps distinguish a method's internal workings from what it actually achieves, especially when the setting differs from the one used to develop it."
       title: "Artificial Intelligence &amp; Machine Learning"
       summary: "Machine learning, symbolic reasoning, agents, and AI-assisted development."
       definition: Artificial intelligence studies and builds systems that perform tasks
@@ -2112,7 +2271,7 @@
             - humanities/philosophy/critical-thinking
 
     - slug: medicine-and-health-sciences
-      overview: "Structure and normal function provide the context for biochemical processes and disease. Epidemiology examines populations, clinical evidence supports decisions about individuals, and public health connects prevention and care to the organization of services."
+      overview: "Structure and normal function provide the context for biochemical processes and disease. Epidemiology examines populations, clinical evidence supports decisions about individuals, and public health connects prevention and care to the organization of services. These levels connect mechanisms within the body to patterns of health across communities. Understanding what a study measures, whom it describes, and which question it answers is essential when relating biological explanations to clinical and public-health evidence."
       title: "Medicine &amp; Health Sciences"
       summary: "Physiology, epidemiology, and public health."
       definition: Medicine and health sciences study health and illness and ways to prevent,
@@ -2190,7 +2349,7 @@
             - professional-disciplines/public-policy/policy-analysis
 
     - slug: agriculture-and-food-systems
-      overview: "Soil and plant science explain the conditions for production. Water, nutrients, pest management, and technology support field decisions; food systems connect those decisions to distribution, access, and security."
+      overview: "Soil and plant science explain the conditions for production. Water, nutrients, pest management, and technology support field decisions; food systems connect those decisions to distribution, access, and security. The common perspective follows a connected chain from growing conditions to the people who use the output. A field-level choice can affect later handling, resource use, and reliability, so production is understood alongside the wider system that supports it."
       title: "Agriculture &amp; Food Systems"
       summary: "Agronomy, soil science, and the supply chains that move food."
       definition: Agriculture produces crops and livestock; food systems connect production
@@ -2268,7 +2427,7 @@
 
 
 - slug: professional-disciplines
-  overview: "Business coordinates organizations and resources; law establishes recognized rules and procedures. Education develops learning, public policy organizes collective responses, and design shapes usable products and services."
+  overview: "Business coordinates organizations and resources; law establishes recognized rules and procedures. Education develops learning, public policy organizes collective responses, and design shapes usable products and services. The shared challenge is to turn knowledge into justified action among people with different responsibilities and interests. Evidence informs a decision, standards guide its execution, and accountability makes its reasons and consequences open to examination."
   terms:
   - term: "Practice"
     def: "the methods and activities used to carry out work"
@@ -2276,6 +2435,20 @@
     def: "a reasoned decision made with the evidence and context available"
   - term: "Accountability"
     def: "responsibility for explaining decisions and their consequences"
+  - term: "Stakeholder"
+    def: "a person or group affected by, able to influence, or interested in a decision"
+  - term: "Objective"
+    def: "a result that a person or organization intends to achieve"
+  - term: "Evidence"
+    def: "information used to assess whether a claim or proposed action is well supported"
+  - term: "Standard"
+    def: "an agreed requirement or benchmark used to assess work, conduct, or results"
+  - term: "Ethics"
+    def: "reasoning about what people ought to do and how their actions affect others"
+  - term: "Resource"
+    def: "something available for carrying out work, such as time, money, materials, or expertise"
+  - term: "Trade-off"
+    def: "a choice that balances competing aims when they cannot all be fully achieved"
   title: "Professional Disciplines"
   summary: "The practices of organized work: running things, teaching, governing, and the rules all three operate under."
   definition: Professional disciplines develop the knowledge, judgment, and practices
@@ -2288,7 +2461,7 @@
     a: the same action can have different effects in different settings
   subdisciplines:
     - slug: business-and-management
-      overview: "Accounting describes financial activity and finance examines the use of capital. Strategy, marketing, and operations connect goals to customers and delivery; organizational behavior and leadership address people, while entrepreneurship brings these concerns together under uncertainty."
+      overview: "Accounting describes financial activity and finance examines the use of capital. Strategy, marketing, and operations connect goals to customers and delivery; organizational behavior and leadership address people, while entrepreneurship brings these concerns together under uncertainty. The connecting question is how an organization's choices fit together. Financial results, customer experience, workflow, and working relationships describe different parts of the same activity; improving one part requires understanding its effects on the others."
       title: "Business &amp; Management"
       summary: "Strategy, finance, operations, and organizational design."
       definition: Business and management study how organizations coordinate people and
@@ -2373,7 +2546,7 @@
           summary: "Opportunity, validation, fundraising, and early-stage execution."
 
     - slug: law
-      overview: "Legal systems and sources establish where rules come from. Constitutional and administrative law address public authority; contracts, torts, and intellectual property address different kinds of claims and rights. Jurisprudence examines the reasoning and authority underlying them."
+      overview: "Legal systems and sources establish where rules come from. Constitutional and administrative law address public authority; contracts, torts, and intellectual property address different kinds of claims and rights. Jurisprudence examines the reasoning and authority underlying them. The common method connects an authoritative source to a question within a particular legal system. Identifying the relevant institutions, interpreting the rule, and distinguishing facts from legal conclusions gives the individual fields a shared framework for study."
       title: "Law"
       summary: "Contracts, intellectual property, regulation, and how legal systems are structured."
       definition: Law studies the rules recognized by legal systems, their sources, and
@@ -2381,31 +2554,27 @@
       example: A dispute about a promise depends on the applicable legal system and the
         facts. A rule from one country or court does not automatically govern another.
       terms:
-      - term: statute
-        def: law written by a legislature
-      - term: precedent
-        def: an earlier court decision used as authority in a later case
-      - term: holding
-        def: the rule a decision actually settles
-      - term: common law
-        def: a system where judicial decisions are a primary source of law
-      - term: civil law
-        def: a system where the written code is the primary source
-      - term: contract
-        def: an agreement the law will enforce
-      - term: consideration
+      - term: "statute"
+        def: "law written by a legislature"
+      - term: "precedent"
+        def: "an earlier court decision used as authority in a later case"
+      - term: "holding"
+        def: "the rule a decision actually settles"
+      - term: "common law"
+        def: "a system where judicial decisions are a primary source of law"
+      - term: "contract"
+        def: "an agreement the law will enforce"
+      - term: "consideration"
         refs: "law-consideration"
-        def: a bargained-for exchange required for many common-law contracts
-      - term: tort
-        def: a civil wrong for which law provides a remedy
-      - term: negligence
-        def: the tort of causing harm by failing to take reasonable care
-      - term: burden of proof
-        def: the obligation to establish a claim to the required evidential standard
-      - term: jurisprudence
-        def: the study of what law is, and of its relation to morality
-      - term: jurisdiction
-        def: a legal authority’s area or scope of power
+        def: "a bargained-for exchange required for many common-law contracts"
+      - term: "tort"
+        def: "a civil wrong for which law provides a remedy"
+      - term: "negligence"
+        def: "the tort of causing harm by failing to take reasonable care"
+      - term: "burden of proof"
+        def: "the obligation to establish a claim to the required evidential standard"
+      - term: "jurisdiction"
+        def: "a legal authority’s area or scope of power"
       core:
       - q: Why identify the jurisdiction before applying a legal rule?
         a: different legal systems may apply different rules
@@ -2458,7 +2627,7 @@
             - humanities/philosophy/political-philosophy
 
     - slug: education-and-pedagogy
-      overview: "Learning theory informs instructional choices. Curriculum connects goals to activities, assessment checks what learners can do, and equity examines who can participate. Technology is evaluated by how it supports those purposes."
+      overview: "Learning theory informs instructional choices. Curriculum connects goals to activities, assessment checks what learners can do, and equity examines who can participate. Technology is evaluated by how it supports those purposes. The central connection is between what learners should understand and the experiences that help them develop it. Teaching choices, opportunities to practice, and evidence of progress must fit together, while remaining responsive to differences among learners and settings."
       title: "Education &amp; Pedagogy"
       summary: "Learning theory, curriculum design, and assessment."
       definition: Education and pedagogy study learning, teaching, and how to make learning
@@ -2537,7 +2706,7 @@
             - applied-sciences/engineering/software-engineering/programming-fundamentals
 
     - slug: public-policy
-      overview: "The policy process connects public concerns to decisions. Analysis compares alternatives; implementation turns decisions into action; evaluation checks their effects. Cost-benefit analysis and distributive justice examine different grounds for judging results."
+      overview: "The policy process connects public concerns to decisions. Analysis compares alternatives; implementation turns decisions into action; evaluation checks their effects. Cost-benefit analysis and distributive justice examine different grounds for judging results. The connecting question is how a public intention becomes an outcome people experience. Following a proposal from its definition through delivery and review reveals where evidence, institutional capacity, and competing values affect the choice and its consequences."
       title: "Public Policy &amp; Administration"
       summary: "Policy analysis, program evaluation, and public administration."
       definition: Public policy studies collective problems, government responses, and the
@@ -2545,20 +2714,24 @@
       example: After a bus service expands, employment rises. Evaluation asks whether employment
         would have risen anyway before crediting the service with the change.
       terms:
-      - term: policy
-        def: a government's chosen course of action — or inaction
-      - term: policy analysis
-        def: comparing alternative actions against explicit criteria
-      - term: cost-benefit analysis
-        def: valuing a policy's gains and losses in common units
-      - term: discounting
-        def: counting later costs and benefits as worth less than present ones
-      - term: counterfactual
+      - term: "policy"
+        def: "a government's chosen course of action — or inaction"
+      - term: "policy analysis"
+        def: "comparing alternative actions against explicit criteria"
+      - term: "cost-benefit analysis"
+        def: "valuing a policy's gains and losses in common units"
+      - term: "discounting"
+        def: "counting later costs and benefits as worth less than present ones"
+      - term: "counterfactual"
         refs: "policy-evaluation"
-        def: what would have happened without the program
-      - term: implementation
+        def: "what would have happened without the program"
+      - term: "implementation"
         refs: "policy-evaluation"
-        def: the machinery that turns a decision into delivery
+        def: "the machinery that turns a decision into delivery"
+      - term: "stakeholder"
+        def: "a person or group affected by or able to influence a policy"
+      - term: "equity"
+        def: "fairness in how a policy distributes benefits, burdens, and opportunities"
       core:
       - q: What is the first step of policy analysis?
         a: defining the problem
@@ -2610,7 +2783,7 @@
             - humanities/philosophy/political-philosophy
 
     - slug: design
-      overview: "Design fundamentals establish a process of inquiry, making, and testing. Typography and interaction shape how people encounter a product; accessibility examines barriers, design systems coordinate recurring choices, and service design connects the wider experience."
+      overview: "Design fundamentals establish a process of inquiry, making, and testing. Typography and interaction shape how people encounter a product; accessibility examines barriers, design systems coordinate recurring choices, and service design connects the wider experience. The connecting task is to understand the relationship between a person's purpose and the system they encounter. A visual choice, an interaction, and a service process each contribute to that relationship; testing checks whether they work together as intended."
       title: "Design"
       summary: "Interaction, visual, and systems design."
       definition: Design develops and tests ways for people to use products, services, and

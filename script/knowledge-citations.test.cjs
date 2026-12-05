@@ -11,13 +11,13 @@ function files(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : e.name === 'index.html' ? [join(dir, e.name)] : []);
 }
 let pages = 0, cited = 0, pending = 0, answers = 0, eligible = 0;
-for (const file of files(join(root, 'knowledge'))) {
+for (const file of [...files(join(root, 'knowledge')), ...files(join(root, 'es/knowledge'))]) {
   const dom = new JSDOM(readFileSync(file, 'utf8'), { url: 'https://example.test/' + file, runScripts: 'outside-only' });
   const d = dom.window.document, main = d.querySelector('main');
   if (!main || d.querySelector('meta[http-equiv="refresh"]')) { dom.window.close(); continue; }
   pages++;
   // The index is a site guide, not a collection of sourced recall material.
-  if (file === join(root, 'knowledge', 'index.html')) {
+  if ([join(root, 'knowledge', 'index.html'), join(root, 'es/knowledge', 'index.html')].includes(file)) {
     assert.equal(main.querySelector('.knowledge-citation[data-citation-status="needed"]'), null,
       'The knowledge index must not display pending citation labels');
     assert.equal(d.querySelector('#knowledge-review-launch'), null,
@@ -29,6 +29,8 @@ for (const file of files(join(root, 'knowledge'))) {
     dom.window.close();
     continue;
   }
+  const numberedSources = new Map();
+  assert.ok(!main.innerHTML.includes('@@citation:'), file + ': unresolved citation number');
   for (const citation of main.querySelectorAll('.knowledge-citation')) {
     assert.ok(['cited', 'needed'].includes(citation.dataset.citationStatus), file);
     if (citation.dataset.citationStatus === 'needed') {
@@ -45,9 +47,21 @@ for (const file of files(join(root, 'knowledge'))) {
       assert.ok(source, 'Unknown source: ' + a.dataset.sourceId);
       for (const field of ['title', 'author', 'work', 'publisher', 'locator', 'url', 'accessed']) assert.ok(source[field], `${a.dataset.sourceId}: missing ${field}`);
       assert.match(source.url, /^https?:\/\//);
-      assert.equal(a.getAttribute('href'), source.url);
+      const id = a.dataset.sourceId;
+      if (!numberedSources.has(id)) numberedSources.set(id, numberedSources.size + 1);
+      const number = numberedSources.get(id);
+      assert.equal(a.textContent, `[${number}]`, file + ': citation follows first-use order');
+      assert.equal(a.getAttribute('href'), '#reference-' + id);
+      const entry = d.getElementById('reference-' + id);
+      assert.ok(entry, file + ': missing bibliography entry');
+      assert.equal(entry.dataset.referenceNumber, String(number));
+      assert.equal(entry.querySelector('a.reference-source').getAttribute('href'), source.url);
+      assert.ok(citation.compareDocumentPosition(entry) & 4, file + ': references follow the text');
     }
   }
+  assert.equal(main.querySelectorAll('.reference-list li').length, numberedSources.size,
+    file + ': repeated citations share one bibliography entry');
+  assert.equal(main.querySelector('.citation-label'), null, file + ': no full inline reference labels');
   let expectedCards = 0;
   for (const unit of main.querySelectorAll('dd, details.problem-steps')) {
     answers++;
@@ -82,7 +96,7 @@ for (const file of files(join(root, 'knowledge'))) {
   // Prose must not silently escape coverage. Navigation, authored questions,
   // bibliography, and site furniture are not independent factual answers.
   for (const p of main.querySelectorAll('.topic-notes p, #definition p')) {
-    if (p.closest('.source-list, .note-method, nav, aside, .problem-steps') ||
+    if (p.closest('.source-list, .note-method, .topic-continuation, nav, aside, .problem-steps') ||
         p.matches('.note-method, .problem-ask, .problem-drills, .section-lead, .topic-step, .learning-path-requires')) continue;
     assert.ok(p.querySelector('.knowledge-citation'), file + ': prose lacks citation status: ' + p.textContent.slice(0,90));
   }

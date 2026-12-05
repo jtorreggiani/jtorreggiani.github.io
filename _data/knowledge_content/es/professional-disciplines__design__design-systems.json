@@ -1,0 +1,209 @@
+{
+  "id": "professional-disciplines__design__design-systems",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Un sistema de diseño combina componentes reutilizables, orientación y decisiones compartidas. Soporta coherencia mientras requiere mantenimiento y juicio sobre dónde encaja o no un patrón. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "La idea común es explicitar y mantener colectivamente decisiones de interfaz repetidas. Los componentes organizan comportamientos recurrentes, las variables de diseño expresan decisiones visuales compartidas y la gobernanza determina cómo se adoptan cambios. Juntos conectan un lenguaje común con la coherencia de los productos a lo largo del tiempo. {% include knowledge_citation.html %}",
+      "id": "orientation_connections"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Componente",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un componente es un elemento de interfaz reutilizable con comportamiento definido. {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué compartir un componente en lugar de solo su apariencia?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el comportamiento también necesita consistencia {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Token de diseño",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un token de diseño nombra un valor de diseño reutilizable como el espaciado o el color. {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué permite cambiar un token compartido?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cambios coordinados dondequiera que se utilice {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Gobernanza",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La gobernanza define cómo se mantiene y cambia un sistema de diseño. {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué definir quién revisa los cambios de componentes?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "para coordinar la calidad y compatibilidad {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Prueba un ejemplo",
+      "id": "block_6"
+    },
+    {
+      "type": "paragraph",
+      "content": "Dos equipos copian un componente de botón y luego cambian sus copias por separado. ¿Qué problema de mantenimiento puede aparecer? {% include knowledge_citation.html %}",
+      "id": "block_7"
+    },
+    {
+      "type": "solution",
+      "blocks": [
+        {
+          "type": "summary",
+          "content": "Mostrar el razonamiento",
+          "id": "block_8_1"
+        },
+        {
+          "type": "paragraph",
+          "content": "Las copias pueden diferir en comportamiento y accesibilidad. Un componente compartido mantenido y un proceso de contribución claro ayudan a coordinar los cambios.",
+          "id": "block_8_2"
+        },
+        {
+          "type": "reference",
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_8_3"
+        }
+      ],
+      "id": "block_8"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes y lecturas complementarias",
+      "id": "block_9"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://designsystem.digital.gov/\">Sistema de diseño web estadounidense</a> — los antecedentes y el estudio ulterior de esta introducción.",
+          "id": "block_10_1"
+        }
+      ],
+      "id": "block_10"
+    },
+    {
+      "type": "review_note",
+      "content": "Notas básicas examinadas <time datetime=\"2026-11-25\">25 de noviembre de 2026</time>.",
+      "id": "block_11"
+    }
+  ],
+  "source_revision": "6a7c92c65f6f065d01d4269144053b5e3b96fd882415df973328991275b1a983",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

@@ -1,32 +1,32 @@
 {% assign is_home = false %}
-{% if page.url == "/" or page.url == "/index.html" %}{% assign is_home = true %}{% endif %}
+{% if canonical_path == "/" %}{% assign is_home = true %}{% endif %}
 
 <nav class="site-nav" id="site-nav" aria-label="{{ kb_ui.main }}">
   <div class="nav-container">
-    <a class="nav-brand" href="{{ site.baseurl }}/"{% if is_home %} aria-current="page"{% endif %}>
+    <a class="nav-brand" href="{{ site.baseurl }}{{ locale_prefix }}/"{% if is_home %} aria-current="page"{% endif %}>
       {{ site.name }}
     </a>
 
     <ul class="nav-links" id="nav-links" role="list">
-      <li><a href="{{ site.baseurl }}/#about">{{ kb_ui.about }}</a></li>
+      <li><a href="{{ site.baseurl }}{{ locale_prefix }}/#about">{{ kb_ui.about }}</a></li>
       {% if site.blog_enabled %}
       <li>
-        <a href="{{ site.baseurl }}/#blog"{% if page.layout == "post" %} aria-current="page"{% endif %}>Blog</a>
+        <a href="{{ site.baseurl }}{{ locale_prefix }}/#blog"{% if page.layout == "post" %} aria-current="page"{% endif %}>Blog</a>
       </li>
       {% endif %}
       <li>
-        <a href="{{ site.baseurl }}/work/"{% if page.url contains "/work" %} aria-current="page"{% endif %}>{{ kb_ui.work }}</a>
+        <a href="{{ site.baseurl }}{{ locale_prefix }}/work/"{% if page.url contains "/work" %} aria-current="page"{% endif %}>{{ kb_ui.work }}</a>
       </li>
       <li>
-        <a href="{{ site.baseurl }}/projects/"{% if page.url contains "/projects" %} aria-current="page"{% endif %}>{{ kb_ui.projects }}</a>
+        <a href="{{ site.baseurl }}{{ locale_prefix }}/projects/"{% if page.url contains "/projects" %} aria-current="page"{% endif %}>{{ kb_ui.projects }}</a>
       </li>
       <li>
-        <a href="{{ site.baseurl }}{% if kb_lang == 'es' %}/es{% endif %}/knowledge/"{% if page.url contains "/knowledge" %} aria-current="page"{% endif %}>{{ kb_ui.label_knowledge }}</a>
+        <a href="{{ site.baseurl }}{{ locale_prefix }}/knowledge/"{% if page.url contains "/knowledge" %} aria-current="page"{% endif %}>{{ kb_ui.label_knowledge }}</a>
       </li>
       <li>
-        <a href="{{ site.baseurl }}/resume/"{% if page.url contains "/resume" %} aria-current="page"{% endif %}>{{ kb_ui.resume }}</a>
+        <a href="{{ site.baseurl }}{{ locale_prefix }}/resume/"{% if page.url contains "/resume" %} aria-current="page"{% endif %}>{{ kb_ui.resume }}</a>
       </li>
-      <li><a href="{{ site.baseurl }}/#contact">{{ kb_ui.contact }}</a></li>
+      <li><a href="{{ site.baseurl }}{{ locale_prefix }}/#contact">{{ kb_ui.contact }}</a></li>
     </ul>
 
     <div class="nav-actions">
@@ -46,6 +46,7 @@
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
         </svg>
       </button>
+      {% include language_select.html %}
       <button class="nav-toggle" id="nav-toggle" data-open-label="{{ kb_ui.open_menu }}" data-close-label="{{ kb_ui.close_menu }}" type="button" aria-label="{{ kb_ui.open_menu }}" aria-expanded="false" aria-controls="nav-links">
         <span class="nav-toggle-icon" aria-hidden="true"></span>
       </button>

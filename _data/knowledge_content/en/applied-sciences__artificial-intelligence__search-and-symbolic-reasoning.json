@@ -9,18 +9,13 @@
     },
     {
       "type": "paragraph",
-      "content": "Symbolic AI turns a problem into a space of situations connected by moves,\n  then lets a machine hunt through that space for a path to the goal. The one\n  idea that carries the topic is the trade between knowledge and search: the\n  less you know about a problem, the more of the space you must explore, and\n  every technique below &mdash; heuristics, pruning, constraint propagation,\n  planning &mdash; is a way of spending knowledge to avoid exploration. The\n  standing enemy is combinatorial explosion, the brutal growth in paths as\n  problems get bigger.\n {% include knowledge_citation.html %}",
+      "content": "Symbolic reasoning represents a problem through explicit states, relationships, and rules. Search explores the possibilities that representation allows in order to reach a goal. The central connection is between what the system knows about the problem and how much exploration it must perform: useful structure can rule out choices or guide attention. {% include knowledge_citation.html %}",
       "id": "block_2"
     },
     {
       "type": "paragraph",
-      "content": "For example, a route planner represents places and allowed moves, then looks for a sequence that reaches a destination. Information about distances can help it choose which possibilities to examine first. {% include knowledge_citation.html %}",
+      "content": "The topics develop that connection through search procedures, heuristics, games, constraints, and planning. Each method changes how possibilities are represented or examined. Understanding the representation first makes it easier to judge what an answer means, why a method succeeds, and where the number of possibilities becomes a limitation. {% include knowledge_citation.html %}",
       "id": "block_3"
-    },
-    {
-      "type": "paragraph",
-      "content": "Start with the represented situations and basic search, then examine ways to guide search or rule out choices. Games, constraints, and planning extend the same question: what knowledge lets a system reach a goal with less exploration? {% include knowledge_citation.html %}",
-      "id": "block_4"
     },
     {
       "type": "template",

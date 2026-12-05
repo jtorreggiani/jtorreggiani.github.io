@@ -1,0 +1,183 @@
+{
+  "id": "applied-sciences__engineering__software-engineering__testing-and-quality",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Las pruebas de software comparan el comportamiento observado con las expectativas de encontrar problemas y apoyar decisiones.Las pruebas proporcionan evidencia dentro de los casos y condiciones que cubren; las pruebas de aprobación no prueban que un sistema no tiene defectos. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "Por ejemplo, para una función de pago, el comportamiento esperado incluye calcular un total y pasar la cantidad correcta al componente de pago. Una prueba necesita un resultado esperado antes de que pueda revelar un desajuste. {% include knowledge_citation.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "paragraph",
+      "content": "Los conceptos pasan de verificar una pequeña parte, a revisar partes conectadas, a preservar una comprobación cuando el software cambia. Juntos construyen evidencia sobre la característica mientras dejan visibles los límites de esa evidencia. {% include knowledge_citation.html %}",
+      "id": "block_4"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_6"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Ensayo unitario",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una prueba de unidad comprueba una pequeña parte de un programa en aislamiento o con dependencias controladas. {% include knowledge_citation.html %}",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué mantiene una prueba de unidad relativamente estrecha?",
+                      "id": "block_7_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el comportamiento que se examina {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_1"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Ensayo de integración",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una prueba de integración comprueba si los componentes funcionan juntos. {% include knowledge_citation.html %}",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿ Por qué pueden fallar juntos las partes individualmente?",
+                      "id": "block_7_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sus supuestos o interfaces pueden estar en desacuerdo {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_1"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Ensayo de regresión",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una prueba de regresión comprueba que el comportamiento todavía funciona después de un cambio. {% include knowledge_citation.html %}",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué ayuda a prevenir una prueba para un fallo previamente corregido?",
+                      "id": "block_7_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el mismo fallo que regresa desapercibida {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_1"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes y lecturas complementarias",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://abseil.io/resources/swe-book\">Ingeniería de software en Google</a> — los antecedentes y el estudio ulterior de esta introducción.",
+          "id": "block_9_1"
+        }
+      ],
+      "id": "block_9"
+    },
+    {
+      "type": "review_note",
+      "content": "Notas básicas examinadas <time datetime=\"2026-11-25\">25 de noviembre de 2026</time>.",
+      "id": "block_10"
+    }
+  ],
+  "source_revision": "d0b6560178b00c124b7907acd9532e179fec90eec501331a43ba2f2841afb9ee",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

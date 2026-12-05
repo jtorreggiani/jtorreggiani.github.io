@@ -1,0 +1,214 @@
+{
+  "id": "applied-sciences__engineering__software-engineering__software-design-and-architecture",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "El diseño de software organiza responsabilidades e interacciones para que un sistema pueda satisfacer sus requisitos y evolucionar.La arquitectura se refiere a opciones con amplias consecuencias, como cómo se dividen los datos y los servicios. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "Por ejemplo, en una aplicación de pedido, cambiar cómo se formatean los recibos debe tener una relación clara con las partes responsables de los pedidos y pagos. El diseño hace explícitas esas responsabilidades y conexiones. {% include knowledge_citation.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "paragraph",
+      "content": "En los conceptos se examinan las responsabilidades que corresponden entre sí, cómo los componentes dependen entre sí y qué necesidades concurrentes guían el arreglo. Juzgue las partes por la forma en que todo el sistema cumple sus requisitos y se adapta al cambio. {% include knowledge_citation.html %}",
+      "id": "block_4"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_6"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Cohesión",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La cohesión describe la estrecha relación entre las responsabilidades de un componente. {% include knowledge_citation.html %}",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué agrupar las responsabilidades estrechamente relacionadas?",
+                      "id": "block_7_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "los cambios son más fáciles de entender localmente {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_1"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Acoplamiento",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "El acoplamiento describe dependencias entre componentes. {% include knowledge_citation.html %}",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué puede hacer un acoplamiento alto a un pequeño cambio?",
+                      "id": "block_7_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "hacer que requiera cambios en otros lugares {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_1"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Comercio",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un intercambio intercambia una mejora en una propiedad por un costo en otra. {% include knowledge_citation.html %}",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Puede una arquitectura maximizar cada propiedad deseable a la vez?",
+                      "id": "block_7_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Por lo general no {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_1"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Prueba un ejemplo",
+      "id": "block_8"
+    },
+    {
+      "type": "paragraph",
+      "content": "Dos pantallas calculan el mismo precio usando copias separadas de una regla. {% include knowledge_citation.html %}",
+      "id": "block_9"
+    },
+    {
+      "type": "solution",
+      "blocks": [
+        {
+          "type": "summary",
+          "content": "Mostrar el razonamiento",
+          "id": "block_10_1"
+        },
+        {
+          "type": "paragraph",
+          "content": "Una copia puede cambiar mientras que la otra no. Una regla de precios compartida, claramente propiedad puede reducir el desacuerdo, siempre que su interfaz se adapte a ambos usos.",
+          "id": "block_10_2"
+        },
+        {
+          "type": "reference",
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_10_3"
+        }
+      ],
+      "id": "block_10"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes y lecturas complementarias",
+      "id": "block_11"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://abseil.io/resources/swe-book\">Ingeniería de software en Google</a> — los antecedentes y el estudio ulterior de esta introducción.",
+          "id": "block_12_1"
+        }
+      ],
+      "id": "block_12"
+    },
+    {
+      "type": "review_note",
+      "content": "Notas básicas examinadas <time datetime=\"2026-11-25\">25 de noviembre de 2026</time>.",
+      "id": "block_13"
+    }
+  ],
+  "source_revision": "61d58840d5df7f19c2f21f61fa76923d11084182ff0f11f55303558e66234226",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

@@ -11,17 +11,8 @@ knowledge_ref: applied-sciences/artificial-intelligence/search-and-symbolic-reas
 ---
 {% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-<p>Symbolic AI turns a problem into a space of situations connected by moves,
-  then lets a machine hunt through that space for a path to the goal. The one
-  idea that carries the topic is the trade between knowledge and search: the
-  less you know about a problem, the more of the space you must explore, and
-  every technique below &mdash; heuristics, pruning, constraint propagation,
-  planning &mdash; is a way of spending knowledge to avoid exploration. The
-  standing enemy is combinatorial explosion, the brutal growth in paths as
-  problems get bigger.
- {% include knowledge_citation.html %}</p>
-<p>For example, a route planner represents places and allowed moves, then looks for a sequence that reaches a destination. Information about distances can help it choose which possibilities to examine first. {% include knowledge_citation.html %}</p>
-<p>Start with the represented situations and basic search, then examine ways to guide search or rule out choices. Games, constraints, and planning extend the same question: what knowledge lets a system reach a goal with less exploration? {% include knowledge_citation.html %}</p>
+<p>Symbolic reasoning represents a problem through explicit states, relationships, and rules. Search explores the possibilities that representation allows in order to reach a goal. The central connection is between what the system knows about the problem and how much exploration it must perform: useful structure can rule out choices or guide attention. {% include knowledge_citation.html %}</p>
+<p>The topics develop that connection through search procedures, heuristics, games, constraints, and planning. Each method changes how possibilities are represented or examined. Understanding the representation first makes it easier to judge what an answer means, why a method succeeds, and where the number of possibilities becomes a limitation. {% include knowledge_citation.html %}</p>
 {% include knowledge_topic_map.html %}
 <h2>Terminology and core concepts</h2>
 <ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">State spaces</h3>
@@ -269,6 +260,7 @@ knowledge_ref: applied-sciences/artificial-intelligence/search-and-symbolic-reas
 </details>
 </li>
 </ol>
+{% include knowledge_topic_continuation.html %}
 <h2>Sources</h2>
 <ul class="source-list"><li>Stuart Russell and Peter Norvig, <cite>Artificial Intelligence: A Modern Approach</cite> &mdash; the standard treatment of search, games, constraints, and planning.</li>
 <li>Judea Pearl, <cite>Heuristics: Intelligent Search Strategies for Computer Problem Solving</cite> &mdash; the deep book on where heuristic power comes from.</li>

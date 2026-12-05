@@ -1,0 +1,50 @@
+---
+layout: topic
+topic: software-design-and-architecture
+subdiscipline: software-engineering
+discipline: applied-sciences/engineering
+lang: es
+knowledge_ref: applied-sciences/engineering/software-engineering/software-design-and-architecture
+title: Diseño de software y arquitectura
+description: Límites, acoplamiento y diseño para el cambio.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>El diseño de software organiza responsabilidades e interacciones para que un sistema pueda satisfacer sus requisitos y evolucionar.La arquitectura se refiere a opciones con amplias consecuencias, como cómo se dividen los datos y los servicios. {% include knowledge_citation.html %}</p>
+<p>Por ejemplo, en una aplicación de pedido, cambiar cómo se formatean los recibos debe tener una relación clara con las partes responsables de los pedidos y pagos. El diseño hace explícitas esas responsabilidades y conexiones. {% include knowledge_citation.html %}</p>
+<p>En los conceptos se examinan las responsabilidades que corresponden entre sí, cómo los componentes dependen entre sí y qué necesidades concurrentes guían el arreglo. Juzgue las partes por la forma en que todo el sistema cumple sus requisitos y se adapta al cambio. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Cohesión</h3>
+<p class="concept-claim">La cohesión describe la estrecha relación entre las responsabilidades de un componente. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Por qué agrupar las responsabilidades estrechamente relacionadas?</dt>
+<dd>los cambios son más fáciles de entender localmente {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Acoplamiento</h3>
+<p class="concept-claim">El acoplamiento describe dependencias entre componentes. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué puede hacer un acoplamiento alto a un pequeño cambio?</dt>
+<dd>hacer que requiera cambios en otros lugares {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Comercio</h3>
+<p class="concept-claim">Un intercambio intercambia una mejora en una propiedad por un costo en otra. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Puede una arquitectura maximizar cada propiedad deseable a la vez?</dt>
+<dd>Por lo general no {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Prueba un ejemplo</h2>
+<p>Dos pantallas calculan el mismo precio usando copias separadas de una regla. {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Mostrar el razonamiento</summary>
+<p>Una copia puede cambiar mientras que la otra no. Una regla de precios compartida, claramente propiedad puede reducir el desacuerdo, siempre que su interfaz se adapte a ambos usos.</p>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li><a href="https://abseil.io/resources/swe-book">Ingeniería de software en Google</a> — los antecedentes y el estudio ulterior de esta introducción.</li>
+</ul>
+<p class="note-method">Notas básicas examinadas <time datetime="2026-11-25">25 de noviembre de 2026</time>.</p>

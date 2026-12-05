@@ -1,0 +1,190 @@
+---
+layout: topic
+topic: mechanics-of-materials
+subdiscipline: mechanical-engineering
+discipline: applied-sciences/engineering
+lang: es
+knowledge_ref: applied-sciences/engineering/mechanical-engineering/mechanics-of-materials
+title: Mecánica de Materiales
+description: Estrés, tensión y falla material.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>La mecánica de materiales estudia cómo las piezas sólidas soportan cargas y se deforman. El esfuerzo relaciona fuerza interna y área; la deformación unitaria relaciona deformación y dimensión original. Estas medidas conectan el comportamiento del material con la geometría y las cargas de una pieza, dentro de los supuestos del modelo. {% include knowledge_citation.html %}</p>
+<p>Los temas avanzan hacia tracción, torsión, flexión, pandeo y cargas repetidas. La pregunta común es cómo responde la pieza y qué límites importan para su uso. Materiales, forma, apoyos y cargas deben considerarse juntos para explicar el comportamiento completo. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Estrés: la fuerza se extiende por toda la zona</h3>
+<p class="concept-claim">El estrés es la carga dividida por el área que lo lleva; el estrés normal actúa perpendicularmente a la superficie (pulsando o empujando), el estrés de cizallamiento actúa a lo largo de ella (deslizando).
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cuál es el estrés axial medio en un 100 mm² barra jalada con 5 kN?</dt>
+<dd>50 MPa {% include knowledge_citation.html refs="mechanics-stress" %}</dd>
+</div>
+<div class="item"><dt>¿Cómo difiere el estrés normal del esfuerzo de corte en dirección?</dt>
+<dd>normal es perpendicular a la superficie, corte a lo largo de ella {% include knowledge_citation.html refs="mechanics-stress" %}</dd>
+</div>
+<div class="item"><dt>Con fuerza axial fija y carga uniforme, ¿por qué reducir a la mitad el área de una barra de estrés promedio doble?</dt>
+<dd>la misma fuerza se extiende sobre la mitad del área {% include knowledge_citation.html refs="mechanics-stress" %}</dd>
+</div>
+<div class="item"><dt>¿Por qué el estrés, no la fuerza, decide si el material falla?</dt>
+<dd>fallo es local: el material siente fuerza por área {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué carga pone un remache que une dos placas deslizantes en la cizalladura?</dt>
+<dd>las placas tirando en direcciones opuestas a lo largo de la articulación {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Tensión: deformación adimensional</h3>
+<p class="concept-claim">La tensión es el cambio de longitud dividido por la longitud original, un número puro, por lo que una barra de 1 m y un cable de 1 km en la misma cepa se estiran exactamente en la misma proporción.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>Una varilla de 2 m se extiende 1 mm — ¿cuál es su cepa?</dt>
+<dd>0.0005 {% include knowledge_citation.html refs="mechanics-stress" %}</dd>
+</div>
+<div class="item"><dt>¿Qué unidad lleva la tensión?</dt>
+<dd>ninguna; es una proporción {% include knowledge_citation.html refs="mechanics-stress" %}</dd>
+</div>
+<div class="item"><dt>¿Por qué dividir el alargamiento por longitud original?</dt>
+<dd>por lo que el tamaño cae y sólo queda el comportamiento material {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Dos barras de un material, el mismo estrés, diferentes longitudes... ¿qué tiene mayor tensión?</dt>
+<dd>ninguna; la tensión es igual {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Ley de Hooke y módulo de Young</h3>
+<p class="concept-claim">En el rango de trabajo el estrés es proporcional a la tensión, y la constante de proporcionalidad, el módulo de Young <var>E</var>, es la rigidez del material — acero es de alrededor de 200 GPa, aluminio es de alrededor de un tercio de eso.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué mide el módulo de Young?</dt>
+<dd>tensión por unidad de tensión — rigidez del material {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>En la gama elástica lineal, acero a 100 MPa con <var>E</var> = 200 GPA tiene qué cepa?</dt>
+<dd>0.0005 {% include knowledge_citation.html refs="mechanics-stress" %}</dd>
+</div>
+<div class="item"><dt>¿Un material más rígido se estira más o menos con un estrés dado?</dt>
+<dd>menos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is <var>E</var> una propiedad de la pieza o el material?</dt>
+<dd>el material {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace el intercambio de acero por aluminio, la misma geometría, para desviar?</dt>
+<dd>aproximadamente lo triplica. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Límite elástico, rendimiento y curva de esfuerzo y esfuerzo</h3>
+<p class="concept-claim">Proporcionalidad termina con la fuerza de rendimiento: por debajo de ella el material vuelve (elástico), más allá de ella la deformación se convierte en permanente (plástico), y un material dúctil se extiende mucho más allá de la producción antes de la fractura, mientras que una frágil se rompe con casi ninguna advertencia.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué distingue el elástico de la deformación plástica?</dt>
+<dd>muelles elásticos; el plástico es permanente {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es la fuerza de rendimiento?</dt>
+<dd>el estrés donde comienza la deformación permanente {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace que un material sea dúctil?</dt>
+<dd>gran estiramiento de plástico antes de la fractura {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué es la falla dúctil más amable que la quebradiza?</dt>
+<dd>da advertencia visible antes de romper {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Con qué fuerza se compara generalmente el estrés de trabajo?</dt>
+<dd>Resistencia al rendimiento {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Torsión: ejes de torsión</h3>
+<p class="concept-claim">Un par gira un eje y lo carga en cizalladura, con el cero de esfuerzo de cizallamiento en el eje y el mayor en la superficie exterior, razón por la cual un eje hueco da poca fuerza para mucho peso.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué tipo de tensión produce el par en un eje?</dt>
+<dd>Estrés de corte {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Dónde está el mayor estrés en toda la sección?</dt>
+<dd>en la superficie exterior {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué aburrir el centro de un pozo cuesta poca fuerza?</dt>
+<dd>el centro casi no lleva ningún estrés de corte {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué transmite energía a través de un eje de accionamiento giratorio?</dt>
+<dd>par {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Doblamiento: vigas</h3>
+<p class="concept-claim">Una carga lateral dobla un haz, estirando una cara y comprimiendo la otra alrededor de un eje neutro sin tensión; el estrés crece con la distancia de ese eje, por lo que el material se coloca más bien lejos de él — el caso entero para el haz en forma de I.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Dónde en la profundidad de un haz doblado está el cero de estrés?</dt>
+<dd>en el eje neutro {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué está haciendo la cara superior de una viga flacidez?</dt>
+<dd>compresión {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué es eficiente la forma del haz I?</dt>
+<dd>pone el material lejos del eje neutro {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace la duplicación de la profundidad de un haz rectangular a su fuerza de flexión?</dt>
+<dd>Cuadruplicalo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Para un haz cargado en el centro, ¿dónde es más severo doblarse?</dt>
+<dd>en el medio del espacio {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Hebilla: fallo por geometría</h3>
+<p class="concept-claim">Una columna delgada en compresión puede fallar al inclinarse de lado a una carga muy por debajo de lo que aplastaría el material; esta carga de pandeo cae con el cuadrado de longitud, por lo que la esbeltez, no la fuerza, gobierna los miembros de compresión largos.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué hace una columna de pandeo?</dt>
+<dd>arcos laterales bajo compresión {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿El pandeo requiere que el material rinda primero?</dt>
+<dd>no — puede ocurrir a baja tensión {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace doblar la longitud de una columna a su carga de pandeo?</dt>
+<dd>lo corta a un cuarto {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué el material más fuerte apenas ayuda a una columna delgada?</dt>
+<dd>pandeo depende de la rigidez y la forma, no de la fuerza {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué miembros de una estructura pueden abrochar: tensión o compresión?</dt>
+<dd>compresión únicamente {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Concentración de estrés y fatiga</h3>
+<p class="concept-claim">Los agujeros, muescas y esquinas afiladas multiplican el estrés local varias veces sobre el promedio; bajo carga repetida, las grietas comienzan en estos puntos y crecen un poco por ciclo hasta que la parte se rompe a cargas que una vez llevó fácilmente — fatiga, el fallo de servicio más común.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué hace un agujero en un plato cargado al estrés que hay a su lado?</dt>
+<dd>se multiplica, aproximadamente tres veces {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué redondear las esquinas interiores?</dt>
+<dd>esquinas agudas concentrar el estrés {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿ Qué hace que la fatiga sea insidiosa?</dt>
+<dd>fallo en cargas la pieza sobrevivió muchas veces {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por dónde empiezan las grietas de fatiga?</dt>
+<dd>a concentraciones de estrés y defectos de superficie {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué carga causa fatiga: constante o repetida?</dt>
+<dd>repetidos {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Problemas que lo prueban</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Se debe llevar una carga de 10 kN con un factor de seguridad de 2 contra una resistencia al rendimiento de 250 MPa. ¿Qué diámetro de varilla se necesita?</p>
+<p class="problem-drills">Perforaciones: dimensionar hacia atrás desde el estrés permitido.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Estrés permitido = rendimiento / factor de seguridad = 250 / 2 = 125 MPa.</li>
+<li>Zona requerida = fuerza / permitido = 10 000 / 125 = 80 mm².</li>
+<li>Diámetro: π<var>d</var>&sup2;/4 = 80, so <var>d</var>&sup2; &asymp; 102, <var>d</var> &asymp; 10.1 mm.</li>
+<li>Redondear hasta un tamaño de stock, 12 mm — dimensionar siempre ronda hacia la seguridad.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes</h2>
+<ul class="source-list"><li>J. E. Gordon, <cite>Estructuras: O por qué las cosas no caen</cite> — las ideas de estrés, tensión y fracaso sin casi ninguna ecuación ni pérdida de la verdad.</li>
+<li>James Gere y Barry Goodno, <cite>Mecánica de Materiales</cite> — el texto estándar del curso, con las derivaciones completas.</li>
+<li>Ferdinand Beer y E. Russell Johnston, <cite>Mecánica de Materiales</cite> — un segundo tratamiento estándar, basado en ejemplos concretos.</li>
+</ul>

@@ -1,0 +1,238 @@
+---
+layout: topic
+topic: computation-and-abstraction
+subdiscipline: computer-science
+discipline: formal-sciences
+lang: es
+knowledge_ref: formal-sciences/computer-science/computation-and-abstraction
+title: Computación y abstracción
+description: Lo que es un cálculo, y por qué la abstracción es el movimiento del núcleo
+  del campo.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>Un cálculo es la transformación de la entrada en salida por reglas tan explícitas que nada queda a juicio — las reglas que un empleado, una máquina o un niño podría seguir sin entenderlas. La única idea que lleva este tema, y todo el campo después de él, es la abstracción: una vez que un procedimiento funciona, sellas detrás de una interfaz, olvidas cómo funciona, y construyes la siguiente capa en la parte superior. Todo lo que hace una computadora es capas de procedimientos cada uno confiando en el siguiente, y la disciplina de la ciencia de la computación es en gran medida la disciplina de dibujar bien esos límites de capa.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Cálculo como regla-seguimiento</h3>
+<p class="concept-claim">Un cálculo es una secuencia de pequeños pasos, cada uno completamente determinado por la corriente <em>estado</em> — la información total que el proceso contiene en un instante — y una regla fija; ningún paso requiere perspicacia, sólo obediencia.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué determina el siguiente paso de un cálculo?</dt>
+<dd>el estado actual y la regla fija {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el estado de un cálculo?</dt>
+<dd>toda la información que el proceso contiene en ese instante {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué una máquina puede ejecutar un cálculo sin entenderlo?</dt>
+<dd>cada paso está fijado por regla, ninguno por sentencia {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Es la división larga a mano un cálculo?</dt>
+<dd>sí — las reglas fijas transforman los dígitos de entrada a los dígitos de salida {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Un cálculo necesita electrónica?</dt>
+<dd>no — cualquier seguidor de reglas puede ejecutar uno {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">El algoritmo</h3>
+<p class="concept-claim">Un algoritmo es la receta de un cálculo: finito en la descripción, inequívoco en cada paso, y garantizado para detener con la respuesta correcta en cada entrada válida — que lo separa de un mero heurístico, una regla de pulgar que generalmente ayuda pero promete nada.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué debe hacer un algoritmo en cada entrada válida?</dt>
+<dd>detenerse con una respuesta correcta {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué falta un algoritmo heurístico?</dt>
+<dd>una garantía de corrección {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué la descripción de un algoritmo debe ser finita?</dt>
+<dd>una receta infinita nunca podría ser comunicada o ejecutada {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Es "stir hasta que se vea bien" un paso de un algoritmo?</dt>
+<dd>No — es ambiguo, necesita juicio {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Puede un problema tener muchos algoritmos?</dt>
+<dd>sí — diferencia de costes, no en respuestas {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Todo está codificando</h3>
+<p class="concept-claim">Las máquinas manipulan sólo símbolos, por lo que cada objeto debe codificarse primero un toque de cálculo, escrito como símbolo bajo una convención acordada; el símbolo más pequeño es el <em>bit</em>, una sola distinción bidireccional, y <var>n</var> bits distinguen 2n casos.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es un poco?</dt>
+<dd>una distinción bidireccional: 0 o 1 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuántos casos pueden distinguir 8 bits?</dt>
+<dd>256 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuántos bits se necesitan para distinguir 1000 casos?</dt>
+<dd>10, desde 2¹⁰ = 1024 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace que una cadena de bits signifique un número en lugar de una letra?</dt>
+<dd>la convención de codificación acordada, nada en los bits {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué se deben codificar los datos antes de que se calculen?</dt>
+<dd>las reglas operan en los símbolos, no en las cosas {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Abstracción y la interfaz</h3>
+<p class="concept-claim">La abstracción es un olvido deliberado: un componente expone una interfaz —lo que promete— y oculta su implementación —cómo cumple—; los que llaman dependen sólo de la promesa sobreviven a cualquier cambio en el interior.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué indica una interfaz?</dt>
+<dd>lo que promete un componente, no cómo funciona {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es una implementación?</dt>
+<dd>el mecanismo oculto que cumple la promesa {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuándo se puede intercambiar una implementación sin romper llamadas?</dt>
+<dd>cuando las llamadas dependen sólo de la interfaz {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué sale mal cuando el código depende de los detalles ocultos?</dt>
+<dd>cualquier cambio interno puede romperlo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué la abstracción se llama olvido deliberado?</dt>
+<dd>le permite usar una parte mientras ignora su interior {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Capas</h3>
+<p class="concept-claim">Los sistemas se construyen como torres de abstracción, cada capa implementada en términos de la de abajo y presentando una interfaz más limpia a la de arriba; es por eso que un programador puede ser productivo sabiendo casi nada sobre electrones.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿En qué depende cada capa de una torre de abstracciones?</dt>
+<dd>la interfaz de la capa justo debajo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué un programador puede ignorar la física de la máquina?</dt>
+<dd>capas inferiores ocultarlo detrás de interfaces estables {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es una abstracción con fugas?</dt>
+<dd>una capa cuyo detalle oculto todavía muestra a través de {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el costo de añadir una capa?</dt>
+<dd>algunos gastos generales, pagados en simplicidad arriba {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Procedimientos y composición</h3>
+<p class="concept-claim">Un procedimiento es una pieza de cálculo reutilizable con sus propias entradas y salidas; la composición —alimentando la salida de un procedimiento a otro— es cómo pequeñas partes correctas se convierten en grandes enteros correctos.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué compra el nombrar un procedimiento?</dt>
+<dd>reutilizar sin volver a repetir los pasos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es la composición de los procedimientos?</dt>
+<dd>la salida de un procedimiento se convierte en la entrada de otro {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué conserva la composición la corrección?</dt>
+<dd>cada parte cumple con su interfaz, por lo que el conjunto cumple con su especificación {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es la descomposición?</dt>
+<dd>dividir un problema en procedimientos resueltos por separado {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Recursión</h3>
+<p class="concept-claim">Un procedimiento recursivo resuelve un problema llamándose a sí mismo en una instancia más pequeña, y es sonido por la misma razón inducción es: un caso base lo ancla, y cada llamada se encoge estrictamente hacia esa base.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué ancla un procedimiento recursivo?</dt>
+<dd>un caso de base resuelto sin más llamadas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué debe hacer cada llamada recursiva para garantizar el cese?</dt>
+<dd>estrictamente encogerse hacia el caso base {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué técnica de prueba justifica la recursión?</dt>
+<dd>inducción {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué sucede con una recursión sin caso base?</dt>
+<dd>Nunca se detiene. {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es factorial de <var>n</var>¿Escrito recursivamente?</dt>
+<dd><var>n</var> × factorial(<var>n</var> - 1), con factorial(0) = 1 {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Los programas son datos</h3>
+<p class="concept-claim">Debido a que la descripción de un algoritmo es en sí misma una cadena finita de símbolos, se puede codificar y entregar a otro programa como entrada; un
+      <em>intérprete</em> es un programa que lee tal descripción y la ejecuta, por lo que una máquina puede ejecutar cada programa.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Por qué un programa puede ser una entrada a otro programa?</dt>
+<dd>su descripción es una cadena finita de símbolos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace un intérprete?</dt>
+<dd>lee la descripción de un programa y realiza sus pasos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace general a una computadora de uso general?</dt>
+<dd>interpreta cualquier programa codificado, sin necesidad de reconstrucción {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿En qué idea descansan los intérpretes?</dt>
+<dd>los programas son datos {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Problemas que lo prueban</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Codifique el número 45 en binario, luego decodifique de nuevo.</p>
+<p class="problem-drills">Taladros: codificación como convención — bits no significan nada hasta que se leen por la regla que los escribió.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Repetidamente divida por 2, manteniendo los restos: 45 → 22 r1, 22 → 11 r0, 11 → 5 r1, 5 → 2 r1, 2 → 1 r0, 1 → 0 r1.</li>
+<li>Lea los restos del último al primero: 101101.</li>
+<li>Descifrar por valor de lugar: 32 + 0 + 8 + 4 + 0 + 1 = 45. ✓</li>
+<li>Note que la convención hizo el trabajo: los mismos bits bajo una codificación diferente significarían algo completamente distinto.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Ejecutar el procedimiento de Euclides para el mayor divisor común en 252 y 105, a mano.</p>
+<p class="problem-drills">Perforaciones: siguiendo un algoritmo puramente por regla — estado, paso, repetir hasta la condición de detención.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Regla: reemplazar el par (<var>a</var>, <var>b</var>) con (<var>b</var>, <var>a</var> mod <var>b</var>); detener cuando el segundo número es 0.</li>
+<li>Estado (252, 105): 252 mod 105 = 42, por lo que el siguiente estado es (105, 42).</li>
+<li>Estado (105, 42): 105 mod 42 = 21, así que (42, 21).</li>
+<li>Estado (42, 21): 42 mod 21 = 0, así que (21, 0).</li>
+<li>Respuesta: 21. Comprobación: 252 = 21 × 12 y 105 = 21 × 5. ✓</li>
+<li>Se detiene porque el segundo número se reduce estrictamente — el mismo argumento de reducción que justifica la recursión.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Rastree el factorial recursivo de 4 hasta su caja base y atrás.</p>
+<p class="problem-drills">Perforaciones: la forma de descenso-entonces-retorno de cada recursión.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>factorial(4) = 4 × factorial(3) — suspendido, esperando.</li>
+<li>factorial(3) = 3 × factorial(2); factorial(2) = 2 × factorial(1); factorial(1) = 1 × factorial(0).</li>
+<li>Caso base: factorial(0) = 1. El descenso se detiene.</li>
+<li>Volver hacia arriba: 1 × 1 = 1, luego 2 × 1 = 2, luego 3 × 2 = 6, luego 4 × 6 = 24.</li>
+<li>Respuesta: 24. Cada llamada de contracción fue anclada por el caso base, como demandas de inducción.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Un procedimiento promete: "dada una lista ordenada, devuelve si <var>x</var>
+      "Una persona que llama pasa una lista sin clasificar y recibe una respuesta equivocada. ¿De quién es el defecto?</p>
+<p class="problem-drills">Taladros: lectura de una interfaz como un contrato con obligaciones de ambas partes.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>La interfaz establece una condición previa: la lista está ordenada.</li>
+<li>La promesa de la aplicación depende de esa condición previa.</li>
+<li>La persona que llamó rompió la condición previa, así que la promesa nunca estuvo en vigor.</li>
+<li>El defecto es el de la persona que llama; la implementación no debe nada a la entrada inválida.</li>
+<li>Moral: una interfaz une ambas partes — la promesa y las condiciones previas son igualmente parte de ella.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">¿Cuántos bits necesita un código para dar cada uno de 26 letras, 10 dígitos, y 20 puntuación marca su propio patrón?</p>
+<p class="problem-drills">Taladros: dimensionar una codificación con la regla 2n.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Cuente los casos: 26 + 10 + 20 = 56 símbolos.</li>
+<li>Encuentra lo menos <var>n</var> con 2n ≥ 56.</li>
+<li>2⁵ = 32 es demasiado poco; 2⁶ = 64 Basta.</li>
+<li>Respuesta: 6 bits, con 8 patrones de repuesto.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes</h2>
+<ul class="source-list"><li>Harold Abelson y Gerald Jay Sussman, <cite>Estructura e interpretación de los programas informáticos</cite> — abstracción, composición y programas como datos como el corazón del campo.</li>
+<li>Donald Knuth, <cite>El arte de la programación de computadoras, Volumen 1</cite> — la cuidadosa definición de lo que es un algoritmo.</li>
+<li>Charles Petzold, <cite>Código: El lenguaje oculto de hardware y software informático</cite> — codificación y abstracción en capas contadas desde el bit hacia arriba.</li>
+</ul>

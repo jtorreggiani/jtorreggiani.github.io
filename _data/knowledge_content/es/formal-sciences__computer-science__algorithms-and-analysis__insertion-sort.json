@@ -1,0 +1,251 @@
+{
+  "id": "formal-sciences__computer-science__algorithms-and-analysis__insertion-sort",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "idea"
+      },
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "El orden de inserción pone una colección en orden añadiendo un elemento a la vez a una parte ya ordenada. Ordenar cartas en la mano da un pequeño modelo de todo el proceso. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "En cada paso, el prefijo terminado ya está ordenado. El siguiente valor se inserta desplazando los valores mayores. Esa condición mantenida explica tanto la corrección como el coste: los desplazamientos dependen de cuánto debe moverse cada valor, no solo de cuántos valores hay. {% include knowledge_citation.html %}",
+      "id": "orientation_connections"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "paragraph",
+      "content": "Imagine clasificar las cartas en su mano. Mantenga las cartas ya manejadas en orden; inserte la siguiente carta en la parte ordenada. El prefijo ordenado es la porción antes del índice actual. Guarde el valor actual, cambie los valores de prefijo más grandes a la derecha y luego ponga el valor guardado en el hueco. Después de pasar, el prefijo se ordena y contiene exactamente los valores encontrados originalmente. Esta implementación ordena la lista suministrada en su lugar y la devuelve. {% include knowledge_citation.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_study_sequence.html %}",
+      "id": "block_6"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "trace"
+      },
+      "content": "Rastrear un ejemplo",
+      "id": "block_7"
+    },
+    {
+      "type": "figure",
+      "blocks": [
+        {
+          "type": "code",
+          "attributes": {
+            "tabindex": "0",
+            "aria-label": "Rastreo trabajado para ordenar la inserción"
+          },
+          "content": "input        [5, 2, 4, 1]\ninsert 2     [2, 5 | 4, 1]\ninsert 4     [2, 4, 5 | 1]\ninsert 1     [1, 2, 4, 5 |]",
+          "id": "block_8_1"
+        },
+        {
+          "type": "caption",
+          "content": "La barra separa el prefijo ordenado del sufijo no procesado.",
+          "id": "block_8_2"
+        }
+      ],
+      "id": "block_8"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "code"
+      },
+      "content": "Implementarlo en Python",
+      "id": "block_9"
+    },
+    {
+      "type": "paragraph",
+      "content": "Lea el bucle junto con el trazo, luego ejecute este ejemplo con contenido propio con Python 3. Las aserciones muestran resultados esperados. Las entradas utilizan listas y diccionarios ordinarios de Python; las comparaciones y las operaciones numéricas se asumen que se comportan normalmente. {% include knowledge_citation.html %}",
+      "id": "block_10"
+    },
+    {
+      "type": "group",
+      "attributes": {
+        "class": "code-example",
+        "tabindex": "0",
+        "role": "region",
+        "aria-label": "Python implementación de Inserción Sort"
+      },
+      "blocks": [
+        {
+          "type": "template",
+          "content": "{% highlight python %}\ndef insertion_sort(values):\n    for i in range(1, len(values)):\n        value = values[i]\n        j = i - 1\n        while j >= 0 and values[j] > value:\n            values[j + 1] = values[j]\n            j -= 1\n        values[j + 1] = value\n    return values\n\nassert insertion_sort([5, 2, 4, 1]) == [1, 2, 4, 5]\nassert insertion_sort([]) == []\nassert insertion_sort([2, 1, 2]) == [1, 2, 2]\n{% endhighlight %}",
+          "id": "block_11_1"
+        },
+        {
+          "type": "paragraph",
+          "attributes": {
+            "class": "code-reference"
+          },
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_11_2"
+        }
+      ],
+      "id": "block_11"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "analysis"
+      },
+      "content": "Analizar el costo",
+      "id": "block_12"
+    },
+    {
+      "type": "paragraph",
+      "content": "Una lista invertida necesita 1 + 2 + … + (n - 1) turnos: O(n²) el peor de los casos. La entrada ya ordenada necesita una comparación fallida por paso: O(n) tiempo. El espacio adicional es O(1) Es estable: los elementos de valor igual mantienen su orden relativo original. {% include knowledge_citation.html %}",
+      "id": "block_13"
+    },
+    {
+      "type": "heading",
+      "content": "Un error para mirar",
+      "id": "block_14"
+    },
+    {
+      "type": "paragraph",
+      "content": "Cambiar sólo valores estrictamente mayores para preservar la estabilidad. Guardar el valor antes de cambiar evita que se sobrescriba. {% include knowledge_citation.html %}",
+      "id": "block_15"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "practice"
+      },
+      "content": "Practicar y recordar",
+      "id": "block_16"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "¿Cuántos turnos necesitan [3, 2, 1]?",
+              "id": "block_17_1_1"
+            },
+            {
+              "type": "paragraph",
+              "content": "Arréglalo antes de abrir la solución. {% include knowledge_citation.html %}",
+              "id": "block_17_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Mostrar el razonamiento",
+                  "id": "block_17_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Insertar 2 turnos 3 una vez.",
+                      "id": "block_17_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Insertar 1 turnos 3 y 2.",
+                      "id": "block_17_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Hay tres turnos en total.",
+                      "id": "block_17_1_3_2_3"
+                    }
+                  ],
+                  "id": "block_17_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_17_1_3_3"
+                }
+              ],
+              "id": "block_17_1_3"
+            }
+          ],
+          "id": "block_17_1"
+        }
+      ],
+      "id": "block_17"
+    },
+    {
+      "type": "recall",
+      "blocks": [
+        {
+          "type": "recall_item",
+          "blocks": [
+            {
+              "type": "question",
+              "content": "¿Qué porción se clasifica antes de cada inserción?",
+              "id": "block_18_1_1"
+            },
+            {
+              "type": "answer",
+              "content": "El prefijo antes del índice actual. {% include knowledge_citation.html %}",
+              "id": "block_18_1_2"
+            }
+          ],
+          "id": "block_18_1"
+        }
+      ],
+      "id": "block_18"
+    },
+    {
+      "type": "paragraph",
+      "content": "Para comprobar su comprensión, reproduzca la implementación sin mirar, explique por qué su paso principal es seguro, y pruebe un caso de borde antes de pasar al siguiente algoritmo. {% include knowledge_citation.html %}",
+      "id": "block_19"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_20"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/\">MIT OpenCourseWare: Introducción a los algoritmos — notas de conferencia</a> — estudio más a fondo del algoritmo y análisis subyacente.",
+          "id": "block_21_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest y Clifford Stein,\n    <cite>Introducción a los algoritmos</cite> — argumentos de corrección y análisis de complejidad.",
+          "id": "block_21_2"
+        }
+      ],
+      "id": "block_21"
+    }
+  ],
+  "source_revision": "c5dd9158afae6939cb20c09e3f5dbd221e1bdf4e7b05a74292c71ff8d695bee0",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

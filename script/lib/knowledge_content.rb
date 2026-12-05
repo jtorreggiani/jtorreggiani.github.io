@@ -55,8 +55,35 @@ module KnowledgeContent
     end.join
   end
 
-  def render(ref, locale = 'en')
-    render_blocks(load(ref, locale).fetch('blocks'))
+  def render(ref, locale = 'en', continuation: false)
+    blocks = load(ref, locale).fetch('blocks')
+    if locale != 'en'
+      extras_path = File.join(ROOT, '_data/site_copy', "extra_#{locale}.json")
+      extras = File.file?(extras_path) ? JSON.parse(File.read(extras_path)) : {}
+      translate_attributes = lambda do |items|
+        items.each do |block|
+          if block['content'] && !%w[script code template].include?(block['type'])
+            block['content'] = block['content'].gsub(/(alt|title|aria-label)="([^"]*)"/) do
+              name, original = Regexp.last_match(1), Regexp.last_match(2)
+              translated = extras["attribute:#{original}"]
+              translated ? "#{name}=\"#{CGI.escapeHTML(CGI.unescapeHTML(translated))}\"" : Regexp.last_match(0)
+            end
+          end
+          translate_attributes.call(block['blocks']) if block['blocks']
+        end
+      end
+      translate_attributes.call(blocks)
+    end
+    return render_blocks(blocks) unless continuation
+
+    # Navigation belongs before the bibliography, independent of heading language.
+    sources = blocks.index { |block| block['type'] == 'sources' }
+    raise "Missing sources block: #{ref}" unless sources
+    heading = (0...sources).to_a.reverse.find { |i| blocks[i]['type'] == 'section_heading' }
+    raise "Missing sources heading: #{ref}" unless heading
+    render_blocks(blocks.take(heading)) +
+      "{% include knowledge_topic_continuation.html %}\n" +
+      render_blocks(blocks.drop(heading))
   end
 
   def digest(ref)

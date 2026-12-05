@@ -12,6 +12,7 @@ knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/interval
 {% include knowledge_locale.html %}
 <h2 id="idea">The whole, before the parts</h2>
 <p>Interval scheduling chooses as many non-overlapping activities as possible for one shared resource. A meeting room provides the whole problem: selecting one booking limits which other bookings can fit. {% include knowledge_citation.html %}</p>
+<p>The goal is the number of accepted activities, with each activity contributing equally. Choosing the compatible activity that finishes earliest leaves the most room for later choices. The proof explains why this local rule solves the stated problem and why a different objective would require a different argument. {% include knowledge_citation.html %}</p>
 {% include knowledge_topic_map.html %}
 <h2>Terminology and core concepts</h2>
 <p>Given activities with start and finish times, choose as many non-overlapping activities as possible. Greedy interval scheduling chooses the available activity that finishes first. The exchange argument explains why: replace the first activity in an optimal solution with the earliest-finishing activity. This leaves at least as much room for every later activity, so the replacement cannot reduce the count. Repeating the argument proves the greedy rule. Intervals here are half-open: an activity may start exactly when another finishes. {% include knowledge_citation.html %}</p>

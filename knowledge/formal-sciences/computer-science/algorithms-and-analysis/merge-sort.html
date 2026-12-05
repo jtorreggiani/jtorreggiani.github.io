@@ -12,6 +12,7 @@ knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/merge-so
 {% include knowledge_locale.html %}
 <h2 id="idea">The whole, before the parts</h2>
 <p>Merge sort orders a collection by splitting it into smaller collections, sorting those, and combining their results. The key connection is that combining two ordered lists is simpler than sorting an arbitrary list. {% include knowledge_citation.html %}</p>
+<p>The splitting step determines which smaller problems must be solved; the merging step establishes the order of their combined answer. Each level processes the collection through those smaller pieces. Following that structure explains why the algorithm's behavior is predictable and why its usual implementation needs additional storage. {% include knowledge_citation.html %}</p>
 {% include knowledge_topic_map.html %}
 <h2>Terminology and core concepts</h2>
 <p>Divide and conquer means solving smaller copies of a problem and combining their answers. Merge sort stops at lists of length zero or one, sorts each half recursively, and merges them. During a merge, the smallest remaining value must be at the front of one of the two sorted halves. Choosing that value preserves the sorted output prefix. This version returns a new list and leaves the input unchanged. {% include knowledge_citation.html %}</p>

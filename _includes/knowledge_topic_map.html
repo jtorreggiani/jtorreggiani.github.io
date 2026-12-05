@@ -3,40 +3,57 @@
 {% assign map_sub = knowledge_node.subdisciplines | where: 'slug', page.subdiscipline | first %}
 {% assign map_topic = map_sub.topics | where: 'slug', page.topic | first %}
 {% assign map_sub_url = '/knowledge/' | append: page.discipline | append: '/' | append: map_sub.slug | append: '/' %}
-<nav aria-labelledby="subject-map-heading">
-  <h3 id="subject-map-heading">{{ kb_ui.map_of_related_subjects }}</h3>
-  {% if page.layout == 'learning_path' %}
-  <p>{{ kb_ui.this_path_develops }} <a href="{{ site.baseurl }}{{ map_sub_url }}{{ map_topic.slug }}/">{{ map_topic.title }}</a>
-    {{ kb_ui.within }} <a href="{{ site.baseurl }}{{ map_sub_url }}">{{ map_sub.title }}</a>.
-    {{ kb_ui.the_parent_topic_connects_this_method_to_the_other_approaches }}</p>
-  {% else %}
-  <p>{{ kb_ui.this_topic_belongs_to }} <a href="{{ site.baseurl }}{{ map_sub_url }}">{{ map_sub.title }}</a>.
-    {{ map_sub.overview }}</p>
-  {% for entry in map_sub.topics %}
-    {% if entry.slug == page.topic %}{% assign map_index = forloop.index0 %}{% endif %}
+{% assign map_entries = map_sub.topics %}
+{% assign map_current = page.topic %}
+{% assign map_sequence_url = map_sub_url %}
+{% if page.layout == 'learning_path' %}
+  {% assign map_entries = map_topic.learning_paths %}
+  {% assign map_current = page.learning_path %}
+  {% assign map_sequence_url = map_sub_url | append: map_topic.slug | append: '/' %}
+{% endif %}
+<nav class="subject-guide" aria-labelledby="subject-map-heading">
+  <h3 id="subject-map-heading">{{ kb_ui.subject_guide }}</h3>
+  <div class="subject-guide-group">
+    <h4>{{ kb_ui.guide_part_of }}</h4>
+    <ul class="subject-guide-list" role="list">
+      <li><a href="{{ site.baseurl }}{{ map_sub_url }}">{{ map_sub.title }}</a></li>
+      {% if page.layout == 'learning_path' %}
+      <li><a href="{{ site.baseurl }}{{ map_sequence_url }}">{{ map_topic.title }}</a></li>
+      {% endif %}
+    </ul>
+  </div>
+  {% if page.layout != 'learning_path' and map_topic.requires.size > 0 %}
+  <div class="subject-guide-group">
+    <h4>{{ kb_ui.guide_prerequisites }}</h4>
+    <ul class="subject-guide-list" role="list">
+      {% for prerequisite in map_topic.requires %}
+      <li>{% include knowledge_ref.html ref=prerequisite %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+  {% assign map_index = 0 %}
+  {% for entry in map_entries %}
+    {% if entry.slug == map_current %}{% assign map_index = forloop.index0 %}{% endif %}
   {% endfor %}
-  {% assign map_last = map_sub.topics.size | minus: 1 %}
+  {% assign map_last = map_entries.size | minus: 1 %}
   {% if map_index > 0 or map_index < map_last %}
-  <ul class="ref-list" role="list">
-    {% if map_index > 0 %}
-    {% assign map_previous_index = map_index | minus: 1 %}
-    {% assign map_previous = map_sub.topics[map_previous_index] %}
-    <li>{{ kb_ui.builds_on }} <a href="{{ site.baseurl }}{{ map_sub_url }}{{ map_previous.slug }}/">{{ map_previous.title }}</a>.</li>
-    {% endif %}
-    {% if map_index < map_last %}
-    {% assign map_next_index = map_index | plus: 1 %}
-    {% assign map_next = map_sub.topics[map_next_index] %}
-    <li>{{ kb_ui.leads_to }} <a href="{{ site.baseurl }}{{ map_sub_url }}{{ map_next.slug }}/">{{ map_next.title }}</a>.</li>
-    {% endif %}
-  </ul>
-  {% endif %}
-  {% if map_topic.requires %}
-  <p>{{ kb_ui.it_also_draws_on }}</p>
-  <ul class="ref-list" role="list">
-    {% for prerequisite in map_topic.requires %}
-    <li>{% include knowledge_ref.html ref=prerequisite %}</li>
-    {% endfor %}
-  </ul>
-  {% endif %}
+  <div class="subject-guide-group">
+    <h4>{{ kb_ui.guide_study_order }}</h4>
+    <ol class="subject-guide-list subject-guide-sequence" role="list">
+      {% if map_index > 0 %}
+      {% assign map_previous_index = map_index | minus: 1 %}
+      {% assign map_previous = map_entries[map_previous_index] %}
+      <li><span class="subject-guide-label">{{ kb_ui.guide_previous }}</span><a href="{{ site.baseurl }}{{ map_sequence_url }}{{ map_previous.slug }}/">{{ map_previous.title }}</a></li>
+      {% endif %}
+      {% assign map_current_entry = map_entries[map_index] %}
+      <li aria-current="step"><span class="subject-guide-label">{{ kb_ui.guide_current }}</span><strong>{{ map_current_entry.title }}</strong></li>
+      {% if map_index < map_last %}
+      {% assign map_next_index = map_index | plus: 1 %}
+      {% assign map_next = map_entries[map_next_index] %}
+      <li><span class="subject-guide-label">{{ kb_ui.guide_next }}</span><a href="{{ site.baseurl }}{{ map_sequence_url }}{{ map_next.slug }}/">{{ map_next.title }}</a></li>
+      {% endif %}
+    </ol>
+  </div>
   {% endif %}
 </nav>

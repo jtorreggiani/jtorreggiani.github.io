@@ -101,11 +101,15 @@ Jekyll build without custom plugins. Never edit `_site/` as a source of content.
 
 ### Authoring and translation
 
-The initial release contains the complete English knowledge base and a Spanish
-landing page, navigation, review interface, the Humanities and Arts & Music overviews, and the **Music Fundamentals** topic.
-Other subject pages remain in English. The Spanish landing page identifies its
-English subject map; Spanish pages explain that untranslated links lead to English.
-Only complete translated pages get Spanish URLs or alternate-language metadata.
+English and Spanish cover every published knowledge page and the main website.
+`_data/languages.yml` is the language registry used by the navigation dropdown and
+generators. The dropdown sits beside the theme control and switches to the same
+page, retaining query parameters and anchors. English uses `/`; Spanish uses `/es/`.
+
+Most Spanish knowledge text is machine-translated using Helsinki-NLP/opus-mt-en-es
+and still needs editorial review. Machine-generated topic documents record this
+provenance explicitly. Structural validation and source hashes do not certify
+translation quality or factual accuracy.
 
 A document ID uses its canonical reference with `/` replaced by `__`. Each
 block has an immutable `id` and a semantic `type`, such as `paragraph`, `concept`,
@@ -166,8 +170,8 @@ Review history remains keyed by page URL, so Spanish and English practice do not
 share schedules. Existing English card IDs retain their content-based behavior.
 
 Validation checks structure and translation freshness, not translation accuracy
-or factual support. A matching revision is a record of editorial review, not a
-machine guarantee of quality.
+or factual support. A matching revision identifies the source version used for the translation; it
+does not imply human editorial approval.
 
 ### Data fields
 
@@ -209,9 +213,9 @@ slash, or a file extension. For example:
    as a general “related reading” list.
 5. **Keep references valid and the combined graph acyclic.** Reordering topics
    can introduce a cycle even when no explicit prerequisite changes.
-6. **Teach before testing.** Give a plain definition and concrete example,
-   introduce unfamiliar terms, then exercise them in core questions. Opening
-   definitions and examples should not depend on unexplained jargon.
+6. **Teach before testing.** Give a plain definition and explain how the subject
+   fits together, introduce unfamiliar terms, then exercise them in core questions.
+   Opening explanations should not depend on unexplained jargon.
    Spell out acronyms and initialisms when introducing or defining them. An
    acronym's glossary answer must include the full term, not only its function:
    for example, “DNA” means “deoxyribonucleic acid — a molecule that stores
@@ -351,33 +355,27 @@ storage failure leaves review usable for the current visit.
 
 ### Whole-before-parts review
 
-Work through one branch in taxonomy order, including its overview pages, before
-moving to another branch. All 253 canonical pages now share the structural
-sequence. This does not mean every existing explanation has received a factual
-review or that every opening already has an equally useful concrete example.
+Review every discipline, subdiscipline, topic, and child learning path. The
+252 interior pages use comparable opening depth; the landing page is a directory
+and has its own introduction.
 
-1. Read the discipline and learning-path overviews. They should define the
-   field and give a concrete example before terminology, recall, or topic lists.
-2. Read each topic opening without its detailed concepts. It should explain
-   what is being studied, the central relationship or task, and a concrete
-   example that makes that whole understandable.
-3. Explain how the upcoming parts contribute to that whole, in their reading
-   order. Use plain language; introduce technical labels where they are taught.
-   A heading alone does not satisfy this step.
-4. Check that each concept explains an idea before asking the reader to recall
-   or apply it. Preserve existing explanations, sources, and validated worked
-   problems; an illustrative opening does not need a new exercise.
-5. Run the taxonomy check and build, then inspect rendered reading order.
-   Every topic and child path must open with orientation prose and a subject
-   map before concepts; `knowledge.rb --check` enforces that structural minimum.
-   The rendered navigation tests check the sequence and map links on all page types.
-   These checks cannot establish whether the example is helpful, the parts form a coherent account,
-   or the claims are correct. Those remain editorial checks.
-
-The initial applied-sciences pass added examples and conceptual roadmaps to its
-34 topics. The subsequent shared-structure pass added relational overviews to
-all 41 overview pages and aligned topics, child paths, and the landing page.
-Neither pass certifies the factual accuracy of existing prose or recall items.
+1. Aim for roughly 60–120 English words before the Subject guide. Spanish
+   translations may use up to 140 words to express the same content naturally.
+   For overview pages, count the definition and overview together. Do not count
+   navigation, citations, or terminology toward the introduction.
+2. Explain what the subject studies, its central relationship or task, and how
+   the upcoming parts contribute to understanding the whole. Use subject-specific
+   connections rather than repeating a generic study instruction to fill space.
+3. Keep the opening to one or two focused paragraphs. Introduce technical labels
+   where they are taught. Do not add standalone “A concrete example” blocks;
+   detailed examples and worked problems belong with the concepts they explain.
+4. Preserve the detailed explanations, sources, and validated worked problems
+   when editing an opening. Keep translations structurally aligned with their
+   English source and update their source revisions after review.
+5. Run the taxonomy check, content tests, build, and rendered navigation tests.
+   The content tests check opening lengths across both languages; navigation
+   tests check reading order and map links. These checks cannot establish the
+   coherence or factual accuracy of the explanation, which require editorial review.
 
 ### References are part of the content
 
@@ -413,6 +411,12 @@ worked solution, put the include in a `p.problem-reference` inside its `details`
 using `kind="method"`; check every step against the referenced rules and the stated
 assumptions. Overview data supports `definition_refs`, `overview_refs`,
 `example_refs`, `summary_refs`, and `refs` on each terminology/core item.
+
+The shared base layout renders explicit citations as numbered inline links, such
+as `[1]`, and appends a References section containing the source details. Sources
+are numbered in first-use order after the complete page is assembled; repeated
+IDs reuse the same number and bibliography entry. These are static HTML anchors,
+so they work without JavaScript. Existing source lists remain further reading.
 
 Until specific support has been checked, use the include without `refs`. It records
 an empty, hidden status marker and excludes the affected answer/solution from memorization.

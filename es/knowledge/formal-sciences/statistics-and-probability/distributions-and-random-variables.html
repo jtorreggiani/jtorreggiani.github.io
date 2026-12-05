@@ -1,0 +1,248 @@
+---
+layout: topic
+topic: distributions-and-random-variables
+subdiscipline: statistics-and-probability
+discipline: formal-sciences
+lang: es
+knowledge_ref: formal-sciences/statistics-and-probability/distributions-and-random-variables
+title: Distribuciones y variables aleatorias
+description: Las distribuciones estándar y cuando cada uno es el modelo correcto.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>Una variable aleatoria convierte los resultados en números, y su distribución dice qué números surgen con qué frecuencia — la misma idea que un histograma, pero para un proceso en lugar de un conjunto de datos. El tema es un pequeño catálogo de distribuciones estándar, cada una la consecuencia inevitable de una historia sobre cómo se generan los números: contar los éxitos en intentos repetidos y una forma aparece; contar eventos raros en una ventana de tiempo y otro hace; sumar muchas pequeñas influencias independientes y un tercero aparece no importa lo que usted comenzó con. Modeling está emparejando la historia, no la forma.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Variables aleatorias</h3>
+<p class="concept-claim">Una variable aleatoria asigna un número a cada resultado en el espacio de muestra; es discreta cuando sus posibles valores pueden ser listados y continuos cuando llenan un intervalo.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿A qué se destina un mapa de variables aleatorias?</dt>
+<dd>números {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿El "número de cabezas en 3 vueltas" es discreto o continuo?</dt>
+<dd>discreto {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Es "tiempo hasta el siguiente autobús" discreto o continuo?</dt>
+<dd>continuo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>En el espacio de dos vueltas, ¿qué es X(HT) para X = número de cabezas?</dt>
+<dd>1 {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Distribuciones: pmf y pdf</h3>
+<p class="concept-claim">La distribución de una variable discreta es su función de masa de probabilidad (pmf), dando P(X = x) para cada valor; una continua tiene una función de densidad de probabilidad (pdf), donde la probabilidad es el área bajo la curva en un intervalo y cualquier punto único tiene probabilidad cero.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿A qué deben sumar los valores de un PMF?</dt>
+<dd>1 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es P(X = x) exactamente, para una X continua?</dt>
+<dd>0 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo se lee P(a &lt; X &lt; b) en un pdf?</dt>
+<dd>el área bajo la curva de a a b {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Puede un pdf superar 1 en un punto?</dt>
+<dd>sí — sólo las zonas deben permanecer como máximo 1 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el área total bajo cualquier pdf?</dt>
+<dd>1 {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Expectativa</h3>
+<p class="concept-claim">La expectativa E[X] es el promedio ponderado por probabilidad de los valores de una variable aleatoria —el promedio a largo plazo sobre muchas repeticiones— y es lineal: E[aX + bY] = aE[X] + bE[Y] sin necesidad de independencia.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es E[X] para una muerte justa?</dt>
+<dd>3.5 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Tiene que ser E[X] un valor que X puede tomar?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué da la linealidad para E[X + Y]?</dt>
+<dd>E[X] + E[Y], siempre {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Un billete de lotería cuesta $2 y paga $500 con la oportunidad 1/1000; neto esperado?</dt>
+<dd>&minus;$1.50 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es lo que la ley de los grandes números dice que la muestra significa hacer?</dt>
+<dd>abordar E[X] a medida que crecen los ensayos {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Diferencia de una variable aleatoria</h3>
+<p class="concept-claim">La varianza Var(X) = E[(X − E[X])²] las medidas se extienden alrededor de la expectativa, exactamente como para los datos; varianzas de variables independientes añaden, que es el hecho de que el resto de las estadísticas se ejecuta.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es Var(X) en palabras?</dt>
+<dd>desviación cuadrada esperada de la media {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es Var(aX)?</dt>
+<dd>a² Var(X) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuándo Var(X + Y) = Var(X) + Var(Y)?</dt>
+<dd>cuando X e Y son independientes {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la desviación estándar de una variable aleatoria?</dt>
+<dd>la raíz cuadrada de su varianza {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace una constante añadiendo a Var(X)?</dt>
+<dd>nada {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Bernoulli y binomio</h3>
+<p class="concept-claim">Una variable Bernoulli es un único ensayo de éxito o fracaso con probabilidad de éxito <var>p</var>; el binomio cuenta con éxitos en <var>n</var>
+      independientes de tales juicios, <var>np</var> y diferencia
+      <var>np(1 &minus; p)</var>.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué historia genera una variable binomial?</dt>
+<dd>contar los éxitos en n pruebas idénticas independientes {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es P(X = k) para un binomio?</dt>
+<dd>C(n,k) p&#7510;(1 &minus; p)&#8319;&#8315;&#7510; {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el número medio de seises en 60 rollos de dados?</dt>
+<dd>10 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué suposición binomial falla para empates sin reemplazo?</dt>
+<dd>independencia de los juicios {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la varianza de un solo ensayo de Bernoulli?</dt>
+<dd>p(1 &minus; p) {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Poisson</h3>
+<p class="concept-claim">La distribución de Poisson cuenta eventos en una ventana fija cuando los eventos son raros, independientes, y llegan a una tasa media constante λ; su media y varianza son ambas λ.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué historia genera un recuento de Poisson?</dt>
+<dd>acontecimientos raros independientes a un ritmo constante {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué significa y varianza Poisson?</dt>
+<dd>ambos λ {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es P(X = 0) para un Poisson?</dt>
+<dd>e&#8315;&#955; {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuándo el binomio se convierte aproximadamente en Poisson?</dt>
+<dd>n grande, p pequeña, con np moderada {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Las llamadas llegan a 3 por minuto; ¿qué distribuye el conteo en un minuto?</dt>
+<dd>Poisson con λ = 3 {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Uniforme y exponencial</h3>
+<p class="concept-claim">La distribución uniforme extiende la probabilidad uniformemente sobre un intervalo — ignorancia total dentro de los límites conocidos — y lo exponencial da el tiempo de espera entre los acontecimientos de Poisson; es sin memoria: haber esperado nada cambia.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cuál es el pdf de un uniforme en [0, 10]?</dt>
+<dd>1/10 en el intervalo, 0 fuera {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el significado de un uniforme en [a, b]?</dt>
+<dd>(a + b)/2 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué tiempos de espera hace el modelo exponencial?</dt>
+<dd>brechas entre los eventos de Poisson {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué significa para un tiempo de espera sin memoria?</dt>
+<dd>tiempo ya esperado no cambia lo que queda {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la media de espera cuando los eventos llegan a la tasa λ?</dt>
+<dd>1/&lambda; {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">La distribución normal</h3>
+<p class="concept-claim">La distribución normal (Gaussian) es la curva de campana simétrica fija completamente por su media μ y desviación típica σ; z-scores reducir cada normal a la estándar, y el 68–95–99.7 la regla da las áreas dentro de uno, dos y tres σ.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué dos números marcan una distribución normal?</dt>
+<dd>su media y desviación estándar {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué fracción de una normal se encuentra dentro 2σ de la media?</dt>
+<dd>alrededor del 95% {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuáles son los parámetros de la norma normal?</dt>
+<dd>media 0, desviación estándar 1 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo se convierte cualquier normal a la estándar?</dt>
+<dd>tomando z-scores {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Las alturas son normales con μ = 170, σ = 8; sobre qué parte se encuentra arriba 186?</dt>
+<dd>alrededor del 2.5% {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">El teorema del límite central</h3>
+<p class="concept-claim">El teorema del límite central dice que la suma —o media— de muchas variables independientes de tamaño comparable es aproximadamente normal cualquiera que sea su distribución individual; por eso la curva del timbre está en todas partes, y por qué los promedios de n valores tienen desviación estándar σ/√n.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué dice la CLT sobre las sumas de muchas variables independientes?</dt>
+<dd>son aproximadamente normales {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Deben ser normales las propias variables resumidas?</dt>
+<dd>No, ese es el punto. {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la desviación estándar de una media de n valores independientes?</dt>
+<dd>&sigma;/&radic;n {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Para reducir a la mitad la extensión de un promedio, multiplicar el tamaño de la muestra por ¿qué?</dt>
+<dd>4 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué los errores de medición tienden a parecer normales?</dt>
+<dd>suman muchas pequeñas influencias independientes {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Problemas que lo prueban</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Un juego paga $10 con probabilidad 0.2, $1 con probabilidad 0.5, y nada de lo contrario. Encuentre E[X] y Var(X).</p>
+<p class="problem-drills">Perforaciones: expectativa y variación directamente desde un pmf.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>E[X] = 10(0.2) + 1(0.5) + 0(0.3) = 2.5.</li>
+<li>E[X&sup2;] = 100(0.2) + 1(0.5) + 0 = 20.5.</li>
+<li>Var(X) = E[X²] − (E[X])² = 20.5 − 6.25 = 14.25.</li>
+<li>Desviación estándar = √14.25 ≈ 3.77 — los pagos se reparten salvajemente alrededor 2.5.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Una moneda justa se voltea 5 veces. Encontrar P (exactamente 3 cabezas).</p>
+<p class="problem-drills">Perforaciones: la fórmula binomial con la combinación cuenta honestamente.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>La historia es binomial: n = 5 ensayos independientes, p = 1/2.</li>
+<li>C(5,3) = 10 pedidos colocar las 3 cabezas.</li>
+<li>Cada pedido tiene probabilidad (1/2)³(1/2)² = 1/32.</li>
+<li>P = 10/32 = 5/16 &asymp; 0.3125.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Los puntajes de las pruebas son normales con promedio de 100 y desviación estándar 15. ¿Qué porcentaje de los puntajes cae entre 85 y 130?</p>
+<p class="problem-drills">Perforaciones: z-scores más la regla 68–95–99.7.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>z para 85: (85 − 100)/15 = −1. z para 130: (130 − 100)/15 = +2.</li>
+<li>A continuación −1 mentiras sobre 16% (la mitad del 32% fuera ±1σ).</li>
+<li>Por encima de +2 se encuentra alrededor de 2.5%.</li>
+<li>Entre: 100% − 16% − 2.5% ≈ 81.5%.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Los autobuses llegan como un proceso de Poisson a 4 por hora. Usted ha esperado 10 minutos. ¿Cuál es la espera espera espera?</p>
+<p class="problem-drills">Perforaciones: la inmemoria de la exponencial contra la intuición.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Las diferencias entre los eventos de Poisson son exponenciales con la tasa λ = 4 por hora.</li>
+<li>Espacio medio = 1/λ = 15 minutos.</li>
+<li>Inmemoria: los 10 minutos ya esperados no cambian nada.</li>
+<li>Esperar más: 15 minutos.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes</h2>
+<ul class="source-list"><li>Joseph Blitzstein y Jessica Hwang, <cite>Introducción a la probabilidad</cite> — distribuciones enseñadas por las historias que las generan.</li>
+<li>Sheldon Ross, <cite>Un primer curso de probabilidad</cite> — el catálogo estándar con derivaciones completas.</li>
+<li>Larry Wasserman, <cite>Todas las estadísticas</cite> — la referencia compacta para cada distribución aquí.</li>
+</ul>

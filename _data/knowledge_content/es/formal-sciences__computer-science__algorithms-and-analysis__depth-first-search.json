@@ -1,0 +1,251 @@
+{
+  "id": "formal-sciences__computer-science__algorithms-and-analysis__depth-first-search",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "idea"
+      },
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "La búsqueda por profundidad explora una rama de una red tan lejos como puede antes de regresar a ramas inacabadas. Piense en rastrear pasajes a través de un laberinto mientras graba los lugares que ya han sido visitados. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "Una pila, explícita o mantenida por llamadas recursivas, registra dónde debe continuar la exploración. La estructura útil es el orden de entrada y finalización de los lugares. Seguir ese orden conecta el recorrido con preguntas sobre alcance, ciclos y dependencias, mientras el registro de visitas evita repeticiones interminables. {% include knowledge_citation.html %}",
+      "id": "orientation_connections"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "paragraph",
+      "content": "La búsqueda de profundidad (DFS) explora a un vecino recién descubierto antes de continuar con los vecinos restantes del vértice actual. Retroceder significa regresar al vértice inacabado anterior cuando una rama se agota. Esta implementación iterativa mantiene una pila de iteradores vecinos, reproduciendo DFS recursivo sin depender de la pila de llamadas de Python. Un conjunto visitado evita que los ciclos causen visitas repetidas. La orden devuelta depende del orden de los vecinos. {% include knowledge_citation.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_study_sequence.html %}",
+      "id": "block_6"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "trace"
+      },
+      "content": "Rastrear un ejemplo",
+      "id": "block_7"
+    },
+    {
+      "type": "figure",
+      "blocks": [
+        {
+          "type": "code",
+          "attributes": {
+            "tabindex": "0",
+            "aria-label": "Rastreo trabajado para la primera búsqueda de profundidad"
+          },
+          "content": "edges: A -&gt; B, C; B -&gt; D; C -&gt; D; D -&gt; A\nvisit A       active path [A]\nvisit B       active path [A, B]\nvisit D       active path [A, B, D]   A already visited\nbacktrack     active path [A]\nvisit C       active path [A, C]      D already visited\nfinish        order [A, B, D, C]",
+          "id": "block_8_1"
+        },
+        {
+          "type": "caption",
+          "content": "El camino activo llega a D antes de regresar al segundo vecino de A C.",
+          "id": "block_8_2"
+        }
+      ],
+      "id": "block_8"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "code"
+      },
+      "content": "Implementarlo en Python",
+      "id": "block_9"
+    },
+    {
+      "type": "paragraph",
+      "content": "Lea el bucle junto con el trazo, luego ejecute este ejemplo con contenido propio con Python 3. Las aserciones muestran resultados esperados. Las entradas utilizan listas y diccionarios ordinarios de Python; las comparaciones y las operaciones numéricas se asumen que se comportan normalmente. {% include knowledge_citation.html %}",
+      "id": "block_10"
+    },
+    {
+      "type": "group",
+      "attributes": {
+        "class": "code-example",
+        "tabindex": "0",
+        "role": "region",
+        "aria-label": "Implementación en Python de Profundidad-Primera Búsqueda"
+      },
+      "blocks": [
+        {
+          "type": "template",
+          "content": "{% highlight python %}\ndef dfs(graph, start):\n    seen = {start}\n    order = [start]\n    stack = [iter(graph.get(start, []))]\n    while stack:\n        neighbor = next(stack[-1], None)\n        if neighbor is None:\n            stack.pop()\n        elif neighbor not in seen:\n            seen.add(neighbor)\n            order.append(neighbor)\n            stack.append(iter(graph.get(neighbor, [])))\n    return order\n\n# Vertex names are strings; None is reserved for iterator exhaustion.\ngraph = {'A': ['B', 'C'], 'B': ['D'], 'C': ['D'], 'D': ['A']}\nassert dfs(graph, 'A') == ['A', 'B', 'D', 'C']\nassert dfs({}, 'A') == ['A']\n{% endhighlight %}",
+          "id": "block_11_1"
+        },
+        {
+          "type": "paragraph",
+          "attributes": {
+            "class": "code-reference"
+          },
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_11_2"
+        }
+      ],
+      "id": "block_11"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "analysis"
+      },
+      "content": "Analizar el costo",
+      "id": "block_12"
+    },
+    {
+      "type": "paragraph",
+      "content": "Cada vértice alcanzable se descubre una vez y cada borde saliente se considera una vez: tiempo O(V + E) con operaciones esperadas de tiempo constante. El conjunto visto, salida, e iterator stack utilizar O(V) espacio adicional. {% include knowledge_citation.html %}",
+      "id": "block_13"
+    },
+    {
+      "type": "heading",
+      "content": "Un error para mirar",
+      "id": "block_14"
+    },
+    {
+      "type": "paragraph",
+      "content": "Un vecino visitado por sí solo no prueba un ciclo dirigido: puede estar en una rama ya terminada. La detección de ciclo necesita distinguir los vértices activos de los completados. DFS tampoco garantiza rutas más cortas. {% include knowledge_citation.html %}",
+      "id": "block_15"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "practice"
+      },
+      "content": "Practicar y recordar",
+      "id": "block_16"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "¿Por qué el borde D a A no causa una travesía infinita?",
+              "id": "block_17_1_1"
+            },
+            {
+              "type": "paragraph",
+              "content": "Arréglalo antes de abrir la solución. {% include knowledge_citation.html %}",
+              "id": "block_17_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Mostrar el razonamiento",
+                  "id": "block_17_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "A se observa antes de que sus vecinos sean explorados.",
+                      "id": "block_17_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Cuando D encuentra A, el cheque de membresía tiene éxito.",
+                      "id": "block_17_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "No se crea ninguna entrada de pila nueva para A, por lo que el traversal puede terminar.",
+                      "id": "block_17_1_3_2_3"
+                    }
+                  ],
+                  "id": "block_17_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_17_1_3_3"
+                }
+              ],
+              "id": "block_17_1_3"
+            }
+          ],
+          "id": "block_17_1"
+        }
+      ],
+      "id": "block_17"
+    },
+    {
+      "type": "recall",
+      "blocks": [
+        {
+          "type": "recall_item",
+          "blocks": [
+            {
+              "type": "question",
+              "content": "¿La primera ruta DFS a un vértice necesariamente usa los bordes más bajos?",
+              "id": "block_18_1_1"
+            },
+            {
+              "type": "answer",
+              "content": "No. {% include knowledge_citation.html %}",
+              "id": "block_18_1_2"
+            }
+          ],
+          "id": "block_18_1"
+        }
+      ],
+      "id": "block_18"
+    },
+    {
+      "type": "paragraph",
+      "content": "Para comprobar su comprensión, reproduzca la implementación sin mirar, explique por qué su paso principal es seguro, y pruebe un caso de borde antes de pasar al siguiente algoritmo. {% include knowledge_citation.html %}",
+      "id": "block_19"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_20"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/\">MIT OpenCourseWare: Introducción a los algoritmos — notas de conferencia</a> — estudio más a fondo del algoritmo y análisis subyacente.",
+          "id": "block_21_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest y Clifford Stein,\n    <cite>Introducción a los algoritmos</cite> — argumentos de corrección y análisis de complejidad.",
+          "id": "block_21_2"
+        }
+      ],
+      "id": "block_21"
+    }
+  ],
+  "source_revision": "db24f858ed9d42ecd1786ff33a35e20238ab810533ccf1a4453dca6c158112e9",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

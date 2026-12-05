@@ -1,0 +1,1036 @@
+{
+  "id": "formal-sciences__logic__logic-programming",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "La programación lógica convierte los últimos cinco temas en una forma de computación: escribir hechos y reglas sobre un problema como cláusulas lógicas, plantear una consulta, y dejar que una búsqueda de pruebas incorporadas encontrar las respuestas. La única idea que lo lleva es que se puede hacer una prueba para calcular — la búsqueda de una derivación de \"alguien es abuelo de X\" no simplemente responder sí o no, se llena de quién, porque el procedimiento de prueba funciona emparejando patrones y las coincidencias son la salida. Prolog es el lenguaje donde vive esta idea, y su comportamiento entero cae de un formato de regla y una estrategia de búsqueda.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Hechos, reglas y consultas",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un programa lógico tiene exactamente dos tipos de cláusula — hechos, que afirman una oración atómica de plano, y reglas, que afirman una cabeza condicionada a un cuerpo de metas — y ejecutar el programa significa plantear una pregunta para que el sistema demuestre de ellos.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es el hecho <var>parent(tom, bob).</var> ¿Afirmar?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "que <var>tom</var> es un padre de <var>bob</var>, incondicionalmente {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "In <var>head :- body</var>, ¿cómo se lee la regla?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cabeza sostiene si cada objetivo en el cuerpo sostiene {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace Prolog's <var>:-</var> ¿corresponde a lógicamente?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un condicional, escrito al revés {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una consulta?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un objetivo que el sistema trata de demostrar del programa {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué significa una coma entre las metas del cuerpo?",
+                      "id": "block_5_1_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "\"y\" {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se escribe Prolog una variable versus una constante?",
+                      "id": "block_5_1_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "variables capitalizadas, constantes minúsculas {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_6"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Cláusulas de cuerno: la restricción que compra la velocidad",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Los hechos y las reglas son cláusulas de Horn — cláusulas con a lo sumo una conclusión positiva; renunciar a la libertad de la lógica predicada (sin cabezas disyuntivas, sin negación ilimitada) es lo que hace que la búsqueda de pruebas sea lo suficientemente eficiente como para ser un lenguaje de programación.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué límite define una cláusula de Horn?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a lo sumo un positivo (cabeza) literal {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Puede una regla Prolog concluir \"A o B\"?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — una sola cabeza {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una regla con un cuerpo vacío?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un hecho {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué aceptar la restricción en absoluto?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "hace que la búsqueda de pruebas sea eficiente y dirigida {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué llevan implícitamente todas las variables de una cláusula?",
+                      "id": "block_5_2_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cuantificación universal {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_5"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Unificación",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La unificación es una coincidencia de patrones de dos vías: encuentra una sustitución para variables que hacen dos términos idénticos — <var>parent(X, bob)</var>\n      unifica con <var>parent(tom, bob)</var> por X = tom — y es el único mecanismo detrás del parámetro pasando, encuadernación y construcción de datos.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué produce la unificación en el éxito?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una sustitución que hace idénticos ambos términos {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Do <var>parent(X, bob)</var> y <var>parent(tom, Y)</var> ¿Unificar?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sí: X = tom, Y = bb {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Do <var>foo(a)</var> y <var>foo(b)</var> ¿Unificar?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — las constantes distintas nunca coinciden {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Se pueden unificar dos variables sin consolidar?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Sí — se convierten en alias unos de otros {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el unificador más general?",
+                      "id": "block_5_3_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la sustitución que no une más de lo necesario {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿En qué se diferencia la unificación de la coincidencia del patrón de un solo sentido?",
+                      "id": "block_5_3_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "variables pueden aparecer y unirse a ambos lados {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_6"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Resolución: una regla para ejecutarlos todos",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La resolución es una única regla de inferencia que cancela un objetivo contra una cabeza de cláusula cuando los dos se unifican, reemplazando el objetivo con el cuerpo de la cláusula; generaliza el modus pons, y repitiendolo hasta que no queden metas es el modelo de ejecución completo.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace un paso de resolución al objetivo actual?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "lo sustituye por el cuerpo de una cláusula unificadora {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuándo se ha probado la consulta?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cuando no quedan metas {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿ Qué regla proposicional se asemeja a resolver una meta contra un hecho?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "modus ponens {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué lleva la respuesta de la prueba?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "las fijaciones variables acumuladas {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo prueba la resolución una consulta, directamente o por refutación?",
+                      "id": "block_5_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "por refutación — la consulta negada produce una contradicción {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_5"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "La estrategia de búsqueda: profundidad-primera con retroceso",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Prolog intenta las cláusulas de arriba a abajo y los objetivos de izquierda a derecha, buceando profundidad-primero; en caso de fallo retrocede —deshace las últimas fijaciones e intenta la siguiente cláusula— por lo que el orden de cláusula cambia eficiencia e incluso terminación, que es donde la lógica limpia se une a la máquina.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿En qué orden intenta Prolog las cláusulas coincidentes?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "de arriba a abajo, como está escrito {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿En qué orden ataca las metas del cuerpo de una regla?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "de izquierda a derecha {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es el backtracking deshacer?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "las fijaciones hechas desde el último punto de elección {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Pueden las cláusulas de reordenación convertir un programa de terminación en uno de bucle?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sí — la búsqueda de profundidad puede bucear para siempre {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo pide el usuario otra solución?",
+                      "id": "block_5_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "fuerza de retroceso después de un éxito {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Dónde debería ir el caso básico de una regla recursiva?",
+                      "id": "block_5_5_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "antes de la cláusula recursiva {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_6"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Lecturas declarativas y procesales",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Cada cláusula tiene dos lecturas —declarativa (una declaración lógica sobre la relación) y procedimental (una receta para la búsqueda)— y una buena programación lógica mantiene ambas verdaderas a la vez, porque una relación a diferencia de una función puede ser cuestionada en cualquier dirección.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la lectura declarativa de una cláusula?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una verdadera declaración sobre la relación {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la lectura de procedimiento?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una receta: para probar la cabeza, probar el cuerpo en orden {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué puede <var>append(X, Y, [1,2])</var> calcular que una función no podría?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cada división de la lista, ejecutar hacia atrás {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿ Por qué puede un predicado responder a varias preguntas de forma diferente?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cualquier argumento puede quedar como una variable sin consolidar {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuándo se rompen las dos lecturas?",
+                      "id": "block_5_6_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cuando el orden de la cláusula hace un bucle de relación verdadero {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_5"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Negación como fracaso y el mundo cerrado",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "El \"no\" de Prolog significa \"no pude probarlo\": bajo la suposición del mundo cerrado —que el programa declara todo lo cierto— el fracaso para probar cuenta como falsedad, que es útil y correcto exactamente en la medida en que esa suposición es.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué prueba realmente la negación como fracaso?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "que la búsqueda de pruebas para el objetivo falla {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dice la suposición del mundo cerrado?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cualquier cosa que no pueda derivarse del programa es falsa {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuándo la negación como fracaso da respuestas equivocadas?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cuando el programa está faltando hechos verdaderos {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿La negación es el fracaso del lógico?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — imposible de probar es más débil que falso {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué debería llamarse un objetivo negado con sus variables ya ligadas?",
+                      "id": "block_5_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "variables sin consolidar hacen que su significado cambie a \"ninguna instancia demostrable\" {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_5"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problemas que lo prueban",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Dado <var>parent(tom, bob).</var> <var>parent(bob, ann).</var>\n      <var>parent(bob, pat).</var> y la norma\n      <var>grandparent(X, Z) :- parent(X, Y), parent(Y, Z).</var>, rastrear la consulta <var>grandparent(tom, Who)</var>.",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: resolución más unificación produciendo respuestas, no sólo sí.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "La consulta se unifica con el cabezal de la regla: X = tom, Z = Who.",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Nuevos objetivos: <var>parent(tom, Y), parent(Y, Who)</var>.",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Primer gol coincide <var>parent(tom, bob)</var>: Y = bob.",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "El segundo objetivo es <var>parent(bob, Who)</var>; primer partido: Quién = ann.",
+                      "id": "block_7_1_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "No quedan metas: responder Quién = Ann.",
+                      "id": "block_7_1_3_2_5"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Forzar el backtrack retrotrae la última opción: Quién = Pat. No hay más coincidencias, así que dos respuestas en total.",
+                      "id": "block_7_1_3_2_6"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Computar el unificador más general de <var>f(X, g(Y), a)</var> y\n      <var>f(b, g(Z), W)</var>, o mostrar que no existe.",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: argumento de unificación por argumento, dentro de términos anidados.",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Símbolos externos coinciden: ambos <var>f</var> con tres argumentos.",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Argumento 1: X contra b — encuadernación X = b.",
+                      "id": "block_7_2_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Argumento 2: g(Y) contra g(Z) — el mismo símbolo, así que unifica los interiores: Y y Z alias (Y = Z).",
+                      "id": "block_7_2_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Argumento 3: a contra W — encuadernación W = a.",
+                      "id": "block_7_2_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Unificador: {X = b, Y = Z, W = a}. Es más general: Y y Z permanecen sin restricciones más allá del alias.",
+                      "id": "block_7_2_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_2_3_3"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Con <var>append([], L, L).</var> y\n      <var>append([H|T], L, [H|R]) :- append(T, L, R).</var>, traza <var>append(X, Y, [1,2])</var> y lista todas las respuestas.",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: ejecutar una relación al revés — la lectura declarativa se cobró.",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "La cláusula 1 unifica: X = [], Y = [1,2]. Primera respuesta.",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Backtrack a la cláusula 2: X = [1T], y el objetivo se convierte en <var>append(T, Y, [2])</var>.",
+                      "id": "block_7_3_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Cláusula 1 de nuevo: T = [], Y = [2] — así que X = [1], Y = [2]. Segunda respuesta.",
+                      "id": "block_7_3_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Retrocede en la cláusula 2: T = [2T'], meta <var>append(T', Y, [])</var>.",
+                      "id": "block_7_3_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Cláusula 1: T' = [], Y = [] — así que X = [1,2], Y = []. Tercera respuesta.",
+                      "id": "block_7_3_3_2_5"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La cláusula 2 no puede coincidir con una tercera lista vacía, así que la búsqueda termina: exactamente las tres divisiones de [1,2].",
+                      "id": "block_7_3_3_2_6"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_3_3_3"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Ivan Bratko, <cite>Programación Prolog para Inteligencia Artificial</cite> — el texto de enseñanza estándar, fuerte sobre las dos lecturas de una cláusula.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Leon Sterling y Ehud Shapiro, <cite>El arte del prolog</cite> — el arte de los programas lógicos, de la unificación hacia arriba.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Robert Kowalski, <cite>Lógica para resolver problemas</cite> — el punto de vista fundacional del cálculo como deducción controlada.",
+          "id": "block_9_3"
+        }
+      ],
+      "id": "block_9"
+    }
+  ],
+  "source_revision": "5788beb7c0fddb997b91149c6c8579bfc1efe430d6c08fecca2a9313839fa8a4",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

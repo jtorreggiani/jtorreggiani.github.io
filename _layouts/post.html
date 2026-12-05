@@ -1,14 +1,14 @@
 ---
 layout: base
 ---
-
+{% include knowledge_locale.html %}
 <article class="post">
   <header class="post-header">
     <div class="container container--narrow">
       <h1 class="post-title">{{ page.title }}</h1>
       <p class="post-date">
-        <span class="visually-hidden">Published </span>
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        <span class="visually-hidden">{{ site_copy.text_2ef42ec21d93 }} </span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: kb_ui.review_date_format }}</time>
       </p>
     </div>
   </header>
@@ -19,8 +19,8 @@ layout: base
 
   <footer class="post-footer container container--narrow">
     <a href="{% if site.blog_enabled %}{{ site.baseurl }}/#blog{% else %}{{ site.baseurl }}/{% endif %}" class="post-back-link">
-      <span aria-hidden="true">&larr;</span>
-      Back to {% if site.blog_enabled %}all posts{% else %}the home page{% endif %}
+      <span aria-hidden="true">{{ site_copy.text_848fc0e76c92 }}</span>
+      {{ site_copy.text_cd9182ceab27 }} {% if site.blog_enabled %}{{ site_copy.text_af75cd30fc15 }}{% else %}{{ site_copy.text_a67525cc7b9b }}{% endif %}
     </a>
   </footer>
 </article>

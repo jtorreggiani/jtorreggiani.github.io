@@ -1,16 +1,16 @@
 ---
 layout: base
 ---
-
+{% include knowledge_locale.html %}
 <!-- Hero -->
 <header class="hero">
   <div class="container">
-    <p class="hero-eyebrow">{{ site.skills }}</p>
+    <p class="hero-eyebrow">{{ site_copy.site_skills }}</p>
     <h1 class="hero-name">{{ site.name }}</h1>
-    <p class="hero-tagline">{{ site.tag_line }}</p>
+    <p class="hero-tagline">{{ site_copy.site_tag_line }}</p>
     <div class="hero-actions">
-      <a href="#about" class="btn btn-primary">Read about me</a>
-      <a href="#contact" class="btn btn-outline">Get in touch</a>
+      <a href="#about" class="btn btn-primary">{{ site_copy.text_eb2244aff6b7 }}</a>
+      <a href="#contact" class="btn btn-outline">{{ site_copy.text_115e410f01dc }}</a>
     </div>
   </div>
 </header>

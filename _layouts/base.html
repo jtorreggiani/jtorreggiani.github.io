@@ -3,22 +3,20 @@
 <html lang="{{ page.lang | default: 'en' }}">
   <head>
     <meta charset="utf-8">
-    <title>{% if page.title %}{{ page.title }} | {{ site.name }}{% else %}{{ site.name }} — {{ site.skills }}{% endif %}</title>
+    <title>{% if page.title %}{{ page.title }} | {{ site.name }}{% else %}{{ site.name }} — {{ site_copy.site_skills }}{% endif %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    {% assign page_description = page.description | default: site.description %}
+    {% assign page_description = page.description | default: site_copy.site_description %}
     <meta name="description" content="{{ page_description }}">
-    <meta name="keywords" content="{{ site.keywords }}">
+    <meta name="keywords" content="{{ site_copy.site_keywords }}">
     <meta name="author" content="{{ site.name }}">
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.canonical_url }}">
 {% if site.blog_enabled %}
-    <link rel="alternate" type="application/atom+xml" title="{{ site.name }} — posts" href="{{ '/feed.xml' | prepend: site.baseurl | prepend: site.canonical_url }}">{% endif %}
+    <link rel="alternate" type="application/atom+xml" title="{{ site.name }}" href="{{ '/feed.xml' | prepend: locale_prefix | prepend: site.baseurl | prepend: site.canonical_url }}">{% endif %}
 
-    {% if page.knowledge_ref != nil %}
-    {% for locale_entry in site.data.knowledge_routes %}
-      {% assign translation_url = locale_entry[1][page.knowledge_ref] %}
-      {% if translation_url %}<link rel="alternate" hreflang="{{ locale_entry[0] }}" href="{{ site.canonical_url }}{{ site.baseurl }}{{ translation_url }}">{% endif %}
+    {% for language in site.data.languages %}
+      {% assign alternate_url = site.data.site_routes[canonical_path][language.code] %}
+      {% if alternate_url %}<link rel="alternate" hreflang="{{ language.code }}" href="{{ site.canonical_url }}{{ site.baseurl }}{{ alternate_url }}">{% endif %}
     {% endfor %}
-    {% endif %}
 
     <!-- Match the browser UI to the active theme -->
     <meta name="color-scheme" content="light dark">
@@ -67,28 +65,27 @@
 
     {% include nav.html %}
 
+    <script id="knowledge-animation-labels" type="application/json">{{ kb_ui.animation | jsonify }}</script>
     <main id="main-content" class="site-main{% if page.discipline or page.knowledge_ref != nil %} knowledge-main{% endif %}" tabindex="-1">
-      {% if page.knowledge_ref != nil %}{% include knowledge_languages.html %}{% endif %}
       {% assign localized_content = content %}
-      {% if kb_lang != 'en' %}
-        {% for route in site.data.knowledge_routes[kb_lang] %}
-          {% assign route_ref = route[0] %}
-          {% assign english_href = 'href="' | append: site.baseurl | append: site.data.knowledge_routes.en[route_ref] | append: '"' %}
-          {% assign localized_href = 'href="' | append: site.baseurl | append: route[1] | append: '"' %}
-          {% assign localized_content = localized_content | replace: english_href, localized_href %}
+      {% if locale_prefix != '' %}
+        {% assign translated_link_prefix = 'href="' | append: site.baseurl | append: locale_prefix | append: '/' %}
+        {% for route in site.data.site_routes %}
+          {% assign original_href = 'href="' | append: site.baseurl | append: route[0] %}
+          {% assign destination_href = 'href="' | append: site.baseurl | append: route[1][kb_lang] %}
+          {% assign original_complete = original_href | append: '"' %}
+          {% assign destination_complete = destination_href | append: '"' %}
+          {% assign localized_content = localized_content | replace: original_complete, destination_complete %}
+          {% assign original_fragment = original_href | append: '#' %}
+          {% assign destination_fragment = destination_href | append: '#' %}
+          {% assign localized_content = localized_content | replace: original_fragment, destination_fragment %}
         {% endfor %}
       {% endif %}
-      {% if kb_lang == 'es' %}
-        {% for route in site.data.knowledge_routes.en %}
-          {% assign route_ref = route[0] %}
-          {% unless site.data.knowledge_routes.es[route_ref] %}
-            {% assign english_href = 'href="' | append: site.baseurl | append: route[1] | append: '"' %}
-            {% assign fallback_href = english_href | append: ' hreflang="en"' %}
-            {% assign localized_content = localized_content | replace: english_href, fallback_href %}
-          {% endunless %}
-        {% endfor %}
+      {% if locale_prefix != '' %}
+        {% assign localized_images = '/img' | append: locale_prefix | append: '/knowledge/' %}
+        {% assign localized_content = localized_content | replace: '/img/knowledge/', localized_images %}
       {% endif %}
-      {{ localized_content }}
+      {% include knowledge_references.html content=localized_content %}
     </main>
 
     {% if page.discipline and site.knowledge_review_enabled == true and jekyll.environment == 'development' %}
@@ -100,5 +97,6 @@
     {% include footer.html %}
 
     <script src="{{ site.baseurl }}/js/main.js"></script>
+    <script src="{{ site.baseurl }}/js/language.js" defer></script>
   </body>
 </html>

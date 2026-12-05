@@ -12,6 +12,7 @@ knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/bellman-
 {% include knowledge_locale.html %}
 <h2 id="idea">The whole, before the parts</h2>
 <p>Bellman–Ford finds shortest distances from a starting point while allowing connections with negative costs. It also checks for reachable loops that keep reducing cost, where a finite shortest distance may not exist. {% include knowledge_citation.html %}</p>
+<p>The method repeatedly improves distance estimates by checking every connection. This makes the relationship between a local update and a complete route explicit. Understanding when those updates should stop also explains how the algorithm detects a reachable negative-cost cycle and why that changes the meaning of the answer. {% include knowledge_citation.html %}</p>
 {% include knowledge_topic_map.html %}
 <h2>Terminology and core concepts</h2>
 <p>Bellman–Ford finds shortest distances from one source even when some edges have negative weights. Repeat a pass over every edge, accepting any improvement. A shortest route without repeated vertices uses at most V - 1 edges, so V - 1 passes suffice when no reachable negative cycle exists. A negative cycle is a loop whose weights sum to a negative number; repeatedly going around it prevents a finite shortest distance for vertices reachable from it. {% include knowledge_citation.html %}</p>

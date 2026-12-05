@@ -8,9 +8,7 @@ layout: base
 {% assign topic = sub.topics | where: 'slug', page.topic | first %}
 {% assign child = topic.learning_paths | where: 'slug', page.learning_path | first %}
 {% assign path_label = kb_ui.path %}
-{% assign is_algorithm = false %}
 {% if page.topic == 'algorithms-and-analysis' %}
-  {% assign is_algorithm = true %}
   {% assign path_label = kb_ui.algorithm %}
 {% endif %}
 {% assign parent_url = '/knowledge/' | append: page.discipline | append: '/' | append: page.subdiscipline | append: '/' | append: page.topic | append: '/' %}
@@ -41,28 +39,6 @@ layout: base
           {% endif %}
         </nav>
       </div>
-      <aside class="topic-aside" aria-label="{{ kb_ui.learning_path_context }}">
-        <section class="topic-crossrefs">
-          <h2>{{ kb_ui.before_this }}</h2>
-          <ul class="ref-list" role="list">
-            {% if is_algorithm %}
-            <li><a href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ page.subdiscipline }}/data-structures/">{{ kb_ui.data_structures }}</a></li>
-            <li><a href="{{ site.baseurl }}{{ parent_url }}#analysis-foundations">{{ kb_ui.analysis_foundations }}</a></li>
-            {% else %}
-            <li><a href="{{ site.baseurl }}{{ parent_url }}#core-concepts">{{ kb_ui.systems_thinking_core_concepts }}</a></li>
-            {% endif %}
-          </ul>
-        </section>
-        <section class="topic-crossrefs">
-          <h2>{{ kb_ui.explore_the_learning_paths }}</h2>
-          <ul class="ref-list" role="list">
-            <li><a href="{{ site.baseurl }}{{ parent_url }}">{{ kb_ui.all_learning_paths }}</a></li>
-            {% for entry in topic.learning_paths %}
-            <li><a href="{{ site.baseurl }}{{ parent_url }}{{ entry.slug }}/"{% if entry.slug == child.slug %} aria-current="page"{% endif %}>{{ entry.title }}</a></li>
-            {% endfor %}
-          </ul>
-        </section>
-      </aside>
     </div>
   </div>
 </div>

@@ -1,0 +1,1527 @@
+{
+  "id": "formal-sciences__mathematics__calculus",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "El cálculo es la matemática del cambio, construido sobre una idea aplicada dos veces. La derivada pregunta qué tan rápido una cantidad está cambiando ahora mismo, tomando la tasa media sobre un intervalo y reduciendo el intervalo a nada. La integral pregunta cuánto se ha acumulado, sumando muchas pequeñas contribuciones y dejando que sean pequeñas sin fin. El teorema fundamental dice que estas dos preguntas son inversas entre sí — que es el resultado que todo el sujeto existe para entregar, y la diferenciación de la razón vale la pena aprender antes de la integración.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Límites",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un límite dice lo que una función se acerca, que es una pregunta diferente de lo que hace en el punto — y la diferencia es que todos los límites de la razón existen.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace? <var>lim f(x) = L</var> as <var>x &rarr; a</var> ¿Afirmar?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>f(x)</var> se puede mantener tan cerca de <var>L</var> como te gusta manteniendo <var>x</var> suficientemente cerca, pero desigual para, <var>a</var> {% include knowledge_citation.html refs=\"calculus-limits\" %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Debe <var>f</var> se definirán en <var>a</var> para el límite de <var>a</var> existir?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no {% include knowledge_citation.html refs=\"calculus-limits\" %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Si existen ambos límites finitos unilaterales, ¿cuándo falla el límite bilateral?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cuando los límites unilaterales no están de acuerdo {% include knowledge_citation.html refs=\"calculus-limits\" %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es <var>lim (sin x)/x</var> as <var>x &rarr; 0</var>?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "1 {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es lo que el teorema de presión te permite hacer?",
+                      "id": "block_5_1_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "pin un límite entre dos funciones que lo comparten {% include knowledge_citation.html refs=\"calculus-limit-laws\" %}",
+                      "id": "block_5_1_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_5"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Continuidad",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La continuidad es el límite de acuerdo con el valor; los teoremas de la gran existencia todos lo necesitan, y son lo que hace que la continuidad valga la pena nombrar.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Continuidad a <var>a</var> requiere el límite de igual [...].",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>f(a)</var> {% include knowledge_citation.html refs=\"calculus-continuity\" %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Puede una función ser continua en <var>a</var> if <var>f(a)</var> ¿No está definido?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no {% include knowledge_citation.html refs=\"calculus-continuity\" %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Puede una función ser continua en <var>a</var> si su límite no existe?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no {% include knowledge_citation.html refs=\"calculus-continuity\" %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué garantiza el teorema de valor intermedio?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una función continua en [a,b] toma cada valor entre f(a) y f(b) {% include knowledge_citation.html refs=\"calculus-continuity\" %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué garantiza el teorema de valor extremo?",
+                      "id": "block_5_2_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una función continua en un intervalo limitado cerrado alcanza un máximo y mínimo {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿La diferenciabilidad implica continuidad, o lo contrario?",
+                      "id": "block_5_2_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "diferenciabilidad implica continuidad, no lo contrario {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_6"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué función es continua en 0 pero no diferenciable allí?",
+                      "id": "block_5_2_3_7_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>|x|</var> at 0 {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_7_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_7"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "El derivado",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La derivada es el límite del cociente de diferencia, lo que significa que es simultáneamente una pendiente, una velocidad instantánea, y la mejor aproximación lineal cercana.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la definición de <var>f&prime;(x)</var>?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>lim [f(x+h) - f(x)]/h</var> as <var>h &rarr; 0</var> {% include knowledge_citation.html refs=\"calculus-derivative\" %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué significa la derivada geométricamente?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la pendiente de la línea tangente {% include knowledge_citation.html refs=\"calculus-derivative\" %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué da la derivada de la posición con respecto al tiempo?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "velocidad {% include knowledge_citation.html refs=\"calculus-derivative\" %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué mide una segunda derivada?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el tipo de cambio del tipo — concavidad {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la aproximación lineal de <var>f</var> cerca <var>a</var>?",
+                      "id": "block_5_3_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>f(a) + f&prime;(a)(x - a)</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_5"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Normas de diferenciación",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Las reglas de poder, producto, cociente y cadena ayudan a diferenciar las funciones construidas de las más simples.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la derivada de <var>x&#8319;</var>?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>nx<sup>n-1</sup></var> {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Para diferenciable f y g, ¿cuál es la derivada de fg?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>f&prime;g + fg&prime;</var> {% include knowledge_citation.html refs=\"calculus-derivative-rules\" %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Para diferenciable f y g con g • 0, ¿cuál es la derivada de f/g?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>(f&prime;g - fg&prime;)/g&sup2;</var> {% include knowledge_citation.html refs=\"calculus-derivative-rules\" %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la regla de la cadena?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>f&prime;(g(x)) &middot; g&prime;(x)</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la derivada de <var>e&#8339;</var>?",
+                      "id": "block_5_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>e&#8339;</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la derivada de <var>ln x</var>?",
+                      "id": "block_5_4_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>1/x</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_6"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la derivada de <var>sin x</var>?",
+                      "id": "block_5_4_3_7_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>cos x</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_7_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_7"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la derivada de <var>cos x</var>?",
+                      "id": "block_5_4_3_8_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>-sin x</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_8_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_8"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Uso de derivados: extremos y forma",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "En un máximo o mínimo interior de una función diferenciable el derivado es cero, lo que convierte la optimización en la resolución de ecuaciones.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es un punto crítico?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "donde el derivado es cero o indefinido {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Un derivado cero garantiza un extremo?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — considere <var>x&sup3;</var> at 0 {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué indica un segundo derivado positivo?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cóncava, por lo que un mínimo local en un punto crítico {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Para f continuo en [a,b] y diferenciable en (a,b), ¿qué afirma el teorema de valor medio?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "pendiente de algún punto interior es igual a la pendiente media {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué también debe comprobarse en una optimización de intervalos cerrados?",
+                      "id": "block_5_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "los puntos finales {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_5"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "La integral como acumulación",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una integral definida es el límite de las sumas de Riemann: el total de muchos productos pequeños, por lo que mide el área, la distancia, la masa y el trabajo con una sola pieza de maquinaria.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una suma de Riemann?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una suma de valores de función veces anchos subintervalos {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué da una integral definida de velocidad?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "desplazamiento {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace el signo integral <var>dx</var> ¿Qué?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el ancho de la rebanada que desaparece {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué significa una integral definida negativa para el área firmada?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "área por debajo del eje supera la superficie por encima de él {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué clase de resultado da una integral definida?",
+                      "id": "block_5_6_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un número {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿ Qué clase de resultado da una integral indefinida?",
+                      "id": "block_5_6_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una familia de antiderivados {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_6"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "El teorema fundamental del cálculo",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La diferenciación y la integración son operaciones inversas; este es el resultado que hace que las integrales sean computables en lugar de simplemente definibles.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Para f continua, ¿cuál es la derivada de F(x) = ∫ₐˣ f(t) dt?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "f(x) {% include knowledge_citation.html refs=\"calculus-ftc\" %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Si f es continua en [a,b] y F es una antiderivada de f, ¿cómo es ∫ab f(x) dx evaluado?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una integral definida como <var>F(b) - F(a)</var> {% include knowledge_citation.html refs=\"calculus-ftc\" %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una antiderivada?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una función cuya derivada es la dada {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué lleva una integral indefinida <var>+ C</var>?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "las constantes diferencian a cero, por lo que las antiderivadas son una familia {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Técnicas de integración",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Sustitución e integración por partes invierten las reglas de diferenciación. Estos métodos pueden simplificar integrales, aunque no todas las integrales elementales tienen una antiderivada elemental.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué regla de diferenciación hace <var>u</var>- ¿Reversando la sustitución?",
+                      "id": "block_5_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la regla de la cadena {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué regla invierte la integración por partes?",
+                      "id": "block_5_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la norma del producto {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la integración por la fórmula de las partes?",
+                      "id": "block_5_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>&int;u dv = uv - &int;v du</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es <var>&int;1/x dx</var>?",
+                      "id": "block_5_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>ln|x| + C</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué debe cambiar al sustituir una integral definida?",
+                      "id": "block_5_8_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "los límites, o volver a convertir antes de evaluar {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_5"
+                }
+              ],
+              "id": "block_5_8_3"
+            }
+          ],
+          "id": "block_5_8"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Serie y aproximación Taylor",
+              "id": "block_5_9_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Los polinomios de Taylor utilizan derivados en un punto para aproximar una función. Una serie de Taylor equivale a esa función sólo cuando su resto tiende a cero; la suavidad por sí sola no garantiza esto.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_9_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace una serie de Taylor expandir una función en términos de?",
+                      "id": "block_5_9_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sus derivados en un momento determinado {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es la serie Taylor de <var>e&#8339;</var> ¿Sobre 0?",
+                      "id": "block_5_9_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>1 + x + x&sup2;/2! + x&sup3;/3! + &hellip;</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se llama también la aproximación de Taylor de primer orden?",
+                      "id": "block_5_9_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la linealización, o línea tangente {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace una serie geométrica <var>&Sigma;r&#8319;</var> converger a: <var>|r| &lt; 1</var>?",
+                      "id": "block_5_9_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>1/(1-r)</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué especifica el radio de convergencia para una serie de potencia?",
+                      "id": "block_5_9_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la distancia desde su centro dentro del cual converge; compruebe los puntos finales por separado {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_5"
+                }
+              ],
+              "id": "block_5_9_3"
+            }
+          ],
+          "id": "block_5_9"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Varias variables, en resumen",
+              "id": "block_5_10_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Con más de una entrada, la derivada se convierte en un vector de derivados parciales apuntando cuesta arriba; esta es la forma que toma el cálculo en física, estadística y aprendizaje automático.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_10_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una derivada parcial?",
+                      "id": "block_5_10_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el derivado en una variable, manteniendo los otros fijos {% include knowledge_citation.html %}",
+                      "id": "block_5_10_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_10_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿A qué apunta el gradiente?",
+                      "id": "block_5_10_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la dirección del aumento más pronunciado {% include knowledge_citation.html %}",
+                      "id": "block_5_10_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_10_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Para una función diferenciable, ¿qué es cierto del gradiente en un extremo local interior?",
+                      "id": "block_5_10_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "es el vector cero {% include knowledge_citation.html %}",
+                      "id": "block_5_10_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_10_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué acumula una doble integral?",
+                      "id": "block_5_10_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una cantidad sobre una región del avión {% include knowledge_citation.html %}",
+                      "id": "block_5_10_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_10_3_4"
+                }
+              ],
+              "id": "block_5_10_3"
+            }
+          ],
+          "id": "block_5_10"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problemas que lo prueban",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Calcular el derivado de <var>f(x) = x&sup2;</var> de la definición.",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: el cociente de diferencia, que cada regla posterior abrevia.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Formar el cociente: <var>[(x+h)&sup2; - x&sup2;]/h</var>.",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Ampliar: <var>[x&sup2; + 2xh + h&sup2; - x&sup2;]/h = [2xh + h&sup2;]/h</var>.",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Cancelar <var>h</var> (jurídica, desde <var>h &ne; 0</var> en el proceso de limitación): <var>2x + h</var>.",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Vamos. <var>h &rarr; 0</var>: <var>f&prime;(x) = 2x</var>.",
+                      "id": "block_7_1_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html refs=\"calculus-derivative\" kind=\"method\" %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Diferenciar <var>y = sin(3x&sup2; + 1)</var>.",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: identificar la función interna antes de aplicar la regla de la cadena.",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Función externa <var>sin</var>, función interna <var>u = 3x&sup2; + 1</var>.",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Derivado de exterior en el interior: <var>cos(3x&sup2; + 1)</var>.",
+                      "id": "block_7_2_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Derivado del interior: <var>6x</var>.",
+                      "id": "block_7_2_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Multiplicar: <var>y&prime; = 6x cos(3x&sup2; + 1)</var>.",
+                      "id": "block_7_2_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html refs=\"calculus-chain-rule\" kind=\"method\" %}",
+                  "id": "block_7_2_3_3"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Una escalera de 5 m de largo se apoya en una pared y su pie se desliza a 0.5 m/s. ¿Qué tan rápido cae la parte superior cuando el pie está a 3 m de la pared?",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: tasas relacionadas — diferenciando una restricción con respecto al tiempo.",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Limitación: <var>x&sup2; + y&sup2; = 25</var>.",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Diferenciar con respecto a <var>t</var>: <var>2x(dx/dt) + 2y(dy/dt) = 0</var>.",
+                      "id": "block_7_3_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "At <var>x = 3</var>: <var>y = 4</var>, y <var>dx/dt = 0.5</var>.",
+                      "id": "block_7_3_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>dy/dt = -x(dx/dt)/y = -(3)(0.5)/4 = -0.375</var> m/s.",
+                      "id": "block_7_3_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Negativo, por lo que la parte superior está cayendo — a 0.375 m/s.",
+                      "id": "block_7_3_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_3_3_3"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "De todos los rectángulos con perímetro 40 m, encontrar el de mayor superficie.",
+              "id": "block_7_4_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: optimización — restricción, una variable, punto crítico, puntos finales.",
+              "id": "block_7_4_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_4_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Limitación: <var>2w + 2h = 40</var>, so <var>h = 20 - w</var>.",
+                      "id": "block_7_4_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Objetivo: <var>A(w) = w(20 - w) = 20w - w&sup2;</var>, para <var>0 &lt; w &lt; 20</var>.",
+                      "id": "block_7_4_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>A&prime;(w) = 20 - 2w = 0</var> da <var>w = 10</var>.",
+                      "id": "block_7_4_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>A&Prime; = -2 &lt; 0</var>, por lo que es un máximo; endpoints dar área 0.",
+                      "id": "block_7_4_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "El cuadrado, 10 × 10, área 100 m².",
+                      "id": "block_7_4_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_4_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_4_3_3"
+                }
+              ],
+              "id": "block_7_4_3"
+            }
+          ],
+          "id": "block_7_4"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Evaluar <var>&int;&#8320;&sup1; x&sup2; dx</var> como un límite de las sumas de Riemann, entonces de nuevo por la FTC.",
+              "id": "block_7_5_1"
+            },
+            {
+              "type": "drills",
+              "content": "Taladros: la definición y el atajo, en ese orden, por lo que el atajo significa algo.",
+              "id": "block_7_5_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_5_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Partición [0,1] en <var>n</var> partes iguales de ancho <var>1/n</var>, utilizando los puntos finales correctos <var>i/n</var>.",
+                      "id": "block_7_5_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Suma: <var>&Sigma; (i/n)&sup2; (1/n) = (1/n&sup3;) &Sigma; i&sup2;</var>.",
+                      "id": "block_7_5_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Uso <var>&Sigma; i&sup2; = n(n+1)(2n+1)/6</var>, dando <var>(2n&sup3; + 3n&sup2; + n)/6n&sup3;</var>.",
+                      "id": "block_7_5_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "As <var>n &rarr; &infin;</var> esto tiende a <var>2/6 = 1/3</var>.",
+                      "id": "block_7_5_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Por la FTC: antiderivada <var>x&sup3;/3</var>, por lo que la integral es <var>1/3 - 0 = 1/3</var>. &#10003;",
+                      "id": "block_7_5_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_5_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_5_3_3"
+                }
+              ],
+              "id": "block_7_5_3"
+            }
+          ],
+          "id": "block_7_5"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Calcular <var>&int; 2x(x&sup2; + 5)&sup3; dx</var>.",
+              "id": "block_7_6_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: detectar que el integrand ya contiene la derivada interna.",
+              "id": "block_7_6_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_6_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Vamos. <var>u = x&sup2; + 5</var>, so <var>du = 2x dx</var> — presente en el integrand.",
+                      "id": "block_7_6_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Reescribir: <var>&int; u&sup3; du</var>.",
+                      "id": "block_7_6_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>= u&#8308;/4 + C</var>.",
+                      "id": "block_7_6_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Sustituto: <var>(x&sup2; + 5)&#8308;/4 + C</var>.",
+                      "id": "block_7_6_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_6_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_6_3_3"
+                }
+              ],
+              "id": "block_7_6_3"
+            }
+          ],
+          "id": "block_7_6"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Michael Spivak, <cite>Cálculo</cite> — el estándar si desea que se prueben los teoremas.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Silvanus P. Thompson, <cite>Cálculo fácil</cite> — la intuición, escrita en 1910 y que sigue siendo la mejor primera pasada.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Gilbert Strang, <cite>Cálculo</cite> (MIT OpenCourseWare) — disponible gratuitamente, fuerte en aplicaciones.",
+          "id": "block_9_3"
+        },
+        {
+          "type": "list_item",
+          "content": "Grant Sanderson, <cite>Esencia de cálculo</cite> (3Blue1Brown) — la derivación visual de la FTC.",
+          "id": "block_9_4"
+        }
+      ],
+      "id": "block_9"
+    }
+  ],
+  "source_revision": "518b23662fd0386c05e0736d72544425485dabe93259d6094c12d5b7ac0c9965",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

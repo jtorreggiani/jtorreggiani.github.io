@@ -1,0 +1,268 @@
+---
+layout: topic
+topic: algorithms-and-analysis
+subdiscipline: computer-science
+discipline: formal-sciences
+lang: es
+knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis
+title: Algoritmos y análisis
+description: Algoritmos clásicos y razonamiento asintótico sobre el costo.
+---
+{% include knowledge_locale.html %}
+<h2 id="analysis-foundations">El todo, antes de las partes</h2>
+<p>El análisis de algoritmos hace una pregunta: a medida que la entrada crece, ¿qué tan rápido aumenta el costo? Los segundos crudos dependen del hardware de este año; las tasas de crecimiento no, por lo que la tasa de crecimiento es el hecho duradero de un algoritmo.La única idea que lleva el tema es que un puñado de estrategias de diseño — reducir a la mitad el problema, dividir y recombinar, dar el mejor paso local, recordar sub-respuestas — cada sello una tasa de crecimiento característica en lo que tocan, por lo que a menudo se puede leer el costo de un algoritmo directamente fuera de su forma.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2 id="core-concepts">Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Notación Big-O</h3>
+<p class="concept-claim"><var>f</var> is <var>O(g)</var> cuando, para todas las entradas lo suficientemente grandes,
+      <var>f</var> es como mucho un múltiplo constante de <var>g</var> — un límite superior del crecimiento que deliberadamente ignora los factores constantes y las pequeñas entradas, porque se trata de hechos sobre máquinas, no algoritmos.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué hace? <var>O(g)</var> ¿Atado?</dt>
+<dd>crecimiento desde arriba, hasta un factor constante {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué el Big-O baja constantemente los factores?</dt>
+<dd>reflejan la máquina, no el algoritmo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is <var>3n&sup2; + 50n</var> in <var>O(n&sup2;)</var>?</dt>
+<dd>sí — para grandes <var>n</var>, 4<var>n</var>² lo domina. {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is an <var>O(n)</var> algoritmo siempre más rápido que un <var>O(n&sup2;)</var> ¿Uno?</dt>
+<dd>no — sólo más allá de cierto tamaño de entrada {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué añade فارسى(g) a <var>O(g)</var>?</dt>
+<dd>un límite inferior igual — crecimiento exactamente igual que <var>g</var> {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Costo de lectura de la estructura</h3>
+<p class="concept-claim">El costo sigue la forma: un solo pase es <var>O(n)</var>, un bucle dentro de un bucle sobre los mismos datos es <var>O(n&sup2;)</var>, a la mitad es repetidamente <var>O(log n)</var>, y a la mitad con un pase en cada nivel es
+      <var>O(n log n)</var>.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué crecimiento hace un bucle anidado dentro de un bucle sobre <var>n</var> ¿Qué cosas dan?</dt>
+<dd><var>O(n&sup2;)</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué crecimiento da la repetición de la mitad?</dt>
+<dd><var>O(log n)</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué forma de algoritmo cuesta <var>O(n log n)</var>?</dt>
+<dd>un pase completo en cada uno de los registros <var>n</var> niveles de reducción a la mitad {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Suponiendo que las escalas de tiempo de ejecución sean <var>n&sup2;</var>, 1,000 artículos toman 1 s. ¿Cuánto tiempo toman 10,000 artículos?</dt>
+<dd>alrededor de 100 s {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué caso —mejor, peor o promedio— hace el análisis cita por defecto?</dt>
+<dd>el peor caso {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Búsqueda binaria</h3>
+<p class="concept-claim">En datos ordenados, comparando con los descartes medios la mitad de los candidatos por paso, encontrando cualquier elemento en <var>O(log n)</var> — la prueba permanente de que el pago de una sola vez para organizar los datos puede reembolsarse en cada consulta posterior.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué condición previa requiere la búsqueda binaria?</dt>
+<dd>los datos están ordenados {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué descarta cada comparación en búsqueda binaria?</dt>
+<dd>la mitad de los candidatos restantes {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>A lo sumo, ¿cuántas sondas en un arreglo de 1,000,000?</dt>
+<dd>alrededor de 20 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuánto cuesta la búsqueda lineal en la misma matriz?</dt>
+<dd>hasta 1,000,000 de sondas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuándo es la clasificación primero no vale la pena para buscar?</dt>
+<dd>cuando usted buscará sólo una o dos veces {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Clasificación, lenta y rápida</h3>
+<p class="concept-claim">El orden de inserción hace que los elementos se conviertan en un prefijo ordenado en <var>O(n&sup2;)</var>
+      en el peor de los casos; ordenar las divisiones, ordenar las mitades y fusionar en
+      <var>O(n log n)</var> siempre; particiones de orden rápido alrededor de un pivote en
+      <var>O(n log n)</var> en promedio — y ningún tipo que funciona comparando elementos puede vencer <var>O(n log n)</var> en el peor de los casos.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cuál es el peor crecimiento de inserción?</dt>
+<dd><var>O(n&sup2;)</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuándo la inserción es excelente sin embargo?</dt>
+<dd>en entradas pequeñas o casi ordenadas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el crecimiento de la clase de fusión en cada entrada?</dt>
+<dd><var>O(n log n)</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué desencadena el rapidito? <var>O(n&sup2;)</var> ¿El peor caso?</dt>
+<dd>pivotes que se dividen cada vez desdobladamente {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el límite inferior de la clase de comparación?</dt>
+<dd>sin resultados de comparación <var>O(n log n)</var> el peor caso {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Dividir y conquistar, y las recurrencias</h3>
+<p class="concept-claim">Dividir y conquistar divide un problema en copias más pequeñas de sí mismo, las resuelve recursivamente, y recombina; su costo se escribe como un
+      <em>recurrencia</em> — una ecuación que da el coste al tamaño
+      <var>n</var> en términos de costes a tamaños más pequeños, y resolver la recurrencia es resolver el análisis.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué hace la división y la conquista antes de resolver los subproblemas?</dt>
+<dd>divide el problema {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo se divide y conquista resolver sus subproblemas más pequeños?</dt>
+<dd>recursivamente {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace la división y la conquista con las soluciones de subproblema?</dt>
+<dd>los combina {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué expresa una recurrencia?</dt>
+<dd>costo al tamaño <var>n</var> en términos de tamaños más pequeños {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué recurrencia describe el tipo de fusión?</dt>
+<dd><var>T(n) = 2T(n/2) + O(n)</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace? <var>T(n) = T(n/2) + O(1)</var> ¿Resolverlo?</dt>
+<dd><var>O(log n)</var> — coste de la búsqueda binaria {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Algoritmos codiciosos</h3>
+<p class="concept-claim">Un algoritmo codicioso da el mejor paso local y nunca lo reconsidera; es rápido en todas partes pero solo corrige los problemas en los que la mejor manera de lograr lo mejor para el mundo — así que una respuesta codiciosa sin esa prueba es sólo una suposición.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es lo que un algoritmo codicioso nunca hace?</dt>
+<dd>revisitar una elección ya hecha {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿ Qué hay que probar antes de confiar en una respuesta codiciosa?</dt>
+<dd>que local mejor conduce a global mejor aquí {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿El cambio de moneda avaricioso funciona para monedas 1, 5, 10, 25?</dt>
+<dd>Sí, ese sistema es probablemente seguro. {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Funciona el cambio codicioso para las monedas 1, 3, 4 en la cantidad 6?</dt>
+<dd>no — Codicioso da 4+1+1, óptimo es 3+3 {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Programación dinámica</h3>
+<p class="concept-claim">Cuando una recursión se encuentra con el mismo subproblema una y otra vez, la programación dinámica almacena cada sub-respuesta la primera vez y la reutiliza siempre después — el intercambio de memoria por el tiempo, a menudo colapsando el trabajo exponencial al polinomio.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué síntoma requiere una programación dinámica?</dt>
+<dd>los mismos subproblemas recomputados muchas veces {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es el comercio de programación dinámica para la velocidad?</dt>
+<dd>memoria para almacenar sub-respuestas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el crecimiento de Fibonacci recursivo ingenuo?</dt>
+<dd>exponencial en <var>n</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el crecimiento de Fibonacci con las sub-respuestas almacenadas?</dt>
+<dd>lineal en <var>n</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué deben tener los subproblemas para que las respuestas almacenadas sean reutilizables?</dt>
+<dd>respuestas independientes de cómo fueron alcanzadas {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Traversal del gráfico</h3>
+<p class="concept-claim">Breadth-first search explora un gráfico hacia fuera en anillos usando una cola, encontrando menos rutas de borde; la búsqueda de profundidad-first sigue un camino hasta su final utilizando una pila antes de hacer una copia de seguridad, revelando la estructura como ciclos y orden — tanto visitando cada vértice y borde una vez, en
+      <var>O(V + E)</var>.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué estructura impulsa la primera búsqueda de ancho?</dt>
+<dd>una cola {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué estructura impulsa la búsqueda de profundidad?</dt>
+<dd>una pila {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué traversal encuentra el camino menos bordeado?</dt>
+<dd>primera búsqueda de amplitud {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el costo de cualquiera de los dos traversales?</dt>
+<dd><var>O(V + E)</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué hay que marcar los vértices visitados?</dt>
+<dd>de lo contrario los ciclos atrapan la travesía para siempre {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Caminos más cortos por codiciosos: Dijkstra</h3>
+<p class="concept-claim">Con pesos de borde no negativos, el algoritmo de Dijkstra concluye repetidamente el vértice no visitado con la distancia más pequeña conocida, una opción codiciosa que es segura precisamente porque ningún camino posterior a través de bordes más pesados podría subcotizarlo.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué vértice termina Dijkstra después?</dt>
+<dd>el no visitado con la distancia más pequeña conocida {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué condición de borde hace segura la codiciosa elección de Dijkstra?</dt>
+<dd>sin pesos negativos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué un borde negativo rompe Dijkstra?</dt>
+<dd>una distancia finalizada podría ser más tarde socavada {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué estructura sirve eficientemente al vértice de distancia más pequeña?</dt>
+<dd>una cola de prioridad {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+{% include knowledge_learning_paths.html %}
+<h2>Problemas que lo prueban</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Mostrar de la definición que <var>5n&sup2; + 3n + 20</var> is <var>O(n&sup2;)</var>.</p>
+<p class="problem-drills">Taladros: Big-O como una afirmación que exhibe constantes para, no una vibración.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Necesitan una constante <var>c</var> y umbral <var>n&#8320;</var> con <var>5n&sup2; + 3n + 20 &le; cn&sup2;</var> para todos <var>n &ge; n&#8320;</var>.</li>
+<li>Por <var>n &ge; 1</var>: <var>3n &le; 3n&sup2;</var> y <var>20 &le; 20n&sup2;</var>.</li>
+<li>So <var>5n&sup2; + 3n + 20 &le; 28n&sup2;</var> para todos <var>n &ge; 1</var>.</li>
+<li>Toma <var>c</var> = 28, <var>n&#8320;</var> = 1. Hecho — el encuadernado se mantiene, así lo hace la reclamación.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Desenrollar <var>T(n) = 2T(n/2) + n</var>, <var>T(1) = 0</var>, y leer fuera del crecimiento de la clase de fusión.</p>
+<p class="problem-drills">Perforaciones: resolver una recurrencia expandiéndola a niveles.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Nivel 0 <var>n</var> trabajar y deja dos problemas de tamaño <var>n</var>/2.</li>
+<li>Nivel 1 hace 2 × <var>n</var>/2 = <var>n</var> trabajo; el nivel 2 hace 4 × <var>n</var>/4 = <var>n</var>.</li>
+<li>Cada nivel hace exactamente <var>n</var> trabajo.</li>
+<li>Reducir a la mitad desde <var>n</var> to 1 toma registro₂ <var>n</var> niveles.</li>
+<li>Total: <var>n</var> trabajo × registro₂ <var>n</var> niveles = <var>O(n log n)</var>.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Cuenta las llamadas en ingenuo recursivo Fibonacci de 6, luego rehacerlo almacenando sub-respuestas.</p>
+<p class="problem-drills">Perforaciones: ver los subproblemas repetidos que la programación dinámica elimina.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>fib(6) llama fib(5) y fib(4); fib(5) llama fib(4) y fib(3) — fib(4) ya se está calculando dos veces.</li>
+<li>Conteo completo: fib(6) desove 25 llamadas; fib(2) solo se calcula 5 veces.</li>
+<li>Con una tabla: calcular fib(2) a fib(6) una vez cada uno, leyendo los valores almacenados — 5 cálculos.</li>
+<li>25 llamadas frente a 5, y la brecha se ensancha exponencialmente: ingenua fib(50) hace miles de millones de llamadas, la tabla hace 49.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Ejecutar Dijkstra de A en: A→B peso 1, A→C peso 4, B→C peso 2, B→D peso 6, C→D peso 3.</p>
+<p class="problem-drills">Taladros: el bucle más pequeño y finalizado, y por qué la elección codiciosa es segura.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Inicio: A = 0; B, C, D desconocido. Finalizar A; relajar sus bordes: B = 1, C = 4.</li>
+<li>El más pequeño no finalizado es B (1). Finalizar; relajarse: C = min(4, 1+2) = 3, D = 1+6 = 7.</li>
+<li>El más pequeño es C (3). Finalizar; relajarse: D = min(7, 3+3) = 6.</li>
+<li>Finalizar D (6). Distancias: A 0, B 1, C 3, D 6.</li>
+<li>La primera estimación de la nota C (4) fue infravalorada <em>antes</em> Finalización: después de la finalización, los pesos no negativos garantizan que no puede producirse ningún recorte.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Combinar las listas ordenadas (2, 7, 9) y (3, 5, 11), contando comparaciones.</p>
+<p class="problem-drills">Perforaciones: el paso de fusión que da a la fusión ordenar su trabajo lineal por nivel.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Comparar frentes 2 vs 3: tomar 2. Comparar 7 vs 3: tomar 3.</li>
+<li>Compare 7 vs 5: tome 5. Compare 7 vs 11: tome 7.</li>
+<li>Compare 9 con 11: tome 9. Una lista vacía — añadir 11 gratis.</li>
+<li>Resultado: 2, 3, 5, 7, 9, 11 de cada 5 comparaciones, como máximo <var>n</var> - 1 para <var>n</var> Total de partidas, por lo tanto lineal.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes</h2>
+<ul class="source-list"><li>Thomas Cormen, Charles Leiserson, Ronald Rivest, y Clifford Stein, <cite>Introducción a los algoritmos</cite> — el tratamiento estándar de todos los algoritmos y encuadernados aquí.</li>
+<li>Jon Kleinberg y Éva Tardos, <cite>Diseño de algoritmos</cite> — las estrategias de diseño como la idea organizadora, con la corrección que demuestra las demandas codiciosas.</li>
+<li>Steven Skiena, <cite>El Manual de Diseño del Algoritmo</cite> — qué estrategia se ajusta a qué problema, a partir de historias de guerra.</li>
+</ul>

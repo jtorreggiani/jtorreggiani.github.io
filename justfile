@@ -26,10 +26,12 @@ open: knowledge
 # Regenerate English and Spanish pages from taxonomy, content, and templates
 knowledge:
     ruby script/knowledge.rb
+    ruby script/site.rb
 
 # Validate the knowledge taxonomy without writing anything
 knowledge-check:
     ruby script/knowledge.rb --check
+    ruby script/site.rb --check
 
 # Regenerate downloadable resumes (first run: npm ci && npx playwright install chromium)
 resume:

@@ -11,17 +11,8 @@ knowledge_ref: applied-sciences/engineering/software-engineering/version-control
 ---
 {% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-<p>Version control is the recorded history of who changed what, and why
-  &mdash; and the single idea that carries it is that history is data you can
-  work with. Once every change is a saved snapshot with an author and a
-  reason, you can compare any two moments, work on two ideas in parallel,
-  combine work from many hands, and walk backwards to find where something
-  broke. Git is one implementation of this idea; the collaboration practices
-  around it &mdash; small changes, honest messages, review by a colleague
-  &mdash; are what make the history worth reading.
- {% include knowledge_citation.html %}</p>
-<p>For example, two people editing the same project need to preserve their starting point, explain their changes, and combine the results. A useful history also helps them investigate a defect introduced later. {% include knowledge_citation.html %}</p>
-<p>Start with saved snapshots and the places changes live, then follow separate lines of work through combining and sharing them. History inspection and review turn that record into a tool for understanding and checking the project. {% include knowledge_citation.html %}</p>
+<p>Version control makes a project's history available for comparison, coordination, and investigation. Saved changes record how the project developed, while separate lines of work let people explore or contribute without immediately replacing one another's changes. The central idea is that a useful history explains decisions as well as preserving earlier states. {% include knowledge_citation.html %}</p>
+<p>The topics connect snapshots and working areas to branching, merging, sharing, and review. Inspecting that record helps locate changes and understand their effects. Small, clearly described contributions make the technical mechanisms more useful because collaborators can follow both what changed and why. {% include knowledge_citation.html %}</p>
 {% include knowledge_topic_map.html %}
 <h2>Terminology and core concepts</h2>
 <ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Commits: history as snapshots</h3>
@@ -193,6 +184,7 @@ knowledge_ref: applied-sciences/engineering/software-engineering/version-control
 </dl>
 </li>
 </ol>
+{% include knowledge_topic_continuation.html %}
 <h2>Sources</h2>
 <ul class="source-list"><li>Scott Chacon and Ben Straub, <cite>Pro Git</cite> &mdash; the standard reference, strongest on what git actually stores.</li>
 <li>Titus Winters, Tom Manshreck, and Hyrum Wright, <cite>Software Engineering at Google</cite> &mdash; code review and collaboration as engineering practice at scale.</li>

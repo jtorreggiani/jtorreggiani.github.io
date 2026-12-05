@@ -468,6 +468,10 @@ p, li {
     top: 100%;
     left: 0;
     right: 0;
+    max-height: calc(100vh - 100% - 1px);
+    max-height: calc(100dvh - 100% - 1px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     flex-direction: column;
     background: var(--nav-bg-mobile);
     backdrop-filter: blur(12px);
@@ -659,7 +663,8 @@ p, li {
 
 .interest-category a {
   color: var(--color-primary);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
   border-bottom: 1px solid transparent;
   transition: border-color var(--transition-fast);
 }
@@ -2222,6 +2227,52 @@ ol.discipline-card-topics li::before {
   font-size: 0.95rem;
 }
 
+/* Shared subject navigation: relationship labels stay separate from links. */
+.subject-guide {
+  margin-block: var(--space-xl);
+}
+.subject-guide-group {
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+.subject-guide-group h4 {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+.subject-guide-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.subject-guide-list li + li {
+  margin-top: var(--space-md);
+}
+.subject-guide-list .ref-trail {
+  display: block;
+}
+.subject-guide .subject-guide-description {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+.subject-guide-sequence li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: baseline;
+}
+.subject-guide-label {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+@media (max-width: 480px) {
+  .subject-guide-sequence li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+  }
+}
+
 .ref-none {
   color: var(--color-text-muted);
 }
@@ -2244,6 +2295,15 @@ ol.discipline-card-topics li::before {
   margin-top: var(--space-2xl);
   padding-top: var(--space-lg);
   border-top: 1px solid var(--color-border);
+}
+
+/* Topic continuation shares the notes' heading scale and precedes sources. */
+.topic-continuation {
+  margin-top: var(--space-xl);
+}
+
+.topic-continuation .topic-pager {
+  margin-top: var(--space-md);
 }
 
 .topic-pager a {
@@ -2526,13 +2586,6 @@ html.js.reveal-enabled .knowledge-index .section {
   margin-left: 0;
 }
 
-/* Between --max-width and --max-width-narrow: wide enough for a content
-   column plus an aside, narrow enough that the content column stays at a
-   comfortable measure. */
-.container--ref {
-  max-width: 64rem;
-}
-
 .section--ref {
   padding: var(--space-2xl) 0;
 }
@@ -2559,32 +2612,15 @@ html.js.reveal-enabled .knowledge-index .section {
   justify-content: flex-start;
 }
 
-/* A topic page is notes plus the edges that connect them. The notes are what
-   the reader came for, so they lead in both source and visual order, and the
-   connections sit beside them in the golden-ratio minor column rather than
-   above, where they used to push the content itself below the fold. */
+/* Topic and learning-path notes share the reading width and left edge of
+   discipline and subdiscipline overview sections. */
 .topic-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
-  gap: var(--space-xl) var(--space-2xl);
-  align-items: start;
+  max-width: var(--max-width-narrow);
 }
 
-@media (min-width: 901px) {
-  /* Prerequisites stay in view while reading. Capped and scrollable so a long
-     "relied on by" list cannot pin itself with its tail out of reach. */
-  .topic-aside {
-    position: sticky;
-    top: 7rem;
-    max-height: calc(100vh - 9rem);
-    overflow-y: auto;
-  }
-}
-
-@media (max-width: 900px) {
-  .topic-layout {
-    grid-template-columns: 1fr;
-  }
+.topic-layout > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 768px) {
@@ -2615,14 +2651,22 @@ html.js.reveal-enabled .knowledge-index .section {
 }
 
 .knowledge-citation {
-  display: block;
-  margin-top: .35rem;
+  display: inline;
+  margin-inline-start: .2em;
+  vertical-align: super;
   font-size: .8rem;
   font-weight: 400;
   line-height: 1.5;
   color: var(--color-text-muted);
 }
 .knowledge-citation[hidden] { display: none; }
+.knowledge-citation a { white-space: nowrap; }
+.reference-list li { scroll-margin-top: 7rem; }
+.reference-list li:target {
+  background: var(--color-bg-subtle);
+  outline: 2px solid var(--color-primary);
+  outline-offset: .3rem;
+}
 .review-eligibility { font-size: .85rem; color: var(--color-text-muted); }
 
 .concept-list {
@@ -2978,7 +3022,7 @@ html.js.reveal-enabled .knowledge-index .section {
   padding-inline-start: 1rem;
   scroll-margin-top: 6rem;
 }
-.review-linked-chunk:hover, .review-linked-chunk:focus-within, .review-linked-chunk.chunk-selected {
+.review-linked-chunk:focus-within, .review-linked-chunk.chunk-selected {
   border-inline-start-style: solid;
   border-inline-start-color: var(--color-text);
   background: var(--color-bg-subtle);
@@ -2995,7 +3039,7 @@ html.js.reveal-enabled .knowledge-index .section {
 }
 .review-item[data-review-state="due"] { border-inline-start-color: var(--color-border-strong); }
 .review-item[data-review-state="scheduled"] { border-inline-start-color: var(--color-border); }
-.review-item:hover, .review-item:focus-within { background: var(--color-bg-subtle); }
+.review-item:focus-within { background: var(--color-bg-subtle); }
 .review-item.item-selected {
   background: var(--color-bg-subtle);
   border-inline-start-color: var(--color-text);
@@ -3083,3 +3127,21 @@ html.js.reveal-enabled .knowledge-index .section {
 .knowledge-languages ul { display: flex; gap: 1rem; list-style: none; padding: 0; margin: 0; }
 .knowledge-languages [aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
 .knowledge-languages p { margin: .5rem 0 0; }
+
+/* Shared language select beside the theme toggle. */
+.language-select {
+  max-width: 8rem;
+  min-height: 40px;
+  padding: .4rem .5rem;
+  border: 1px solid var(--color-border);
+  border-radius: .5rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+@media (max-width: 480px) {
+  .language-select { max-width: 6.5rem; padding: .4rem .2rem; }
+  .nav-actions { gap: .35rem; }
+}

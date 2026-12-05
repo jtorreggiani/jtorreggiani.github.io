@@ -1,0 +1,234 @@
+---
+layout: topic
+topic: spatial-analysis-and-gis
+subdiscipline: anthropology-and-geography
+discipline: social-sciences
+lang: es
+knowledge_ref: social-sciences/anthropology-and-geography/spatial-analysis-and-gis
+title: Análisis espacial y SIG
+description: Proyecciones, estadísticas espaciales y mapeo como argumento.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>Un mapa no es una imagen del mundo; es un argumento sobre el mundo, hecho al elegir qué mostrar, cómo aplanar el globo, y cómo agrupar los números. Esa es la única idea en la que este tema se ejecuta. Un sistema de información geográfica - SIG - es software que almacena donde las cosas están juntas con lo que son, por lo que esas elecciones se pueden hacer explícitamente, probado, y rehacer; el análisis espacial es la estadística de datos que tiene una ubicación, donde la primera lección es que la ubicación en sí misma rompe las suposiciones estadísticas habituales. Domine las elecciones y usted puede leer cualquier mapa de la manera en que usted leería un silogismo - comprobar las premisas.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Cada mapa selecciona</h3>
+<p class="concept-claim">Ningún mapa puede mostrar todo, por lo que cada mapa omite, simplifica y enfatiza, lo que significa que un mapa se lee correctamente solo preguntando quién lo hizo, con qué propósito y qué ocultan sus elecciones.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Por qué cada mapa debe omitir?</dt>
+<dd>mostrando que todo reproduciría el territorio, no el mapa {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué dos preguntas abren cualquier lectura de mapa?</dt>
+<dd>que lo hizo, y con qué propósito {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Es un mapa distorsionado necesariamente un mapa deshonesto?</dt>
+<dd>no — todos los mapas distorsionan; la honestidad es hacer coincidir las opciones con el propósito {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué sacrifica un mapa del metro por la usabilidad?</dt>
+<dd>distancia y dirección verdaderas {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Proyecciones intercambian una verdad por otra</h3>
+<p class="concept-claim">Una proyección de mapa debe distorsionar, y la elección de diseño es lo que debe preservar: las proyecciones conformales mantienen formas y ángulos locales, las proyecciones de área igual mantienen áreas relativas, y ningún mapa plano hace ambas cosas — Mercator es conformal, por lo que los globos de Groenlandia en él.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué preserva una proyección conformal?</dt>
+<dd>formas y ángulos locales {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué preserva una proyección de área igual?</dt>
+<dd>áreas relativas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Puede un mapa plano ser conformal e igual de área?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué Groenlandia parece de tamaño continental en Mercator?</dt>
+<dd>Mercator infla áreas hacia los polos para mantener ángulos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué virtud de navegación hizo estándar a Mercator?</dt>
+<dd>Rodamientos de brújula constante como líneas rectas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué familia se adapta a un mapa que compara las áreas de tierra de los países?</dt>
+<dd>zona equitativa {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Las coordenadas necesitan un dato</h3>
+<p class="concept-claim">Latitud y longitud sólo localizan un punto una vez que se fija un dato —un modelo de referencia de la forma de la Tierra y su anclaje—; las mismas coordenadas bajo diferentes datos pueden aterrizar metros o cientos de metros de distancia, por lo que las capas que no están de acuerdo con el datum misalign.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es un dato?</dt>
+<dd>un modelo de referencia de la forma de la Tierra que ancla las coordenadas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué las coordenadas idénticas pueden marcar dos puntos diferentes?</dt>
+<dd>asumen diferentes datos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el primer sospechoso cuando dos capas de mapas se desalinean?</dt>
+<dd>un dato o desajuste de proyección {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué dato informa el GPS por defecto?</dt>
+<dd>WGS84 {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Vector y raster: dos modelos de datos</h3>
+<p class="concept-claim">El SIG almacena el mundo de dos maneras: los datos vectoriales como puntos, líneas y polígonos cada uno llevando una tabla de atributos, y los datos raster como una cuadrícula de células cada una con un valor — vector se adapta a cosas discretas como carreteras y parcelas, raster se adapta a campos continuos como la elevación y la lluvia.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cuáles son las tres geometrías vectoriales?</dt>
+<dd>puntos, líneas y polígonos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué son los datos de raster?</dt>
+<dd>una cuadrícula de celdas, cada una con un valor {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es una tabla de atributos?</dt>
+<dd>los datos adjuntos a cada característica vectorial {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué modelo se adapta a la elevación, y por qué?</dt>
+<dd>ráster: la elevación varía continuamente {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué modelo se adapta a las parcelas, y por qué?</dt>
+<dd>vector — las parcelas son objetos delimitados discretos {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Superposición y amortiguación</h3>
+<p class="concept-claim">Las operaciones GIS de caballo de trabajo están superpuestas —apilando capas para encontrar dónde coinciden las condiciones— y buffering, dibujando una zona de distancia dada alrededor de una característica; encadenados juntos responden "donde" se cuestiona la forma en que el álgebra responde a las preguntas "qué".
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es lo que encuentra Overlay?</dt>
+<dd>donde coinciden las condiciones de diferentes capas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es un amortiguador?</dt>
+<dd>una zona de distancia dada alrededor de una característica {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>"Hogares a 500 m de la llanura de inundación" requiere dos operaciones?</dt>
+<dd>amortiguar la llanura de inundación, y luego superponer con las casas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué deben compartir todas las capas antes de una superposición honesta?</dt>
+<dd>la misma proyección y datum {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Ley de Tobler y autocorrelación espacial</h3>
+<p class="concept-claim">La primera ley de geografía de Tobler —todo está relacionado con todo lo demás, pero las cosas cercanas están más relacionadas— hace de la autocorrelación espacial la norma; porque las observaciones cercanas se parecen entre sí, no son independientes, y las estadísticas que asumen observaciones independientes exageran su confianza en los datos espaciales.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué dice la primera ley de Tobler?</dt>
+<dd>cerca de las cosas están más relacionadas que las cosas distantes {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué la autocorrelación espacial socava la inferencia estándar?</dt>
+<dd>observaciones cercanas no son independientes {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué llevan 100 puntos autocorrelacionados frente a 100 puntos independientes?</dt>
+<dd>menos pruebas — menos observaciones independientes de manera efectiva {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo es la autocorrelación espacial positiva en un mapa?</dt>
+<dd>clusters — me gusta cerca de me gusta {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo sería la autocorrelación espacial negativa?</dt>
+<dd>un tablero de ajedrez — a diferencia de los adyacentes {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es lo que resumo de Moran?</dt>
+<dd>el grado de autocorrelación espacial en una variable {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">El problema de la unidad area modificable</h3>
+<p class="concept-claim">Los datos espaciales generalmente se reportan en zonas — condados, distritos, cuadrados de la red — y el problema de unidad areable modificable (MAUP) es que los resultados cambian cuando las zonas lo hacen: tanto su escala como donde caen sus límites pueden fortalecer, debilitar o revertir un hallazgo, que también es el motor de la germanización.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es el MAUP?</dt>
+<dd>los resultados cambian cuando el tamaño de la zona o los límites cambian {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuáles son las dos caras del MAUP?</dt>
+<dd>la escala de las zonas, y la colocación de sus límites {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué práctica arma la colocación de límites?</dt>
+<dd>Gerrymandering {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la defensa básica contra un artefacto MAUP?</dt>
+<dd>volver a ejecutar el análisis bajo diferentes zonas {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Disciplina coropleta</h3>
+<p class="concept-claim">Un mapa de choropleth matiza las zonas por un valor, y confunde dos maneras estándar: mapear los recuentos brutos en lugar de las tasas —que en su mayoría mapean la población— y elegir los saltos de clase que fabrican o borran los contrastes; la disciplina se normaliza primero y luego justifica los saltos.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es un mapa de choropleth?</dt>
+<dd>un mapa de zonas sombreadas por un valor {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué no mapear los recuentos brutos por zona?</dt>
+<dd>cuenta mayormente re-map tamaño de la población {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué significa normalizar aquí?</dt>
+<dd>dividir por población, área u otra base para obtener una tasa {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo pueden las rupturas de clase por sí solas cambiar el mensaje de un mapa?</dt>
+<dd>diferentes agrupaciones crean o borran contrastes visibles {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué las grandes zonas vacías se encuentran visualmente en coropletos?</dt>
+<dd>área domina el ojo, pero el área no es la gente {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">La falacia ecológica</h3>
+<p class="concept-claim">La falacia ecológica está inferiendo hechos sobre individuos a partir de estadísticas de sus zonas: una correlación a nivel de distrito puede desaparecer o revertirse a nivel de persona, por lo que los mapas de zona apoyan conclusiones sobre zonas: cruzar un nivel requiere datos individuales.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cuál es la falacia ecológica?</dt>
+<dd>inferir datos individuales de las estadísticas de la zona {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Los distritos ricos votan por el partido X... ¿los votantes ricos?</dt>
+<dd>no necesariamente; el patrón individual puede incluso revertir {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué nivel de conclusión tiene una licencia de mapa a nivel de zona?</dt>
+<dd>Conclusiones sobre las zonas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿ Qué se requiere para concluir acerca de las personas?</dt>
+<dd>datos a nivel individual {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo hacen el MAUP y el compuesto de falacia ecológica?</dt>
+<dd>el propio patrón de nivel de zona depende de la zonificación elegida {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Problemas que lo prueban</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Elegir una familia de proyecciones para cada trabajo, con razones: a) un mapa mundial de la zona forestal por país; b) un gráfico para trazar cursos de brújula en el mar; c) una serie de mapas topográficos nacionales.</p>
+<p class="problem-drills">Perforaciones: emparejando la propiedad conservada con el propósito del mapa.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>(a) El mensaje es área relativa, por lo que áreas distorsionadas serían la mentira: área igual.</li>
+<li>b) La navegación necesita rodamientos constantes como líneas rectas, virtud definitoria de Mercator: conformal (Mercator).</li>
+<li>c) Los levantamientos topográficos y la fidelidad de la forma local necesitan verdaderos ángulos sobre zonas pequeñas: conformes, aplicados en bandas estrechas para mantener la distorsión pequeña.</li>
+<li>Regla recuperada: nombre la propiedad de la que depende el propósito, preserve eso, y acepte distorsión en otro lugar.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Condado A: 1,000 casos de gripe, población 2,000,000. Condado B: 300 casos, población 150,000. Un recuento bruto de coropleth tonos Un más oscuro. Fijar el mapa y indicar lo que invierte.</p>
+<p class="problem-drills">Taladros: normalización antes del sombreado.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Tasas de cálculo por 100,000: A = 1,000 / 2,000,000 × 100,000 = 50.</li>
+<li>B = 300 / 150,000 &times; 100,000 = 200.</li>
+<li>La tasa de B es cuatro veces A; el mapa de la cuenta en bruto tenía la clasificación hacia atrás.</li>
+<li>Fijar: sombra por tasa por 100,000, indicando la base y la clase se rompe.</li>
+<li>Moral: el mapa de la cuenta bruta era un mapa de población con un disfraz de gripe.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">En un mapa de la pared de Mercator, la línea recta de Lisboa a Nueva York se ve más corta, pero la ruta de vuelos muy al norte pasado Terranova. Resolver la paradoja.</p>
+<p class="problem-drills">Perforaciones: lectura de la distorsión de la proyección en lugar de ser leído por ella.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>En un globo, el camino más corto entre dos puntos es el gran círculo — el arco del círculo a través de ambos puntos centrados en el centro de la Tierra.</li>
+<li>Mercator conserva ángulos, no distancias; su línea recta es un curso de constante carga, no el más corto.</li>
+<li>En las latitudes medias, el gran círculo se inclina hacia el polo de la línea de carga constante — de ahí la ruta que pasa por Terranova.</li>
+<li>La trayectoria de vuelo sólo se ve más larga porque Mercator extiende las altas latitudes por las que pasa.</li>
+<li>Moral: la "paradoja" es una propiedad de la proyección, no del vuelo —pregunte qué preserva el mapa antes de confiar en lo que muestra.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes</h2>
+<ul class="source-list"><li>Mark Monmonier, <cite>Cómo mentir con los mapas</cite> — selección, proyección y corrupción, catalogados.</li>
+<li>Paul A. Longley, Michael F. Goodchild, David J. Maguire y David W. Rhind, <cite>Ciencias y sistemas de información geográfica</cite> — el texto estándar del SIG: modelos de datos, datos, operaciones.</li>
+<li>David O'Sullivan y David Unwin, <cite>Análisis de la información geográfica</cite> — autocorrelación espacial, MAUP e inferencia cuidadosamente.</li>
+</ul>

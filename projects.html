@@ -5,11 +5,11 @@ subtitle: Software, learning, and collective work.
 description: Explore Joe Torreggiani's projects in software, learning, community, and multidisciplinary research.
 permalink: /projects/
 ---
-
-<section class="section" aria-label="Project gallery">
+{% include knowledge_locale.html %}
+<section class="section" aria-label="{{ site_copy.text_4afd2028643a }}">
   <div class="container">
     <ul class="projects-grid" role="list">
-      {% for project in site.data.projects %}
+      {% for project in projects_data %}
       {% assign project_url = project.url %}
       {% assign first_character = project.url | slice: 0 %}
       {% if first_character == '/' %}{% assign project_url = project.url | prepend: site.baseurl %}{% endif %}
@@ -33,11 +33,11 @@ permalink: /projects/
             <p class="project-description">{{ project.description | escape }}</p>
             {% if project.github_url %}
             <div class="project-actions">
-              {% if project.url %}<a class="project-link" href="{{ project_url | escape }}">{{ project.link_label | default: 'View project' | escape }}</a>{% endif %}
-              <a class="project-link" href="{{ project.github_url | escape }}" aria-label="{{ project.title | escape }} on GitHub">View on GitHub</a>
+              {% if project.url %}<a class="project-link" href="{{ project_url | escape }}">{{ project.link_label | default: site_copy.view_project | escape }}</a>{% endif %}
+              <a class="project-link" href="{{ project.github_url | escape }}" aria-label="{{ project.title | escape }} {{ site_copy.text_b7f78ab602e8 }}">{{ site_copy.text_20672423d716 }}</a>
             </div>
             {% elsif project.url %}
-            <span class="project-link">{{ project.link_label | default: 'View project' | escape }}</span>
+            <span class="project-link">{{ project.link_label | default: site_copy.view_project | escape }}</span>
             {% elsif project.status %}
             <span class="project-status">{{ project.status | escape }}</span>
             {% endif %}

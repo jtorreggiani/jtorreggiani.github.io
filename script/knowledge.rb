@@ -96,6 +96,8 @@ end
 check_data_citations = lambda do |value|
   if value.is_a?(Hash)
     if value.key?('subdisciplines') || value.key?('topics')
+      count = value.fetch('terms', []).size
+      errors << "discipline or subdiscipline needs 7–10 foundational terms: #{value['slug']} (#{count})" unless (7..10).cover?(count)
       overview_refs = %w[definition_refs summary_refs overview_refs example_refs].map { |key| value[key] }
       overview_items = value.fetch('terms', []) + value.fetch('core', [])
       overview_refs.concat(overview_items.map { |item| item['refs'] })
@@ -324,8 +326,8 @@ emit = lambda do |path, front, default = ""|
 
   ref = path.delete_prefix(KB + "/").delete_suffix(".html")
   source = KnowledgeContent.path(ref)
-  body = ref != "index" && File.file?(source) ? KnowledgeContent.render(ref) : default
   metadata = YAML.safe_load(front)
+  body = ref != "index" && File.file?(source) ? KnowledgeContent.render(ref, continuation: metadata["layout"] == "topic") : default
   metadata['lang'] = 'en'
   metadata['knowledge_ref'] = ref.delete_suffix('/index')
   metadata['knowledge_ref'] = '' if ref == 'index'
@@ -425,16 +427,19 @@ write_output = lambda do |path, text|
     File.write(path, text)
   end
 end
-routes = { 'en' => { '' => '/knowledge/' }, 'es' => { '' => '/es/knowledge/' } }
+languages = YAML.load_file(File.join(ROOT, '_data/languages.yml'))
+routes = languages.to_h { |l| [l['code'], { '' => l['prefix'] + '/knowledge/' }] }
 canonical.each do |path|
   ref = path.delete_prefix(KB + '/').delete_suffix('.html').delete_suffix('/index')
   ref = '' if ref == 'index'
   routes['en'][ref] = "/knowledge/#{ref}#{ref.empty? ? '' : '/'}"
 end
-Dir.glob(File.join(locale_dir, '*.json')).sort.each do |locale_file|
-  locale = File.basename(locale_file, '.json')
-  abort "Unsupported locale: #{locale}" unless locale == 'es'
+languages.reject { |language| language['default'] }.each do |language|
+  locale = language['code']
+  locale_file = File.join(locale_dir, locale + '.json')
   overrides = JSON.parse(File.read(locale_file))
+  foundation_text = JSON.parse(File.read(File.join(ROOT, '_data/knowledge_foundation_translations', locale + '.json')))
+  abort "Missing translated foundations: #{locale}" unless foundations.all? { |f| !foundation_text[f['ref']].to_s.empty? }
   localized_tree = Marshal.load(Marshal.dump(tree))
   seen = []
   published_overviews = {}
@@ -484,7 +489,7 @@ Dir.glob(File.join(locale_dir, '*.json')).sort.each do |locale_file|
     front['discipline'] = parts.join('/')
     front.merge!('lang' => locale, 'knowledge_ref' => ref,
                  'title' => overrides[ref]['title'], 'description' => overrides[ref]['summary'])
-    body = KnowledgeContent.render(ref, locale)
+    body = KnowledgeContent.render(ref, locale, continuation: front["layout"] == "topic")
     destination = File.join(ROOT, locale, 'knowledge', "#{ref}.html")
     write_output.call(destination, YAML.dump(front) + "---\n{% include knowledge_locale.html %}\n" + body)
     routes[locale][ref] = "/#{locale}/knowledge/#{ref}/"
@@ -508,8 +513,9 @@ Dir.glob(File.join(locale_dir, '*.json')).sort.each do |locale_file|
   body = File.read(File.join(ROOT, 'script/templates/knowledge-index.html'))
   write_output.call(File.join(ROOT, locale, 'knowledge/index.html'), YAML.dump(landing) + "---\n{% include knowledge_locale.html %}\n" + body)
 end
+languages.each { |l| abort "Incomplete knowledge locale: #{l['code']}" unless routes[l['code']].keys.sort == routes['en'].keys.sort }
 write_output.call(File.join(ROOT, '_data/knowledge_routes.json'), JSON.pretty_generate(routes) + "\n")
-localized_stale = Dir.glob(File.join(ROOT, 'es/knowledge/**/*.html')) - localized_outputs
+localized_stale = languages.reject { |l| l['default'] }.flat_map { |l| Dir.glob(File.join(ROOT, l['code'], 'knowledge/**/*.html')) } - localized_outputs
 written.concat(localized_stale.map { |f| "orphaned: #{f.delete_prefix(ROOT + '/')}" })
 localized_stale.each { |f| File.delete(f) } unless CHECK_ONLY
 

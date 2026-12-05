@@ -1,0 +1,208 @@
+---
+layout: topic
+topic: statistical-inference
+subdiscipline: statistics-and-probability
+discipline: formal-sciences
+lang: es
+knowledge_ref: formal-sciences/statistics-and-probability/statistical-inference
+title: Inferencia estadística
+description: Estimación, confianza, pruebas de hipótesis y sus lecturas erróneas.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>La inferencia hace retroceder la probabilidad: en lugar de preguntar qué datos produciría un proceso conocido, se pregunta qué procesos podrían haber producido plausiblemente los datos en la mano. La única idea que lo lleva es la distribución de muestreo — tratar su estadística resumida como un dibujo de la distribución de resúmenes que el muestreo repetido daría, y ambas de las herramientas del campo, el intervalo de confianza y la prueba de hipótesis, caen como lecturas de esa distribución. Los malversaciones más famosas de las estadísticas son mallecturas de estas dos herramientas, por lo que las lecturas erróneas son parte del tema.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Población, muestra, parámetro, estadística</h3>
+<p class="concept-claim">La población es todo lo que quieres saber; la muestra es la parte que realmente mediste; un parámetro es un número que describe la población, y una estadística es un número calculado a partir de la muestra para estimarlo.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Es la verdadera altura media de todos los adultos un parámetro o una estadística?</dt>
+<dd>un parámetro {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Es la media de su muestra un parámetro o una estadística?</dt>
+<dd>a estadística {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál de los dos es aleatorio a través de muestreos repetidos?</dt>
+<dd>la estadística {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace que una muestra sea representativa?</dt>
+<dd>de la población al azar {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué una enorme muestra parcial permanece parcial?</dt>
+<dd>el tamaño repite el sesgo; no lo diluye {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Distribución de muestreo y error estándar</h3>
+<p class="concept-claim">La distribución de muestreo de una estadística es la distribución que tendría sobre interminables muestras repetidas; su desviación estándar se llama el error estándar, y para una media de <var>n</var> es independiente σ/√n — con el teorema del límite central que hace la forma aproximadamente normal.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué varía en las repeticiones imaginadas de la distribución de muestreo?</dt>
+<dd>la muestra, de ahí la estadística {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es un error estándar?</dt>
+<dd>la desviación típica de una estadística {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el error estándar de una media de n sorteos independientes?</dt>
+<dd>&sigma;/&radic;n {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace el cuádruple n al error estándar de la media?</dt>
+<dd>lo reduce a la mitad {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué es la distribución de la media de la muestra aproximadamente normal incluso para los datos sesgados?</dt>
+<dd>el teorema del límite central {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Intervalos de confianza</h3>
+<p class="concept-claim">Para una estimación aproximadamente normal, un intervalo de confianza aproximado del 95% es la estimación de errores estándar ± 2; el procedimiento cubre el parámetro verdadero en el 95% de las muestras repetidas. El 95% describe el procedimiento, no un intervalo — un intervalo computado contiene el parámetro o no.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>Para una media de muestra normal con desviación estándar de población conocida, ¿cuál es su intervalo de confianza del 95%?</dt>
+<dd>muestra media ± 1.96σ/√n, donde σ es la desviación estándar de la población conocida {% include knowledge_citation.html refs="statistics-confidence" %}</dd>
+</div>
+<div class="item"><dt>¿A qué se aplica el 95%?</dt>
+<dd>el procedimiento sobre muestras repetidas {% include knowledge_citation.html refs="statistics-confidence" %}</dd>
+</div>
+<div class="item"><dt>En inferencia frecuente, ¿un intervalo de 95% asigna 95% de probabilidad a este parámetro fijo?</dt>
+<dd>no; 95% describe la cobertura a largo plazo del procedimiento de intervalo {% include knowledge_citation.html refs="statistics-confidence" %}</dd>
+</div>
+<div class="item"><dt>¿Qué te dice un amplio intervalo?</dt>
+<dd>los datos se establecen poco {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Con otras condiciones fijas, ¿cómo afecta más datos generalmente a la anchura del intervalo?</dt>
+<dd>estrecha el intervalo {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Pruebas de hipótesis</h3>
+<p class="concept-claim">Una prueba pregunta si los datos son demasiado sorprendentes para sentarse cómodamente con la hipótesis nula: calcular cuántos errores estándar la estadística observada se basa en la predicción de la nula, y rechazar la nula si la discrepancia está más allá de lo que la oportunidad plausiblemente da.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué hipótesis asume una prueba mientras se computa?</dt>
+<dd>el null {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la estadística de prueba, en términos de error estándar?</dt>
+<dd>observado menos valor nulo, sobre el error estándar {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es lo que falla en rechazar el establecimiento nulo?</dt>
+<dd>nada — ausencia de pruebas, no de pruebas de ausencia {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el nivel de significación α?</dt>
+<dd>el umbral de sorpresa elegido antes del ensayo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el valor convencional y arbitrario de α?</dt>
+<dd>0.05 {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Lectura de un valor p</h3>
+<p class="concept-claim">El valor p es la probabilidad, calculada bajo el null, de datos al menos este extremo; no es la probabilidad de que el null sea verdadero, y un valor p pequeño indica una discrepancia con ese modelo, no un efecto grande o importante.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Bajo qué hipótesis se calcula el valor de p?</dt>
+<dd>el null {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Es p = 0.03 la probabilidad de que el null sea cierto?</dt>
+<dd>no — condiciona el camino equivocado {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿P = 0.001 significa un gran efecto?</dt>
+<dd>No — un pequeño efecto con n enorme puede darle {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Es p = 0.06 versus p = 0.04 una diferencia significativa?</dt>
+<dd>no sólo por ese umbral; las estimaciones y la incertidumbre importan {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Tiene un valor p más un previo determinar P(null  datos)?</dt>
+<dd>no; un análisis bayesiano necesita modelos de probabilidad para las hipótesis {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Dos errores y poder</h3>
+<p class="concept-claim">Un error de tipo I rechaza un verdadero null (tasa α); un error de tipo II pierde un efecto real (tasa β); power = 1 − β es la posibilidad de detectar un efecto que está realmente allí, y se compra con el tamaño de la muestra, el tamaño del efecto, o un α más suelto.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es un error de Tipo I?</dt>
+<dd>rechazando un nulo que es cierto {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es un error de Tipo II?</dt>
+<dd>no rechazar un nulo que es falso {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es el poder?</dt>
+<dd>la probabilidad de detectar un efecto real {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué significa el resultado nulo de un estudio subpoderoso?</dt>
+<dd>poco, probablemente no pudo haber detectado el efecto {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué sucede con el poder a medida que crece el tamaño de la muestra?</dt>
+<dd>se eleva {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace el endurecimiento α de 0.05 a 0.01 para alimentar?</dt>
+<dd>lo baja {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">La importancia no es importante</h3>
+<p class="concept-claim">Significado estadístico significa que un resultado supera un umbral de prueba elegido bajo sus supuestos, y no mide la importancia práctica. Informe del efecto estimado y de su incertidumbre en lugar de basarse únicamente en el umbral.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué significa literalmente "estadísticamente significativo"?</dt>
+<dd>el valor p cumple el umbral de significancia elegido {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Un fármaco disminuye la presión arterial 0.2 mmHg, p &lt; 0.001 con n = 500,000; ¿importante?</dt>
+<dd>no — detectable pero clínicamente trivial {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué informe transmite el tamaño del efecto, el valor p o el intervalo?</dt>
+<dd>el intervalo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Puede un efecto ser importante pero no significativo?</dt>
+<dd>sí — en un estudio pequeño y ruidoso {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Múltiples comparaciones y presentación selectiva de informes</h3>
+<p class="concept-claim">Prueba veinte verdaderos nulls en α = 0.05 y aproximadamente uno "sucederá" por casualidad; ejecutar muchas pruebas y reportar sólo los ganadores fabrica hallazgos, por lo que las hipótesis deben ser declaradas antes de que los datos sean espiados y todas las pruebas contadas.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Se esperan falsos positivos de 100 verdaderos nulos en α = 0.05?</dt>
+<dd>alrededor de 5 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es eso?</dt>
+<dd>intentar análisis hasta que uno cruce 0.05 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace la corrección de Bonferroni para las pruebas m?</dt>
+<dd>pruebas cada una a α/m {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es el sesgo de publicación?</dt>
+<dd>resultados significativos se publican, nulos no {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Para qué es la preinscripción?</dt>
+<dd>fijar las hipótesis antes de ver los datos {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Problemas que lo prueban</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Una moneda es volteada 400 veces y aterriza cabezas 230 veces. Prueba si la moneda es justa.</p>
+<p class="problem-drills">Perforaciones: la prueba completa — nulo, error estándar, estadística de prueba, veredicto.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Nulo: p = 0.5, prediciendo 200 cabezas.</li>
+<li>Desviación estándar del conteo bajo el null: √(400 × 0.5 × 0.5) = 10.</li>
+<li>Estadísticas de prueba: (230 − 200)/10 = 3.</li>
+<li>Tres errores estándar; el valor p de dos caras es de aproximadamente 0.003.</li>
+<li>Mucho más allá de α = 0.05 sorpresa: rechazar la equidad.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Explique qué tiene de malo: "p = 0.04, por lo que hay un 96% de probabilidades de que nuestro tratamiento funcione".</p>
+<p class="problem-drills">Perforaciones: lectura errónea del valor p canónico.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>El valor p es P (datos este extremo  null true).</li>
+<li>La afirmación citada se refiere a P(trabajos de tratamiento  datos) — el condicional invertido.</li>
+<li>La inversión de un condicional requiere la regla de Bayes y un anterior; ninguno fue usado.</li>
+<li>Si los tratamientos efectivos son raros a priori, los datos reales de P(obras ) pueden estar muy por debajo del 96%.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes</h2>
+<ul class="source-list"><li>David Freedman, Robert Pisani y Roger Purves, <cite>Estadística</cite> — el modelo de caja de los errores y pruebas estándar.</li>
+<li>David Spiegelhalter, <cite>El arte de la estadística</cite> — la inferencia y sus errores de lectura para los lectores que trabajan.</li>
+<li>Larry Wasserman, <cite>Todas las estadísticas</cite> — la declaración formal compacta de todo aquí.</li>
+</ul>

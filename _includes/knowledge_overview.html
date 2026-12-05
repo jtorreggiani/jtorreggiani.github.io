@@ -4,20 +4,21 @@
     <h2 class="section-heading" id="definition-heading">{{ kb_ui.the_whole_before_the_parts }}</h2>
     <p>{{ overview_node.definition }} {% include knowledge_citation.html refs=overview_node.definition_refs %}</p>
     <p>{{ overview_node.overview }} {% include knowledge_citation.html refs=overview_node.overview_refs %}</p>
-    <h3 class="core-heading">{{ kb_ui.a_concrete_example }}</h3>
-    <p>{{ overview_node.example }} {% include knowledge_citation.html refs=overview_node.example_refs %}</p>
-    <nav aria-labelledby="subject-map-heading">
-      <h3 class="core-heading" id="subject-map-heading">{{ kb_ui.label_map_of_subjects }}</h3>
-      <ul class="ref-list" role="list">
+    <nav class="subject-guide" aria-labelledby="subject-map-heading">
+      <h3 class="core-heading" id="subject-map-heading">{{ kb_ui.subject_guide }}</h3>
+      <div class="subject-guide-group">
+      <h4>{% if overview_node.subdisciplines %}{{ kb_ui.guide_subjects }}{% else %}{{ kb_ui.guide_topics }}{% endif %}</h4>
+      <ul class="subject-guide-list" role="list">
         {% if overview_node.subdisciplines %}
           {% assign map_subjects = overview_node.subdisciplines %}
         {% else %}
           {% assign map_subjects = overview_node.topics %}
         {% endif %}
         {% for subject in map_subjects %}
-        <li><a href="{{ site.baseurl }}/knowledge/{{ include.ref }}/{{ subject.slug }}/">{{ subject.title }}</a></li>
+        <li><a href="{{ site.baseurl }}/knowledge/{{ include.ref }}/{{ subject.slug }}/">{{ subject.title }}</a><p class="subject-guide-description">{{ subject.summary }}</p></li>
         {% endfor %}
       </ul>
+      </div>
     </nav>
   </div>
 </section>

@@ -1,0 +1,1296 @@
+{
+  "id": "formal-sciences__logic__predicate-logic",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "La lógica propositiva no puede ver dentro de una oración, por lo que no puede explicar por qué \"todos los hombres son mortales; Sócrates es un hombre; Sócrates es mortal\" es un buen argumento. La lógica predicada abre la oración: escribe declaraciones como propiedades y relaciones aplicadas a los objetos, y añade dos pequeñas palabras de enorme poder — \"todos\" y \"algunos\". La idea que lleva el tema es que una oración cuantificada es verdadera o falsa sólo en relación con un universo elegido de objetos, por lo que la misma fórmula puede sostenerse en un mundo y fallar en otro, y mostrar un argumento inválido significa construir un mundo donde se rompe.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Predica, términos y frases atómicas",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un predicado nombra una propiedad o relación, un término nombra un objeto, y una oración atómica aplica un predicado a términos suficientes —\n      <var>Mortal(socrates)</var>, <var>Loves(ana, ben)</var> — dar a la lógica su primera mirada dentro de la propuesta.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué expresa un predicado de un solo lugar?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una propiedad de un solo objeto {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué expresa un predicado de dos lugares?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una relación entre dos objetos {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "In <var>Loves(ana, ben)</var>, ¿qué son <var>ana</var> y <var>ben</var>?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "términos nombre objetos {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿El orden del argumento importa en <var>Loves(ana, ben)</var>?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Sí, amar no siempre es mutuo {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué podría ver la lógica proposicional en \"Sócrates es mortal\"?",
+                      "id": "block_5_1_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sólo una carta no analizada {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_5"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Variables y los dos cuantificadores",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una variable es un marcador de posición para un objeto, y un cuantificador dice cuántos objetos hacen que la fórmula sea verdadera:<var>x</var> (\"para todos\") afirma que cada objeto lo hace,<var>x</var> (\"existe\") afirma que al menos uno lo hace.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es lo que hace?<var>x</var> <var>P</var>(<var>x</var>) ¿reclamar?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cada objeto tiene propiedad <var>P</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es lo que hace?<var>x</var> <var>P</var>(<var>x</var>) ¿reclamar?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "al menos un objeto tiene <var>P</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuántos objetos hacen #<var>x</var> <var>P</var>(<var>x</var>¿Verdad?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "uno es suficiente {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Lo que una sola cosa refuta.<var>x</var> <var>P</var>(<var>x</var>)?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un objeto de contraejemplo {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es una variable sin cuantificador que se llama?",
+                      "id": "block_5_2_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una variable libre {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Es una fórmula con una variable libre verdadera o falsa por sí misma?",
+                      "id": "block_5_2_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "ni — espera un valor {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_6"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Traduciendo \"todos\" y \"algunos\"",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Las dos formas estándar difieren en su conectivo interno: \"todos A son B\" es<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)), mientras que \"algunas A son B\" es \"<var>x</var>(<var>A</var>(<var>x</var>) &and; <var>B</var>(<var>x</var>)) — el intercambio de los conjuntivos es el error clásico de traducción.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué conjuntivo va con",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "&rarr; {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué conjuntivo va con \"A son B\" en \"algunos A son B\"?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "&and; {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es lo que hace?<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)) ¿permitirlo erróneamente?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "verdad a través de cualquier no-<var>A</var> objeto {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuándo es<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)) verdadero con no <var>A</var>¿En absoluto?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "siempre — es vacuosamente cierto {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se traduce \"no A are B\"?",
+                      "id": "block_5_3_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "&forall;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; &not;<var>B</var>(<var>x</var>)) {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_5"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Orden y alcance del cuantificador",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Cuando los cuantificadores anidan, su orden es el contenido:<var>x</var>&exist;<var>y</var> <var>Loves</var>(<var>x</var>,<var>y</var>) dice que todo el mundo ama a alguien o a otro, mientras que<var>y</var>&forall;<var>x</var> <var>Loves</var>(<var>x</var>,<var>y</var>) dice que una persona es amada por todos — la segunda afirmación es mucho más fuerte.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "In &forall;<var>x</var>&exist;<var>y</var>, puede <var>y</var> depende de <var>x</var>?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sí — cada uno <var>x</var> consigue lo suyo <var>y</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "In &exist;<var>y</var>&forall;<var>x</var>, puede <var>y</var> depende de <var>x</var>?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — uno <var>y</var> debe servir a todos <var>x</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué implica cuál:  o ?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "implica {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cambio de significado el intercambio de dos adyacentes de los dos?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — como los cuantificadores viajan {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "\"Cada número tiene un número más grande\" — ¿qué forma?",
+                      "id": "block_5_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "&forall;<var>x</var>&exist;<var>y</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_5"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Negar declaraciones cuantificadas",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una negación empuja a través de un cuantificador al voltearlo:  se convierte , y  se convierte en  — leyes de De Morgan escalado, porque ♥ se comporta como una gran conjunción y  como una gran disyunción.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es<var>x</var> <var>P</var>(<var>x</var>) equivalente a?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "&exist;<var>x</var> &not;<var>P</var>(<var>x</var>) {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es<var>x</var> <var>P</var>(<var>x</var>) equivalente a?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "&forall;<var>x</var> &not;<var>P</var>(<var>x</var>) {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la negación de \"todo el mundo pasó\"?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "alguien falló {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué niega como una conjunción?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "afirma que <var>P</var> de cada objeto a la vez {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es<var>x</var>&exist;<var>y</var> <var>R</var>(<var>x</var>,<var>y</var>) después de empujar la negación completamente?",
+                      "id": "block_5_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "&exist;<var>x</var>&forall;<var>y</var> &not;<var>R</var>(<var>x</var>,<var>y</var>) {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_5"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Modelos e interpretación",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un modelo es un universo elegido de objetos más una asignación de significado a cada predicado y nombre; una fórmula es verdadera o falsa sólo en un modelo, y un argumento es válido exactamente cuando ningún modelo hace sus premisas verdaderas y la conclusión falsa.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dos cosas arregla un modelo?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un universo de objetos y los significados de los predicados {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué se necesita para mostrar un argumento predicado-lógico inválido?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un modelo: premisas verdaderas, conclusión falsa {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se llama un modelo así?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un contramodelo {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Puede la misma fórmula ser verdadera en un modelo y falsa en otro?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sí — a menos que sea válido o insatisfactorio {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué significa \"satisfactorio\"?",
+                      "id": "block_5_6_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "verdadero en al menos un modelo {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué tan pequeño puede ser el universo de un contramodelo?",
+                      "id": "block_5_6_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "tan pequeño como un objeto, si eso rompe el argumento {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_6"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Identidad y propiedades de las relaciones",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "El signo de identidad <var>x</var> = <var>y</var> dice que dos términos llaman un objeto, que es lo que permite que la lógica cuente (\"al menos dos\", \"exactamente uno\"); las relaciones mismas se clasifican por si cada objeto los lleva consigo (reflexivo), ambos caminos (simétricos), o a lo largo de cadenas (transitivo).\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace? <var>a</var> = <var>b</var> ¿Afirmar?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "que <var>a</var> y <var>b</var> nombre del mismo objeto {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo \"hay al menos dos <var>P</var>¿Usar la identidad?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "&exist;<var>x</var>&exist;<var>y</var>(<var>P</var>(<var>x</var>) &and; <var>P</var>(<var>y</var>) &and; <var>x</var> &ne; <var>y</var>) {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace que una relación sea reflexiva?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cada objeto lo lleva consigo mismo {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace que una relación sea simétrica?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>R</var>(<var>x</var>,<var>y</var>) siempre rendimientos <var>R</var>(<var>y</var>,<var>x</var>) {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace que una relación sea transitiva?",
+                      "id": "block_5_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>R</var>(<var>x</var>,<var>y</var>) y <var>R</var>(<var>y</var>,<var>z</var>) rendimiento <var>R</var>(<var>x</var>,<var>z</var>) {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Es \"taller que\" simétrico?",
+                      "id": "block_5_7_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — es transitivo pero asimétrico {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_6"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "¿Cuánto cuestan los cuantificadores?",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "El método de la tabla de la verdad muere con los cuantificadores — un universo puede ser infinito, por lo que no hay una lista finita de filas que escanear; la validez todavía puede demostrarse por derivación, pero no hay ninguna prueba mecánica de propósito general que resuelva todas las cuestiones predicadas-lógicas de cualquier manera.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué las tablas de la verdad no pueden decidir fórmulas cuantificadas?",
+                      "id": "block_5_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un universo puede ser infinito — sin filas finitas {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se muestra válido un argumento predicado-lógico sin tablas?",
+                      "id": "block_5_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "por derivación de las instalaciones {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se muestra inválido?",
+                      "id": "block_5_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "exhibiendo un contramodelo {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿La lógica predicada tiene una búsqueda contraejemplo garantizada hasta el final?",
+                      "id": "block_5_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — a diferencia del caso proposicional {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_4"
+                }
+              ],
+              "id": "block_5_8_3"
+            }
+          ],
+          "id": "block_5_8"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problemas que lo prueban",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Translate: (a) \"Todos los perros ladran.\" (b) \"Algunos perros pican.\" (c) \"Ningún gato ladra.\" (d) \"Algunos perros no pican.\"",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Taladros: los emparejamientos ­/→ y ­/­.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "(a) &forall;<var>x</var>(<var>Dog</var>(<var>x</var>) &rarr; <var>Barks</var>(<var>x</var>)).",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "(b) &exist;<var>x</var>(<var>Dog</var>(<var>x</var>) &and; <var>Bites</var>(<var>x</var>)).",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "(c) &forall;<var>x</var>(<var>Cat</var>(<var>x</var>) &rarr; &not;<var>Barks</var>(<var>x</var>)).",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "(d) &exist;<var>x</var>(<var>Dog</var>(<var>x</var>) &and; &not;<var>Bites</var>(<var>x</var>)).",
+                      "id": "block_7_1_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Comprobar (b): escribir → en lugar de فارسى sería cierto en un mundo sin perro — reclamación equivocada.",
+                      "id": "block_7_1_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Empuje la negación hacia adentro:<var>x</var>(<var>P</var>(<var>x</var>) &rarr; <var>Q</var>(<var>x</var>)).",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: negación cuantificadora combinada con reescribir un condicional.",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Voltee el cuantificador:<var>x</var> &not;(<var>P</var>(<var>x</var>) &rarr; <var>Q</var>(<var>x</var>)).",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Un condicional es falso sólo cuando antecedente verdadero, consecuente falso.",
+                      "id": "block_7_2_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "So &not;(<var>P</var> &rarr; <var>Q</var>) is <var>P</var>(<var>x</var>) &and; &not;<var>Q</var>(<var>x</var>).",
+                      "id": "block_7_2_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Resultado:<var>x</var>(<var>P</var>(<var>x</var>) &and; &not;<var>Q</var>(<var>x</var>)).",
+                      "id": "block_7_2_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Leyendo: \"no todos P son Q\" dice exactamente \"algunos P no es Q\".",
+                      "id": "block_7_2_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_2_3_3"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Construye un contramodelo: local<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>) y •<var>x</var> <var>B</var>(<var>x</var>); conclusión<var>x</var> <var>A</var>(<var>x</var>).",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: invalidez mediante la construcción de un mundo pequeño.",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Universo: un objeto, <var>d</var>.",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Interpretación <var>A</var> como verdad de nada; <var>B</var> como cierto de <var>d</var>.",
+                      "id": "block_7_3_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Premisa 1: vacuosamente cierto — ningún objeto es <var>A</var>.",
+                      "id": "block_7_3_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Premisa 2: verdad... <var>d</var> is <var>B</var>.",
+                      "id": "block_7_3_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Conclusión: falso — nada es <var>A</var>.",
+                      "id": "block_7_3_3_2_5"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Premises true, conclusion false en este modelo, por lo que el argumento es inválido.",
+                      "id": "block_7_3_3_2_6"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_3_3_3"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "En un universo de personas con <var>Loves</var>(<var>x</var>,<var>y</var>), decidir si<var>x</var>&exist;<var>y</var> <var>Loves</var>(<var>x</var>,<var>y</var>) implica •<var>y</var>&forall;<var>x</var> <var>Loves</var>(<var>x</var>,<var>y</var>), utilizando un mundo de dos personas.",
+              "id": "block_7_4_1"
+            },
+            {
+              "type": "drills",
+              "content": "Taladros: orden de cuantificación como contenido real, probado en un pequeño modelo.",
+              "id": "block_7_4_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_4_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Universo: {<var>a</var>, <var>b</var>}. Vamos <var>a</var> sólo amor <var>a</var>, y <var>b</var> sólo amor <var>b</var>.",
+                      "id": "block_7_4_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "&forall;<var>x</var>&exist;<var>y</var>: <var>a</var> tiene un amado (<var>a</var>), <var>b</var> tiene uno (<var>b</var>Cierto.",
+                      "id": "block_7_4_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "&exist;<var>y</var>&forall;<var>x</var>: ¿Alguien es amado por ambos? <var>a</var> no es amado por <var>b</var>; <var>b</var> no es amado por <var>a</var>Falso.",
+                      "id": "block_7_4_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Así que la implicación falla: este modelo es un contramodelo.",
+                      "id": "block_7_4_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La implicación inversa sí sostiene: uno universalmente amado <var>y</var> sirve a cada <var>x</var>.",
+                      "id": "block_7_4_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_4_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_4_3_3"
+                }
+              ],
+              "id": "block_7_4_3"
+            }
+          ],
+          "id": "block_7_4"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Formalizar \"hay exactamente un primo incluso\" usando la identidad, con\n      <var>EP</var>(<var>x</var>) en lugar de \"<var>x</var> es un primo uniforme\".",
+              "id": "block_7_5_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: contar con cuantificadores e identidad.",
+              "id": "block_7_5_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_5_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "\"Al menos uno\":<var>x</var> <var>EP</var>(<var>x</var>).",
+                      "id": "block_7_5_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "\"A lo sumo uno\": dos primos iguales son idénticos.",
+                      "id": "block_7_5_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Combinar: •<var>x</var>(<var>EP</var>(<var>x</var>) &and; &forall;<var>y</var>(<var>EP</var>(<var>y</var>) &rarr; <var>y</var> = <var>x</var>)).",
+                      "id": "block_7_5_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Reading back: algún objeto es un primo par, y cualquier cosa que es uno es él.",
+                      "id": "block_7_5_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_5_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_5_3_3"
+                }
+              ],
+              "id": "block_7_5_3"
+            }
+          ],
+          "id": "block_7_5"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Clasificar la relación \"es un antepasado de\" como reflexiva, simétrica o transitiva, con una justificación de una línea cada una.",
+              "id": "block_7_6_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: probar las propiedades de la relación contra el significado, no el hábito.",
+              "id": "block_7_6_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_6_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Nadie es su propio antepasado, no reflexivo.",
+                      "id": "block_7_6_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "El descendiente de un ancestro no es su ancestro, no simétrico.",
+                      "id": "block_7_6_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Un ancestro de mi ancestro es mi ancestro.",
+                      "id": "block_7_6_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Resumen: sólo transitivo — como \"taller que\", a diferencia de \"hermano de\".",
+                      "id": "block_7_6_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_6_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_6_3_3"
+                }
+              ],
+              "id": "block_7_6_3"
+            }
+          ],
+          "id": "block_7_6"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Jon Barwise y John Etchemendy, <cite>Idioma, prueba y lógica</cite> — traducción y construcción de contramodelos, que se enseñan a través de una práctica implacable.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Wilfrid Hodges, <cite>Lógica</cite> — cuantificadores y modelos explicados a partir del lenguaje común.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Herbert Enderton, <cite>Introducción matemática a la lógica</cite> — el tratamiento preciso de los modelos y la satisfacción.",
+          "id": "block_9_3"
+        }
+      ],
+      "id": "block_9"
+    }
+  ],
+  "source_revision": "79ba396c4424504188d70233152f59df0b23f8aa68af15dd4db32527c4f33da5",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

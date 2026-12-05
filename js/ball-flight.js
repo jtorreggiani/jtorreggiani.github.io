@@ -3,6 +3,8 @@
   'use strict';
   const figure = document.querySelector('[data-ball-flight]');
   if (!figure) return;
+  const labels = JSON.parse(document.getElementById('knowledge-animation-labels')?.textContent || '{}');
+  const t = text => labels[text] || text;
   const field = name => figure.querySelector('[data-flight-' + name + ']');
   const still = figure.querySelector('img');
   const live = field('live');
@@ -19,13 +21,13 @@
     field('v-label').setAttribute('y', y + 7);
     field('v-label').textContent = Math.abs(velocity) < 0.001 ? 'v = 0' : 'v';
     field('a-label').setAttribute('y', y + 36);
-    field('readout').textContent = `t = ${time.toFixed(2)} s · v = ${velocity.toFixed(1)} m/s · a = −10 m/s² (up is positive)`;
+    field('readout').textContent = `t = ${time.toFixed(2)} s · v = ${velocity.toFixed(1)} m/s · a = −10 m/s² (${t('up is positive')})`;
   }
   function pause() {
     running = false;
     cancelAnimationFrame(frame);
     last = null;
-    field('play').textContent = time >= 4 ? 'Replay animation' : 'Play animation';
+    field('play').textContent = time >= 4 ? t('Replay animation') : t('Play animation');
   }
   function tick(now) {
     if (!running) return;
@@ -45,7 +47,7 @@
     live.removeAttribute('hidden');
     running = true;
     last = null;
-    field('play').textContent = 'Pause animation';
+    field('play').textContent = t('Pause animation');
     draw();
     frame = requestAnimationFrame(tick);
   }

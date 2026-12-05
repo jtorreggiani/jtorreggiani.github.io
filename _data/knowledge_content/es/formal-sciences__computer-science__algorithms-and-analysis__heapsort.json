@@ -1,0 +1,251 @@
+{
+  "id": "formal-sciences__computer-science__algorithms-and-analysis__heapsort",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "idea"
+      },
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Heapsort ordena una colección seleccionando repetidamente su mayor valor restante. Organiza la porción inacabada para que el siguiente valor más grande se mantenga fácil de encontrar. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "La estructura organizadora es un montículo: cada padre es al menos tan grande como sus hijos. Mover el mayor valor al extremo terminado altera temporalmente esa estructura, por lo que el paso siguiente la restablece. El algoritmo alterna ambas operaciones hasta vaciar la parte pendiente. {% include knowledge_citation.html %}",
+      "id": "orientation_connections"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "paragraph",
+      "content": "Un max-heap es una matriz que representa un árbol binario completo en el que cada padre es al menos tan grande como sus hijos. En el índice i, los niños están en 2i + 1 y 2i + 2. La raíz es por lo tanto el máximo. Construir un montón, intercambiar su raíz con el último valor sin clasificar, reducir el límite del montón, y tamizar la nueva raíz hacia abajo hasta que se restaure la propiedad del montón. El sufijo clasificado crece de derecha a izquierda. {% include knowledge_citation.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_study_sequence.html %}",
+      "id": "block_6"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "trace"
+      },
+      "content": "Rastrear un ejemplo",
+      "id": "block_7"
+    },
+    {
+      "type": "figure",
+      "blocks": [
+        {
+          "type": "code",
+          "attributes": {
+            "tabindex": "0",
+            "aria-label": "Rastreo trabajado para Heapsort"
+          },
+          "content": "input             [4, 1, 3, 2]\nbuild max-heap    [4, 2, 3, 1]\nextract 4         [3, 2, 1 | 4]\nextract 3         [2, 1 | 3, 4]\nextract 2         [1 | 2, 3, 4]",
+          "id": "block_8_1"
+        },
+        {
+          "type": "caption",
+          "content": "El prefijo es un montón, no una lista ordenada; el sufijo está en su orden ordenado final.",
+          "id": "block_8_2"
+        }
+      ],
+      "id": "block_8"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "code"
+      },
+      "content": "Implementarlo en Python",
+      "id": "block_9"
+    },
+    {
+      "type": "paragraph",
+      "content": "Lea el bucle junto con el trazo, luego ejecute este ejemplo con contenido propio con Python 3. Las aserciones muestran resultados esperados. Las entradas utilizan listas y diccionarios ordinarios de Python; las comparaciones y las operaciones numéricas se asumen que se comportan normalmente. {% include knowledge_citation.html %}",
+      "id": "block_10"
+    },
+    {
+      "type": "group",
+      "attributes": {
+        "class": "code-example",
+        "tabindex": "0",
+        "role": "region",
+        "aria-label": "Python implementación de Heapsort"
+      },
+      "blocks": [
+        {
+          "type": "template",
+          "content": "{% highlight python %}\ndef heapsort(values):\n    def sift(root, end):\n        while 2 * root + 1 < end:\n            child = 2 * root + 1\n            if child + 1 < end and values[child] < values[child + 1]:\n                child += 1\n            if values[root] >= values[child]:\n                break\n            values[root], values[child] = values[child], values[root]\n            root = child\n\n    n = len(values)\n    for root in range(n // 2 - 1, -1, -1):\n        sift(root, n)\n    for end in range(n - 1, 0, -1):\n        values[0], values[end] = values[end], values[0]\n        sift(0, end)\n    return values\n\nassert heapsort([4, 1, 3, 2]) == [1, 2, 3, 4]\nassert heapsort([]) == []\nassert heapsort([2, 2, 1]) == [1, 2, 2]\n{% endhighlight %}",
+          "id": "block_11_1"
+        },
+        {
+          "type": "paragraph",
+          "attributes": {
+            "class": "code-reference"
+          },
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_11_2"
+        }
+      ],
+      "id": "block_11"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "analysis"
+      },
+      "content": "Analizar el costo",
+      "id": "block_12"
+    },
+    {
+      "type": "paragraph",
+      "content": "La construcción del montón ascendente toma O(n) porque la mayoría de los nodos tienen poca distancia para tamizar. Cada una de las extracciones de n cuesta a lo sumo O(log n), dando O(n log n) el peor tiempo posible. Esta versión iterativa en el lugar utiliza O(1) espacio adicional. No es estable. {% include knowledge_citation.html %}",
+      "id": "block_13"
+    },
+    {
+      "type": "heading",
+      "content": "Un error para mirar",
+      "id": "block_14"
+    },
+    {
+      "type": "paragraph",
+      "content": "El límite final es exclusivo. Si se mira en el sufijo ordenado movería los valores ya colocados correctamente. {% include knowledge_citation.html %}",
+      "id": "block_15"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "practice"
+      },
+      "content": "Practicar y recordar",
+      "id": "block_16"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "¿Cuál es la primera extracción de max-heap [9, 4, 7, 1]?",
+              "id": "block_17_1_1"
+            },
+            {
+              "type": "paragraph",
+              "content": "Arréglalo antes de abrir la solución. {% include knowledge_citation.html %}",
+              "id": "block_17_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Mostrar el razonamiento",
+                  "id": "block_17_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Cambiar la raíz 9 con el valor final 1. El sufijo ahora contiene 9.",
+                      "id": "block_17_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Compara la raíz 1 con los niños 4 y 7; cambia con 7.",
+                      "id": "block_17_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "El montón restante es [7, 4, 1], seguido de sufijo clasificado [9].",
+                      "id": "block_17_1_3_2_3"
+                    }
+                  ],
+                  "id": "block_17_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_17_1_3_3"
+                }
+              ],
+              "id": "block_17_1_3"
+            }
+          ],
+          "id": "block_17_1"
+        }
+      ],
+      "id": "block_17"
+    },
+    {
+      "type": "recall",
+      "blocks": [
+        {
+          "type": "recall_item",
+          "blocks": [
+            {
+              "type": "question",
+              "content": "¿Por qué es el máximo en la raíz de un máximo-peso?",
+              "id": "block_18_1_1"
+            },
+            {
+              "type": "answer",
+              "content": "Cada padre es al menos tan grande como sus hijos. {% include knowledge_citation.html %}",
+              "id": "block_18_1_2"
+            }
+          ],
+          "id": "block_18_1"
+        }
+      ],
+      "id": "block_18"
+    },
+    {
+      "type": "paragraph",
+      "content": "Para comprobar su comprensión, reproduzca la implementación sin mirar, explique por qué su paso principal es seguro, y pruebe un caso de borde antes de pasar al siguiente algoritmo. {% include knowledge_citation.html %}",
+      "id": "block_19"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_20"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/\">MIT OpenCourseWare: Introducción a los algoritmos — notas de conferencia</a> — estudio más a fondo del algoritmo y análisis subyacente.",
+          "id": "block_21_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest y Clifford Stein,\n    <cite>Introducción a los algoritmos</cite> — argumentos de corrección y análisis de complejidad.",
+          "id": "block_21_2"
+        }
+      ],
+      "id": "block_21"
+    }
+  ],
+  "source_revision": "a34f26e0524d3abbbc3b50f6fac4bb070c32290698eaafb7aaf18d5984cf6605",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

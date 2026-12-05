@@ -1,0 +1,1634 @@
+{
+  "id": "natural-sciences__physics__measurement-and-units",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "La física comienza donde termina la charla: con un número unido a un estándar, para que dos personas que nunca se han reunido puedan discrepar sobre el mundo y resolverlo. La única idea que lleva este tema es que una medición nunca es un número desnudo — es un número, veces una unidad, más una admisión honesta de lo lejos que podría estar. Todo aquí — análisis dimensional, cifras significativas, error — es la contabilidad que evita que esas tres partes se caigan silenciosamente.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "attributes": {
+                "id": "reading-a-ruler"
+              },
+              "content": "Una medición es una comparación",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Medir una cantidad es contar cuántas copias de una norma acordada —la unidad— encajan en ella; el número por sí solo no significa nada.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "figure",
+              "attributes": {
+                "class": "measurement-figure"
+              },
+              "blocks": [
+                {
+                  "type": "image",
+                  "attributes": {
+                    "class": "measurement-diagram",
+                    "src": "{{ site.baseurl }}/img/knowledge/physics/measurement/ruler.svg",
+                    "alt": "Un objeto comienza a 0 cm y termina en la primera garrapata menor después de 2 cm; diez intervalos menores iguales separan cada marca centímetro."
+                  },
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "caption",
+                  "content": "Lea el punto final relativo a cero: este objeto es de aproximadamente 2.1 cm de largo. Cada división menor es de 0.1 cm. El espaciado de garrapatas es la resolución de la regla, no una estimación de incertidumbre completa; alineación y técnica de lectura también importa.",
+                  "id": "block_5_1_3_2"
+                }
+              ],
+              "id": "block_5_1_3"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dos partes deben tener cada medición declarada?",
+                      "id": "block_5_1_4_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un número y una unidad {% include knowledge_citation.html %}",
+                      "id": "block_5_1_4_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_4_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hay de malo en reportar una longitud como \"7\"?",
+                      "id": "block_5_1_4_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "7 de lo que — ninguna unidad, ningún significado {% include knowledge_citation.html %}",
+                      "id": "block_5_1_4_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_4_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué hace una unidad para dejar que dos observadores distantes hagan?",
+                      "id": "block_5_1_4_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "comparar resultados sin cumplir {% include knowledge_citation.html %}",
+                      "id": "block_5_1_4_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_4_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cambia el cambio de unidad la cantidad medida?",
+                      "id": "block_5_1_4_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no, sólo el número reportado {% include knowledge_citation.html %}",
+                      "id": "block_5_1_4_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_4_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué longitud tiene el objeto, a la división marcada más cercana?\n        <img class=\"measurement-diagram\" src=\"{{ site.baseurl }}/img/knowledge/physics/measurement/ruler.svg\" alt=\"An object starts at 0 cm and ends at the first minor tick after 2 cm; ten equal minor intervals separate each centimetre mark.\">",
+                      "id": "block_5_1_4_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "2.1 cm. {% include knowledge_citation.html %}",
+                      "id": "block_5_1_4_5_2"
+                    }
+                  ],
+                  "id": "block_5_1_4_5"
+                }
+              ],
+              "id": "block_5_1_4"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "El sistema SI",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "El Sistema Internacional de Unidades (SI) es el sistema internacional acordado, construido a partir de unidades de base —entre ellas el metro de longitud, el kilogramo de masa, el segundo por tiempo— con unidades derivadas expresadas como productos de potencias de unidades de base.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la unidad SI de longitud?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el metro {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es la unidad de masa SI?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el kilogramo {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es la unidad de tiempo SI?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el segundo {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se construye una unidad derivada?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "como productos y relaciones de unidades de base {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuáles son las unidades base SI modernas definidas en términos de?",
+                      "id": "block_5_2_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "constantes fijas de la naturaleza, no artefactos {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_5"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "attributes": {
+                "id": "dimensions-and-area"
+              },
+              "content": "Dimensión frente a unidad",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Una dimensión es el tipo de cantidad —longitud, masa, tiempo— mientras que una unidad es una regla particular para ella; los pies y metros difieren como unidades pero comparten la dimensión de longitud.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "figure",
+              "attributes": {
+                "class": "measurement-figure"
+              },
+              "blocks": [
+                {
+                  "type": "image",
+                  "attributes": {
+                    "class": "measurement-diagram",
+                    "src": "{{ site.baseurl }}/img/knowledge/physics/measurement/area.svg",
+                    "alt": "Un cuadrado tiene lados de 1 m, cada uno también etiquetado 100 cm, y se divide en una cuadrícula de diez por diez."
+                  },
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "caption",
+                  "content": "Longitud tiene dimensión L; área tiene dimensión L². Un cuadrado de un metro en cada lado contiene 100 cuadrados de lado 10 cm. Cada pequeño cuadrado tiene área 100 cm², so 1 m² = 10,000 cm². Ambas longitudes laterales deben ser convertidas.",
+                  "id": "block_5_3_3_2"
+                }
+              ],
+              "id": "block_5_3_3"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dimensión comparten pies y metros?",
+                      "id": "block_5_3_4_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "longitud {% include knowledge_citation.html %}",
+                      "id": "block_5_3_4_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_4_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la dimensión de la velocidad?",
+                      "id": "block_5_3_4_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "longitud con el tiempo {% include knowledge_citation.html %}",
+                      "id": "block_5_3_4_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_4_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es la dimensión del área?",
+                      "id": "block_5_3_4_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "longitud al cuadrado {% include knowledge_citation.html %}",
+                      "id": "block_5_3_4_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_4_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Se pueden añadir dos cantidades con diferentes dimensiones?",
+                      "id": "block_5_3_4_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "No, nunca {% include knowledge_citation.html %}",
+                      "id": "block_5_3_4_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_4_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el área de todo el cuadrado en cm²?\n        <img class=\"measurement-diagram\" src=\"{{ site.baseurl }}/img/knowledge/physics/measurement/area.svg\" alt=\"A square has sides of 1 m, each also labelled 100 cm, and is divided into a ten-by-ten grid.\">",
+                      "id": "block_5_3_4_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "10,000 cm². {% include knowledge_citation.html %}",
+                      "id": "block_5_3_4_5_2"
+                    }
+                  ],
+                  "id": "block_5_3_4_5"
+                }
+              ],
+              "id": "block_5_3_4"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Análisis dimensional",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Ambos lados de una ley física deben tener las mismas dimensiones, lo que hace de la comprobación de dimensiones una prueba útil que captura fórmulas dimensionalmente inconsistentes antes de que cualquier número entre.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué debe coincidir en los dos lados de cualquier ecuación física?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "las dimensiones {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué prueba un desajuste de dimensión sobre una fórmula?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Está mal. {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué prueba una coincidencia de dimensiones sobre una fórmula?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "nada — sólo que podría ser correcto {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué dimensión debe tener el argumento de un seno o exponencial?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "ninguna — debe ser adimensional {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es lo que el análisis dimensional nunca puede arreglar?",
+                      "id": "block_5_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "una constante adimensional equivocada, como una 1/2 faltante {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_5"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "attributes": {
+                "id": "unit-conversion"
+              },
+              "content": "Convertir unidades multiplicando por una",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Un factor de conversión es una fracción igual a uno — tales como 1000 m / 1 km — por lo que la conversión se multiplica por uno hasta que las unidades no deseadas se cancelan.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "figure",
+              "attributes": {
+                "class": "measurement-figure"
+              },
+              "blocks": [
+                {
+                  "type": "image",
+                  "attributes": {
+                    "class": "measurement-diagram",
+                    "src": "{{ site.baseurl }}/img/knowledge/physics/measurement/conversion.svg",
+                    "alt": "72 kilómetros por hora multiplicados por 1000 metros por kilómetro y una hora por 3600 segundos."
+                  },
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "caption",
+                  "content": "Coloque cada unidad no deseada en el lado opuesto de una fracción para que se cancele. Kilómetros cancelar primero, luego horas: 72 × 1000 / 3600 = 20 m/s. Estos factores de conversión son exactos.",
+                  "id": "block_5_5_3_2"
+                }
+              ],
+              "id": "block_5_5_3"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Por qué es legítimo multiplicar por 1000 m / 1 km?",
+                      "id": "block_5_5_4_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la fracción es igual a uno {% include knowledge_citation.html %}",
+                      "id": "block_5_5_4_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_4_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se decide hacia arriba un factor de conversión?",
+                      "id": "block_5_5_4_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "por lo que la unidad no deseada cancela {% include knowledge_citation.html %}",
+                      "id": "block_5_5_4_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_4_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Convertir 72 km/h en m/s.",
+                      "id": "block_5_5_4_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "20 m/s {% include knowledge_citation.html %}",
+                      "id": "block_5_5_4_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_4_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿En qué se diferencia una conversión de área de una conversión de longitud?",
+                      "id": "block_5_5_4_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el factor se aplica dos veces (cuadrado) {% include knowledge_citation.html %}",
+                      "id": "block_5_5_4_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_4_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Después de cancelar las unidades en esta cadena, ¿qué unidad queda?\n        <img class=\"measurement-diagram\" src=\"{{ site.baseurl }}/img/knowledge/physics/measurement/conversion-card.svg\" alt=\"72 kilometres per hour multiplied by 1000 metres per kilometre and one hour per 3600 seconds.\">",
+                      "id": "block_5_5_4_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "m/s. {% include knowledge_citation.html %}",
+                      "id": "block_5_5_4_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_4_5"
+                }
+              ],
+              "id": "block_5_5_4"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "attributes": {
+                "id": "significant-digits"
+              },
+              "content": "Cifras significativas",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Los dígitos que escribe reclaman una precisión; las cifras significativas son la convención que mantiene un resultado de reclamar más precisión que las mediciones detrás de ella. Los ceros principales localizan el punto decimal; los ceros posteriores al decimal pueden llevar precisión. Los recuentos exactos y los factores de conversión definidos no limitan las cifras significativas. La incertidumbre explícita da más información que los dígitos solos.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "figure",
+              "attributes": {
+                "class": "measurement-figure"
+              },
+              "blocks": [
+                {
+                  "type": "image",
+                  "attributes": {
+                    "class": "measurement-diagram",
+                    "src": "{{ site.baseurl }}/img/knowledge/physics/measurement/digits.svg",
+                    "alt": "El número 0.00420 con los dígitos 4, 2 y el 0 final subrayado."
+                  },
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "caption",
+                  "content": "En 0.00420, los ceros principales posicionan el punto decimal. Los subrayados 4, 2 y 0 final son significativos: tres dígitos. Quitando el cero final cambia la precisión indicada aunque el valor numérico no haya cambiado.",
+                  "id": "block_5_6_3_2"
+                }
+              ],
+              "id": "block_5_6_3"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué comunica el cero final en 2.50 m?",
+                      "id": "block_5_6_4_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un dígito final comunicado en el lugar del centímetro {% include knowledge_citation.html %}",
+                      "id": "block_5_6_4_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_4_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuántas cifras significativas tienen 0.00420?",
+                      "id": "block_5_6_4_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "tres {% include knowledge_citation.html %}",
+                      "id": "block_5_6_4_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_4_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "En la multiplicación, ¿qué establece las cifras significativas del resultado?",
+                      "id": "block_5_6_4_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el factor medido con el menor (los factores exactos no lo limitan) {% include knowledge_citation.html %}",
+                      "id": "block_5_6_4_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_4_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Además, ¿qué establece la precisión del resultado?",
+                      "id": "block_5_6_4_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "el término con el decimal más grueso {% include knowledge_citation.html %}",
+                      "id": "block_5_6_4_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_4_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuándo debe ocurrir el redondeo en un cálculo de varios pasos?",
+                      "id": "block_5_6_4_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sólo al final {% include knowledge_citation.html %}",
+                      "id": "block_5_6_4_5_2"
+                    }
+                  ],
+                  "id": "block_5_6_4_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuántas cifras significativas se muestran en este número?\n        <img class=\"measurement-diagram\" src=\"{{ site.baseurl }}/img/knowledge/physics/measurement/digits.svg\" alt=\"The number 0.00420 with the digits 4, 2 and the final 0 underlined.\">",
+                      "id": "block_5_6_4_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Tres. {% include knowledge_citation.html %}",
+                      "id": "block_5_6_4_6_2"
+                    }
+                  ],
+                  "id": "block_5_6_4_6"
+                }
+              ],
+              "id": "block_5_6_4"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "attributes": {
+                "id": "scatter-and-bias"
+              },
+              "content": "Error: sistemático y aleatorio",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Los efectos aleatorios producen dispersión en lecturas repetidas; el promedio de lecturas independientes reduce la incertidumbre aleatoria de la media. Un efecto sistemático puede sesgar los resultados, como lo hace un desplazamiento de cero fijo. El ajuste no elimina ese desplazamiento. La precisión describe la repetibilidad; la precisión describe la cercanía a una referencia o valor verdadero.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "figure",
+              "attributes": {
+                "class": "measurement-figure"
+              },
+              "blocks": [
+                {
+                  "type": "image",
+                  "attributes": {
+                    "class": "measurement-diagram",
+                    "src": "{{ site.baseurl }}/img/knowledge/physics/measurement/readings.svg",
+                    "alt": "Dos grupos de lecturas igualmente apretados en la misma escala: A está cerca de un valor de referencia rayado, mientras que B se desplaza a su derecha."
+                  },
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "caption",
+                  "content": "A y B son igualmente precisos porque sus spreads son similares. B es menos exacto en relación con la referencia. Su desplazamiento sugiere un efecto sistemático para investigar, como un desplazamiento cero; la imagen por sí sola no identifica la causa.",
+                  "id": "block_5_7_3_2"
+                }
+              ],
+              "id": "block_5_7_3"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué tipo de error reduce el promedio de muchas lecturas?",
+                      "id": "block_5_7_4_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "error aleatorio {% include knowledge_citation.html %}",
+                      "id": "block_5_7_4_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_4_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿De qué es un ejemplo una escala mal calibrada?",
+                      "id": "block_5_7_4_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "error sistemático {% include knowledge_citation.html %}",
+                      "id": "block_5_7_4_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_4_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué distingue la precisión de la precisión?",
+                      "id": "block_5_7_4_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cercanía a la verdad versus cercanía de lecturas entre sí {% include knowledge_citation.html %}",
+                      "id": "block_5_7_4_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_4_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Puede un resultado ser preciso pero inexacto?",
+                      "id": "block_5_7_4_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "sí — agrupado en torno al valor incorrecto {% include knowledge_citation.html %}",
+                      "id": "block_5_7_4_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_4_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cómo se encuentra el error sistemático?",
+                      "id": "block_5_7_4_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "midiendo un estándar conocido o un segundo método {% include knowledge_citation.html %}",
+                      "id": "block_5_7_4_5_2"
+                    }
+                  ],
+                  "id": "block_5_7_4_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué grupo es menos exacto en relación con la referencia?\n        <img class=\"measurement-diagram\" src=\"{{ site.baseurl }}/img/knowledge/physics/measurement/readings.svg\" alt=\"Two equally tight groups of readings on the same scale: A is close to a dashed reference value, while B is displaced to its right.\">",
+                      "id": "block_5_7_4_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "B. {% include knowledge_citation.html %}",
+                      "id": "block_5_7_4_6_2"
+                    }
+                  ],
+                  "id": "block_5_7_4_6"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué grupo tiene la mejor repetibilidad en este diagrama?\n        <img class=\"measurement-diagram\" src=\"{{ site.baseurl }}/img/knowledge/physics/measurement/readings.svg\" alt=\"Two equally tight groups of readings on the same scale: A is close to a dashed reference value, while B is displaced to its right.\">",
+                      "id": "block_5_7_4_7_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Ninguno de ellos; sus partes son las mismas. {% include knowledge_citation.html %}",
+                      "id": "block_5_7_4_7_2"
+                    }
+                  ],
+                  "id": "block_5_7_4_7"
+                }
+              ],
+              "id": "block_5_7_4"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "attributes": {
+                "id": "uncertainty-interval"
+              },
+              "content": "Incertidumbre en la presentación de informes",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Informe un valor medido con su unidad y una incertidumbre, por ejemplo (9.79 ± 0.03) cm. Indique lo que significa la incertidumbre: una incertidumbre estándar se expresa como una desviación estándar; una incertidumbre expandida utiliza un factor de cobertura declarado. La ± notación por sí sola no proporciona ningún nivel de confianza. Para un producto de cantidades medidas independientes con pequeñas incertidumbres estándar relativas, cuadra esas incertidumbres relativas, añádalas, luego toma la raíz cuadrada. Para comparar los resultados, examine su diferencia y su incertidumbre combinada; sola superposición de intervalo no es una prueba universal.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "figure",
+              "attributes": {
+                "class": "measurement-figure"
+              },
+              "blocks": [
+                {
+                  "type": "image",
+                  "attributes": {
+                    "class": "measurement-diagram",
+                    "src": "{{ site.baseurl }}/img/knowledge/physics/measurement/interval.svg",
+                    "alt": "Una línea numérica en centímetros marca 9.76, un punto central en 9.79 y 9.82; el intervalo une las marcas exteriores."
+                  },
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "caption",
+                  "content": "Los puntos finales son el valor reportado menos y más 0.03 cm. El medio ancho es 0.03 cm; el ancho completo es 0.06 cm. Ninguno de los puntos finales es un límite garantizado en el valor verdadero. Una interpretación de la cobertura requiere la definición de incertidumbre y supuestos.",
+                  "id": "block_5_8_3_2"
+                }
+              ],
+              "id": "block_5_8_3"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿La notación ± especifica por sí sola un nivel de confianza?",
+                      "id": "block_5_8_4_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — debe indicarse el convenio de incertidumbre {% include knowledge_citation.html %}",
+                      "id": "block_5_8_4_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_4_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Con qué debe compararse la diferencia entre las mediciones?",
+                      "id": "block_5_8_4_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "la incertidumbre de esa diferencia {% include knowledge_citation.html %}",
+                      "id": "block_5_8_4_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_4_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué es la incertidumbre relativa?",
+                      "id": "block_5_8_4_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Δx dividido por x {% include knowledge_citation.html %}",
+                      "id": "block_5_8_4_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_4_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "En el caso de un producto, ¿cómo se combinan las incertidumbres estándar relativas, pequeñas e independientes?",
+                      "id": "block_5_8_4_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "raíz cuadrada de la suma de sus cuadrados {% include knowledge_citation.html %}",
+                      "id": "block_5_8_4_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_4_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el medio ancho de este intervalo de incertidumbre?\n        <img class=\"measurement-diagram\" src=\"{{ site.baseurl }}/img/knowledge/physics/measurement/interval.svg\" alt=\"A number line in centimetres marks 9.76, a centre point at 9.79, and 9.82; the interval joins the outer marks.\">",
+                      "id": "block_5_8_4_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "0.03 cm. {% include knowledge_citation.html %}",
+                      "id": "block_5_8_4_5_2"
+                    }
+                  ],
+                  "id": "block_5_8_4_5"
+                }
+              ],
+              "id": "block_5_8_4"
+            }
+          ],
+          "id": "block_5_8"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "attributes": {
+                "id": "powers-of-ten"
+              },
+              "content": "Órdenes de magnitud y estimación",
+              "id": "block_5_9_1"
+            },
+            {
+              "type": "explanation",
+              "content": "La notación científica hace visible de un vistazo el tamaño de una cantidad, y una estimación del orden de magnitud —derecho a un factor de diez— es a menudo suficiente para obtener una respuesta equivocada.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_9_2"
+            },
+            {
+              "type": "figure",
+              "attributes": {
+                "class": "measurement-figure"
+              },
+              "blocks": [
+                {
+                  "type": "image",
+                  "attributes": {
+                    "class": "measurement-diagram",
+                    "src": "{{ site.baseurl }}/img/knowledge/physics/measurement/powers.svg",
+                    "alt": "Una línea numérica igualmente espaciada está etiquetada con 0.1, 1, 10 y 100."
+                  },
+                  "id": "block_5_9_3_1"
+                },
+                {
+                  "type": "caption",
+                  "content": "En esta escala logarítmica, distancias iguales representan proporciones iguales: un paso es un factor de diez. Mover dos pasos multiplica por 100. Esto difiere de una regla lineal, donde distancias iguales representan diferencias iguales.",
+                  "id": "block_5_9_3_2"
+                }
+              ],
+              "id": "block_5_9_3"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué significa un orden de magnitud?",
+                      "id": "block_5_9_4_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "un factor de diez {% include knowledge_citation.html %}",
+                      "id": "block_5_9_4_1_2"
+                    }
+                  ],
+                  "id": "block_5_9_4_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Escribir 0.00052 en notación científica.",
+                      "id": "block_5_9_4_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "5.2 &times; 10&#8315;&#8308; {% include knowledge_citation.html %}",
+                      "id": "block_5_9_4_2_2"
+                    }
+                  ],
+                  "id": "block_5_9_4_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Cuál es el uso principal de una estimación aproximada antes de la computación?",
+                      "id": "block_5_9_4_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "respuestas que están fuera de por factores de diez {% include knowledge_citation.html %}",
+                      "id": "block_5_9_4_3_2"
+                    }
+                  ],
+                  "id": "block_5_9_4_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Se puede suponer que se cancelan errores en los factores adivinados?",
+                      "id": "block_5_9_4_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no — Comprobar estimaciones superiores e inferiores plausibles {% include knowledge_citation.html %}",
+                      "id": "block_5_9_4_4_2"
+                    }
+                  ],
+                  "id": "block_5_9_4_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "¿Qué multiplicador corresponde a un paso a la derecha en esta escala?\n        <img class=\"measurement-diagram\" src=\"{{ site.baseurl }}/img/knowledge/physics/measurement/powers-card.svg\" alt=\"An equally spaced number line is labelled 0.1, 1, 10 and 100.\">",
+                      "id": "block_5_9_4_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "10. {% include knowledge_citation.html %}",
+                      "id": "block_5_9_4_5_2"
+                    }
+                  ],
+                  "id": "block_5_9_4_5"
+                }
+              ],
+              "id": "block_5_9_4"
+            }
+          ],
+          "id": "block_5_9"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problemas que lo prueban",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Una tira comienza a 1.2 cm sobre una regla y termina a 4.7 cm. ¿Cuál es su longitud?",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: medir una diferencia cuando el objeto no comienza en cero.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "La longitud es la diferencia entre las lecturas de los puntos finales, no sólo el punto final correcto.",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Resta: 4.7 − 1.2 = 3.5 cm.",
+                      "id": "block_7_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Un balance lee una referencia certificada de 100.0 g como 100.4 g en ensayos repetidos, con muy poca dispersión.",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: distinguiendo la repetibilidad de un desplazamiento de calibración.",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "La dispersión pequeña indica buena repetibilidad, pero las lecturas difieren de la referencia por +0.4 g.",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "El average no elimina un desplazamiento fijo; investigue la calibración y la incertidumbre de referencia.",
+                      "id": "block_7_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_2_3_3"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Comprobar por dimensiones si <var>T = 2&pi;&radic;(L/g)</var> podría ser el período de un péndulo, donde <var>L</var> es una longitud y <var>g</var> tiene dimensiones de longitud en el tiempo al cuadrado.",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: análisis dimensional como prueba de corrección libre.",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "<var>L/g</var> tiene dimensiones (duración) / (duración/tiempo²) = tiempo².",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La raíz cuadrada del tiempo² es tiempo.",
+                      "id": "block_7_3_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "2π es adimensional, por lo que el lado derecho tiene tiempo de dimensión.",
+                      "id": "block_7_3_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Un período es un tiempo, por lo que la fórmula pasa — aunque la comprobación no puede confirmar el 2π.",
+                      "id": "block_7_3_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_3_3_3"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Convertir 55 millas por hora en metros por segundo, dado 1 milla = 1609 m.",
+              "id": "block_7_4_1"
+            },
+            {
+              "type": "drills",
+              "content": "Taladros: factores de conversión de encadenamiento para que las unidades cancelen.",
+              "id": "block_7_4_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_4_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Escriba la cadena: 55 mi/h × (1609 m / 1 mi) × (1 h / 3600 s).",
+                      "id": "block_7_4_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Las millas se cancelan, las horas se cancelan; sólo m/s sobrevive.",
+                      "id": "block_7_4_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Computar: 55 × 1609 / 3600 ≈ 24.6.",
+                      "id": "block_7_4_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Respuesta: alrededor de 25 m/s, a dos cifras significativas.",
+                      "id": "block_7_4_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_4_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_4_3_3"
+                }
+              ],
+              "id": "block_7_4_3"
+            }
+          ],
+          "id": "block_7_4"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Un cuadro mide 1.22 m por 0.7 m. Informar de su área con el número correcto de cifras significativas.",
+              "id": "block_7_5_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: no reclamar precisión de las entradas falta.",
+              "id": "block_7_5_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_5_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Producto en bruto: 1.22 × 0.7 = 0.854 m².",
+                      "id": "block_7_5_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "El factor 0.7 tiene una cifra significativa; 1.22 tiene tres.",
+                      "id": "block_7_5_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "El resultado mantiene a los menos: una cifra significativa.",
+                      "id": "block_7_5_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Informe 0.9 m².",
+                      "id": "block_7_5_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_5_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_5_3_3"
+                }
+              ],
+              "id": "block_7_5_3"
+            }
+          ],
+          "id": "block_7_5"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Cinco tiempos de la misma caída dicen 2.31, 2.28, 2.35, 2.30, 2.31 s, pero el cronómetro se encuentra más tarde para iniciar 0.10 s tarde. Separe el azar del error sistemático.",
+              "id": "block_7_6_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: diagnosticar los dos tipos de error en un conjunto de datos.",
+              "id": "block_7_6_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_6_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "La dispersión entre las cinco lecturas (≈ ±0.03 s) es un error aleatorio.",
+                      "id": "block_7_6_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "El average da 2.31 s y encoge la parte aleatoria.",
+                      "id": "block_7_6_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "El comienzo tardío cambia cada lectura hacia abajo en 0.10 s — sistemático, sin tocar por el promedio.",
+                      "id": "block_7_6_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La desviación estándar de la muestra es de aproximadamente 0.025 s. Suponiendo lecturas independientes, la incertidumbre estándar de la media es 0.025/√5 ≈ 0.011 s.",
+                      "id": "block_7_6_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Corregir la media: 2.31 + 0.10 = 2.41 s (redondeado). Informe (2.41 ± 0.01) s como una incertidumbre estándar, considerando sólo la dispersión de tiempo y tratar la corrección de desplazamiento como exacta.",
+                      "id": "block_7_6_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_6_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_6_3_3"
+                }
+              ],
+              "id": "block_7_6_3"
+            }
+          ],
+          "id": "block_7_6"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Estimar, a un orden de magnitud, cuántas respiraciones toma una persona en una vida.",
+              "id": "block_7_7_1"
+            },
+            {
+              "type": "drills",
+              "content": "Perforaciones: estimación de factores adivinados y notación científica.",
+              "id": "block_7_7_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Etapas de la derivación",
+                  "id": "block_7_7_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Adivina cómo 12 respiraciones por minuto... llámalo 10.",
+                      "id": "block_7_7_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Minutos por año: 60 × 24 × 365 ≈ 5 × 10⁵.",
+                      "id": "block_7_7_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Tiempo de vida: llámalo 80 años ≈ 10² años.",
+                      "id": "block_7_7_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Multiplicar: 10 × 5 × 10⁵ × 10² ≈ 5 × 10⁸.",
+                      "id": "block_7_7_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Orden de magnitud: 10⁸ to 10⁹ Respira.",
+                      "id": "block_7_7_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_7_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_7_3_3"
+                }
+              ],
+              "id": "block_7_7_3"
+            }
+          ],
+          "id": "block_7_7"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://www.bipm.org/en/publications/si-brochure\">BIPM: El folleto de SI</a> — unidades, dimensiones y constantes definitorias.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty\">NIST TN 1297, sección 5</a> — combinar las incertidumbres estándar y la cobertura de interpretación.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://pml.nist.gov/cuu/Uncertainty/glossary.html\">NIST: definiciones de incertidumbre</a> — incertidumbre estándar y expandida. Las imágenes son esquemas originales; revisión de referencia: 2026-11-26.",
+          "id": "block_9_3"
+        },
+        {
+          "type": "list_item",
+          "content": "John R. Taylor, <cite>Introducción al análisis de errores</cite> — la norma, el tratamiento legible de la incertidumbre y su propagación.",
+          "id": "block_9_4"
+        },
+        {
+          "type": "list_item",
+          "content": "Richard P. Feynman, Robert B. Leighton y Matthew Sands, <cite>Las conferencias de Feynman sobre Física</cite>, Vol. I — la medición y la estimación se tratan como el comienzo de la física, no como la limpieza.",
+          "id": "block_9_5"
+        },
+        {
+          "type": "list_item",
+          "content": "Sanjoy Mahajan, <cite>Matemáticas de lucha callejera</cite> — el razonamiento dimensional y la estimación del orden de magnitud como herramientas de trabajo.",
+          "id": "block_9_6"
+        }
+      ],
+      "id": "block_9"
+    }
+  ],
+  "source_revision": "77384fbb47e648ce64629304d309317ee1730ec46edd77946ee7b85784f26add",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

@@ -1,0 +1,251 @@
+{
+  "id": "formal-sciences__computer-science__algorithms-and-analysis__fibonacci",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "idea"
+      },
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Esta ruta utiliza números de Fibonacci para mostrar cómo guardar respuestas anteriores evita repetir el trabajo. La secuencia da un pequeño ejemplo de un método más amplio: construir un resultado de resultados más pequeños que ya se conocen. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "La pregunta central es cuántas veces se responde a la misma pregunta pequeña. Un procedimiento recursivo directo la repite; guardar sus resultados cambia el trabajo necesario. Comparar recursión, una tabla y un pequeño estado acumulado distingue la definición matemática del modo en que un programa la evalúa. {% include knowledge_citation.html %}",
+      "id": "orientation_connections"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "paragraph",
+      "content": "Los números de Fibonacci comienzan con F(0) = 0 y F(1) = 1, luego F(n) = F(n - 1) + F(n - 2). La recursión ingenua recalcula los mismos valores muchas veces. La tabulación de abajo arriba llena una tabla de los casos básicos hacia el índice solicitado, por lo que cada adición utiliza respuestas ya disponibles. La tabla se mantiene deliberadamente aquí para hacer visibles los subproblemas. {% include knowledge_citation.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_study_sequence.html %}",
+      "id": "block_6"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "trace"
+      },
+      "content": "Rastrear un ejemplo",
+      "id": "block_7"
+    },
+    {
+      "type": "figure",
+      "blocks": [
+        {
+          "type": "code",
+          "attributes": {
+            "tabindex": "0",
+            "aria-label": "Trazado trabajado para Fibonacci por programación dinámica"
+          },
+          "content": "index          0  1  2  3  4  5  6\nstored value   0  1  1  2  3  5  8\nF(4) reads F(3)=2 and F(2)=1, then stores 3\nF(5) reads F(4)=3 and F(3)=2, then stores 5\nF(6) reads F(5)=5 and F(4)=3, then stores 8",
+          "id": "block_8_1"
+        },
+        {
+          "type": "caption",
+          "content": "Cada entrada de la tabla se calcula exactamente una vez en lugar de ser recomputada en muchas ramas recursivas.",
+          "id": "block_8_2"
+        }
+      ],
+      "id": "block_8"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "code"
+      },
+      "content": "Implementarlo en Python",
+      "id": "block_9"
+    },
+    {
+      "type": "paragraph",
+      "content": "Lea el bucle junto con el trazo, luego ejecute este ejemplo con contenido propio con Python 3. Las aserciones muestran resultados esperados. Las entradas utilizan listas y diccionarios ordinarios de Python; las comparaciones y las operaciones numéricas se asumen que se comportan normalmente. {% include knowledge_citation.html %}",
+      "id": "block_10"
+    },
+    {
+      "type": "group",
+      "attributes": {
+        "class": "code-example",
+        "tabindex": "0",
+        "role": "region",
+        "aria-label": "Python implementación de Fibonacci por programación dinámica"
+      },
+      "blocks": [
+        {
+          "type": "template",
+          "content": "{% highlight python %}\ndef fibonacci(n):\n    if not isinstance(n, int) or n < 0:\n        raise ValueError('n must be a non-negative integer')\n    if n < 2:\n        return n\n    table = [0] * (n + 1)\n    table[1] = 1\n    for i in range(2, n + 1):\n        table[i] = table[i - 1] + table[i - 2]\n    return table[n]\n\nassert fibonacci(6) == 8\nassert fibonacci(0) == 0\nassert fibonacci(1) == 1\n{% endhighlight %}",
+          "id": "block_11_1"
+        },
+        {
+          "type": "paragraph",
+          "attributes": {
+            "class": "code-reference"
+          },
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_11_2"
+        }
+      ],
+      "id": "block_11"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "analysis"
+      },
+      "content": "Analizar el costo",
+      "id": "block_12"
+    },
+    {
+      "type": "paragraph",
+      "content": "La tabla utiliza las adiciones O(n) y O(n) números almacenados. Bajo el modelo aritmético de coste constante esto es O(n) tiempo y espacio. Los enteros Python crecen con n: F(n) tiene bits فارسى(n), por lo que esta implementación toma O(n)²) operaciones de bits y O(n²) bits de almacenamiento de la tabla. Mantener sólo los dos últimos valores reduce el número de enteros almacenados a O(1). {% include knowledge_citation.html %}",
+      "id": "block_13"
+    },
+    {
+      "type": "heading",
+      "content": "Un error para mirar",
+      "id": "block_14"
+    },
+    {
+      "type": "paragraph",
+      "content": "Una caché sólo es útil si cada estado almacenado tiene un significado preciso. Aquí el índice identifica completamente el subproblema. No confunda las adiciones lineales con la aritmética de tamaño entero constante para n muy grande. {% include knowledge_citation.html %}",
+      "id": "block_15"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "practice"
+      },
+      "content": "Practicar y recordar",
+      "id": "block_16"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "¿Qué dos valores son suficientes para calcular F(7) después de F(6)?",
+              "id": "block_17_1_1"
+            },
+            {
+              "type": "paragraph",
+              "content": "Arréglalo antes de abrir la solución. {% include knowledge_citation.html %}",
+              "id": "block_17_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Mostrar el razonamiento",
+                  "id": "block_17_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Mantener F(5) = 5 y F(6) = 8.",
+                      "id": "block_17_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Añádalos para obtener F(7) = 13.",
+                      "id": "block_17_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Para el siguiente paso retenga 8 y 13; los valores anteriores ya no son necesarios.",
+                      "id": "block_17_1_3_2_3"
+                    }
+                  ],
+                  "id": "block_17_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_17_1_3_3"
+                }
+              ],
+              "id": "block_17_1_3"
+            }
+          ],
+          "id": "block_17_1"
+        }
+      ],
+      "id": "block_17"
+    },
+    {
+      "type": "recall",
+      "blocks": [
+        {
+          "type": "recall_item",
+          "blocks": [
+            {
+              "type": "question",
+              "content": "¿Qué trabajo repetido elimina la tabla?",
+              "id": "block_18_1_1"
+            },
+            {
+              "type": "answer",
+              "content": "Recomputando el mismo subproblema de Fibonacci. {% include knowledge_citation.html %}",
+              "id": "block_18_1_2"
+            }
+          ],
+          "id": "block_18_1"
+        }
+      ],
+      "id": "block_18"
+    },
+    {
+      "type": "paragraph",
+      "content": "Para comprobar su comprensión, reproduzca la implementación sin mirar, explique por qué su paso principal es seguro, y pruebe un caso de borde antes de pasar al siguiente algoritmo. {% include knowledge_citation.html %}",
+      "id": "block_19"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_20"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/\">MIT OpenCourseWare: Introducción a los algoritmos — notas de conferencia</a> — estudio más a fondo del algoritmo y análisis subyacente.",
+          "id": "block_21_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest y Clifford Stein,\n    <cite>Introducción a los algoritmos</cite> — argumentos de corrección y análisis de complejidad.",
+          "id": "block_21_2"
+        }
+      ],
+      "id": "block_21"
+    }
+  ],
+  "source_revision": "7f3bcd30f488f0cf88e61fd7741b96b2134be760284767282a21f8e3da96321f",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

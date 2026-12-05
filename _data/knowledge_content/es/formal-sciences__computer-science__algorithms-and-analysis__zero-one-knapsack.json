@@ -1,0 +1,251 @@
+{
+  "id": "formal-sciences__computer-science__algorithms-and-analysis__zero-one-knapsack",
+  "locale": "es",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "idea"
+      },
+      "content": "El todo, antes de las partes",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "El problema de la mochila 0/1 elige el conjunto más valioso de artículos que se ajusta a un límite de peso, con cada artículo disponible una vez. Conecta toda una decisión de embalaje a opciones más pequeñas sobre qué artículos a incluir. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "Un estado describe qué objetos siguen disponibles y cuánta capacidad queda. Incluir o excluir el siguiente conecta ese estado con otros menores. Explicitar el límite de uso evita resolver por error un problema distinto en el que el mismo objeto puede elegirse repetidamente. {% include knowledge_citation.html %}",
+      "id": "orientation_connections"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminología y conceptos básicos",
+      "id": "block_4"
+    },
+    {
+      "type": "paragraph",
+      "content": "Cada elemento tiene un peso entero positivo y un valor. Elija un subconjunto con el valor total máximo cuyo peso se ajuste a una capacidad entera no negativa. El “0/1” significa que cada elemento se excluye o se incluye una vez. Deje que el mejor[c] sea la capacidad de ajuste de mejor valor c utilizando sólo elementos procesados hasta ahora. Para cada elemento, compare omitirlo con tomarlo más el mejor valor a capacidad c - peso de la etapa anterior. {% include knowledge_citation.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_study_sequence.html %}",
+      "id": "block_6"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "trace"
+      },
+      "content": "Rastrear un ejemplo",
+      "id": "block_7"
+    },
+    {
+      "type": "figure",
+      "blocks": [
+        {
+          "type": "code",
+          "attributes": {
+            "tabindex": "0",
+            "aria-label": "Rastreo trabajado para 0/1 Knapsack"
+          },
+          "content": "items (weight, value): (2,3), (3,4), (4,5); capacity 5\ncapacity          0  1  2  3  4  5\nno items          0  0  0  0  0  0\nafter (2,3)       0  0  3  3  3  3\nafter (3,4)       0  0  3  4  4  7\nafter (4,5)       0  0  3  4  5  7",
+          "id": "block_8_1"
+        },
+        {
+          "type": "caption",
+          "content": "El mejor valor es 7 al tomar pesos 2 y 3; el único peso-4 elemento da sólo 5.",
+          "id": "block_8_2"
+        }
+      ],
+      "id": "block_8"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "code"
+      },
+      "content": "Implementarlo en Python",
+      "id": "block_9"
+    },
+    {
+      "type": "paragraph",
+      "content": "Lea el bucle junto con el trazo, luego ejecute este ejemplo con contenido propio con Python 3. Las aserciones muestran resultados esperados. Las entradas utilizan listas y diccionarios ordinarios de Python; las comparaciones y las operaciones numéricas se asumen que se comportan normalmente. {% include knowledge_citation.html %}",
+      "id": "block_10"
+    },
+    {
+      "type": "group",
+      "attributes": {
+        "class": "code-example",
+        "tabindex": "0",
+        "role": "region",
+        "aria-label": "Python implementación de 0/1 Knapsack"
+      },
+      "blocks": [
+        {
+          "type": "template",
+          "content": "{% highlight python %}\ndef knapsack(items, capacity):\n    if not isinstance(capacity, int) or capacity < 0:\n        raise ValueError('capacity must be a non-negative integer')\n    if any(not isinstance(w, int) or w <= 0 for w, _ in items):\n        raise ValueError('weights must be positive integers')\n    best = [0] * (capacity + 1)\n    for weight, value in items:\n        for room in range(capacity, weight - 1, -1):\n            best[room] = max(best[room], best[room - weight] + value)\n    return best[capacity]\n\nassert knapsack([(2, 3), (3, 4), (4, 5)], 5) == 7\nassert knapsack([(2, 3)], 4) == 3  # Cannot use the item twice.\nassert knapsack([], 5) == 0\nassert knapsack([(2, 3)], 0) == 0\n{% endhighlight %}",
+          "id": "block_11_1"
+        },
+        {
+          "type": "paragraph",
+          "attributes": {
+            "class": "code-reference"
+          },
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_11_2"
+        }
+      ],
+      "id": "block_11"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "analysis"
+      },
+      "content": "Analizar el costo",
+      "id": "block_12"
+    },
+    {
+      "type": "paragraph",
+      "content": "Para n ítems y capacidad C, el límite es O(nC) tiempo más validación de entrada, y O(C) espacio adicional. Esto es pseudo-polinomio porque C es una capacidad numérica en lugar de su longitud codificada. Devuelve un valor óptimo; recuperar los ítems elegidos requiere almacenar decisiones adicionales. {% include knowledge_citation.html %}",
+      "id": "block_13"
+    },
+    {
+      "type": "heading",
+      "content": "Un error para mirar",
+      "id": "block_14"
+    },
+    {
+      "type": "paragraph",
+      "content": "El orden de capacidad ascendente permite al elemento actual alimentar su propia actualización, resolviendo en su lugar el problema de la copia ilimitada. Esta formulación permite la capacidad no utilizada y un subconjunto vacío; no requiere un relleno exacto. {% include knowledge_citation.html %}",
+      "id": "block_15"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "practice"
+      },
+      "content": "Practicar y recordar",
+      "id": "block_16"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Con sólo ítem (2, 3) y capacidad 4, ¿por qué la respuesta debe ser 3 en lugar de 6?",
+              "id": "block_17_1_1"
+            },
+            {
+              "type": "paragraph",
+              "content": "Arréglalo antes de abrir la solución. {% include knowledge_citation.html %}",
+              "id": "block_17_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Mostrar el razonamiento",
+                  "id": "block_17_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "En la capacidad 4, el mejor[2] sigue siendo cero porque el bucle se mueve hacia abajo.",
+                      "id": "block_17_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "La actualización usa cero más 3, representando una copia.",
+                      "id": "block_17_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Capacidad 2 se actualiza más tarde, por lo que su nuevo valor no puede alimentar la capacidad 4 en la misma pasada.",
+                      "id": "block_17_1_3_2_3"
+                    }
+                  ],
+                  "id": "block_17_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_17_1_3_3"
+                }
+              ],
+              "id": "block_17_1_3"
+            }
+          ],
+          "id": "block_17_1"
+        }
+      ],
+      "id": "block_17"
+    },
+    {
+      "type": "recall",
+      "blocks": [
+        {
+          "type": "recall_item",
+          "blocks": [
+            {
+              "type": "question",
+              "content": "¿Por qué se procesan las capacidades en orden descendente?",
+              "id": "block_18_1_1"
+            },
+            {
+              "type": "answer",
+              "content": "Para evitar usar el elemento actual más de una vez. {% include knowledge_citation.html %}",
+              "id": "block_18_1_2"
+            }
+          ],
+          "id": "block_18_1"
+        }
+      ],
+      "id": "block_18"
+    },
+    {
+      "type": "paragraph",
+      "content": "Para comprobar su comprensión, reproduzca la implementación sin mirar, explique por qué su paso principal es seguro, y pruebe un caso de borde antes de pasar al siguiente algoritmo. {% include knowledge_citation.html %}",
+      "id": "block_19"
+    },
+    {
+      "type": "section_heading",
+      "content": "Fuentes",
+      "id": "block_20"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/\">MIT OpenCourseWare: Introducción a los algoritmos — notas de conferencia</a> — estudio más a fondo del algoritmo y análisis subyacente.",
+          "id": "block_21_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest y Clifford Stein,\n    <cite>Introducción a los algoritmos</cite> — argumentos de corrección y análisis de complejidad.",
+          "id": "block_21_2"
+        }
+      ],
+      "id": "block_21"
+    }
+  ],
+  "source_revision": "e33fd6e5934d87f643fcabe880f2eb8731b909fd3d37c77077e54052959eb35e",
+  "translation_method": "machine",
+  "translation_model": "Helsinki-NLP/opus-mt-en-es"
+}

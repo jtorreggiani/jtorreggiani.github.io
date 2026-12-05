@@ -1,0 +1,252 @@
+---
+layout: topic
+topic: arithmetic-and-number
+subdiscipline: mathematics
+discipline: formal-sciences
+lang: es
+knowledge_ref: formal-sciences/mathematics/arithmetic-and-number
+title: "&amp; Número de aritmética"
+description: Número de sistemas, operaciones y valor de lugar.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>Aritmética es una idea aplicada implacablemente: un número es una posición en un sistema de valor de lugar, y cada operación es una regla para moverse entre posiciones. Obtener valor de lugar y las cuatro operaciones como dos pares inversos, y el resto de este tema — fracciones, porcentajes, números primos, números firmados — es la misma maquinaria apuntada a diferentes sistemas de números. Los sistemas llegan en un orden y cada uno mantiene la aritmética de la anterior: contar números, luego números enteros, luego racionales, luego reales.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Valor en el lugar</h3>
+<p class="concept-claim">El valor de un dígito es el dígito veces una potencia de diez fijada por su posición, por lo que los algoritmos escritos para la adición y multiplicación trabajan en absoluto.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué significa el 7 en 4,703?</dt>
+<dd>700 (siete cientos) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el valor de lugar del tercer dígito que queda del punto decimal?</dt>
+<dd>cientos (10²) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué multiplicar por 10 desplaza los dígitos un lugar a la izquierda?</dt>
+<dd>cada lugar vale diez veces el derecho. {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es lo que realmente hace llevar en la columna adicional?</dt>
+<dd>cambia diez de un lugar por uno de los siguientes {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Las cuatro operaciones como dos pares inversos</h3>
+<p class="concept-claim">La resta deshace la suma y la división deshace la multiplicación; cada regla de "comprobar su respuesta" y la mayoría del álgebra más tarde es este hecho.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué operación deshace la multiplicación?</dt>
+<dd>división {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el elemento de identidad para la multiplicación?</dt>
+<dd>1 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el elemento de identidad para la adición?</dt>
+<dd>0 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué la división por cero es indefinida?</dt>
+<dd>ningún número veces 0 da un producto distinto de cero {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Para añadir, cambiar el orden de los operandos [...] el resultado.</dt>
+<dd>no cambia {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Para la multiplicación, cambiar el orden de los operandos [...] el resultado.</dt>
+<dd>no cambia {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Orden de las operaciones</h3>
+<p class="concept-claim">La notación es ambigua sin convención, por lo que se fija uno: paréntesis, exponentes, multiplicación y división de izquierda a derecha, luego suma y resta de izquierda a derecha.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es <var>2 + 3 &times; 4</var>?</dt>
+<dd>14 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es <var>8 &divide; 4 &divide; 2</var>?</dt>
+<dd>1 (de izquierda a derecha) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es <var>-3&sup2;</var> bajo la convención estándar?</dt>
+<dd>-9 (el exponente se une más fuerte que el signo) {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Factores, múltiplos y primos</h3>
+<p class="concept-claim">Cada entero por encima de 1 factores en primos exactamente de una manera, que hace la factorización primo la forma normal de un número entero.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué afirma el teorema fundamental de la aritmética?</dt>
+<dd>factorización única de cada número entero superior a 1 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué 1 no se cuenta como primo?</dt>
+<dd>destruiría la singularidad de la factorización {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la factorización principal de 84?</dt>
+<dd>2&sup2; &times; 3 &times; 7 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo se lee el GCD de dos factorizaciones principales?</dt>
+<dd>tomar cada primo compartido a su potencia más baja {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo se lee el LCM de dos factorizaciones principales?</dt>
+<dd>llevar cada regalo principal a su más alto poder {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la prueba de divisibilidad para 3?</dt>
+<dd>suma de dígitos divisible por 3 {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Fracciones como división</h3>
+<p class="concept-claim">Una fracción es una división aún no realizada, por lo que escalar numerador y denominador por el mismo número distinto de cero cambia el nombre y no el valor.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué significa la barra de fracciones como una operación?</dt>
+<dd>dividir el numerador por el denominador {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué multiplicar la parte superior e inferior por 3 deja una fracción sin cambios?</dt>
+<dd>se multiplica por 3/3, que es 1 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué los denominadores deben coincidir antes de añadir fracciones?</dt>
+<dd>sólo como partes pueden ser contados juntos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué dividir por una fracción es lo mismo que multiplicarse por su reciprocidad?</dt>
+<dd>el recíproco es el inverso para la multiplicación {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué fracciones terminan como decimales?</dt>
+<dd>aquellos cuyo denominador reducido tiene sólo 2s y 5s {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Razón, porcentaje y razonamiento proporcional</h3>
+<p class="concept-claim">Un porcentaje es una fracción con denominador fijado en 100; los errores que la gente comete con él son casi siempre sobre <em>lo que es la base</em>.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>Un aumento de precios 25% luego cae 20%. ¿Cuál es el cambio neto?</dt>
+<dd>ninguno — volver al original {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué una caída del 50% no se deshace por un aumento del 50%?</dt>
+<dd>el aumento se toma en la base más pequeña {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo invertir un aumento del 15%?</dt>
+<dd>dividir por 1.15 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la diferencia entre un porcentaje y un punto porcentual?</dt>
+<dd>un punto es un cambio absoluto en la tasa en sí {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué se fija "per cápita" en una comparación?</dt>
+<dd>diferencias en el tamaño de la población {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Números firmados</h3>
+<p class="concept-claim">Extender a negativos compra cierre bajo sustracción; las reglas de signos se ven forzadas por insistir en la ley distributiva sigue manteniendo.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué representa un número negativo en la línea de números?</dt>
+<dd>una posición a la izquierda de cero {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué un negativo es un negativo positivo?</dt>
+<dd>de lo contrario la ley distributiva falla {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es <var>|-7|</var>?</dt>
+<dd>7 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿A qué resta una cantidad negativa?</dt>
+<dd>Añadiendo su positivo {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Estimación y magnitud</h3>
+<p class="concept-claim">El uso práctico de la aritmética es la captura de respuestas que están fuera de un factor de diez; este es el único concepto aquí que usted utilizará diariamente.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es <var>10&#8309;</var> ¿Llamado?</dt>
+<dd>un millón {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué significa un orden de magnitud?</dt>
+<dd>un factor de diez {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Aproximadamente, ¿qué es el 3% de 7,000, a una cifra?</dt>
+<dd>alrededor de 200 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es una estimación de Fermi?</dt>
+<dd>una respuesta construida a partir de factores ásperos para obtener la magnitud correcta {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Problemas que lo prueban</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Dividir 4,732 por 13 a mano, dando cociente y resto.</p>
+<p class="problem-drills">Perforaciones: valor de posición bajo el algoritmo de división.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>13 en 47 va 3, el resto 8; escriba 3 en el lugar de los cientos.</li>
+<li>Desciende 3 para hacer 83; 13 en 83 va 6, el resto 5.</li>
+<li>Baja 2 para hacer 52; 13 en 52 va 4, el resto 0.</li>
+<li>Cociente 364, resto 0. Comprobación: 364 × 13 = 4,732.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Encuentre el GCD y el LCM de 84 y 360 de sus factorizaciones principales.</p>
+<p class="problem-drills">Taladros: la factorización como forma normal se puede leer las respuestas.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>84 = 2&sup2; &times; 3 &times; 7.</li>
+<li>360 = 2&sup3; &times; 3&sup2; &times; 5.</li>
+<li>GCD: primos compartidos en potencias más bajas = 2² × 3 = 12.</li>
+<li>LCM: todos los primos en las potencias más altas = 2³ × 3² × 5 × 7 = 2,520.</li>
+<li>Control: GCD × LCM = 12 × 2,520 = 30,240 = 84 × 360.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Calcular <var>3/4 + 5/6 - 2/3</var> como una fracción en términos más bajos.</p>
+<p class="problem-drills">Perforaciones: denominadores comunes, luego reducción.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>LCM de 4, 6, 3 es 12.</li>
+<li>Reescribe: 9/12 + 10/12 - 8/12.</li>
+<li>Combinar numeradores: 11/12.</li>
+<li>11 es primo y no divide 12, por lo que ya se ha reducido.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Una chaqueta cuesta £72 después de un 20% de descuento. ¿Cuál era el precio original?</p>
+<p class="problem-drills">Perforaciones: identificar la base de un porcentaje, y revertirlo.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>£72 es 80% del original, no 100% menos 20% de 72.</li>
+<li>Así que original = 72 ÷ 0.8.</li>
+<li>= 90 libras. Comprobación: 20% de 90 es 18, y 90 - 18 = 72.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">La tasa de desempleo de una ciudad va del 4% al 6%. Indicar el cambio como porcentaje y como puntos porcentuales, y decir cuál es el título honesto.</p>
+<p class="problem-drills">Perforaciones: la distinción de la mayoría de los números reportados se equivocan.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Cambio absoluto en la tasa: 2 puntos porcentuales.</li>
+<li>Cambio relativo: 2/4 = 50% de aumento.</li>
+<li>Ambos son ciertos; "desempleo hasta 50%" y "up 2 puntos" describen el mismo evento.</li>
+<li>La versión honesta da la base, porque el 50% del 4% no es el 50% de la fuerza laboral.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Sin una calculadora, decida si 1/7 es mayor que 0.142.</p>
+<p class="problem-drills">Perforaciones: estimación como comprobación de errores en lugar de cálculo.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Comparar por multiplicación cruzada contra 142/1000.</li>
+<li>1 &times; 1000 = 1000; 7 &times; 142 = 994.</li>
+<li>1000 &gt; 994, so 1/7 &gt; 0.142.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Estimar el número de latidos del corazón en una vida humana media a una cifra significativa.</p>
+<p class="problem-drills">Perforaciones: aritmética de magnitud con factores redondeados.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Unos 70 latidos por minuto.</li>
+<li>Minutos por año: 60 × 24 × 365 ≈ 5 × 10⁵.</li>
+<li>Latidos por año ≈ 70 × 5 × 10⁵ = 3.5 × 10⁷.</li>
+<li>Cambio. 80 años: ≈ 3 × 10⁹, así que unos tres mil millones.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes</h2>
+<ul class="source-list"><li>Liping Ma, <cite>Conocer y enseñar matemáticas elementales</cite> — sobre por qué el valor del lugar y los pares inversos son todo el tema.</li>
+<li>Hardy y Wright, <cite>Introducción a la teoría de los números</cite>, cap. 1 — factorización única.</li>
+<li>Darrell Huff, <cite>Cómo mentir con las estadísticas</cite> — porcentaje de bases, y lo que les pasa.</li>
+</ul>

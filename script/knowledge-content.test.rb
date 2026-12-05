@@ -56,6 +56,43 @@ class KnowledgeContentTest < Minitest::Test
     end
   end
 
+  def test_introductions_have_comparable_depth_across_page_types_and_languages
+    root = KnowledgeContent::ROOT
+    count_words = lambda do |text|
+      CGI.unescapeHTML(text).gsub(/<[^>]+>|\{%.*?%\}|\{\{.*?\}\}/m, ' ').split.size
+    end
+    %w[en es].each do |locale|
+      range = locale == 'en' ? (60..120) : (60..140)
+      overview_count = 0
+      tree = if locale == 'en'
+        YAML.load_file(File.join(root, '_data/knowledge.yml'))
+      else
+        JSON.parse(File.read(File.join(root, '_data/knowledge_localized', "#{locale}.json")))
+      end
+      visit = lambda do |nodes|
+        nodes.each do |node|
+          if node['subdisciplines'] || node['topics']
+            count = count_words.call([node['definition'], node['overview']].join(' '))
+            assert_includes range, count, "#{locale}/#{node['slug']}: overview has #{count} words"
+            overview_count += 1
+          end
+          visit.call(node['subdisciplines']) if node['subdisciplines']
+        end
+      end
+      visit.call(tree)
+      assert_equal 41, overview_count
+      paths = Dir.glob(File.join(root, "_data/knowledge_content/#{locale}/*.json"))
+        .reject { |path| File.basename(path) == 'index.json' }
+      assert_equal 211, paths.size
+      paths.each do |path|
+        blocks = JSON.parse(File.read(path)).fetch('blocks')
+        opening = blocks.drop(1).take_while { |block| !%w[section_heading template].include?(block['type']) }
+        count = count_words.call(opening.map { |block| block.fetch('content', '') }.join(' '))
+        assert_includes range, count, "#{path}: introduction has #{count} words"
+      end
+    end
+  end
+
   def test_invalid_blocks_fail_before_rendering
     assert_raises(RuntimeError) { KnowledgeContent.validate([{'id'=>'x', 'type'=>'unsupported'}], 'fixture') }
     block = {'id'=>'x', 'type'=>'paragraph', 'content'=>'Example'}

@@ -11,17 +11,8 @@ knowledge_ref: applied-sciences/engineering/software-engineering/programming-fun
 ---
 {% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-<p>Programming is giving a machine instructions precise enough that it needs no
-  judgment to follow them. One idea carries the subject: a program is built
-  from small pieces whose behaviour you can state exactly, so that the whole
-  can be understood one piece at a time. Everything below &mdash; control
-  flow, functions, naming, debugging &mdash; is a technique for keeping each
-  piece small enough to state, and for noticing when you no longer can. The
-  habit worth more than any language feature is being able to say, before
-  running the code, what it should do.
- {% include knowledge_citation.html %}</p>
-<p>For example, a program that totals a shopping basket must read prices, combine them according to a rule, and produce a result. Before implementing the steps, state what result is expected for a small basket and for an empty one. {% include knowledge_citation.html %}</p>
-<p>The concepts move from stored values and execution order to reusable pieces and readable names. Handling errors, stating what must remain true, and investigating failures then help check that the pieces still deliver the intended behavior. {% include knowledge_citation.html %}</p>
+<p>Programming expresses a procedure precisely enough for a machine to execute it. The central task is to connect the intended behavior with instructions whose effects can be understood and checked. Breaking a problem into small pieces helps make that connection visible, provided the relationships between those pieces remain clear. {% include knowledge_citation.html %}</p>
+<p>The topics move from values and execution order to functions, names, and error handling. Stating expected results and conditions that should remain true supports testing and debugging. Together these practices explain how to build a program and how to investigate the gap between what it should do and what it actually does. {% include knowledge_citation.html %}</p>
 {% include knowledge_topic_map.html %}
 <h2>Terminology and core concepts</h2>
 <ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">State and assignment</h3>
@@ -218,6 +209,7 @@ knowledge_ref: applied-sciences/engineering/software-engineering/programming-fun
 </details>
 </li>
 </ol>
+{% include knowledge_topic_continuation.html %}
 <h2>Sources</h2>
 <ul class="source-list"><li>Brian Kernighan and Rob Pike, <cite>The Practice of Programming</cite> &mdash; style, debugging, and design taught through working code.</li>
 <li>Harold Abelson and Gerald Jay Sussman, <cite>Structure and Interpretation of Computer Programs</cite> &mdash; functions and abstraction as the substance of programming.</li>

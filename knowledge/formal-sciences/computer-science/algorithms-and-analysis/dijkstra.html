@@ -12,6 +12,7 @@ knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/dijkstra
 {% include knowledge_locale.html %}
 <h2 id="idea">The whole, before the parts</h2>
 <p>Dijkstra’s algorithm finds the shortest distances from one starting point in a network whose connection costs are non-negative. A route map illustrates the goal: compare total route costs, not just the number of connections. {% include knowledge_citation.html %}</p>
+<p>The method keeps tentative distances and repeatedly settles the nearest unsettled point. Non-negative costs make that decision safe: a later detour cannot improve the settled distance. The priority queue, connection updates, and stopping conditions implement this single relationship between the current best estimate and a final result. {% include knowledge_citation.html %}</p>
 {% include knowledge_topic_map.html %}
 <h2>Terminology and core concepts</h2>
 <p>Relaxing an edge means checking whether reaching its destination through the current vertex improves the best known distance. Dijkstra’s algorithm always processes the smallest tentative distance next. A min-priority queue, implemented here as a heap, makes that choice efficient. With non-negative weights, no route through a more distant unfinished vertex can improve the distance being finalized. This example returns distances, not reconstructed routes. {% include knowledge_citation.html %}</p>

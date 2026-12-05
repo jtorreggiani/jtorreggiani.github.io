@@ -12,6 +12,7 @@ knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/depth-fi
 {% include knowledge_locale.html %}
 <h2 id="idea">The whole, before the parts</h2>
 <p>Depth-first search explores one branch of a network as far as it can before returning to unfinished branches. Think of tracing passages through a maze while recording which places have already been visited. {% include knowledge_citation.html %}</p>
+<p>A stack, either explicit or maintained by recursive calls, records where exploration should resume. The useful structure is the order in which places are entered and finished. Tracking that order connects a simple traversal to questions about reachability, cycles, and dependencies, while visited-state rules prevent endless repetition. {% include knowledge_citation.html %}</p>
 {% include knowledge_topic_map.html %}
 <h2>Terminology and core concepts</h2>
 <p>Depth-first search (DFS) explores a newly discovered neighbor before continuing with the current vertex’s remaining neighbors. Backtracking means returning to the previous unfinished vertex when a branch runs out. This iterative implementation keeps a stack of neighbor iterators, reproducing recursive DFS without relying on Python’s call stack. A visited set prevents cycles from causing repeated visits. The returned order depends on the order of neighbors. {% include knowledge_citation.html %}</p>
