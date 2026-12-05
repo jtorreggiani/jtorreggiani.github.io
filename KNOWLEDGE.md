@@ -2,13 +2,44 @@
 
 The previous knowledge pages are archived under `archive/knowledge-2026-12-05/` and excluded from publication. The legacy generator is paused. The main navigation does not currently link to Knowledge.
 
-The active `/knowledge/` and `/es/knowledge/` pages are tiny route files using `_layouts/knowledge_index.html`. Both render `_data/knowledge_catalog/<locale>.json`; discipline, subject, and group pages are generated in memory by `_plugins/knowledge_catalog.rb`, with no individual HTML source files. All pages share the same layout and catalog.
+The active `/knowledge/` and `/es/knowledge/` pages are tiny route files using `_layouts/knowledge_index.html`. Both render `_data/knowledge_catalog/<locale>.json`; discipline, subject, group, and topic pages are generated in memory by `_plugins/knowledge_catalog.rb`, with no individual HTML source files. Browsing pages share one layout; topics use a shared reading layout and typed chunk include. Both use the same catalog.
 
-Each catalog entry has a stable `id`, `kind` (`discipline`, `group`, or `subdiscipline`), optional `parent_id`, localized `title`, `summary`, `keywords`, parent `context`, and optional `url`. Discipline and subject URLs lead to their new catalog pages. Topic records currently provide titles and summaries only, with null URLs until their new pages exist. The catalog includes six disciplines, 34 subdisciplines, and the Engineering group. The catalog also contains 190 topic titles and summaries; archived topic lessons remain unpublished. When content pages return, derive these search records from their authored data rather than duplicating their prose manually.
+Each catalog entry has a stable `id`, `kind` (`discipline`, `group`, or `subdiscipline`), optional `parent_id`, localized `title`, `summary`, `keywords`, parent `context`, and optional `url`. Discipline and subject URLs lead to their new catalog pages. Topic records now have generated pages and ordered `chunks` arrays. The catalog includes six disciplines, 34 subdisciplines, and the Engineering group. The catalog also contains 190 topic titles and summaries; archived topic lessons remain unpublished. When content pages return, derive these search records from their authored data rather than duplicating their prose manually.
 
 The shared template renders disciplines without JavaScript. `js/knowledge-search.js` enhances it with case-insensitive, accent-insensitive search across all records; all query words must match, with title matches ranked first. An empty query on the index shows only top-level disciplines. On a discipline page, it shows only immediate subjects and groups. Applied Sciences shows Engineering as a group; its foundations and branches appear inside Engineering. Searches still include descendants within the selected discipline. Subject pages show their immediate topics and search only within the subject. Each page links back to its parent, including the Engineering group. For a much larger catalog, the same record contract can feed a separately loaded index or search service without changing the page layout.
 
 Build with `just build` or `bundle exec jekyll build`. The catalog generator requires a normal Jekyll build with local plugins enabled; GitHub Pages’ restricted branch build does not execute local plugins. Publishing these pages requires uploading the locally or CI-built `_site` output. The old `just knowledge` generation is intentionally paused. Run `node script/knowledge-search.test.cjs` with jsdom available after building to verify both locales and future topic search behavior.
+
+## Topic and chunk model
+
+The reading hierarchy is **discipline → subject → topic → chunk**. A `subdiscipline` record is a subject. Engineering remains an optional grouping between discipline and subject; interdisciplinary collections provide additional entry points without duplicating canonical records.
+
+Topics own an ordered `chunks` array. Each chunk has an ID stable within its topic, a type, type-specific content, and optional `source_ids` from the shared reference registry. Content strings are plain text and escaped during rendering.
+
+| Type | Required content |
+| --- | --- |
+| `term` | `term`, `question`, `answer` |
+| `question` | `question`, `answer` |
+| `image` | `question`, local `image` path, descriptive `alt`, `answer` |
+| `cloze` | `question`, `text` containing exactly one `{{blank}}` marker, `answer` |
+
+Example:
+
+```json
+{
+  "id": "identify-hundreds",
+  "type": "question",
+  "question": "What value does the 7 represent in 4,703?",
+  "answer": "700, or seven hundreds.",
+  "source_ids": ["arithmetic-operations"]
+}
+```
+
+The array defines reading order. Topic chunks render as a single-column ordered list of cards. Topic-local search filters the existing cards by their type, text, answers, and image descriptions; clearing restores the full list and preserves answer disclosure state. The same search-field include is shared with the catalog. Chunk IDs become `#chunk-<id>` anchors on the topic page, not separate HTML files. `_includes/knowledge_chunk.html` owns the four presentations; `_layouts/knowledge_topic.html` owns the page. Numbered citations link to references below. Every card requires an explicitly authored question as its heading, without a visible type label. Term questions ask for the meaning or definition; image questions specify what the learner should explain about the image; cloze questions introduce the text with its blank. Search result titles use the same question. All answers start hidden in keyboard-accessible disclosure controls. Terms reveal definitions, questions reveal answers, cloze cards show a blank and reveal the missing text, and images reveal their explanations. Images require alternative text.
+
+`script/lib/knowledge_chunks.rb` validates content during every build. The plugin derives chunk search records from the content, including hidden answer text for matching and topic context. Search results show only the prompt, never an answer excerpt. Never author duplicate search records. English and Spanish share topic/chunk IDs and order.
+
+All 190 topics have chunk containers. Arithmetic & Number has four example chunks. Propositional Logic has 94 sourced cards in both languages: 21 term questions, 66 application questions, three cloze exercises, and four original visual exercises. Remaining topics explicitly show that their learning material is being prepared. Archived lessons have not been imported. Run `ruby script/knowledge-chunks.test.rb` and the built-page search tests to check the new model. `python3 script/propositional-cards.test.py` checks the logic card set, source coverage, and formula equivalences against every valuation.
 
 ## Interdisciplinary collection
 

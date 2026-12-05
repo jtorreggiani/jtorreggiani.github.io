@@ -1,0 +1,8 @@
+<div class="knowledge-search" hidden>
+  <label class="visually-hidden" for="knowledge-query">{{ include.label | escape }}</label>
+  <div class="knowledge-search-field">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <input id="knowledge-query" type="search" placeholder="{{ include.placeholder | escape }}" autocomplete="off" aria-controls="{{ include.controls | escape }}">
+    <button type="button" class="knowledge-search-clear" hidden>{{ catalog.clear | escape }}</button>
+  </div>
+</div>

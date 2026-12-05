@@ -1,0 +1,17 @@
+{% assign chunk = include.chunk %}
+{% assign chunk_refs = chunk.source_ids | join: ',' %}
+<article class="knowledge-chunk" id="chunk-{{ chunk.id | escape }}" data-chunk-type="{{ chunk.type | escape }}" data-chunk-label="{{ catalog.chunk_types[chunk.type] | escape }}" tabindex="-1">
+  <h2>{{ chunk.question | escape }}</h2>
+  {% case chunk.type %}
+  {% when 'image' %}
+    <figure>
+      <img src="{{ chunk.image | relative_url }}" alt="{{ chunk.alt | escape }}" loading="lazy">
+    </figure>
+  {% when 'cloze' %}
+    {% assign blank_marker = '{{blank}}' %}
+    <p class="knowledge-cloze-prompt">{{ chunk.text | escape | replace: blank_marker, '[…]' }}</p>
+  {% endcase %}
+  <details class="knowledge-chunk-answer"><summary>{{ catalog.show_answer | escape }}</summary>
+    <p>{{ chunk.answer | escape }} {% include knowledge_citation.html refs=chunk_refs %}</p>
+  </details>
+</article>

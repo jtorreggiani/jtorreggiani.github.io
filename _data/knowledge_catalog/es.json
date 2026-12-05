@@ -464,7 +464,50 @@
       "summary": "Número de sistemas, operaciones y valor de lugar.",
       "keywords": [],
       "context": "Ciencias formales › Matemáticas",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/mathematics/arithmetic-and-number/",
+      "chunks": [
+        {
+          "id": "place-value",
+          "type": "term",
+          "term": "Valor posicional",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "answer": "El valor que representa una cifra según su posición en un número. En 4703, el 7 representa 700.",
+          "question": "¿Qué significa valor posicional?"
+        },
+        {
+          "id": "identify-hundreds",
+          "type": "question",
+          "question": "¿Qué valor representa el 7 en 4703?",
+          "answer": "700, o siete centenas.",
+          "source_ids": [
+            "arithmetic-operations"
+          ]
+        },
+        {
+          "id": "expanded-form",
+          "type": "cloze",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "text": "4703 = 4000 + {{blank}} + 3",
+          "answer": "700",
+          "question": "¿Qué número completa el hueco en esta forma desarrollada?"
+        },
+        {
+          "id": "place-value-diagram",
+          "type": "image",
+          "title": "Un diagrama de valor posicional",
+          "image": "/img/knowledge/place-value.svg",
+          "alt": "Las cifras 4, 7, 0 y 3 sobre sus valores respectivos: 4000, 700, 0 y 3.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "answer": "Suma el valor que aporta cada cifra: 4000 + 700 + 0 + 3 = 4703.",
+          "question": "¿Cómo se combinan los cuatro valores de este diagrama de valor posicional para formar el número?"
+        }
+      ]
     },
     {
       "id": "formal-sciences/mathematics/algebra",
@@ -474,7 +517,8 @@
       "summary": "Variables, ecuaciones y funciones como objetos por derecho propio.",
       "keywords": [],
       "context": "Ciencias formales › Matemáticas",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/mathematics/algebra/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/mathematics/geometry-and-trigonometry",
@@ -484,7 +528,8 @@
       "summary": "Forma, medida, ángulo, y el círculo de unidad.",
       "keywords": [],
       "context": "Ciencias formales › Matemáticas",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/mathematics/geometry-and-trigonometry/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/mathematics/calculus",
@@ -494,7 +539,8 @@
       "summary": "Límites, derivados, integrales — las matemáticas del cambio continuo.",
       "keywords": [],
       "context": "Ciencias formales › Matemáticas",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/mathematics/calculus/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/mathematics/linear-algebra",
@@ -504,7 +550,8 @@
       "summary": "Vectores, matrices y transformaciones lineales.",
       "keywords": [],
       "context": "Ciencias formales › Matemáticas",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/mathematics/linear-algebra/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/mathematics/discrete-mathematics",
@@ -514,7 +561,8 @@
       "summary": "Conjuntos, combinatoria, recursión y gráficos.",
       "keywords": [],
       "context": "Ciencias formales › Matemáticas",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/mathematics/discrete-mathematics/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/logic/informal-reasoning-and-fallacies",
@@ -524,17 +572,916 @@
       "summary": "Estructura de argumentos y las formas comunes en que falla, antes de cualquier notación.",
       "keywords": [],
       "context": "Ciencias formales › Lógica",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/logic/informal-reasoning-and-fallacies/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/logic/propositional-logic",
       "kind": "topic",
       "parent_id": "formal-sciences/logic",
       "title": "Lógica proposicional",
-      "summary": "Conexiones, tablas de verdad y validez.",
+      "summary": "Lógica clásica bivalente: proposiciones, conectivas, tablas de verdad, equivalencia, inferencia, demostraciones y satisfacibilidad.",
       "keywords": [],
       "context": "Ciencias formales › Lógica",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/logic/propositional-logic/",
+      "chunks": [
+        {
+          "id": "proposition",
+          "type": "term",
+          "question": "¿Qué significa «proposición» en lógica proposicional?",
+          "answer": "Un enunciado que puede ser verdadero o falso. La lógica clásica le asigna exactamente uno de estos valores.",
+          "source_ids": [
+            "logic-statements",
+            "logic-symbolization"
+          ],
+          "term": "proposición"
+        },
+        {
+          "id": "question-not-proposition",
+          "type": "question",
+          "question": "¿Por qué «¡Cierra la ventana!» no es una proposición?",
+          "answer": "Es una orden, no una afirmación con valor de verdad.",
+          "source_ids": [
+            "logic-statements",
+            "logic-symbolization"
+          ]
+        },
+        {
+          "id": "atomic-proposition",
+          "type": "term",
+          "question": "¿Qué significa «proposición atómica» en lógica proposicional?",
+          "answer": "Una proposición tratada como una unidad, sin analizar su estructura lógica interna.",
+          "source_ids": [
+            "logic-statements",
+            "logic-symbolization"
+          ],
+          "term": "proposición atómica"
+        },
+        {
+          "id": "symbolization-key",
+          "type": "question",
+          "question": "¿Qué especifica una clave de simbolización?",
+          "answer": "Qué proposición representa cada letra; por ejemplo, P: la puerta está abierta.",
+          "source_ids": [
+            "logic-statements",
+            "logic-symbolization"
+          ]
+        },
+        {
+          "id": "well-formed-formula",
+          "type": "term",
+          "question": "¿Qué significa «fórmula bien formada» en lógica proposicional?",
+          "answer": "Una expresión construida según las reglas de formación del lenguaje.",
+          "source_ids": [
+            "logic-syntax"
+          ],
+          "term": "fórmula bien formada"
+        },
+        {
+          "id": "main-connective",
+          "type": "term",
+          "question": "¿Qué significa «conectiva principal» en lógica proposicional?",
+          "answer": "La conectiva más externa: la operación que se aplica al final al evaluar la fórmula.",
+          "source_ids": [
+            "logic-syntax"
+          ],
+          "term": "conectiva principal"
+        },
+        {
+          "id": "main-connective-example",
+          "type": "question",
+          "question": "¿Cuál es la conectiva principal de ¬(P ∨ Q) → R?",
+          "answer": "→. Su antecedente es ¬(P ∨ Q) y su consecuente es R.",
+          "source_ids": [
+            "logic-syntax"
+          ]
+        },
+        {
+          "id": "negation-scope",
+          "type": "question",
+          "question": "¿Significa ¬P ∧ Q lo mismo que ¬(P ∧ Q)?",
+          "answer": "No. La primera niega solo P; la segunda niega toda la conjunción.",
+          "source_ids": [
+            "logic-syntax"
+          ]
+        },
+        {
+          "id": "valuation",
+          "type": "term",
+          "question": "¿Qué significa «valoración» en lógica proposicional?",
+          "answer": "Una asignación de verdadero o falso a cada proposición atómica; las conectivas determinan los valores de las fórmulas compuestas.",
+          "source_ids": [
+            "logic-complete-tables"
+          ],
+          "term": "valoración"
+        },
+        {
+          "id": "truth-value-notation",
+          "type": "question",
+          "question": "¿Qué significan T y F en las tablas de estas tarjetas?",
+          "answer": "T significa verdadero; F significa falso. Denotan valores de verdad, no letras proposicionales.",
+          "source_ids": [
+            "logic-truth-tables"
+          ]
+        },
+        {
+          "id": "negation",
+          "type": "term",
+          "question": "¿Qué significa «negación (¬P)» en lógica proposicional?",
+          "answer": "La afirmación de que P es falsa; invierte su valor de verdad.",
+          "source_ids": [
+            "logic-truth-tables"
+          ],
+          "term": "negación (¬P)"
+        },
+        {
+          "id": "conjunction",
+          "type": "term",
+          "question": "¿Qué significa «conjunción (P ∧ Q)» en lógica proposicional?",
+          "answer": "Una fórmula compuesta verdadera exactamente cuando ambos componentes son verdaderos.",
+          "source_ids": [
+            "logic-truth-tables"
+          ],
+          "term": "conjunción (P ∧ Q)"
+        },
+        {
+          "id": "disjunction",
+          "type": "term",
+          "question": "¿Qué significa «disyunción inclusiva (P ∨ Q)» en lógica proposicional?",
+          "answer": "Una fórmula verdadera cuando al menos un componente es verdadero, incluso cuando ambos lo son.",
+          "source_ids": [
+            "logic-truth-tables"
+          ],
+          "term": "disyunción inclusiva (P ∨ Q)"
+        },
+        {
+          "id": "conditional",
+          "type": "term",
+          "question": "¿Qué significa «condicional material (P → Q)» en lógica proposicional?",
+          "answer": "Una fórmula falsa únicamente cuando P es verdadera y Q es falsa.",
+          "source_ids": [
+            "logic-truth-tables"
+          ],
+          "term": "condicional material (P → Q)"
+        },
+        {
+          "id": "biconditional",
+          "type": "term",
+          "question": "¿Qué significa «bicondicional (P ↔ Q)» en lógica proposicional?",
+          "answer": "Una fórmula verdadera exactamente cuando P y Q tienen el mismo valor de verdad.",
+          "source_ids": [
+            "logic-truth-tables"
+          ],
+          "term": "bicondicional (P ↔ Q)"
+        },
+        {
+          "id": "conditional-false-row",
+          "type": "cloze",
+          "question": "¿Qué valor de verdad completa el hueco?",
+          "answer": "F",
+          "source_ids": [
+            "logic-truth-tables"
+          ],
+          "text": "P → Q es falsa exactamente cuando P es T y Q es {{blank}}."
+        },
+        {
+          "id": "false-antecedent",
+          "type": "question",
+          "question": "Si P es falsa y Q es falsa, ¿cuál es el valor de P → Q?",
+          "answer": "Verdadero. Un condicional material solo falla en el caso de T a F.",
+          "source_ids": [
+            "logic-truth-tables"
+          ]
+        },
+        {
+          "id": "antecedent-consequent",
+          "type": "question",
+          "question": "En P → Q, ¿cuál es el antecedente y cuál el consecuente?",
+          "answer": "P es el antecedente; Q es el consecuente.",
+          "source_ids": [
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "conditional-not-cause",
+          "type": "question",
+          "question": "¿Afirma P → Q por sí sola que P causa Q?",
+          "answer": "No. El condicional material especifica condiciones de verdad, no una conexión causal.",
+          "source_ids": [
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "exclusive-or",
+          "type": "question",
+          "question": "¿Cómo se expresa «P o Q, pero no ambas» usando ∧, ∨ y ¬?",
+          "answer": "(P ∨ Q) ∧ ¬(P ∧ Q).",
+          "source_ids": [
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "translate-if",
+          "type": "question",
+          "question": "Sea R «llueve» y W «el camino está mojado». ¿Cómo simbolizas «Si llueve, el camino está mojado»?",
+          "answer": "R → W.",
+          "source_ids": [
+            "logic-symbolization",
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "translate-only-if",
+          "type": "question",
+          "question": "¿Cómo simbolizas «P solo si Q»?",
+          "answer": "P → Q. Q es necesaria para P.",
+          "source_ids": [
+            "logic-symbolization",
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "translate-if-reversed",
+          "type": "question",
+          "question": "¿Cómo simbolizas «P si Q»?",
+          "answer": "Q → P. La cláusula después de «si» aporta el antecedente.",
+          "source_ids": [
+            "logic-symbolization",
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "necessary-sufficient",
+          "type": "question",
+          "question": "En P → Q, ¿qué condición es suficiente y cuál es necesaria?",
+          "answer": "P es suficiente para Q; Q es necesaria para P.",
+          "source_ids": [
+            "logic-symbolization",
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "translate-neither",
+          "type": "question",
+          "question": "¿Cómo simbolizas «Ni P ni Q»?",
+          "answer": "¬P ∧ ¬Q, equivalentemente ¬(P ∨ Q).",
+          "source_ids": [
+            "logic-symbolization",
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "translate-not-both",
+          "type": "question",
+          "question": "¿Cómo simbolizas «No ambas, P y Q»?",
+          "answer": "¬(P ∧ Q). Esto permite que una de ellas sea verdadera.",
+          "source_ids": [
+            "logic-symbolization",
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "translate-unless",
+          "type": "question",
+          "question": "En la lectura inclusiva habitual, ¿cómo simbolizas «P a menos que Q»?",
+          "answer": "¬Q → P, equivalentemente P ∨ Q. No excluye que ambas sean verdaderas.",
+          "source_ids": [
+            "logic-symbolization",
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "table-row-count",
+          "type": "question",
+          "question": "¿Cuántas filas necesita una tabla completa con n proposiciones atómicas distintas?",
+          "answer": "2ⁿ filas, porque cada átomo tiene dos valores de verdad posibles.",
+          "source_ids": [
+            "logic-complete-tables"
+          ]
+        },
+        {
+          "id": "distinct-atoms",
+          "type": "question",
+          "question": "¿Cuántas filas se necesitan para (P ∧ Q) → (P ∨ R)?",
+          "answer": "8: hay tres átomos distintos, P, Q y R. Las apariciones repetidas no añaden átomos.",
+          "source_ids": [
+            "logic-complete-tables"
+          ]
+        },
+        {
+          "id": "evaluate-compound",
+          "type": "question",
+          "question": "Si P = T, Q = F y R = F, ¿cuánto vale (P ∧ ¬Q) → R?",
+          "answer": "F. ¬Q es T, por lo que el antecedente es T mientras R es F.",
+          "source_ids": [
+            "logic-complete-tables"
+          ]
+        },
+        {
+          "id": "evaluate-biconditional",
+          "type": "question",
+          "question": "Si P = F y Q = T, ¿cuánto vale ¬P ↔ Q?",
+          "answer": "T. Tanto ¬P como Q son verdaderas.",
+          "source_ids": [
+            "logic-complete-tables"
+          ]
+        },
+        {
+          "id": "tautology",
+          "type": "term",
+          "question": "¿Qué significa «tautología» en lógica proposicional?",
+          "answer": "Una fórmula verdadera bajo toda valoración.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ],
+          "term": "tautología"
+        },
+        {
+          "id": "contradiction",
+          "type": "term",
+          "question": "¿Qué significa «contradicción» en lógica proposicional?",
+          "answer": "Una fórmula falsa bajo toda valoración.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ],
+          "term": "contradicción"
+        },
+        {
+          "id": "contingency",
+          "type": "term",
+          "question": "¿Qué significa «contingencia» en lógica proposicional?",
+          "answer": "Una fórmula verdadera bajo algunas valoraciones y falsa bajo otras.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ],
+          "term": "contingencia"
+        },
+        {
+          "id": "satisfiability",
+          "type": "term",
+          "question": "¿Qué significa «satisfacibilidad» en lógica proposicional?",
+          "answer": "Tener al menos una valoración que haga verdadera una fórmula, o todos los miembros de un conjunto.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ],
+          "term": "satisfacibilidad"
+        },
+        {
+          "id": "logical-equivalence",
+          "type": "term",
+          "question": "¿Qué significa «equivalencia lógica» en lógica proposicional?",
+          "answer": "Dos fórmulas coinciden en valor de verdad bajo toda valoración.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ],
+          "term": "equivalencia lógica"
+        },
+        {
+          "id": "semantic-entailment",
+          "type": "term",
+          "question": "¿Qué significa «consecuencia semántica (Γ ⊨ Q)» en lógica proposicional?",
+          "answer": "Toda valoración que hace verdaderas todas las premisas de Γ también hace verdadera Q.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ],
+          "term": "consecuencia semántica (Γ ⊨ Q)"
+        },
+        {
+          "id": "classify-excluded-middle",
+          "type": "question",
+          "question": "¿Cómo se clasifica P ∨ ¬P en lógica proposicional clásica?",
+          "answer": "Como tautología: una de P y ¬P es verdadera bajo toda valoración.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "classify-contradiction",
+          "type": "question",
+          "question": "¿Cómo se clasifica P ∧ ¬P?",
+          "answer": "Como contradicción: ninguna valoración hace verdaderos ambos componentes.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "contingent-conditional",
+          "type": "question",
+          "question": "¿Por qué P → Q es contingente?",
+          "answer": "Es falsa con P = T, Q = F, pero verdadera con P = T, Q = T.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "joint-satisfiability",
+          "type": "question",
+          "question": "¿Son conjuntamente satisfacibles P ∨ Q y ¬P?",
+          "answer": "Sí: P = F, Q = T hace verdaderas ambas.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "individual-versus-joint",
+          "type": "question",
+          "question": "¿Que cada fórmula sea satisfacible implica que el conjunto lo sea conjuntamente?",
+          "answer": "No. P y ¬P son individualmente satisfacibles, pero no pueden ser verdaderas a la vez.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "countervaluation",
+          "type": "question",
+          "question": "¿Qué debe hacer verdadera y falsa una contravaloración de un argumento?",
+          "answer": "Todas las premisas verdaderas y la conclusión falsa.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "validity-counterexample",
+          "type": "cloze",
+          "question": "¿Qué palabra completa la prueba de invalidez?",
+          "answer": "falsa",
+          "source_ids": [
+            "logic-partial-tables"
+          ],
+          "text": "Una contravaloración hace verdaderas todas las premisas y {{blank}} la conclusión."
+        },
+        {
+          "id": "conditional-equivalence",
+          "type": "question",
+          "question": "¿Cómo se reescribe P → Q sin →?",
+          "answer": "¬P ∨ Q.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "negated-conditional",
+          "type": "question",
+          "question": "¿A qué equivale la negación de P → Q?",
+          "answer": "P ∧ ¬Q.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "biconditional-equivalence",
+          "type": "question",
+          "question": "¿Cómo se escribe P ↔ Q mediante dos condicionales?",
+          "answer": "(P → Q) ∧ (Q → P).",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "contrapositive",
+          "type": "question",
+          "question": "¿Cuál es la contraposición de P → Q?",
+          "answer": "¬Q → ¬P. Es lógicamente equivalente al condicional original.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "converse-not-equivalent",
+          "type": "question",
+          "question": "¿Es la conversa Q → P equivalente a P → Q?",
+          "answer": "No. Con P = F, Q = T, P → Q es verdadera pero Q → P es falsa.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "de-morgan-and",
+          "type": "question",
+          "question": "¿En qué transforma la ley de De Morgan ¬(P ∧ Q)?",
+          "answer": "¬P ∨ ¬Q.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "de-morgan-or",
+          "type": "question",
+          "question": "¿En qué transforma la ley de De Morgan ¬(P ∨ Q)?",
+          "answer": "¬P ∧ ¬Q.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "double-negation",
+          "type": "cloze",
+          "question": "¿Qué fórmula completa el hueco en lógica clásica?",
+          "answer": "P",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ],
+          "text": "¬¬P ≡ {{blank}}"
+        },
+        {
+          "id": "distribute-and",
+          "type": "question",
+          "question": "¿A qué equivale P ∧ (Q ∨ R) al distribuir ∧?",
+          "answer": "(P ∧ Q) ∨ (P ∧ R).",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "distribute-or",
+          "type": "question",
+          "question": "¿A qué equivale P ∨ (Q ∧ R) al distribuir ∨?",
+          "answer": "(P ∨ Q) ∧ (P ∨ R).",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "absorption",
+          "type": "question",
+          "question": "¿Qué fórmula más sencilla equivale a P ∧ (P ∨ Q)?",
+          "answer": "P. Si P es verdadera, toda la fórmula es verdadera; si P es falsa, es falsa.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "modus-ponens",
+          "type": "question",
+          "question": "¿Qué se sigue de P → Q y P por modus ponens?",
+          "answer": "Q.",
+          "source_ids": [
+            "logic-valid-patterns"
+          ]
+        },
+        {
+          "id": "modus-tollens",
+          "type": "question",
+          "question": "¿Qué se sigue de P → Q y ¬Q por modus tollens?",
+          "answer": "¬P.",
+          "source_ids": [
+            "logic-valid-patterns"
+          ]
+        },
+        {
+          "id": "hypothetical-syllogism",
+          "type": "question",
+          "question": "¿Qué se sigue de P → Q y Q → R por silogismo hipotético?",
+          "answer": "P → R.",
+          "source_ids": [
+            "logic-valid-patterns"
+          ]
+        },
+        {
+          "id": "disjunctive-syllogism",
+          "type": "question",
+          "question": "¿Qué se sigue de P ∨ Q y ¬P por silogismo disyuntivo?",
+          "answer": "Q.",
+          "source_ids": [
+            "logic-valid-patterns"
+          ]
+        },
+        {
+          "id": "affirming-consequent",
+          "type": "question",
+          "question": "¿Por qué es inválido inferir P a partir de P → Q y Q?",
+          "answer": "P = F, Q = T hace verdaderas ambas premisas y falsa P. Es la afirmación del consecuente.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "denying-antecedent",
+          "type": "question",
+          "question": "¿Por qué es inválido inferir ¬Q a partir de P → Q y ¬P?",
+          "answer": "P = F, Q = T hace verdaderas ambas premisas y falsa ¬Q. Es la negación del antecedente.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "valid-not-true",
+          "type": "question",
+          "question": "¿Un argumento válido debe tener premisas verdaderas?",
+          "answer": "No. La validez excluye premisas verdaderas con conclusión falsa; no afirma que las premisas sean verdaderas de hecho.",
+          "source_ids": [
+            "logic-semantic-concepts",
+            "logic-soundness"
+          ]
+        },
+        {
+          "id": "sound-argument",
+          "type": "question",
+          "question": "¿Qué hace sólido a un argumento?",
+          "answer": "Es válido y todas sus premisas son verdaderas.",
+          "source_ids": [
+            "logic-semantic-concepts",
+            "logic-soundness"
+          ]
+        },
+        {
+          "id": "inconsistent-premises",
+          "type": "question",
+          "question": "En lógica clásica, ¿qué se sigue de un conjunto insatisfacible de premisas?",
+          "answer": "Toda fórmula es consecuencia semántica: ninguna valoración hace verdaderas todas esas premisas y falsa alguna conclusión.",
+          "source_ids": [
+            "logic-semantic-concepts",
+            "logic-soundness"
+          ]
+        },
+        {
+          "id": "entailment-versus-conditional",
+          "type": "question",
+          "question": "¿Qué distingue P ⊨ Q de la fórmula P → Q?",
+          "answer": "⊨ expresa una relación entre todas las valoraciones; → es una conectiva dentro de una fórmula evaluada en una valoración.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ]
+        },
+        {
+          "id": "entailment-sat-test",
+          "type": "question",
+          "question": "¿Cómo se prueba Γ ⊨ Q mediante satisfacibilidad?",
+          "answer": "Se comprueba si Γ junto con ¬Q es insatisfacible.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ]
+        },
+        {
+          "id": "derivation",
+          "type": "term",
+          "question": "¿Qué significa «derivación (Γ ⊢ Q)» en lógica proposicional?",
+          "answer": "Una demostración de Q desde las premisas Γ mediante reglas de un sistema de prueba especificado.",
+          "source_ids": [
+            "logic-natural-deduction"
+          ],
+          "term": "derivación (Γ ⊢ Q)"
+        },
+        {
+          "id": "conjunction-introduction",
+          "type": "question",
+          "question": "¿Qué puedes inferir cuando has demostrado P y Q?",
+          "answer": "P ∧ Q, por introducción de la conjunción.",
+          "source_ids": [
+            "logic-deduction-rules"
+          ]
+        },
+        {
+          "id": "conjunction-elimination",
+          "type": "question",
+          "question": "¿Qué puedes inferir de P ∧ Q por eliminación de la conjunción?",
+          "answer": "Cualquiera de los componentes por separado: P o Q.",
+          "source_ids": [
+            "logic-deduction-rules"
+          ]
+        },
+        {
+          "id": "disjunction-introduction",
+          "type": "question",
+          "question": "¿Puedes inferir P ∨ Q de P sin demostrar Q?",
+          "answer": "Sí. P por sí sola hace verdadera la disyunción inclusiva.",
+          "source_ids": [
+            "logic-deduction-rules"
+          ]
+        },
+        {
+          "id": "conditional-proof",
+          "type": "question",
+          "question": "¿Cómo demuestras P → Q por introducción del condicional?",
+          "answer": "Supón temporalmente P, deriva Q y luego descarga esa suposición.",
+          "source_ids": [
+            "logic-deduction-rules"
+          ]
+        },
+        {
+          "id": "negation-proof",
+          "type": "question",
+          "question": "¿Cómo demuestras ¬P por introducción de la negación?",
+          "answer": "Supón P, deriva una contradicción y descarga la suposición.",
+          "source_ids": [
+            "logic-deduction-rules"
+          ]
+        },
+        {
+          "id": "proof-by-cases",
+          "type": "question",
+          "question": "Dada P ∨ Q, ¿qué necesitas para inferir R por casos?",
+          "answer": "Deriva R suponiendo P y también suponiendo Q; luego descarga ambas suposiciones de los casos.",
+          "source_ids": [
+            "logic-deduction-rules"
+          ]
+        },
+        {
+          "id": "subproof-scope",
+          "type": "question",
+          "question": "¿Puede citarse libremente fuera de una subprueba cerrada una línea dependiente de su suposición?",
+          "answer": "No. Solo una regla permitida puede descargar la suposición y obtener un resultado apropiado fuera de ella.",
+          "source_ids": [
+            "logic-deduction-rules"
+          ]
+        },
+        {
+          "id": "proof-soundness",
+          "type": "question",
+          "question": "¿Qué garantiza la corrección de un sistema de prueba?",
+          "answer": "Si Γ ⊢ Q, entonces Γ ⊨ Q: sus derivaciones preservan la consecuencia semántica.",
+          "source_ids": [
+            "logic-proof-correspondence"
+          ]
+        },
+        {
+          "id": "proof-completeness",
+          "type": "question",
+          "question": "¿Qué garantiza la completitud de la deducción natural proposicional clásica?",
+          "answer": "Si Γ ⊨ Q, entonces Γ ⊢ Q: toda consecuencia semántica tiene una derivación.",
+          "source_ids": [
+            "logic-proof-correspondence"
+          ]
+        },
+        {
+          "id": "literal",
+          "type": "term",
+          "question": "¿Qué significa «literal» en lógica proposicional?",
+          "answer": "Un átomo o su negación, como P o ¬P.",
+          "source_ids": [
+            "logic-normal-forms"
+          ],
+          "term": "literal"
+        },
+        {
+          "id": "cnf",
+          "type": "term",
+          "question": "¿Qué significa «forma normal conjuntiva (FNC)» en lógica proposicional?",
+          "answer": "Una conjunción de cláusulas, cada una una disyunción de literales. Se permiten cláusulas de un solo literal.",
+          "source_ids": [
+            "logic-normal-forms"
+          ],
+          "term": "forma normal conjuntiva (FNC)"
+        },
+        {
+          "id": "dnf",
+          "type": "term",
+          "question": "¿Qué significa «forma normal disyuntiva (FND)» en lógica proposicional?",
+          "answer": "Una disyunción de términos, cada uno una conjunción de literales. Se permiten términos de un solo literal.",
+          "source_ids": [
+            "logic-normal-forms"
+          ],
+          "term": "forma normal disyuntiva (FND)"
+        },
+        {
+          "id": "recognize-cnf",
+          "type": "question",
+          "question": "¿Está (P ∨ ¬Q) ∧ (R ∨ Q) en forma normal conjuntiva?",
+          "answer": "Sí. Es una conjunción de dos cláusulas formadas por literales.",
+          "source_ids": [
+            "logic-normal-forms"
+          ]
+        },
+        {
+          "id": "convert-cnf",
+          "type": "question",
+          "question": "¿Cuál es una FNC equivalente a P → (Q ∧ R)?",
+          "answer": "(¬P ∨ Q) ∧ (¬P ∨ R). Elimina → y distribuye ∨ sobre ∧.",
+          "source_ids": [
+            "logic-normal-forms"
+          ]
+        },
+        {
+          "id": "dnf-true-row",
+          "type": "question",
+          "question": "¿Qué conjunción representa exactamente la fila P = T, Q = F, R = T?",
+          "answer": "P ∧ ¬Q ∧ R. Una FND canónica une con ∨ estas conjunciones para las filas verdaderas.",
+          "source_ids": [
+            "logic-normal-forms"
+          ]
+        },
+        {
+          "id": "functional-completeness",
+          "type": "term",
+          "question": "¿Qué significa «completitud funcional» en lógica proposicional?",
+          "answer": "Un conjunto de conectivas puede expresar toda función de verdad de un número finito de entradas.",
+          "source_ids": [
+            "logic-functional-completeness"
+          ],
+          "term": "completitud funcional"
+        },
+        {
+          "id": "complete-connective-set",
+          "type": "question",
+          "question": "¿Es {¬, ∧} funcionalmente completo?",
+          "answer": "Sí. Por ejemplo, P ∨ Q puede expresarse como ¬(¬P ∧ ¬Q).",
+          "source_ids": [
+            "logic-functional-completeness"
+          ]
+        },
+        {
+          "id": "nand-definition",
+          "type": "question",
+          "question": "¿Cuándo es falsa la fórmula NAND P ↑ Q?",
+          "answer": "Solo cuando P y Q son verdaderas: P ↑ Q significa ¬(P ∧ Q).",
+          "source_ids": [
+            "logic-functional-completeness"
+          ]
+        },
+        {
+          "id": "nand-negation",
+          "type": "question",
+          "question": "¿Cómo se expresa ¬P usando solo NAND?",
+          "answer": "P ↑ P. Como P ∧ P equivale a P, su negación da ¬P.",
+          "source_ids": [
+            "logic-functional-completeness"
+          ]
+        },
+        {
+          "id": "truth-function-count",
+          "type": "question",
+          "question": "¿Cuántas funciones de verdad binarias distintas hay?",
+          "answer": "16. Cada una de las cuatro filas de entrada permite dos valores de salida: 2⁴.",
+          "source_ids": [
+            "logic-functional-completeness"
+          ]
+        },
+        {
+          "id": "sat-definition",
+          "type": "question",
+          "question": "¿Qué pregunta plantea SAT proposicional?",
+          "answer": "Si alguna valoración hace verdadera la fórmula de entrada.",
+          "source_ids": [
+            "logic-complete-tables",
+            "logic-semantic-concepts"
+          ]
+        },
+        {
+          "id": "decidability",
+          "type": "question",
+          "question": "¿Por qué es decidible la validez proposicional mediante tablas de verdad?",
+          "answer": "Cada fórmula finita contiene un número finito de átomos; comprobar todas las valoraciones termina.",
+          "source_ids": [
+            "logic-complete-tables",
+            "logic-semantic-concepts"
+          ]
+        },
+        {
+          "id": "decision-cost",
+          "type": "question",
+          "question": "¿Por qué las tablas completas pueden resultar poco prácticas al aumentar los átomos?",
+          "answer": "El número de filas es 2ⁿ: cada átomo adicional lo duplica.",
+          "source_ids": [
+            "logic-complete-tables",
+            "logic-semantic-concepts"
+          ]
+        },
+        {
+          "id": "conditional-table-image",
+          "type": "image",
+          "question": "¿Qué valor corresponde a la celda vacía de esta tabla del condicional?",
+          "answer": "F: P → Q es falsa cuando P es T y Q es F.",
+          "source_ids": [
+            "logic-truth-tables"
+          ],
+          "image": "/img/knowledge/propositional-conditional-table.svg",
+          "alt": "Columnas P, Q, P → Q. Filas: T T T; T F ?; F T T; F F T."
+        },
+        {
+          "id": "syntax-tree-image",
+          "type": "image",
+          "question": "¿Qué conectiva ocupa la raíz del árbol sintáctico de (P ∧ Q) → ¬R?",
+          "answer": "→. Sus subfórmulas inmediatas son P ∧ Q y ¬R.",
+          "source_ids": [
+            "logic-syntax"
+          ],
+          "image": "/img/knowledge/propositional-syntax-tree.svg",
+          "alt": "Árbol con raíz desconocida; su hijo izquierdo es ∧ con hojas P y Q, y el derecho es ¬ con hoja R."
+        },
+        {
+          "id": "proof-image",
+          "type": "image",
+          "question": "¿Qué conclusión completa esta inferencia de dos pasos desde P → Q, Q → R y P?",
+          "answer": "R. Primero infiere Q de P → Q y P; después infiere R de Q → R y Q.",
+          "source_ids": [
+            "logic-valid-patterns",
+            "logic-deduction-rules"
+          ],
+          "image": "/img/knowledge/propositional-inference.svg",
+          "alt": "P y P → Q entran en una primera inferencia que produce Q. Q y Q → R entran en una segunda inferencia con conclusión desconocida."
+        },
+        {
+          "id": "de-morgan-image",
+          "type": "image",
+          "question": "¿Qué conectiva reemplaza el signo de interrogación para que el diagrama sea una equivalencia?",
+          "answer": "∨. Negar una conjunción produce una disyunción de los componentes negados.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ],
+          "image": "/img/knowledge/propositional-de-morgan.svg",
+          "alt": "La expresión ¬(P ∧ Q) aparece como equivalente a ¬P ? ¬Q."
+        }
+      ]
     },
     {
       "id": "formal-sciences/logic/predicate-logic",
@@ -544,7 +1491,8 @@
       "summary": "Cuantificadores, relaciones y modelos de primer orden.",
       "keywords": [],
       "context": "Ciencias formales › Lógica",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/logic/predicate-logic/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/logic/proof-theory-and-formal-systems",
@@ -554,7 +1502,8 @@
       "summary": "Axiomas, reglas de inferencia, solidez y exhaustividad.",
       "keywords": [],
       "context": "Ciencias formales › Lógica",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/logic/proof-theory-and-formal-systems/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/logic/incompleteness-and-computability",
@@ -564,7 +1513,8 @@
       "summary": "Gödel, el problema de la detención, y los duros límites de los sistemas formales.",
       "keywords": [],
       "context": "Ciencias formales › Lógica",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/logic/incompleteness-and-computability/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/logic/logic-programming",
@@ -574,7 +1524,8 @@
       "summary": "Resolución, unificación y computación declarando relaciones.",
       "keywords": [],
       "context": "Ciencias formales › Lógica",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/logic/logic-programming/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/computer-science/computation-and-abstraction",
@@ -584,7 +1535,8 @@
       "summary": "Lo que es un cálculo, y por qué la abstracción es el movimiento del núcleo del campo.",
       "keywords": [],
       "context": "Ciencias formales › Ciencias de la computación",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/computer-science/computation-and-abstraction/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/computer-science/data-structures",
@@ -594,7 +1546,8 @@
       "summary": "Cómo las opciones de representación determinan lo que es barato y lo que es caro.",
       "keywords": [],
       "context": "Ciencias formales › Ciencias de la computación",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/computer-science/data-structures/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/computer-science/algorithms-and-analysis",
@@ -604,7 +1557,8 @@
       "summary": "Algoritmos clásicos y razonamiento asintótico sobre el costo.",
       "keywords": [],
       "context": "Ciencias formales › Ciencias de la computación",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/computer-science/algorithms-and-analysis/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/computer-science/computability-and-complexity",
@@ -614,7 +1568,8 @@
       "summary": "Decidibilidad, reducciones y las clases de complejidad.",
       "keywords": [],
       "context": "Ciencias formales › Ciencias de la computación",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/computer-science/computability-and-complexity/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/computer-science/programming-languages-and-type-theory",
@@ -624,7 +1579,8 @@
       "summary": "Semántica, sistemas de tipo, y lo que un tipo realmente garantiza.",
       "keywords": [],
       "context": "Ciencias formales › Ciencias de la computación",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/computer-science/programming-languages-and-type-theory/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/computer-science/computer-architecture",
@@ -634,7 +1590,8 @@
       "summary": "Puertas lógicas hasta jerarquías de memoria y conjuntos de instrucciones.",
       "keywords": [],
       "context": "Ciencias formales › Ciencias de la computación",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/computer-science/computer-architecture/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/statistics-and-probability/descriptive-statistics",
@@ -644,7 +1601,8 @@
       "summary": "Resumiendo los datos honestamente: centro, extensión y forma.",
       "keywords": [],
       "context": "Ciencias formales › Estadística y probabilidad",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/statistics-and-probability/descriptive-statistics/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/statistics-and-probability/probability-theory",
@@ -654,7 +1612,8 @@
       "summary": "Espacios de muestra, acondicionamiento y regla de Bayes.",
       "keywords": [],
       "context": "Ciencias formales › Estadística y probabilidad",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/statistics-and-probability/probability-theory/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/statistics-and-probability/distributions-and-random-variables",
@@ -664,7 +1623,8 @@
       "summary": "Las distribuciones estándar y cuando cada uno es el modelo correcto.",
       "keywords": [],
       "context": "Ciencias formales › Estadística y probabilidad",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/statistics-and-probability/distributions-and-random-variables/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/statistics-and-probability/statistical-inference",
@@ -674,7 +1634,8 @@
       "summary": "Estimación, confianza, pruebas de hipótesis y sus lecturas erróneas.",
       "keywords": [],
       "context": "Ciencias formales › Estadística y probabilidad",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/statistics-and-probability/statistical-inference/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/statistics-and-probability/regression-and-modeling",
@@ -684,7 +1645,8 @@
       "summary": "Ajustar los modelos a los coeficientes de datos e interpretación.",
       "keywords": [],
       "context": "Ciencias formales › Estadística y probabilidad",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/statistics-and-probability/regression-and-modeling/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/statistics-and-probability/experiment-design-and-causal-inference",
@@ -694,7 +1656,8 @@
       "summary": "Aleatorización, confusión, y lo que gana una reclamación causal.",
       "keywords": [],
       "context": "Ciencias formales › Estadística y probabilidad",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/statistics-and-probability/experiment-design-and-causal-inference/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/systems-and-information-theory/systems-thinking-fundamentals",
@@ -704,7 +1667,8 @@
       "summary": "Límites, relaciones, retroalimentación y diferentes enfoques para entender y cambiar los sistemas.",
       "keywords": [],
       "context": "Ciencias formales › Teoría de sistemas e información",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/systems-and-information-theory/systems-thinking-fundamentals/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/systems-and-information-theory/feedback-and-control",
@@ -714,7 +1678,8 @@
       "summary": "Equilibrio y refuerzo de bucles, retrasos y estabilidad.",
       "keywords": [],
       "context": "Ciencias formales › Teoría de sistemas e información",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/systems-and-information-theory/feedback-and-control/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/systems-and-information-theory/information-and-entropy",
@@ -724,7 +1689,8 @@
       "summary": "Información Shannon, capacidad de canal y límites de compresión.",
       "keywords": [],
       "context": "Ciencias formales › Teoría de sistemas e información",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/systems-and-information-theory/information-and-entropy/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/systems-and-information-theory/complexity-and-emergence",
@@ -734,7 +1700,8 @@
       "summary": "La no linealidad, los atrayentes y el comportamiento no explican ningún componente.",
       "keywords": [],
       "context": "Ciencias formales › Teoría de sistemas e información",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/systems-and-information-theory/complexity-and-emergence/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/systems-and-information-theory/networks-and-cybernetics",
@@ -744,7 +1711,8 @@
       "summary": "Estructura gráfica, contagio y gobernanza de los sistemas adaptativos.",
       "keywords": [],
       "context": "Ciencias formales › Teoría de sistemas e información",
-      "url": null
+      "url": "/es/knowledge/formal-sciences/systems-and-information-theory/networks-and-cybernetics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/physics/measurement-and-units",
@@ -754,7 +1722,8 @@
       "summary": "Análisis dimensional, cifras significativas y error.",
       "keywords": [],
       "context": "Ciencias naturales › Física",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/physics/measurement-and-units/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/physics/classical-mechanics",
@@ -764,7 +1733,8 @@
       "summary": "Las leyes de Newton, el impulso y la conservación.",
       "keywords": [],
       "context": "Ciencias naturales › Física",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/physics/classical-mechanics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/physics/energy-and-thermodynamics",
@@ -774,7 +1744,8 @@
       "summary": "Calor, trabajo, entropía, y las cuatro leyes.",
       "keywords": [],
       "context": "Ciencias naturales › Física",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/physics/energy-and-thermodynamics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/physics/waves-and-optics",
@@ -784,7 +1755,8 @@
       "summary": "Oscilación, interferencia, y el comportamiento de la luz.",
       "keywords": [],
       "context": "Ciencias naturales › Física",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/physics/waves-and-optics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/physics/electricity-and-magnetism",
@@ -794,7 +1766,8 @@
       "summary": "Campos, circuitos, y la unificación de Maxwell.",
       "keywords": [],
       "context": "Ciencias naturales › Física",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/physics/electricity-and-magnetism/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/physics/relativity",
@@ -804,7 +1777,8 @@
       "summary": "Relatividad especial y general, y lo que hacen al espacio y al tiempo.",
       "keywords": [],
       "context": "Ciencias naturales › Física",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/physics/relativity/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/physics/quantum-mechanics",
@@ -814,7 +1788,8 @@
       "summary": "Estados, superposición y medición.",
       "keywords": [],
       "context": "Ciencias naturales › Física",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/physics/quantum-mechanics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/chemistry/atomic-theory",
@@ -824,7 +1799,8 @@
       "summary": "La estructura atómica y la evidencia para ello — la idea de carga compartida por la física, la química, la biología y las ciencias de la Tierra.",
       "keywords": [],
       "context": "Ciencias naturales › Química",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/chemistry/atomic-theory/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/chemistry/the-periodic-table",
@@ -834,7 +1810,8 @@
       "summary": "Periodicidad como consecuencia de la estructura de electrones.",
       "keywords": [],
       "context": "Ciencias naturales › Química",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/chemistry/the-periodic-table/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/chemistry/chemical-bonding",
@@ -844,7 +1821,8 @@
       "summary": "Acoplamiento iónico, covalente y metálico; geometría molecular.",
       "keywords": [],
       "context": "Ciencias naturales › Química",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/chemistry/chemical-bonding/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/chemistry/reactions-and-stoichiometry",
@@ -854,7 +1832,8 @@
       "summary": "Tipos de reacciones y contabilidad cuantitativa.",
       "keywords": [],
       "context": "Ciencias naturales › Química",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/chemistry/reactions-and-stoichiometry/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/chemistry/thermochemistry-and-kinetics",
@@ -864,7 +1843,8 @@
       "summary": "Cambio energético, equilibrio y tasa de reacción.",
       "keywords": [],
       "context": "Ciencias naturales › Química",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/chemistry/thermochemistry-and-kinetics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/chemistry/organic-chemistry",
@@ -874,7 +1854,8 @@
       "summary": "Marcos de carbono, grupos funcionales y mecanismos.",
       "keywords": [],
       "context": "Ciencias naturales › Química",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/chemistry/organic-chemistry/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/biology/cells-and-life",
@@ -884,7 +1865,8 @@
       "summary": "Lo que distingue los sistemas vivos y la estructura celular.",
       "keywords": [],
       "context": "Ciencias naturales › Biología",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/biology/cells-and-life/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/biology/biochemistry-and-metabolism",
@@ -894,7 +1876,8 @@
       "summary": "Proteínas, enzimas y captura de energía.",
       "keywords": [],
       "context": "Ciencias naturales › Biología",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/biology/biochemistry-and-metabolism/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/biology/genetics-and-molecular-biology",
@@ -904,7 +1887,8 @@
       "summary": "Herencia, ADN, transcripción y expresión.",
       "keywords": [],
       "context": "Ciencias naturales › Biología",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/biology/genetics-and-molecular-biology/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/biology/evolution",
@@ -914,7 +1898,8 @@
       "summary": "Selección, deriva, especiación — la teoría de organización de la biología.",
       "keywords": [],
       "context": "Ciencias naturales › Biología",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/biology/evolution/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/biology/physiology-and-organ-systems",
@@ -924,7 +1909,8 @@
       "summary": "Homeostasis y función orgánica integrada.",
       "keywords": [],
       "context": "Ciencias naturales › Biología",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/biology/physiology-and-organ-systems/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/biology/ecology-and-ecosystems",
@@ -934,7 +1920,8 @@
       "summary": "Las poblaciones, las comunidades y la energía fluyen por los ecosistemas.",
       "keywords": [],
       "context": "Ciencias naturales › Biología",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/biology/ecology-and-ecosystems/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/earth-and-environmental-science/geology-and-the-rock-cycle",
@@ -944,7 +1931,8 @@
       "summary": "Minerales, placas tectónicas y tiempo profundo.",
       "keywords": [],
       "context": "Ciencias naturales › Ciencias de la Tierra y del medio ambiente",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/earth-and-environmental-science/geology-and-the-rock-cycle/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/earth-and-environmental-science/atmosphere-and-oceans",
@@ -954,7 +1942,8 @@
       "summary": "Circulación, transporte de calor y clima.",
       "keywords": [],
       "context": "Ciencias naturales › Ciencias de la Tierra y del medio ambiente",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/earth-and-environmental-science/atmosphere-and-oceans/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/earth-and-environmental-science/hydrology-and-biogeochemical-cycles",
@@ -964,7 +1953,8 @@
       "summary": "El agua, el carbono y el nitrógeno se mueven a través del sistema terrestre.",
       "keywords": [],
       "context": "Ciencias naturales › Ciencias de la Tierra y del medio ambiente",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/earth-and-environmental-science/hydrology-and-biogeochemical-cycles/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/earth-and-environmental-science/climate-systems-and-change",
@@ -974,7 +1964,8 @@
       "summary": "Forzamiento, retroalimentación y atribución de cambio.",
       "keywords": [],
       "context": "Ciencias naturales › Ciencias de la Tierra y del medio ambiente",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/earth-and-environmental-science/climate-systems-and-change/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/earth-and-environmental-science/resources-and-land-use",
@@ -984,7 +1975,8 @@
       "summary": "Extracción, cubierta terrestre y evaluación ambiental.",
       "keywords": [],
       "context": "Ciencias naturales › Ciencias de la Tierra y del medio ambiente",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/earth-and-environmental-science/resources-and-land-use/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/astronomy-and-space-science/observational-astronomy",
@@ -994,7 +1986,8 @@
       "summary": "Telescopios, espectros y la escalera de distancia.",
       "keywords": [],
       "context": "Ciencias naturales › Astronomía y ciencias espaciales",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/astronomy-and-space-science/observational-astronomy/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/astronomy-and-space-science/celestial-mechanics",
@@ -1004,7 +1997,8 @@
       "summary": "Órbitas, las leyes de Kepler y la dinámica de n-cuerpo.",
       "keywords": [],
       "context": "Ciencias naturales › Astronomía y ciencias espaciales",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/astronomy-and-space-science/celestial-mechanics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/astronomy-and-space-science/stellar-astrophysics",
@@ -1014,7 +2008,8 @@
       "summary": "Estructura estelar, fusión y estados finales.",
       "keywords": [],
       "context": "Ciencias naturales › Astronomía y ciencias espaciales",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/astronomy-and-space-science/stellar-astrophysics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/astronomy-and-space-science/planetary-science",
@@ -1024,7 +2019,8 @@
       "summary": "Formación, atmósferas y planeología comparativa.",
       "keywords": [],
       "context": "Ciencias naturales › Astronomía y ciencias espaciales",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/astronomy-and-space-science/planetary-science/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/astronomy-and-space-science/cosmology",
@@ -1034,7 +2030,8 @@
       "summary": "Expansión, fondo de microondas y estructura a gran escala.",
       "keywords": [],
       "context": "Ciencias naturales › Astronomía y ciencias espaciales",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/astronomy-and-space-science/cosmology/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/astronomy-and-space-science/spaceflight",
@@ -1044,7 +2041,8 @@
       "summary": "Rocketry, diseño de misión y hardware operativo fuera del planeta.",
       "keywords": [],
       "context": "Ciencias naturales › Astronomía y ciencias espaciales",
-      "url": null
+      "url": "/es/knowledge/natural-sciences/astronomy-and-space-science/spaceflight/",
+      "chunks": []
     },
     {
       "id": "social-sciences/economics/scarcity-and-incentives",
@@ -1054,7 +2052,8 @@
       "summary": "Las compensaciones, el costo de oportunidad y el pensamiento marginal.",
       "keywords": [],
       "context": "Ciencias sociales › Economía",
-      "url": null
+      "url": "/es/knowledge/social-sciences/economics/scarcity-and-incentives/",
+      "chunks": []
     },
     {
       "id": "social-sciences/economics/microeconomics",
@@ -1064,7 +2063,8 @@
       "summary": "La oferta, la demanda, las empresas y la estructura del mercado.",
       "keywords": [],
       "context": "Ciencias sociales › Economía",
-      "url": null
+      "url": "/es/knowledge/social-sciences/economics/microeconomics/",
+      "chunks": []
     },
     {
       "id": "social-sciences/economics/macroeconomics",
@@ -1074,7 +2074,8 @@
       "summary": "Producción, empleo, inflación y crecimiento.",
       "keywords": [],
       "context": "Ciencias sociales › Economía",
-      "url": null
+      "url": "/es/knowledge/social-sciences/economics/macroeconomics/",
+      "chunks": []
     },
     {
       "id": "social-sciences/economics/money-banking-and-finance",
@@ -1084,7 +2085,8 @@
       "summary": "Creación de crédito, tasas de interés y precios de los activos.",
       "keywords": [],
       "context": "Ciencias sociales › Economía",
-      "url": null
+      "url": "/es/knowledge/social-sciences/economics/money-banking-and-finance/",
+      "chunks": []
     },
     {
       "id": "social-sciences/economics/behavioral-economics",
@@ -1094,7 +2096,8 @@
       "summary": "Donde el modelo racional-actor se rompe, y lo que lo reemplaza.",
       "keywords": [],
       "context": "Ciencias sociales › Economía",
-      "url": null
+      "url": "/es/knowledge/social-sciences/economics/behavioral-economics/",
+      "chunks": []
     },
     {
       "id": "social-sciences/economics/institutional-and-development-economics",
@@ -1104,7 +2107,8 @@
       "summary": "Por qué las instituciones explican más crecimiento que los insumos.",
       "keywords": [],
       "context": "Ciencias sociales › Economía",
-      "url": null
+      "url": "/es/knowledge/social-sciences/economics/institutional-and-development-economics/",
+      "chunks": []
     },
     {
       "id": "social-sciences/economics/econometrics",
@@ -1114,7 +2118,8 @@
       "summary": "Identificación y estimación con datos económicos observacionales.",
       "keywords": [],
       "context": "Ciencias sociales › Economía",
-      "url": null
+      "url": "/es/knowledge/social-sciences/economics/econometrics/",
+      "chunks": []
     },
     {
       "id": "social-sciences/psychology/research-methods-in-psychology",
@@ -1124,7 +2129,8 @@
       "summary": "Medición, validez y la crisis de replicación.",
       "keywords": [],
       "context": "Ciencias sociales › Psicología",
-      "url": null
+      "url": "/es/knowledge/social-sciences/psychology/research-methods-in-psychology/",
+      "chunks": []
     },
     {
       "id": "social-sciences/psychology/biological-basis-of-behavior",
@@ -1134,7 +2140,8 @@
       "summary": "Neuronas, neurotransmisores y organización cerebral.",
       "keywords": [],
       "context": "Ciencias sociales › Psicología",
-      "url": null
+      "url": "/es/knowledge/social-sciences/psychology/biological-basis-of-behavior/",
+      "chunks": []
     },
     {
       "id": "social-sciences/psychology/perception-and-attention",
@@ -1144,7 +2151,8 @@
       "summary": "Cómo la entrada sensorial se convierte en experiencia, y lo que cuesta la atención.",
       "keywords": [],
       "context": "Ciencias sociales › Psicología",
-      "url": null
+      "url": "/es/knowledge/social-sciences/psychology/perception-and-attention/",
+      "chunks": []
     },
     {
       "id": "social-sciences/psychology/learning-and-memory",
@@ -1154,7 +2162,8 @@
       "summary": "Acondicionamiento, codificación, recuperación y olvido.",
       "keywords": [],
       "context": "Ciencias sociales › Psicología",
-      "url": null
+      "url": "/es/knowledge/social-sciences/psychology/learning-and-memory/",
+      "chunks": []
     },
     {
       "id": "social-sciences/psychology/judgment-and-decision-making",
@@ -1164,7 +2173,8 @@
       "summary": "Heurística, sesgos y razonamiento bajo incertidumbre.",
       "keywords": [],
       "context": "Ciencias sociales › Psicología",
-      "url": null
+      "url": "/es/knowledge/social-sciences/psychology/judgment-and-decision-making/",
+      "chunks": []
     },
     {
       "id": "social-sciences/psychology/developmental-psychology",
@@ -1174,7 +2184,8 @@
       "summary": "Desarrollo cognitivo y social a lo largo de toda la vida.",
       "keywords": [],
       "context": "Ciencias sociales › Psicología",
-      "url": null
+      "url": "/es/knowledge/social-sciences/psychology/developmental-psychology/",
+      "chunks": []
     },
     {
       "id": "social-sciences/psychology/clinical-psychology-and-mental-health",
@@ -1184,7 +2195,8 @@
       "summary": "Diagnóstico, terapia y la base de pruebas.",
       "keywords": [],
       "context": "Ciencias sociales › Psicología",
-      "url": null
+      "url": "/es/knowledge/social-sciences/psychology/clinical-psychology-and-mental-health/",
+      "chunks": []
     },
     {
       "id": "social-sciences/sociology/social-theory-foundations",
@@ -1194,7 +2206,8 @@
       "summary": "Durkheim, Weber, Marx, y las preguntas que se plantean.",
       "keywords": [],
       "context": "Ciencias sociales › Sociología",
-      "url": null
+      "url": "/es/knowledge/social-sciences/sociology/social-theory-foundations/",
+      "chunks": []
     },
     {
       "id": "social-sciences/sociology/socialization-and-identity",
@@ -1204,7 +2217,8 @@
       "summary": "Cómo las personas adquieren roles, normas y pertenencia a grupos.",
       "keywords": [],
       "context": "Ciencias sociales › Sociología",
-      "url": null
+      "url": "/es/knowledge/social-sciences/sociology/socialization-and-identity/",
+      "chunks": []
     },
     {
       "id": "social-sciences/sociology/institutions-and-social-structure",
@@ -1214,7 +2228,8 @@
       "summary": "Familia, religión, trabajo y educación como estructuras.",
       "keywords": [],
       "context": "Ciencias sociales › Sociología",
-      "url": null
+      "url": "/es/knowledge/social-sciences/sociology/institutions-and-social-structure/",
+      "chunks": []
     },
     {
       "id": "social-sciences/sociology/stratification-and-inequality",
@@ -1224,7 +2239,8 @@
       "summary": "Clase, raza y género como sistemas de distribución.",
       "keywords": [],
       "context": "Ciencias sociales › Sociología",
-      "url": null
+      "url": "/es/knowledge/social-sciences/sociology/stratification-and-inequality/",
+      "chunks": []
     },
     {
       "id": "social-sciences/sociology/networks-and-collective-behavior",
@@ -1234,7 +2250,8 @@
       "summary": "Difusión, movimientos y dinámica de la multitud.",
       "keywords": [],
       "context": "Ciencias sociales › Sociología",
-      "url": null
+      "url": "/es/knowledge/social-sciences/sociology/networks-and-collective-behavior/",
+      "chunks": []
     },
     {
       "id": "social-sciences/sociology/research-methods-in-sociology",
@@ -1244,7 +2261,8 @@
       "summary": "Etnografía, diseño de encuestas y métodos mixtos.",
       "keywords": [],
       "context": "Ciencias sociales › Sociología",
-      "url": null
+      "url": "/es/knowledge/social-sciences/sociology/research-methods-in-sociology/",
+      "chunks": []
     },
     {
       "id": "social-sciences/political-science/political-theory",
@@ -1254,7 +2272,8 @@
       "summary": "Autoridad, legitimidad, libertad y justicia.",
       "keywords": [],
       "context": "Ciencias sociales › Ciencia política",
-      "url": null
+      "url": "/es/knowledge/social-sciences/political-science/political-theory/",
+      "chunks": []
     },
     {
       "id": "social-sciences/political-science/institutions-and-the-state",
@@ -1264,7 +2283,8 @@
       "summary": "Constituciones, separación de poderes y burocracia.",
       "keywords": [],
       "context": "Ciencias sociales › Ciencia política",
-      "url": null
+      "url": "/es/knowledge/social-sciences/political-science/institutions-and-the-state/",
+      "chunks": []
     },
     {
       "id": "social-sciences/political-science/comparative-politics",
@@ -1274,7 +2294,8 @@
       "summary": "Tipos de régimen, democratización y sistemas electorales.",
       "keywords": [],
       "context": "Ciencias sociales › Ciencia política",
-      "url": null
+      "url": "/es/knowledge/social-sciences/political-science/comparative-politics/",
+      "chunks": []
     },
     {
       "id": "social-sciences/political-science/political-behavior-and-public-opinion",
@@ -1284,7 +2305,8 @@
       "summary": "Votación, partidismo y persuasión.",
       "keywords": [],
       "context": "Ciencias sociales › Ciencia política",
-      "url": null
+      "url": "/es/knowledge/social-sciences/political-science/political-behavior-and-public-opinion/",
+      "chunks": []
     },
     {
       "id": "social-sciences/political-science/international-relations",
@@ -1294,7 +2316,8 @@
       "summary": "Anarquía, cooperación, conflicto e instituciones globales.",
       "keywords": [],
       "context": "Ciencias sociales › Ciencia política",
-      "url": null
+      "url": "/es/knowledge/social-sciences/political-science/international-relations/",
+      "chunks": []
     },
     {
       "id": "social-sciences/political-science/political-economy",
@@ -1304,7 +2327,8 @@
       "summary": "Donde intersecan el interés económico y el poder político.",
       "keywords": [],
       "context": "Ciencias sociales › Ciencia política",
-      "url": null
+      "url": "/es/knowledge/social-sciences/political-science/political-economy/",
+      "chunks": []
     },
     {
       "id": "social-sciences/anthropology-and-geography/culture-and-ethnography",
@@ -1314,7 +2338,8 @@
       "summary": "El concepto de cultura, trabajo de campo y reflexividad.",
       "keywords": [],
       "context": "Ciencias sociales › Antropología y geografía",
-      "url": null
+      "url": "/es/knowledge/social-sciences/anthropology-and-geography/culture-and-ethnography/",
+      "chunks": []
     },
     {
       "id": "social-sciences/anthropology-and-geography/human-evolution-and-archaeology",
@@ -1324,7 +2349,8 @@
       "summary": "Hominin historia y la lectura del registro material.",
       "keywords": [],
       "context": "Ciencias sociales › Antropología y geografía",
-      "url": null
+      "url": "/es/knowledge/social-sciences/anthropology-and-geography/human-evolution-and-archaeology/",
+      "chunks": []
     },
     {
       "id": "social-sciences/anthropology-and-geography/linguistic-anthropology",
@@ -1334,7 +2360,8 @@
       "summary": "El lenguaje como práctica social y marcador de identidad.",
       "keywords": [],
       "context": "Ciencias sociales › Antropología y geografía",
-      "url": null
+      "url": "/es/knowledge/social-sciences/anthropology-and-geography/linguistic-anthropology/",
+      "chunks": []
     },
     {
       "id": "social-sciences/anthropology-and-geography/physical-and-human-geography",
@@ -1344,7 +2371,8 @@
       "summary": "Forma de tierras, asentamiento, migración y lugar.",
       "keywords": [],
       "context": "Ciencias sociales › Antropología y geografía",
-      "url": null
+      "url": "/es/knowledge/social-sciences/anthropology-and-geography/physical-and-human-geography/",
+      "chunks": []
     },
     {
       "id": "social-sciences/anthropology-and-geography/spatial-analysis-and-gis",
@@ -1354,7 +2382,8 @@
       "summary": "Proyecciones, estadísticas espaciales y mapeo como argumento.",
       "keywords": [],
       "context": "Ciencias sociales › Antropología y geografía",
-      "url": null
+      "url": "/es/knowledge/social-sciences/anthropology-and-geography/spatial-analysis-and-gis/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/what-philosophy-is",
@@ -1364,7 +2393,8 @@
       "summary": "Las principales ramas, y lo que cuenta como progreso en el campo.",
       "keywords": [],
       "context": "Humanidades › Filosofía",
-      "url": null
+      "url": "/es/knowledge/humanities/philosophy/what-philosophy-is/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/logic-and-argument",
@@ -1374,7 +2404,8 @@
       "summary": "Validez, solidez y reconstrucción de un argumento de caridad.",
       "keywords": [],
       "context": "Humanidades › Filosofía",
-      "url": null
+      "url": "/es/knowledge/humanities/philosophy/logic-and-argument/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/critical-thinking",
@@ -1384,7 +2415,8 @@
       "summary": "Valorando argumentos y pruebas en la naturaleza: qué pedir de una reclamación antes de creer en ella.",
       "keywords": [],
       "context": "Humanidades › Filosofía",
-      "url": null
+      "url": "/es/knowledge/humanities/philosophy/critical-thinking/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/epistemology",
@@ -1394,7 +2426,8 @@
       "summary": "Conocimiento, justificación y escepticismo.",
       "keywords": [],
       "context": "Humanidades › Filosofía",
-      "url": null
+      "url": "/es/knowledge/humanities/philosophy/epistemology/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/metaphysics",
@@ -1404,7 +2437,8 @@
       "summary": "Existencia, identidad, causalidad y libre albedrío.",
       "keywords": [],
       "context": "Humanidades › Filosofía",
-      "url": null
+      "url": "/es/knowledge/humanities/philosophy/metaphysics/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/ethics",
@@ -1414,7 +2448,8 @@
       "summary": "Consecuencialismo, deontología, ética de la virtud, metaética, y cómo se hace realmente la ética aplicada.",
       "keywords": [],
       "context": "Humanidades › Filosofía",
-      "url": null
+      "url": "/es/knowledge/humanities/philosophy/ethics/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/philosophy-of-mind-and-language",
@@ -1424,7 +2459,8 @@
       "summary": "Conciencia, intencionalidad, referencia y significado.",
       "keywords": [],
       "context": "Humanidades › Filosofía",
-      "url": null
+      "url": "/es/knowledge/humanities/philosophy/philosophy-of-mind-and-language/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/philosophy-of-science",
@@ -1434,7 +2470,8 @@
       "summary": "Explicación, demarcación, cambio teórico y realismo.",
       "keywords": [],
       "context": "Humanidades › Filosofía",
-      "url": null
+      "url": "/es/knowledge/humanities/philosophy/philosophy-of-science/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/political-philosophy",
@@ -1444,7 +2481,8 @@
       "summary": "El Estado, los derechos, la justicia distributiva y la obligación.",
       "keywords": [],
       "context": "Humanidades › Filosofía",
-      "url": null
+      "url": "/es/knowledge/humanities/philosophy/political-philosophy/",
+      "chunks": []
     },
     {
       "id": "humanities/history/historiography-and-method",
@@ -1454,7 +2492,8 @@
       "summary": "Fuentes, pruebas, prejuicios y cómo se escriben las historias.",
       "keywords": [],
       "context": "Humanidades › Historia",
-      "url": null
+      "url": "/es/knowledge/humanities/history/historiography-and-method/",
+      "chunks": []
     },
     {
       "id": "humanities/history/ancient-world",
@@ -1464,7 +2503,8 @@
       "summary": "Los primeros estados, la antigüedad clásica y sus legados.",
       "keywords": [],
       "context": "Humanidades › Historia",
-      "url": null
+      "url": "/es/knowledge/humanities/history/ancient-world/",
+      "chunks": []
     },
     {
       "id": "humanities/history/medieval-and-early-modern",
@@ -1474,7 +2514,8 @@
       "summary": "Estados postclásicos, intercambio, imperio y reforma.",
       "keywords": [],
       "context": "Humanidades › Historia",
-      "url": null
+      "url": "/es/knowledge/humanities/history/medieval-and-early-modern/",
+      "chunks": []
     },
     {
       "id": "humanities/history/modern-era",
@@ -1484,7 +2525,8 @@
       "summary": "Industrialización, revolución, guerras mundiales y descolonización.",
       "keywords": [],
       "context": "Humanidades › Historia",
-      "url": null
+      "url": "/es/knowledge/humanities/history/modern-era/",
+      "chunks": []
     },
     {
       "id": "humanities/history/history-of-science-and-technology",
@@ -1494,7 +2536,8 @@
       "summary": "Cómo se desarrollaron los conocimientos y las herramientas, incluida la contingencia.",
       "keywords": [],
       "context": "Humanidades › Historia",
-      "url": null
+      "url": "/es/knowledge/humanities/history/history-of-science-and-technology/",
+      "chunks": []
     },
     {
       "id": "humanities/history/economic-and-social-history",
@@ -1504,7 +2547,8 @@
       "summary": "Crecimiento a largo plazo, trabajo y vida cotidiana.",
       "keywords": [],
       "context": "Humanidades › Historia",
-      "url": null
+      "url": "/es/knowledge/humanities/history/economic-and-social-history/",
+      "chunks": []
     },
     {
       "id": "humanities/linguistics-and-languages/phonetics-and-phonology",
@@ -1514,7 +2558,8 @@
       "summary": "Los sonidos del habla y los sistemas que los organizan.",
       "keywords": [],
       "context": "Humanidades › Lingüística e idiomas",
-      "url": null
+      "url": "/es/knowledge/humanities/linguistics-and-languages/phonetics-and-phonology/",
+      "chunks": []
     },
     {
       "id": "humanities/linguistics-and-languages/morphology-and-syntax",
@@ -1524,7 +2569,8 @@
       "summary": "Formación de palabras y estructura de oraciones.",
       "keywords": [],
       "context": "Humanidades › Lingüística e idiomas",
-      "url": null
+      "url": "/es/knowledge/humanities/linguistics-and-languages/morphology-and-syntax/",
+      "chunks": []
     },
     {
       "id": "humanities/linguistics-and-languages/semantics-and-pragmatics",
@@ -1534,7 +2580,8 @@
       "summary": "Significado, referencia, implicación y contexto.",
       "keywords": [],
       "context": "Humanidades › Lingüística e idiomas",
-      "url": null
+      "url": "/es/knowledge/humanities/linguistics-and-languages/semantics-and-pragmatics/",
+      "chunks": []
     },
     {
       "id": "humanities/linguistics-and-languages/historical-linguistics",
@@ -1544,7 +2591,8 @@
       "summary": "Cambio de sonido, familias lingüísticas y reconstrucción.",
       "keywords": [],
       "context": "Humanidades › Lingüística e idiomas",
-      "url": null
+      "url": "/es/knowledge/humanities/linguistics-and-languages/historical-linguistics/",
+      "chunks": []
     },
     {
       "id": "humanities/linguistics-and-languages/language-acquisition",
@@ -1554,7 +2602,8 @@
       "summary": "Aprendizaje de primera y segunda lengua.",
       "keywords": [],
       "context": "Humanidades › Lingüística e idiomas",
-      "url": null
+      "url": "/es/knowledge/humanities/linguistics-and-languages/language-acquisition/",
+      "chunks": []
     },
     {
       "id": "humanities/linguistics-and-languages/language-and-society",
@@ -1564,7 +2613,8 @@
       "summary": "Dialecta, registro, prestigio y política lingüística.",
       "keywords": [],
       "context": "Humanidades › Lingüística e idiomas",
-      "url": null
+      "url": "/es/knowledge/humanities/linguistics-and-languages/language-and-society/",
+      "chunks": []
     },
     {
       "id": "humanities/linguistics-and-languages/computational-linguistics",
@@ -1574,7 +2624,8 @@
       "summary": "Parálisis, corpora y modelos estadísticos del lenguaje.",
       "keywords": [],
       "context": "Humanidades › Lingüística e idiomas",
-      "url": null
+      "url": "/es/knowledge/humanities/linguistics-and-languages/computational-linguistics/",
+      "chunks": []
     },
     {
       "id": "humanities/literature/close-reading-and-form",
@@ -1584,7 +2635,8 @@
       "summary": "Atención al texto mismo: dicción, imagen, estructura.",
       "keywords": [],
       "context": "Humanidades › Literatura",
-      "url": null
+      "url": "/es/knowledge/humanities/literature/close-reading-and-form/",
+      "chunks": []
     },
     {
       "id": "humanities/literature/narrative-and-poetics",
@@ -1594,7 +2646,8 @@
       "summary": "Conspiración, voz, género, contador y figuración.",
       "keywords": [],
       "context": "Humanidades › Literatura",
-      "url": null
+      "url": "/es/knowledge/humanities/literature/narrative-and-poetics/",
+      "chunks": []
     },
     {
       "id": "humanities/literature/literary-history-and-movements",
@@ -1604,7 +2657,8 @@
       "summary": "Períodos y movimientos como contextos para la lectura.",
       "keywords": [],
       "context": "Humanidades › Literatura",
-      "url": null
+      "url": "/es/knowledge/humanities/literature/literary-history-and-movements/",
+      "chunks": []
     },
     {
       "id": "humanities/literature/critical-theory",
@@ -1614,7 +2668,8 @@
       "summary": "El estructuralismo sigue adelante: los principales marcos interpretativos.",
       "keywords": [],
       "context": "Humanidades › Literatura",
-      "url": null
+      "url": "/es/knowledge/humanities/literature/critical-theory/",
+      "chunks": []
     },
     {
       "id": "humanities/literature/world-literature-and-translation",
@@ -1624,7 +2679,8 @@
       "summary": "Lectura a través de los idiomas, y lo que cuesta la traducción.",
       "keywords": [],
       "context": "Humanidades › Literatura",
-      "url": null
+      "url": "/es/knowledge/humanities/literature/world-literature-and-translation/",
+      "chunks": []
     },
     {
       "id": "humanities/arts-and-music/visual-elements-and-composition",
@@ -1634,7 +2690,8 @@
       "summary": "Línea, valor, color y cómo se organiza una imagen.",
       "keywords": [],
       "context": "Humanidades › Artes y música",
-      "url": null
+      "url": "/es/knowledge/humanities/arts-and-music/visual-elements-and-composition/",
+      "chunks": []
     },
     {
       "id": "humanities/arts-and-music/art-history-and-movements",
@@ -1644,7 +2701,8 @@
       "summary": "Períodos, materiales y patrocinio.",
       "keywords": [],
       "context": "Humanidades › Artes y música",
-      "url": null
+      "url": "/es/knowledge/humanities/arts-and-music/art-history-and-movements/",
+      "chunks": []
     },
     {
       "id": "humanities/arts-and-music/music-fundamentals",
@@ -1654,7 +2712,8 @@
       "summary": "Altura, ritmo, notación y física del sonido.",
       "keywords": [],
       "context": "Humanidades › Artes y música",
-      "url": null
+      "url": "/es/knowledge/humanities/arts-and-music/music-fundamentals/",
+      "chunks": []
     },
     {
       "id": "humanities/arts-and-music/harmony-and-form",
@@ -1664,7 +2723,8 @@
       "summary": "Escalas, función de acordes, contrapunto y estructura musical.",
       "keywords": [],
       "context": "Humanidades › Artes y música",
-      "url": null
+      "url": "/es/knowledge/humanities/arts-and-music/harmony-and-form/",
+      "chunks": []
     },
     {
       "id": "humanities/arts-and-music/film-and-moving-image",
@@ -1674,7 +2734,8 @@
       "summary": "Disparo, corte, sonido y forma de película.",
       "keywords": [],
       "context": "Humanidades › Artes y música",
-      "url": null
+      "url": "/es/knowledge/humanities/arts-and-music/film-and-moving-image/",
+      "chunks": []
     },
     {
       "id": "humanities/arts-and-music/aesthetics",
@@ -1684,7 +2745,8 @@
       "summary": "Belleza, gusto, interpretación y valor artístico.",
       "keywords": [],
       "context": "Humanidades › Artes y música",
-      "url": null
+      "url": "/es/knowledge/humanities/arts-and-music/aesthetics/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/engineering-foundations/engineering-method-and-design",
@@ -1694,7 +2756,8 @@
       "summary": "Requisitos, limitaciones, tolerancia y factores de seguridad.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Fundaciones de ingeniería",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/engineering-foundations/engineering-method-and-design/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/mechanical-engineering/mechanics-of-materials",
@@ -1704,7 +2767,8 @@
       "summary": "Estrés, tensión y falla material.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería Mecánica",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/mechanical-engineering/mechanics-of-materials/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/mechanical-engineering/thermodynamics-and-fluids",
@@ -1714,7 +2778,8 @@
       "summary": "Ciclos, transferencia de calor y flujo de fluido.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería Mecánica",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/mechanical-engineering/thermodynamics-and-fluids/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/electrical-engineering/electrical-and-electronics",
@@ -1724,7 +2789,8 @@
       "summary": "Análisis de circuitos, señales y dispositivos semiconductores.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería Eléctrica",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/electrical-engineering/electrical-and-electronics/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/electrical-engineering/control-systems",
@@ -1734,7 +2800,8 @@
       "summary": "Funciones de transferencia, estabilidad y diseño del controlador.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería Eléctrica",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/electrical-engineering/control-systems/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/civil-engineering/civil-and-structural",
@@ -1744,7 +2811,8 @@
       "summary": "Estructuras, geotecnia e infraestructura.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería Civil",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/civil-engineering/civil-and-structural/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/chemical-engineering/chemical-and-process",
@@ -1754,7 +2822,8 @@
       "summary": "Reactores, separaciones y diseño de procesos.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería química",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/chemical-engineering/chemical-and-process/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/programming-fundamentals",
@@ -1764,7 +2833,8 @@
       "summary": "Controla el flujo, las funciones y la descomposición en la práctica.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería de software",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/software-engineering/programming-fundamentals/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/version-control-and-collaboration",
@@ -1774,7 +2844,8 @@
       "summary": "Git, ramificación, revisión y trabajo en equipo.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería de software",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/software-engineering/version-control-and-collaboration/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/data-modeling-and-databases",
@@ -1784,7 +2855,8 @@
       "summary": "Diseño, normalización, indexación y transacciones relacionales.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería de software",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/software-engineering/data-modeling-and-databases/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/software-design-and-architecture",
@@ -1794,7 +2866,8 @@
       "summary": "Límites, acoplamiento y diseño para el cambio.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería de software",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/software-engineering/software-design-and-architecture/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/testing-and-quality",
@@ -1804,7 +2877,8 @@
       "summary": "Diseño de pruebas, cobertura y qué pruebas te compran.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería de software",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/software-engineering/testing-and-quality/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/distributed-systems",
@@ -1814,7 +2888,8 @@
       "summary": "Coherencia, tolerancia a la partición, consenso y fracaso.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería de software",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/software-engineering/distributed-systems/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/operations-and-observability",
@@ -1824,7 +2899,8 @@
       "summary": "Despliegue, vigilancia, respuesta a incidentes y guardia.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería de software",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/software-engineering/operations-and-observability/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/security",
@@ -1834,7 +2910,8 @@
       "summary": "Modelado de amenazas, primitivos criptográficos y clases comunes de defectos.",
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería de software",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/engineering/software-engineering/security/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/artificial-intelligence/what-ai-is",
@@ -1844,7 +2921,8 @@
       "summary": "Las preguntas de encuadre, y por qué son en parte filosóficas.",
       "keywords": [],
       "context": "Ciencias aplicadas › Inteligencia artificial y aprendizaje automático",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/artificial-intelligence/what-ai-is/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/artificial-intelligence/search-and-symbolic-reasoning",
@@ -1854,7 +2932,8 @@
       "summary": "Búsqueda, planificación y representación del conocimiento en el espacio estatal.",
       "keywords": [],
       "context": "Ciencias aplicadas › Inteligencia artificial y aprendizaje automático",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/artificial-intelligence/search-and-symbolic-reasoning/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/artificial-intelligence/machine-learning-foundations",
@@ -1864,7 +2943,8 @@
       "summary": "Aprendizaje supervisado y no supervisado, pérdida y generalización.",
       "keywords": [],
       "context": "Ciencias aplicadas › Inteligencia artificial y aprendizaje automático",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/artificial-intelligence/machine-learning-foundations/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/artificial-intelligence/neural-networks-and-deep-learning",
@@ -1874,7 +2954,8 @@
       "summary": "Backpropagation, arquitecturas y dinámicas de entrenamiento.",
       "keywords": [],
       "context": "Ciencias aplicadas › Inteligencia artificial y aprendizaje automático",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/artificial-intelligence/neural-networks-and-deep-learning/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/artificial-intelligence/language-models-and-nlp",
@@ -1884,7 +2965,8 @@
       "summary": "Tokenización, transformadores, y lo que un modelo de lenguaje está haciendo.",
       "keywords": [],
       "context": "Ciencias aplicadas › Inteligencia artificial y aprendizaje automático",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/artificial-intelligence/language-models-and-nlp/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/artificial-intelligence/agents-and-tool-use",
@@ -1894,7 +2976,8 @@
       "summary": "Arneses, llamadas de herramientas y desarrollo asistido por IA en la práctica.",
       "keywords": [],
       "context": "Ciencias aplicadas › Inteligencia artificial y aprendizaje automático",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/artificial-intelligence/agents-and-tool-use/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/artificial-intelligence/evaluation-and-alignment",
@@ -1904,7 +2987,8 @@
       "summary": "Parámetros, modos de fallo, seguridad y las cuestiones normativas.",
       "keywords": [],
       "context": "Ciencias aplicadas › Inteligencia artificial y aprendizaje automático",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/artificial-intelligence/evaluation-and-alignment/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/medicine-and-health-sciences/anatomy-and-physiology",
@@ -1914,7 +2998,8 @@
       "summary": "Estructura y función del cuerpo humano.",
       "keywords": [],
       "context": "Ciencias aplicadas › Medicina y ciencias de la salud",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/medicine-and-health-sciences/anatomy-and-physiology/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/medicine-and-health-sciences/biochemistry-and-pharmacology",
@@ -1924,7 +3009,8 @@
       "summary": "Acción farmacológica, metabolismo y dosis-respuesta.",
       "keywords": [],
       "context": "Ciencias aplicadas › Medicina y ciencias de la salud",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/medicine-and-health-sciences/biochemistry-and-pharmacology/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/medicine-and-health-sciences/pathophysiology-and-disease",
@@ -1934,7 +3020,8 @@
       "summary": "Mecanismos de enfermedad y principales categorías de enfermedades.",
       "keywords": [],
       "context": "Ciencias aplicadas › Medicina y ciencias de la salud",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/medicine-and-health-sciences/pathophysiology-and-disease/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/medicine-and-health-sciences/epidemiology-and-biostatistics",
@@ -1944,7 +3031,8 @@
       "summary": "Diseño de estudios, medidas de riesgo y detección.",
       "keywords": [],
       "context": "Ciencias aplicadas › Medicina y ciencias de la salud",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/medicine-and-health-sciences/epidemiology-and-biostatistics/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/medicine-and-health-sciences/clinical-practice-and-evidence",
@@ -1954,7 +3042,8 @@
       "summary": "Diagnóstico, ensayos, guías y ética clínica.",
       "keywords": [],
       "context": "Ciencias aplicadas › Medicina y ciencias de la salud",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/medicine-and-health-sciences/clinical-practice-and-evidence/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/medicine-and-health-sciences/public-health-and-health-systems",
@@ -1964,7 +3053,8 @@
       "summary": "Salud de la población, prevención y cómo se financia la atención.",
       "keywords": [],
       "context": "Ciencias aplicadas › Medicina y ciencias de la salud",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/medicine-and-health-sciences/public-health-and-health-systems/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/agriculture-and-food-systems/soil-science",
@@ -1974,7 +3064,8 @@
       "summary": "Formación, estructura, química y biología del suelo.",
       "keywords": [],
       "context": "Ciencias aplicadas › Agricultura y sistemas alimentarios",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/agriculture-and-food-systems/soil-science/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/agriculture-and-food-systems/plant-science-and-agronomy",
@@ -1984,7 +3075,8 @@
       "summary": "Fisiología de cultivos, cría y sistemas de cultivo.",
       "keywords": [],
       "context": "Ciencias aplicadas › Agricultura y sistemas alimentarios",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/agriculture-and-food-systems/plant-science-and-agronomy/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/agriculture-and-food-systems/water-and-nutrient-management",
@@ -1994,7 +3086,8 @@
       "summary": "Riego, fertilidad y pérdida de nutrientes.",
       "keywords": [],
       "context": "Ciencias aplicadas › Agricultura y sistemas alimentarios",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/agriculture-and-food-systems/water-and-nutrient-management/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/agriculture-and-food-systems/pests-and-integrated-management",
@@ -2004,7 +3097,8 @@
       "summary": "Plagas, patógenos y estrategias de control ecológico.",
       "keywords": [],
       "context": "Ciencias aplicadas › Agricultura y sistemas alimentarios",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/agriculture-and-food-systems/pests-and-integrated-management/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/agriculture-and-food-systems/agricultural-technology-and-data",
@@ -2014,7 +3108,8 @@
       "summary": "Sistemas de datos de detección, agricultura de precisión y agricultura.",
       "keywords": [],
       "context": "Ciencias aplicadas › Agricultura y sistemas alimentarios",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/agriculture-and-food-systems/agricultural-technology-and-data/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/agriculture-and-food-systems/food-systems-and-security",
@@ -2024,7 +3119,8 @@
       "summary": "Cadenas de suministro, mercados, residuos y acceso.",
       "keywords": [],
       "context": "Ciencias aplicadas › Agricultura y sistemas alimentarios",
-      "url": null
+      "url": "/es/knowledge/applied-sciences/agriculture-and-food-systems/food-systems-and-security/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/accounting-and-financial-statements",
@@ -2034,7 +3130,8 @@
       "summary": "La contabilidad de doble entrada y la lectura de las tres declaraciones.",
       "keywords": [],
       "context": "Disciplinas profesionales › Empresa y gestión",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/business-and-management/accounting-and-financial-statements/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/finance-and-capital",
@@ -2044,7 +3141,8 @@
       "summary": "Valor temporal del dinero, valoración y estructura de capital.",
       "keywords": [],
       "context": "Disciplinas profesionales › Empresa y gestión",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/business-and-management/finance-and-capital/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/marketing-and-customers",
@@ -2054,7 +3152,8 @@
       "summary": "Segmentación, posicionamiento, precios y canales.",
       "keywords": [],
       "context": "Disciplinas profesionales › Empresa y gestión",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/business-and-management/marketing-and-customers/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/operations-and-supply-chain",
@@ -2064,7 +3163,8 @@
       "summary": "Producción, cuellos de botella, inventario y colas.",
       "keywords": [],
       "context": "Disciplinas profesionales › Empresa y gestión",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/business-and-management/operations-and-supply-chain/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/strategy",
@@ -2074,7 +3174,8 @@
       "summary": "Ventaja competitiva, foso, y elegir lo que no hacer.",
       "keywords": [],
       "context": "Disciplinas profesionales › Empresa y gestión",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/business-and-management/strategy/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/organizational-behavior",
@@ -2084,7 +3185,8 @@
       "summary": "Motivación, equipos, cultura y diseño organizacional.",
       "keywords": [],
       "context": "Disciplinas profesionales › Empresa y gestión",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/business-and-management/organizational-behavior/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/leadership-and-people-management",
@@ -2094,7 +3196,8 @@
       "summary": "Contratación, retroalimentación, rendimiento y crecimiento de la gente.",
       "keywords": [],
       "context": "Disciplinas profesionales › Empresa y gestión",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/business-and-management/leadership-and-people-management/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/entrepreneurship",
@@ -2104,7 +3207,8 @@
       "summary": "Oportunidad, validación, recaudación de fondos y ejecución temprana.",
       "keywords": [],
       "context": "Disciplinas profesionales › Empresa y gestión",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/business-and-management/entrepreneurship/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/law/legal-systems-and-sources",
@@ -2114,7 +3218,8 @@
       "summary": "Derecho común vs. derecho civil, precedentes, estatutos y cómo leer un caso.",
       "keywords": [],
       "context": "Disciplinas profesionales › Derecho",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/law/legal-systems-and-sources/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/law/constitutional-law",
@@ -2124,7 +3229,8 @@
       "summary": "Estructura, derechos y revisión judicial.",
       "keywords": [],
       "context": "Disciplinas profesionales › Derecho",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/law/constitutional-law/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/law/contracts",
@@ -2134,7 +3240,8 @@
       "summary": "Formación, desempeño, incumplimiento y remedios.",
       "keywords": [],
       "context": "Disciplinas profesionales › Derecho",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/law/contracts/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/law/torts-and-liability",
@@ -2144,7 +3251,8 @@
       "summary": "Negligencia, deber, causalidad y daños.",
       "keywords": [],
       "context": "Disciplinas profesionales › Derecho",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/law/torts-and-liability/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/law/intellectual-property",
@@ -2154,7 +3262,8 @@
       "summary": "Derechos de autor, patentes, marcas comerciales, secretos comerciales y licencias.",
       "keywords": [],
       "context": "Disciplinas profesionales › Derecho",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/law/intellectual-property/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/law/regulation-and-administrative-law",
@@ -2164,7 +3273,8 @@
       "summary": "Agencias, elaboración de normas y cumplimiento.",
       "keywords": [],
       "context": "Disciplinas profesionales › Derecho",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/law/regulation-and-administrative-law/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/law/jurisprudence",
@@ -2174,7 +3284,8 @@
       "summary": "Lo que es la ley, y su relación con la moralidad.",
       "keywords": [],
       "context": "Disciplinas profesionales › Derecho",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/law/jurisprudence/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/education-and-pedagogy/learning-theory",
@@ -2184,7 +3295,8 @@
       "summary": "Comportamiento, constructivismo y carga cognitiva.",
       "keywords": [],
       "context": "Disciplinas profesionales › Educación y pedagogía",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/education-and-pedagogy/learning-theory/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/education-and-pedagogy/curriculum-design",
@@ -2194,7 +3306,8 @@
       "summary": "Objetivos, secuenciación y diseño atrasado.",
       "keywords": [],
       "context": "Disciplinas profesionales › Educación y pedagogía",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/education-and-pedagogy/curriculum-design/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/education-and-pedagogy/instructional-methods",
@@ -2204,7 +3317,8 @@
       "summary": "Instrucción directa, investigación y aprendizaje basado en proyectos.",
       "keywords": [],
       "context": "Disciplinas profesionales › Educación y pedagogía",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/education-and-pedagogy/instructional-methods/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/education-and-pedagogy/assessment-and-measurement",
@@ -2214,7 +3328,8 @@
       "summary": "Evaluación formativa y sumativa, fiabilidad y validez.",
       "keywords": [],
       "context": "Disciplinas profesionales › Educación y pedagogía",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/education-and-pedagogy/assessment-and-measurement/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/education-and-pedagogy/equity-and-access",
@@ -2224,7 +3339,8 @@
       "summary": "A quién llega la educación y las barreras que persisten.",
       "keywords": [],
       "context": "Disciplinas profesionales › Educación y pedagogía",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/education-and-pedagogy/equity-and-access/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/education-and-pedagogy/education-technology",
@@ -2234,7 +3350,8 @@
       "summary": "Herramientas, plataformas y afirmaciones que no sobreviven al escrutinio.",
       "keywords": [],
       "context": "Disciplinas profesionales › Educación y pedagogía",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/education-and-pedagogy/education-technology/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/public-policy/the-policy-process",
@@ -2244,7 +3361,8 @@
       "summary": "Establecimiento, formulación, adopción y retroalimentación de la agenda.",
       "keywords": [],
       "context": "Disciplinas profesionales › Políticas públicas y administración pública",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/public-policy/the-policy-process/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/public-policy/policy-analysis",
@@ -2254,7 +3372,8 @@
       "summary": "Definición de problemas, alternativas y criterios.",
       "keywords": [],
       "context": "Disciplinas profesionales › Políticas públicas y administración pública",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/public-policy/policy-analysis/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/public-policy/cost-benefit-and-welfare",
@@ -2264,7 +3383,8 @@
       "summary": "Efectos de valoración, descuento y distribución.",
       "keywords": [],
       "context": "Disciplinas profesionales › Políticas públicas y administración pública",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/public-policy/cost-benefit-and-welfare/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/public-policy/program-evaluation",
@@ -2274,7 +3394,8 @@
       "summary": "Modelos lógicos, evaluación de impacto y medición de lo que cambió.",
       "keywords": [],
       "context": "Disciplinas profesionales › Políticas públicas y administración pública",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/public-policy/program-evaluation/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/public-policy/public-administration-and-implementation",
@@ -2284,7 +3405,8 @@
       "summary": "¿Por qué falla la política bien diseñada en la ejecución?",
       "keywords": [],
       "context": "Disciplinas profesionales › Políticas públicas y administración pública",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/public-policy/public-administration-and-implementation/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/public-policy/ethics-and-distributive-justice",
@@ -2294,7 +3416,8 @@
       "summary": "Quién soporta los costos, quién recibe beneficios, y por qué motivos.",
       "keywords": [],
       "context": "Disciplinas profesionales › Políticas públicas y administración pública",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/public-policy/ethics-and-distributive-justice/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/design/design-fundamentals",
@@ -2304,7 +3427,8 @@
       "summary": "Jerarquía, contraste, alineación y gramática visual.",
       "keywords": [],
       "context": "Disciplinas profesionales › Diseño",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/design/design-fundamentals/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/design/typography-and-layout",
@@ -2314,7 +3438,8 @@
       "summary": "Escribe anatomía, escala, cuadrículas y ritmo.",
       "keywords": [],
       "context": "Disciplinas profesionales › Diseño",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/design/typography-and-layout/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/design/interaction-and-usability",
@@ -2324,7 +3449,8 @@
       "summary": "Asequibilidad, retroalimentación y pruebas de usabilidad.",
       "keywords": [],
       "context": "Disciplinas profesionales › Diseño",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/design/interaction-and-usability/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/design/accessibility-and-inclusive-design",
@@ -2334,7 +3460,8 @@
       "summary": "WCAG, tecnología de asistencia y diseño para gama.",
       "keywords": [],
       "context": "Disciplinas profesionales › Diseño",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/design/accessibility-and-inclusive-design/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/design/design-systems",
@@ -2344,7 +3471,8 @@
       "summary": "Tokens, componentes y documentación como producto.",
       "keywords": [],
       "context": "Disciplinas profesionales › Diseño",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/design/design-systems/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/design/service-and-systems-design",
@@ -2354,7 +3482,8 @@
       "summary": "Viajes, puntos de contacto y diseño de todo el servicio.",
       "keywords": [],
       "context": "Disciplinas profesionales › Diseño",
-      "url": null
+      "url": "/es/knowledge/professional-disciplines/design/service-and-systems-design/",
+      "chunks": []
     },
     {
       "id": "interdisciplinary-fields",
@@ -2667,12 +3796,22 @@
     "group": "Grupo de materias",
     "topic": "Tema",
     "collection": "Colección",
-    "field": "Campo interdisciplinario"
+    "field": "Campo interdisciplinario",
+    "chunk": "Unidad de aprendizaje"
   },
   "browse_subjects": "Explorar materias",
   "subject_placeholder": "Buscar en esta disciplina…",
   "browse_topics": "Explorar temas",
   "topic_placeholder": "Buscar en esta materia…",
   "browse_fields": "Explorar campos",
-  "field_placeholder": "Buscar campos interdisciplinarios…"
+  "field_placeholder": "Buscar campos interdisciplinarios…",
+  "chunk_types": {
+    "term": "Término",
+    "question": "Pregunta",
+    "cloze": "Texto con huecos",
+    "image": "Imagen"
+  },
+  "show_answer": "Mostrar respuesta",
+  "topic_empty": "El material de aprendizaje de este tema está en preparación.",
+  "chunk_search": "Buscar en este tema…"
 }

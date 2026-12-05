@@ -34,14 +34,7 @@ layout: base
 </header>
 <section class="section knowledge-index" aria-label="{{ page_heading | escape }}">
   <div class="container" data-knowledge-search data-scope="{{ page.catalog_scope | escape }}" data-default-kind="{{ default_kind }}" data-browse-heading="{{ browse_heading | escape }}">
-    <div class="knowledge-search" hidden>
-      <label class="visually-hidden" for="knowledge-query">{{ catalog.search_label | escape }}</label>
-      <div class="knowledge-search-field">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-        <input id="knowledge-query" type="search" placeholder="{{ search_placeholder | escape }}" autocomplete="off" aria-controls="knowledge-grid">
-        <button type="button" class="knowledge-search-clear" hidden>{{ catalog.clear | escape }}</button>
-      </div>
-    </div>
+    {% include knowledge_search_field.html label=catalog.search_label placeholder=search_placeholder controls='knowledge-grid' %}
     <div class="knowledge-grid-heading"><h2 data-results-heading>{{ browse_heading | escape }}</h2><p class="knowledge-search-status" role="status" aria-live="polite" aria-atomic="true"></p></div>
     <ul id="knowledge-grid" class="knowledge-grid" role="list">
       {% for entry in display_entries %}

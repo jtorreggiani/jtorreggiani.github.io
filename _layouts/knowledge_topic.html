@@ -1,0 +1,33 @@
+---
+layout: base
+---
+{% include knowledge_locale.html %}
+{% assign catalog = site.data.knowledge_catalog[page.lang] %}
+{% assign topic = catalog.entries | where: 'id', page.catalog_scope | first %}
+{% assign subject = catalog.entries | where: 'id', topic.parent_id | first %}
+<header class="page-header knowledge-index-header">
+  <div class="container">
+    <a class="knowledge-back" href="{{ subject.url | relative_url }}">← {{ subject.title | escape }}</a>
+    <h1 class="page-title">{{ topic.title | escape }}</h1>
+    <p class="knowledge-intro">{{ topic.summary | escape }}</p>
+  </div>
+</header>
+<section class="section knowledge-topic" aria-label="{{ topic.title | escape }}">
+  <div class="container" data-topic-search data-count-label="{{ catalog.count | escape }}">
+    {% if topic.chunks.size > 0 %}
+    {% include knowledge_search_field.html label=catalog.chunk_search placeholder=catalog.chunk_search controls='knowledge-chunks' %}
+    <p class="knowledge-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <ol class="knowledge-chunks" id="knowledge-chunks" role="list">
+    {% for chunk in topic.chunks %}
+      <li>
+      {% include knowledge_chunk.html chunk=chunk %}
+      </li>
+    {% endfor %}
+    </ol>
+    <p data-search-empty hidden>{{ catalog.empty | escape }}</p>
+    {% else %}
+      <p class="knowledge-topic-empty">{{ catalog.topic_empty | escape }}</p>
+    {% endif %}
+  </div>
+</section>
+<script src="{{ '/js/knowledge-topic-search.js' | relative_url }}" defer></script>

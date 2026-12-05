@@ -3193,3 +3193,18 @@ html.js.reveal-enabled .knowledge-index .section {
 .knowledge-card h3 a::after { content: ''; position: absolute; inset: 0; border-radius: .75rem; }
 .knowledge-card:has(a):hover { border-color: var(--color-border-strong); }
 .knowledge-card:has(a:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+/* Ordered topic chunks share one reading column and stable link targets. */
+.knowledge-topic { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+.knowledge-chunks { display: flex; flex-direction: column; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.knowledge-chunk { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--color-border); border-radius: .75rem; background: var(--color-bg-elevated); scroll-margin-top: 6rem; }
+.knowledge-topic .knowledge-search-status:not(:empty) { margin: -1rem 0 1.5rem; }
+.knowledge-chunk > p:last-child, .knowledge-chunk details p:last-child { margin-bottom: 0; }
+.knowledge-chunk h2 { margin: 0 0 1rem; font-size: 1.4rem; line-height: 1.4; }
+.knowledge-chunk p, .knowledge-chunk figcaption { line-height: 1.75; }
+.knowledge-chunk details { margin-top: 1rem; }
+.knowledge-chunk summary { cursor: pointer; font-weight: 600; }
+.knowledge-chunk figure { margin: 0; }
+.knowledge-chunk img { display: block; width: 100%; height: auto; margin-block: 1rem; }
+.knowledge-chunk figcaption { color: var(--color-text-secondary); }
+.knowledge-topic-empty { color: var(--color-text-secondary); }

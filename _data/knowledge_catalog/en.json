@@ -465,7 +465,50 @@
       "summary": "Number systems, operations, and place value.",
       "keywords": [],
       "context": "Formal Sciences › Mathematics",
-      "url": null
+      "url": "/knowledge/formal-sciences/mathematics/arithmetic-and-number/",
+      "chunks": [
+        {
+          "id": "place-value",
+          "type": "term",
+          "term": "Place value",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "answer": "The value a digit represents because of its position in a number. In 4,703, the 7 represents 700.",
+          "question": "What is the meaning of place value?"
+        },
+        {
+          "id": "identify-hundreds",
+          "type": "question",
+          "question": "What value does the 7 represent in 4,703?",
+          "answer": "700, or seven hundreds.",
+          "source_ids": [
+            "arithmetic-operations"
+          ]
+        },
+        {
+          "id": "expanded-form",
+          "type": "cloze",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "text": "4,703 = 4,000 + {{blank}} + 3",
+          "answer": "700",
+          "question": "Which number fills the blank in this expanded form?"
+        },
+        {
+          "id": "place-value-diagram",
+          "type": "image",
+          "title": "A place-value diagram",
+          "image": "/img/knowledge/place-value.svg",
+          "alt": "The digits 4, 7, 0, and 3 above their respective values 4000, 700, 0, and 3.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "answer": "Add the value contributed by each digit: 4,000 + 700 + 0 + 3 = 4,703.",
+          "question": "How do the four values in this place-value diagram combine to form the number?"
+        }
+      ]
     },
     {
       "id": "formal-sciences/mathematics/algebra",
@@ -475,7 +518,8 @@
       "summary": "Variables, equations, and functions as objects in their own right.",
       "keywords": [],
       "context": "Formal Sciences › Mathematics",
-      "url": null
+      "url": "/knowledge/formal-sciences/mathematics/algebra/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/mathematics/geometry-and-trigonometry",
@@ -485,7 +529,8 @@
       "summary": "Shape, measure, angle, and the unit circle.",
       "keywords": [],
       "context": "Formal Sciences › Mathematics",
-      "url": null
+      "url": "/knowledge/formal-sciences/mathematics/geometry-and-trigonometry/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/mathematics/calculus",
@@ -495,7 +540,8 @@
       "summary": "Limits, derivatives, integrals — the mathematics of continuous change.",
       "keywords": [],
       "context": "Formal Sciences › Mathematics",
-      "url": null
+      "url": "/knowledge/formal-sciences/mathematics/calculus/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/mathematics/linear-algebra",
@@ -505,7 +551,8 @@
       "summary": "Vectors, matrices, and linear transformations.",
       "keywords": [],
       "context": "Formal Sciences › Mathematics",
-      "url": null
+      "url": "/knowledge/formal-sciences/mathematics/linear-algebra/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/mathematics/discrete-mathematics",
@@ -515,7 +562,8 @@
       "summary": "Sets, combinatorics, recursion, and graphs.",
       "keywords": [],
       "context": "Formal Sciences › Mathematics",
-      "url": null
+      "url": "/knowledge/formal-sciences/mathematics/discrete-mathematics/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/logic/informal-reasoning-and-fallacies",
@@ -525,17 +573,916 @@
       "summary": "Argument structure and the common ways it fails, before any notation.",
       "keywords": [],
       "context": "Formal Sciences › Logic",
-      "url": null
+      "url": "/knowledge/formal-sciences/logic/informal-reasoning-and-fallacies/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/logic/propositional-logic",
       "kind": "topic",
       "parent_id": "formal-sciences/logic",
       "title": "Propositional Logic",
-      "summary": "Connectives, truth tables, and validity.",
+      "summary": "Classical two-valued logic: propositions, connectives, truth tables, equivalence, inference, proofs, and satisfiability.",
       "keywords": [],
       "context": "Formal Sciences › Logic",
-      "url": null
+      "url": "/knowledge/formal-sciences/logic/propositional-logic/",
+      "chunks": [
+        {
+          "id": "proposition",
+          "type": "term",
+          "question": "What does “proposition” mean in propositional logic?",
+          "answer": "A statement that can be true or false. Classical logic assigns exactly one of these truth values.",
+          "source_ids": [
+            "logic-statements",
+            "logic-symbolization"
+          ],
+          "term": "proposition"
+        },
+        {
+          "id": "question-not-proposition",
+          "type": "question",
+          "question": "Why is “Close the window!” not a proposition?",
+          "answer": "It is a command, not a claim with a truth value.",
+          "source_ids": [
+            "logic-statements",
+            "logic-symbolization"
+          ]
+        },
+        {
+          "id": "atomic-proposition",
+          "type": "term",
+          "question": "What does “atomic proposition” mean in propositional logic?",
+          "answer": "A proposition treated as a single unit, without analyzing internal logical structure.",
+          "source_ids": [
+            "logic-statements",
+            "logic-symbolization"
+          ],
+          "term": "atomic proposition"
+        },
+        {
+          "id": "symbolization-key",
+          "type": "question",
+          "question": "What does a symbolization key specify?",
+          "answer": "Which proposition each letter represents, for example P: the door is open.",
+          "source_ids": [
+            "logic-statements",
+            "logic-symbolization"
+          ]
+        },
+        {
+          "id": "well-formed-formula",
+          "type": "term",
+          "question": "What does “well-formed formula” mean in propositional logic?",
+          "answer": "An expression built according to the language’s formation rules.",
+          "source_ids": [
+            "logic-syntax"
+          ],
+          "term": "well-formed formula"
+        },
+        {
+          "id": "main-connective",
+          "type": "term",
+          "question": "What does “main connective” mean in propositional logic?",
+          "answer": "The outermost connective: the operation applied last when evaluating the formula.",
+          "source_ids": [
+            "logic-syntax"
+          ],
+          "term": "main connective"
+        },
+        {
+          "id": "main-connective-example",
+          "type": "question",
+          "question": "What is the main connective of ¬(P ∨ Q) → R?",
+          "answer": "→. Its antecedent is ¬(P ∨ Q), and its consequent is R.",
+          "source_ids": [
+            "logic-syntax"
+          ]
+        },
+        {
+          "id": "negation-scope",
+          "type": "question",
+          "question": "Does ¬P ∧ Q mean the same thing as ¬(P ∧ Q)?",
+          "answer": "No. The first negates only P; the second negates the entire conjunction.",
+          "source_ids": [
+            "logic-syntax"
+          ]
+        },
+        {
+          "id": "valuation",
+          "type": "term",
+          "question": "What does “valuation” mean in propositional logic?",
+          "answer": "An assignment of true or false to each atomic proposition; connectives then determine compound truth values.",
+          "source_ids": [
+            "logic-complete-tables"
+          ],
+          "term": "valuation"
+        },
+        {
+          "id": "truth-value-notation",
+          "type": "question",
+          "question": "What do T and F mean in the truth tables on these cards?",
+          "answer": "T means true; F means false. They denote truth values, not proposition letters.",
+          "source_ids": [
+            "logic-truth-tables"
+          ]
+        },
+        {
+          "id": "negation",
+          "type": "term",
+          "question": "What does “negation (¬P)” mean in propositional logic?",
+          "answer": "The claim that P is false; it reverses P’s truth value.",
+          "source_ids": [
+            "logic-truth-tables"
+          ],
+          "term": "negation (¬P)"
+        },
+        {
+          "id": "conjunction",
+          "type": "term",
+          "question": "What does “conjunction (P ∧ Q)” mean in propositional logic?",
+          "answer": "A compound that is true exactly when both conjuncts are true.",
+          "source_ids": [
+            "logic-truth-tables"
+          ],
+          "term": "conjunction (P ∧ Q)"
+        },
+        {
+          "id": "disjunction",
+          "type": "term",
+          "question": "What does “inclusive disjunction (P ∨ Q)” mean in propositional logic?",
+          "answer": "A compound true when at least one disjunct is true, including when both are true.",
+          "source_ids": [
+            "logic-truth-tables"
+          ],
+          "term": "inclusive disjunction (P ∨ Q)"
+        },
+        {
+          "id": "conditional",
+          "type": "term",
+          "question": "What does “material conditional (P → Q)” mean in propositional logic?",
+          "answer": "A compound false only when P is true and Q is false.",
+          "source_ids": [
+            "logic-truth-tables"
+          ],
+          "term": "material conditional (P → Q)"
+        },
+        {
+          "id": "biconditional",
+          "type": "term",
+          "question": "What does “biconditional (P ↔ Q)” mean in propositional logic?",
+          "answer": "A compound true exactly when P and Q have the same truth value.",
+          "source_ids": [
+            "logic-truth-tables"
+          ],
+          "term": "biconditional (P ↔ Q)"
+        },
+        {
+          "id": "conditional-false-row",
+          "type": "cloze",
+          "question": "Which truth value fills the blank?",
+          "answer": "F",
+          "source_ids": [
+            "logic-truth-tables"
+          ],
+          "text": "P → Q is false exactly when P is T and Q is {{blank}}."
+        },
+        {
+          "id": "false-antecedent",
+          "type": "question",
+          "question": "If P is false and Q is false, what is the truth value of P → Q?",
+          "answer": "True. A material conditional fails only in the T-to-F case.",
+          "source_ids": [
+            "logic-truth-tables"
+          ]
+        },
+        {
+          "id": "antecedent-consequent",
+          "type": "question",
+          "question": "In P → Q, which part is the antecedent and which is the consequent?",
+          "answer": "P is the antecedent; Q is the consequent.",
+          "source_ids": [
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "conditional-not-cause",
+          "type": "question",
+          "question": "Does P → Q by itself claim that P causes Q?",
+          "answer": "No. The material conditional specifies truth conditions, not a causal connection.",
+          "source_ids": [
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "exclusive-or",
+          "type": "question",
+          "question": "How can “P or Q, but not both” be expressed using ∧, ∨, and ¬?",
+          "answer": "(P ∨ Q) ∧ ¬(P ∧ Q).",
+          "source_ids": [
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "translate-if",
+          "type": "question",
+          "question": "Let R mean “it rains” and W mean “the path is wet.” How do you symbolize “If it rains, the path is wet”?",
+          "answer": "R → W.",
+          "source_ids": [
+            "logic-symbolization",
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "translate-only-if",
+          "type": "question",
+          "question": "How do you symbolize “P only if Q”?",
+          "answer": "P → Q. Q is required for P.",
+          "source_ids": [
+            "logic-symbolization",
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "translate-if-reversed",
+          "type": "question",
+          "question": "How do you symbolize “P if Q”?",
+          "answer": "Q → P. The clause following “if” supplies the antecedent.",
+          "source_ids": [
+            "logic-symbolization",
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "necessary-sufficient",
+          "type": "question",
+          "question": "In P → Q, which condition is sufficient for which, and which is necessary?",
+          "answer": "P is sufficient for Q; Q is necessary for P.",
+          "source_ids": [
+            "logic-symbolization",
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "translate-neither",
+          "type": "question",
+          "question": "How do you symbolize “Neither P nor Q”?",
+          "answer": "¬P ∧ ¬Q, equivalently ¬(P ∨ Q).",
+          "source_ids": [
+            "logic-symbolization",
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "translate-not-both",
+          "type": "question",
+          "question": "How do you symbolize “Not both P and Q”?",
+          "answer": "¬(P ∧ Q). This still allows either one to be true.",
+          "source_ids": [
+            "logic-symbolization",
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "translate-unless",
+          "type": "question",
+          "question": "On the usual inclusive reading, how do you symbolize “P unless Q”?",
+          "answer": "¬Q → P, equivalently P ∨ Q. It does not exclude both being true.",
+          "source_ids": [
+            "logic-symbolization",
+            "logic-connectives"
+          ]
+        },
+        {
+          "id": "table-row-count",
+          "type": "question",
+          "question": "How many rows does a complete truth table with n distinct atomic propositions need?",
+          "answer": "2ⁿ rows, because each atom has two possible truth values.",
+          "source_ids": [
+            "logic-complete-tables"
+          ]
+        },
+        {
+          "id": "distinct-atoms",
+          "type": "question",
+          "question": "How many rows are needed for (P ∧ Q) → (P ∨ R)?",
+          "answer": "8: there are three distinct atoms, P, Q, and R. Repeated occurrences do not add atoms.",
+          "source_ids": [
+            "logic-complete-tables"
+          ]
+        },
+        {
+          "id": "evaluate-compound",
+          "type": "question",
+          "question": "If P = T, Q = F, and R = F, what is (P ∧ ¬Q) → R?",
+          "answer": "F. ¬Q is T, so the antecedent is T while R is F.",
+          "source_ids": [
+            "logic-complete-tables"
+          ]
+        },
+        {
+          "id": "evaluate-biconditional",
+          "type": "question",
+          "question": "If P = F and Q = T, what is ¬P ↔ Q?",
+          "answer": "T. Both ¬P and Q are true.",
+          "source_ids": [
+            "logic-complete-tables"
+          ]
+        },
+        {
+          "id": "tautology",
+          "type": "term",
+          "question": "What does “tautology” mean in propositional logic?",
+          "answer": "A formula true under every valuation.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ],
+          "term": "tautology"
+        },
+        {
+          "id": "contradiction",
+          "type": "term",
+          "question": "What does “contradiction” mean in propositional logic?",
+          "answer": "A formula false under every valuation.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ],
+          "term": "contradiction"
+        },
+        {
+          "id": "contingency",
+          "type": "term",
+          "question": "What does “contingency” mean in propositional logic?",
+          "answer": "A formula true under some valuations and false under others.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ],
+          "term": "contingency"
+        },
+        {
+          "id": "satisfiability",
+          "type": "term",
+          "question": "What does “satisfiability” mean in propositional logic?",
+          "answer": "Having at least one valuation that makes a formula, or every member of a set, true.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ],
+          "term": "satisfiability"
+        },
+        {
+          "id": "logical-equivalence",
+          "type": "term",
+          "question": "What does “logical equivalence” mean in propositional logic?",
+          "answer": "Two formulas agree in truth value under every valuation.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ],
+          "term": "logical equivalence"
+        },
+        {
+          "id": "semantic-entailment",
+          "type": "term",
+          "question": "What does “semantic entailment (Γ ⊨ Q)” mean in propositional logic?",
+          "answer": "Every valuation making all premises in Γ true also makes Q true.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ],
+          "term": "semantic entailment (Γ ⊨ Q)"
+        },
+        {
+          "id": "classify-excluded-middle",
+          "type": "question",
+          "question": "How is P ∨ ¬P classified in classical propositional logic?",
+          "answer": "As a tautology: one of P and ¬P is true under every valuation.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "classify-contradiction",
+          "type": "question",
+          "question": "How is P ∧ ¬P classified?",
+          "answer": "As a contradiction: no valuation makes both conjuncts true.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "contingent-conditional",
+          "type": "question",
+          "question": "Why is P → Q contingent?",
+          "answer": "It is false at P = T, Q = F, but true at P = T, Q = T.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "joint-satisfiability",
+          "type": "question",
+          "question": "Are P ∨ Q and ¬P jointly satisfiable?",
+          "answer": "Yes: P = F, Q = T makes both true.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "individual-versus-joint",
+          "type": "question",
+          "question": "Does each formula being satisfiable imply that the whole set is jointly satisfiable?",
+          "answer": "No. P and ¬P are individually satisfiable but cannot both be true.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "countervaluation",
+          "type": "question",
+          "question": "What must a countervaluation to an argument make true and false?",
+          "answer": "All premises true and the conclusion false.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "validity-counterexample",
+          "type": "cloze",
+          "question": "Which word completes the test for invalidity?",
+          "answer": "false",
+          "source_ids": [
+            "logic-partial-tables"
+          ],
+          "text": "A countervaluation makes every premise true and the conclusion {{blank}}."
+        },
+        {
+          "id": "conditional-equivalence",
+          "type": "question",
+          "question": "How can P → Q be rewritten without →?",
+          "answer": "¬P ∨ Q.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "negated-conditional",
+          "type": "question",
+          "question": "What is the negation of P → Q equivalent to?",
+          "answer": "P ∧ ¬Q.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "biconditional-equivalence",
+          "type": "question",
+          "question": "How can P ↔ Q be written as two conditionals?",
+          "answer": "(P → Q) ∧ (Q → P).",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "contrapositive",
+          "type": "question",
+          "question": "What is the contrapositive of P → Q?",
+          "answer": "¬Q → ¬P. It is logically equivalent to the original conditional.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "converse-not-equivalent",
+          "type": "question",
+          "question": "Is the converse Q → P equivalent to P → Q?",
+          "answer": "No. At P = F, Q = T, P → Q is true but Q → P is false.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "de-morgan-and",
+          "type": "question",
+          "question": "What does De Morgan’s law turn ¬(P ∧ Q) into?",
+          "answer": "¬P ∨ ¬Q.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "de-morgan-or",
+          "type": "question",
+          "question": "What does De Morgan’s law turn ¬(P ∨ Q) into?",
+          "answer": "¬P ∧ ¬Q.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "double-negation",
+          "type": "cloze",
+          "question": "Which formula fills the blank in classical logic?",
+          "answer": "P",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ],
+          "text": "¬¬P ≡ {{blank}}"
+        },
+        {
+          "id": "distribute-and",
+          "type": "question",
+          "question": "What is P ∧ (Q ∨ R) equivalent to after distributing ∧?",
+          "answer": "(P ∧ Q) ∨ (P ∧ R).",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "distribute-or",
+          "type": "question",
+          "question": "What is P ∨ (Q ∧ R) equivalent to after distributing ∨?",
+          "answer": "(P ∨ Q) ∧ (P ∨ R).",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "absorption",
+          "type": "question",
+          "question": "What simpler formula is equivalent to P ∧ (P ∨ Q)?",
+          "answer": "P. If P is true the whole formula is true; if P is false it is false.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ]
+        },
+        {
+          "id": "modus-ponens",
+          "type": "question",
+          "question": "What follows from P → Q and P by modus ponens?",
+          "answer": "Q.",
+          "source_ids": [
+            "logic-valid-patterns"
+          ]
+        },
+        {
+          "id": "modus-tollens",
+          "type": "question",
+          "question": "What follows from P → Q and ¬Q by modus tollens?",
+          "answer": "¬P.",
+          "source_ids": [
+            "logic-valid-patterns"
+          ]
+        },
+        {
+          "id": "hypothetical-syllogism",
+          "type": "question",
+          "question": "What follows from P → Q and Q → R by hypothetical syllogism?",
+          "answer": "P → R.",
+          "source_ids": [
+            "logic-valid-patterns"
+          ]
+        },
+        {
+          "id": "disjunctive-syllogism",
+          "type": "question",
+          "question": "What follows from P ∨ Q and ¬P by disjunctive syllogism?",
+          "answer": "Q.",
+          "source_ids": [
+            "logic-valid-patterns"
+          ]
+        },
+        {
+          "id": "affirming-consequent",
+          "type": "question",
+          "question": "Why is inferring P from P → Q and Q invalid?",
+          "answer": "P = F, Q = T makes both premises true and P false. This is affirming the consequent.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "denying-antecedent",
+          "type": "question",
+          "question": "Why is inferring ¬Q from P → Q and ¬P invalid?",
+          "answer": "P = F, Q = T makes both premises true and ¬Q false. This is denying the antecedent.",
+          "source_ids": [
+            "logic-partial-tables"
+          ]
+        },
+        {
+          "id": "valid-not-true",
+          "type": "question",
+          "question": "Does a valid argument have to have true premises?",
+          "answer": "No. Validity excludes true premises with a false conclusion; it does not assert that the premises are actually true.",
+          "source_ids": [
+            "logic-semantic-concepts",
+            "logic-soundness"
+          ]
+        },
+        {
+          "id": "sound-argument",
+          "type": "question",
+          "question": "What makes an argument sound?",
+          "answer": "It is valid and all its premises are true.",
+          "source_ids": [
+            "logic-semantic-concepts",
+            "logic-soundness"
+          ]
+        },
+        {
+          "id": "inconsistent-premises",
+          "type": "question",
+          "question": "In classical logic, what follows from an unsatisfiable set of premises?",
+          "answer": "Every formula is semantically entailed: no valuation makes all those premises true and any conclusion false.",
+          "source_ids": [
+            "logic-semantic-concepts",
+            "logic-soundness"
+          ]
+        },
+        {
+          "id": "entailment-versus-conditional",
+          "type": "question",
+          "question": "What distinguishes P ⊨ Q from the formula P → Q?",
+          "answer": "⊨ states a relation across all valuations; → is a connective inside a formula evaluated at a valuation.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ]
+        },
+        {
+          "id": "entailment-sat-test",
+          "type": "question",
+          "question": "How can Γ ⊨ Q be tested using satisfiability?",
+          "answer": "Test whether Γ together with ¬Q is unsatisfiable.",
+          "source_ids": [
+            "logic-semantic-concepts"
+          ]
+        },
+        {
+          "id": "derivation",
+          "type": "term",
+          "question": "What does “derivation (Γ ⊢ Q)” mean in propositional logic?",
+          "answer": "A rule-governed proof of Q from the premises Γ in a specified proof system.",
+          "source_ids": [
+            "logic-natural-deduction"
+          ],
+          "term": "derivation (Γ ⊢ Q)"
+        },
+        {
+          "id": "conjunction-introduction",
+          "type": "question",
+          "question": "What may you infer when you have proved both P and Q?",
+          "answer": "P ∧ Q, by conjunction introduction.",
+          "source_ids": [
+            "logic-deduction-rules"
+          ]
+        },
+        {
+          "id": "conjunction-elimination",
+          "type": "question",
+          "question": "What may you infer from P ∧ Q by conjunction elimination?",
+          "answer": "Either conjunct individually: P or Q.",
+          "source_ids": [
+            "logic-deduction-rules"
+          ]
+        },
+        {
+          "id": "disjunction-introduction",
+          "type": "question",
+          "question": "May you infer P ∨ Q from P without proving Q?",
+          "answer": "Yes. P alone makes the inclusive disjunction true.",
+          "source_ids": [
+            "logic-deduction-rules"
+          ]
+        },
+        {
+          "id": "conditional-proof",
+          "type": "question",
+          "question": "How do you prove P → Q by conditional introduction?",
+          "answer": "Temporarily assume P, derive Q, then discharge that assumption.",
+          "source_ids": [
+            "logic-deduction-rules"
+          ]
+        },
+        {
+          "id": "negation-proof",
+          "type": "question",
+          "question": "How do you prove ¬P by negation introduction?",
+          "answer": "Assume P, derive a contradiction, and discharge the assumption.",
+          "source_ids": [
+            "logic-deduction-rules"
+          ]
+        },
+        {
+          "id": "proof-by-cases",
+          "type": "question",
+          "question": "Given P ∨ Q, what is needed to infer R by proof by cases?",
+          "answer": "Derive R from an assumption of P and also from an assumption of Q, then discharge both case assumptions.",
+          "source_ids": [
+            "logic-deduction-rules"
+          ]
+        },
+        {
+          "id": "subproof-scope",
+          "type": "question",
+          "question": "Can a line dependent on a closed subproof assumption be cited freely outside that subproof?",
+          "answer": "No. Only an allowed rule may discharge the assumption and export an appropriate result.",
+          "source_ids": [
+            "logic-deduction-rules"
+          ]
+        },
+        {
+          "id": "proof-soundness",
+          "type": "question",
+          "question": "What does soundness of a proof system guarantee?",
+          "answer": "If Γ ⊢ Q, then Γ ⊨ Q: its derivations preserve semantic consequence.",
+          "source_ids": [
+            "logic-proof-correspondence"
+          ]
+        },
+        {
+          "id": "proof-completeness",
+          "type": "question",
+          "question": "What does completeness of classical propositional natural deduction guarantee?",
+          "answer": "If Γ ⊨ Q, then Γ ⊢ Q: every semantic consequence has a derivation.",
+          "source_ids": [
+            "logic-proof-correspondence"
+          ]
+        },
+        {
+          "id": "literal",
+          "type": "term",
+          "question": "What does “literal” mean in propositional logic?",
+          "answer": "An atom or its negation, such as P or ¬P.",
+          "source_ids": [
+            "logic-normal-forms"
+          ],
+          "term": "literal"
+        },
+        {
+          "id": "cnf",
+          "type": "term",
+          "question": "What does “conjunctive normal form (CNF)” mean in propositional logic?",
+          "answer": "A conjunction of clauses, where each clause is a disjunction of literals. Single-literal clauses are allowed.",
+          "source_ids": [
+            "logic-normal-forms"
+          ],
+          "term": "conjunctive normal form (CNF)"
+        },
+        {
+          "id": "dnf",
+          "type": "term",
+          "question": "What does “disjunctive normal form (DNF)” mean in propositional logic?",
+          "answer": "A disjunction of terms, each a conjunction of literals. Single-literal terms are allowed.",
+          "source_ids": [
+            "logic-normal-forms"
+          ],
+          "term": "disjunctive normal form (DNF)"
+        },
+        {
+          "id": "recognize-cnf",
+          "type": "question",
+          "question": "Is (P ∨ ¬Q) ∧ (R ∨ Q) in conjunctive normal form?",
+          "answer": "Yes. It is a conjunction of two clauses made of literals.",
+          "source_ids": [
+            "logic-normal-forms"
+          ]
+        },
+        {
+          "id": "convert-cnf",
+          "type": "question",
+          "question": "What is a CNF equivalent of P → (Q ∧ R)?",
+          "answer": "(¬P ∨ Q) ∧ (¬P ∨ R). Eliminate →, then distribute ∨ over ∧.",
+          "source_ids": [
+            "logic-normal-forms"
+          ]
+        },
+        {
+          "id": "dnf-true-row",
+          "type": "question",
+          "question": "Which conjunction represents exactly the row P = T, Q = F, R = T?",
+          "answer": "P ∧ ¬Q ∧ R. A canonical DNF joins such conjunctions for the true rows with ∨.",
+          "source_ids": [
+            "logic-normal-forms"
+          ]
+        },
+        {
+          "id": "functional-completeness",
+          "type": "term",
+          "question": "What does “functional completeness” mean in propositional logic?",
+          "answer": "A set of connectives can express every truth function of finitely many inputs.",
+          "source_ids": [
+            "logic-functional-completeness"
+          ],
+          "term": "functional completeness"
+        },
+        {
+          "id": "complete-connective-set",
+          "type": "question",
+          "question": "Is {¬, ∧} functionally complete?",
+          "answer": "Yes. For example, P ∨ Q can be expressed as ¬(¬P ∧ ¬Q).",
+          "source_ids": [
+            "logic-functional-completeness"
+          ]
+        },
+        {
+          "id": "nand-definition",
+          "type": "question",
+          "question": "When is the NAND formula P ↑ Q false?",
+          "answer": "Only when both P and Q are true: P ↑ Q means ¬(P ∧ Q).",
+          "source_ids": [
+            "logic-functional-completeness"
+          ]
+        },
+        {
+          "id": "nand-negation",
+          "type": "question",
+          "question": "How can NAND alone express ¬P?",
+          "answer": "P ↑ P. Since P ∧ P is equivalent to P, negating it gives ¬P.",
+          "source_ids": [
+            "logic-functional-completeness"
+          ]
+        },
+        {
+          "id": "truth-function-count",
+          "type": "question",
+          "question": "How many distinct binary truth functions are there?",
+          "answer": "16. Four input rows each allow two output values, giving 2⁴.",
+          "source_ids": [
+            "logic-functional-completeness"
+          ]
+        },
+        {
+          "id": "sat-definition",
+          "type": "question",
+          "question": "What question does propositional SAT ask?",
+          "answer": "Whether some valuation makes the input formula true.",
+          "source_ids": [
+            "logic-complete-tables",
+            "logic-semantic-concepts"
+          ]
+        },
+        {
+          "id": "decidability",
+          "type": "question",
+          "question": "Why is propositional validity decidable by truth tables?",
+          "answer": "Each finite formula contains finitely many atoms, so checking all valuations terminates.",
+          "source_ids": [
+            "logic-complete-tables",
+            "logic-semantic-concepts"
+          ]
+        },
+        {
+          "id": "decision-cost",
+          "type": "question",
+          "question": "Why can complete truth tables become impractical as the number of atoms grows?",
+          "answer": "The number of rows is 2ⁿ: every additional atom doubles it.",
+          "source_ids": [
+            "logic-complete-tables",
+            "logic-semantic-concepts"
+          ]
+        },
+        {
+          "id": "conditional-table-image",
+          "type": "image",
+          "question": "Which value belongs in the missing cell of this conditional truth table?",
+          "answer": "F: P → Q is false when P is T and Q is F.",
+          "source_ids": [
+            "logic-truth-tables"
+          ],
+          "image": "/img/knowledge/propositional-conditional-table.svg",
+          "alt": "Table columns P, Q, P → Q. Rows: T T T; T F ?; F T T; F F T."
+        },
+        {
+          "id": "syntax-tree-image",
+          "type": "image",
+          "question": "Which connective belongs at the root of the syntax tree for (P ∧ Q) → ¬R?",
+          "answer": "→. Its immediate subformulas are P ∧ Q and ¬R.",
+          "source_ids": [
+            "logic-syntax"
+          ],
+          "image": "/img/knowledge/propositional-syntax-tree.svg",
+          "alt": "Tree with an unknown root; its left child is ∧ with leaves P and Q, and its right child is ¬ with leaf R."
+        },
+        {
+          "id": "proof-image",
+          "type": "image",
+          "question": "What conclusion completes this two-step inference from P → Q, Q → R, and P?",
+          "answer": "R. First infer Q from P → Q and P; then infer R from Q → R and Q.",
+          "source_ids": [
+            "logic-valid-patterns",
+            "logic-deduction-rules"
+          ],
+          "image": "/img/knowledge/propositional-inference.svg",
+          "alt": "P and P → Q feed a first inference producing Q. Q and Q → R feed a second inference with an unknown conclusion."
+        },
+        {
+          "id": "de-morgan-image",
+          "type": "image",
+          "question": "Which connective replaces the question mark to make the diagram an equivalence?",
+          "answer": "∨. Negating a conjunction gives a disjunction of the negated components.",
+          "source_ids": [
+            "logic-equivalence-laws"
+          ],
+          "image": "/img/knowledge/propositional-de-morgan.svg",
+          "alt": "The expression ¬(P ∧ Q) is marked equivalent to ¬P ? ¬Q."
+        }
+      ]
     },
     {
       "id": "formal-sciences/logic/predicate-logic",
@@ -545,7 +1492,8 @@
       "summary": "Quantifiers, relations, and first-order models.",
       "keywords": [],
       "context": "Formal Sciences › Logic",
-      "url": null
+      "url": "/knowledge/formal-sciences/logic/predicate-logic/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/logic/proof-theory-and-formal-systems",
@@ -555,7 +1503,8 @@
       "summary": "Axioms, inference rules, soundness, and completeness.",
       "keywords": [],
       "context": "Formal Sciences › Logic",
-      "url": null
+      "url": "/knowledge/formal-sciences/logic/proof-theory-and-formal-systems/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/logic/incompleteness-and-computability",
@@ -565,7 +1514,8 @@
       "summary": "Gödel, the halting problem, and the hard limits of formal systems.",
       "keywords": [],
       "context": "Formal Sciences › Logic",
-      "url": null
+      "url": "/knowledge/formal-sciences/logic/incompleteness-and-computability/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/logic/logic-programming",
@@ -575,7 +1525,8 @@
       "summary": "Resolution, unification, and computing by declaring relations.",
       "keywords": [],
       "context": "Formal Sciences › Logic",
-      "url": null
+      "url": "/knowledge/formal-sciences/logic/logic-programming/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/computer-science/computation-and-abstraction",
@@ -585,7 +1536,8 @@
       "summary": "What a computation is, and why abstraction is the field's core move.",
       "keywords": [],
       "context": "Formal Sciences › Computer Science",
-      "url": null
+      "url": "/knowledge/formal-sciences/computer-science/computation-and-abstraction/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/computer-science/data-structures",
@@ -595,7 +1547,8 @@
       "summary": "How representation choices determine what is cheap and what is expensive.",
       "keywords": [],
       "context": "Formal Sciences › Computer Science",
-      "url": null
+      "url": "/knowledge/formal-sciences/computer-science/data-structures/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/computer-science/algorithms-and-analysis",
@@ -605,7 +1558,8 @@
       "summary": "Classic algorithms and asymptotic reasoning about cost.",
       "keywords": [],
       "context": "Formal Sciences › Computer Science",
-      "url": null
+      "url": "/knowledge/formal-sciences/computer-science/algorithms-and-analysis/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/computer-science/computability-and-complexity",
@@ -615,7 +1569,8 @@
       "summary": "Decidability, reductions, and the complexity classes.",
       "keywords": [],
       "context": "Formal Sciences › Computer Science",
-      "url": null
+      "url": "/knowledge/formal-sciences/computer-science/computability-and-complexity/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/computer-science/programming-languages-and-type-theory",
@@ -625,7 +1580,8 @@
       "summary": "Semantics, type systems, and what a type actually guarantees.",
       "keywords": [],
       "context": "Formal Sciences › Computer Science",
-      "url": null
+      "url": "/knowledge/formal-sciences/computer-science/programming-languages-and-type-theory/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/computer-science/computer-architecture",
@@ -635,7 +1591,8 @@
       "summary": "Logic gates up to memory hierarchies and instruction sets.",
       "keywords": [],
       "context": "Formal Sciences › Computer Science",
-      "url": null
+      "url": "/knowledge/formal-sciences/computer-science/computer-architecture/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/statistics-and-probability/descriptive-statistics",
@@ -645,7 +1602,8 @@
       "summary": "Summarizing data honestly: center, spread, and shape.",
       "keywords": [],
       "context": "Formal Sciences › Statistics & Probability",
-      "url": null
+      "url": "/knowledge/formal-sciences/statistics-and-probability/descriptive-statistics/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/statistics-and-probability/probability-theory",
@@ -655,7 +1613,8 @@
       "summary": "Sample spaces, conditioning, and Bayes' rule.",
       "keywords": [],
       "context": "Formal Sciences › Statistics & Probability",
-      "url": null
+      "url": "/knowledge/formal-sciences/statistics-and-probability/probability-theory/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/statistics-and-probability/distributions-and-random-variables",
@@ -665,7 +1624,8 @@
       "summary": "The standard distributions and when each is the right model.",
       "keywords": [],
       "context": "Formal Sciences › Statistics & Probability",
-      "url": null
+      "url": "/knowledge/formal-sciences/statistics-and-probability/distributions-and-random-variables/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/statistics-and-probability/statistical-inference",
@@ -675,7 +1635,8 @@
       "summary": "Estimation, confidence, hypothesis testing, and their misreadings.",
       "keywords": [],
       "context": "Formal Sciences › Statistics & Probability",
-      "url": null
+      "url": "/knowledge/formal-sciences/statistics-and-probability/statistical-inference/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/statistics-and-probability/regression-and-modeling",
@@ -685,7 +1646,8 @@
       "summary": "Fitting models to data and interpreting coefficients.",
       "keywords": [],
       "context": "Formal Sciences › Statistics & Probability",
-      "url": null
+      "url": "/knowledge/formal-sciences/statistics-and-probability/regression-and-modeling/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/statistics-and-probability/experiment-design-and-causal-inference",
@@ -695,7 +1657,8 @@
       "summary": "Randomization, confounding, and what earns a causal claim.",
       "keywords": [],
       "context": "Formal Sciences › Statistics & Probability",
-      "url": null
+      "url": "/knowledge/formal-sciences/statistics-and-probability/experiment-design-and-causal-inference/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/systems-and-information-theory/systems-thinking-fundamentals",
@@ -705,7 +1668,8 @@
       "summary": "Boundaries, relationships, feedback, and different approaches to understanding and changing systems.",
       "keywords": [],
       "context": "Formal Sciences › Systems & Information Theory",
-      "url": null
+      "url": "/knowledge/formal-sciences/systems-and-information-theory/systems-thinking-fundamentals/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/systems-and-information-theory/feedback-and-control",
@@ -715,7 +1679,8 @@
       "summary": "Balancing and reinforcing loops, delay, and stability.",
       "keywords": [],
       "context": "Formal Sciences › Systems & Information Theory",
-      "url": null
+      "url": "/knowledge/formal-sciences/systems-and-information-theory/feedback-and-control/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/systems-and-information-theory/information-and-entropy",
@@ -725,7 +1690,8 @@
       "summary": "Shannon information, channel capacity, and compression limits.",
       "keywords": [],
       "context": "Formal Sciences › Systems & Information Theory",
-      "url": null
+      "url": "/knowledge/formal-sciences/systems-and-information-theory/information-and-entropy/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/systems-and-information-theory/complexity-and-emergence",
@@ -735,7 +1701,8 @@
       "summary": "Nonlinearity, attractors, and behavior no component explains.",
       "keywords": [],
       "context": "Formal Sciences › Systems & Information Theory",
-      "url": null
+      "url": "/knowledge/formal-sciences/systems-and-information-theory/complexity-and-emergence/",
+      "chunks": []
     },
     {
       "id": "formal-sciences/systems-and-information-theory/networks-and-cybernetics",
@@ -745,7 +1712,8 @@
       "summary": "Graph structure, contagion, and governance of adaptive systems.",
       "keywords": [],
       "context": "Formal Sciences › Systems & Information Theory",
-      "url": null
+      "url": "/knowledge/formal-sciences/systems-and-information-theory/networks-and-cybernetics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/physics/measurement-and-units",
@@ -755,7 +1723,8 @@
       "summary": "Dimensional analysis, significant figures, and error.",
       "keywords": [],
       "context": "Natural Sciences › Physics",
-      "url": null
+      "url": "/knowledge/natural-sciences/physics/measurement-and-units/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/physics/classical-mechanics",
@@ -765,7 +1734,8 @@
       "summary": "Newton's laws, momentum, and conservation.",
       "keywords": [],
       "context": "Natural Sciences › Physics",
-      "url": null
+      "url": "/knowledge/natural-sciences/physics/classical-mechanics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/physics/energy-and-thermodynamics",
@@ -775,7 +1745,8 @@
       "summary": "Heat, work, entropy, and the four laws.",
       "keywords": [],
       "context": "Natural Sciences › Physics",
-      "url": null
+      "url": "/knowledge/natural-sciences/physics/energy-and-thermodynamics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/physics/waves-and-optics",
@@ -785,7 +1756,8 @@
       "summary": "Oscillation, interference, and the behavior of light.",
       "keywords": [],
       "context": "Natural Sciences › Physics",
-      "url": null
+      "url": "/knowledge/natural-sciences/physics/waves-and-optics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/physics/electricity-and-magnetism",
@@ -795,7 +1767,8 @@
       "summary": "Fields, circuits, and Maxwell's unification.",
       "keywords": [],
       "context": "Natural Sciences › Physics",
-      "url": null
+      "url": "/knowledge/natural-sciences/physics/electricity-and-magnetism/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/physics/relativity",
@@ -805,7 +1778,8 @@
       "summary": "Special and general relativity, and what they do to space and time.",
       "keywords": [],
       "context": "Natural Sciences › Physics",
-      "url": null
+      "url": "/knowledge/natural-sciences/physics/relativity/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/physics/quantum-mechanics",
@@ -815,7 +1789,8 @@
       "summary": "States, superposition, and measurement.",
       "keywords": [],
       "context": "Natural Sciences › Physics",
-      "url": null
+      "url": "/knowledge/natural-sciences/physics/quantum-mechanics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/chemistry/atomic-theory",
@@ -825,7 +1800,8 @@
       "summary": "Atomic structure and the evidence for it — the load-bearing idea shared by physics, chemistry, biology, and the earth sciences.",
       "keywords": [],
       "context": "Natural Sciences › Chemistry",
-      "url": null
+      "url": "/knowledge/natural-sciences/chemistry/atomic-theory/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/chemistry/the-periodic-table",
@@ -835,7 +1811,8 @@
       "summary": "Periodicity as a consequence of electron structure.",
       "keywords": [],
       "context": "Natural Sciences › Chemistry",
-      "url": null
+      "url": "/knowledge/natural-sciences/chemistry/the-periodic-table/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/chemistry/chemical-bonding",
@@ -845,7 +1822,8 @@
       "summary": "Ionic, covalent, and metallic bonding; molecular geometry.",
       "keywords": [],
       "context": "Natural Sciences › Chemistry",
-      "url": null
+      "url": "/knowledge/natural-sciences/chemistry/chemical-bonding/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/chemistry/reactions-and-stoichiometry",
@@ -855,7 +1833,8 @@
       "summary": "Reaction types and quantitative bookkeeping.",
       "keywords": [],
       "context": "Natural Sciences › Chemistry",
-      "url": null
+      "url": "/knowledge/natural-sciences/chemistry/reactions-and-stoichiometry/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/chemistry/thermochemistry-and-kinetics",
@@ -865,7 +1844,8 @@
       "summary": "Energy change, equilibrium, and reaction rate.",
       "keywords": [],
       "context": "Natural Sciences › Chemistry",
-      "url": null
+      "url": "/knowledge/natural-sciences/chemistry/thermochemistry-and-kinetics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/chemistry/organic-chemistry",
@@ -875,7 +1855,8 @@
       "summary": "Carbon frameworks, functional groups, and mechanisms.",
       "keywords": [],
       "context": "Natural Sciences › Chemistry",
-      "url": null
+      "url": "/knowledge/natural-sciences/chemistry/organic-chemistry/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/biology/cells-and-life",
@@ -885,7 +1866,8 @@
       "summary": "What distinguishes living systems, and cell structure.",
       "keywords": [],
       "context": "Natural Sciences › Biology",
-      "url": null
+      "url": "/knowledge/natural-sciences/biology/cells-and-life/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/biology/biochemistry-and-metabolism",
@@ -895,7 +1877,8 @@
       "summary": "Proteins, enzymes, and energy capture.",
       "keywords": [],
       "context": "Natural Sciences › Biology",
-      "url": null
+      "url": "/knowledge/natural-sciences/biology/biochemistry-and-metabolism/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/biology/genetics-and-molecular-biology",
@@ -905,7 +1888,8 @@
       "summary": "Inheritance, DNA, transcription, and expression.",
       "keywords": [],
       "context": "Natural Sciences › Biology",
-      "url": null
+      "url": "/knowledge/natural-sciences/biology/genetics-and-molecular-biology/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/biology/evolution",
@@ -915,7 +1899,8 @@
       "summary": "Selection, drift, speciation — biology's organizing theory.",
       "keywords": [],
       "context": "Natural Sciences › Biology",
-      "url": null
+      "url": "/knowledge/natural-sciences/biology/evolution/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/biology/physiology-and-organ-systems",
@@ -925,7 +1910,8 @@
       "summary": "Homeostasis and integrated organ function.",
       "keywords": [],
       "context": "Natural Sciences › Biology",
-      "url": null
+      "url": "/knowledge/natural-sciences/biology/physiology-and-organ-systems/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/biology/ecology-and-ecosystems",
@@ -935,7 +1921,8 @@
       "summary": "Populations, communities, and energy flow through ecosystems.",
       "keywords": [],
       "context": "Natural Sciences › Biology",
-      "url": null
+      "url": "/knowledge/natural-sciences/biology/ecology-and-ecosystems/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/earth-and-environmental-science/geology-and-the-rock-cycle",
@@ -945,7 +1932,8 @@
       "summary": "Minerals, plate tectonics, and deep time.",
       "keywords": [],
       "context": "Natural Sciences › Earth & Environmental Science",
-      "url": null
+      "url": "/knowledge/natural-sciences/earth-and-environmental-science/geology-and-the-rock-cycle/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/earth-and-environmental-science/atmosphere-and-oceans",
@@ -955,7 +1943,8 @@
       "summary": "Circulation, heat transport, and weather.",
       "keywords": [],
       "context": "Natural Sciences › Earth & Environmental Science",
-      "url": null
+      "url": "/knowledge/natural-sciences/earth-and-environmental-science/atmosphere-and-oceans/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/earth-and-environmental-science/hydrology-and-biogeochemical-cycles",
@@ -965,7 +1954,8 @@
       "summary": "Water, carbon, and nitrogen moving through the earth system.",
       "keywords": [],
       "context": "Natural Sciences › Earth & Environmental Science",
-      "url": null
+      "url": "/knowledge/natural-sciences/earth-and-environmental-science/hydrology-and-biogeochemical-cycles/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/earth-and-environmental-science/climate-systems-and-change",
@@ -975,7 +1965,8 @@
       "summary": "Forcing, feedback, and the attribution of change.",
       "keywords": [],
       "context": "Natural Sciences › Earth & Environmental Science",
-      "url": null
+      "url": "/knowledge/natural-sciences/earth-and-environmental-science/climate-systems-and-change/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/earth-and-environmental-science/resources-and-land-use",
@@ -985,7 +1976,8 @@
       "summary": "Extraction, land cover, and environmental assessment.",
       "keywords": [],
       "context": "Natural Sciences › Earth & Environmental Science",
-      "url": null
+      "url": "/knowledge/natural-sciences/earth-and-environmental-science/resources-and-land-use/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/astronomy-and-space-science/observational-astronomy",
@@ -995,7 +1987,8 @@
       "summary": "Telescopes, spectra, and the distance ladder.",
       "keywords": [],
       "context": "Natural Sciences › Astronomy & Space Science",
-      "url": null
+      "url": "/knowledge/natural-sciences/astronomy-and-space-science/observational-astronomy/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/astronomy-and-space-science/celestial-mechanics",
@@ -1005,7 +1998,8 @@
       "summary": "Orbits, Kepler's laws, and n-body dynamics.",
       "keywords": [],
       "context": "Natural Sciences › Astronomy & Space Science",
-      "url": null
+      "url": "/knowledge/natural-sciences/astronomy-and-space-science/celestial-mechanics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/astronomy-and-space-science/stellar-astrophysics",
@@ -1015,7 +2009,8 @@
       "summary": "Stellar structure, fusion, and end states.",
       "keywords": [],
       "context": "Natural Sciences › Astronomy & Space Science",
-      "url": null
+      "url": "/knowledge/natural-sciences/astronomy-and-space-science/stellar-astrophysics/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/astronomy-and-space-science/planetary-science",
@@ -1025,7 +2020,8 @@
       "summary": "Formation, atmospheres, and comparative planetology.",
       "keywords": [],
       "context": "Natural Sciences › Astronomy & Space Science",
-      "url": null
+      "url": "/knowledge/natural-sciences/astronomy-and-space-science/planetary-science/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/astronomy-and-space-science/cosmology",
@@ -1035,7 +2031,8 @@
       "summary": "Expansion, the microwave background, and large-scale structure.",
       "keywords": [],
       "context": "Natural Sciences › Astronomy & Space Science",
-      "url": null
+      "url": "/knowledge/natural-sciences/astronomy-and-space-science/cosmology/",
+      "chunks": []
     },
     {
       "id": "natural-sciences/astronomy-and-space-science/spaceflight",
@@ -1045,7 +2042,8 @@
       "summary": "Rocketry, mission design, and operating hardware off-planet.",
       "keywords": [],
       "context": "Natural Sciences › Astronomy & Space Science",
-      "url": null
+      "url": "/knowledge/natural-sciences/astronomy-and-space-science/spaceflight/",
+      "chunks": []
     },
     {
       "id": "social-sciences/economics/scarcity-and-incentives",
@@ -1055,7 +2053,8 @@
       "summary": "Tradeoffs, opportunity cost, and marginal thinking.",
       "keywords": [],
       "context": "Social Sciences › Economics",
-      "url": null
+      "url": "/knowledge/social-sciences/economics/scarcity-and-incentives/",
+      "chunks": []
     },
     {
       "id": "social-sciences/economics/microeconomics",
@@ -1065,7 +2064,8 @@
       "summary": "Supply, demand, firms, and market structure.",
       "keywords": [],
       "context": "Social Sciences › Economics",
-      "url": null
+      "url": "/knowledge/social-sciences/economics/microeconomics/",
+      "chunks": []
     },
     {
       "id": "social-sciences/economics/macroeconomics",
@@ -1075,7 +2075,8 @@
       "summary": "Output, employment, inflation, and growth.",
       "keywords": [],
       "context": "Social Sciences › Economics",
-      "url": null
+      "url": "/knowledge/social-sciences/economics/macroeconomics/",
+      "chunks": []
     },
     {
       "id": "social-sciences/economics/money-banking-and-finance",
@@ -1085,7 +2086,8 @@
       "summary": "Credit creation, interest rates, and asset pricing.",
       "keywords": [],
       "context": "Social Sciences › Economics",
-      "url": null
+      "url": "/knowledge/social-sciences/economics/money-banking-and-finance/",
+      "chunks": []
     },
     {
       "id": "social-sciences/economics/behavioral-economics",
@@ -1095,7 +2097,8 @@
       "summary": "Where the rational-actor model breaks, and what replaces it.",
       "keywords": [],
       "context": "Social Sciences › Economics",
-      "url": null
+      "url": "/knowledge/social-sciences/economics/behavioral-economics/",
+      "chunks": []
     },
     {
       "id": "social-sciences/economics/institutional-and-development-economics",
@@ -1105,7 +2108,8 @@
       "summary": "Why institutions explain more of growth than inputs do.",
       "keywords": [],
       "context": "Social Sciences › Economics",
-      "url": null
+      "url": "/knowledge/social-sciences/economics/institutional-and-development-economics/",
+      "chunks": []
     },
     {
       "id": "social-sciences/economics/econometrics",
@@ -1115,7 +2119,8 @@
       "summary": "Identification and estimation with observational economic data.",
       "keywords": [],
       "context": "Social Sciences › Economics",
-      "url": null
+      "url": "/knowledge/social-sciences/economics/econometrics/",
+      "chunks": []
     },
     {
       "id": "social-sciences/psychology/research-methods-in-psychology",
@@ -1125,7 +2130,8 @@
       "summary": "Measurement, validity, and the replication crisis.",
       "keywords": [],
       "context": "Social Sciences › Psychology",
-      "url": null
+      "url": "/knowledge/social-sciences/psychology/research-methods-in-psychology/",
+      "chunks": []
     },
     {
       "id": "social-sciences/psychology/biological-basis-of-behavior",
@@ -1135,7 +2141,8 @@
       "summary": "Neurons, neurotransmitters, and brain organization.",
       "keywords": [],
       "context": "Social Sciences › Psychology",
-      "url": null
+      "url": "/knowledge/social-sciences/psychology/biological-basis-of-behavior/",
+      "chunks": []
     },
     {
       "id": "social-sciences/psychology/perception-and-attention",
@@ -1145,7 +2152,8 @@
       "summary": "How sensory input becomes experience, and what attention costs.",
       "keywords": [],
       "context": "Social Sciences › Psychology",
-      "url": null
+      "url": "/knowledge/social-sciences/psychology/perception-and-attention/",
+      "chunks": []
     },
     {
       "id": "social-sciences/psychology/learning-and-memory",
@@ -1155,7 +2163,8 @@
       "summary": "Conditioning, encoding, retrieval, and forgetting.",
       "keywords": [],
       "context": "Social Sciences › Psychology",
-      "url": null
+      "url": "/knowledge/social-sciences/psychology/learning-and-memory/",
+      "chunks": []
     },
     {
       "id": "social-sciences/psychology/judgment-and-decision-making",
@@ -1165,7 +2174,8 @@
       "summary": "Heuristics, biases, and reasoning under uncertainty.",
       "keywords": [],
       "context": "Social Sciences › Psychology",
-      "url": null
+      "url": "/knowledge/social-sciences/psychology/judgment-and-decision-making/",
+      "chunks": []
     },
     {
       "id": "social-sciences/psychology/developmental-psychology",
@@ -1175,7 +2185,8 @@
       "summary": "Cognitive and social development across the lifespan.",
       "keywords": [],
       "context": "Social Sciences › Psychology",
-      "url": null
+      "url": "/knowledge/social-sciences/psychology/developmental-psychology/",
+      "chunks": []
     },
     {
       "id": "social-sciences/psychology/clinical-psychology-and-mental-health",
@@ -1185,7 +2196,8 @@
       "summary": "Diagnosis, therapy, and the evidence base.",
       "keywords": [],
       "context": "Social Sciences › Psychology",
-      "url": null
+      "url": "/knowledge/social-sciences/psychology/clinical-psychology-and-mental-health/",
+      "chunks": []
     },
     {
       "id": "social-sciences/sociology/social-theory-foundations",
@@ -1195,7 +2207,8 @@
       "summary": "Durkheim, Weber, Marx, and the questions they set.",
       "keywords": [],
       "context": "Social Sciences › Sociology",
-      "url": null
+      "url": "/knowledge/social-sciences/sociology/social-theory-foundations/",
+      "chunks": []
     },
     {
       "id": "social-sciences/sociology/socialization-and-identity",
@@ -1205,7 +2218,8 @@
       "summary": "How people acquire roles, norms, and group membership.",
       "keywords": [],
       "context": "Social Sciences › Sociology",
-      "url": null
+      "url": "/knowledge/social-sciences/sociology/socialization-and-identity/",
+      "chunks": []
     },
     {
       "id": "social-sciences/sociology/institutions-and-social-structure",
@@ -1215,7 +2229,8 @@
       "summary": "Family, religion, work, and education as structures.",
       "keywords": [],
       "context": "Social Sciences › Sociology",
-      "url": null
+      "url": "/knowledge/social-sciences/sociology/institutions-and-social-structure/",
+      "chunks": []
     },
     {
       "id": "social-sciences/sociology/stratification-and-inequality",
@@ -1225,7 +2240,8 @@
       "summary": "Class, race, and gender as systems of distribution.",
       "keywords": [],
       "context": "Social Sciences › Sociology",
-      "url": null
+      "url": "/knowledge/social-sciences/sociology/stratification-and-inequality/",
+      "chunks": []
     },
     {
       "id": "social-sciences/sociology/networks-and-collective-behavior",
@@ -1235,7 +2251,8 @@
       "summary": "Diffusion, movements, and crowd dynamics.",
       "keywords": [],
       "context": "Social Sciences › Sociology",
-      "url": null
+      "url": "/knowledge/social-sciences/sociology/networks-and-collective-behavior/",
+      "chunks": []
     },
     {
       "id": "social-sciences/sociology/research-methods-in-sociology",
@@ -1245,7 +2262,8 @@
       "summary": "Ethnography, survey design, and mixed methods.",
       "keywords": [],
       "context": "Social Sciences › Sociology",
-      "url": null
+      "url": "/knowledge/social-sciences/sociology/research-methods-in-sociology/",
+      "chunks": []
     },
     {
       "id": "social-sciences/political-science/political-theory",
@@ -1255,7 +2273,8 @@
       "summary": "Authority, legitimacy, liberty, and justice.",
       "keywords": [],
       "context": "Social Sciences › Political Science",
-      "url": null
+      "url": "/knowledge/social-sciences/political-science/political-theory/",
+      "chunks": []
     },
     {
       "id": "social-sciences/political-science/institutions-and-the-state",
@@ -1265,7 +2284,8 @@
       "summary": "Constitutions, separation of powers, and bureaucracy.",
       "keywords": [],
       "context": "Social Sciences › Political Science",
-      "url": null
+      "url": "/knowledge/social-sciences/political-science/institutions-and-the-state/",
+      "chunks": []
     },
     {
       "id": "social-sciences/political-science/comparative-politics",
@@ -1275,7 +2295,8 @@
       "summary": "Regime types, democratization, and electoral systems.",
       "keywords": [],
       "context": "Social Sciences › Political Science",
-      "url": null
+      "url": "/knowledge/social-sciences/political-science/comparative-politics/",
+      "chunks": []
     },
     {
       "id": "social-sciences/political-science/political-behavior-and-public-opinion",
@@ -1285,7 +2306,8 @@
       "summary": "Voting, partisanship, and persuasion.",
       "keywords": [],
       "context": "Social Sciences › Political Science",
-      "url": null
+      "url": "/knowledge/social-sciences/political-science/political-behavior-and-public-opinion/",
+      "chunks": []
     },
     {
       "id": "social-sciences/political-science/international-relations",
@@ -1295,7 +2317,8 @@
       "summary": "Anarchy, cooperation, conflict, and global institutions.",
       "keywords": [],
       "context": "Social Sciences › Political Science",
-      "url": null
+      "url": "/knowledge/social-sciences/political-science/international-relations/",
+      "chunks": []
     },
     {
       "id": "social-sciences/political-science/political-economy",
@@ -1305,7 +2328,8 @@
       "summary": "Where economic interest and political power intersect.",
       "keywords": [],
       "context": "Social Sciences › Political Science",
-      "url": null
+      "url": "/knowledge/social-sciences/political-science/political-economy/",
+      "chunks": []
     },
     {
       "id": "social-sciences/anthropology-and-geography/culture-and-ethnography",
@@ -1315,7 +2339,8 @@
       "summary": "The concept of culture, fieldwork, and reflexivity.",
       "keywords": [],
       "context": "Social Sciences › Anthropology & Geography",
-      "url": null
+      "url": "/knowledge/social-sciences/anthropology-and-geography/culture-and-ethnography/",
+      "chunks": []
     },
     {
       "id": "social-sciences/anthropology-and-geography/human-evolution-and-archaeology",
@@ -1325,7 +2350,8 @@
       "summary": "Hominin history and reading the material record.",
       "keywords": [],
       "context": "Social Sciences › Anthropology & Geography",
-      "url": null
+      "url": "/knowledge/social-sciences/anthropology-and-geography/human-evolution-and-archaeology/",
+      "chunks": []
     },
     {
       "id": "social-sciences/anthropology-and-geography/linguistic-anthropology",
@@ -1335,7 +2361,8 @@
       "summary": "Language as social practice and marker of identity.",
       "keywords": [],
       "context": "Social Sciences › Anthropology & Geography",
-      "url": null
+      "url": "/knowledge/social-sciences/anthropology-and-geography/linguistic-anthropology/",
+      "chunks": []
     },
     {
       "id": "social-sciences/anthropology-and-geography/physical-and-human-geography",
@@ -1345,7 +2372,8 @@
       "summary": "Landforms, settlement, migration, and place.",
       "keywords": [],
       "context": "Social Sciences › Anthropology & Geography",
-      "url": null
+      "url": "/knowledge/social-sciences/anthropology-and-geography/physical-and-human-geography/",
+      "chunks": []
     },
     {
       "id": "social-sciences/anthropology-and-geography/spatial-analysis-and-gis",
@@ -1355,7 +2383,8 @@
       "summary": "Projections, spatial statistics, and mapping as argument.",
       "keywords": [],
       "context": "Social Sciences › Anthropology & Geography",
-      "url": null
+      "url": "/knowledge/social-sciences/anthropology-and-geography/spatial-analysis-and-gis/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/what-philosophy-is",
@@ -1365,7 +2394,8 @@
       "summary": "The main branches, and what counts as progress in the field.",
       "keywords": [],
       "context": "Humanities › Philosophy",
-      "url": null
+      "url": "/knowledge/humanities/philosophy/what-philosophy-is/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/logic-and-argument",
@@ -1375,7 +2405,8 @@
       "summary": "Validity, soundness, and reconstructing an argument charitably.",
       "keywords": [],
       "context": "Humanities › Philosophy",
-      "url": null
+      "url": "/knowledge/humanities/philosophy/logic-and-argument/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/critical-thinking",
@@ -1385,7 +2416,8 @@
       "summary": "Appraising arguments and evidence in the wild: what to ask of a claim before believing it.",
       "keywords": [],
       "context": "Humanities › Philosophy",
-      "url": null
+      "url": "/knowledge/humanities/philosophy/critical-thinking/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/epistemology",
@@ -1395,7 +2427,8 @@
       "summary": "Knowledge, justification, and skepticism.",
       "keywords": [],
       "context": "Humanities › Philosophy",
-      "url": null
+      "url": "/knowledge/humanities/philosophy/epistemology/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/metaphysics",
@@ -1405,7 +2438,8 @@
       "summary": "Existence, identity, causation, and free will.",
       "keywords": [],
       "context": "Humanities › Philosophy",
-      "url": null
+      "url": "/knowledge/humanities/philosophy/metaphysics/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/ethics",
@@ -1415,7 +2449,8 @@
       "summary": "Consequentialism, deontology, virtue ethics, metaethics, and how applied ethics actually gets done.",
       "keywords": [],
       "context": "Humanities › Philosophy",
-      "url": null
+      "url": "/knowledge/humanities/philosophy/ethics/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/philosophy-of-mind-and-language",
@@ -1425,7 +2460,8 @@
       "summary": "Consciousness, intentionality, reference, and meaning.",
       "keywords": [],
       "context": "Humanities › Philosophy",
-      "url": null
+      "url": "/knowledge/humanities/philosophy/philosophy-of-mind-and-language/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/philosophy-of-science",
@@ -1435,7 +2471,8 @@
       "summary": "Explanation, demarcation, theory change, and realism.",
       "keywords": [],
       "context": "Humanities › Philosophy",
-      "url": null
+      "url": "/knowledge/humanities/philosophy/philosophy-of-science/",
+      "chunks": []
     },
     {
       "id": "humanities/philosophy/political-philosophy",
@@ -1445,7 +2482,8 @@
       "summary": "The state, rights, distributive justice, and obligation.",
       "keywords": [],
       "context": "Humanities › Philosophy",
-      "url": null
+      "url": "/knowledge/humanities/philosophy/political-philosophy/",
+      "chunks": []
     },
     {
       "id": "humanities/history/historiography-and-method",
@@ -1455,7 +2493,8 @@
       "summary": "Sources, evidence, bias, and how histories get written.",
       "keywords": [],
       "context": "Humanities › History",
-      "url": null
+      "url": "/knowledge/humanities/history/historiography-and-method/",
+      "chunks": []
     },
     {
       "id": "humanities/history/ancient-world",
@@ -1465,7 +2504,8 @@
       "summary": "Early states, classical antiquity, and their legacies.",
       "keywords": [],
       "context": "Humanities › History",
-      "url": null
+      "url": "/knowledge/humanities/history/ancient-world/",
+      "chunks": []
     },
     {
       "id": "humanities/history/medieval-and-early-modern",
@@ -1475,7 +2515,8 @@
       "summary": "Post-classical states, exchange, empire, and reformation.",
       "keywords": [],
       "context": "Humanities › History",
-      "url": null
+      "url": "/knowledge/humanities/history/medieval-and-early-modern/",
+      "chunks": []
     },
     {
       "id": "humanities/history/modern-era",
@@ -1485,7 +2526,8 @@
       "summary": "Industrialization, revolution, world wars, and decolonization.",
       "keywords": [],
       "context": "Humanities › History",
-      "url": null
+      "url": "/knowledge/humanities/history/modern-era/",
+      "chunks": []
     },
     {
       "id": "humanities/history/history-of-science-and-technology",
@@ -1495,7 +2537,8 @@
       "summary": "How knowledge and tools actually developed, contingency included.",
       "keywords": [],
       "context": "Humanities › History",
-      "url": null
+      "url": "/knowledge/humanities/history/history-of-science-and-technology/",
+      "chunks": []
     },
     {
       "id": "humanities/history/economic-and-social-history",
@@ -1505,7 +2548,8 @@
       "summary": "Long-run growth, labor, and everyday life.",
       "keywords": [],
       "context": "Humanities › History",
-      "url": null
+      "url": "/knowledge/humanities/history/economic-and-social-history/",
+      "chunks": []
     },
     {
       "id": "humanities/linguistics-and-languages/phonetics-and-phonology",
@@ -1515,7 +2559,8 @@
       "summary": "Speech sounds and the systems that organize them.",
       "keywords": [],
       "context": "Humanities › Linguistics & Languages",
-      "url": null
+      "url": "/knowledge/humanities/linguistics-and-languages/phonetics-and-phonology/",
+      "chunks": []
     },
     {
       "id": "humanities/linguistics-and-languages/morphology-and-syntax",
@@ -1525,7 +2570,8 @@
       "summary": "Word formation and sentence structure.",
       "keywords": [],
       "context": "Humanities › Linguistics & Languages",
-      "url": null
+      "url": "/knowledge/humanities/linguistics-and-languages/morphology-and-syntax/",
+      "chunks": []
     },
     {
       "id": "humanities/linguistics-and-languages/semantics-and-pragmatics",
@@ -1535,7 +2581,8 @@
       "summary": "Meaning, reference, implicature, and context.",
       "keywords": [],
       "context": "Humanities › Linguistics & Languages",
-      "url": null
+      "url": "/knowledge/humanities/linguistics-and-languages/semantics-and-pragmatics/",
+      "chunks": []
     },
     {
       "id": "humanities/linguistics-and-languages/historical-linguistics",
@@ -1545,7 +2592,8 @@
       "summary": "Sound change, language families, and reconstruction.",
       "keywords": [],
       "context": "Humanities › Linguistics & Languages",
-      "url": null
+      "url": "/knowledge/humanities/linguistics-and-languages/historical-linguistics/",
+      "chunks": []
     },
     {
       "id": "humanities/linguistics-and-languages/language-acquisition",
@@ -1555,7 +2603,8 @@
       "summary": "First and second language learning.",
       "keywords": [],
       "context": "Humanities › Linguistics & Languages",
-      "url": null
+      "url": "/knowledge/humanities/linguistics-and-languages/language-acquisition/",
+      "chunks": []
     },
     {
       "id": "humanities/linguistics-and-languages/language-and-society",
@@ -1565,7 +2614,8 @@
       "summary": "Dialect, register, prestige, and language policy.",
       "keywords": [],
       "context": "Humanities › Linguistics & Languages",
-      "url": null
+      "url": "/knowledge/humanities/linguistics-and-languages/language-and-society/",
+      "chunks": []
     },
     {
       "id": "humanities/linguistics-and-languages/computational-linguistics",
@@ -1575,7 +2625,8 @@
       "summary": "Parsing, corpora, and statistical models of language.",
       "keywords": [],
       "context": "Humanities › Linguistics & Languages",
-      "url": null
+      "url": "/knowledge/humanities/linguistics-and-languages/computational-linguistics/",
+      "chunks": []
     },
     {
       "id": "humanities/literature/close-reading-and-form",
@@ -1585,7 +2636,8 @@
       "summary": "Attending to the text itself: diction, image, structure.",
       "keywords": [],
       "context": "Humanities › Literature",
-      "url": null
+      "url": "/knowledge/humanities/literature/close-reading-and-form/",
+      "chunks": []
     },
     {
       "id": "humanities/literature/narrative-and-poetics",
@@ -1595,7 +2647,8 @@
       "summary": "Plot, voice, genre, meter, and figuration.",
       "keywords": [],
       "context": "Humanities › Literature",
-      "url": null
+      "url": "/knowledge/humanities/literature/narrative-and-poetics/",
+      "chunks": []
     },
     {
       "id": "humanities/literature/literary-history-and-movements",
@@ -1605,7 +2658,8 @@
       "summary": "Periods and movements as contexts for reading.",
       "keywords": [],
       "context": "Humanities › Literature",
-      "url": null
+      "url": "/knowledge/humanities/literature/literary-history-and-movements/",
+      "chunks": []
     },
     {
       "id": "humanities/literature/critical-theory",
@@ -1615,7 +2669,8 @@
       "summary": "Structuralism onward: the major interpretive frameworks.",
       "keywords": [],
       "context": "Humanities › Literature",
-      "url": null
+      "url": "/knowledge/humanities/literature/critical-theory/",
+      "chunks": []
     },
     {
       "id": "humanities/literature/world-literature-and-translation",
@@ -1625,7 +2680,8 @@
       "summary": "Reading across languages, and what translation costs.",
       "keywords": [],
       "context": "Humanities › Literature",
-      "url": null
+      "url": "/knowledge/humanities/literature/world-literature-and-translation/",
+      "chunks": []
     },
     {
       "id": "humanities/arts-and-music/visual-elements-and-composition",
@@ -1635,7 +2691,8 @@
       "summary": "Line, value, color, and how a picture is organized.",
       "keywords": [],
       "context": "Humanities › Arts & Music",
-      "url": null
+      "url": "/knowledge/humanities/arts-and-music/visual-elements-and-composition/",
+      "chunks": []
     },
     {
       "id": "humanities/arts-and-music/art-history-and-movements",
@@ -1645,7 +2702,8 @@
       "summary": "Periods, materials, and patronage.",
       "keywords": [],
       "context": "Humanities › Arts & Music",
-      "url": null
+      "url": "/knowledge/humanities/arts-and-music/art-history-and-movements/",
+      "chunks": []
     },
     {
       "id": "humanities/arts-and-music/music-fundamentals",
@@ -1655,7 +2713,8 @@
       "summary": "Pitch, rhythm, notation, and the physics of sound.",
       "keywords": [],
       "context": "Humanities › Arts & Music",
-      "url": null
+      "url": "/knowledge/humanities/arts-and-music/music-fundamentals/",
+      "chunks": []
     },
     {
       "id": "humanities/arts-and-music/harmony-and-form",
@@ -1665,7 +2724,8 @@
       "summary": "Scales, chord function, counterpoint, and musical structure.",
       "keywords": [],
       "context": "Humanities › Arts & Music",
-      "url": null
+      "url": "/knowledge/humanities/arts-and-music/harmony-and-form/",
+      "chunks": []
     },
     {
       "id": "humanities/arts-and-music/film-and-moving-image",
@@ -1675,7 +2735,8 @@
       "summary": "Shot, cut, sound, and film form.",
       "keywords": [],
       "context": "Humanities › Arts & Music",
-      "url": null
+      "url": "/knowledge/humanities/arts-and-music/film-and-moving-image/",
+      "chunks": []
     },
     {
       "id": "humanities/arts-and-music/aesthetics",
@@ -1685,7 +2746,8 @@
       "summary": "Beauty, taste, interpretation, and artistic value.",
       "keywords": [],
       "context": "Humanities › Arts & Music",
-      "url": null
+      "url": "/knowledge/humanities/arts-and-music/aesthetics/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/engineering-foundations/engineering-method-and-design",
@@ -1695,7 +2757,8 @@
       "summary": "Requirements, constraints, tolerance, and safety factors.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Engineering Foundations",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/engineering-foundations/engineering-method-and-design/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/mechanical-engineering/mechanics-of-materials",
@@ -1705,7 +2768,8 @@
       "summary": "Stress, strain, and material failure.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Mechanical Engineering",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/mechanical-engineering/mechanics-of-materials/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/mechanical-engineering/thermodynamics-and-fluids",
@@ -1715,7 +2779,8 @@
       "summary": "Cycles, heat transfer, and fluid flow.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Mechanical Engineering",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/mechanical-engineering/thermodynamics-and-fluids/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/electrical-engineering/electrical-and-electronics",
@@ -1725,7 +2790,8 @@
       "summary": "Circuit analysis, signals, and semiconductor devices.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Electrical Engineering",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/electrical-engineering/electrical-and-electronics/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/electrical-engineering/control-systems",
@@ -1735,7 +2801,8 @@
       "summary": "Transfer functions, stability, and controller design.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Electrical Engineering",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/electrical-engineering/control-systems/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/civil-engineering/civil-and-structural",
@@ -1745,7 +2812,8 @@
       "summary": "Structures, geotechnics, and infrastructure.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Civil Engineering",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/civil-engineering/civil-and-structural/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/chemical-engineering/chemical-and-process",
@@ -1755,7 +2823,8 @@
       "summary": "Reactors, separations, and process design.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Chemical Engineering",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/chemical-engineering/chemical-and-process/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/programming-fundamentals",
@@ -1765,7 +2834,8 @@
       "summary": "Control flow, functions, and decomposition in practice.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Software Engineering",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/software-engineering/programming-fundamentals/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/version-control-and-collaboration",
@@ -1775,7 +2845,8 @@
       "summary": "Git, branching, review, and working in a team.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Software Engineering",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/software-engineering/version-control-and-collaboration/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/data-modeling-and-databases",
@@ -1785,7 +2856,8 @@
       "summary": "Relational design, normalization, indexing, and transactions.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Software Engineering",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/software-engineering/data-modeling-and-databases/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/software-design-and-architecture",
@@ -1795,7 +2867,8 @@
       "summary": "Boundaries, coupling, and designing for change.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Software Engineering",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/software-engineering/software-design-and-architecture/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/testing-and-quality",
@@ -1805,7 +2878,8 @@
       "summary": "Test design, coverage, and what tests actually buy you.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Software Engineering",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/software-engineering/testing-and-quality/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/distributed-systems",
@@ -1815,7 +2889,8 @@
       "summary": "Consistency, partition tolerance, consensus, and failure.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Software Engineering",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/software-engineering/distributed-systems/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/operations-and-observability",
@@ -1825,7 +2900,8 @@
       "summary": "Deployment, monitoring, incident response, and on-call.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Software Engineering",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/software-engineering/operations-and-observability/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/engineering/software-engineering/security",
@@ -1835,7 +2911,8 @@
       "summary": "Threat modeling, cryptographic primitives, and common classes of flaw.",
       "keywords": [],
       "context": "Applied Sciences › Engineering › Software Engineering",
-      "url": null
+      "url": "/knowledge/applied-sciences/engineering/software-engineering/security/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/artificial-intelligence/what-ai-is",
@@ -1845,7 +2922,8 @@
       "summary": "The framing questions, and why they are partly philosophical.",
       "keywords": [],
       "context": "Applied Sciences › Artificial Intelligence & Machine Learning",
-      "url": null
+      "url": "/knowledge/applied-sciences/artificial-intelligence/what-ai-is/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/artificial-intelligence/search-and-symbolic-reasoning",
@@ -1855,7 +2933,8 @@
       "summary": "State-space search, planning, and knowledge representation.",
       "keywords": [],
       "context": "Applied Sciences › Artificial Intelligence & Machine Learning",
-      "url": null
+      "url": "/knowledge/applied-sciences/artificial-intelligence/search-and-symbolic-reasoning/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/artificial-intelligence/machine-learning-foundations",
@@ -1865,7 +2944,8 @@
       "summary": "Supervised and unsupervised learning, loss, and generalization.",
       "keywords": [],
       "context": "Applied Sciences › Artificial Intelligence & Machine Learning",
-      "url": null
+      "url": "/knowledge/applied-sciences/artificial-intelligence/machine-learning-foundations/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/artificial-intelligence/neural-networks-and-deep-learning",
@@ -1875,7 +2955,8 @@
       "summary": "Backpropagation, architectures, and training dynamics.",
       "keywords": [],
       "context": "Applied Sciences › Artificial Intelligence & Machine Learning",
-      "url": null
+      "url": "/knowledge/applied-sciences/artificial-intelligence/neural-networks-and-deep-learning/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/artificial-intelligence/language-models-and-nlp",
@@ -1885,7 +2966,8 @@
       "summary": "Tokenization, transformers, and what a language model is doing.",
       "keywords": [],
       "context": "Applied Sciences › Artificial Intelligence & Machine Learning",
-      "url": null
+      "url": "/knowledge/applied-sciences/artificial-intelligence/language-models-and-nlp/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/artificial-intelligence/agents-and-tool-use",
@@ -1895,7 +2977,8 @@
       "summary": "Harnesses, tool calling, and AI-assisted development in practice.",
       "keywords": [],
       "context": "Applied Sciences › Artificial Intelligence & Machine Learning",
-      "url": null
+      "url": "/knowledge/applied-sciences/artificial-intelligence/agents-and-tool-use/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/artificial-intelligence/evaluation-and-alignment",
@@ -1905,7 +2988,8 @@
       "summary": "Benchmarks, failure modes, safety, and the normative questions.",
       "keywords": [],
       "context": "Applied Sciences › Artificial Intelligence & Machine Learning",
-      "url": null
+      "url": "/knowledge/applied-sciences/artificial-intelligence/evaluation-and-alignment/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/medicine-and-health-sciences/anatomy-and-physiology",
@@ -1915,7 +2999,8 @@
       "summary": "Structure and function of the human body.",
       "keywords": [],
       "context": "Applied Sciences › Medicine & Health Sciences",
-      "url": null
+      "url": "/knowledge/applied-sciences/medicine-and-health-sciences/anatomy-and-physiology/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/medicine-and-health-sciences/biochemistry-and-pharmacology",
@@ -1925,7 +3010,8 @@
       "summary": "Drug action, metabolism, and dose-response.",
       "keywords": [],
       "context": "Applied Sciences › Medicine & Health Sciences",
-      "url": null
+      "url": "/knowledge/applied-sciences/medicine-and-health-sciences/biochemistry-and-pharmacology/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/medicine-and-health-sciences/pathophysiology-and-disease",
@@ -1935,7 +3021,8 @@
       "summary": "Mechanisms of disease and the major disease categories.",
       "keywords": [],
       "context": "Applied Sciences › Medicine & Health Sciences",
-      "url": null
+      "url": "/knowledge/applied-sciences/medicine-and-health-sciences/pathophysiology-and-disease/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/medicine-and-health-sciences/epidemiology-and-biostatistics",
@@ -1945,7 +3032,8 @@
       "summary": "Study design, risk measures, and screening.",
       "keywords": [],
       "context": "Applied Sciences › Medicine & Health Sciences",
-      "url": null
+      "url": "/knowledge/applied-sciences/medicine-and-health-sciences/epidemiology-and-biostatistics/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/medicine-and-health-sciences/clinical-practice-and-evidence",
@@ -1955,7 +3043,8 @@
       "summary": "Diagnosis, trials, guidelines, and clinical ethics.",
       "keywords": [],
       "context": "Applied Sciences › Medicine & Health Sciences",
-      "url": null
+      "url": "/knowledge/applied-sciences/medicine-and-health-sciences/clinical-practice-and-evidence/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/medicine-and-health-sciences/public-health-and-health-systems",
@@ -1965,7 +3054,8 @@
       "summary": "Population health, prevention, and how care gets financed.",
       "keywords": [],
       "context": "Applied Sciences › Medicine & Health Sciences",
-      "url": null
+      "url": "/knowledge/applied-sciences/medicine-and-health-sciences/public-health-and-health-systems/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/agriculture-and-food-systems/soil-science",
@@ -1975,7 +3065,8 @@
       "summary": "Soil formation, structure, chemistry, and biology.",
       "keywords": [],
       "context": "Applied Sciences › Agriculture & Food Systems",
-      "url": null
+      "url": "/knowledge/applied-sciences/agriculture-and-food-systems/soil-science/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/agriculture-and-food-systems/plant-science-and-agronomy",
@@ -1985,7 +3076,8 @@
       "summary": "Crop physiology, breeding, and cropping systems.",
       "keywords": [],
       "context": "Applied Sciences › Agriculture & Food Systems",
-      "url": null
+      "url": "/knowledge/applied-sciences/agriculture-and-food-systems/plant-science-and-agronomy/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/agriculture-and-food-systems/water-and-nutrient-management",
@@ -1995,7 +3087,8 @@
       "summary": "Irrigation, fertility, and nutrient loss.",
       "keywords": [],
       "context": "Applied Sciences › Agriculture & Food Systems",
-      "url": null
+      "url": "/knowledge/applied-sciences/agriculture-and-food-systems/water-and-nutrient-management/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/agriculture-and-food-systems/pests-and-integrated-management",
@@ -2005,7 +3098,8 @@
       "summary": "Pests, pathogens, and ecological control strategies.",
       "keywords": [],
       "context": "Applied Sciences › Agriculture & Food Systems",
-      "url": null
+      "url": "/knowledge/applied-sciences/agriculture-and-food-systems/pests-and-integrated-management/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/agriculture-and-food-systems/agricultural-technology-and-data",
@@ -2015,7 +3109,8 @@
       "summary": "Sensing, precision agriculture, and farm data systems.",
       "keywords": [],
       "context": "Applied Sciences › Agriculture & Food Systems",
-      "url": null
+      "url": "/knowledge/applied-sciences/agriculture-and-food-systems/agricultural-technology-and-data/",
+      "chunks": []
     },
     {
       "id": "applied-sciences/agriculture-and-food-systems/food-systems-and-security",
@@ -2025,7 +3120,8 @@
       "summary": "Supply chains, markets, waste, and access.",
       "keywords": [],
       "context": "Applied Sciences › Agriculture & Food Systems",
-      "url": null
+      "url": "/knowledge/applied-sciences/agriculture-and-food-systems/food-systems-and-security/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/accounting-and-financial-statements",
@@ -2035,7 +3131,8 @@
       "summary": "Double-entry bookkeeping and reading the three statements.",
       "keywords": [],
       "context": "Professional Disciplines › Business & Management",
-      "url": null
+      "url": "/knowledge/professional-disciplines/business-and-management/accounting-and-financial-statements/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/finance-and-capital",
@@ -2045,7 +3142,8 @@
       "summary": "Time value of money, valuation, and capital structure.",
       "keywords": [],
       "context": "Professional Disciplines › Business & Management",
-      "url": null
+      "url": "/knowledge/professional-disciplines/business-and-management/finance-and-capital/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/marketing-and-customers",
@@ -2055,7 +3153,8 @@
       "summary": "Segmentation, positioning, pricing, and channels.",
       "keywords": [],
       "context": "Professional Disciplines › Business & Management",
-      "url": null
+      "url": "/knowledge/professional-disciplines/business-and-management/marketing-and-customers/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/operations-and-supply-chain",
@@ -2065,7 +3164,8 @@
       "summary": "Throughput, bottlenecks, inventory, and queues.",
       "keywords": [],
       "context": "Professional Disciplines › Business & Management",
-      "url": null
+      "url": "/knowledge/professional-disciplines/business-and-management/operations-and-supply-chain/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/strategy",
@@ -2075,7 +3175,8 @@
       "summary": "Competitive advantage, moats, and choosing what not to do.",
       "keywords": [],
       "context": "Professional Disciplines › Business & Management",
-      "url": null
+      "url": "/knowledge/professional-disciplines/business-and-management/strategy/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/organizational-behavior",
@@ -2085,7 +3186,8 @@
       "summary": "Motivation, teams, culture, and organizational design.",
       "keywords": [],
       "context": "Professional Disciplines › Business & Management",
-      "url": null
+      "url": "/knowledge/professional-disciplines/business-and-management/organizational-behavior/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/leadership-and-people-management",
@@ -2095,7 +3197,8 @@
       "summary": "Hiring, feedback, performance, and growing people.",
       "keywords": [],
       "context": "Professional Disciplines › Business & Management",
-      "url": null
+      "url": "/knowledge/professional-disciplines/business-and-management/leadership-and-people-management/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/business-and-management/entrepreneurship",
@@ -2105,7 +3208,8 @@
       "summary": "Opportunity, validation, fundraising, and early-stage execution.",
       "keywords": [],
       "context": "Professional Disciplines › Business & Management",
-      "url": null
+      "url": "/knowledge/professional-disciplines/business-and-management/entrepreneurship/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/law/legal-systems-and-sources",
@@ -2115,7 +3219,8 @@
       "summary": "Common vs. civil law, precedent, statutes, and how to read a case.",
       "keywords": [],
       "context": "Professional Disciplines › Law",
-      "url": null
+      "url": "/knowledge/professional-disciplines/law/legal-systems-and-sources/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/law/constitutional-law",
@@ -2125,7 +3230,8 @@
       "summary": "Structure, rights, and judicial review.",
       "keywords": [],
       "context": "Professional Disciplines › Law",
-      "url": null
+      "url": "/knowledge/professional-disciplines/law/constitutional-law/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/law/contracts",
@@ -2135,7 +3241,8 @@
       "summary": "Formation, performance, breach, and remedies.",
       "keywords": [],
       "context": "Professional Disciplines › Law",
-      "url": null
+      "url": "/knowledge/professional-disciplines/law/contracts/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/law/torts-and-liability",
@@ -2145,7 +3252,8 @@
       "summary": "Negligence, duty, causation, and damages.",
       "keywords": [],
       "context": "Professional Disciplines › Law",
-      "url": null
+      "url": "/knowledge/professional-disciplines/law/torts-and-liability/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/law/intellectual-property",
@@ -2155,7 +3263,8 @@
       "summary": "Copyright, patent, trademark, trade secret, and licensing.",
       "keywords": [],
       "context": "Professional Disciplines › Law",
-      "url": null
+      "url": "/knowledge/professional-disciplines/law/intellectual-property/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/law/regulation-and-administrative-law",
@@ -2165,7 +3274,8 @@
       "summary": "Agencies, rulemaking, and compliance.",
       "keywords": [],
       "context": "Professional Disciplines › Law",
-      "url": null
+      "url": "/knowledge/professional-disciplines/law/regulation-and-administrative-law/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/law/jurisprudence",
@@ -2175,7 +3285,8 @@
       "summary": "What law is, and its relation to morality.",
       "keywords": [],
       "context": "Professional Disciplines › Law",
-      "url": null
+      "url": "/knowledge/professional-disciplines/law/jurisprudence/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/education-and-pedagogy/learning-theory",
@@ -2185,7 +3296,8 @@
       "summary": "Behaviorism, constructivism, and cognitive load.",
       "keywords": [],
       "context": "Professional Disciplines › Education & Pedagogy",
-      "url": null
+      "url": "/knowledge/professional-disciplines/education-and-pedagogy/learning-theory/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/education-and-pedagogy/curriculum-design",
@@ -2195,7 +3307,8 @@
       "summary": "Objectives, sequencing, and backward design.",
       "keywords": [],
       "context": "Professional Disciplines › Education & Pedagogy",
-      "url": null
+      "url": "/knowledge/professional-disciplines/education-and-pedagogy/curriculum-design/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/education-and-pedagogy/instructional-methods",
@@ -2205,7 +3318,8 @@
       "summary": "Direct instruction, inquiry, and project-based learning.",
       "keywords": [],
       "context": "Professional Disciplines › Education & Pedagogy",
-      "url": null
+      "url": "/knowledge/professional-disciplines/education-and-pedagogy/instructional-methods/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/education-and-pedagogy/assessment-and-measurement",
@@ -2215,7 +3329,8 @@
       "summary": "Formative and summative assessment, reliability, and validity.",
       "keywords": [],
       "context": "Professional Disciplines › Education & Pedagogy",
-      "url": null
+      "url": "/knowledge/professional-disciplines/education-and-pedagogy/assessment-and-measurement/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/education-and-pedagogy/equity-and-access",
@@ -2225,7 +3340,8 @@
       "summary": "Who education reaches, and the barriers that persist.",
       "keywords": [],
       "context": "Professional Disciplines › Education & Pedagogy",
-      "url": null
+      "url": "/knowledge/professional-disciplines/education-and-pedagogy/equity-and-access/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/education-and-pedagogy/education-technology",
@@ -2235,7 +3351,8 @@
       "summary": "Tools, platforms, and claims that do not survive scrutiny.",
       "keywords": [],
       "context": "Professional Disciplines › Education & Pedagogy",
-      "url": null
+      "url": "/knowledge/professional-disciplines/education-and-pedagogy/education-technology/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/public-policy/the-policy-process",
@@ -2245,7 +3362,8 @@
       "summary": "Agenda setting, formulation, adoption, and feedback.",
       "keywords": [],
       "context": "Professional Disciplines › Public Policy & Administration",
-      "url": null
+      "url": "/knowledge/professional-disciplines/public-policy/the-policy-process/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/public-policy/policy-analysis",
@@ -2255,7 +3373,8 @@
       "summary": "Problem definition, alternatives, and criteria.",
       "keywords": [],
       "context": "Professional Disciplines › Public Policy & Administration",
-      "url": null
+      "url": "/knowledge/professional-disciplines/public-policy/policy-analysis/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/public-policy/cost-benefit-and-welfare",
@@ -2265,7 +3384,8 @@
       "summary": "Valuation, discounting, and distributional effects.",
       "keywords": [],
       "context": "Professional Disciplines › Public Policy & Administration",
-      "url": null
+      "url": "/knowledge/professional-disciplines/public-policy/cost-benefit-and-welfare/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/public-policy/program-evaluation",
@@ -2275,7 +3395,8 @@
       "summary": "Logic models, impact evaluation, and measuring what changed.",
       "keywords": [],
       "context": "Professional Disciplines › Public Policy & Administration",
-      "url": null
+      "url": "/knowledge/professional-disciplines/public-policy/program-evaluation/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/public-policy/public-administration-and-implementation",
@@ -2285,7 +3406,8 @@
       "summary": "Why well-designed policy fails in delivery.",
       "keywords": [],
       "context": "Professional Disciplines › Public Policy & Administration",
-      "url": null
+      "url": "/knowledge/professional-disciplines/public-policy/public-administration-and-implementation/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/public-policy/ethics-and-distributive-justice",
@@ -2295,7 +3417,8 @@
       "summary": "Who bears costs, who gets benefits, and on what grounds.",
       "keywords": [],
       "context": "Professional Disciplines › Public Policy & Administration",
-      "url": null
+      "url": "/knowledge/professional-disciplines/public-policy/ethics-and-distributive-justice/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/design/design-fundamentals",
@@ -2305,7 +3428,8 @@
       "summary": "Hierarchy, contrast, alignment, and visual grammar.",
       "keywords": [],
       "context": "Professional Disciplines › Design",
-      "url": null
+      "url": "/knowledge/professional-disciplines/design/design-fundamentals/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/design/typography-and-layout",
@@ -2315,7 +3439,8 @@
       "summary": "Type anatomy, scale, grids, and rhythm.",
       "keywords": [],
       "context": "Professional Disciplines › Design",
-      "url": null
+      "url": "/knowledge/professional-disciplines/design/typography-and-layout/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/design/interaction-and-usability",
@@ -2325,7 +3450,8 @@
       "summary": "Affordance, feedback, and usability testing.",
       "keywords": [],
       "context": "Professional Disciplines › Design",
-      "url": null
+      "url": "/knowledge/professional-disciplines/design/interaction-and-usability/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/design/accessibility-and-inclusive-design",
@@ -2335,7 +3461,8 @@
       "summary": "WCAG, assistive technology, and designing for range.",
       "keywords": [],
       "context": "Professional Disciplines › Design",
-      "url": null
+      "url": "/knowledge/professional-disciplines/design/accessibility-and-inclusive-design/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/design/design-systems",
@@ -2345,7 +3472,8 @@
       "summary": "Tokens, components, and documentation as product.",
       "keywords": [],
       "context": "Professional Disciplines › Design",
-      "url": null
+      "url": "/knowledge/professional-disciplines/design/design-systems/",
+      "chunks": []
     },
     {
       "id": "professional-disciplines/design/service-and-systems-design",
@@ -2355,7 +3483,8 @@
       "summary": "Journeys, touchpoints, and designing the whole service.",
       "keywords": [],
       "context": "Professional Disciplines › Design",
-      "url": null
+      "url": "/knowledge/professional-disciplines/design/service-and-systems-design/",
+      "chunks": []
     },
     {
       "id": "interdisciplinary-fields",
@@ -2668,12 +3797,22 @@
     "group": "Subject group",
     "topic": "Topic",
     "collection": "Collection",
-    "field": "Interdisciplinary field"
+    "field": "Interdisciplinary field",
+    "chunk": "Learning chunk"
   },
   "browse_subjects": "Explore subjects",
   "subject_placeholder": "Search within this discipline…",
   "browse_topics": "Explore topics",
   "topic_placeholder": "Search within this subject…",
   "browse_fields": "Explore fields",
-  "field_placeholder": "Search interdisciplinary fields…"
+  "field_placeholder": "Search interdisciplinary fields…",
+  "chunk_types": {
+    "term": "Term",
+    "question": "Question",
+    "cloze": "Cloze deletion",
+    "image": "Image"
+  },
+  "show_answer": "Show answer",
+  "topic_empty": "Learning material for this topic is being prepared.",
+  "chunk_search": "Search this topic…"
 }
