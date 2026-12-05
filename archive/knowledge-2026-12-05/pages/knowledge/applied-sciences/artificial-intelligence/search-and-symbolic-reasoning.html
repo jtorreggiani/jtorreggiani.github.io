@@ -1,0 +1,268 @@
+---
+layout: topic
+discipline: applied-sciences
+subdiscipline: artificial-intelligence
+topic: search-and-symbolic-reasoning
+title: Search and Symbolic Reasoning
+description: 'Notes on Search and Symbolic Reasoning in Joe Torreggiani''s knowledge
+  base: State-space search, planning, and knowledge representation.'
+lang: en
+knowledge_ref: applied-sciences/artificial-intelligence/search-and-symbolic-reasoning
+---
+{% include knowledge_locale.html %}
+<h2>The whole, before the parts</h2>
+<p>Symbolic reasoning represents a problem through explicit states, relationships, and rules. Search explores the possibilities that representation allows in order to reach a goal. The central connection is between what the system knows about the problem and how much exploration it must perform: useful structure can rule out choices or guide attention. {% include knowledge_citation.html %}</p>
+<p>The topics develop that connection through search procedures, heuristics, games, constraints, and planning. Each method changes how possibilities are represented or examined. Understanding the representation first makes it easier to judge what an answer means, why a method succeeds, and where the number of possibilities becomes a limitation. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminology and core concepts</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">State spaces</h3>
+<p class="concept-claim">A state is a complete snapshot of the situation; the state space is
+      every state reachable by legal actions from the start, and solving the
+      problem means finding a path of actions from start state to a goal
+      state.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does a state capture?</dt>
+<dd>everything relevant about the situation now {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What connects two states in the space?</dt>
+<dd>a legal action {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What counts as a solution in state-space terms?</dt>
+<dd>a path from start to a goal state {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What decides a formulation's state space size?</dt>
+<dd>what the state chooses to represent {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>In the 8-puzzle, what is a state?</dt>
+<dd>one arrangement of the tiles {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Uninformed search</h3>
+<p class="concept-claim">With no knowledge beyond the space itself, the only choice is expansion
+      order: breadth-first search expands shallowest states first and finds a
+      shortest path; depth-first search dives down one branch and saves
+      memory at the cost of guarantees.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>Which states does breadth-first search expand first?</dt>
+<dd>the shallowest unexpanded ones {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does breadth-first search guarantee with unit-cost actions?</dt>
+<dd>a shortest solution {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is depth-first search's advantage?</dt>
+<dd>memory linear in depth {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is depth-first search's danger?</dt>
+<dd>diving forever down a fruitless branch {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why track already-visited states?</dt>
+<dd>to avoid re-exploring loops {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Heuristics and A*</h3>
+<p class="concept-claim">A heuristic is an estimate of the remaining cost to the goal; A*
+      expands states in order of path cost so far plus heuristic, and finds
+      an optimal path whenever the heuristic is admissible &mdash; never
+      overestimating the true remaining cost.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does a heuristic estimate?</dt>
+<dd>remaining cost from a state to the goal {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What quantity does A* expand lowest-first?</dt>
+<dd>cost so far plus heuristic estimate {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What makes a heuristic admissible?</dt>
+<dd>it never overestimates true remaining cost {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does admissibility buy A*?</dt>
+<dd>an optimal solution {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Of two admissible heuristics, which searches less?</dt>
+<dd>the one with larger values {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is straight-line distance admissible for road routes?</dt>
+<dd>no road is shorter than the straight line {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Adversarial search</h3>
+<p class="concept-claim">Against an opponent the path is not yours to choose; minimax assumes
+      the opponent plays best and values a position by the outcome of perfect
+      play, while alpha&ndash;beta pruning skips branches that provably cannot
+      change the decision.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does minimax assume about the opponent?</dt>
+<dd>it plays its best move {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a position's minimax value?</dt>
+<dd>the outcome under perfect play by both {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does alpha&ndash;beta pruning cut?</dt>
+<dd>branches that cannot affect the choice {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does pruning change the move minimax picks?</dt>
+<dd>no, only the work to find it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why do game programs cut off search and estimate?</dt>
+<dd>full game trees are too large {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Constraint satisfaction</h3>
+<p class="concept-claim">A constraint satisfaction problem assigns values to variables under
+      constraints; its power move is propagation &mdash; deducing from each
+      constraint which values are impossible &mdash; so that deduction
+      shrinks the space before search touches it.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What three things define a constraint satisfaction problem?</dt>
+<dd>variables, domains of values, constraints {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does propagation do to a variable's domain?</dt>
+<dd>removes values no constraint allows {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does an emptied domain signal?</dt>
+<dd>the current partial assignment is doomed {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is backtracking?</dt>
+<dd>undoing the last choice when stuck {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why fill the most constrained variable first?</dt>
+<dd>failures surface earliest there {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Knowledge representation</h3>
+<p class="concept-claim">A knowledge base stores facts and rules in a formal language &mdash;
+      typically a logic &mdash; so that inference can derive what is implied
+      but never stated; the craft is choosing a representation expressive
+      enough for the domain yet cheap enough to reason over.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does a knowledge base contain?</dt>
+<dd>facts and rules in a formal language {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does inference add to a knowledge base?</dt>
+<dd>consequences that were implied, not stated {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the standing trade in choosing a representation?</dt>
+<dd>expressiveness against cost of inference {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why prefer rules over enumerating cases?</dt>
+<dd>one rule covers unboundedly many cases {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What breaks when the knowledge base holds a contradiction?</dt>
+<dd>inference can derive anything {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Planning</h3>
+<p class="concept-claim">Planning represents actions by preconditions and effects &mdash; what
+      must hold to act, and what the action changes &mdash; so a planner can
+      chain actions into a sequence that transforms the initial state into
+      one satisfying the goal.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What is an action's precondition?</dt>
+<dd>what must hold for it to apply {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is an action's effect?</dt>
+<dd>what it makes true or false {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a plan?</dt>
+<dd>an action sequence from start to goal {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How can a planner work backwards?</dt>
+<dd>from the goal to actions achieving it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is planning still search?</dt>
+<dd>action choices branch like moves {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The limits of the symbolic program</h3>
+<p class="concept-claim">Combinatorial explosion makes exhaustive search hopeless at scale, and
+      the frame problem &mdash; stating compactly what an action leaves
+      unchanged &mdash; plus the sheer bulk of common-sense knowledge is what
+      pushed much of the field toward learning rules from data instead.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>How does the state space grow with problem size?</dt>
+<dd>exponentially {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the frame problem?</dt>
+<dd>compactly stating what an action does not change {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why did hand-coding common sense stall?</dt>
+<dd>the needed knowledge proved vast and tacit {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Where do symbolic methods still dominate?</dt>
+<dd>well-formalised domains with exact rules {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Practice</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Cities: <var>S&ndash;A</var> costs 2, <var>S&ndash;B</var> costs 5,
+      <var>A&ndash;G</var> costs 6, <var>B&ndash;G</var> costs 1. Heuristic:
+      <var>h(S)=5, h(A)=5, h(B)=1, h(G)=0</var>. Run A* from <var>S</var> to
+      <var>G</var>.</p>
+<p class="problem-drills">Drills: the cost-so-far-plus-estimate discipline, one expansion at a time.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Expand <var>S</var>: <var>A</var> scores 2+5 = 7, <var>B</var> scores 5+1 = 6.</li>
+<li>Lowest is <var>B</var> at 6; expanding it reaches <var>G</var> with cost 6, score 6+0 = 6.</li>
+<li>Frontier now holds <var>A</var> at 7 and <var>G</var> at 6; expand <var>G</var> &mdash; goal reached.</li>
+<li>Solution: <var>S &rarr; B &rarr; G</var> with cost 6.</li>
+<li>Optimality check: the other route <var>S &rarr; A &rarr; G</var> costs 8, and <var>h</var> never overestimated. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">A maximiser chooses between two moves; the opponent then picks one of
+      two outcomes. Left move leads to outcomes 3 and 12; right move to 8 and
+      2. Find the minimax choice, then show a pruning opportunity.</p>
+<p class="problem-drills">Drills: valuing positions by the opponent's best reply.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Left branch: opponent picks the minimum of {3, 12} = 3.</li>
+<li>Right branch: opponent picks the minimum of {8, 2} = 2.</li>
+<li>Maximiser compares 3 against 2 and moves left.</li>
+<li>Pruning: evaluate right branch's outcomes in order 2 first &mdash; the branch value is already &le; 2 &lt; 3.</li>
+<li>The outcome 8 need never be examined; the decision is unchanged.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Colour a map of three regions &mdash; each pair adjacent &mdash; with
+      colours {red, green}; then with {red, green, blue}. Use propagation to
+      settle both quickly.</p>
+<p class="problem-drills">Drills: constraint propagation detecting failure before search does.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Variables: regions <var>X, Y, Z</var>; constraint: adjacent regions differ.</li>
+<li>Two colours: assign <var>X</var> = red; propagation strips red from <var>Y</var> and <var>Z</var>, leaving both green.</li>
+<li>But <var>Y</var> and <var>Z</var> are adjacent and both forced green &mdash; a domain wipes out; no solution exists.</li>
+<li>Three colours: assign <var>X</var> = red, <var>Y</var> = green; propagation leaves <var>Z</var> only blue.</li>
+<li>Assignment (red, green, blue) satisfies every constraint. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Formalise a one-step plan: action <var>unlock</var> has precondition
+      <var>have-key</var>, effects <var>door-open</var>; start state has
+      <var>have-key</var>, goal is <var>door-open</var>. Plan backwards from
+      the goal.</p>
+<p class="problem-drills">Drills: preconditions and effects as the plan-chaining mechanism.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>The goal <var>door-open</var> is false in the start state, so some action must achieve it.</li>
+<li>Search actions by effect: <var>unlock</var> makes <var>door-open</var> true.</li>
+<li>Its precondition <var>have-key</var> becomes the new subgoal.</li>
+<li><var>have-key</var> already holds in the start state &mdash; the chain bottoms out.</li>
+<li>Plan: [<var>unlock</var>]. Executing it from the start state satisfies the goal. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li>Stuart Russell and Peter Norvig, <cite>Artificial Intelligence: A Modern Approach</cite> &mdash; the standard treatment of search, games, constraints, and planning.</li>
+<li>Judea Pearl, <cite>Heuristics: Intelligent Search Strategies for Computer Problem Solving</cite> &mdash; the deep book on where heuristic power comes from.</li>
+<li>Nils Nilsson, <cite>The Quest for Artificial Intelligence</cite> &mdash; the history of the symbolic program from a participant.</li>
+</ul>

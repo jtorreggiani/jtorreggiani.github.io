@@ -1,0 +1,355 @@
+---
+layout: topic
+discipline: natural-sciences
+subdiscipline: physics
+topic: measurement-and-units
+title: Measurement and Units
+description: 'Notes on Measurement and Units in Joe Torreggiani''s knowledge base:
+  Dimensional analysis, significant figures, and error.'
+lang: en
+knowledge_ref: natural-sciences/physics/measurement-and-units
+---
+{% include knowledge_locale.html %}
+<h2>The whole, before the parts</h2>
+<p>Physics begins where talk ends: with a number attached to a standard, so
+  that two people who have never met can disagree about the world and settle
+  it. The single idea that carries this topic is that a measurement is never
+  a bare number &mdash; it is a number, times a unit, plus an honest admission
+  of how far off it might be. Everything here &mdash; dimensional analysis,
+  significant figures, error &mdash; is bookkeeping that keeps those three
+  parts from being quietly dropped.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminology and core concepts</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title" id="reading-a-ruler">A measurement is a comparison</h3>
+<p class="concept-claim">To measure a quantity is to count how many copies of an agreed standard
+      &mdash; the unit &mdash; fit into it; the number alone means nothing.
+     {% include knowledge_citation.html %}</p>
+<figure class="measurement-figure"><img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/ruler.svg" alt="An object starts at 0 cm and ends at the first minor tick after 2 cm; ten equal minor intervals separate each centimetre mark.">
+<figcaption>Read the endpoint relative to zero: this object is about 2.1 cm long. Each minor division is 0.1 cm. The tick spacing is the ruler’s resolution, not a complete uncertainty estimate; alignment and reading technique also matter.</figcaption>
+</figure>
+<dl class="item-list"><div class="item"><dt>What two parts must every stated measurement have?</dt>
+<dd>a number and a unit {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is wrong with reporting a length as "7"?</dt>
+<dd>7 of what &mdash; no unit, no meaning {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a unit let two distant observers do?</dt>
+<dd>compare results without meeting {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does changing the unit change the quantity measured?</dt>
+<dd>no, only the number reported {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What length does the object span, to the nearest marked division?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/ruler.svg" alt="An object starts at 0 cm and ends at the first minor tick after 2 cm; ten equal minor intervals separate each centimetre mark."></dt>
+<dd>2.1 cm. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The SI system</h3>
+<p class="concept-claim">The International System of Units (SI) is the agreed international system, built from base units
+      &mdash; among them the metre for length, the kilogram for mass, the
+      second for time &mdash; with derived units expressed as products of powers of base units.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What is the SI unit of length?</dt>
+<dd>the metre {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the SI unit of mass?</dt>
+<dd>the kilogram {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the SI unit of time?</dt>
+<dd>the second {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How is a derived unit built?</dt>
+<dd>as products and ratios of base units {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What are modern SI base units defined in terms of?</dt>
+<dd>fixed constants of nature, not artefacts {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title" id="dimensions-and-area">Dimension versus unit</h3>
+<p class="concept-claim">A dimension is the kind of quantity &mdash; length, mass, time &mdash;
+      while a unit is a particular ruler for it; feet and metres differ as
+      units but share the dimension of length.
+     {% include knowledge_citation.html %}</p>
+<figure class="measurement-figure"><img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/area.svg" alt="A square has sides of 1 m, each also labelled 100 cm, and is divided into a ten-by-ten grid.">
+<figcaption>Length has dimension L; area has dimension L². A square one metre on each side contains 100 squares of side 10 cm. Each small square has area 100 cm², so 1 m² = 10,000 cm². Both side lengths must be converted.</figcaption>
+</figure>
+<dl class="item-list"><div class="item"><dt>What dimension do feet and metres share?</dt>
+<dd>length {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the dimension of speed?</dt>
+<dd>length over time {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the dimension of area?</dt>
+<dd>length squared {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Can two quantities with different dimensions be added?</dt>
+<dd>no, never {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the area of the whole square in cm²?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/area.svg" alt="A square has sides of 1 m, each also labelled 100 cm, and is divided into a ten-by-ten grid."></dt>
+<dd>10,000 cm². {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Dimensional analysis</h3>
+<p class="concept-claim">Both sides of a physical law must carry the same dimensions, which makes
+      dimension-checking a useful test that catches dimensionally inconsistent formulas before
+      any numbers go in.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What must match on the two sides of any physical equation?</dt>
+<dd>the dimensions {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a dimension mismatch prove about a formula?</dt>
+<dd>it is wrong {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a dimension match prove about a formula?</dt>
+<dd>nothing &mdash; only that it could be right {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What dimension must the argument of an exponential or sine have?</dt>
+<dd>none &mdash; it must be dimensionless {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What can dimensional analysis never fix?</dt>
+<dd>a wrong dimensionless constant, like a missing 1/2 {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title" id="unit-conversion">Converting units by multiplying by one</h3>
+<p class="concept-claim">A conversion factor is a fraction equal to one &mdash; such as
+      1000&nbsp;m / 1&nbsp;km &mdash; so converting is multiplying by one
+      until the unwanted units cancel.
+     {% include knowledge_citation.html %}</p>
+<figure class="measurement-figure"><img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/conversion.svg" alt="72 kilometres per hour multiplied by 1000 metres per kilometre and one hour per 3600 seconds.">
+<figcaption>Place each unwanted unit on the opposite side of a fraction so it cancels. Kilometres cancel first, then hours: 72 × 1000 / 3600 = 20 m/s. These conversion factors are exact.</figcaption>
+</figure>
+<dl class="item-list"><div class="item"><dt>Why is multiplying by 1000&nbsp;m / 1&nbsp;km legitimate?</dt>
+<dd>the fraction equals one {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How do you decide which way up a conversion factor goes?</dt>
+<dd>so the unwanted unit cancels {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Convert 72 km/h to m/s.</dt>
+<dd>20 m/s {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How does an area conversion differ from a length conversion?</dt>
+<dd>the factor is applied twice (squared) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>After cancelling units in this chain, which unit remains?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/conversion-card.svg" alt="72 kilometres per hour multiplied by 1000 metres per kilometre and one hour per 3600 seconds."></dt>
+<dd>m/s. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title" id="significant-digits">Significant figures</h3>
+<p class="concept-claim">The digits you write claim a precision; significant figures are the
+      convention that keeps a result from claiming more precision than the
+      measurements behind it. Leading zeros locate the decimal point; trailing
+      zeros after the decimal can carry precision. Exact counts and defined
+      conversion factors do not limit significant figures. Explicit uncertainty
+      gives more information than the digits alone.
+     {% include knowledge_citation.html %}</p>
+<figure class="measurement-figure"><img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/digits.svg" alt="The number 0.00420 with the digits 4, 2 and the final 0 underlined.">
+<figcaption>In 0.00420, the leading zeros position the decimal point. The underlined 4, 2, and final 0 are significant: three digits. Removing the final zero changes the stated precision even though the numerical value is unchanged.</figcaption>
+</figure>
+<dl class="item-list"><div class="item"><dt>What does the final zero in 2.50 m communicate?</dt>
+<dd>a final reported digit at the centimetre place {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How many significant figures has 0.00420?</dt>
+<dd>three {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>In multiplication, what sets the significant figures of the result?</dt>
+<dd>the measured factor with the fewest (exact factors do not limit it) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>In addition, what sets the precision of the result?</dt>
+<dd>the term with the coarsest decimal place {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When should rounding happen in a multi-step calculation?</dt>
+<dd>only at the end {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How many significant figures are shown in this number?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/digits.svg" alt="The number 0.00420 with the digits 4, 2 and the final 0 underlined."></dt>
+<dd>Three. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title" id="scatter-and-bias">Error: systematic and random</h3>
+<p class="concept-claim">Random effects produce scatter in repeated readings; averaging independent
+      readings reduces the random uncertainty of the mean. A systematic effect
+      can bias the results, as a fixed zero offset does. Averaging does not
+      remove that offset. Precision describes repeatability; accuracy describes
+      closeness to a reference or true value.
+     {% include knowledge_citation.html %}</p>
+<figure class="measurement-figure"><img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/readings.svg" alt="Two equally tight groups of readings on the same scale: A is close to a dashed reference value, while B is displaced to its right.">
+<figcaption>A and B are similarly precise because their spreads are alike. B is less accurate relative to the reference. Its displacement suggests a systematic effect to investigate, such as a zero offset; the picture alone does not identify the cause. Averaging more readings would not remove a fixed offset.</figcaption>
+</figure>
+<dl class="item-list"><div class="item"><dt>Which kind of error does averaging many readings reduce?</dt>
+<dd>random error {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a miscalibrated scale an example of?</dt>
+<dd>systematic error {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What distinguishes accuracy from precision?</dt>
+<dd>closeness to truth versus closeness of readings to each other {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Can a result be precise but inaccurate?</dt>
+<dd>yes &mdash; tightly clustered around the wrong value {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How is systematic error found?</dt>
+<dd>by measuring a known standard or a second method {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which group is less accurate relative to the reference?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/readings.svg" alt="Two equally tight groups of readings on the same scale: A is close to a dashed reference value, while B is displaced to its right."></dt>
+<dd>B. {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which group has the better repeatability in this diagram?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/readings.svg" alt="Two equally tight groups of readings on the same scale: A is close to a dashed reference value, while B is displaced to its right."></dt>
+<dd>Neither; their spreads are the same. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title" id="uncertainty-interval">Reporting uncertainty</h3>
+<p class="concept-claim">Report a measured value with its unit and an uncertainty, for example
+      (9.79 &plusmn; 0.03) cm. State what the uncertainty means: a standard
+      uncertainty is expressed as a standard deviation; an expanded uncertainty
+      uses a stated coverage factor. The &plusmn; notation alone supplies no
+      confidence level. For a product of independent measured quantities with
+      small relative standard uncertainties, square those relative uncertainties,
+      add them, then take the square root. To compare results, examine their difference and its
+      combined uncertainty; interval overlap alone is not a universal test.
+     {% include knowledge_citation.html %}</p>
+<figure class="measurement-figure"><img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/interval.svg" alt="A number line in centimetres marks 9.76, a centre point at 9.79, and 9.82; the interval joins the outer marks.">
+<figcaption>The endpoints are the reported value minus and plus 0.03 cm. The half-width is 0.03 cm; the full width is 0.06 cm. Neither endpoint is a guaranteed bound on the true value. A coverage interpretation requires the uncertainty definition and assumptions.</figcaption>
+</figure>
+<dl class="item-list"><div class="item"><dt>Does &plusmn; notation alone specify a confidence level?</dt>
+<dd>no &mdash; the uncertainty convention must be stated {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What must a difference between measurements be compared with?</dt>
+<dd>the uncertainty of that difference {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is relative uncertainty?</dt>
+<dd>&Delta;x divided by x {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>For a product, how do small, independent relative standard uncertainties combine?</dt>
+<dd>square root of the sum of their squares {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the half-width of this uncertainty interval?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/interval.svg" alt="A number line in centimetres marks 9.76, a centre point at 9.79, and 9.82; the interval joins the outer marks."></dt>
+<dd>0.03 cm. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title" id="powers-of-ten">Orders of magnitude and estimation</h3>
+<p class="concept-claim">Scientific notation makes the size of a quantity visible at a glance,
+      and an order-of-magnitude estimate &mdash; right to within a factor of
+      ten &mdash; is often enough to catch a wrong answer.
+     {% include knowledge_citation.html %}</p>
+<figure class="measurement-figure"><img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/powers.svg" alt="An equally spaced number line is labelled 0.1, 1, 10 and 100.">
+<figcaption>On this logarithmic scale, equal distances represent equal ratios: one step is a factor of ten. Moving two steps multiplies by 100. This differs from a linear ruler, where equal distances represent equal differences.</figcaption>
+</figure>
+<dl class="item-list"><div class="item"><dt>What does an order of magnitude mean?</dt>
+<dd>a factor of ten {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Write 0.00052 in scientific notation.</dt>
+<dd>5.2 &times; 10&#8315;&#8308; {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the chief use of a rough estimate before computing?</dt>
+<dd>catching answers that are off by factors of ten {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Can errors in guessed factors be assumed to cancel?</dt>
+<dd>no &mdash; check plausible upper and lower estimates {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What multiplier corresponds to one step right on this scale?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/powers-card.svg" alt="An equally spaced number line is labelled 0.1, 1, 10 and 100."></dt>
+<dd>10. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Practice</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">A strip begins at 1.2 cm on a ruler and ends at 4.7 cm. What is its length?</p>
+<p class="problem-drills">Drills: measuring a difference when the object does not begin at zero.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Length is the difference between endpoint readings, not the right endpoint alone.</li>
+<li>Subtract: 4.7 &minus; 1.2 = 3.5 cm.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">A balance reads a certified 100.0 g reference as 100.4 g on repeated trials, with very little scatter. Would averaging more trials remove the discrepancy?</p>
+<p class="problem-drills">Drills: distinguishing repeatability from a calibration offset.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Small scatter indicates good repeatability, but the readings differ from the reference by +0.4 g.</li>
+<li>Averaging does not remove a fixed offset; investigate calibration and the reference uncertainty.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Check by dimensions whether <var>T = 2&pi;&radic;(L/g)</var> could be the period of a pendulum, where <var>L</var> is a length and <var>g</var> has dimensions of length over time squared.</p>
+<p class="problem-drills">Drills: dimensional analysis as a free correctness test.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li><var>L/g</var> has dimensions (length) / (length/time&sup2;) = time&sup2;.</li>
+<li>The square root of time&sup2; is time.</li>
+<li>2&pi; is dimensionless, so the right side has dimension time.</li>
+<li>A period is a time, so the formula passes &mdash; though the check cannot confirm the 2&pi;.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Convert 55 miles per hour to metres per second, given 1 mile = 1609 m.</p>
+<p class="problem-drills">Drills: chaining conversion factors so units cancel.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Write the chain: 55 mi/h &times; (1609 m / 1 mi) &times; (1 h / 3600 s).</li>
+<li>Miles cancel, hours cancel; only m/s survives.</li>
+<li>Compute: 55 &times; 1609 / 3600 &asymp; 24.6.</li>
+<li>Answer: about 25 m/s, to two significant figures.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">A table measures 1.22 m by 0.7 m. Report its area with the right number of significant figures.</p>
+<p class="problem-drills">Drills: not claiming precision the inputs lack.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Raw product: 1.22 &times; 0.7 = 0.854 m&sup2;.</li>
+<li>The factor 0.7 has one significant figure; 1.22 has three.</li>
+<li>The result keeps the fewest: one significant figure.</li>
+<li>Report 0.9 m&sup2;.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Five timings of the same fall read 2.31, 2.28, 2.35, 2.30, 2.31 s, but the stopwatch is later found to start 0.10 s late. Separate the random from the systematic error.</p>
+<p class="problem-drills">Drills: diagnosing the two error kinds in one data set.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>The scatter among the five readings (&asymp; &plusmn;0.03 s) is random error.</li>
+<li>Averaging gives 2.31 s and shrinks the random part.</li>
+<li>The late start shifts every reading down by 0.10 s &mdash; systematic, untouched by averaging.</li>
+<li>The sample standard deviation is about 0.025 s. Assuming independent readings, the standard uncertainty of the mean is 0.025/&radic;5 &asymp; 0.011 s.</li>
+<li>Correct the mean: 2.31 + 0.10 = 2.41 s (rounded). Report (2.41 &plusmn; 0.01) s as a standard uncertainty, considering only timing scatter and treating the offset correction as exact.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Estimate, to an order of magnitude, how many breaths a person takes in a lifetime.</p>
+<p class="problem-drills">Drills: estimation from guessed factors and scientific notation.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Guess about 12 breaths per minute &mdash; call it 10.</li>
+<li>Minutes per year: 60 &times; 24 &times; 365 &asymp; 5 &times; 10&#8309;.</li>
+<li>Lifetime: call it 80 years &asymp; 10&sup2; years.</li>
+<li>Multiply: 10 &times; 5 &times; 10&#8309; &times; 10&sup2; &asymp; 5 &times; 10&#8312;.</li>
+<li>Order of magnitude: 10&#8312; to 10&#8313; breaths.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://www.bipm.org/en/publications/si-brochure">BIPM: The SI Brochure</a> &mdash; units, dimensions, and defining constants.</li>
+<li><a href="https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty">NIST TN 1297, section 5</a> &mdash; combining standard uncertainties and interpreting coverage.</li>
+<li><a href="https://pml.nist.gov/cuu/Uncertainty/glossary.html">NIST: Uncertainty definitions</a> &mdash; standard and expanded uncertainty. Visuals are original schematics; reference review: 2026-11-26.</li>
+<li>John R. Taylor, <cite>An Introduction to Error Analysis</cite> &mdash; the standard, readable treatment of uncertainty and its propagation.</li>
+<li>Richard P. Feynman, Robert B. Leighton, and Matthew Sands, <cite>The Feynman Lectures on Physics</cite>, Vol. I &mdash; measurement and estimation treated as the start of physics, not housekeeping.</li>
+<li>Sanjoy Mahajan, <cite>Street-Fighting Mathematics</cite> &mdash; dimensional reasoning and order-of-magnitude estimation as working tools.</li>
+</ul>

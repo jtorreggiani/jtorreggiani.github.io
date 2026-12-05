@@ -1,0 +1,52 @@
+---
+layout: topic
+topic: language-models-and-nlp
+subdiscipline: artificial-intelligence
+discipline: applied-sciences
+lang: es
+knowledge_ref: applied-sciences/artificial-intelligence/language-models-and-nlp
+title: Modelos de idiomas y NLP
+description: Tokenización, transformadores, y lo que un modelo de lenguaje está haciendo.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>El procesamiento del lenguaje natural, o NLP, desarrolla métodos para trabajar con el lenguaje humano. Un modelo de lenguaje asigna probabilidades a secuencias de lenguaje; la salida fluida por sí sola no establece que sus afirmaciones sean ciertas. {% include knowledge_citation.html %}</p>
+<p>Por ejemplo, cuando un sistema continúa con una oración semi-escrita, utiliza el texto suministrado para elegir lo que viene a continuación. Repetir ese paso produce un pasaje más largo cuya precisión todavía necesita ser verificada. {% include knowledge_citation.html %}</p>
+<p>Seguir la generación de las unidades de texto que el modelo maneja, a través de la información disponible para una predicción, a la predicción de la siguiente unidad repetida.Estas partes explican cómo se produce una continuación sin tratar la fluidez como evidencia de la verdad. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Token</h3>
+<p class="concept-claim">Un token es una unidad de texto, tal como un fragmento de palabra, utilizado por un modelo. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Debe una señal corresponder a una palabra?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Contexto</h3>
+<p class="concept-claim">Contexto es la información suministrada para la predicción o generación actual. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Puede asumirse que el modelo dispone de información ausente del contexto?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Generación autorregresiva</h3>
+<p class="concept-claim">La generación autorregresiva produce una secuencia una parte a la vez usando partes anteriores. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué se predice en cada paso de generación?</dt>
+<dd>la distribución de probabilidad del siguiente token {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Práctica</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Un modelo de idioma proporciona una cita convincente y un título de libro. ¿Qué debe comprobar antes de usarlo como evidencia? {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Mostrar el razonamiento</summary>
+<p>Encuentre el pasaje en una copia confiable de la fuente. La redacción plausible y una cita plausible no establecen que la cita existe.</p>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li><a href="https://aima.cs.berkeley.edu/">Inteligencia artificial: un enfoque moderno</a> — los antecedentes y el estudio ulterior de esta introducción.</li>
+</ul>
+<p class="note-method">Notas básicas examinadas <time datetime="2026-11-25">25 de noviembre de 2026</time>.</p>

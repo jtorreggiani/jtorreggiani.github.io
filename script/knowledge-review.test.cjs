@@ -38,6 +38,7 @@ for (const file of files('_site/knowledge').filter(file => file !== '_site/knowl
   if (!launch && d.querySelector('meta[http-equiv="refresh"]')) { dom.window.close(); continue; }
   assert.ok(launch, file + ' has review controls');
   assert.equal(launch.hidden, false, file);
+  assert.equal(d.querySelector('.review-eligibility'), null);
   assert.equal(launch.querySelector('[data-review-total], [data-review-storage]'), null);
   assert.ok(launch.parentElement.classList.contains('knowledge-header-grid'));
   assert.ok(launch.querySelector('[data-review-start="due"]'), file + ' offers a due queue');
@@ -353,7 +354,7 @@ for (const broken of [true, false]) {
   });
   assert.equal(missing.window.document.querySelector('#knowledge-review-launch').hidden, true);
   assert.equal(missing.window.document.querySelectorAll('.item-trigger').length, 0);
-  assert.match(missing.window.document.querySelector('.review-eligibility').textContent, /No items are ready/);
+  assert.equal(missing.window.document.querySelector('.review-eligibility'), null);
   missing.window.close();
 }
 {

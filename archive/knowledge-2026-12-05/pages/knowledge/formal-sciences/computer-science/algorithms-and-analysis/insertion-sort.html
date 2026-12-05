@@ -1,0 +1,74 @@
+---
+layout: learning_path
+discipline: formal-sciences
+subdiscipline: computer-science
+topic: algorithms-and-analysis
+learning_path: insertion-sort
+title: Insertion Sort
+description: Grow a sorted prefix by inserting one value at a time.
+lang: en
+knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/insertion-sort
+---
+{% include knowledge_locale.html %}
+<h2 id="idea">The whole, before the parts</h2>
+<p>Insertion sort puts a collection in order by adding one item at a time to an already ordered part. Sorting playing cards in your hand gives a small model of the whole process. {% include knowledge_citation.html %}</p>
+<p>At every step, the finished prefix is already sorted. The next value is placed by shifting larger values out of its way. That maintained condition explains both correctness and cost: the amount of shifting depends on how far each value must move, not simply on how many values exist. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminology and core concepts</h2>
+<p>Imagine sorting playing cards in your hand. Keep the cards already handled in order; insert the next card into that ordered part. The sorted prefix is the portion before the current index. Save the current value, shift larger prefix values right, then put the saved value in the gap. After each pass the prefix is sorted and contains exactly the values originally encountered. This implementation sorts the supplied list in place and returns it. {% include knowledge_citation.html %}</p>
+{% include knowledge_study_sequence.html %}
+<h2 id="trace">Trace an example</h2>
+<figure><pre tabindex="0" aria-label="Worked trace for Insertion Sort">input        [5, 2, 4, 1]
+insert 2     [2, 5 | 4, 1]
+insert 4     [2, 4, 5 | 1]
+insert 1     [1, 2, 4, 5 |]</pre>
+<figcaption>The bar separates the sorted prefix from the unprocessed suffix.</figcaption>
+</figure>
+<h2 id="code">Implement it in Python</h2>
+<p>Read the loop alongside the trace, then run this self-contained example with Python 3.
+The assertions show expected results. Inputs use ordinary Python lists and dictionaries;
+comparisons and numeric operations are assumed to behave normally. {% include knowledge_citation.html %}</p>
+<div class="code-example" tabindex="0" role="region" aria-label="Python implementation of Insertion Sort">{% highlight python %}
+def insertion_sort(values):
+    for i in range(1, len(values)):
+        value = values[i]
+        j = i - 1
+        while j >= 0 and values[j] > value:
+            values[j + 1] = values[j]
+            j -= 1
+        values[j + 1] = value
+    return values
+
+assert insertion_sort([5, 2, 4, 1]) == [1, 2, 4, 5]
+assert insertion_sort([]) == []
+assert insertion_sort([2, 1, 2]) == [1, 2, 2]
+{% endhighlight %}
+<p class="code-reference">{% include knowledge_citation.html %}</p>
+</div>
+<h2 id="analysis">Analyze the cost</h2>
+<p>A reversed list needs 1 + 2 + … + (n - 1) shifts: O(n²) worst-case time. Already sorted input needs one failed comparison per pass: O(n) time. Extra space is O(1). It is stable: equal-valued items keep their original relative order. {% include knowledge_citation.html %}</p>
+<h3>A mistake to watch for</h3>
+<p>Shift only strictly greater values to preserve stability. Saving the value before shifting prevents it from being overwritten. {% include knowledge_citation.html %}</p>
+<h2 id="practice">Practice</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">How many shifts does [3, 2, 1] need?</p>
+<p>Work it out before opening the solution. {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Show the reasoning</summary>
+<ol><li>Inserting 2 shifts 3 once.</li>
+<li>Inserting 1 shifts 3 and 2.</li>
+<li>There are three shifts in total.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+<dl class="item-list"><div class="item"><dt>What portion is sorted before each insertion?</dt>
+<dd>The prefix before the current index. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+<p>To check your understanding, reproduce the implementation without looking, explain why
+its main step is safe, and test an edge case before moving to the next algorithm. {% include knowledge_citation.html %}</p>
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/">MIT OpenCourseWare: Introduction to Algorithms — lecture notes</a> — further study of the underlying algorithm and analysis.</li>
+<li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein,
+    <cite>Introduction to Algorithms</cite> — correctness arguments and complexity analysis.</li>
+</ul>

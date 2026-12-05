@@ -38,7 +38,7 @@
             },
             {
               "type": "explanation",
-              "content": "G&ouml;del numbering assigns every formula and every derivation a unique\n      natural number, so statements about proofs become statements about\n      numbers &mdash; and a system that can talk about numbers can therefore\n      talk about itself.\n     {% include knowledge_citation.html %}",
+              "content": "Gödel numbering encodes formulas and finite derivations as natural numbers. With an effective coding and sufficient arithmetic to represent proof checking, a theory can express claims about its own formulas and proofs. Coding alone is not enough; the theory must also support the relevant reasoning about numbers. {% include knowledge_citation.html refs=\"logic-godel-numbering,logic-godel-theorems\" %}",
               "id": "block_5_1_2"
             },
             {
@@ -54,7 +54,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a unique natural number {% include knowledge_citation.html %}",
+                      "content": "a unique natural number {% include knowledge_citation.html refs=\"logic-godel-numbering,logic-godel-theorems\" %}",
                       "id": "block_5_1_3_1_2"
                     }
                   ],
@@ -70,7 +70,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "statements about numbers {% include knowledge_citation.html %}",
+                      "content": "statements about numbers {% include knowledge_citation.html refs=\"logic-godel-numbering,logic-godel-theorems\" %}",
                       "id": "block_5_1_3_2_2"
                     }
                   ],
@@ -86,7 +86,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "its own formulas become objects it can talk about {% include knowledge_citation.html %}",
+                      "content": "its own formulas become objects it can talk about {% include knowledge_citation.html refs=\"logic-godel-numbering,logic-godel-theorems\" %}",
                       "id": "block_5_1_3_3_2"
                     }
                   ],
@@ -102,7 +102,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "proof-checking itself {% include knowledge_citation.html %}",
+                      "content": "proof-checking itself {% include knowledge_citation.html refs=\"logic-godel-numbering,logic-godel-theorems\" %}",
                       "id": "block_5_1_3_4_2"
                     }
                   ],
@@ -113,12 +113,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What modern fact makes arithmetization unsurprising?",
+                      "content": "What similar idea allows a universal machine to simulate other machines?",
                       "id": "block_5_1_3_5_1"
                     },
                     {
                       "type": "answer",
-                      "content": "programs and data are both just bytes {% include knowledge_citation.html %}",
+                      "content": "a finite machine description can be encoded as input data {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_1_3_5_2"
                     }
                   ],
@@ -140,7 +140,7 @@
             },
             {
               "type": "explanation",
-              "content": "Using the coding, G&ouml;del built a sentence <var>G</var> that in effect\n      says \"this sentence is not provable in this system\"; if the system is\n      consistent it can prove neither <var>G</var> nor &not;<var>G</var>, so\n      any consistent formal system containing enough arithmetic is incomplete.\n     {% include knowledge_citation.html %}",
+              "content": "Every consistent, effectively axiomatized theory containing sufficient arithmetic is incomplete: it leaves some sentence undecided. Gödel’s original self-referential sentence requires a stronger hypothesis to establish both directions of independence. Rosser’s refinement obtains an independent sentence using consistency alone. {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-incompleteness-intro\" %}",
               "id": "block_5_2_2"
             },
             {
@@ -156,7 +156,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "its own unprovability in the system {% include knowledge_citation.html %}",
+                      "content": "its own unprovability in the system {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-incompleteness-intro\" %}",
                       "id": "block_5_2_3_1_2"
                     }
                   ],
@@ -172,7 +172,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "it would prove a falsehood about itself {% include knowledge_citation.html %}",
+                      "content": "under the standard coding and arithmetic hypotheses, it would be inconsistent {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-incompleteness-intro\" %}",
                       "id": "block_5_2_3_2_2"
                     }
                   ],
@@ -188,7 +188,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "undecidable in (independent of) the system {% include knowledge_citation.html %}",
+                      "content": "undecidable in (independent of) the system {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-incompleteness-intro\" %}",
                       "id": "block_5_2_3_3_2"
                     }
                   ],
@@ -204,7 +204,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "consistent ones containing enough arithmetic {% include knowledge_citation.html %}",
+                      "content": "consistent, effectively axiomatized theories containing sufficient arithmetic, such as extensions of Robinson arithmetic Q {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-incompleteness-intro\" %}",
                       "id": "block_5_2_3_4_2"
                     }
                   ],
@@ -220,7 +220,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no &mdash; the enlarged system has its own G&ouml;del sentence {% include knowledge_citation.html %}",
+                      "content": "no; a consistent extension that remains effectively axiomatized still satisfies the incompleteness theorem’s hypotheses {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-incompleteness-intro\" %}",
                       "id": "block_5_2_3_5_2"
                     }
                   ],
@@ -236,7 +236,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no &mdash; that concerns logic alone, this concerns arithmetic theories {% include knowledge_citation.html %}",
+                      "content": "no &mdash; that concerns logic alone, this concerns arithmetic theories {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-incompleteness-intro\" %}",
                       "id": "block_5_2_3_6_2"
                     }
                   ],
@@ -258,7 +258,7 @@
             },
             {
               "type": "explanation",
-              "content": "The statement \"this system is consistent\" can itself be written as an\n      arithmetic sentence, and G&ouml;del's second theorem says a consistent\n      system of the required strength cannot prove it &mdash; a system cannot\n      certify its own reliability.\n     {% include knowledge_citation.html %}",
+              "content": "For a consistent, effectively axiomatized extension of Peano arithmetic, the second incompleteness theorem rules out proving its standard arithmetical consistency statement. The choice of provability predicate matters: it must satisfy the theorem’s derivability conditions. The result does not forbid proving consistency in a stronger theory. {% include knowledge_citation.html refs=\"logic-godel-theorems\" %}",
               "id": "block_5_3_2"
             },
             {
@@ -269,12 +269,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What can a consistent system of sufficient strength not prove about itself?",
+                      "content": "Under the second theorem’s hypotheses, what standard statement can a consistent theory not prove?",
                       "id": "block_5_3_3_1_1"
                     },
                     {
                       "type": "answer",
-                      "content": "its own consistency {% include knowledge_citation.html %}",
+                      "content": "its own consistency {% include knowledge_citation.html refs=\"logic-godel-theorems\" %}",
                       "id": "block_5_3_3_1_2"
                     }
                   ],
@@ -290,7 +290,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no number codes a proof of a contradiction {% include knowledge_citation.html %}",
+                      "content": "no number codes a proof of a contradiction {% include knowledge_citation.html refs=\"logic-godel-theorems\" %}",
                       "id": "block_5_3_3_2_2"
                     }
                   ],
@@ -306,7 +306,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "proving mathematics consistent by elementary means {% include knowledge_citation.html %}",
+                      "content": "proving mathematics consistent by elementary means {% include knowledge_citation.html refs=\"logic-godel-theorems\" %}",
                       "id": "block_5_3_3_3_2"
                     }
                   ],
@@ -322,7 +322,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "yes &mdash; the bar is only on self-certification {% include knowledge_citation.html %}",
+                      "content": "yes, in some cases; the theorem does not rule out such relative consistency proofs {% include knowledge_citation.html refs=\"logic-godel-theorems\" %}",
                       "id": "block_5_3_3_4_2"
                     }
                   ],
@@ -333,12 +333,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What would a system proving its own consistency actually reveal?",
+                      "content": "If the other hypotheses of the second theorem hold, what follows from proving the standard consistency statement internally?",
                       "id": "block_5_3_3_5_1"
                     },
                     {
                       "type": "answer",
-                      "content": "that it is inconsistent {% include knowledge_citation.html %}",
+                      "content": "that it is inconsistent {% include knowledge_citation.html refs=\"logic-godel-theorems\" %}",
                       "id": "block_5_3_3_5_2"
                     }
                   ],
@@ -360,7 +360,7 @@
             },
             {
               "type": "explanation",
-              "content": "A Turing machine is a finite table of states driving a read/write head\n      over an unbounded tape; it is the simplest honest model of \"mechanical\n      procedure\", and computable means computable by some Turing machine.\n     {% include knowledge_citation.html %}",
+              "content": "A Turing machine has a finite set of states, a finite tape alphabet, and instructions controlling a read/write head on an unbounded tape. Its transition rule specifies how the current state and scanned symbol determine the next action. A function is Turing-computable when some such machine computes it. {% include knowledge_citation.html refs=\"logic-turing-machines\" %}",
               "id": "block_5_4_2"
             },
             {
@@ -371,12 +371,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What are a Turing machine's two components?",
+                      "content": "What main parts make up the Turing-machine model?",
                       "id": "block_5_4_3_1_1"
                     },
                     {
                       "type": "answer",
-                      "content": "a finite state table and an unbounded tape {% include knowledge_citation.html %}",
+                      "content": "finite control and instructions, a finite symbol alphabet, and an unbounded tape with a read/write head {% include knowledge_citation.html refs=\"logic-turing-machines\" %}",
                       "id": "block_5_4_3_1_2"
                     }
                   ],
@@ -392,7 +392,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "read, write, move one cell, change state {% include knowledge_citation.html %}",
+                      "content": "read the scanned symbol, write a symbol, update the state, and move the head as specified; some conventions also allow staying put {% include knowledge_citation.html refs=\"logic-turing-machines\" %}",
                       "id": "block_5_4_3_2_2"
                     }
                   ],
@@ -408,7 +408,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "some Turing machine computes it {% include knowledge_citation.html %}",
+                      "content": "some Turing machine computes it {% include knowledge_citation.html refs=\"logic-church-turing\" %}",
                       "id": "block_5_4_3_3_2"
                     }
                   ],
@@ -424,7 +424,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no fixed bound fits every computation {% include knowledge_citation.html %}",
+                      "content": "no fixed bound fits every computation {% include knowledge_citation.html refs=\"logic-turing-machines\" %}",
                       "id": "block_5_4_3_4_2"
                     }
                   ],
@@ -440,7 +440,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "one that runs any machine from its description {% include knowledge_citation.html %}",
+                      "content": "one that runs any machine from its description {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_4_3_5_2"
                     }
                   ],
@@ -462,7 +462,7 @@
             },
             {
               "type": "explanation",
-              "content": "Every independent attempt to formalize \"mechanically computable\" &mdash;\n      Turing machines, Church's lambda calculus, recursive functions &mdash;\n      turned out to compute exactly the same functions; the thesis takes this\n      convergence as evidence that the informal notion has been captured.\n     {% include knowledge_citation.html %}",
+              "content": "Turing machines, lambda calculus, and general recursive functions characterize the same class of computable functions. The Church–Turing thesis identifies this formal class with what an effective mechanical method can calculate. Their equivalence is mathematical evidence for the thesis, not a proof equating a formal definition with an informal notion. {% include knowledge_citation.html refs=\"logic-church-turing\" %}",
               "id": "block_5_5_2"
             },
             {
@@ -478,7 +478,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "exactly the same computable functions {% include knowledge_citation.html %}",
+                      "content": "exactly the same computable functions {% include knowledge_citation.html refs=\"logic-church-turing\" %}",
                       "id": "block_5_5_3_1_2"
                     }
                   ],
@@ -494,7 +494,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "mechanical computability is Turing computability {% include knowledge_citation.html %}",
+                      "content": "mechanical computability is Turing computability {% include knowledge_citation.html refs=\"logic-church-turing\" %}",
                       "id": "block_5_5_3_2_2"
                     }
                   ],
@@ -510,7 +510,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "one side is informal &mdash; nothing to prove from {% include knowledge_citation.html %}",
+                      "content": "one side is informal &mdash; nothing to prove from {% include knowledge_citation.html refs=\"logic-church-turing\" %}",
                       "id": "block_5_5_3_3_2"
                     }
                   ],
@@ -521,12 +521,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What licenses the thesis anyway?",
+                      "content": "What supports the thesis?",
                       "id": "block_5_5_3_4_1"
                     },
                     {
                       "type": "answer",
-                      "content": "every proposed model has agreed with the rest {% include knowledge_citation.html %}",
+                      "content": "the convergence of independently developed formal models and analyses of effective calculation {% include knowledge_citation.html refs=\"logic-church-turing\" %}",
                       "id": "block_5_5_3_4_2"
                     }
                   ],
@@ -542,7 +542,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no machine means no algorithm of any kind {% include knowledge_citation.html %}",
+                      "content": "if no Turing machine solves the problem, then no effective mechanical method does, assuming the thesis {% include knowledge_citation.html refs=\"logic-church-turing\" %}",
                       "id": "block_5_5_3_5_2"
                     }
                   ],
@@ -564,7 +564,7 @@
             },
             {
               "type": "explanation",
-              "content": "No program can decide, for every program and input, whether that program\n      eventually halts; the proof feeds a hypothetical halting-decider a\n      twisted copy of itself and derives a contradiction &mdash; the same\n      diagonal move as G&ouml;del's, run on machines.\n     {% include knowledge_citation.html %}",
+              "content": "No program can decide, for every program and input, whether that program\n      eventually halts; the proof feeds a hypothetical halting-decider a\n      twisted copy of itself and derives a contradiction &mdash; the same\n      diagonal move as G&ouml;del's, run on machines.\n     {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
               "id": "block_5_6_2"
             },
             {
@@ -580,7 +580,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "will this program on this input ever halt? {% include knowledge_citation.html %}",
+                      "content": "will this program on this input ever halt? {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_6_3_1_2"
                     }
                   ],
@@ -596,7 +596,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no algorithm decides it for all cases {% include knowledge_citation.html %}",
+                      "content": "no algorithm decides it for all cases {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_6_3_2_2"
                     }
                   ],
@@ -612,7 +612,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a program that does the opposite of its predicted behavior on itself {% include knowledge_citation.html %}",
+                      "content": "a program that does the opposite of its predicted behavior on itself {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_6_3_3_2"
                     }
                   ],
@@ -628,7 +628,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no &mdash; only for all programs uniformly {% include knowledge_citation.html %}",
+                      "content": "no &mdash; only for all programs uniformly {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_6_3_4_2"
                     }
                   ],
@@ -644,7 +644,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the first incompleteness theorem {% include knowledge_citation.html %}",
+                      "content": "the first incompleteness theorem {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-undecidability\" %}",
                       "id": "block_5_6_3_5_2"
                     }
                   ],
@@ -666,7 +666,7 @@
             },
             {
               "type": "explanation",
-              "content": "A reduction turns one problem into another: if solving problem B would\n      let you solve the halting problem, then B is undecidable too &mdash; and\n      by this route undecidability spreads to program equivalence, first-order\n      validity, and almost every interesting question about program behavior.\n     {% include knowledge_citation.html %}",
+              "content": "A computable reduction converts instances of one problem into instances of another while preserving the answer. If a decider for problem B would thereby decide the halting problem, B is undecidable. This method establishes limits for first-order validity and for deciding whether two arbitrary programs compute the same partial function. {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
               "id": "block_5_7_2"
             },
             {
@@ -682,7 +682,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a B-solver would solve the halting problem {% include knowledge_citation.html %}",
+                      "content": "a B-solver would solve the halting problem {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_7_3_1_2"
                     }
                   ],
@@ -698,7 +698,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "from the known-hard problem to B {% include knowledge_citation.html %}",
+                      "content": "from the known-hard problem to B {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_7_3_2_2"
                     }
                   ],
@@ -709,12 +709,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "Is \"do these two programs behave identically?\" decidable?",
+                      "content": "Can an algorithm decide whether any two programs compute the same partial function?",
                       "id": "block_5_7_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "no &mdash; halting reduces to it {% include knowledge_citation.html %}",
+                      "content": "no; compare an always-diverging program with one that simulates a given run and returns 0 only if that run halts {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_7_3_3_2"
                     }
                   ],
@@ -730,7 +730,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "it is undecidable &mdash; no decision procedure exists {% include knowledge_citation.html %}",
+                      "content": "it is undecidable &mdash; no decision procedure exists {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_7_3_4_2"
                     }
                   ],
@@ -746,7 +746,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "valid formulas get found; invalid ones may search forever {% include knowledge_citation.html %}",
+                      "content": "systematic proof enumeration eventually finds valid sentences; it need not terminate for invalid ones {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_7_3_5_2"
                     }
                   ],
@@ -768,7 +768,7 @@
             },
             {
               "type": "explanation",
-              "content": "The theorems bound what uniform mechanical methods can do, not what can\n      be known: practical tools dodge the wall by accepting three-way answers\n      (yes, no, give up), restricting the programs considered, or settling for\n      time limits &mdash; which is why type checkers and static analyzers exist\n      despite Turing.\n     {% include knowledge_citation.html %}",
+              "content": "Useful program analysis remains possible despite undecidability. Tools can approximate behavior and report uncertainty, or restrict the inputs and properties they handle. A timeout also limits how long a tool runs, but it cannot establish that the analyzed program would never halt. Each guarantee must be read with these limits in mind. {% include knowledge_citation.html refs=\"logic-static-analysis,logic-undecidability\" %}",
               "id": "block_5_8_2"
             },
             {
@@ -784,7 +784,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "uniform mechanical methods, not knowledge itself {% include knowledge_citation.html %}",
+                      "content": "what a single effective method can correctly settle across all inputs in its stated domain {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_8_3_1_2"
                     }
                   ],
@@ -800,7 +800,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "allow \"yes\", \"no\", and \"cannot tell\" {% include knowledge_citation.html %}",
+                      "content": "allow \"yes\", \"no\", and \"cannot tell\" {% include knowledge_citation.html refs=\"logic-static-analysis\" %}",
                       "id": "block_5_8_3_2_2"
                     }
                   ],
@@ -811,12 +811,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "How does restricting the input language help?",
+                      "content": "Can restricting a formal problem make it decidable?",
                       "id": "block_5_8_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "the restricted question can become decidable {% include knowledge_citation.html %}",
+                      "content": "yes; for example, arithmetic with addition alone is decidable, unlike sufficiently expressive arithmetic with addition and multiplication {% include knowledge_citation.html refs=\"logic-godel-theorems\" %}",
                       "id": "block_5_8_3_3_2"
                     }
                   ],
@@ -832,7 +832,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a timeout proves slowness, not non-halting {% include knowledge_citation.html %}",
+                      "content": "a timeout proves slowness, not non-halting {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_8_3_4_2"
                     }
                   ],
@@ -848,7 +848,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no &mdash; it mapped the limits of formalization {% include knowledge_citation.html %}",
+                      "content": "no &mdash; it mapped the limits of formalization {% include knowledge_citation.html refs=\"logic-incompleteness-intro\" %}",
                       "id": "block_5_8_3_5_2"
                     }
                   ],
@@ -930,7 +930,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-undecidability\" kind=\"method\" %}",
                   "id": "block_7_1_3_3"
                 }
               ],
@@ -944,7 +944,7 @@
           "blocks": [
             {
               "type": "problem_question",
-              "content": "Reconstruct the first incompleteness argument from the sentence\n      <var>G</var> = \"G is not provable in system S\", assuming S is consistent\n      and proves only truths of arithmetic.",
+              "content": "Sketch the incompleteness argument for an effectively axiomatized theory S with sufficient arithmetic, assuming S proves only true arithmetic sentences. Use its standard Gödel sentence <var>G</var>, which expresses its own unprovability in S.",
               "id": "block_7_2_1"
             },
             {
@@ -990,7 +990,7 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "G&ouml;del's actual proof replaces \"proves only truths\" with consistency conditions, but this is the skeleton.",
+                      "content": "This sketch assumes arithmetic soundness. Gödel weakened that assumption; Rosser’s modified construction establishes incompleteness from consistency alone.",
                       "id": "block_7_2_3_2_6"
                     }
                   ],
@@ -998,7 +998,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-godel-theorems\" kind=\"method\" %}",
                   "id": "block_7_2_3_3"
                 }
               ],
@@ -1058,7 +1058,7 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "The same template kills almost any question about what a program will eventually do.",
+                      "content": "The essential step is the answer-preserving construction: a decider for the ERROR question would decide halting. Other properties require their own valid reductions.",
                       "id": "block_7_3_3_2_6"
                     }
                   ],
@@ -1066,7 +1066,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-undecidability\" kind=\"method\" %}",
                   "id": "block_7_3_3_3"
                 }
               ],
@@ -1080,7 +1080,7 @@
           "blocks": [
             {
               "type": "problem_question",
-              "content": "A vendor claims their analyzer \"detects all infinite loops in any\n      JavaScript code, with no false alarms\". Diagnose the claim.",
+              "content": "A vendor claims an analyzer always returns a correct termination verdict for every program and input in a Turing-complete language, assuming unbounded memory. Diagnose the claim.",
               "id": "block_7_4_1"
             },
             {
@@ -1101,12 +1101,12 @@
                   "blocks": [
                     {
                       "type": "list_item",
-                      "content": "Flagging all and only non-halting runs is deciding the halting problem, since JavaScript can express any Turing machine.",
+                      "content": "Correctly classifying every run as terminating or nonterminating, while always returning an answer, would decide the halting problem.",
                       "id": "block_7_4_3_2_1"
                     },
                     {
                       "type": "list_item",
-                      "content": "By Turing's theorem and the Church&ndash;Turing thesis, no such analyzer exists in any language or toolchain.",
+                      "content": "The halting theorem rules out such an algorithm under the stated computation model.",
                       "id": "block_7_4_3_2_2"
                     },
                     {
@@ -1116,12 +1116,12 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "Either it misses some infinite loops (false negatives), or it flags some terminating code (false alarms), or it answers \"unknown\" sometimes.",
+                      "content": "A tool covering this full input class must sometimes err, return unknown, or fail to terminate; restricting the input class changes the claim.",
                       "id": "block_7_4_3_2_4"
                     },
                     {
                       "type": "list_item",
-                      "content": "Honest tools pick a lane: restricted patterns caught soundly, or heuristics with false alarms. The right question for the vendor is which.",
+                      "content": "A useful tool can provide correct partial answers or guarantees for restricted cases. Check exactly which inputs and outcomes its guarantee covers.",
                       "id": "block_7_4_3_2_5"
                     }
                   ],
@@ -1129,7 +1129,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-undecidability,logic-static-analysis\" kind=\"method\" %}",
                   "id": "block_7_4_3_3"
                 }
               ],
@@ -1143,7 +1143,7 @@
           "blocks": [
             {
               "type": "problem_question",
-              "content": "Explain why a system S proving \"S is consistent\" would be bad news, not\n      good news, using the second incompleteness theorem.",
+              "content": "Let S be an effectively axiomatized extension of Peano arithmetic using the standard consistency statement. Explain what follows if S proves that statement, by the second incompleteness theorem.",
               "id": "block_7_5_1"
             },
             {
@@ -1164,7 +1164,7 @@
                   "blocks": [
                     {
                       "type": "list_item",
-                      "content": "The theorem: if S is consistent (and strong enough), S cannot prove its own consistency.",
+                      "content": "With these hypotheses fixed, if S is consistent, it cannot prove its standard consistency statement.",
                       "id": "block_7_5_3_2_1"
                     },
                     {
@@ -1192,7 +1192,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-godel-theorems,logic-deduction-rules\" kind=\"method\" %}",
                   "id": "block_7_5_3_3"
                 }
               ],

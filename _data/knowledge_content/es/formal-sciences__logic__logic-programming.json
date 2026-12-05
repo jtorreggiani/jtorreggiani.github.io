@@ -38,7 +38,7 @@
             },
             {
               "type": "explanation",
-              "content": "Un programa lógico tiene exactamente dos tipos de cláusula — hechos, que afirman una oración atómica de plano, y reglas, que afirman una cabeza condicionada a un cuerpo de metas — y ejecutar el programa significa plantear una pregunta para que el sistema demuestre de ellos.\n     {% include knowledge_citation.html %}",
+              "content": "El núcleo de cláusulas definidas de Prolog usa hechos y reglas. Un hecho no tiene cuerpo; una regla tiene una cabeza que se sigue si se cumplen los objetivos de su cuerpo. Una consulta pide al sistema encontrar una prueba y las vinculaciones de variables que hagan que los objetivos tengan éxito. {% include knowledge_citation.html refs=\"prolog-basics\" %}",
               "id": "block_5_1_2"
             },
             {
@@ -54,7 +54,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "que <var>tom</var> es un padre de <var>bob</var>, incondicionalmente {% include knowledge_citation.html %}",
+                      "content": "que <var>tom</var> es un padre de <var>bob</var>, incondicionalmente {% include knowledge_citation.html refs=\"prolog-basics\" %}",
                       "id": "block_5_1_3_1_2"
                     }
                   ],
@@ -70,7 +70,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "cabeza sostiene si cada objetivo en el cuerpo sostiene {% include knowledge_citation.html %}",
+                      "content": "cabeza sostiene si cada objetivo en el cuerpo sostiene {% include knowledge_citation.html refs=\"prolog-basics\" %}",
                       "id": "block_5_1_3_2_2"
                     }
                   ],
@@ -86,7 +86,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "un condicional, escrito al revés {% include knowledge_citation.html %}",
+                      "content": "un condicional, escrito al revés {% include knowledge_citation.html refs=\"prolog-basics\" %}",
                       "id": "block_5_1_3_3_2"
                     }
                   ],
@@ -102,7 +102,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "un objetivo que el sistema trata de demostrar del programa {% include knowledge_citation.html %}",
+                      "content": "un objetivo que el sistema trata de demostrar del programa {% include knowledge_citation.html refs=\"prolog-basics\" %}",
                       "id": "block_5_1_3_4_2"
                     }
                   ],
@@ -118,7 +118,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "\"y\" {% include knowledge_citation.html %}",
+                      "content": "\"y\" {% include knowledge_citation.html refs=\"prolog-basics\" %}",
                       "id": "block_5_1_3_5_2"
                     }
                   ],
@@ -134,7 +134,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "variables capitalizadas, constantes minúsculas {% include knowledge_citation.html %}",
+                      "content": "las variables empiezan por mayúscula o guion bajo; los nombres ordinarios de átomos sin comillas empiezan por minúscula, mientras que las constantes también incluyen números y átomos entre comillas {% include knowledge_citation.html refs=\"prolog-syntax\" %}",
                       "id": "block_5_1_3_6_2"
                     }
                   ],
@@ -151,12 +151,12 @@
           "blocks": [
             {
               "type": "concept_title",
-              "content": "Cláusulas de cuerno: la restricción que compra la velocidad",
+              "content": "Cláusulas de Horn y cláusulas definidas",
               "id": "block_5_2_1"
             },
             {
               "type": "explanation",
-              "content": "Los hechos y las reglas son cláusulas de Horn — cláusulas con a lo sumo una conclusión positiva; renunciar a la libertad de la lógica predicada (sin cabezas disyuntivas, sin negación ilimitada) es lo que hace que la búsqueda de pruebas sea lo suficientemente eficiente como para ser un lenguaje de programación.\n     {% include knowledge_citation.html %}",
+              "content": "Una cláusula de Horn tiene como máximo un literal positivo; una cláusula definida tiene exactamente uno. Esta última da a una regla una sola cabeza que demostrar a partir del cuerpo, permitiendo un procedimiento de prueba dirigido. La restricción simplifica la ejecución, pero no garantiza que toda consulta sea rápida o termine. {% include knowledge_citation.html refs=\"prolog-definite-clauses,prolog-sld\" %}",
               "id": "block_5_2_2"
             },
             {
@@ -172,7 +172,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a lo sumo un positivo (cabeza) literal {% include knowledge_citation.html %}",
+                      "content": "a lo sumo un positivo (cabeza) literal {% include knowledge_citation.html refs=\"prolog-definite-clauses\" %}",
                       "id": "block_5_2_3_1_2"
                     }
                   ],
@@ -183,12 +183,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Puede una regla Prolog concluir \"A o B\"?",
+                      "content": "¿Puede una cláusula definida tener la cabeza disyuntiva «A o B»?",
                       "id": "block_5_2_3_2_1"
                     },
                     {
                       "type": "answer",
-                      "content": "no — una sola cabeza {% include knowledge_citation.html %}",
+                      "content": "no — una sola cabeza {% include knowledge_citation.html refs=\"prolog-definite-clauses\" %}",
                       "id": "block_5_2_3_2_2"
                     }
                   ],
@@ -204,7 +204,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "un hecho {% include knowledge_citation.html %}",
+                      "content": "un hecho {% include knowledge_citation.html refs=\"prolog-definite-clauses\" %}",
                       "id": "block_5_2_3_3_2"
                     }
                   ],
@@ -220,7 +220,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "hace que la búsqueda de pruebas sea eficiente y dirigida {% include knowledge_citation.html %}",
+                      "content": "una sola cabeza permite un procedimiento sencillo y dirigido: demostrar la cabeza demostrando su cuerpo {% include knowledge_citation.html refs=\"prolog-definite-clauses\" %}",
                       "id": "block_5_2_3_4_2"
                     }
                   ],
@@ -236,7 +236,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "cuantificación universal {% include knowledge_citation.html %}",
+                      "content": "cuantificación universal {% include knowledge_citation.html refs=\"prolog-relational-clauses\" %}",
                       "id": "block_5_2_3_5_2"
                     }
                   ],
@@ -258,7 +258,7 @@
             },
             {
               "type": "explanation",
-              "content": "La unificación es una coincidencia de patrones de dos vías: encuentra una sustitución para variables que hacen dos términos idénticos — <var>parent(X, bob)</var>\n      unifica con <var>parent(tom, bob)</var> por X = tom — y es el único mecanismo detrás del parámetro pasando, encuadernación y construcción de datos.\n     {% include knowledge_citation.html %}",
+              "content": "La unificación es una coincidencia de patrones de dos vías: encuentra una sustitución para variables que hacen dos términos idénticos — <var>parent(X, bob)</var>\n      unifica con <var>parent(tom, bob)</var> por X = tom — y es el único mecanismo detrás del parámetro pasando, encuadernación y construcción de datos.\n     {% include knowledge_citation.html refs=\"prolog-unification\" %}",
               "id": "block_5_3_2"
             },
             {
@@ -274,7 +274,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "una sustitución que hace idénticos ambos términos {% include knowledge_citation.html %}",
+                      "content": "una sustitución que hace idénticos ambos términos {% include knowledge_citation.html refs=\"prolog-unification\" %}",
                       "id": "block_5_3_3_1_2"
                     }
                   ],
@@ -290,7 +290,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "sí: X = tom, Y = bb {% include knowledge_citation.html %}",
+                      "content": "sí: X = tom, Y = bb {% include knowledge_citation.html refs=\"prolog-unification\" %}",
                       "id": "block_5_3_3_2_2"
                     }
                   ],
@@ -306,7 +306,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no — las constantes distintas nunca coinciden {% include knowledge_citation.html %}",
+                      "content": "no — las constantes distintas nunca coinciden {% include knowledge_citation.html refs=\"prolog-unification\" %}",
                       "id": "block_5_3_3_3_2"
                     }
                   ],
@@ -322,7 +322,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "Sí — se convierten en alias unos de otros {% include knowledge_citation.html %}",
+                      "content": "Sí — se convierten en alias unos de otros {% include knowledge_citation.html refs=\"prolog-unification\" %}",
                       "id": "block_5_3_3_4_2"
                     }
                   ],
@@ -338,7 +338,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "la sustitución que no une más de lo necesario {% include knowledge_citation.html %}",
+                      "content": "la sustitución que no une más de lo necesario {% include knowledge_citation.html refs=\"prolog-relational-clauses\" %}",
                       "id": "block_5_3_3_5_2"
                     }
                   ],
@@ -354,7 +354,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "variables pueden aparecer y unirse a ambos lados {% include knowledge_citation.html %}",
+                      "content": "variables pueden aparecer y unirse a ambos lados {% include knowledge_citation.html refs=\"prolog-unification\" %}",
                       "id": "block_5_3_3_6_2"
                     }
                   ],
@@ -376,7 +376,7 @@
             },
             {
               "type": "explanation",
-              "content": "La resolución es una única regla de inferencia que cancela un objetivo contra una cabeza de cláusula cuando los dos se unifican, reemplazando el objetivo con el cuerpo de la cláusula; generaliza el modus pons, y repitiendolo hasta que no queden metas es el modelo de ejecución completo.\n     {% include knowledge_citation.html %}",
+              "content": "En la resolución SLD, el objetivo seleccionado se unifica con una instancia nueva de la cabeza de una cláusula. El objetivo se sustituye por el cuerpo y la sustitución se aplica a todos los objetivos restantes. Llegar al objetivo vacío establece el éxito; las vinculaciones acumuladas dan la respuesta. {% include knowledge_citation.html refs=\"prolog-sld\" %}",
               "id": "block_5_4_2"
             },
             {
@@ -392,7 +392,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "lo sustituye por el cuerpo de una cláusula unificadora {% include knowledge_citation.html %}",
+                      "content": "unifica un objetivo seleccionado con la cabeza de una cláusula, aplica la sustitución a los objetivos y sustituye el objetivo seleccionado por el cuerpo {% include knowledge_citation.html refs=\"prolog-sld\" %}",
                       "id": "block_5_4_3_1_2"
                     }
                   ],
@@ -408,7 +408,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "cuando no quedan metas {% include knowledge_citation.html %}",
+                      "content": "cuando no quedan metas {% include knowledge_citation.html refs=\"prolog-sld\" %}",
                       "id": "block_5_4_3_2_2"
                     }
                   ],
@@ -419,12 +419,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿ Qué regla proposicional se asemeja a resolver una meta contra un hecho?",
+                      "content": "¿Qué ocurre cuando el objetivo seleccionado se resuelve con un hecho coincidente?",
                       "id": "block_5_4_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "modus ponens {% include knowledge_citation.html %}",
+                      "content": "el objetivo se descarga sin añadir objetivos de cuerpo, porque un hecho tiene cuerpo vacío {% include knowledge_citation.html refs=\"prolog-sld\" %}",
                       "id": "block_5_4_3_3_2"
                     }
                   ],
@@ -440,7 +440,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "las fijaciones variables acumuladas {% include knowledge_citation.html %}",
+                      "content": "las fijaciones variables acumuladas {% include knowledge_citation.html refs=\"prolog-sld\" %}",
                       "id": "block_5_4_3_4_2"
                     }
                   ],
@@ -456,7 +456,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "por refutación — la consulta negada produce una contradicción {% include knowledge_citation.html %}",
+                      "content": "por refutación — la consulta negada produce una contradicción {% include knowledge_citation.html refs=\"prolog-sld\" %}",
                       "id": "block_5_4_3_5_2"
                     }
                   ],
@@ -478,7 +478,7 @@
             },
             {
               "type": "explanation",
-              "content": "Prolog intenta las cláusulas de arriba a abajo y los objetivos de izquierda a derecha, buceando profundidad-primero; en caso de fallo retrocede —deshace las últimas fijaciones e intenta la siguiente cláusula— por lo que el orden de cláusula cambia eficiencia e incluso terminación, que es donde la lógica limpia se une a la máquina.\n     {% include knowledge_citation.html %}",
+              "content": "Prolog intenta las cláusulas de arriba a abajo y los objetivos de izquierda a derecha, buceando profundidad-primero; en caso de fallo retrocede —deshace las últimas fijaciones e intenta la siguiente cláusula— por lo que el orden de cláusula cambia eficiencia e incluso terminación, que es donde la lógica limpia se une a la máquina.\n     {% include knowledge_citation.html refs=\"prolog-search,prolog-sld\" %}",
               "id": "block_5_5_2"
             },
             {
@@ -494,7 +494,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "de arriba a abajo, como está escrito {% include knowledge_citation.html %}",
+                      "content": "de arriba a abajo, como está escrito {% include knowledge_citation.html refs=\"prolog-search,prolog-sld\" %}",
                       "id": "block_5_5_3_1_2"
                     }
                   ],
@@ -510,7 +510,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "de izquierda a derecha {% include knowledge_citation.html %}",
+                      "content": "de izquierda a derecha {% include knowledge_citation.html refs=\"prolog-search,prolog-sld\" %}",
                       "id": "block_5_5_3_2_2"
                     }
                   ],
@@ -526,7 +526,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "las fijaciones hechas desde el último punto de elección {% include knowledge_citation.html %}",
+                      "content": "las fijaciones hechas desde el último punto de elección {% include knowledge_citation.html refs=\"prolog-search,prolog-sld\" %}",
                       "id": "block_5_5_3_3_2"
                     }
                   ],
@@ -542,7 +542,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "sí — la búsqueda de profundidad puede bucear para siempre {% include knowledge_citation.html %}",
+                      "content": "sí — la búsqueda de profundidad puede bucear para siempre {% include knowledge_citation.html refs=\"prolog-search,prolog-sld\" %}",
                       "id": "block_5_5_3_4_2"
                     }
                   ],
@@ -558,7 +558,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "fuerza de retroceso después de un éxito {% include knowledge_citation.html %}",
+                      "content": "fuerza de retroceso después de un éxito {% include knowledge_citation.html refs=\"prolog-search,prolog-sld\" %}",
                       "id": "block_5_5_3_5_2"
                     }
                   ],
@@ -574,7 +574,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "antes de la cláusula recursiva {% include knowledge_citation.html %}",
+                      "content": "normalmente antes de la cláusula recursiva; es una heurística útil, no una garantía de terminación {% include knowledge_citation.html refs=\"prolog-search,prolog-sld\" %}",
                       "id": "block_5_5_3_6_2"
                     }
                   ],
@@ -596,7 +596,7 @@
             },
             {
               "type": "explanation",
-              "content": "Cada cláusula tiene dos lecturas —declarativa (una declaración lógica sobre la relación) y procedimental (una receta para la búsqueda)— y una buena programación lógica mantiene ambas verdaderas a la vez, porque una relación a diferencia de una función puede ser cuestionada en cualquier dirección.\n     {% include knowledge_citation.html %}",
+              "content": "Una cláusula definida tiene una lectura declarativa como implicación lógica y una procedimental como instrucciones para demostrar su cabeza. Predicados relacionales como append pueden admitir varios patrones de entrada y salida. Que una consulta tenga éxito o termine también depende del predicado y de la estrategia de búsqueda. {% include knowledge_citation.html refs=\"prolog-definite-clauses,prolog-append\" %}",
               "id": "block_5_6_2"
             },
             {
@@ -612,7 +612,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "una verdadera declaración sobre la relación {% include knowledge_citation.html %}",
+                      "content": "una afirmación lógica de que la cabeza se cumple siempre que se cumple el cuerpo {% include knowledge_citation.html refs=\"prolog-definite-clauses,prolog-append\" %}",
                       "id": "block_5_6_3_1_2"
                     }
                   ],
@@ -628,7 +628,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "una receta: para probar la cabeza, probar el cuerpo en orden {% include knowledge_citation.html %}",
+                      "content": "una receta: para probar la cabeza, probar el cuerpo en orden {% include knowledge_citation.html refs=\"prolog-definite-clauses,prolog-append\" %}",
                       "id": "block_5_6_3_2_2"
                     }
                   ],
@@ -639,12 +639,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Qué puede <var>append(X, Y, [1,2])</var> calcular que una función no podría?",
+                      "content": "¿Qué enumera <var>append(X, Y, [1,2])</var> con la definición relacional habitual?",
                       "id": "block_5_6_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "cada división de la lista, ejecutar hacia atrás {% include knowledge_citation.html %}",
+                      "content": "cada división de la lista, ejecutar hacia atrás {% include knowledge_citation.html refs=\"prolog-definite-clauses,prolog-append\" %}",
                       "id": "block_5_6_3_3_2"
                     }
                   ],
@@ -660,7 +660,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "cualquier argumento puede quedar como una variable sin consolidar {% include knowledge_citation.html %}",
+                      "content": "la unificación puede resolver variables en distintas posiciones de argumentos, cuando el predicado admite esos patrones de consulta {% include knowledge_citation.html refs=\"prolog-definite-clauses,prolog-append\" %}",
                       "id": "block_5_6_3_4_2"
                     }
                   ],
@@ -676,7 +676,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "cuando el orden de la cláusula hace un bucle de relación verdadero {% include knowledge_citation.html %}",
+                      "content": "cuando el orden de la cláusula hace un bucle de relación verdadero {% include knowledge_citation.html refs=\"prolog-sld\" %}",
                       "id": "block_5_6_3_5_2"
                     }
                   ],
@@ -698,7 +698,7 @@
             },
             {
               "type": "explanation",
-              "content": "El \"no\" de Prolog significa \"no pude probarlo\": bajo la suposición del mundo cerrado —que el programa declara todo lo cierto— el fracaso para probar cuenta como falsedad, que es útil y correcto exactamente en la medida en que esa suposición es.\n     {% include knowledge_citation.html %}",
+              "content": "La negación por fallo de Prolog tiene éxito cuando el intento del objetivo falla en tiempo finito; no basta con que una búsqueda aún no termine. La hipótesis de mundo cerrado trata como falsas las afirmaciones sin variables no derivables. Para usarla con sentido, comprueba que el conocimiento sea suficientemente completo y que las llamadas negadas no tengan variables libres y terminen. {% include knowledge_citation.html refs=\"prolog-finite-failure,prolog-negation,prolog-closed-world\" %}",
               "id": "block_5_7_2"
             },
             {
@@ -714,7 +714,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "que la búsqueda de pruebas para el objetivo falla {% include knowledge_citation.html %}",
+                      "content": "que el intento de demostrar el objetivo termina en fallo finito {% include knowledge_citation.html refs=\"prolog-finite-failure\" %}",
                       "id": "block_5_7_3_1_2"
                     }
                   ],
@@ -730,7 +730,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "cualquier cosa que no pueda derivarse del programa es falsa {% include knowledge_citation.html %}",
+                      "content": "cualquier cosa que no pueda derivarse del programa es falsa {% include knowledge_citation.html refs=\"prolog-negation,prolog-closed-world\" %}",
                       "id": "block_5_7_3_2_2"
                     }
                   ],
@@ -741,12 +741,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Cuándo la negación como fracaso da respuestas equivocadas?",
+                      "content": "¿Qué puede hacer que la negación por fallo difiera del significado pretendido?",
                       "id": "block_5_7_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "cuando el programa está faltando hechos verdaderos {% include knowledge_citation.html %}",
+                      "content": "hechos verdaderos ausentes o llamar a un objetivo negado con variables libres; una búsqueda interna que no termine puede no dar ninguna respuesta {% include knowledge_citation.html refs=\"prolog-negation,prolog-finite-failure\" %}",
                       "id": "block_5_7_3_3_2"
                     }
                   ],
@@ -762,7 +762,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no — imposible de probar es más débil que falso {% include knowledge_citation.html %}",
+                      "content": "no — imposible de probar es más débil que falso {% include knowledge_citation.html refs=\"prolog-negation,prolog-closed-world\" %}",
                       "id": "block_5_7_3_4_2"
                     }
                   ],
@@ -778,7 +778,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "variables sin consolidar hacen que su significado cambie a \"ninguna instancia demostrable\" {% include knowledge_citation.html %}",
+                      "content": "variables sin consolidar hacen que su significado cambie a \"ninguna instancia demostrable\" {% include knowledge_citation.html refs=\"prolog-negation,prolog-closed-world\" %}",
                       "id": "block_5_7_3_5_2"
                     }
                   ],
@@ -860,7 +860,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"prolog-sld,prolog-unification\" kind=\"method\" %}",
                   "id": "block_7_1_3_3"
                 }
               ],
@@ -923,7 +923,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"prolog-unification,prolog-relational-clauses\" kind=\"method\" %}",
                   "id": "block_7_2_3_3"
                 }
               ],
@@ -991,7 +991,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"prolog-append,prolog-search\" kind=\"method\" %}",
                   "id": "block_7_3_3_3"
                 }
               ],
@@ -1030,7 +1030,7 @@
       "id": "block_9"
     }
   ],
-  "source_revision": "5788beb7c0fddb997b91149c6c8579bfc1efe430d6c08fecca2a9313839fa8a4",
+  "source_revision": "724ac97b205ab0c46f58e5c0a6f67f8a5db7562c63b712e4200d565c265b4050",
   "translation_method": "machine",
   "translation_model": "Helsinki-NLP/opus-mt-en-es"
 }

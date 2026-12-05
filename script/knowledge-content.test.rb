@@ -4,6 +4,30 @@ require 'yaml'
 require_relative 'lib/knowledge_content'
 
 class KnowledgeContentTest < Minitest::Test
+  def test_shared_section_structure_in_both_languages
+    %w[en es].each do |locale|
+      paths = Dir.glob(File.join(KnowledgeContent::ROOT, "_data/knowledge_content/#{locale}/*.json"))
+        .reject { |path| File.basename(path) == 'index.json' }
+      paths.each do |path|
+        blocks = JSON.parse(File.read(path)).fetch('blocks')
+        original_solutions = JSON.generate(blocks).scan(/"type":"solution"/).size
+        KnowledgeContent.normalize_sections(blocks, locale)
+        KnowledgeContent.validate(blocks, path)
+        assert_equal original_solutions, JSON.generate(blocks).scan(/"type":"solution"/).size, path
+        headings = blocks.select { |b| b['type'] == 'section_heading' }.map { |b| b['content'] }
+        assert_equal(locale == 'en' ? 'The whole, before the parts' : 'El todo, antes de las partes', headings.first, path)
+        assert_equal(locale == 'en' ? 'Sources and further reading' : 'Fuentes y lecturas complementarias', headings.last, path)
+        refute headings.any? { |h| ['Try an example', 'Problems that prove it', 'Practice and recall', 'Prueba un ejemplo', 'Prueba con un ejemplo'].include?(h) }, path
+        blocks.each_cons(3) do |heading, question, solution|
+          refute heading['type'] == 'section_heading' && question['type'] == 'paragraph' && solution['type'] == 'solution', path
+        end
+        normalized = JSON.generate(blocks)
+        KnowledgeContent.normalize_sections(blocks, locale)
+        assert_equal normalized, JSON.generate(blocks), "Normalization must be idempotent: #{path}"
+      end
+    end
+  end
+
   def test_all_content_can_render_and_uses_unique_block_ids
     paths = Dir.glob(File.join(KnowledgeContent::ROOT, '_data/knowledge_content/en/*.json')).reject { |p| File.basename(p) == 'index.json' }
     expected = []

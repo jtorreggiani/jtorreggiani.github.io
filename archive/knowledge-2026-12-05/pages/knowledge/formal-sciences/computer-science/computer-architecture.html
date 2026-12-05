@@ -1,0 +1,282 @@
+---
+layout: topic
+discipline: formal-sciences
+subdiscipline: computer-science
+topic: computer-architecture
+title: Computer Architecture
+description: 'Notes on Computer Architecture in Joe Torreggiani''s knowledge base:
+  Logic gates up to memory hierarchies and instruction sets.'
+lang: en
+knowledge_ref: formal-sciences/computer-science/computer-architecture
+---
+{% include knowledge_locale.html %}
+<h2>The whole, before the parts</h2>
+<p>Computer architecture is the tower of abstractions that turns switching
+  electricity into a machine that runs any program. The single idea that
+  carries it is that each layer is built from nothing but the layer below:
+  switches make gates, gates make circuits that add and remember, those
+  circuits make a machine that endlessly fetches and obeys instructions,
+  and the instructions are the interface on which all software stands.
+  Every layer can be understood &mdash; and verified &mdash; while
+  ignoring the ones beneath it.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminology and core concepts</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Binary numbers and two's complement</h3>
+<p class="concept-claim">Hardware represents everything in bits, with negative integers in
+      <em>two's complement</em>: a number's negation is its bits flipped
+      plus one, which lets a single adder circuit serve addition and
+      subtraction alike.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>How is a number negated in two's complement?</dt>
+<dd>flip every bit, then add one {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does two's complement exist at all?</dt>
+<dd>so one adder handles addition and subtraction {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does the leading bit indicate in two's complement?</dt>
+<dd>the sign &mdash; 1 means negative {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the range of an 8-bit two's complement integer?</dt>
+<dd>-128 to 127 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is overflow?</dt>
+<dd>a result too large for the bits, wrapping around {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Logic gates</h3>
+<p class="concept-claim">A <em>gate</em> is a switch-built device computing one truth-functional
+      connective on voltages read as true and false &mdash; AND, OR, NOT in
+      hardware &mdash; and the NAND gate alone suffices, since every
+      truth-functional connective can be built from it.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does a gate compute?</dt>
+<dd>one truth-functional connective, in voltage {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a NAND gate output?</dt>
+<dd>false only when both inputs are true {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How is NOT built from NAND?</dt>
+<dd>feed the input to both NAND inputs {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does NAND's sufficiency matter to manufacturing?</dt>
+<dd>a chip needs only one perfected gate type {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a truth table specify about a circuit?</dt>
+<dd>its output for every combination of inputs {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Combinational circuits</h3>
+<p class="concept-claim">A combinational circuit's outputs depend only on its present inputs
+      &mdash; no memory &mdash; and the workhorse example is the
+      <em>full adder</em>, which adds two bits plus a carry; chained,
+      full adders add whole numbers, and with two's complement the same
+      chain subtracts.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What defines a combinational circuit?</dt>
+<dd>outputs depend only on current inputs {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What are a full adder's three inputs?</dt>
+<dd>two addend bits and a carry in {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What are its two outputs?</dt>
+<dd>a sum bit and a carry out {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How do full adders add 32-bit numbers?</dt>
+<dd>32 of them chained, each carry feeding the next {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a multiplexer do?</dt>
+<dd>selects one of several inputs by a control value {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Memory and the clock</h3>
+<p class="concept-claim">Feed a circuit's output back into itself and it can hold a bit
+      &mdash; that loop is the <em>flip-flop</em>, the unit of hardware
+      memory; a <em>clock</em> then beats time, letting every flip-flop
+      update once per tick so the machine moves in discrete, orderly steps.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What circuit trick lets hardware remember?</dt>
+<dd>feeding a circuit's output back into itself {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a flip-flop store?</dt>
+<dd>one bit {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does the clock impose on the circuit?</dt>
+<dd>discrete steps &mdash; state changes only on the tick {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a register?</dt>
+<dd>a row of flip-flops holding one machine word {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What bounds how fast the clock may tick?</dt>
+<dd>the slowest signal path between flip-flops {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The stored-program machine</h3>
+<p class="concept-claim">The von Neumann design keeps instructions in the same memory as data
+      &mdash; programs are data, cast in hardware &mdash; and runs an
+      endless <em>fetch-decode-execute</em> cycle: fetch the instruction
+      the program counter points at, decode what it asks, execute it, and
+      advance the counter.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>Where does a stored-program machine keep instructions?</dt>
+<dd>in the same memory as data {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does the program counter hold?</dt>
+<dd>the address of the next instruction {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which step begins the basic instruction cycle?</dt>
+<dd>fetch {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>In the basic instruction cycle: fetch, […], execute.</dt>
+<dd>decode {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which step follows decoding in the basic instruction cycle?</dt>
+<dd>execute {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How does a jump instruction change the cycle?</dt>
+<dd>it writes the program counter instead of advancing it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What earlier idea does storing programs in memory embody?</dt>
+<dd>programs are data {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The instruction set architecture</h3>
+<p class="concept-claim">The instruction set architecture is the hardware's interface: the
+      instructions, registers, and memory model software may rely on
+      &mdash; so chips can be redesigned freely underneath while old
+      programs keep running, the clearest industrial payoff of abstraction
+      there is.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does an instruction set architecture specify?</dt>
+<dd>the instructions, registers, and memory model software may use {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does it deliberately hide?</dt>
+<dd>the circuit-level implementation {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why do decades-old programs run on new chips?</dt>
+<dd>the instruction set interface was kept stable {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What typically distinguishes a RISC-style design?</dt>
+<dd>few simple instructions, uniform in format {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a compiler target?</dt>
+<dd>the instruction set, not the circuitry {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The memory hierarchy</h3>
+<p class="concept-claim">Fast memory is small and expensive, large memory is slow, so machines
+      layer them &mdash; registers, <em>caches</em> (small fast copies of
+      recently used memory), main memory, disk &mdash; and the scheme works
+      because programs exhibit <em>locality</em>: they reuse what they just
+      touched and what sits next to it.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What trade-off forces a memory hierarchy?</dt>
+<dd>fast memory is small; large memory is slow {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a cache hold?</dt>
+<dd>copies of recently used memory {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is temporal locality?</dt>
+<dd>what was just used will likely be used again {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is spatial locality?</dt>
+<dd>neighbours of what was used will likely be used {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a cache miss?</dt>
+<dd>a lookup not found in the cache, fetched from below {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does traversing an array beat chasing pointers, in the hardware's eyes?</dt>
+<dd>contiguous access rides spatial locality; scattered nodes miss {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Pipelining</h3>
+<p class="concept-claim">Pipelining overlaps the cycle's stages like an assembly line &mdash;
+      while one instruction executes, the next is decoded and a third
+      fetched &mdash; multiplying throughput without speeding any single
+      instruction, at the price of <em>hazards</em> when one instruction
+      needs a result its neighbour has not produced.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does pipelining overlap?</dt>
+<dd>the cycle stages of consecutive instructions {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does pipelining speed up a single instruction?</dt>
+<dd>no &mdash; it raises throughput, not instruction speed {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a hazard?</dt>
+<dd>an instruction needing a result not yet produced {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why are branches costly in a pipeline?</dt>
+<dd>until the branch resolves, the fetched successors may be wrong {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does branch prediction gamble on?</dt>
+<dd>which way the branch will go, to keep the pipeline full {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Practice</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Write -37 as an 8-bit two's complement number, then add it to 50 and check.</p>
+<p class="problem-drills">Drills: negation by flip-and-add-one, and subtraction falling out of addition.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>37 in binary, 8 bits: 00100101.</li>
+<li>Flip: 11011010. Add one: 11011011. That is -37.</li>
+<li>50 is 00110010. Add: 11011011 + 00110010 = (1)00001101, discarding the ninth bit.</li>
+<li>00001101 = 13, and 50 - 37 = 13. &#10003;</li>
+<li>No subtractor was used &mdash; the adder did it, which is the design's whole point.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Build a full adder's truth table from its definition and read off the two output functions.</p>
+<p class="problem-drills">Drills: from arithmetic requirement to truth-functional circuit.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Inputs <var>a</var>, <var>b</var>, carry-in <var>c</var>; the true sum is the count of ones, 0 to 3, written in two bits.</li>
+<li>Count 0 &rarr; sum 0 carry 0; count 1 &rarr; sum 1 carry 0; count 2 &rarr; sum 0 carry 1; count 3 &rarr; sum 1 carry 1.</li>
+<li>Sum bit is 1 when an odd number of inputs are 1: exclusive-or of all three.</li>
+<li>Carry-out is 1 when at least two inputs are 1: (<var>a</var> AND <var>b</var>) OR (<var>c</var> AND (<var>a</var> XOR <var>b</var>)).</li>
+<li>Both are truth-functional, so both are gates &mdash; the adder is logic, nothing more.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Trace two fetch-decode-execute cycles on a toy machine: program counter
+      at 0; address 0 holds "LOAD R1, 20", address 1 holds "ADD R1, R2";
+      address 20 holds the value 7; register R2 holds 5.</p>
+<p class="problem-drills">Drills: the cycle as bookkeeping &mdash; counter, instruction, effect, repeat.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Fetch: read address 0 &mdash; "LOAD R1, 20". Counter will advance to 1.</li>
+<li>Decode: a load &mdash; move memory contents into a register.</li>
+<li>Execute: R1 &larr; memory[20] = 7.</li>
+<li>Fetch: read address 1 &mdash; "ADD R1, R2". Counter advances to 2.</li>
+<li>Decode and execute: R1 &larr; R1 + R2 = 7 + 5 = 12.</li>
+<li>State after two cycles: counter 2, R1 = 12, R2 = 5 &mdash; and the instructions were just bytes in the same memory as the 7.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">A five-stage pipeline runs instructions that each take 5 ns unpipelined. Estimate the time for 1,000 instructions with and without the pipeline, ignoring hazards.</p>
+<p class="problem-drills">Drills: throughput versus single-instruction speed.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Unpipelined: 1,000 &times; 5 ns = 5,000 ns.</li>
+<li>Pipelined, each stage 1 ns: the first instruction completes at 5 ns.</li>
+<li>Thereafter one instruction completes every 1 ns: 999 more ns.</li>
+<li>Total &asymp; 1,004 ns &mdash; nearly 5&times; throughput, though each instruction still takes 5 ns start to finish.</li>
+<li>Hazards would insert stalls and eat into the 5&times;; the estimate is the ceiling.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li>Noam Nisan and Shimon Schocken, <cite>The Elements of Computing Systems</cite> &mdash; the whole tower built by hand, NAND to a working computer.</li>
+<li>David Patterson and John Hennessy, <cite>Computer Organization and Design</cite> &mdash; the standard text on instruction sets, pipelines, and caches.</li>
+<li>Charles Petzold, <cite>Code: The Hidden Language of Computer Hardware and Software</cite> &mdash; relays to processors, told so the feedback-loop memory trick actually lands.</li>
+</ul>

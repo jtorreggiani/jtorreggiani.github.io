@@ -1,0 +1,321 @@
+---
+layout: topic
+topic: measurement-and-units
+subdiscipline: physics
+discipline: natural-sciences
+lang: es
+knowledge_ref: natural-sciences/physics/measurement-and-units
+title: "&amp; Unidades de medición"
+description: Análisis dimensional, cifras significativas y error.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>La física comienza donde termina la charla: con un número unido a un estándar, para que dos personas que nunca se han reunido puedan discrepar sobre el mundo y resolverlo. La única idea que lleva este tema es que una medición nunca es un número desnudo — es un número, veces una unidad, más una admisión honesta de lo lejos que podría estar. Todo aquí — análisis dimensional, cifras significativas, error — es la contabilidad que evita que esas tres partes se caigan silenciosamente.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title" id="reading-a-ruler">Una medición es una comparación</h3>
+<p class="concept-claim">Medir una cantidad es contar cuántas copias de una norma acordada —la unidad— encajan en ella; el número por sí solo no significa nada.
+     {% include knowledge_citation.html %}</p>
+<figure class="measurement-figure"><img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/ruler.svg" alt="Un objeto comienza a 0 cm y termina en la primera garrapata menor después de 2 cm; diez intervalos menores iguales separan cada marca centímetro.">
+<figcaption>Lea el punto final relativo a cero: este objeto es de aproximadamente 2.1 cm de largo. Cada división menor es de 0.1 cm. El espaciado de garrapatas es la resolución de la regla, no una estimación de incertidumbre completa; alineación y técnica de lectura también importa.</figcaption>
+</figure>
+<dl class="item-list"><div class="item"><dt>¿Qué dos partes deben tener cada medición declarada?</dt>
+<dd>un número y una unidad {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hay de malo en reportar una longitud como "7"?</dt>
+<dd>7 de lo que — ninguna unidad, ningún significado {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace una unidad para dejar que dos observadores distantes hagan?</dt>
+<dd>comparar resultados sin cumplir {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cambia el cambio de unidad la cantidad medida?</dt>
+<dd>no, sólo el número reportado {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué longitud tiene el objeto, a la división marcada más cercana?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/ruler.svg" alt="Un objeto comienza a 0 cm y termina en la primera garrapata menor después de 2 cm; diez intervalos menores iguales separan cada marca centímetro."></dt>
+<dd>2.1 cm. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">El sistema SI</h3>
+<p class="concept-claim">El Sistema Internacional de Unidades (SI) es el sistema internacional acordado, construido a partir de unidades de base —entre ellas el metro de longitud, el kilogramo de masa, el segundo por tiempo— con unidades derivadas expresadas como productos de potencias de unidades de base.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cuál es la unidad SI de longitud?</dt>
+<dd>el metro {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es la unidad de masa SI?</dt>
+<dd>el kilogramo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es la unidad de tiempo SI?</dt>
+<dd>el segundo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo se construye una unidad derivada?</dt>
+<dd>como productos y relaciones de unidades de base {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuáles son las unidades base SI modernas definidas en términos de?</dt>
+<dd>constantes fijas de la naturaleza, no artefactos {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title" id="dimensions-and-area">Dimensión frente a unidad</h3>
+<p class="concept-claim">Una dimensión es el tipo de cantidad —longitud, masa, tiempo— mientras que una unidad es una regla particular para ella; los pies y metros difieren como unidades pero comparten la dimensión de longitud.
+     {% include knowledge_citation.html %}</p>
+<figure class="measurement-figure"><img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/area.svg" alt="Un cuadrado tiene lados de 1 m, cada uno también etiquetado 100 cm, y se divide en una cuadrícula de diez por diez.">
+<figcaption>Longitud tiene dimensión L; área tiene dimensión L². Un cuadrado de un metro en cada lado contiene 100 cuadrados de lado 10 cm. Cada pequeño cuadrado tiene área 100 cm², so 1 m² = 10,000 cm². Ambas longitudes laterales deben ser convertidas.</figcaption>
+</figure>
+<dl class="item-list"><div class="item"><dt>¿Qué dimensión comparten pies y metros?</dt>
+<dd>longitud {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la dimensión de la velocidad?</dt>
+<dd>longitud con el tiempo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la dimensión del área?</dt>
+<dd>longitud al cuadrado {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Se pueden añadir dos cantidades con diferentes dimensiones?</dt>
+<dd>No, nunca {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el área de todo el cuadrado en cm²?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/area.svg" alt="Un cuadrado tiene lados de 1 m, cada uno también etiquetado 100 cm, y se divide en una cuadrícula de diez por diez."></dt>
+<dd>10,000 cm². {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Análisis dimensional</h3>
+<p class="concept-claim">Ambos lados de una ley física deben tener las mismas dimensiones, lo que hace de la comprobación de dimensiones una prueba útil que captura fórmulas dimensionalmente inconsistentes antes de que cualquier número entre.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué debe coincidir en los dos lados de cualquier ecuación física?</dt>
+<dd>las dimensiones {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué prueba un desajuste de dimensión sobre una fórmula?</dt>
+<dd>Está mal. {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué prueba una coincidencia de dimensiones sobre una fórmula?</dt>
+<dd>nada — sólo que podría ser correcto {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué dimensión debe tener el argumento de un seno o exponencial?</dt>
+<dd>ninguna — debe ser adimensional {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es lo que el análisis dimensional nunca puede arreglar?</dt>
+<dd>una constante adimensional equivocada, como una 1/2 faltante {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title" id="unit-conversion">Convertir unidades multiplicando por una</h3>
+<p class="concept-claim">Un factor de conversión es una fracción igual a uno — tales como 1000 m / 1 km — por lo que la conversión se multiplica por uno hasta que las unidades no deseadas se cancelan.
+     {% include knowledge_citation.html %}</p>
+<figure class="measurement-figure"><img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/conversion.svg" alt="72 kilómetros por hora multiplicados por 1000 metros por kilómetro y una hora por 3600 segundos.">
+<figcaption>Coloque cada unidad no deseada en el lado opuesto de una fracción para que se cancele. Kilómetros cancelar primero, luego horas: 72 × 1000 / 3600 = 20 m/s. Estos factores de conversión son exactos.</figcaption>
+</figure>
+<dl class="item-list"><div class="item"><dt>¿Por qué es legítimo multiplicar por 1000 m / 1 km?</dt>
+<dd>la fracción es igual a uno {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo se decide hacia arriba un factor de conversión?</dt>
+<dd>por lo que la unidad no deseada cancela {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Convertir 72 km/h en m/s.</dt>
+<dd>20 m/s {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿En qué se diferencia una conversión de área de una conversión de longitud?</dt>
+<dd>el factor se aplica dos veces (cuadrado) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Después de cancelar las unidades en esta cadena, ¿qué unidad queda?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/conversion-card.svg" alt="72 kilómetros por hora multiplicados por 1000 metros por kilómetro y una hora por 3600 segundos."></dt>
+<dd>m/s. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title" id="significant-digits">Cifras significativas</h3>
+<p class="concept-claim">Los dígitos que escribe reclaman una precisión; las cifras significativas son la convención que mantiene un resultado de reclamar más precisión que las mediciones detrás de ella. Los ceros principales localizan el punto decimal; los ceros posteriores al decimal pueden llevar precisión. Los recuentos exactos y los factores de conversión definidos no limitan las cifras significativas. La incertidumbre explícita da más información que los dígitos solos.
+     {% include knowledge_citation.html %}</p>
+<figure class="measurement-figure"><img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/digits.svg" alt="El número 0.00420 con los dígitos 4, 2 y el 0 final subrayado.">
+<figcaption>En 0.00420, los ceros principales posicionan el punto decimal. Los subrayados 4, 2 y 0 final son significativos: tres dígitos. Quitando el cero final cambia la precisión indicada aunque el valor numérico no haya cambiado.</figcaption>
+</figure>
+<dl class="item-list"><div class="item"><dt>¿Qué comunica el cero final en 2.50 m?</dt>
+<dd>un dígito final comunicado en el lugar del centímetro {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuántas cifras significativas tienen 0.00420?</dt>
+<dd>tres {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>En la multiplicación, ¿qué establece las cifras significativas del resultado?</dt>
+<dd>el factor medido con el menor (los factores exactos no lo limitan) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Además, ¿qué establece la precisión del resultado?</dt>
+<dd>el término con el decimal más grueso {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuándo debe ocurrir el redondeo en un cálculo de varios pasos?</dt>
+<dd>sólo al final {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuántas cifras significativas se muestran en este número?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/digits.svg" alt="El número 0.00420 con los dígitos 4, 2 y el 0 final subrayado."></dt>
+<dd>Tres. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title" id="scatter-and-bias">Error: sistemático y aleatorio</h3>
+<p class="concept-claim">Los efectos aleatorios producen dispersión en lecturas repetidas; el promedio de lecturas independientes reduce la incertidumbre aleatoria de la media. Un efecto sistemático puede sesgar los resultados, como lo hace un desplazamiento de cero fijo. El ajuste no elimina ese desplazamiento. La precisión describe la repetibilidad; la precisión describe la cercanía a una referencia o valor verdadero.
+     {% include knowledge_citation.html %}</p>
+<figure class="measurement-figure"><img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/readings.svg" alt="Dos grupos de lecturas igualmente apretados en la misma escala: A está cerca de un valor de referencia rayado, mientras que B se desplaza a su derecha.">
+<figcaption>A y B son igualmente precisos porque sus spreads son similares. B es menos exacto en relación con la referencia. Su desplazamiento sugiere un efecto sistemático para investigar, como un desplazamiento cero; la imagen por sí sola no identifica la causa.</figcaption>
+</figure>
+<dl class="item-list"><div class="item"><dt>¿Qué tipo de error reduce el promedio de muchas lecturas?</dt>
+<dd>error aleatorio {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿De qué es un ejemplo una escala mal calibrada?</dt>
+<dd>error sistemático {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué distingue la precisión de la precisión?</dt>
+<dd>cercanía a la verdad versus cercanía de lecturas entre sí {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Puede un resultado ser preciso pero inexacto?</dt>
+<dd>sí — agrupado en torno al valor incorrecto {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo se encuentra el error sistemático?</dt>
+<dd>midiendo un estándar conocido o un segundo método {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué grupo es menos exacto en relación con la referencia?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/readings.svg" alt="Dos grupos de lecturas igualmente apretados en la misma escala: A está cerca de un valor de referencia rayado, mientras que B se desplaza a su derecha."></dt>
+<dd>B. {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué grupo tiene la mejor repetibilidad en este diagrama?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/readings.svg" alt="Dos grupos de lecturas igualmente apretados en la misma escala: A está cerca de un valor de referencia rayado, mientras que B se desplaza a su derecha."></dt>
+<dd>Ninguno de ellos; sus partes son las mismas. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title" id="uncertainty-interval">Incertidumbre en la presentación de informes</h3>
+<p class="concept-claim">Informe un valor medido con su unidad y una incertidumbre, por ejemplo (9.79 ± 0.03) cm. Indique lo que significa la incertidumbre: una incertidumbre estándar se expresa como una desviación estándar; una incertidumbre expandida utiliza un factor de cobertura declarado. La ± notación por sí sola no proporciona ningún nivel de confianza. Para un producto de cantidades medidas independientes con pequeñas incertidumbres estándar relativas, cuadra esas incertidumbres relativas, añádalas, luego toma la raíz cuadrada. Para comparar los resultados, examine su diferencia y su incertidumbre combinada; sola superposición de intervalo no es una prueba universal.
+     {% include knowledge_citation.html %}</p>
+<figure class="measurement-figure"><img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/interval.svg" alt="Una línea numérica en centímetros marca 9.76, un punto central en 9.79 y 9.82; el intervalo une las marcas exteriores.">
+<figcaption>Los puntos finales son el valor reportado menos y más 0.03 cm. El medio ancho es 0.03 cm; el ancho completo es 0.06 cm. Ninguno de los puntos finales es un límite garantizado en el valor verdadero. Una interpretación de la cobertura requiere la definición de incertidumbre y supuestos.</figcaption>
+</figure>
+<dl class="item-list"><div class="item"><dt>¿La notación ± especifica por sí sola un nivel de confianza?</dt>
+<dd>no — debe indicarse el convenio de incertidumbre {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Con qué debe compararse la diferencia entre las mediciones?</dt>
+<dd>la incertidumbre de esa diferencia {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es la incertidumbre relativa?</dt>
+<dd>Δx dividido por x {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>En el caso de un producto, ¿cómo se combinan las incertidumbres estándar relativas, pequeñas e independientes?</dt>
+<dd>raíz cuadrada de la suma de sus cuadrados {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el medio ancho de este intervalo de incertidumbre?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/interval.svg" alt="Una línea numérica en centímetros marca 9.76, un punto central en 9.79 y 9.82; el intervalo une las marcas exteriores."></dt>
+<dd>0.03 cm. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title" id="powers-of-ten">Órdenes de magnitud y estimación</h3>
+<p class="concept-claim">La notación científica hace visible de un vistazo el tamaño de una cantidad, y una estimación del orden de magnitud —derecho a un factor de diez— es a menudo suficiente para obtener una respuesta equivocada.
+     {% include knowledge_citation.html %}</p>
+<figure class="measurement-figure"><img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/powers.svg" alt="Una línea numérica igualmente espaciada está etiquetada con 0.1, 1, 10 y 100.">
+<figcaption>En esta escala logarítmica, distancias iguales representan proporciones iguales: un paso es un factor de diez. Mover dos pasos multiplica por 100. Esto difiere de una regla lineal, donde distancias iguales representan diferencias iguales.</figcaption>
+</figure>
+<dl class="item-list"><div class="item"><dt>¿Qué significa un orden de magnitud?</dt>
+<dd>un factor de diez {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Escribir 0.00052 en notación científica.</dt>
+<dd>5.2 &times; 10&#8315;&#8308; {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el uso principal de una estimación aproximada antes de la computación?</dt>
+<dd>respuestas que están fuera de por factores de diez {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Se puede suponer que se cancelan errores en los factores adivinados?</dt>
+<dd>no — Comprobar estimaciones superiores e inferiores plausibles {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué multiplicador corresponde a un paso a la derecha en esta escala?
+        <img class="measurement-diagram" src="{{ site.baseurl }}/img/knowledge/physics/measurement/powers-card.svg" alt="Una línea numérica igualmente espaciada está etiquetada con 0.1, 1, 10 y 100."></dt>
+<dd>10. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Práctica</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Una tira comienza a 1.2 cm sobre una regla y termina a 4.7 cm. ¿Cuál es su longitud?</p>
+<p class="problem-drills">Perforaciones: medir una diferencia cuando el objeto no comienza en cero.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>La longitud es la diferencia entre las lecturas de los puntos finales, no sólo el punto final correcto.</li>
+<li>Resta: 4.7 − 1.2 = 3.5 cm.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Un balance lee una referencia certificada de 100.0 g como 100.4 g en ensayos repetidos, con muy poca dispersión.</p>
+<p class="problem-drills">Perforaciones: distinguiendo la repetibilidad de un desplazamiento de calibración.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>La dispersión pequeña indica buena repetibilidad, pero las lecturas difieren de la referencia por +0.4 g.</li>
+<li>El average no elimina un desplazamiento fijo; investigue la calibración y la incertidumbre de referencia.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Comprobar por dimensiones si <var>T = 2&pi;&radic;(L/g)</var> podría ser el período de un péndulo, donde <var>L</var> es una longitud y <var>g</var> tiene dimensiones de longitud en el tiempo al cuadrado.</p>
+<p class="problem-drills">Perforaciones: análisis dimensional como prueba de corrección libre.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li><var>L/g</var> tiene dimensiones (duración) / (duración/tiempo²) = tiempo².</li>
+<li>La raíz cuadrada del tiempo² es tiempo.</li>
+<li>2π es adimensional, por lo que el lado derecho tiene tiempo de dimensión.</li>
+<li>Un período es un tiempo, por lo que la fórmula pasa — aunque la comprobación no puede confirmar el 2π.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Convertir 55 millas por hora en metros por segundo, dado 1 milla = 1609 m.</p>
+<p class="problem-drills">Taladros: factores de conversión de encadenamiento para que las unidades cancelen.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Escriba la cadena: 55 mi/h × (1609 m / 1 mi) × (1 h / 3600 s).</li>
+<li>Las millas se cancelan, las horas se cancelan; sólo m/s sobrevive.</li>
+<li>Computar: 55 × 1609 / 3600 ≈ 24.6.</li>
+<li>Respuesta: alrededor de 25 m/s, a dos cifras significativas.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Un cuadro mide 1.22 m por 0.7 m. Informar de su área con el número correcto de cifras significativas.</p>
+<p class="problem-drills">Perforaciones: no reclamar precisión de las entradas falta.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Producto en bruto: 1.22 × 0.7 = 0.854 m².</li>
+<li>El factor 0.7 tiene una cifra significativa; 1.22 tiene tres.</li>
+<li>El resultado mantiene a los menos: una cifra significativa.</li>
+<li>Informe 0.9 m².</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Cinco tiempos de la misma caída dicen 2.31, 2.28, 2.35, 2.30, 2.31 s, pero el cronómetro se encuentra más tarde para iniciar 0.10 s tarde. Separe el azar del error sistemático.</p>
+<p class="problem-drills">Perforaciones: diagnosticar los dos tipos de error en un conjunto de datos.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>La dispersión entre las cinco lecturas (≈ ±0.03 s) es un error aleatorio.</li>
+<li>El average da 2.31 s y encoge la parte aleatoria.</li>
+<li>El comienzo tardío cambia cada lectura hacia abajo en 0.10 s — sistemático, sin tocar por el promedio.</li>
+<li>La desviación estándar de la muestra es de aproximadamente 0.025 s. Suponiendo lecturas independientes, la incertidumbre estándar de la media es 0.025/√5 ≈ 0.011 s.</li>
+<li>Corregir la media: 2.31 + 0.10 = 2.41 s (redondeado). Informe (2.41 ± 0.01) s como una incertidumbre estándar, considerando sólo la dispersión de tiempo y tratar la corrección de desplazamiento como exacta.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Estimar, a un orden de magnitud, cuántas respiraciones toma una persona en una vida.</p>
+<p class="problem-drills">Perforaciones: estimación de factores adivinados y notación científica.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Adivina cómo 12 respiraciones por minuto... llámalo 10.</li>
+<li>Minutos por año: 60 × 24 × 365 ≈ 5 × 10⁵.</li>
+<li>Tiempo de vida: llámalo 80 años ≈ 10² años.</li>
+<li>Multiplicar: 10 × 5 × 10⁵ × 10² ≈ 5 × 10⁸.</li>
+<li>Orden de magnitud: 10⁸ to 10⁹ Respira.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li><a href="https://www.bipm.org/en/publications/si-brochure">BIPM: El folleto de SI</a> — unidades, dimensiones y constantes definitorias.</li>
+<li><a href="https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty">NIST TN 1297, sección 5</a> — combinar las incertidumbres estándar y la cobertura de interpretación.</li>
+<li><a href="https://pml.nist.gov/cuu/Uncertainty/glossary.html">NIST: definiciones de incertidumbre</a> — incertidumbre estándar y expandida. Las imágenes son esquemas originales; revisión de referencia: 2026-11-26.</li>
+<li>John R. Taylor, <cite>Introducción al análisis de errores</cite> — la norma, el tratamiento legible de la incertidumbre y su propagación.</li>
+<li>Richard P. Feynman, Robert B. Leighton y Matthew Sands, <cite>Las conferencias de Feynman sobre Física</cite>, Vol. I — la medición y la estimación se tratan como el comienzo de la física, no como la limpieza.</li>
+<li>Sanjoy Mahajan, <cite>Matemáticas de lucha callejera</cite> — el razonamiento dimensional y la estimación del orden de magnitud como herramientas de trabajo.</li>
+</ul>

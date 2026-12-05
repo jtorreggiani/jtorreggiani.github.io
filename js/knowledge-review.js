@@ -240,11 +240,6 @@
         node, null);
     }
   });
-  const eligibility = document.createElement('p');
-  eligibility.className = 'review-eligibility';
-  eligibility.textContent = cards.length ? t('Review includes only items with specific supporting references.')
-    : t('No items are ready for review: add specific supporting references first.');
-  launch.before(eligibility);
   if (!cards.length) return;
 
   /* --- The item panel: one card, with everything review mode shows ------- */

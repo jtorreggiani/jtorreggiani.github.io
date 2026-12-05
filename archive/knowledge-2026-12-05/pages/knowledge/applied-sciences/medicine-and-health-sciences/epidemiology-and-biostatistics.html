@@ -1,0 +1,53 @@
+---
+layout: topic
+discipline: applied-sciences
+subdiscipline: medicine-and-health-sciences
+topic: epidemiology-and-biostatistics
+title: Epidemiology and Biostatistics
+description: 'Notes on Epidemiology and Biostatistics in Joe Torreggiani''s knowledge
+  base: Study design, risk measures, and screening.'
+lang: en
+knowledge_ref: applied-sciences/medicine-and-health-sciences/epidemiology-and-biostatistics
+---
+{% include knowledge_locale.html %}
+<h2>The whole, before the parts</h2>
+<p>Epidemiology studies the distribution and causes of health events in populations. Biostatistics provides methods for analyzing health data and expressing uncertainty. Counts need a defined population and time period to be interpretable. {% include knowledge_citation.html %}</p>
+<p>For example, a report of twenty cases in a town is hard to interpret without knowing the population, the period, and whether the cases are newly occurring or already present. {% include knowledge_citation.html %}</p>
+<p>The concepts first separate new cases over a period from existing cases at a time. They then consider how another factor can complicate a comparison between groups, connecting careful measurement to cautious explanation. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminology and core concepts</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Incidence proportion</h3>
+<p class="concept-claim">Incidence proportion is the share of an initially at-risk group developing a condition during a period. {% include knowledge_citation.html refs="epidemiology-frequency" %}</p>
+<dl class="item-list"><div class="item"><dt>Does incidence proportion count only newly occurring cases?</dt>
+<dd>yes {% include knowledge_citation.html refs="epidemiology-frequency" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Prevalence</h3>
+<p class="concept-claim">Point prevalence is the share of a population with a condition at a specified time. {% include knowledge_citation.html refs="epidemiology-frequency" %}</p>
+<dl class="item-list"><div class="item"><dt>Can prevalence include long-standing cases?</dt>
+<dd>yes {% include knowledge_citation.html refs="epidemiology-frequency" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Confounding</h3>
+<p class="concept-claim">Confounding occurs when another factor distorts an apparent exposure–outcome relationship. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>Does an observed association alone establish causation?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Practice</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">In a fixed group of 100 people initially without a condition, 5 develop it during one year. What is the one-year incidence proportion? {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Show the reasoning</summary>
+<p>It is 5 / 100 = 5%. This is the proportion developing the condition during that year, not a measure of all existing cases.</p>
+<p class="problem-reference">{% include knowledge_citation.html refs="epidemiology-frequency" kind="method" %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section2.html">CDC: Principles of Epidemiology, measures of risk</a> — background and further study for this introduction.</li>
+</ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

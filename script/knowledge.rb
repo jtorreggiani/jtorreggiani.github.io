@@ -27,6 +27,8 @@ require "date"
 require "uri"
 require_relative "lib/knowledge_content"
 
+abort 'Knowledge is archived under archive/knowledge-2026-12-05; generation is paused.' if File.file?(File.expand_path('../archive/knowledge-2026-12-05/PAUSED', __dir__))
+
 ROOT = File.expand_path("..", __dir__)
 KB = File.join(ROOT, "knowledge")
 CHECK_ONLY = ARGV.include?("--check")

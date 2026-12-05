@@ -1,0 +1,53 @@
+---
+layout: topic
+discipline: applied-sciences/engineering
+subdiscipline: electrical-engineering
+topic: control-systems
+title: Control Systems
+description: 'Notes on Control Systems in Joe Torreggiani''s knowledge base: Transfer
+  functions, stability, and controller design.'
+lang: en
+knowledge_ref: applied-sciences/engineering/electrical-engineering/control-systems
+---
+{% include knowledge_locale.html %}
+<h2>The whole, before the parts</h2>
+<p>Control systems guide a process toward desired behavior. Feedback control measures results and adjusts action, but delay and overly strong correction can make a system unstable. {% include knowledge_citation.html %}</p>
+<p>For example, a thermostat compares a chosen room temperature with a measurement and changes the heating. The purpose is to keep the room near the desired temperature as conditions change. {% include knowledge_citation.html %}</p>
+<p>The concepts identify the target, the difference between target and measurement, and whether repeated corrections settle or keep growing. Read each as a part of the same measure, compare, and adjust loop. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminology and core concepts</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Setpoint</h3>
+<p class="concept-claim">A setpoint is the desired value of a controlled quantity. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What is a thermostat’s chosen temperature?</dt>
+<dd>its setpoint {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Error</h3>
+<p class="concept-claim">Control error is the difference between a desired value and the measured value. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does zero error indicate at that instant?</dt>
+<dd>the measurement matches the target {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Stability</h3>
+<p class="concept-claim">Stability concerns whether deviations remain bounded or settle after disturbance. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>Does stronger correction always improve stability?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Practice</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">A room heater keeps running long after the target temperature is reached. What can the delay cause? {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Show the reasoning</summary>
+<p>The room can overshoot the target because heat continues arriving before the controller’s correction takes effect.</p>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://engineeringstatics.org/">Engineering Statics: Open and Interactive</a> — background and further study for this introduction.</li>
+</ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

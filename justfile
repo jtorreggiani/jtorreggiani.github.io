@@ -3,15 +3,15 @@ install:
     bundle install
 
 # Serve locally with personal review enabled (http://localhost:4077)
-start: knowledge
+start:
     JEKYLL_ENV=development bundle exec jekyll serve --config _config.yml,_config.local.yml
 
 # Preview production separately from personal review (http://localhost:4078)
-preview-production: knowledge
+preview-production:
     JEKYLL_ENV=production bundle exec jekyll serve --config _config.yml --host 127.0.0.1 --port 4078 --destination _site-production
 
 # Build static site to _site/
-build: knowledge
+build:
     JEKYLL_ENV=production bundle exec jekyll build
 
 # Clean generated site files
@@ -19,14 +19,13 @@ clean:
     bundle exec jekyll clean
 
 # Build and open in browser
-open: knowledge
+open:
     open http://localhost:4077
     JEKYLL_ENV=development bundle exec jekyll serve --config _config.yml,_config.local.yml
 
-# Regenerate English and Spanish pages from taxonomy, content, and templates
+# Knowledge is archived until the replacement is ready.
 knowledge:
-    ruby script/knowledge.rb
-    ruby script/site.rb
+    @echo "Knowledge is archived under archive/knowledge-2026-12-05; generation is paused."
 
 # Validate the knowledge taxonomy without writing anything
 knowledge-check:

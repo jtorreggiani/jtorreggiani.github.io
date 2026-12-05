@@ -1,0 +1,286 @@
+---
+layout: topic
+discipline: formal-sciences
+subdiscipline: mathematics
+topic: geometry-and-trigonometry
+title: Geometry and Trigonometry
+description: 'Notes on Geometry and Trigonometry in Joe Torreggiani''s knowledge base:
+  Shape, measure, angle, and the unit circle.'
+lang: en
+knowledge_ref: formal-sciences/mathematics/geometry-and-trigonometry
+---
+{% include knowledge_locale.html %}
+<h2>The whole, before the parts</h2>
+<p>Geometry is where mathematics first becomes deductive: a handful of
+  definitions and postulates, and everything else earned by proof. Trigonometry
+  is the measurement half of the same subject &mdash; it turns the geometry of
+  the right triangle and the circle into numbers you can compute with. The
+  bridge between the two halves is the unit circle, which is why the ratios
+  defined on a triangle keep working for angles a triangle cannot contain.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminology and core concepts</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Definition, postulate, theorem</h3>
+<p class="concept-claim">Definitions specify the objects being studied. Postulates state the assumptions, and theorems are established by deductions from those assumptions and previously proved results. {% include knowledge_citation.html refs="geometry-foundations" %}</p>
+<dl class="item-list"><div class="item"><dt>What is a postulate?</dt>
+<dd>a statement assumed without proof {% include knowledge_citation.html refs="geometry-foundations" %}</dd>
+</div>
+<div class="item"><dt>What is a theorem?</dt>
+<dd>a statement derived from postulates and prior theorems {% include knowledge_citation.html refs="geometry-foundations" %}</dd>
+</div>
+<div class="item"><dt>What does the parallel postulate assert in its equivalent Playfair form?</dt>
+<dd>exactly one parallel through a point not on a line {% include knowledge_citation.html refs="geometry-foundations" %}</dd>
+</div>
+<div class="item"><dt>What becomes possible when the Euclidean parallel postulate is replaced by a different parallel assumption?</dt>
+<dd>non-Euclidean geometries with different rules for parallel lines {% include knowledge_citation.html refs="geometry-foundations" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Angles and parallel lines</h3>
+<p class="concept-claim">When a transversal crosses parallel lines, corresponding and alternate interior angles are equal. Together with supplementary and vertically opposite angles, these relationships let us deduce unknown angles from known ones. {% include knowledge_citation.html refs="geometry-foundations" %}</p>
+<dl class="item-list"><div class="item"><dt>What do angles on a straight line sum to?</dt>
+<dd>180&deg; {% include knowledge_citation.html refs="geometry-foundations" %}</dd>
+</div>
+<div class="item"><dt>What is true of alternate interior angles across parallels?</dt>
+<dd>they are equal {% include knowledge_citation.html refs="geometry-foundations" %}</dd>
+</div>
+<div class="item"><dt>What do the interior angles of a triangle sum to in the plane?</dt>
+<dd>180&deg; {% include knowledge_citation.html refs="geometry-foundations" %}</dd>
+</div>
+<div class="item"><dt>What do the interior angles of a convex plane <var>n</var>-gon sum to?</dt>
+<dd>(<var>n</var> - 2) &times; 180&deg; {% include knowledge_citation.html refs="geometry-polygon-angles" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Congruence and similarity</h3>
+<p class="concept-claim">Congruent figures have the same shape and size. Similar figures have equal corresponding angles and proportional corresponding lengths; a common scale factor relates their measurements. {% include knowledge_citation.html refs="geometry-congruence,geometry-similarity" %}</p>
+<dl class="item-list"><div class="item"><dt>What does SAS congruence require?</dt>
+<dd>two sides and the angle between them equal {% include knowledge_citation.html refs="geometry-congruence,geometry-similarity" %}</dd>
+</div>
+<div class="item"><dt>Why is SSA not a congruence criterion?</dt>
+<dd>two different triangles can satisfy it {% include knowledge_citation.html refs="geometry-congruence,geometry-similarity" %}</dd>
+</div>
+<div class="item"><dt>What follows from two triangles being similar?</dt>
+<dd>corresponding sides are in a constant ratio {% include knowledge_citation.html refs="geometry-congruence,geometry-similarity" %}</dd>
+</div>
+<div class="item"><dt>How many pairs of equal corresponding angles are sufficient to establish triangle similarity?</dt>
+<dd>two equal angles {% include knowledge_citation.html refs="geometry-congruence,geometry-similarity" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The Pythagorean theorem</h3>
+<p class="concept-claim">In a right triangle, the squared hypotenuse equals the sum of the squared legs. This relationship also underlies the coordinate distance formula and the unit-circle identity sin²θ + cos²θ = 1. {% include knowledge_citation.html refs="geometry-pythagoras,geometry-coordinates,trigonometry-unit-circle" %}</p>
+<dl class="item-list"><div class="item"><dt>What does the Pythagorean theorem state?</dt>
+<dd>in a right triangle, <var>a&sup2; + b&sup2; = c&sup2;</var> {% include knowledge_citation.html refs="geometry-pythagoras" %}</dd>
+</div>
+<div class="item"><dt>Which side is <var>c</var>?</dt>
+<dd>the hypotenuse, opposite the right angle {% include knowledge_citation.html refs="geometry-pythagoras" %}</dd>
+</div>
+<div class="item"><dt>What is the converse, and is it true?</dt>
+<dd>if <var>a&sup2; + b&sup2; = c&sup2;</var> the triangle is right &mdash; and yes {% include knowledge_citation.html refs="geometry-pythagoras" %}</dd>
+</div>
+<div class="item"><dt>What is one Pythagorean triple other than 3-4-5?</dt>
+<dd>5-12-13 {% include knowledge_citation.html refs="geometry-pythagoras" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Circles</h3>
+<p class="concept-claim">A circle is the set of points in a plane at a fixed positive distance from a centre. Its equal radii and symmetries support proofs about chords, inscribed angles, and tangents. {% include knowledge_citation.html refs="geometry-circles" %}</p>
+<dl class="item-list"><div class="item"><dt>What is the definition of a circle?</dt>
+<dd>all points in a plane at a fixed positive distance from a centre {% include knowledge_citation.html refs="geometry-circles" %}</dd>
+</div>
+<div class="item"><dt>What does the inscribed angle theorem say?</dt>
+<dd>an inscribed angle is half the central angle on the same arc {% include knowledge_citation.html refs="geometry-circles" %}</dd>
+</div>
+<div class="item"><dt>What is the angle in a semicircle?</dt>
+<dd>90&deg; {% include knowledge_citation.html refs="geometry-circles" %}</dd>
+</div>
+<div class="item"><dt>What is the equation of a circle of radius <var>r</var> centred at (<var>h</var>, <var>k</var>)?</dt>
+<dd><var>(x-h)&sup2; + (y-k)&sup2; = r&sup2;</var> {% include knowledge_citation.html refs="geometry-circle-equation" %}</dd>
+</div>
+<div class="item"><dt>What angle does a tangent make with the radius at the point of contact?</dt>
+<dd>90&deg; {% include knowledge_citation.html refs="geometry-circles" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">How measure scales</h3>
+<p class="concept-claim">Under uniform scaling by a positive factor k, corresponding lengths multiply by k, areas by k², and volumes by k³. Consequently, the surface-area-to-volume ratio is divided by k. {% include knowledge_citation.html refs="geometry-solid-scaling" %}</p>
+<dl class="item-list"><div class="item"><dt>Double every length of a solid. What happens to its volume?</dt>
+<dd>it is multiplied by 8 {% include knowledge_citation.html refs="geometry-solid-scaling" %}</dd>
+</div>
+<div class="item"><dt>Double every length. What happens to surface area?</dt>
+<dd>it is multiplied by 4 {% include knowledge_citation.html refs="geometry-solid-scaling" %}</dd>
+</div>
+<div class="item"><dt>What happens to the surface-area-to-volume ratio when every length is scaled by the same factor <var>k &gt; 1</var>?</dt>
+<dd>it falls, as 1/<var>k</var> {% include knowledge_citation.html refs="geometry-solid-scaling" %}</dd>
+</div>
+<div class="item"><dt>What is the volume of a sphere of radius <var>r</var>?</dt>
+<dd><var>(4/3)&pi;r&sup3;</var> {% include knowledge_citation.html refs="geometry-sphere-volume" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Coordinate geometry</h3>
+<p class="concept-claim">Coordinates represent points by ordered numbers. Distances and midpoints can then be calculated from coordinates, and equations describe geometric sets such as lines and circles. {% include knowledge_citation.html refs="geometry-coordinates,geometry-circle-equation" %}</p>
+<dl class="item-list"><div class="item"><dt>What is the distance between (<var>x&#8321;</var>,<var>y&#8321;</var>) and (<var>x&#8322;</var>,<var>y&#8322;</var>)?</dt>
+<dd><var>&radic;((&Delta;x)&sup2; + (&Delta;y)&sup2;)</var> {% include knowledge_citation.html refs="geometry-coordinates" %}</dd>
+</div>
+<div class="item"><dt>Where does the distance formula come from?</dt>
+<dd>Pythagoras on the right triangle of the two differences {% include knowledge_citation.html refs="geometry-coordinates" %}</dd>
+</div>
+<div class="item"><dt>What is the midpoint of a segment?</dt>
+<dd>the average of the endpoints' coordinates {% include knowledge_citation.html refs="geometry-coordinates" %}</dd>
+</div>
+<div class="item"><dt>What does <var>ax + by = c</var> describe in the plane when <var>a</var> and <var>b</var> are not both zero?</dt>
+<dd>a straight line {% include knowledge_citation.html refs="algebra-equations" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The unit circle and radians</h3>
+<p class="concept-claim">An angle’s radian measure is the arc length it subtends divided by the circle’s radius. On the unit circle it equals the arc length; sine and cosine give the point’s vertical and horizontal coordinates. {% include knowledge_citation.html refs="trigonometry-angles,trigonometry-unit-circle" %}</p>
+<dl class="item-list"><div class="item"><dt>What is one radian?</dt>
+<dd>the angle subtending an arc equal to the radius {% include knowledge_citation.html refs="trigonometry-angles,trigonometry-unit-circle" %}</dd>
+</div>
+<div class="item"><dt>How many radians in 180&deg;?</dt>
+<dd><var>&pi;</var> {% include knowledge_citation.html refs="trigonometry-angles,trigonometry-unit-circle" %}</dd>
+</div>
+<div class="item"><dt>What is the arc length for angle <var>&theta;</var> in radians on radius <var>r</var>?</dt>
+<dd><var>r&theta;</var> {% include knowledge_citation.html refs="trigonometry-angles,trigonometry-unit-circle" %}</dd>
+</div>
+<div class="item"><dt>What is the area of a sector of angle <var>&theta;</var> in radians?</dt>
+<dd><var>&frac12;r&sup2;&theta;</var> {% include knowledge_citation.html refs="trigonometry-angles,trigonometry-unit-circle" %}</dd>
+</div>
+<div class="item"><dt>What are the coordinates of the point at angle <var>&theta;</var> on the unit circle?</dt>
+<dd>(<var>cos &theta;</var>, <var>sin &theta;</var>) {% include knowledge_citation.html refs="trigonometry-angles,trigonometry-unit-circle" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The trigonometric ratios and identities</h3>
+<p class="concept-claim">Sine, cosine, and tangent connect angles with ratios of lengths in right triangles. The unit circle extends these functions to other angles and gives the identity sin²θ + cos²θ = 1. {% include knowledge_citation.html refs="trigonometry-unit-circle,trigonometry-functions" %}</p>
+<dl class="item-list"><div class="item"><dt>What is <var>tan &theta;</var> in terms of sine and cosine?</dt>
+<dd><var>sin θ / cos θ</var>, when <var>cos θ ≠ 0</var> {% include knowledge_citation.html refs="trigonometry-unit-circle,trigonometry-functions" %}</dd>
+</div>
+<div class="item"><dt>What is <var>sin 30&deg;</var>?</dt>
+<dd>1/2 {% include knowledge_citation.html refs="trigonometry-unit-circle,trigonometry-functions" %}</dd>
+</div>
+<div class="item"><dt>What is <var>cos 60&deg;</var>?</dt>
+<dd>1/2 {% include knowledge_citation.html refs="trigonometry-unit-circle,trigonometry-functions" %}</dd>
+</div>
+<div class="item"><dt>What is <var>sin&sup2;&theta; + cos&sup2;&theta;</var>?</dt>
+<dd>1 {% include knowledge_citation.html refs="trigonometry-unit-circle,trigonometry-functions" %}</dd>
+</div>
+<div class="item"><dt>Where does that identity come from?</dt>
+<dd>Pythagoras applied to the unit circle {% include knowledge_citation.html refs="trigonometry-unit-circle,trigonometry-functions" %}</dd>
+</div>
+<div class="item"><dt>What is the period of <var>sin</var>?</dt>
+<dd><var>2&pi;</var> {% include knowledge_citation.html refs="trigonometry-unit-circle,trigonometry-functions" %}</dd>
+</div>
+<div class="item"><dt>What is the period of <var>tan</var>?</dt>
+<dd><var>&pi;</var> {% include knowledge_citation.html refs="trigonometry-unit-circle,trigonometry-functions" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Solving general triangles</h3>
+<p class="concept-claim">The sine and cosine rules extend trigonometry past the right triangle;
+      the cosine rule is Pythagoras with a correction term for the angle.
+     {% include knowledge_citation.html refs="trigonometry-sine-rule,trigonometry-cosine-rule" %}</p>
+<dl class="item-list"><div class="item"><dt>What does the law of sines state?</dt>
+<dd><var>a/sin A = b/sin B = c/sin C</var> {% include knowledge_citation.html refs="trigonometry-sine-rule,trigonometry-cosine-rule" %}</dd>
+</div>
+<div class="item"><dt>What does the law of cosines state?</dt>
+<dd><var>c&sup2; = a&sup2; + b&sup2; - 2ab cos C</var> {% include knowledge_citation.html refs="trigonometry-sine-rule,trigonometry-cosine-rule" %}</dd>
+</div>
+<div class="item"><dt>What does the cosine rule reduce to when <var>C</var> = 90&deg;?</dt>
+<dd>the Pythagorean theorem {% include knowledge_citation.html refs="trigonometry-sine-rule,trigonometry-cosine-rule" %}</dd>
+</div>
+<div class="item"><dt>Which case of the sine rule is ambiguous?</dt>
+<dd>two sides and a non-included angle (SSA) {% include knowledge_citation.html refs="trigonometry-sine-rule,trigonometry-cosine-rule" %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Practice</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Prove that the base angles of an isosceles triangle are equal.</p>
+<p class="problem-drills">Drills: writing a proof at all &mdash; the actual skill in this topic.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Let triangle <var>ABC</var> have <var>AB = AC</var>; drop the bisector of angle <var>A</var> to meet <var>BC</var> at <var>D</var>.</li>
+<li><var>AB = AC</var> (given), angle <var>BAD</var> = angle <var>CAD</var> (construction), <var>AD = AD</var> (shared).</li>
+<li>So triangles <var>ABD</var> and <var>ACD</var> are congruent by SAS.</li>
+<li>Corresponding angles of congruent triangles are equal, so angle <var>B</var> = angle <var>C</var>.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="geometry-congruence" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Derive the distance formula from the Pythagorean theorem.</p>
+<p class="problem-drills">Drills: seeing coordinate geometry as geometry, not a separate set of formulas.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Given two points, draw the horizontal and vertical segments joining them.</li>
+<li>Their lengths are <var>|x&#8322; - x&#8321;|</var> and <var>|y&#8322; - y&#8321;|</var>, and they meet at a right angle.</li>
+<li>The segment between the points is the hypotenuse.</li>
+<li>By Pythagoras, <var>d&sup2; = (x&#8322; - x&#8321;)&sup2; + (y&#8322; - y&#8321;)&sup2;</var>.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="geometry-coordinates" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">A vertical 2 m person casts a 1.5 m shadow while a vertical tower casts a 24 m shadow, at the same time on level ground. Assuming parallel sunlight rays, how tall is the tower?</p>
+<p class="problem-drills">Drills: similarity as the tool for measuring the unreachable.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Sun angle is the same for both, so the two triangles are similar (AA).</li>
+<li>Corresponding sides are in a fixed ratio: <var>h/24 = 2/1.5</var>.</li>
+<li><var>h = 24 &times; 4/3 = 32</var> m.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="geometry-similarity" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Prove <var>sin&sup2;&theta; + cos&sup2;&theta; = 1</var> from the unit circle.</p>
+<p class="problem-drills">Drills: the identity as a consequence, not a fact to memorise.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>The point at angle <var>&theta;</var> on the unit circle is (<var>cos &theta;</var>, <var>sin &theta;</var>).</li>
+<li>Every point on the unit circle satisfies <var>x&sup2; + y&sup2; = 1</var>.</li>
+<li>Substituting gives <var>cos&sup2;&theta; + sin&sup2;&theta; = 1</var>.</li>
+<li>Note what this is: the circle equation, which is itself Pythagoras.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="trigonometry-unit-circle" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Find the arc length and sector area cut by an angle of 40&deg; on a circle
+      of radius 9 cm.</p>
+<p class="problem-drills">Drills: converting to radians before using arc formulas.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Convert: <var>40&deg; = 40&pi;/180 = 2&pi;/9</var> radians.</li>
+<li>Arc length <var>= r&theta; = 9 &times; 2&pi;/9 = 2&pi; &asymp; 6.28</var> cm.</li>
+<li>Sector area <var>= &frac12;r&sup2;&theta; = &frac12; &times; 81 &times; 2&pi;/9 = 9&pi; &asymp; 28.3</var> cm&sup2;.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="trigonometry-angles" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">In a triangle, <var>a</var> = 7, <var>b</var> = 9, and the angle between them is
+      62&deg;. Find <var>c</var>.</p>
+<p class="problem-drills">Drills: choosing the cosine rule because the known angle is included.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>The known angle sits between the known sides, so use the law of cosines.</li>
+<li><var>c&sup2; = 49 + 81 - 2(7)(9)cos 62&deg;</var>.</li>
+<li><var>cos 62&deg; &asymp; 0.4695</var>, so <var>c&sup2; &asymp; 130 - 126(0.4695) &asymp; 130 - 59.2 = 70.8</var>.</li>
+<li><var>c &asymp; 8.4</var>. Sanity check: it should lie between |9-7| = 2 and 16. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="trigonometry-cosine-rule" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Identify the centre and radius of <var>x&sup2; + y&sup2; - 6x + 4y - 12 = 0</var>.</p>
+<p class="problem-drills">Drills: completing the square in two variables at once.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Group: <var>(x&sup2; - 6x) + (y&sup2; + 4y) = 12</var>.</li>
+<li>Complete both squares: add 9 and 4 to each side.</li>
+<li><var>(x - 3)&sup2; + (y + 2)&sup2; = 25</var>.</li>
+<li>Centre (3, -2), radius 5.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="geometry-circle-equation" kind="method" %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li>Euclid, <cite>Elements</cite>, books I and III &mdash; still the clearest demonstration of what a proof is for.</li>
+<li>Serge Lang and Gene Murrow, <cite>Geometry</cite> &mdash; a modern treatment that keeps the deduction.</li>
+<li>Eli Maor, <cite>Trigonometric Delights</cite> &mdash; why the unit circle unifies the ratios.</li>
+<li>D'Arcy Thompson, <cite>On Growth and Form</cite>, ch. 2 &mdash; the scaling exponents applied to living things.</li>
+</ul>

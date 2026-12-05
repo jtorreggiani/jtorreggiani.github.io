@@ -4,11 +4,13 @@
     "terms": [
       {
         "term": "Estructura",
-        "def": "objetos y las relaciones o reglas que los conectan"
+        "def": "objetos y las relaciones o reglas que los conectan",
+        "refs": "formal-structures"
       },
       {
         "term": "Supuesto",
-        "def": "una afirmación que se toma como punto de partida para razonar"
+        "def": "una afirmación que se toma como punto de partida para razonar",
+        "refs": "mathematics-proof"
       },
       {
         "term": "Demostración",
@@ -17,31 +19,38 @@
       },
       {
         "term": "Modelo",
-        "def": "una representación utilizada para razonar sobre un sistema o situación"
+        "def": "una representación utilizada para razonar sobre un sistema o situación",
+        "refs": "mathematical-models"
       },
       {
         "term": "Variable",
-        "def": "un símbolo que puede representar distintos valores"
+        "def": "un símbolo que puede representar distintos valores",
+        "refs": "algebra-language"
       },
       {
         "term": "Función",
-        "def": "una regla que asigna exactamente una salida a cada entrada permitida"
+        "def": "una regla que asigna exactamente una salida a cada entrada permitida",
+        "refs": "algebra-functions"
       },
       {
         "term": "Conjunto",
-        "def": "una colección de objetos distintos que se consideran juntos"
+        "def": "una colección de objetos distintos que se consideran juntos",
+        "refs": "mathematics-sets"
       },
       {
         "term": "Algoritmo",
-        "def": "una secuencia finita de instrucciones precisas para realizar una tarea"
+        "def": "una secuencia finita de instrucciones precisas para realizar una tarea",
+        "refs": "algorithms-definition"
       },
       {
         "term": "Probabilidad",
-        "def": "una medida numérica de la posibilidad de que ocurra un suceso, entre cero y uno"
+        "def": "una medida numérica de la posibilidad de que ocurra un suceso, entre cero y uno",
+        "refs": "probability-terminology"
       },
       {
         "term": "Información",
-        "def": "contenido que permite distinguir entre posibilidades y puede reducir la incertidumbre"
+        "def": "contenido que permite distinguir entre posibilidades y puede reducir la incertidumbre",
+        "refs": "information-uncertainty"
       }
     ],
     "title": "Ciencias formales",
@@ -51,7 +60,8 @@
     "core": [
       {
         "q": "¿Qué tipo de estructuras estudian las ciencias formales?",
-        "a": "estructuras abstractas"
+        "a": "estructuras abstractas",
+        "refs": "formal-structures"
       },
       {
         "q": "El razonamiento formal deriva de las normas explícitas y [...].",
@@ -60,7 +70,8 @@
       },
       {
         "q": "¿Por qué puede aplicarse una prueba de triángulo a muchos triángulos?",
-        "a": "cada triángulo satisface las mismas suposiciones"
+        "a": "cada triángulo satisface las mismas suposiciones",
+        "refs": "mathematics-proof"
       },
       {
         "q": "¿Qué establece un teorema dentro de un sistema formal?",
@@ -69,7 +80,7 @@
       }
     ],
     "_publication": {
-      "source_revision": "16ab309d2d5a79682adbdbaac9f59b8f3bbc87af943919d422c8a151fa665d97"
+      "source_revision": "bb265d6acb0be43222d337b818e86f4485a514189339ad62e75bc8e1368eccec"
     }
   },
   "formal-sciences/mathematics": {
@@ -81,15 +92,18 @@
     "terms": [
       {
         "term": "número",
-        "def": "un objeto matemático usado para expresar cantidad o posición"
+        "def": "un objeto matemático usado para expresar cantidad o posición",
+        "refs": "arithmetic-whole-numbers"
       },
       {
         "term": "variable",
-        "def": "un símbolo que representa un valor que puede cambiar o que aún no se conoce"
+        "def": "un símbolo que representa un valor que puede cambiar o que aún no se conoce",
+        "refs": "algebra-language"
       },
       {
         "term": "función",
-        "def": "una regla que asigna exactamente una salida a cada entrada permitida"
+        "def": "una regla que asigna exactamente una salida a cada entrada permitida",
+        "refs": "algebra-functions"
       },
       {
         "term": "axioma",
@@ -108,30 +122,35 @@
       },
       {
         "term": "conjetura",
-        "def": "una declaración creída verdadera pero aún no probada"
+        "def": "una declaración creída verdadera pero aún no probada",
+        "refs": "mathematics-proof"
       },
       {
         "term": "contraejemplo",
-        "refs": "logic-counterexamples",
+        "refs": "mathematics-proof",
         "def": "un caso que muestra una reclamación general falsa"
       }
     ],
     "core": [
       {
         "q": "¿Qué distingue una prueba matemática de la comprobación de ejemplos?",
-        "a": "cubre todos los casos que cumplen sus supuestos"
+        "a": "cubre todos los casos que cumplen sus supuestos",
+        "refs": "mathematics-proof"
       },
       {
-        "q": "Doce azulejos cada uno cubren un metro cuadrado. ¿Qué área cubren?",
-        "a": "doce metros cuadrados"
+        "q": "Doce baldosas sin superposición cubren un metro cuadrado cada una. ¿Qué área cubren en total?",
+        "a": "doce metros cuadrados",
+        "refs": "arithmetic-multiplication"
       },
       {
         "q": "¿Qué operación convierte áreas iguales de azulejos en un área total?",
-        "a": "multiplicación"
+        "a": "multiplicación",
+        "refs": "arithmetic-multiplication"
       },
       {
-        "q": "¿Qué resuelve una afirmación matemática?",
-        "a": "prueba, no observación"
+        "q": "¿Qué establece un teorema matemático a partir de supuestos explícitos?",
+        "a": "una demostración mediante reglas de inferencia válidas",
+        "refs": "mathematics-proof"
       },
       {
         "q": "¿De qué parte una prueba?",
@@ -145,20 +164,23 @@
       },
       {
         "q": "¿Qué hace un contraejemplo a una conjetura universal?",
-        "refs": "logic-counterexamples",
+        "refs": "mathematics-proof",
         "a": "lo refuta de plano"
       },
       {
-        "q": "¿Puede un experimento resolver una reclamación matemática?",
-        "a": "no — sólo una prueba puede"
+        "q": "¿Puede comprobar ejemplos establecer una afirmación sobre infinitos casos?",
+        "a": "no; se necesita una demostración general",
+        "refs": "mathematics-proof"
       },
       {
         "q": "¿Qué es lo que cambia un axioma?",
-        "a": "que siguen los teoremas"
+        "a": "que siguen los teoremas",
+        "refs": "formal-structures"
       },
       {
         "q": "¿Por qué las matemáticas se extienden a través de campos?",
-        "a": "fija la forma de un problema, no su tema"
+        "a": "fija la forma de un problema, no su tema",
+        "refs": "mathematical-models"
       }
     ],
     "sources": [
@@ -168,7 +190,7 @@
       }
     ],
     "_publication": {
-      "source_revision": "595c87a7604007ee1b33db28446e0026124c5484c316ac47ce64b241f009dd2b"
+      "source_revision": "095c9df92b5188534a243d5aea41f57bf85523410d39cf0472edfa0feb6f45ca"
     }
   },
   "formal-sciences/mathematics/arithmetic-and-number": {
@@ -219,29 +241,33 @@
       },
       {
         "term": "validez",
-        "def": "las premisas no pueden ser ciertas mientras que la conclusión es falsa"
+        "def": "las premisas no pueden ser ciertas mientras que la conclusión es falsa",
+        "refs": "logic-validity"
       },
       {
         "term": "sonoridad",
-        "def": "validez más todas las premisas realmente verdaderas"
+        "def": "validez más todas las premisas realmente verdaderas",
+        "refs": "logic-soundness"
       },
       {
         "term": "axioma",
-        "refs": "mathematics-proof",
+        "refs": "logic-proof-systems",
         "def": "una declaración de inicio aceptada dentro de un sistema formal"
       },
       {
         "term": "norma de inferencia",
-        "refs": "mathematics-proof",
+        "refs": "logic-proof-systems",
         "def": "norma para obtener una declaración de otras declaraciones"
       },
       {
         "term": "sistema formal",
-        "def": "declaraciones precisas, suposiciones iniciales y reglas de inferencia"
+        "def": "declaraciones precisas, suposiciones iniciales y reglas de inferencia",
+        "refs": "logic-proof-systems"
       },
       {
         "term": "consistencia",
-        "def": "nunca probar tanto una declaración como su negación"
+        "def": "nunca probar tanto una declaración como su negación",
+        "refs": "logic-consistency"
       }
     ],
     "core": [
@@ -252,7 +278,8 @@
       },
       {
         "q": "Todas las ballenas son mamíferos, una ballena azul es una ballena. ¿Qué sigue?",
-        "a": "Una ballena azul es un mamífero"
+        "a": "Una ballena azul es un mamífero",
+        "refs": "logic-validity"
       },
       {
         "q": "¿Cuál es el papel de una premisa en un argumento?",
@@ -261,25 +288,28 @@
       },
       {
         "q": "¿Puede un argumento válido tener una conclusión falsa?",
-        "a": "Sí, si al menos una premisa es falsa"
+        "a": "Sí, si al menos una premisa es falsa",
+        "refs": "logic-validity"
       },
       {
         "q": "¿Puede un argumento inválido tener una verdadera conclusión?",
-        "refs": "logic-arguments",
+        "refs": "logic-validity",
         "a": "sí; sus premisas no garantizan esta conclusión"
       },
       {
         "q": "¿ Qué garantiza la solidez de una conclusión?",
-        "a": "Es verdad."
+        "a": "Es verdad.",
+        "refs": "logic-soundness"
       },
       {
         "q": "¿Qué hace que una prueba formal sea verificable?",
-        "refs": "mathematics-proof",
+        "refs": "logic-proof-systems",
         "a": "cada paso sigue una regla de inferencia especificada"
       },
       {
         "q": "¿ Garantiza la consistencia por sí sola que toda verdad pueda ser probada?",
-        "a": "no"
+        "a": "no",
+        "refs": "logic-incompleteness-intro"
       }
     ],
     "sources": [
@@ -289,7 +319,7 @@
       }
     ],
     "_publication": {
-      "source_revision": "1f7f585fd007bc533db1e1e99db1b4390656b5246ebc2ee196485d86e65d0a0e"
+      "source_revision": "8d000ed691d64931d8737b79cc490e86c855232b47b279ff570a610bdfc93814"
     }
   },
   "formal-sciences/logic/informal-reasoning-and-fallacies": {

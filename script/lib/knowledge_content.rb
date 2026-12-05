@@ -57,6 +57,7 @@ module KnowledgeContent
 
   def render(ref, locale = 'en', continuation: false)
     blocks = load(ref, locale).fetch('blocks')
+    normalize_sections(blocks, locale)
     if locale != 'en'
       extras_path = File.join(ROOT, '_data/site_copy', "extra_#{locale}.json")
       extras = File.file?(extras_path) ? JSON.parse(File.read(extras_path)) : {}
@@ -84,6 +85,38 @@ module KnowledgeContent
     render_blocks(blocks.take(heading)) +
       "{% include knowledge_topic_continuation.html %}\n" +
       render_blocks(blocks.drop(heading))
+  end
+
+  # Keep the reading structure independent of when a topic was authored.
+  # Short exercises use the same semantic list as longer problem sets.
+  def normalize_sections(blocks, locale)
+    practice_labels = ['Try an example', 'Problems that prove it', 'Practice and recall',
+      'Prueba un ejemplo', 'Prueba con un ejemplo', 'Problemas que lo prueban', 'Practicar y recordar']
+    blocks.each_with_index do |block, i|
+      next unless block['type'] == 'section_heading'
+      if i.zero?
+        block['content'] = locale == 'es' ? 'El todo, antes de las partes' : 'The whole, before the parts'
+      elsif blocks[i + 1]&.dig('type') == 'concepts'
+        block['content'] = locale == 'es' ? 'Terminología y conceptos básicos' : 'Terminology and core concepts'
+      elsif blocks[i + 1]&.dig('type') == 'sources'
+        block['content'] = locale == 'es' ? 'Fuentes y lecturas complementarias' : 'Sources and further reading'
+      elsif practice_labels.include?(block['content']) ||
+          (blocks[i + 1]&.dig('type') == 'paragraph' && blocks[i + 2]&.dig('type') == 'solution')
+        block['content'] = locale == 'es' ? 'Práctica' : 'Practice'
+      end
+    end
+    i = 0
+    while i < blocks.length - 2
+      if blocks[i]['type'] == 'section_heading' &&
+          blocks[i + 1]['type'] == 'paragraph' && blocks[i + 2]['type'] == 'solution'
+        question, solution = blocks.slice(i + 1, 2)
+        question['type'] = 'problem_question'
+        blocks[i + 1, 2] = [{ 'id' => "#{question['id']}_practice", 'type' => 'problems', 'blocks' => [
+          { 'id' => "#{question['id']}_problem", 'type' => 'problem', 'blocks' => [question, solution] }
+        ] }]
+      end
+      i += 1
+    end
   end
 
   def digest(ref)

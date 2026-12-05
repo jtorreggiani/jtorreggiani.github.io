@@ -1,0 +1,259 @@
+---
+layout: topic
+topic: predicate-logic
+subdiscipline: logic
+discipline: formal-sciences
+lang: es
+knowledge_ref: formal-sciences/logic/predicate-logic
+title: Predicar lógica
+description: Cuantificadores, relaciones y modelos de primer orden.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>La lógica propositiva no puede ver dentro de una oración, por lo que no puede explicar por qué "todos los hombres son mortales; Sócrates es un hombre; Sócrates es mortal" es un buen argumento. La lógica predicada abre la oración: escribe declaraciones como propiedades y relaciones aplicadas a los objetos, y añade dos pequeñas palabras de enorme poder — "todos" y "algunos". La idea que lleva el tema es que una oración cuantificada es verdadera o falsa sólo en relación con un universo elegido de objetos, por lo que la misma fórmula puede sostenerse en un mundo y fallar en otro, y mostrar un argumento inválido significa construir un mundo donde se rompe.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Predica, términos y frases atómicas</h3>
+<p class="concept-claim">Un predicado expresa una propiedad o relación, mientras que los términos se refieren a objetos. Aplicar un predicado al número requerido de términos forma una fórmula atómica; cuando no tiene variables libres, es un enunciado atómico, como <var>Mortal(socrates)</var> o <var>Loves(ana, ben)</var>. {% include knowledge_citation.html refs="logic-predicates,logic-free-variables" %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué expresa un predicado de un solo lugar?</dt>
+<dd>una propiedad de un solo objeto {% include knowledge_citation.html refs="logic-predicates,logic-quantifier-order" %}</dd>
+</div>
+<div class="item"><dt>¿Qué expresa un predicado de dos lugares?</dt>
+<dd>una relación entre dos objetos {% include knowledge_citation.html refs="logic-predicates,logic-quantifier-order" %}</dd>
+</div>
+<div class="item"><dt>In <var>Loves(ana, ben)</var>, ¿qué son <var>ana</var> y <var>ben</var>?</dt>
+<dd>términos nombre objetos {% include knowledge_citation.html refs="logic-predicates,logic-quantifier-order" %}</dd>
+</div>
+<div class="item"><dt>¿El orden del argumento importa en <var>Loves(ana, ben)</var>?</dt>
+<dd>Sí, amar no siempre es mutuo {% include knowledge_citation.html refs="logic-predicates,logic-quantifier-order" %}</dd>
+</div>
+<div class="item"><dt>¿Qué podría ver la lógica proposicional en "Sócrates es mortal"?</dt>
+<dd>sólo una carta no analizada {% include knowledge_citation.html refs="logic-predicates,logic-quantifier-order" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Variables y los dos cuantificadores</h3>
+<p class="concept-claim">Una variable es un marcador de posición para un objeto, y un cuantificador dice cuántos objetos hacen que la fórmula sea verdadera:<var>x</var> ("para todos") afirma que cada objeto lo hace,<var>x</var> ("existe") afirma que al menos uno lo hace.
+     {% include knowledge_citation.html refs="logic-predicates,logic-fol-truth" %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es lo que hace?<var>x</var> <var>P</var>(<var>x</var>) ¿reclamar?</dt>
+<dd>todo objeto del dominio elegido tiene la propiedad <var>P</var> {% include knowledge_citation.html refs="logic-predicates,logic-fol-truth" %}</dd>
+</div>
+<div class="item"><dt>¿Qué es lo que hace?<var>x</var> <var>P</var>(<var>x</var>) ¿reclamar?</dt>
+<dd>al menos un objeto del dominio elegido tiene <var>P</var> {% include knowledge_citation.html refs="logic-predicates,logic-fol-truth" %}</dd>
+</div>
+<div class="item"><dt>¿Cuántos objetos hacen #<var>x</var> <var>P</var>(<var>x</var>¿Verdad?</dt>
+<dd>uno es suficiente {% include knowledge_citation.html refs="logic-predicates,logic-fol-truth" %}</dd>
+</div>
+<div class="item"><dt>Lo que una sola cosa refuta.<var>x</var> <var>P</var>(<var>x</var>)?</dt>
+<dd>un objeto de contraejemplo {% include knowledge_citation.html refs="logic-predicates,logic-fol-truth" %}</dd>
+</div>
+<div class="item"><dt>¿Qué es una variable sin cuantificador que se llama?</dt>
+<dd>una variable libre {% include knowledge_citation.html refs="logic-free-variables" %}</dd>
+</div>
+<div class="item"><dt>¿Qué información adicional suele necesitarse para evaluar una fórmula abierta en una interpretación?</dt>
+<dd>una asignación de objetos a sus variables libres {% include knowledge_citation.html refs="logic-free-variables,logic-fol-truth" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Traduciendo "todos" y "algunos"</h3>
+<p class="concept-claim">Las dos formas estándar difieren en su conectivo interno: "todos A son B" es<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)), mientras que "algunas A son B" es "<var>x</var>(<var>A</var>(<var>x</var>) &and; <var>B</var>(<var>x</var>)) — el intercambio de los conjuntivos es el error clásico de traducción.
+     {% include knowledge_citation.html refs="logic-single-quantifiers" %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué conjuntivo va con</dt>
+<dd>&rarr; {% include knowledge_citation.html refs="logic-single-quantifiers" %}</dd>
+</div>
+<div class="item"><dt>¿Qué conjuntivo va con "A son B" en "algunos A son B"?</dt>
+<dd>&and; {% include knowledge_citation.html refs="logic-single-quantifiers" %}</dd>
+</div>
+<div class="item"><dt>¿Qué es lo que hace?<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)) ¿permitirlo erróneamente?</dt>
+<dd>verdad a través de cualquier no-<var>A</var> objeto {% include knowledge_citation.html refs="logic-single-quantifiers" %}</dd>
+</div>
+<div class="item"><dt>¿Cuándo es<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)) verdadero con no <var>A</var>¿En absoluto?</dt>
+<dd>siempre — es vacuosamente cierto {% include knowledge_citation.html refs="logic-single-quantifiers" %}</dd>
+</div>
+<div class="item"><dt>¿Cómo se traduce "no A are B"?</dt>
+<dd>&forall;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; &not;<var>B</var>(<var>x</var>)) {% include knowledge_citation.html refs="logic-single-quantifiers" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Orden y alcance del cuantificador</h3>
+<p class="concept-claim">En un dominio de personas, &forall;<var>x</var>&exist;<var>y</var> <var>Loves</var>(<var>x</var>,<var>y</var>) permite un ser amado distinto para cada persona. En cambio, &exist;<var>y</var>&forall;<var>x</var> <var>Loves</var>(<var>x</var>,<var>y</var>) exige alguien amado por todos. La segunda implica la primera, pero la implicación inversa puede fallar. {% include knowledge_citation.html refs="logic-quantifier-order" %}</p>
+<dl class="item-list"><div class="item"><dt>In &forall;<var>x</var>&exist;<var>y</var>, puede <var>y</var> depende de <var>x</var>?</dt>
+<dd>sí; distintos valores de <var>x</var> pueden usar distintos testigos <var>y</var>, aunque no es obligatorio {% include knowledge_citation.html refs="logic-quantifier-order" %}</dd>
+</div>
+<div class="item"><dt>In &exist;<var>y</var>&forall;<var>x</var>, puede <var>y</var> depende de <var>x</var>?</dt>
+<dd>no — uno <var>y</var> debe servir a todos <var>x</var> {% include knowledge_citation.html refs="logic-quantifier-order" %}</dd>
+</div>
+<div class="item"><dt>¿Cuál implica a cuál: &exist;<var>y</var>&forall;<var>x</var> <var>R</var>(<var>x</var>,<var>y</var>) o &forall;<var>x</var>&exist;<var>y</var> <var>R</var>(<var>x</var>,<var>y</var>)?</dt>
+<dd>implica {% include knowledge_citation.html refs="logic-quantifier-order" %}</dd>
+</div>
+<div class="item"><dt>¿Cambio de significado el intercambio de dos adyacentes de los dos?</dt>
+<dd>no — como los cuantificadores viajan {% include knowledge_citation.html refs="logic-quantifier-order" %}</dd>
+</div>
+<div class="item"><dt>"Cada número tiene un número más grande" — ¿qué forma?</dt>
+<dd>&forall;<var>x</var>&exist;<var>y</var> {% include knowledge_citation.html refs="logic-quantifier-order" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Negar declaraciones cuantificadas</h3>
+<p class="concept-claim">Una negación empuja a través de un cuantificador al voltearlo:  se convierte , y  se convierte en  — leyes de De Morgan escalado, porque ♥ se comporta como una gran conjunción y  como una gran disyunción.
+     {% include knowledge_citation.html refs="logic-quantifier-negation" %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es<var>x</var> <var>P</var>(<var>x</var>) equivalente a?</dt>
+<dd>&exist;<var>x</var> &not;<var>P</var>(<var>x</var>) {% include knowledge_citation.html refs="logic-quantifier-negation" %}</dd>
+</div>
+<div class="item"><dt>¿Qué es<var>x</var> <var>P</var>(<var>x</var>) equivalente a?</dt>
+<dd>&forall;<var>x</var> &not;<var>P</var>(<var>x</var>) {% include knowledge_citation.html refs="logic-quantifier-negation" %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la negación de "todo el mundo pasó"?</dt>
+<dd>alguien no aprobó {% include knowledge_citation.html refs="logic-quantifier-negation" %}</dd>
+</div>
+<div class="item"><dt>¿Por qué niega como una conjunción?</dt>
+<dd>afirma que <var>P</var> de cada objeto a la vez {% include knowledge_citation.html refs="logic-quantifier-negation" %}</dd>
+</div>
+<div class="item"><dt>¿Qué es<var>x</var>&exist;<var>y</var> <var>R</var>(<var>x</var>,<var>y</var>) después de empujar la negación completamente?</dt>
+<dd>&exist;<var>x</var>&forall;<var>y</var> &not;<var>R</var>(<var>x</var>,<var>y</var>) {% include knowledge_citation.html refs="logic-quantifier-negation" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Modelos e interpretación</h3>
+<p class="concept-claim">Una interpretación especifica un dominio no vacío y qué denota cada nombre y predicado. Un enunciado se evalúa en esa interpretación; una fórmula abierta necesita además valores para sus variables libres. Una interpretación que satisface un enunciado es un modelo suyo. Un argumento es válido cuando ninguna interpretación hace verdaderas todas sus premisas y falsa su conclusión. {% include knowledge_citation.html refs="logic-fol-truth,logic-fol-semantics" %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué especifica una interpretación para el lenguaje utilizado aquí?</dt>
+<dd>un dominio no vacío, el objeto designado por cada nombre y los objetos o tuplas ordenadas que satisfacen cada predicado {% include knowledge_citation.html refs="logic-fol-truth,logic-fol-semantics" %}</dd>
+</div>
+<div class="item"><dt>¿Qué se necesita para mostrar un argumento predicado-lógico inválido?</dt>
+<dd>un modelo: premisas verdaderas, conclusión falsa {% include knowledge_citation.html refs="logic-fol-truth,logic-fol-semantics" %}</dd>
+</div>
+<div class="item"><dt>¿Cómo se llama un modelo así?</dt>
+<dd>un contramodelo {% include knowledge_citation.html refs="logic-fol-truth,logic-fol-semantics" %}</dd>
+</div>
+<div class="item"><dt>¿Puede un mismo enunciado ser verdadero en una interpretación y falso en otra?</dt>
+<dd>sí — a menos que sea válido o insatisfactorio {% include knowledge_citation.html refs="logic-fol-truth,logic-fol-semantics" %}</dd>
+</div>
+<div class="item"><dt>¿Qué significa que un enunciado sea satisfacible?</dt>
+<dd>verdadero en al menos un modelo {% include knowledge_citation.html refs="logic-fol-truth,logic-fol-semantics" %}</dd>
+</div>
+<div class="item"><dt>¿Qué tan pequeño puede ser el universo de un contramodelo?</dt>
+<dd>tan pequeño como un objeto, si eso rompe el argumento {% include knowledge_citation.html refs="logic-countermodels" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Identidad y propiedades de las relaciones</h3>
+<p class="concept-claim">El signo de identidad <var>x</var> = <var>y</var> dice que dos términos llaman un objeto, que es lo que permite que la lógica cuente ("al menos dos", "exactamente uno"); las relaciones mismas se clasifican por si cada objeto los lleva consigo (reflexivo), ambos caminos (simétricos), o a lo largo de cadenas (transitivo).
+     {% include knowledge_citation.html refs="logic-identity,logic-relations" %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué hace? <var>a</var> = <var>b</var> ¿Afirmar?</dt>
+<dd>que <var>a</var> y <var>b</var> nombre del mismo objeto {% include knowledge_citation.html refs="logic-identity,logic-relations" %}</dd>
+</div>
+<div class="item"><dt>¿Cómo "hay al menos dos <var>P</var>¿Usar la identidad?</dt>
+<dd>&exist;<var>x</var>&exist;<var>y</var>(<var>P</var>(<var>x</var>) &and; <var>P</var>(<var>y</var>) &and; <var>x</var> &ne; <var>y</var>) {% include knowledge_citation.html refs="logic-identity,logic-relations" %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace que una relación sea reflexiva?</dt>
+<dd>cada objeto lo lleva consigo mismo {% include knowledge_citation.html refs="logic-identity,logic-relations" %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace que una relación sea simétrica?</dt>
+<dd><var>R</var>(<var>x</var>,<var>y</var>) siempre rendimientos <var>R</var>(<var>y</var>,<var>x</var>) {% include knowledge_citation.html refs="logic-identity,logic-relations" %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace que una relación sea transitiva?</dt>
+<dd><var>R</var>(<var>x</var>,<var>y</var>) y <var>R</var>(<var>y</var>,<var>z</var>) rendimiento <var>R</var>(<var>x</var>,<var>z</var>) {% include knowledge_citation.html refs="logic-identity,logic-relations" %}</dd>
+</div>
+<div class="item"><dt>¿Es "taller que" simétrico?</dt>
+<dd>no; con alturas medidas en la misma escala, que <var>x</var> sea más alto que <var>y</var> excluye que <var>y</var> sea más alto que <var>x</var> {% include knowledge_citation.html refs="logic-identity,logic-relations" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">¿Cuánto cuestan los cuantificadores?</h3>
+<p class="concept-claim">La validez de primer orden abarca interpretaciones con dominios de tamaño arbitrario, incluso infinitos, por lo que una tabla proposicional finita no los cubre. Más aún, la validez de primer orden es indecidible: ningún algoritmo termina siempre con la respuesta correcta de sí o no. Los argumentos válidos siguen teniendo derivaciones en un sistema de prueba correcto y completo. {% include knowledge_citation.html refs="logic-decision-problem,logic-fol-proofs" %}</p>
+<dl class="item-list"><div class="item"><dt>¿Por qué una tabla de verdad proposicional finita no comprueba en general la validez de primer orden?</dt>
+<dd>no abarca todas las interpretaciones sobre dominios de tamaño arbitrario, incluidos los infinitos {% include knowledge_citation.html refs="logic-fol-truth,logic-fol-semantics" %}</dd>
+</div>
+<div class="item"><dt>¿Cómo se muestra válido un argumento predicado-lógico sin tablas?</dt>
+<dd>derivando la conclusión de las premisas mediante un sistema de prueba correcto {% include knowledge_citation.html refs="logic-decision-problem,logic-fol-proofs" %}</dd>
+</div>
+<div class="item"><dt>¿Cómo se muestra inválido?</dt>
+<dd>exhibiendo un contramodelo {% include knowledge_citation.html refs="logic-countermodels" %}</dd>
+</div>
+<div class="item"><dt>¿La lógica predicada tiene una búsqueda contraejemplo garantizada hasta el final?</dt>
+<dd>no — a diferencia del caso proposicional {% include knowledge_citation.html refs="logic-decision-problem,logic-fol-proofs" %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Práctica</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Translate: (a) "Todos los perros ladran." (b) "Algunos perros pican." (c) "Ningún gato ladra." (d) "Algunos perros no pican."</p>
+<p class="problem-drills">Taladros: los emparejamientos ­/→ y ­/­.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>(a) &forall;<var>x</var>(<var>Dog</var>(<var>x</var>) &rarr; <var>Barks</var>(<var>x</var>)).</li>
+<li>(b) &exist;<var>x</var>(<var>Dog</var>(<var>x</var>) &and; <var>Bites</var>(<var>x</var>)).</li>
+<li>(c) &forall;<var>x</var>(<var>Cat</var>(<var>x</var>) &rarr; &not;<var>Barks</var>(<var>x</var>)).</li>
+<li>(d) &exist;<var>x</var>(<var>Dog</var>(<var>x</var>) &and; &not;<var>Bites</var>(<var>x</var>)).</li>
+<li>Comprobar (b): escribir → en lugar de فارسى sería cierto en un mundo sin perro — reclamación equivocada.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-single-quantifiers" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Empuje la negación hacia adentro:<var>x</var>(<var>P</var>(<var>x</var>) &rarr; <var>Q</var>(<var>x</var>)).</p>
+<p class="problem-drills">Perforaciones: negación cuantificadora combinada con reescribir un condicional.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Voltee el cuantificador:<var>x</var> &not;(<var>P</var>(<var>x</var>) &rarr; <var>Q</var>(<var>x</var>)).</li>
+<li>Un condicional es falso sólo cuando antecedente verdadero, consecuente falso.</li>
+<li>So &not;(<var>P</var> &rarr; <var>Q</var>) is <var>P</var>(<var>x</var>) &and; &not;<var>Q</var>(<var>x</var>).</li>
+<li>Resultado:<var>x</var>(<var>P</var>(<var>x</var>) &and; &not;<var>Q</var>(<var>x</var>)).</li>
+<li>Leyendo: "no todos P son Q" dice exactamente "algunos P no es Q".</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-quantifier-negation,logic-truth-tables" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Construye un contramodelo: local<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>) y •<var>x</var> <var>B</var>(<var>x</var>); conclusión<var>x</var> <var>A</var>(<var>x</var>).</p>
+<p class="problem-drills">Perforaciones: invalidez mediante la construcción de un mundo pequeño.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Universo: un objeto, <var>d</var>.</li>
+<li>Interpretación <var>A</var> como verdad de nada; <var>B</var> como cierto de <var>d</var>.</li>
+<li>Premisa 1: vacuosamente cierto — ningún objeto es <var>A</var>.</li>
+<li>Premisa 2: verdad... <var>d</var> is <var>B</var>.</li>
+<li>Conclusión: falso — nada es <var>A</var>.</li>
+<li>Premises true, conclusion false en este modelo, por lo que el argumento es inválido.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-countermodels,logic-single-quantifiers" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">En un universo de personas con <var>Loves</var>(<var>x</var>,<var>y</var>), decidir si<var>x</var>&exist;<var>y</var> <var>Loves</var>(<var>x</var>,<var>y</var>) implica •<var>y</var>&forall;<var>x</var> <var>Loves</var>(<var>x</var>,<var>y</var>), utilizando un mundo de dos personas.</p>
+<p class="problem-drills">Taladros: orden de cuantificación como contenido real, probado en un pequeño modelo.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Universo: {<var>a</var>, <var>b</var>}. Vamos <var>a</var> sólo amor <var>a</var>, y <var>b</var> sólo amor <var>b</var>.</li>
+<li>&forall;<var>x</var>&exist;<var>y</var>: <var>a</var> tiene un amado (<var>a</var>), <var>b</var> tiene uno (<var>b</var>Cierto.</li>
+<li>&exist;<var>y</var>&forall;<var>x</var>: ¿Alguien es amado por ambos? <var>a</var> no es amado por <var>b</var>; <var>b</var> no es amado por <var>a</var>Falso.</li>
+<li>Así que la implicación falla: este modelo es un contramodelo.</li>
+<li>La implicación inversa sí sostiene: uno universalmente amado <var>y</var> sirve a cada <var>x</var>.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-quantifier-order,logic-countermodels" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Formalizar "hay exactamente un primo incluso" usando la identidad, con
+      <var>EP</var>(<var>x</var>) en lugar de "<var>x</var> es un primo uniforme".</p>
+<p class="problem-drills">Perforaciones: contar con cuantificadores e identidad.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>"Al menos uno":<var>x</var> <var>EP</var>(<var>x</var>).</li>
+<li>"A lo sumo uno": dos primos iguales son idénticos.</li>
+<li>Combinar: •<var>x</var>(<var>EP</var>(<var>x</var>) &and; &forall;<var>y</var>(<var>EP</var>(<var>y</var>) &rarr; <var>y</var> = <var>x</var>)).</li>
+<li>Reading back: algún objeto es un primo par, y cualquier cosa que es uno es él.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-identity" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Para la relación <var>x</var> &lt; <var>y</var> sobre los enteros, comprueba reflexividad, simetría y transitividad. Justifica cada respuesta.</p>
+<p class="problem-drills">Perforaciones: probar las propiedades de la relación contra el significado, no el hábito.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>No reflexiva: ningún entero es menor que sí mismo.</li>
+<li>No simétrica: 1 &lt; 2, pero 2 &lt; 1 es falso.</li>
+<li>Transitiva: si <var>x</var> &lt; <var>y</var> y <var>y</var> &lt; <var>z</var>, entonces <var>x</var> &lt; <var>z</var>.</li>
+<li>Por tanto, de estas tres propiedades, la relación solo tiene transitividad.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-relations" kind="method" %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li>Jon Barwise y John Etchemendy, <cite>Idioma, prueba y lógica</cite> — traducción y construcción de contramodelos, que se enseñan a través de una práctica implacable.</li>
+<li>Wilfrid Hodges, <cite>Lógica</cite> — cuantificadores y modelos explicados a partir del lenguaje común.</li>
+<li>Herbert Enderton, <cite>Introducción matemática a la lógica</cite> — el tratamiento preciso de los modelos y la satisfacción.</li>
+</ul>

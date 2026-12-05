@@ -38,7 +38,7 @@
             },
             {
               "type": "explanation",
-              "content": "Reconstruir un argumento significa aislar su conclusión primero, luego las premisas que se le ofrecen; palabras indicadoras como \"por lo tanto\" y \"porque\" marca que es cuál, y todo lo demás en el pasaje está acolchado.\n     {% include knowledge_citation.html %}",
+              "content": "Identifica la conclusión y las razones ofrecidas para apoyarla. Palabras como «por lo tanto» y «porque» pueden ayudar, pero importa el contexto: un pasaje también puede contener explicaciones, objeciones o información de fondo. {% include knowledge_citation.html refs=\"logic-arguments\" %}",
               "id": "block_5_1_2"
             },
             {
@@ -49,12 +49,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Qué debe ser identificado primero en un pasaje, premisa o conclusión?",
+                      "content": "¿Qué conviene buscar primero al reconstruir un argumento?",
                       "id": "block_5_1_3_1_1"
                     },
                     {
                       "type": "answer",
-                      "content": "la conclusión {% include knowledge_citation.html %}",
+                      "content": "la conclusión {% include knowledge_citation.html refs=\"logic-arguments\" %}",
                       "id": "block_5_1_3_1_2"
                     }
                   ],
@@ -65,12 +65,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Qué es lo que \"por lo tanto\" introduce?",
+                      "content": "En un argumento, ¿qué suele introducir «por lo tanto»?",
                       "id": "block_5_1_3_2_1"
                     },
                     {
                       "type": "answer",
-                      "content": "una conclusión {% include knowledge_citation.html %}",
+                      "content": "una conclusión {% include knowledge_citation.html refs=\"logic-arguments\" %}",
                       "id": "block_5_1_3_2_2"
                     }
                   ],
@@ -81,12 +81,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Qué es lo que \"porque\" presenta?",
+                      "content": "En un argumento, ¿qué suele introducir «porque»?",
                       "id": "block_5_1_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "una premisa {% include knowledge_citation.html %}",
+                      "content": "una premisa {% include knowledge_citation.html refs=\"logic-arguments\" %}",
                       "id": "block_5_1_3_3_2"
                     }
                   ],
@@ -102,7 +102,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no — nada se infiere {% include knowledge_citation.html %}",
+                      "content": "no — nada se infiere {% include knowledge_citation.html refs=\"logic-arguments\" %}",
                       "id": "block_5_1_3_4_2"
                     }
                   ],
@@ -118,7 +118,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "da una causa para un hecho aceptado, no el apoyo a una disputada {% include knowledge_citation.html %}",
+                      "content": "una explicación aborda por qué se da un hecho aceptado; un argumento ofrece razones para aceptar una afirmación {% include knowledge_citation.html refs=\"logic-explanation\" %}",
                       "id": "block_5_1_3_5_2"
                     }
                   ],
@@ -140,7 +140,7 @@
             },
             {
               "type": "explanation",
-              "content": "Un argumento es válido cuando la verdad de sus premisas forzaría la verdad de su conclusión, y suena cuando es válida y las premisas son de hecho verdaderas — así que sólo la solidez te obliga a aceptar cualquier cosa.\n     {% include knowledge_citation.html %}",
+              "content": "Un argumento deductivo es válido cuando sus premisas no pueden ser todas verdaderas y su conclusión falsa. Es sólido cuando es válido y todas sus premisas son verdaderas; la solidez garantiza una conclusión verdadera. {% include knowledge_citation.html refs=\"logic-validity,logic-soundness\" %}",
               "id": "block_5_2_2"
             },
             {
@@ -156,7 +156,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no — sólo sobre si obligarían a la conclusión {% include knowledge_citation.html %}",
+                      "content": "no — sólo sobre si obligarían a la conclusión {% include knowledge_citation.html refs=\"logic-validity,logic-soundness\" %}",
                       "id": "block_5_2_3_1_2"
                     }
                   ],
@@ -172,7 +172,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "No, esa combinación es lo que la validez descarta {% include knowledge_citation.html %}",
+                      "content": "No, esa combinación es lo que la validez descarta {% include knowledge_citation.html refs=\"logic-validity,logic-soundness\" %}",
                       "id": "block_5_2_3_2_2"
                     }
                   ],
@@ -183,12 +183,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "\"Todos los gatos son reptiles; todos los reptiles ronronean; así que todos los gatos ronronean\" — ¿valida?",
+                      "content": "«Todos los glips son blops; todos los blops son trins; por tanto, todos los glips son trins»: ¿es válida esta forma?",
                       "id": "block_5_2_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "sí, aunque ambas premisas son falsas {% include knowledge_citation.html %}",
+                      "content": "sí; si ambas premisas fueran verdaderas, la conclusión tendría que ser verdadera {% include knowledge_citation.html refs=\"logic-validity,logic-soundness\" %}",
                       "id": "block_5_2_3_3_2"
                     }
                   ],
@@ -204,7 +204,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "una premisa falsa {% include knowledge_citation.html %}",
+                      "content": "una premisa falsa {% include knowledge_citation.html refs=\"logic-validity,logic-soundness\" %}",
                       "id": "block_5_2_3_4_2"
                     }
                   ],
@@ -215,12 +215,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Cómo atacas un argumento válido?",
+                      "content": "Para mostrar que un argumento válido no es sólido, ¿qué debes establecer?",
                       "id": "block_5_2_3_5_1"
                     },
                     {
                       "type": "answer",
-                      "content": "negar una premisa {% include knowledge_citation.html %}",
+                      "content": "que al menos una premisa es falsa {% include knowledge_citation.html refs=\"logic-validity,logic-soundness\" %}",
                       "id": "block_5_2_3_5_2"
                     }
                   ],
@@ -242,7 +242,7 @@
             },
             {
               "type": "explanation",
-              "content": "Un argumento deductivo afirma que su conclusión está garantizada; un argumento inductivo afirma sólo que su conclusión se hace probable, por lo que los argumentos inductivos son calificados fuertes o débiles, nunca válidos o inválidos.\n     {% include knowledge_citation.html %}",
+              "content": "El razonamiento deductivo pretende garantizar una conclusión a partir de sus premisas. El inductivo apoya una conclusión en mayor o menor grado sin garantizarla, por lo que evaluamos su fuerza y las pruebas que lo respaldan. {% include knowledge_citation.html refs=\"logic-inferences,logic-induction\" %}",
               "id": "block_5_3_2"
             },
             {
@@ -258,7 +258,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "garantía, teniendo en cuenta los locales {% include knowledge_citation.html %}",
+                      "content": "garantía, teniendo en cuenta los locales {% include knowledge_citation.html refs=\"logic-inferences,logic-induction\" %}",
                       "id": "block_5_3_3_1_2"
                     }
                   ],
@@ -274,7 +274,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "probabilidad, dado el local {% include knowledge_citation.html %}",
+                      "content": "probabilidad, dado el local {% include knowledge_citation.html refs=\"logic-inferences,logic-induction\" %}",
                       "id": "block_5_3_3_2_2"
                     }
                   ],
@@ -290,7 +290,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no — sólo desacreditar una premisa {% include knowledge_citation.html %}",
+                      "content": "no — sólo desacreditar una premisa {% include knowledge_citation.html refs=\"logic-inferences,logic-induction\" %}",
                       "id": "block_5_3_3_3_2"
                     }
                   ],
@@ -306,7 +306,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "Sí — la fuerza inductiva es defectible {% include knowledge_citation.html %}",
+                      "content": "Sí — la fuerza inductiva es defectible {% include knowledge_citation.html refs=\"logic-inferences,logic-induction\" %}",
                       "id": "block_5_3_3_4_2"
                     }
                   ],
@@ -322,7 +322,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "inductivo {% include knowledge_citation.html %}",
+                      "content": "inductivo {% include knowledge_citation.html refs=\"logic-inferences,logic-induction\" %}",
                       "id": "block_5_3_3_5_2"
                     }
                   ],
@@ -344,7 +344,7 @@
             },
             {
               "type": "explanation",
-              "content": "La mayoría de los argumentos reales dejan una premisa sin mencionar; el principio de la caridad dice proporcionar la premisa faltante más plausible que hace que el argumento funcione, porque refutar una lectura débil no refuta nada.\n     {% include knowledge_citation.html %}",
+              "content": "Los argumentos pueden depender de premisas implícitas. Una reconstrucción caritativa explicita esas suposiciones y elige una interpretación plausible que respete lo que dijo el hablante. {% include knowledge_citation.html refs=\"logic-hidden-premises,logic-charity\" %}",
               "id": "block_5_4_2"
             },
             {
@@ -360,7 +360,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "una premisa oculta (o suprimida) {% include knowledge_citation.html %}",
+                      "content": "una premisa oculta (o suprimida) {% include knowledge_citation.html refs=\"logic-hidden-premises,logic-charity\" %}",
                       "id": "block_5_4_3_1_2"
                     }
                   ],
@@ -376,7 +376,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "la lectura plausible más fuerte {% include knowledge_citation.html %}",
+                      "content": "la lectura plausible más fuerte {% include knowledge_citation.html refs=\"logic-hidden-premises,logic-charity\" %}",
                       "id": "block_5_4_3_2_2"
                     }
                   ],
@@ -387,12 +387,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "\"Es un político, así que está mintiendo\" — ¿qué premisa está oculta?",
+                      "content": "Leído deductivamente, ¿qué premisa haría válido «Es político, así que está mintiendo ahora»?",
                       "id": "block_5_4_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "que los políticos mienten {% include knowledge_citation.html %}",
+                      "content": "que todo político está mintiendo ahora: una premisa que aún necesita justificación {% include knowledge_citation.html refs=\"logic-hidden-premises,logic-charity\" %}",
                       "id": "block_5_4_3_3_2"
                     }
                   ],
@@ -408,7 +408,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "sólo derrotar esa versión resuelve cualquier cosa {% include knowledge_citation.html %}",
+                      "content": "para abordar la postura que realmente se defiende en vez de una distorsión fácil de refutar {% include knowledge_citation.html refs=\"logic-hidden-premises,logic-charity\" %}",
                       "id": "block_5_4_3_4_2"
                     }
                   ],
@@ -430,7 +430,7 @@
             },
             {
               "type": "explanation",
-              "content": "Una falacia de relevancia ofrece premisas que son psicológicamente persuasivas pero lógicamente ajenas al punto: atacar al orador, invocar a la multitud o responder a una posición que nadie tiene.\n     {% include knowledge_citation.html %}",
+              "content": "Una falacia de relevancia ofrece premisas que son psicológicamente persuasivas pero lógicamente ajenas al punto: atacar al orador, invocar a la multitud o responder a una posición que nadie tiene.\n     {% include knowledge_citation.html refs=\"logic-informal-fallacies,logic-fallacy-catalogue\" %}",
               "id": "block_5_5_2"
             },
             {
@@ -446,7 +446,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "atacando al argumentante en vez del argumento {% include knowledge_citation.html %}",
+                      "content": "usar un ataque personal irrelevante para descartar el argumento de alguien {% include knowledge_citation.html refs=\"logic-informal-fallacies,logic-fallacy-catalogue\" %}",
                       "id": "block_5_5_3_1_2"
                     }
                   ],
@@ -462,7 +462,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "cuando el argumento se basa en su testimonio {% include knowledge_citation.html %}",
+                      "content": "cuando un hecho pertinente afecta a la fiabilidad del testimonio del que depende el argumento {% include knowledge_citation.html refs=\"logic-fallacy-catalogue\" %}",
                       "id": "block_5_5_3_2_2"
                     }
                   ],
@@ -478,7 +478,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "refutando una versión distorsionada de la reclamación del oponente {% include knowledge_citation.html %}",
+                      "content": "refutando una versión distorsionada de la reclamación del oponente {% include knowledge_citation.html refs=\"logic-informal-fallacies,logic-fallacy-catalogue\" %}",
                       "id": "block_5_5_3_3_2"
                     }
                   ],
@@ -494,7 +494,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "tratar la creencia amplia como evidencia de la verdad {% include knowledge_citation.html %}",
+                      "content": "tratar la popularidad por sí sola como razón suficiente para aceptar una afirmación {% include knowledge_citation.html refs=\"logic-informal-fallacies,logic-fallacy-catalogue\" %}",
                       "id": "block_5_5_3_4_2"
                     }
                   ],
@@ -510,7 +510,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "experiencia genuina sobre la cuestión exacta en cuestión {% include knowledge_citation.html %}",
+                      "content": "experiencia pertinente, testimonio fiable y comunicado con precisión, y atención a las pruebas o al desacuerdo serio entre especialistas {% include knowledge_citation.html refs=\"logic-fallacy-catalogue\" %}",
                       "id": "block_5_5_3_5_2"
                     }
                   ],
@@ -527,12 +527,12 @@
           "blocks": [
             {
               "type": "concept_title",
-              "content": "Fallas de estructura",
+              "content": "Formas inválidas y suposiciones sin justificar",
               "id": "block_5_6_1"
             },
             {
               "type": "explanation",
-              "content": "Algunos fracasos viven en la forma del argumento: de \"si A entonces B\" es un error inferir A de B, o no-B de no-A, porque \"si\" nunca fue \"sólo si\".\n     {% include knowledge_citation.html %}",
+              "content": "Afirmar el consecuente y negar el antecedente son formas inválidas de deducción. Otros errores, como el razonamiento circular y los falsos dilemas, afectan a las suposiciones utilizadas y pueden aparecer incluso en argumentos válidos. {% include knowledge_citation.html refs=\"logic-inferences,logic-fallacy-catalogue\" %}",
               "id": "block_5_6_2"
             },
             {
@@ -548,7 +548,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "B fue tratado como prueba A; rociadores también calles húmedas {% include knowledge_citation.html %}",
+                      "content": "B fue tratado como prueba A; rociadores también calles húmedas {% include knowledge_citation.html refs=\"logic-inferences,logic-informal-fallacies\" %}",
                       "id": "block_5_6_3_1_2"
                     }
                   ],
@@ -564,7 +564,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no-A se consideró que no-B {% include knowledge_citation.html %}",
+                      "content": "no-A se consideró que no-B {% include knowledge_citation.html refs=\"logic-inferences,logic-informal-fallacies\" %}",
                       "id": "block_5_6_3_2_2"
                     }
                   ],
@@ -580,7 +580,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "B es verdad {% include knowledge_citation.html %}",
+                      "content": "B es verdad {% include knowledge_citation.html refs=\"logic-inferences,logic-informal-fallacies\" %}",
                       "id": "block_5_6_3_3_2"
                     }
                   ],
@@ -596,7 +596,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "A es falso {% include knowledge_citation.html %}",
+                      "content": "A es falso {% include knowledge_citation.html refs=\"logic-inferences,logic-informal-fallacies\" %}",
                       "id": "block_5_6_3_4_2"
                     }
                   ],
@@ -612,7 +612,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "suponiendo la conclusión entre los locales {% include knowledge_citation.html %}",
+                      "content": "suponiendo la conclusión entre los locales {% include knowledge_citation.html refs=\"logic-inferences,logic-informal-fallacies\" %}",
                       "id": "block_5_6_3_5_2"
                     }
                   ],
@@ -628,7 +628,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "presentar dos opciones como las únicas cuando no lo son {% include knowledge_citation.html %}",
+                      "content": "presentar dos opciones como las únicas cuando no lo son {% include knowledge_citation.html refs=\"logic-inferences,logic-informal-fallacies\" %}",
                       "id": "block_5_6_3_6_2"
                     }
                   ],
@@ -650,7 +650,7 @@
             },
             {
               "type": "explanation",
-              "content": "El razonamiento inductivo falla de maneras características: generalizar de muy pocos casos, leer la causalidad de una mera secuencia, e ignorar lo común que era la cosa para empezar.\n     {% include knowledge_citation.html %}",
+              "content": "El razonamiento inductivo falla de maneras características: generalizar de muy pocos casos, leer la causalidad de una mera secuencia, e ignorar lo común que era la cosa para empezar.\n     {% include knowledge_citation.html refs=\"logic-informal-fallacies,logic-fallacy-catalogue,logic-base-rates\" %}",
               "id": "block_5_7_2"
             },
             {
@@ -666,7 +666,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "una reclamación general de una muestra no representativa {% include knowledge_citation.html %}",
+                      "content": "una generalización basada en pruebas insuficientes, como observaciones demasiado escasas o poco representativas {% include knowledge_citation.html refs=\"logic-informal-fallacies,logic-fallacy-catalogue,logic-base-rates\" %}",
                       "id": "block_5_7_3_1_2"
                     }
                   ],
@@ -682,7 +682,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "inferir \"A causado B\" de \"A vino antes de B\" {% include knowledge_citation.html %}",
+                      "content": "inferir \"A causado B\" de \"A vino antes de B\" {% include knowledge_citation.html refs=\"logic-informal-fallacies,logic-fallacy-catalogue,logic-base-rates\" %}",
                       "id": "block_5_7_3_2_2"
                     }
                   ],
@@ -698,7 +698,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "ignorando lo común que es la afección antes de la evidencia {% include knowledge_citation.html %}",
+                      "content": "ignorando lo común que es la afección antes de la evidencia {% include knowledge_citation.html refs=\"logic-base-rates\" %}",
                       "id": "block_5_7_3_3_2"
                     }
                   ],
@@ -714,7 +714,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "causalidad inversa o causa común {% include knowledge_citation.html %}",
+                      "content": "causalidad inversa o causa común {% include knowledge_citation.html refs=\"logic-informal-fallacies,logic-fallacy-catalogue,logic-base-rates\" %}",
                       "id": "block_5_7_3_4_2"
                     }
                   ],
@@ -730,7 +730,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "solo los casos que se ajusten a la reclamación {% include knowledge_citation.html %}",
+                      "content": "solo los casos que se ajusten a la reclamación {% include knowledge_citation.html refs=\"logic-informal-fallacies,logic-fallacy-catalogue,logic-base-rates\" %}",
                       "id": "block_5_7_3_5_2"
                     }
                   ],
@@ -752,7 +752,7 @@
             },
             {
               "type": "explanation",
-              "content": "Un argumento puede fallar solo con sus palabras: un término que cambia silenciosamente significando medio argumento, o una definición amañada para que ninguna evidencia pudiera contar contra la reclamación.\n     {% include knowledge_citation.html %}",
+              "content": "Un argumento puede fallar solo con sus palabras: un término que cambia silenciosamente significando medio argumento, o una definición amañada para que ninguna evidencia pudiera contar contra la reclamación.\n     {% include knowledge_citation.html refs=\"logic-fallacy-catalogue\" %}",
               "id": "block_5_8_2"
             },
             {
@@ -768,7 +768,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "usando una palabra en dos sentidos dentro de un argumento {% include knowledge_citation.html %}",
+                      "content": "usando una palabra en dos sentidos dentro de un argumento {% include knowledge_citation.html refs=\"logic-fallacy-catalogue\" %}",
                       "id": "block_5_8_3_1_2"
                     }
                   ],
@@ -784,7 +784,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "\"hombre\": especie, luego sexo {% include knowledge_citation.html %}",
+                      "content": "\"hombre\": especie, luego sexo {% include knowledge_citation.html refs=\"logic-fallacy-catalogue\" %}",
                       "id": "block_5_8_3_2_2"
                     }
                   ],
@@ -800,7 +800,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "redefinir un término para descartar cada contraejemplo {% include knowledge_citation.html %}",
+                      "content": "redefinir un término para descartar cada contraejemplo {% include knowledge_citation.html refs=\"logic-fallacy-catalogue\" %}",
                       "id": "block_5_8_3_3_2"
                     }
                   ],
@@ -816,7 +816,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "una persona cuya respuesta directa concede una premisa controvertida {% include knowledge_citation.html %}",
+                      "content": "una pregunta cuya formulación presupone una afirmación controvertida {% include knowledge_citation.html refs=\"logic-fallacy-catalogue\" %}",
                       "id": "block_5_8_3_4_2"
                     }
                   ],
@@ -832,7 +832,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "que la otra parte refuta una reclamación no argumentada {% include knowledge_citation.html %}",
+                      "content": "que la otra parte refuta una reclamación no argumentada {% include knowledge_citation.html refs=\"logic-fallacy-catalogue\" %}",
                       "id": "block_5_8_3_5_2"
                     }
                   ],
@@ -891,17 +891,17 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "Insitución oculta: la financiación por una parte interesada socava la fiabilidad de un informe.",
+                      "content": "Posible premisa implícita: la financiación interesada crea un riesgo de sesgo en este informe.",
                       "id": "block_7_1_3_2_3"
                     },
                     {
                       "type": "list_item",
-                      "content": "Esto apunta a la fuente, pero la fuerza del informe se basa en el testimonio del comité, por lo que el ataque es relevante, no falaz.",
+                      "content": "La financiación puede ser pertinente al evaluar un testimonio, pero no demuestra por sí sola que el informe sea poco fiable.",
                       "id": "block_7_1_3_2_4"
                     },
                     {
                       "type": "list_item",
-                      "content": "Veredicto: un reto de credibilidad legítimo, aunque inductivo; reduce la confianza en lugar de refutar el contenido del informe.",
+                      "content": "Veredicto: una razón para investigar posibles sesgos y comprobar las pruebas, insuficiente por sí sola para rechazar los resultados del informe.",
                       "id": "block_7_1_3_2_5"
                     }
                   ],
@@ -909,7 +909,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-hidden-premises,logic-fallacy-catalogue\" kind=\"method\" %}",
                   "id": "block_7_1_3_3"
                 }
               ],
@@ -959,12 +959,12 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "Explicaciones rivales: una causa común (la recesión económica condujo a ambos), coincidencia con una tendencia a nivel de toda la ciudad o nacional, o un cambio en la denuncia de delitos.",
+                      "content": "Entre las alternativas posibles están una causa común, una tendencia general no relacionada o cambios en el registro de delitos. Son hipótesis por investigar, no explicaciones demostradas.",
                       "id": "block_7_2_3_2_4"
                     },
                     {
                       "type": "list_item",
-                      "content": "¿Qué ayudaría: comparación con ciudades similares en el mismo período.",
+                      "content": "Las pruebas adicionales tendrían que distinguir la causa propuesta de estas alternativas.",
                       "id": "block_7_2_3_2_5"
                     }
                   ],
@@ -972,7 +972,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-fallacy-catalogue\" kind=\"method\" %}",
                   "id": "block_7_2_3_3"
                 }
               ],
@@ -1017,17 +1017,17 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "La sustitución de la distorsión más débil a la defensa es el movimiento del hombre de paja.",
+                      "content": "El hablante ataca una afirmación más fácil de rechazar en lugar de la propuesta que realmente se expresó.",
                       "id": "block_7_3_3_2_3"
                     },
                     {
                       "type": "list_item",
-                      "content": "Reconstrucción caritativa: \"algunos gastos de defensa son derrochadores, y el recorte apunta a los desperdicios\" — el orador nunca aborda esto.",
+                      "content": "Una reconstrucción fiel conserva la propuesta de reducir el presupuesto; el pasaje no dice qué gastos recortaría Ruiz ni por qué.",
                       "id": "block_7_3_3_2_4"
                     },
                     {
                       "type": "list_item",
-                      "content": "Veredicto: falaz; el plan real sobrevive intacto.",
+                      "content": "Veredicto: la crítica no establece que deba rechazarse la propuesta real. Tampoco establece que la propuesta sea buena.",
                       "id": "block_7_3_3_2_5"
                     }
                   ],
@@ -1035,7 +1035,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-charity,logic-informal-fallacies\" kind=\"method\" %}",
                   "id": "block_7_3_3_3"
                 }
               ],
@@ -1074,7 +1074,7 @@
       "id": "block_9"
     }
   ],
-  "source_revision": "82555308db1fd840d1ccb26b47112632bedc2cb283af2eab6c55f290bd20faad",
+  "source_revision": "a4f6284d796acf0cea1aab3b7e34784774e23752342192eb70d443ce08a6a725",
   "translation_method": "machine",
   "translation_model": "Helsinki-NLP/opus-mt-en-es"
 }

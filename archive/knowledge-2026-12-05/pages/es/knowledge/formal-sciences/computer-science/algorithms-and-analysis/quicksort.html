@@ -1,0 +1,71 @@
+---
+layout: learning_path
+learning_path: quicksort
+topic: algorithms-and-analysis
+subdiscipline: computer-science
+discipline: formal-sciences
+lang: es
+knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/quicksort
+title: Orden movediza
+description: Partición alrededor de un pivote y ver por qué el equilibrio determina
+  el costo.
+---
+{% include knowledge_locale.html %}
+<h2 id="idea">El todo, antes de las partes</h2>
+<p>Quicksort ordena una colección separando valores alrededor de un valor elegido, luego clasificando los grupos más pequeños. Cada separación establece qué grupos pertenecen antes o después de otros en el resultado final. {% include knowledge_citation.html %}</p>
+<p>La operación central es la partición: distribuir valores según su comparación con el pivote elegido. Las llamadas recursivas resuelven después cada grupo. El equilibrio entre grupos determina la profundidad del trabajo y conecta la elección del pivote con la diferencia entre el rendimiento habitual y el peor caso. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<p>Un pivote es un valor seleccionado que se utiliza para dividir una lista en valores más pequeños, iguales y más grandes. La clasificación recursiva de las partes más pequeñas y más grandes es suficiente: cada valor más pequeño pertenece antes que el grupo igual, y cada uno más grande pertenece después de él. Esta versión legible utiliza tres listas temporales y devuelve una nueva lista. Elige la posición media, que no garantiza un valor medio o una partición equilibrada. {% include knowledge_citation.html %}</p>
+{% include knowledge_study_sequence.html %}
+<h2 id="trace">Rastrear un ejemplo</h2>
+<figure><pre tabindex="0" aria-label="Rastreo trabajado para Quicksort">input      [7, 2, 5, 2, 9]    pivot = 5
+partition  [2, 2] | [5] | [7, 9]
+recurse    [2, 2] | [5] | [7] [9]
+combine    [2, 2, 5, 7, 9]</pre>
+<figcaption>Los valores iguales forman un grupo intermedio terminado, por lo que no vuelven a entrar en recursión.</figcaption>
+</figure>
+<h2 id="code">Implementarlo en Python</h2>
+<p>Lea el bucle junto con el trazo, luego ejecute este ejemplo con contenido propio con Python 3. Las aserciones muestran resultados esperados. Las entradas utilizan listas y diccionarios ordinarios de Python; las comparaciones y las operaciones numéricas se asumen que se comportan normalmente. {% include knowledge_citation.html %}</p>
+<div class="code-example" tabindex="0" role="region" aria-label="Implementación de Quicksort en Python">{% highlight python %}
+def quicksort(values):
+    if len(values) <= 1:
+        return values[:]
+    pivot = values[len(values) // 2]
+    smaller = [x for x in values if x < pivot]
+    equal = [x for x in values if x == pivot]
+    larger = [x for x in values if x > pivot]
+    return quicksort(smaller) + equal + quicksort(larger)
+
+assert quicksort([7, 2, 5, 2, 9]) == [2, 2, 5, 7, 9]
+assert quicksort([]) == []
+assert quicksort([3, 3, 3]) == [3, 3, 3]
+{% endhighlight %}
+<p class="code-reference">{% include knowledge_citation.html %}</p>
+</div>
+<h2 id="analysis">Analizar el costo</h2>
+<p>Las particiones equilibradas producen O(n log n) time; eliminando repetidamente sólo un elemento produce O(n)²). Las entradas distintas ordenadas aleatoriamente dan O(n log n) tiempo esperado. La entrada totalmente igual toma O(n). Esta versión basada en la lista utiliza O(n) pico espacio adicional cuando se balancea, pero puede retener O(n)²) elementos a través de una cadena de recursión en el peor de los casos. {% include knowledge_citation.html %}</p>
+<h3>Un error para mirar</h3>
+<p>Un pivote de posición media no es necesariamente el valor de rango medio. La recursión profunda puede superar el límite de recursión de Python; esto es el código de enseñanza para pequeñas entradas. {% include knowledge_citation.html %}</p>
+<h2 id="practice">Práctica</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">¿Qué sucede cuando cada valor de entrada es igual al pivote?</p>
+<p>Arréglalo antes de abrir la solución. {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Mostrar el razonamiento</summary>
+<ol><li>Las listas más pequeñas y más grandes están vacías.</li>
+<li>Todos los valores ingresan la lista igual en un pase de partición.</li>
+<li>Ambas llamadas recursivas se detienen inmediatamente; el trabajo total es lineal.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+<dl class="item-list"><div class="item"><dt>¿Qué forma de partición causa el tiempo cuadrático de tipo rápido?</dt>
+<dd>Repetidamente dividiendo en cero y n - 1 elementos. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+<p>Para comprobar su comprensión, reproduzca la implementación sin mirar, explique por qué su paso principal es seguro, y pruebe un caso de borde antes de pasar al siguiente algoritmo. {% include knowledge_citation.html %}</p>
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li><a href="https://algs4.cs.princeton.edu/20sorting/">Princeton: Algoritmos — clasificación</a> — estudio más a fondo del algoritmo y análisis subyacente.</li>
+<li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest y Clifford Stein,
+    <cite>Introducción a los algoritmos</cite> — argumentos de corrección y análisis de complejidad.</li>
+</ul>

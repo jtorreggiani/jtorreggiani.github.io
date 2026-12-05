@@ -1,0 +1,239 @@
+---
+layout: topic
+topic: search-and-symbolic-reasoning
+subdiscipline: artificial-intelligence
+discipline: applied-sciences
+lang: es
+knowledge_ref: applied-sciences/artificial-intelligence/search-and-symbolic-reasoning
+title: Razonamiento &amp; simbólico de búsqueda
+description: Búsqueda, planificación y representación del conocimiento en el espacio
+  estatal.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>El razonamiento simbólico representa un problema mediante estados, relaciones y reglas explícitos. La búsqueda explora las posibilidades permitidas para alcanzar una meta. La conexión central une lo que el sistema sabe con cuánta exploración necesita: una estructura útil permite descartar opciones u orientar la atención. {% include knowledge_citation.html %}</p>
+<p>Los temas desarrollan esa conexión mediante procedimientos de búsqueda, heurísticas, juegos, restricciones y planificación. Cada método cambia cómo se representan o examinan las posibilidades. Entender primero la representación permite juzgar qué significa una respuesta, por qué funciona el método y cuándo la cantidad de posibilidades se vuelve una limitación. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Espacios estatales</h3>
+<p class="concept-claim">Un estado es una instantánea completa de la situación; el espacio del estado es cada estado accesible por las acciones legales desde el principio, y resolver el problema significa encontrar un camino de acciones desde el estado de inicio a un estado meta.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué captura un estado?</dt>
+<dd>todo lo relevante sobre la situación ahora {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué conecta dos estados en el espacio?</dt>
+<dd>una acción judicial {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué cuenta como solución en términos de espacio-estado?</dt>
+<dd>un camino desde el principio hasta un estado de meta {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué decide el tamaño del espacio estatal de una formulación?</dt>
+<dd>lo que el Estado elige representar {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>En el 8-puzzle, ¿qué es un estado?</dt>
+<dd>una disposición de las baldosas {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Búsqueda no informada</h3>
+<p class="concept-claim">Sin ningún conocimiento más allá del espacio mismo, la única opción es el orden de expansión: la primera búsqueda de ancho expande los estados más superficiales primero y encuentra un camino más corto; la primera búsqueda de profundidad se sumerge en una rama y ahorra memoria a costa de garantías.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué estados se expande primero la búsqueda de ancho?</dt>
+<dd>los más superficiales sin expandir {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué garantiza la búsqueda de ancho-primero con las acciones de costo unitario?</dt>
+<dd>una solución más corta {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la ventaja de la búsqueda de profundidad-primera?</dt>
+<dd>memoria lineal en profundidad {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el peligro de búsqueda de profundidad?</dt>
+<dd>sumergirse para siempre por una rama infructuosa {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué rastrear estados ya visitados?</dt>
+<dd>para evitar volver a explorar bucles {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Heurística y A*</h3>
+<p class="concept-claim">Una heurística es una estimación del costo restante para el objetivo; A* expande estados en orden de costo de ruta hasta ahora más heurística, y encuentra un camino óptimo siempre que la heurística es admisible — nunca sobreestimar el verdadero costo restante.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué estima un heurístico?</dt>
+<dd>costo restante de un estado a la meta {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué cantidad A* se expande primero?</dt>
+<dd>coste hasta ahora más estimación heurística {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace que una heurística sea admisible?</dt>
+<dd>nunca sobreestima el verdadero coste restante {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué compra la admisibilidad A*?</dt>
+<dd>una solución óptima {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>De dos heurísticas admisibles, ¿qué busca menos?</dt>
+<dd>el que tiene valores más grandes {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué es admisible la distancia en línea recta para las rutas por carretera?</dt>
+<dd>ninguna carretera es más corta que la línea recta {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Búsqueda contradictoria</h3>
+<p class="concept-claim">Contra un oponente el camino no es tuyo para elegir; minimax asume que el oponente juega mejor y valora una posición por el resultado del juego perfecto, mientras que alfa-beta poda salta ramas que probablemente no pueden cambiar la decisión.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué asume Minimax sobre el oponente?</dt>
+<dd>juega su mejor movimiento {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el valor minimax de una posición?</dt>
+<dd>el resultado bajo juego perfecto por ambos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es la poda alfa-beta?</dt>
+<dd>ramas que no pueden afectar a la elección {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿La poda cambia el movimiento minimax picks?</dt>
+<dd>No, sólo el trabajo para encontrarlo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué los programas de juego cortan la búsqueda y estimación?</dt>
+<dd>Los árboles de juego son demasiado grandes {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Limitación de satisfacción</h3>
+<p class="concept-claim">Un problema de satisfacción de restricción asigna valores a variables bajo restricciones; su movimiento de poder es la propagación —deduciendo de cada restricción los valores que son imposibles— de modo que la deducción reduce el espacio antes de que la búsqueda lo toque.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué tres cosas definen un problema de satisfacción de restricción?</dt>
+<dd>variables, dominios de valores, restricciones {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace la propagación al dominio de una variable?</dt>
+<dd>elimina valores que ninguna restricción permite {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es una señal de dominio vaciada?</dt>
+<dd>la actual asignación parcial está condenada {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es el retroceso?</dt>
+<dd>deshacer la última opción cuando se atasca {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué llenar primero la variable más limitada?</dt>
+<dd>fallas en la superficie más temprana allí {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Representación de los conocimientos</h3>
+<p class="concept-claim">Una base de conocimiento almacena hechos y reglas en un lenguaje formal —normalmente una lógica— para que la inferencia pueda derivar lo que está implícito pero nunca declarado; la nave está eligiendo una representación lo suficientemente expresiva para el dominio pero lo suficientemente barato como para razonar.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué contiene una base de conocimientos?</dt>
+<dd>hechos y normas en un idioma oficial {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué añade la inferencia a una base de conocimientos?</dt>
+<dd>consecuencias implícitas, no declaradas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el comercio permanente en la elección de una representación?</dt>
+<dd>expresividad contra el costo de la inferencia {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué prefieres las reglas a enumerar los casos?</dt>
+<dd>una regla cubre sin límites muchos casos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué se rompe cuando la base de conocimientos tiene una contradicción?</dt>
+<dd>inferencia puede derivar cualquier cosa {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Planificación</h3>
+<p class="concept-claim">La planificación representa acciones por condiciones previas y efectos —lo que debe sostener para actuar, y lo que cambia la acción— para que un planificador pueda encadenar las acciones en una secuencia que transforme el estado inicial en uno que satisfaga la meta.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cuál es la condición previa de una acción?</dt>
+<dd>lo que debe contener para que se aplique {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el efecto de una acción?</dt>
+<dd>lo que hace verdadero o falso {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es un plan?</dt>
+<dd>una secuencia de acción de principio a fin {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo puede un planificador trabajar hacia atrás?</dt>
+<dd>del objetivo a las acciones que lo logren {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué la planificación sigue buscando?</dt>
+<dd>opciones de acción rama como movimientos {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Los límites del programa simbólico</h3>
+<p class="concept-claim">La explosión combinatoria hace que la búsqueda exhaustiva sea desesperada a escala, y el problema del marco —declarando compactamente lo que una acción deja sin cambios— además de la gran mayoría del conocimiento de sentido común es lo que empujó a gran parte del campo hacia el aprendizaje de reglas a partir de datos.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cómo crece el espacio estatal con el tamaño del problema?</dt>
+<dd>exponencialmente {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el problema del marco?</dt>
+<dd>Afirmando compactamente lo que una acción no cambia {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué se detuvo el sentido común codificando a mano?</dt>
+<dd>el conocimiento necesario resultó vasto y tácito {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Dónde dominan todavía los métodos simbólicos?</dt>
+<dd>dominios bien estructurados con reglas exactas {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Práctica</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Ciudades: <var>S&ndash;A</var> Costes 2, <var>S&ndash;B</var> 5
+      <var>A&ndash;G</var> 6 <var>B&ndash;G</var> 1. Heurística:
+      <var>h(S)=5, h(A)=5, h(B)=1, h(G)=0</var>. Ejecutar A* desde <var>S</var> to
+      <var>G</var>.</p>
+<p class="problem-drills">Perforaciones: la disciplina de estimación de costos tan lejanos, una expansión a la vez.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Ampliar <var>S</var>: <var>A</var> puntuación 2+5 = 7, <var>B</var> puntuación 5+1 = 6.</li>
+<li>Mínimo es <var>B</var> a los 6 años; ampliarlo alcanza <var>G</var> con costo 6, puntuación 6+0 = 6.</li>
+<li>La frontera se mantiene <var>A</var> a las 7 y <var>G</var> a 6; ampliar <var>G</var> — objetivo alcanzado.</li>
+<li>Solución: <var>S &rarr; B &rarr; G</var> con el costo 6.</li>
+<li>Comprobación de la optimalidad: la otra ruta <var>S &rarr; A &rarr; G</var> 8 y <var>h</var> nunca sobreestimado. ✓</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Un maximizador elige entre dos movimientos; el oponente luego elige uno de dos resultados. El movimiento izquierdo lleva a los resultados 3 y 12; el movimiento derecho a 8 y 2. Encuentre la opción minimax, luego mostrar una oportunidad de poda.</p>
+<p class="problem-drills">Perforaciones: valorar las posiciones por la mejor respuesta del oponente.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Rama izquierda: el oponente elige el mínimo de {3, 12} = 3.</li>
+<li>Rama derecha: el oponente elige el mínimo de {8, 2} = 2.</li>
+<li>Maximizador compara 3 con 2 y se mueve a la izquierda.</li>
+<li>Poda: evaluar los resultados de la rama derecha en el orden 2 primero — el valor de la rama ya es ≤ 2 &lt; 3.</li>
+<li>El resultado 8 nunca necesita ser examinado; la decisión no ha cambiado.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Colorear un mapa de tres regiones —cada par adyacente— con colores {rojo, verde}; luego con {rojo, verde, azul}. Usar propagación para establecer ambos rápidamente.</p>
+<p class="problem-drills">Perforaciones: restricción de propagación detectando fallas antes de la búsqueda.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Variables: regiones <var>X, Y, Z</var>; restricciones: las regiones adyacentes difieren.</li>
+<li>Dos colores: asignar <var>X</var> = rojo; tiras de propagación rojo de <var>Y</var> y <var>Z</var>, dejando los dos verdes.</li>
+<li>Pero <var>Y</var> y <var>Z</var> son adyacentes y ambos forzados verde — un dominio se borra; no existe solución.</li>
+<li>Tres colores: asignar <var>X</var> = rojo, <var>Y</var> = verde; hojas de propagación <var>Z</var> Sólo azul.</li>
+<li>La asignación (rojo, verde, azul) satisface todas las restricciones. ✓</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Formalizar un plan de una sola etapa: acción <var>unlock</var> tiene condición previa
+      <var>have-key</var>, efectos <var>door-open</var>; el estado de inicio tiene
+      <var>have-key</var>, la meta es <var>door-open</var>Planear hacia atrás de la meta.</p>
+<p class="problem-drills">Perforaciones: condiciones previas y efectos como mecanismo de encadenamiento del plan.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>El objetivo <var>door-open</var> es falso en el estado de inicio, por lo que algunas acciones deben lograrlo.</li>
+<li>Acciones de búsqueda por efecto: <var>unlock</var> marca <var>door-open</var> Cierto.</li>
+<li>Su condición previa <var>have-key</var> se convierte en el nuevo subobjetivo.</li>
+<li><var>have-key</var> ya se mantiene en el estado de inicio — la cadena de fondo hacia fuera.</li>
+<li>Plan:<var>unlock</var>]. Ejecutarlo desde el estado de inicio satisface la meta. ✓</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li>Stuart Russell y Peter Norvig, <cite>Inteligencia artificial: un enfoque moderno</cite> — el tratamiento estándar de búsqueda, juegos, limitaciones y planificación.</li>
+<li>Perla de Judea, <cite>Heurística: Estrategias de búsqueda inteligente para resolver problemas informáticos</cite> — el libro profundo sobre de dónde proviene el poder heurístico.</li>
+<li>Nils Nilsson, <cite>La búsqueda de la inteligencia artificial</cite> — la historia del programa simbólico de un participante.</li>
+</ul>

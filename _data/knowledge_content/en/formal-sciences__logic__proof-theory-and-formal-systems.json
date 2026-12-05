@@ -38,7 +38,7 @@
             },
             {
               "type": "explanation",
-              "content": "A formal system fixes three things: a formal language (which strings of\n      symbols count as well-formed formulas), axioms (formulas accepted\n      outright), and inference rules (patterns for producing a new formula\n      from old ones) &mdash; all defined by shape alone, never by meaning.\n     {% include knowledge_citation.html %}",
+              "content": "A formal system fixes three things: a formal language (which strings of\n      symbols count as well-formed formulas), axioms (formulas accepted\n      outright), and inference rules (patterns for producing a new formula\n      from old ones) &mdash; all defined by shape alone, never by meaning.\n     {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
               "id": "block_5_1_2"
             },
             {
@@ -54,7 +54,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "which symbol strings are well-formed formulas {% include knowledge_citation.html %}",
+                      "content": "which symbol strings are well-formed formulas {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_1_3_1_2"
                     }
                   ],
@@ -70,7 +70,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "derivable with no premises &mdash; a free starting point {% include knowledge_citation.html %}",
+                      "content": "derivable with no premises &mdash; a free starting point {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_1_3_2_2"
                     }
                   ],
@@ -86,7 +86,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "writing a new formula given formulas of the right shape {% include knowledge_citation.html %}",
+                      "content": "writing a new formula given formulas of the right shape {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_1_3_3_2"
                     }
                   ],
@@ -102,7 +102,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "only its shape, never its meaning {% include knowledge_citation.html %}",
+                      "content": "only its shape, never its meaning {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_1_3_4_2"
                     }
                   ],
@@ -118,7 +118,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "so a machine can check any claimed proof {% include knowledge_citation.html %}",
+                      "content": "so a machine can check any claimed proof {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_1_3_5_2"
                     }
                   ],
@@ -140,7 +140,7 @@
             },
             {
               "type": "explanation",
-              "content": "A derivation is a finite sequence of formulas in which each line is an\n      axiom, a premise, or follows from earlier lines by a rule; a theorem of\n      the system is any formula derivable from the axioms alone, written\n      &#8866; <var>A</var>.\n     {% include knowledge_citation.html %}",
+              "content": "A derivation is a finite sequence of formulas in which each line is an\n      axiom, a premise, or follows from earlier lines by a rule; a theorem of\n      the system is any formula derivable from the axioms alone, written\n      &#8866; <var>A</var>.\n     {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
               "id": "block_5_2_2"
             },
             {
@@ -156,7 +156,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "axiom, premise, or a rule applied to earlier lines {% include knowledge_citation.html %}",
+                      "content": "axiom, premise, or a rule applied to earlier lines {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_2_3_1_2"
                     }
                   ],
@@ -172,7 +172,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "any finite length {% include knowledge_citation.html %}",
+                      "content": "any finite length {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_2_3_2_2"
                     }
                   ],
@@ -188,7 +188,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "<var>A</var> is derivable from the axioms alone {% include knowledge_citation.html %}",
+                      "content": "<var>A</var> is derivable from the axioms alone {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_2_3_3_2"
                     }
                   ],
@@ -204,7 +204,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "<var>A</var> is derivable from the premises in &Gamma; {% include knowledge_citation.html %}",
+                      "content": "<var>A</var> is derivable from the premises in &Gamma; {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_2_3_4_2"
                     }
                   ],
@@ -215,12 +215,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What skill does checking a derivation require?",
+                      "content": "What must a proof checker verify in a derivation?",
                       "id": "block_5_2_3_5_1"
                     },
                     {
                       "type": "answer",
-                      "content": "none but pattern matching, line by line {% include knowledge_citation.html %}",
+                      "content": "that each line is an allowed axiom or assumption, or follows by a rule with all its conditions satisfied {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_2_3_5_2"
                     }
                   ],
@@ -242,7 +242,7 @@
             },
             {
               "type": "explanation",
-              "content": "Derivability (&#8866;) is a fact about symbol manipulation; logical\n      consequence (&#8872;) &mdash; truth of the conclusion in every model of\n      the premises &mdash; is a fact about meaning; proof theory lives in\n      keeping the two notions separate and then asking how they relate.\n     {% include knowledge_citation.html %}",
+              "content": "Derivability (&#8866;) is a fact about symbol manipulation; logical\n      consequence (&#8872;) &mdash; truth of the conclusion in every model of\n      the premises &mdash; is a fact about meaning; proof theory lives in\n      keeping the two notions separate and then asking how they relate.\n     {% include knowledge_citation.html refs=\"logic-fol-proofs\" %}",
               "id": "block_5_3_2"
             },
             {
@@ -258,7 +258,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "syntax &mdash; symbol manipulation {% include knowledge_citation.html %}",
+                      "content": "syntax &mdash; symbol manipulation {% include knowledge_citation.html refs=\"logic-fol-proofs\" %}",
                       "id": "block_5_3_3_1_2"
                     }
                   ],
@@ -274,7 +274,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "semantics &mdash; truth in models {% include knowledge_citation.html %}",
+                      "content": "semantics &mdash; truth in models {% include knowledge_citation.html refs=\"logic-fol-proofs\" %}",
                       "id": "block_5_3_3_2_2"
                     }
                   ],
@@ -290,7 +290,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "every model of &Gamma; makes <var>A</var> true {% include knowledge_citation.html %}",
+                      "content": "every model of &Gamma; makes <var>A</var> true {% include knowledge_citation.html refs=\"logic-fol-proofs\" %}",
                       "id": "block_5_3_3_3_2"
                     }
                   ],
@@ -306,7 +306,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "yes &mdash; nothing in syntax alone prevents it {% include knowledge_citation.html %}",
+                      "content": "yes &mdash; nothing in syntax alone prevents it {% include knowledge_citation.html refs=\"logic-fol-proofs\" %}",
                       "id": "block_5_3_3_4_2"
                     }
                   ],
@@ -322,7 +322,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "whether proof and truth coincide {% include knowledge_citation.html %}",
+                      "content": "whether formal derivability agrees with semantic consequence {% include knowledge_citation.html refs=\"logic-fol-proofs\" %}",
                       "id": "block_5_3_3_5_2"
                     }
                   ],
@@ -344,7 +344,7 @@
             },
             {
               "type": "explanation",
-              "content": "A system is sound when everything derivable is a genuine consequence\n      (&#8866; implies &#8872;) &mdash; a stricter cousin of the soundness of a\n      single argument &mdash; and it is proved by showing each axiom valid and\n      each rule truth-preserving, so validity passes down every derivation.\n     {% include knowledge_citation.html %}",
+              "content": "A logical proof system is sound when &Gamma; &#8866; <var>A</var> implies &Gamma; &#8872; <var>A</var>: its derivations preserve consequence from their premises. For an axiomatic system, prove its logical axioms valid and its rules truth-preserving, then use induction on derivations. This differs from calling a single argument sound, which also requires true premises. {% include knowledge_citation.html refs=\"logic-system-soundness,logic-proof-systems,logic-soundness\" %}",
               "id": "block_5_4_2"
             },
             {
@@ -360,7 +360,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "whatever it derives is a real consequence {% include knowledge_citation.html %}",
+                      "content": "whatever it derives is a real consequence {% include knowledge_citation.html refs=\"logic-system-soundness,logic-proof-systems\" %}",
                       "id": "block_5_4_3_1_2"
                     }
                   ],
@@ -371,12 +371,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "For a proof system to be sound, what must be true of its axioms?",
+                      "content": "For a proof system of pure logic to be sound, what must hold of its logical axioms?",
                       "id": "block_5_4_3_2_1"
                     },
                     {
                       "type": "answer",
-                      "content": "they are valid {% include knowledge_citation.html %}",
+                      "content": "they are valid {% include knowledge_citation.html refs=\"logic-system-soundness,logic-proof-systems\" %}",
                       "id": "block_5_4_3_2_2"
                     }
                   ],
@@ -392,7 +392,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "truth {% include knowledge_citation.html %}",
+                      "content": "truth {% include knowledge_citation.html refs=\"logic-system-soundness,logic-proof-systems\" %}",
                       "id": "block_5_4_3_3_2"
                     }
                   ],
@@ -408,7 +408,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "derivations are built one rule application at a time {% include knowledge_citation.html %}",
+                      "content": "derivations are built one rule application at a time {% include knowledge_citation.html refs=\"logic-system-soundness,logic-proof-systems\" %}",
                       "id": "block_5_4_3_4_2"
                     }
                   ],
@@ -424,7 +424,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the system is unsound {% include knowledge_citation.html %}",
+                      "content": "the system is unsound {% include knowledge_citation.html refs=\"logic-system-soundness,logic-proof-systems\" %}",
                       "id": "block_5_4_3_5_2"
                     }
                   ],
@@ -435,12 +435,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What does soundness imply about deriving a contradiction?",
+                      "content": "Can a sound classical proof system derive a contradiction from satisfiable premises?",
                       "id": "block_5_4_3_6_1"
                     },
                     {
                       "type": "answer",
-                      "content": "impossible &mdash; so the system is consistent {% include knowledge_citation.html %}",
+                      "content": "no; a model of those premises would then have to satisfy a contradiction {% include knowledge_citation.html refs=\"logic-system-soundness,logic-proof-systems\" %}",
                       "id": "block_5_4_3_6_2"
                     }
                   ],
@@ -462,7 +462,7 @@
             },
             {
               "type": "explanation",
-              "content": "A system is complete when every genuine consequence is derivable\n      (&#8872; implies &#8866;); G&ouml;del's completeness theorem says\n      first-order predicate logic has a sound and complete proof system, so\n      for it, derivability and consequence are one relation seen from two sides.\n     {% include knowledge_citation.html %}",
+              "content": "A system is complete when every genuine consequence is derivable\n      (&#8872; implies &#8866;); G&ouml;del's completeness theorem says\n      first-order predicate logic has a sound and complete proof system, so\n      for it, derivability and consequence are one relation seen from two sides.\n     {% include knowledge_citation.html refs=\"logic-proof-systems,logic-fol-proofs\" %}",
               "id": "block_5_5_2"
             },
             {
@@ -478,7 +478,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "every real consequence has a derivation {% include knowledge_citation.html %}",
+                      "content": "every real consequence has a derivation {% include knowledge_citation.html refs=\"logic-proof-systems,logic-fol-proofs\" %}",
                       "id": "block_5_5_3_1_2"
                     }
                   ],
@@ -494,7 +494,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&#8866; to &#8872; {% include knowledge_citation.html %}",
+                      "content": "&#8866; to &#8872; {% include knowledge_citation.html refs=\"logic-proof-systems,logic-fol-proofs\" %}",
                       "id": "block_5_5_3_2_2"
                     }
                   ],
@@ -510,7 +510,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "first-order logic has a sound, complete proof system {% include knowledge_citation.html %}",
+                      "content": "first-order logic has a sound, complete proof system {% include knowledge_citation.html refs=\"logic-proof-systems,logic-fol-proofs\" %}",
                       "id": "block_5_5_3_3_2"
                     }
                   ],
@@ -526,7 +526,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "never {% include knowledge_citation.html %}",
+                      "content": "never {% include knowledge_citation.html refs=\"logic-proof-systems,logic-fol-proofs\" %}",
                       "id": "block_5_5_3_4_2"
                     }
                   ],
@@ -542,7 +542,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no &mdash; a different theorem about a different question {% include knowledge_citation.html %}",
+                      "content": "no &mdash; a different theorem about a different question {% include knowledge_citation.html refs=\"logic-incompleteness-intro\" %}",
                       "id": "block_5_5_3_5_2"
                     }
                   ],
@@ -564,7 +564,7 @@
             },
             {
               "type": "explanation",
-              "content": "A system is consistent when it never derives both a formula and its\n      negation; the price of failure is total, because from a contradiction\n      the standard rules derive every formula whatsoever &mdash; the principle\n      of explosion.\n     {% include knowledge_citation.html %}",
+              "content": "In classical logic, a theory is consistent when it does not derive both a formula and its negation. If it does, the principle of explosion allows every formula to be derived. With a sound and complete classical proof system, consistency and having a model coincide. {% include knowledge_citation.html refs=\"logic-fol-proofs,logic-deduction-rules\" %}",
               "id": "block_5_6_2"
             },
             {
@@ -575,12 +575,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What does an inconsistent system derive?",
+                      "content": "What does an inconsistent theory derive in classical logic?",
                       "id": "block_5_6_3_1_1"
                     },
                     {
                       "type": "answer",
-                      "content": "everything {% include knowledge_citation.html %}",
+                      "content": "everything {% include knowledge_citation.html refs=\"logic-consistency,logic-deduction-rules\" %}",
                       "id": "block_5_6_3_1_2"
                     }
                   ],
@@ -596,7 +596,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "from a contradiction, any formula follows {% include knowledge_citation.html %}",
+                      "content": "from a contradiction, any formula follows {% include knowledge_citation.html refs=\"logic-consistency,logic-deduction-rules\" %}",
                       "id": "block_5_6_3_2_2"
                     }
                   ],
@@ -607,12 +607,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "Why is an inconsistent system useless rather than half-useful?",
+                      "content": "Why does explosion undermine a classical theory as a way to distinguish claims?",
                       "id": "block_5_6_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "its theorems no longer distinguish anything {% include knowledge_citation.html %}",
+                      "content": "its theorems no longer distinguish anything {% include knowledge_citation.html refs=\"logic-consistency,logic-deduction-rules\" %}",
                       "id": "block_5_6_3_3_2"
                     }
                   ],
@@ -628,7 +628,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "from <var>p</var> infer <var>p</var> &or; <var>q</var>; with &not;<var>p</var>, infer <var>q</var> {% include knowledge_citation.html %}",
+                      "content": "from <var>p</var> infer <var>p</var> &or; <var>q</var>; with &not;<var>p</var>, infer <var>q</var> {% include knowledge_citation.html refs=\"logic-deduction-rules,logic-derived-rules\" %}",
                       "id": "block_5_6_3_4_2"
                     }
                   ],
@@ -639,12 +639,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What is the semantic twin of consistency?",
+                      "content": "With a sound and complete classical proof system, what semantic property corresponds to consistency?",
                       "id": "block_5_6_3_5_1"
                     },
                     {
                       "type": "answer",
-                      "content": "satisfiability &mdash; having at least one model {% include knowledge_citation.html %}",
+                      "content": "satisfiability &mdash; having at least one model {% include knowledge_citation.html refs=\"logic-fol-proofs\" %}",
                       "id": "block_5_6_3_5_2"
                     }
                   ],
@@ -666,7 +666,7 @@
             },
             {
               "type": "explanation",
-              "content": "Natural deduction trades long axiom lists for paired introduction and\n      elimination rules per connective, plus the device of a subproof &mdash;\n      assume <var>A</var> temporarily, derive <var>B</var>, discharge the\n      assumption, and conclude <var>A</var> &rarr; <var>B</var>.\n     {% include knowledge_citation.html %}",
+              "content": "Natural deduction trades long axiom lists for paired introduction and\n      elimination rules per connective, plus the device of a subproof &mdash;\n      assume <var>A</var> temporarily, derive <var>B</var>, discharge the\n      assumption, and conclude <var>A</var> &rarr; <var>B</var>.\n     {% include knowledge_citation.html refs=\"logic-natural-deduction,logic-deduction-rules\" %}",
               "id": "block_5_7_2"
             },
             {
@@ -682,7 +682,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "an introduction rule {% include knowledge_citation.html %}",
+                      "content": "an introduction rule {% include knowledge_citation.html refs=\"logic-natural-deduction,logic-deduction-rules\" %}",
                       "id": "block_5_7_3_1_2"
                     }
                   ],
@@ -698,7 +698,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "an elimination rule {% include knowledge_citation.html %}",
+                      "content": "an elimination rule {% include knowledge_citation.html refs=\"logic-natural-deduction,logic-deduction-rules\" %}",
                       "id": "block_5_7_3_2_2"
                     }
                   ],
@@ -714,7 +714,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "discharges it into the conditional's antecedent {% include knowledge_citation.html %}",
+                      "content": "discharges it into the conditional's antecedent {% include knowledge_citation.html refs=\"logic-natural-deduction,logic-deduction-rules\" %}",
                       "id": "block_5_7_3_3_2"
                     }
                   ],
@@ -730,7 +730,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the elimination rule for &rarr; {% include knowledge_citation.html %}",
+                      "content": "the elimination rule for &rarr; {% include knowledge_citation.html refs=\"logic-natural-deduction,logic-deduction-rules\" %}",
                       "id": "block_5_7_3_4_2"
                     }
                   ],
@@ -746,7 +746,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "assume &not;<var>A</var>, derive a contradiction, conclude <var>A</var> {% include knowledge_citation.html %}",
+                      "content": "assume &not;<var>A</var>, derive a contradiction, conclude <var>A</var> {% include knowledge_citation.html refs=\"logic-natural-deduction,logic-deduction-rules\" %}",
                       "id": "block_5_7_3_5_2"
                     }
                   ],
@@ -762,7 +762,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "its rules mirror how mathematicians actually argue {% include knowledge_citation.html %}",
+                      "content": "its rules mirror how mathematicians actually argue {% include knowledge_citation.html refs=\"logic-natural-deduction,logic-deduction-rules\" %}",
                       "id": "block_5_7_3_6_2"
                     }
                   ],
@@ -784,7 +784,7 @@
             },
             {
               "type": "explanation",
-              "content": "A decision procedure is a mechanical method guaranteed to answer, in\n      finite time, whether any given formula is valid; propositional logic has\n      one (truth tables), and whether richer systems do is a genuine open\n      question at this point in the sequence, settled in the next topic.\n     {% include knowledge_citation.html %}",
+              "content": "A decision procedure always terminates with the correct yes-or-no answer to its problem. Truth tables decide propositional validity. First-order validity is undecidable, although systematically enumerating proofs will eventually find a proof of any valid first-order sentence. For an invalid sentence, that proof search need not terminate. {% include knowledge_citation.html refs=\"logic-complete-tables,logic-undecidability\" %}",
               "id": "block_5_8_2"
             },
             {
@@ -800,7 +800,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a correct yes/no answer in finite time, always {% include knowledge_citation.html %}",
+                      "content": "a correct yes/no answer in finite time, always {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_8_3_1_2"
                     }
                   ],
@@ -816,7 +816,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the truth table {% include knowledge_citation.html %}",
+                      "content": "the truth table {% include knowledge_citation.html refs=\"logic-complete-tables\" %}",
                       "id": "block_5_8_3_2_2"
                     }
                   ],
@@ -827,12 +827,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "Is searching for a derivation a decision procedure?",
+                      "content": "Does enumerating first-order proofs decide validity for every input sentence?",
                       "id": "block_5_8_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "no &mdash; failure to find one never terminates the question {% include knowledge_citation.html %}",
+                      "content": "no; on an invalid sentence, enumeration can continue forever without finding a proof {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_8_3_3_2"
                     }
                   ],
@@ -848,7 +848,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a proof exists and search will find it {% include knowledge_citation.html %}",
+                      "content": "a proof exists; an effective enumeration covering every finite proof will eventually find it {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_8_3_4_2"
                     }
                   ],
@@ -864,7 +864,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "that any search will ever come back and say so {% include knowledge_citation.html %}",
+                      "content": "that any search will ever come back and say so {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_8_3_5_2"
                     }
                   ],
@@ -941,7 +941,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-deduction-rules\" kind=\"method\" %}",
                   "id": "block_7_1_3_3"
                 }
               ],
@@ -996,7 +996,7 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "Close the subproof: the assumption is to blame, so conclude &not;<var>p</var>.",
+                      "content": "Close the subproof and discharge <var>p</var> by negation introduction, obtaining &not;<var>p</var> from the original premises.",
                       "id": "block_7_2_3_2_5"
                     },
                     {
@@ -1009,7 +1009,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-deduction-rules\" kind=\"method\" %}",
                   "id": "block_7_2_3_3"
                 }
               ],
@@ -1049,7 +1049,7 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "&or;-introduction: from <var>p</var>, infer <var>p</var> &or; <var>q</var> (weakening is always allowed).",
+                      "content": "&or;-introduction: from <var>p</var>, infer <var>p</var> &or; <var>q</var>.",
                       "id": "block_7_3_3_2_2"
                     },
                     {
@@ -1072,7 +1072,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-deduction-rules,logic-derived-rules\" kind=\"method\" %}",
                   "id": "block_7_3_3_3"
                 }
               ],
@@ -1086,7 +1086,7 @@
           "blocks": [
             {
               "type": "problem_question",
-              "content": "Sketch the soundness argument for a system whose only rule is modus\n      ponens and whose axioms are all tautologies.",
+              "content": "Sketch why every theorem of a system whose only rule is modus ponens and whose axioms are tautologies is valid. Consider proofs with no extra premises.",
               "id": "block_7_4_1"
             },
             {
@@ -1117,7 +1117,7 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "Inductive step: suppose every earlier line is a tautology, and a new line <var>B</var> comes by modus ponens from earlier lines <var>A</var> and <var>A</var> &rarr; <var>B</var>.",
+                      "content": "For each later line, an axiom is again a tautology. Otherwise, suppose all earlier lines are tautologies and the new line <var>B</var> follows by modus ponens from <var>A</var> and <var>A</var> &rarr; <var>B</var>.",
                       "id": "block_7_4_3_2_3"
                     },
                     {
@@ -1140,7 +1140,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-system-soundness,logic-valid-patterns\" kind=\"method\" %}",
                   "id": "block_7_4_3_3"
                 }
               ],
@@ -1154,7 +1154,7 @@
           "blocks": [
             {
               "type": "problem_question",
-              "content": "A friend claims their new system derives <var>p</var> &rarr; <var>q</var> from\n      <var>q</var> &rarr; <var>p</var>. Without reading the derivation, show something\n      must be wrong with the system.",
+              "content": "Suppose a proof system genuinely licenses deriving <var>p</var> &rarr; <var>q</var> from <var>q</var> &rarr; <var>p</var>, for distinct sentence letters. Show that the system is unsound.",
               "id": "block_7_5_1"
             },
             {
@@ -1203,7 +1203,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-proof-systems,logic-truth-tables\" kind=\"method\" %}",
                   "id": "block_7_5_3_3"
                 }
               ],

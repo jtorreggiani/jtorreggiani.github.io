@@ -9,18 +9,8 @@
     },
     {
       "type": "paragraph",
-      "content": "La ciencia vegetal estudia cómo crecen y funcionan las plantas; la agronomía aplica ese conocimiento a la producción de cultivos y la gestión del suelo. El crecimiento depende de las condiciones de interacción, por lo que más de un insumo puede no mejorar el rendimiento. {% include knowledge_citation.html %}",
+      "content": "La ciencia vegetal explica cómo las plantas obtienen recursos, crecen y se reproducen. La agronomía aplica ese conocimiento a los cultivos y sus condiciones de crecimiento. El rendimiento vegetal depende de requisitos que interactúan: la luz aporta energía, las raíces adquieren agua y minerales, y los tejidos de transporte conectan los órganos. La escasez de un requisito puede limitar el crecimiento aunque abunden los demás. Elegir cultivares y rotaciones añade decisiones sobre qué plantas cultivar y cómo organizar la producción en el tiempo. Estos conceptos permiten diagnosticar restricciones antes de elegir una respuesta de manejo. {% include knowledge_citation.html refs=\"plant-growth-factors,plant-transport,plant-cultivars,plant-rotation\" %}",
       "id": "block_2"
-    },
-    {
-      "type": "paragraph",
-      "content": "Por ejemplo, un cultivo con mucho fertilizante todavía puede crecer mal cuando el agua es escasa. La pregunta útil es qué condición está reteniendo el crecimiento en este campo. {% include knowledge_citation.html %}",
-      "id": "block_3"
-    },
-    {
-      "type": "paragraph",
-      "content": "Los conceptos conectan cómo las plantas captan la luz, cómo pierden agua y cómo una escasez puede limitar el crecimiento. Léalas como procesos que interactúan en la misma planta antes de considerar cambios en sus condiciones de crecimiento. {% include knowledge_citation.html %}",
-      "id": "block_4"
     },
     {
       "type": "template",
@@ -40,117 +30,691 @@
       "blocks": [
         {
           "type": "concept",
+          "id": "block_7_1",
           "blocks": [
             {
               "type": "concept_title",
-              "content": "Fotosíntesis",
-              "id": "block_7_1_1"
+              "id": "block_7_1_1",
+              "content": "Fotosíntesis"
             },
             {
               "type": "explanation",
-              "content": "La fotosíntesis utiliza la energía de la luz para construir compuestos ricos en energía a partir de materiales más simples. {% include knowledge_citation.html %}",
-              "id": "block_7_1_2"
+              "id": "block_7_1_2",
+              "content": "La fotosíntesis capta energía luminosa para formar carbohidratos a partir de dióxido de carbono y agua. Aporta materia orgánica para el crecimiento; el fertilizante aporta nutrientes minerales, no una fuente sustitutiva de energía luminosa. {% include knowledge_citation.html refs=\"plant-photosynthesis\" %}"
             },
             {
               "type": "recall",
+              "id": "block_7_1_3",
               "blocks": [
                 {
                   "type": "recall_item",
+                  "id": "block_7_1_3_1",
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Qué fuente de energía potencia la fotosíntesis?",
-                      "id": "block_7_1_3_1_1"
+                      "id": "block_7_1_3_1_1",
+                      "content": "¿Qué fuente de energía impulsa la fotosíntesis?"
                     },
                     {
                       "type": "answer",
-                      "content": "luz {% include knowledge_citation.html %}",
-                      "id": "block_7_1_3_1_2"
+                      "id": "block_7_1_3_1_2",
+                      "content": "la luz {% include knowledge_citation.html refs=\"plant-photosynthesis\" %}"
                     }
-                  ],
-                  "id": "block_7_1_3_1"
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_1_3_2",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_1_3_2_1",
+                      "content": "¿De dónde procede el carbono incorporado a los azúcares vegetales?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_1_3_2_2",
+                      "content": "del dióxido de carbono {% include knowledge_citation.html refs=\"plant-photosynthesis\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_1_3_3",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_1_3_3_1",
+                      "content": "¿Qué clase de compuestos orgánicos produce la fotosíntesis?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_1_3_3_2",
+                      "content": "carbohidratos {% include knowledge_citation.html refs=\"plant-photosynthesis\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_1_3_4",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_1_3_4_1",
+                      "content": "¿Puede el fertilizante mineral sustituir la luz necesaria para la fotosíntesis?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_1_3_4_2",
+                      "content": "no; los nutrientes y la luz cumplen funciones distintas {% include knowledge_citation.html refs=\"plant-photosynthesis\" %}"
+                    }
+                  ]
                 }
-              ],
-              "id": "block_7_1_3"
+              ]
             }
-          ],
-          "id": "block_7_1"
+          ]
         },
         {
           "type": "concept",
+          "id": "block_7_2",
           "blocks": [
             {
               "type": "concept_title",
-              "content": "Transpiración",
-              "id": "block_7_2_1"
+              "id": "block_7_2_1",
+              "content": "Transpiración"
             },
             {
               "type": "explanation",
-              "content": "La transpiración es la pérdida de agua de las superficies de las plantas, principalmente a través de las hojas. {% include knowledge_citation.html %}",
-              "id": "block_7_2_2"
+              "id": "block_7_2_2",
+              "content": "La transpiración es la pérdida de vapor de agua de una planta, principalmente por los estomas de las hojas. Ayuda a impulsar el agua desde las raíces hasta las hojas. Su tasa depende del ambiente y de la apertura estomática, por lo que la demanda de agua cambia con las condiciones. {% include knowledge_citation.html refs=\"plant-transport,plant-growth-factors\" %}"
             },
             {
               "type": "recall",
+              "id": "block_7_2_3",
               "blocks": [
                 {
                   "type": "recall_item",
+                  "id": "block_7_2_3_1",
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Cómo puede el aire caliente y seco afectar la demanda de agua de las plantas?",
-                      "id": "block_7_2_3_1_1"
+                      "id": "block_7_2_3_1_1",
+                      "content": "¿Cómo puede afectar el aire caliente y seco a la demanda de agua?"
                     },
                     {
                       "type": "answer",
-                      "content": "puede aumentar la pérdida de agua {% include knowledge_citation.html %}",
-                      "id": "block_7_2_3_1_2"
+                      "id": "block_7_2_3_1_2",
+                      "content": "puede aumentar la pérdida de agua {% include knowledge_citation.html refs=\"plant-transport,plant-growth-factors\" %}"
                     }
-                  ],
-                  "id": "block_7_2_3_1"
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_2_3_2",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_2_3_2_1",
+                      "content": "¿En qué estado físico sale el agua transpirada de la planta?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_2_3_2_2",
+                      "content": "como vapor de agua {% include knowledge_citation.html refs=\"plant-transport,plant-growth-factors\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_2_3_3",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_2_3_3_1",
+                      "content": "¿Qué movimiento del suelo a las hojas ayuda a impulsar la transpiración?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_2_3_3_2",
+                      "content": "el movimiento de agua por el xilema {% include knowledge_citation.html refs=\"plant-transport,plant-growth-factors\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_2_3_4",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_2_3_4_1",
+                      "content": "¿Permanece constante la transpiración durante el día?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_2_3_4_2",
+                      "content": "no; pueden cambiar las condiciones atmosféricas y la apertura estomática {% include knowledge_citation.html refs=\"plant-transport,plant-growth-factors\" %}"
+                    }
+                  ]
                 }
-              ],
-              "id": "block_7_2_3"
+              ]
             }
-          ],
-          "id": "block_7_2"
+          ]
         },
         {
           "type": "concept",
+          "id": "block_7_3",
           "blocks": [
             {
               "type": "concept_title",
-              "content": "Factor limitante",
-              "id": "block_7_3_1"
+              "id": "block_7_3_1",
+              "content": "Factor limitante"
             },
             {
               "type": "explanation",
-              "content": "Un factor limitante es una condición que limita el crecimiento a pesar de otros recursos disponibles. {% include knowledge_citation.html %}",
-              "id": "block_7_3_2"
+              "id": "block_7_3_2",
+              "content": "Un factor limitante restringe el crecimiento cuando otros requisitos están suficientemente cubiertos. La luz, el agua, la temperatura y los nutrientes interactúan. Aumentar un insumo ya adecuado puede aportar poco si otra condición sigue siendo desfavorable. {% include knowledge_citation.html refs=\"plant-growth-factors\" %}"
             },
             {
               "type": "recall",
+              "id": "block_7_3_3",
               "blocks": [
                 {
                   "type": "recall_item",
+                  "id": "block_7_3_3_1",
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿ Por qué puede ocurrir que la adición de un nutriente abundante no mejore el crecimiento?",
-                      "id": "block_7_3_3_1_1"
+                      "id": "block_7_3_3_1_1",
+                      "content": "¿Por qué puede no mejorar el crecimiento añadir un nutriente abundante?"
                     },
                     {
                       "type": "answer",
-                      "content": "un factor diferente todavía limita el crecimiento {% include knowledge_citation.html %}",
-                      "id": "block_7_3_3_1_2"
+                      "id": "block_7_3_3_1_2",
+                      "content": "otro factor sigue limitando el crecimiento {% include knowledge_citation.html refs=\"plant-growth-factors\" %}"
                     }
-                  ],
-                  "id": "block_7_3_3_1"
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_3_3_2",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_3_3_2_1",
+                      "content": "¿Limita necesariamente el mismo factor todos los campos?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_3_3_2_2",
+                      "content": "no; las condiciones difieren entre lugares {% include knowledge_citation.html refs=\"plant-growth-factors\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_3_3_3",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_3_3_3_1",
+                      "content": "¿Puede la temperatura restringir el crecimiento aunque haya agua disponible?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_3_3_3_2",
+                      "content": "sí; las plantas tienen requisitos de temperatura además de agua {% include knowledge_citation.html refs=\"plant-growth-factors\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_3_3_4",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_3_3_4_1",
+                      "content": "¿Qué debe comprobarse antes de atribuir un crecimiento deficiente a falta de nutrientes?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_3_3_4_2",
+                      "content": "otras condiciones pertinentes, como luz, agua y temperatura {% include knowledge_citation.html refs=\"plant-growth-factors\" %}"
+                    }
+                  ]
                 }
-              ],
-              "id": "block_7_3_3"
+              ]
             }
-          ],
-          "id": "block_7_3"
+          ]
+        },
+        {
+          "type": "concept",
+          "id": "block_7_4",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "id": "block_7_4_1",
+              "content": "Estomas"
+            },
+            {
+              "type": "explanation",
+              "id": "block_7_4_2",
+              "content": "Los estomas son poros regulados por células oclusivas. Abrirlos permite la entrada de dióxido de carbono, pero también la salida de vapor de agua. Su regulación conecta la fotosíntesis con el balance hídrico de la planta. {% include knowledge_citation.html refs=\"plant-transport\" %}"
+            },
+            {
+              "type": "recall",
+              "id": "block_7_4_3",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "id": "block_7_4_3_1",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_4_3_1_1",
+                      "content": "¿Qué células regulan la apertura de los estomas?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_4_3_1_2",
+                      "content": "las células oclusivas {% include knowledge_citation.html refs=\"plant-transport\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_4_3_2",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_4_3_2_1",
+                      "content": "¿Qué gas necesario para la fotosíntesis entra por los estomas?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_4_3_2_2",
+                      "content": "dióxido de carbono {% include knowledge_citation.html refs=\"plant-transport\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_4_3_3",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_4_3_3_1",
+                      "content": "¿Qué compromiso implica abrir los estomas?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_4_3_3_2",
+                      "content": "la entrada de dióxido de carbono va acompañada de pérdida de agua {% include knowledge_citation.html refs=\"plant-transport\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_4_3_4",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_4_3_4_1",
+                      "content": "¿Por qué cerrar los estomas puede conservar agua pero limitar la fotosíntesis?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_4_3_4_2",
+                      "content": "reduce la pérdida de agua y la entrada de dióxido de carbono {% include knowledge_citation.html refs=\"plant-transport\" %}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "id": "block_7_5",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "id": "block_7_5_1",
+              "content": "Xilema y floema"
+            },
+            {
+              "type": "explanation",
+              "id": "block_7_5_2",
+              "content": "El xilema transporta agua y minerales disueltos; el floema mueve azúcares desde fuentes hasta sumideros. Una fuente exporta azúcares, mientras que un sumidero los usa o almacena. Estos tejidos conectan las funciones de raíces, hojas y órganos en desarrollo. {% include knowledge_citation.html refs=\"plant-transport\" %}"
+            },
+            {
+              "type": "recall",
+              "id": "block_7_5_3",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "id": "block_7_5_3_1",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_5_3_1_1",
+                      "content": "¿Qué tejido lleva agua desde las raíces hacia las hojas?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_5_3_1_2",
+                      "content": "el xilema {% include knowledge_citation.html refs=\"plant-transport\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_5_3_2",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_5_3_2_1",
+                      "content": "¿Qué tejido transporta azúcares entre los órganos vegetales?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_5_3_2_2",
+                      "content": "el floema {% include knowledge_citation.html refs=\"plant-transport\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_5_3_3",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_5_3_3_1",
+                      "content": "¿Qué distingue una fuente de azúcares de un sumidero?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_5_3_3_2",
+                      "content": "una fuente exporta azúcares; un sumidero los consume o almacena {% include knowledge_citation.html refs=\"plant-transport\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_5_3_4",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_5_3_4_1",
+                      "content": "¿Puede un fruto en desarrollo actuar como sumidero?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_5_3_4_2",
+                      "content": "sí; recibe azúcares para crecer o almacenarlos {% include knowledge_citation.html refs=\"plant-transport\" %}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "id": "block_7_6",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "id": "block_7_6_1",
+              "content": "Nutrientes esenciales"
+            },
+            {
+              "type": "explanation",
+              "id": "block_7_6_2",
+              "content": "Un nutriente esencial es necesario para que una planta complete su ciclo vital. Los macronutrientes se necesitan en mayores cantidades que los micronutrientes, pero ambos grupos son esenciales. La cantidad requerida no determina su importancia. {% include knowledge_citation.html refs=\"plant-nutrition\" %}"
+            },
+            {
+              "type": "recall",
+              "id": "block_7_6_3",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "id": "block_7_6_3_1",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_6_3_1_1",
+                      "content": "¿Qué hace esencial a un nutriente?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_6_3_1_2",
+                      "content": "la planta no puede completar su ciclo vital sin él {% include knowledge_citation.html refs=\"plant-nutrition\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_6_3_2",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_6_3_2_1",
+                      "content": "¿En qué difieren macronutrientes y micronutrientes?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_6_3_2_2",
+                      "content": "en las cantidades necesarias {% include knowledge_citation.html refs=\"plant-nutrition\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_6_3_3",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_6_3_3_1",
+                      "content": "¿Significa «micronutriente» que sea opcional?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_6_3_3_2",
+                      "content": "no; una cantidad pequeña requerida puede seguir siendo esencial {% include knowledge_citation.html refs=\"plant-nutrition\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_6_3_4",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_6_3_4_1",
+                      "content": "¿Obtienen las plantas todos los elementos esenciales de los minerales del suelo?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_6_3_4_2",
+                      "content": "no; carbono, hidrógeno y oxígeno también proceden del aire y del agua {% include knowledge_citation.html refs=\"plant-nutrition\" %}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "id": "block_7_7",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "id": "block_7_7_1",
+              "content": "Cultivar"
+            },
+            {
+              "type": "explanation",
+              "id": "block_7_7_2",
+              "content": "Un cultivar es una selección vegetal cultivada y mantenida por características particulares. Se distingue de una variedad botánica, que es una categoría taxonómica. La propagación por semillas no siempre conserva los rasgos que lo definen. {% include knowledge_citation.html refs=\"plant-cultivars\" %}"
+            },
+            {
+              "type": "recall",
+              "id": "block_7_7_3",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "id": "block_7_7_3_1",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_7_3_1_1",
+                      "content": "¿A qué se refiere el término cultivar?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_7_3_1_2",
+                      "content": "a una selección cultivada mantenida por características particulares {% include knowledge_citation.html refs=\"plant-cultivars\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_7_3_2",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_7_3_2_1",
+                      "content": "¿Es un cultivar idéntico a una variedad botánica?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_7_3_2_2",
+                      "content": "no; los términos describen categorías distintas {% include knowledge_citation.html refs=\"plant-cultivars\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_7_3_3",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_7_3_3_1",
+                      "content": "¿Deben las semillas de un cultivar reproducir todos sus rasgos definitorios?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_7_3_3_2",
+                      "content": "no; la descendencia puede diferir {% include knowledge_citation.html refs=\"plant-cultivars\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_7_3_4",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_7_3_4_1",
+                      "content": "¿Por qué importa el método de propagación?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_7_3_4_2",
+                      "content": "afecta a la conservación de las características seleccionadas {% include knowledge_citation.html refs=\"plant-cultivars\" %}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "id": "block_7_8",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "id": "block_7_8_1",
+              "content": "Rotación de cultivos"
+            },
+            {
+              "type": "explanation",
+              "id": "block_7_8_2",
+              "content": "La rotación cambia los cultivos de una misma parcela a lo largo del tiempo. La secuencia puede afectar a enfermedades, malezas, suministro de nutrientes y condiciones del suelo. Sus beneficios dependen de los cultivos, sus plagas compartidas y las condiciones locales. {% include knowledge_citation.html refs=\"plant-rotation\" %}"
+            },
+            {
+              "type": "recall",
+              "id": "block_7_8_3",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "id": "block_7_8_3_1",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_8_3_1_1",
+                      "content": "¿Qué cambia en una rotación de cultivos?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_8_3_1_2",
+                      "content": "el cultivo de una parcela a lo largo de las temporadas {% include knowledge_citation.html refs=\"plant-rotation\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_8_3_2",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_8_3_2_1",
+                      "content": "¿Por qué puede la rotación interrumpir algunas enfermedades?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_8_3_2_2",
+                      "content": "el cultivo siguiente puede no hospedar al mismo patógeno {% include knowledge_citation.html refs=\"plant-rotation\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_8_3_3",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_8_3_3_1",
+                      "content": "¿Garantiza cambiar de cultivo que disminuyan todas las enfermedades?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_8_3_3_2",
+                      "content": "no; pueden compartir patógenos y también importan otras condiciones {% include knowledge_citation.html refs=\"plant-rotation\" %}"
+                    }
+                  ]
+                },
+                {
+                  "type": "recall_item",
+                  "id": "block_7_8_3_4",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "id": "block_7_8_3_4_1",
+                      "content": "¿Por qué evaluar una secuencia en vez de cada cultivo aislado?"
+                    },
+                    {
+                      "type": "answer",
+                      "id": "block_7_8_3_4_2",
+                      "content": "un cultivo precedente puede cambiar las condiciones del siguiente {% include knowledge_citation.html refs=\"plant-rotation\" %}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "id": "block_7"
@@ -162,7 +726,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Un cultivo tiene suficientes nutrientes pero poca luz. ¿Más fertilizante necesariamente aumentará el crecimiento? {% include knowledge_citation.html %}",
+      "content": "Un cultivo tiene suficientes nutrientes minerales, pero muy poca luz. ¿Aumentará necesariamente su crecimiento añadir más fertilizante?",
       "id": "block_9"
     },
     {
@@ -170,18 +734,34 @@
       "blocks": [
         {
           "type": "summary",
-          "content": "Mostrar el razonamiento",
-          "id": "block_10_1"
+          "id": "block_10_1",
+          "content": "Mostrar el razonamiento"
         },
         {
-          "type": "paragraph",
-          "content": "No. La luz puede ser la condición limitante. Los nutrientes adicionales no reemplazan la energía necesaria para la fotosíntesis.",
-          "id": "block_10_2"
+          "type": "ordered_list",
+          "id": "agronomy_light_steps",
+          "blocks": [
+            {
+              "type": "list_item",
+              "id": "agronomy_light_energy",
+              "content": "La fotosíntesis necesita energía luminosa para formar carbohidratos."
+            },
+            {
+              "type": "list_item",
+              "id": "agronomy_light_limit",
+              "content": "Si la luz es limitante, añadir un nutriente mineral ya adecuado no elimina esa limitación."
+            },
+            {
+              "type": "list_item",
+              "id": "agronomy_light_conclusion",
+              "content": "El crecimiento no aumentará necesariamente; primero hay que establecer qué condición restringe al cultivo."
+            }
+          ]
         },
         {
           "type": "reference",
-          "content": "{% include knowledge_citation.html %}",
-          "id": "block_10_3"
+          "id": "block_10_3",
+          "content": " {% include knowledge_citation.html refs=\"plant-photosynthesis,plant-growth-factors\" kind=\"method\" %}"
         }
       ],
       "id": "block_10"
@@ -208,7 +788,7 @@
       "id": "block_13"
     }
   ],
-  "source_revision": "0fb089c8801d2edf0aaef1ee14faae3b6001bed91b9e3959ed4ed466ad36bdef",
+  "source_revision": "4b492f882c13d53d7ea7b91feea3a09783e0430872178dd54a94f34c62607afe",
   "translation_method": "machine",
   "translation_model": "Helsinki-NLP/opus-mt-en-es"
 }

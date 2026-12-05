@@ -1,0 +1,63 @@
+---
+layout: learning_path
+learning_path: hard-systems
+topic: systems-thinking-fundamentals
+subdiscipline: systems-and-information-theory
+discipline: formal-sciences
+lang: es
+knowledge_ref: formal-sciences/systems-and-information-theory/systems-thinking-fundamentals/hard-systems
+title: Pensamiento de sistemas duros
+description: Definir un objetivo acordado, limitaciones del modelo y comparar posibles
+  soluciones.
+---
+{% include knowledge_locale.html %}
+<h2 id="idea">El todo, antes de las partes</h2>
+<p>El pensamiento de sistemas duros organiza una decisión alrededor de un objetivo acordado y límites explícitos. Un plan de personal ilustra el enfoque: definir el servicio requerido, comparar equipos factibles, y probar cómo las suposiciones afectan la elección. {% include knowledge_citation.html %}</p>
+<p>El enfoque representa alternativas de forma que sus consecuencias puedan compararse. Los objetivos, las restricciones y los supuestos deben explicitarse antes de usar un modelo para decidir. El resultado es útil cuando la representación refleja la decisión y las personas implicadas aceptan su planteamiento. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<p>El pensamiento de sistemas duros trata una situación como un problema con un propósito acordado que puede ser modelado y mejorado. Un objetivo indica lo que significa éxito; una limitación limita las soluciones aceptables. Comience aquí cuando los participantes están de acuerdo en general sobre el objetivo y la principal incertidumbre es cómo lograrlo. {% include knowledge_citation.html %}</p>
+<dl class="term-list"><div class="term"><dt>Objetivo</dt>
+<dd>el resultado utilizado para comparar alternativas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="term"><dt>Limitación</dt>
+<dd>una condición que la solución debe satisfacer {% include knowledge_citation.html %}</dd>
+</div>
+<div class="term"><dt>Análisis de sensibilidad</dt>
+<dd>Comprobar cómo cambian las conclusiones cuando cambian las suposiciones {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+{% include knowledge_study_sequence.html %}
+<h2 id="method">Seguir la secuencia de aprendizaje</h2>
+<ol><li>Definir la decisión y preguntar a las personas afectadas si aceptan el objetivo. Escriba un criterio de éxito medible. {% include knowledge_citation.html %}</li>
+<li>Dibuja el límite e identifica entradas, salidas, recursos y limitaciones. Registra lo que el modelo deja fuera. {% include knowledge_citation.html %}</li>
+<li>Construir un pequeño modelo cuantitativo y comparar alternativas viables con el objetivo. {% include knowledge_citation.html %}</li>
+<li>Cambiar entradas inciertas y comprobar si los cambios alternativos preferidos. Probar la intervención elegida contra los resultados observados. {% include knowledge_citation.html %}</li>
+</ol>
+<h2 id="trace">Rastrear un ejemplo</h2>
+<p>Este es un ejemplo de enseñanza simplificado. {% include knowledge_citation.html %}</p>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Un servicio de asistencia debe manejar al menos 80 entradas diarias. Cada agente puede manejar 20 entradas diarias en este modelo simplificado. ¿Cuál es el equipo más pequeño posible?</p>
+<details class="problem-steps"><summary>Etapas de razonamiento</summary>
+<ol><li>La capacidad diaria es de 20n tickets.</li>
+<li>La limitación de capacidad es de 20n ≥ 80, así que n ≥ 4.</li>
+<li>Cuatro agentes cumplen con la restricción indicada, pero no dejan capacidad de reserva para llegadas o ausencias variables.</li>
+<li>Antes de adoptar el plan, probar la demanda máxima y comprobar si la calidad del billete y el tiempo de espera necesitan restricciones separadas.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+<h2 id="limits">Comprobar los límites</h2>
+<p>Un óptimo es tan útil como el objetivo y las suposiciones. Si la gente no está de acuerdo sobre qué significa la mejora, utilice la investigación de sistemas blandos antes de tratar el objetivo como establecido. {% include knowledge_citation.html %}</p>
+<h2 id="practice">Práctica</h2>
+<p>Compare un plan de cuatro agentes y un plan de cinco agentes cuando las llegadas varían entre 60 y 100 entradas diarias. Indique una suposición que podría revertir su preferencia. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué limita una solución aceptable?</dt>
+<dd>una restricción {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cumplir con una demanda media garantiza una espera corta?</dt>
+<dd>no — la variabilidad todavía puede crear colas {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li><a href="https://oro.open.ac.uk/70335/1/Systems_approaches_ch1.pdf">Introducción de enfoques de sistemas — Reynolds y Holwell</a></li>
+</ul>

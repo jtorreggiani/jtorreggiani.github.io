@@ -1,0 +1,260 @@
+---
+layout: topic
+discipline: formal-sciences
+subdiscipline: logic
+topic: incompleteness-and-computability
+title: Incompleteness and Computability
+description: 'Notes on Incompleteness and Computability in Joe Torreggiani''s knowledge
+  base: Gödel, the halting problem, and the hard limits of formal systems.'
+lang: en
+knowledge_ref: formal-sciences/logic/incompleteness-and-computability
+---
+{% include knowledge_locale.html %}
+<h2>The whole, before the parts</h2>
+<p>The previous topic ended on a triumph: for first-order logic, proof and
+  truth coincide. This topic is about where the triumph stops. Ask a formal
+  system to capture not just logic but arithmetic &mdash; the ordinary truths
+  about whole numbers &mdash; and G&ouml;del showed it must leave truths
+  unproven; ask for a mechanical method that settles every question about
+  what programs do, and Turing showed none exists. One idea carries both
+  results: self-reference. A system rich enough to describe arithmetic can
+  describe its own proofs, and a machine that runs programs can be fed a
+  description of itself, and in each case a diagonal twist turns that
+  self-description into a hard limit.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminology and core concepts</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Arithmetization: formulas as numbers</h3>
+<p class="concept-claim">Gödel numbering encodes formulas and finite derivations as natural numbers. With an effective coding and sufficient arithmetic to represent proof checking, a theory can express claims about its own formulas and proofs. Coding alone is not enough; the theory must also support the relevant reasoning about numbers. {% include knowledge_citation.html refs="logic-godel-numbering,logic-godel-theorems" %}</p>
+<dl class="item-list"><div class="item"><dt>What does a G&ouml;del numbering assign to each formula?</dt>
+<dd>a unique natural number {% include knowledge_citation.html refs="logic-godel-numbering,logic-godel-theorems" %}</dd>
+</div>
+<div class="item"><dt>What do statements about proofs become under the coding?</dt>
+<dd>statements about numbers {% include knowledge_citation.html refs="logic-godel-numbering,logic-godel-theorems" %}</dd>
+</div>
+<div class="item"><dt>Why does coding give a system self-reference?</dt>
+<dd>its own formulas become objects it can talk about {% include knowledge_citation.html refs="logic-godel-numbering,logic-godel-theorems" %}</dd>
+</div>
+<div class="item"><dt>What must be mechanically checkable for "y codes a proof of x" to be arithmetic?</dt>
+<dd>proof-checking itself {% include knowledge_citation.html refs="logic-godel-numbering,logic-godel-theorems" %}</dd>
+</div>
+<div class="item"><dt>What similar idea allows a universal machine to simulate other machines?</dt>
+<dd>a finite machine description can be encoded as input data {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The first incompleteness theorem</h3>
+<p class="concept-claim">Every consistent, effectively axiomatized theory containing sufficient arithmetic is incomplete: it leaves some sentence undecided. Gödel’s original self-referential sentence requires a stronger hypothesis to establish both directions of independence. Rosser’s refinement obtains an independent sentence using consistency alone. {% include knowledge_citation.html refs="logic-godel-theorems,logic-incompleteness-intro" %}</p>
+<dl class="item-list"><div class="item"><dt>What does the G&ouml;del sentence <var>G</var> assert, informally?</dt>
+<dd>its own unprovability in the system {% include knowledge_citation.html refs="logic-godel-theorems,logic-incompleteness-intro" %}</dd>
+</div>
+<div class="item"><dt>What follows if the system proved <var>G</var>?</dt>
+<dd>under the standard coding and arithmetic hypotheses, it would be inconsistent {% include knowledge_citation.html refs="logic-godel-theorems,logic-incompleteness-intro" %}</dd>
+</div>
+<div class="item"><dt>What is a sentence the system proves neither way called?</dt>
+<dd>undecidable in (independent of) the system {% include knowledge_citation.html refs="logic-godel-theorems,logic-incompleteness-intro" %}</dd>
+</div>
+<div class="item"><dt>Which systems does the theorem bite?</dt>
+<dd>consistent, effectively axiomatized theories containing sufficient arithmetic, such as extensions of Robinson arithmetic Q {% include knowledge_citation.html refs="logic-godel-theorems,logic-incompleteness-intro" %}</dd>
+</div>
+<div class="item"><dt>Does adding <var>G</var> as a new axiom finish the job?</dt>
+<dd>no; a consistent extension that remains effectively axiomatized still satisfies the incompleteness theorem’s hypotheses {% include knowledge_citation.html refs="logic-godel-theorems,logic-incompleteness-intro" %}</dd>
+</div>
+<div class="item"><dt>Does the theorem contradict first-order completeness?</dt>
+<dd>no &mdash; that concerns logic alone, this concerns arithmetic theories {% include knowledge_citation.html refs="logic-godel-theorems,logic-incompleteness-intro" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The second incompleteness theorem</h3>
+<p class="concept-claim">For a consistent, effectively axiomatized extension of Peano arithmetic, the second incompleteness theorem rules out proving its standard arithmetical consistency statement. The choice of provability predicate matters: it must satisfy the theorem’s derivability conditions. The result does not forbid proving consistency in a stronger theory. {% include knowledge_citation.html refs="logic-godel-theorems" %}</p>
+<dl class="item-list"><div class="item"><dt>Under the second theorem’s hypotheses, what standard statement can a consistent theory not prove?</dt>
+<dd>its own consistency {% include knowledge_citation.html refs="logic-godel-theorems" %}</dd>
+</div>
+<div class="item"><dt>How is "the system is consistent" made into arithmetic?</dt>
+<dd>no number codes a proof of a contradiction {% include knowledge_citation.html refs="logic-godel-theorems" %}</dd>
+</div>
+<div class="item"><dt>What ambition of Hilbert's did this undercut?</dt>
+<dd>proving mathematics consistent by elementary means {% include knowledge_citation.html refs="logic-godel-theorems" %}</dd>
+</div>
+<div class="item"><dt>Can a stronger system prove a weaker one consistent?</dt>
+<dd>yes, in some cases; the theorem does not rule out such relative consistency proofs {% include knowledge_citation.html refs="logic-godel-theorems" %}</dd>
+</div>
+<div class="item"><dt>If the other hypotheses of the second theorem hold, what follows from proving the standard consistency statement internally?</dt>
+<dd>that it is inconsistent {% include knowledge_citation.html refs="logic-godel-theorems" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Algorithms made precise: the Turing machine</h3>
+<p class="concept-claim">A Turing machine has a finite set of states, a finite tape alphabet, and instructions controlling a read/write head on an unbounded tape. Its transition rule specifies how the current state and scanned symbol determine the next action. A function is Turing-computable when some such machine computes it. {% include knowledge_citation.html refs="logic-turing-machines" %}</p>
+<dl class="item-list"><div class="item"><dt>What main parts make up the Turing-machine model?</dt>
+<dd>finite control and instructions, a finite symbol alphabet, and an unbounded tape with a read/write head {% include knowledge_citation.html refs="logic-turing-machines" %}</dd>
+</div>
+<div class="item"><dt>What does the machine do at each step?</dt>
+<dd>read the scanned symbol, write a symbol, update the state, and move the head as specified; some conventions also allow staying put {% include knowledge_citation.html refs="logic-turing-machines" %}</dd>
+</div>
+<div class="item"><dt>What does "computable" mean after Turing?</dt>
+<dd>some Turing machine computes it {% include knowledge_citation.html refs="logic-church-turing" %}</dd>
+</div>
+<div class="item"><dt>Why an unbounded tape rather than a fixed memory?</dt>
+<dd>no fixed bound fits every computation {% include knowledge_citation.html refs="logic-turing-machines" %}</dd>
+</div>
+<div class="item"><dt>What is a universal machine?</dt>
+<dd>one that runs any machine from its description {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The Church&ndash;Turing thesis</h3>
+<p class="concept-claim">Turing machines, lambda calculus, and general recursive functions characterize the same class of computable functions. The Church–Turing thesis identifies this formal class with what an effective mechanical method can calculate. Their equivalence is mathematical evidence for the thesis, not a proof equating a formal definition with an informal notion. {% include knowledge_citation.html refs="logic-church-turing" %}</p>
+<dl class="item-list"><div class="item"><dt>What did the rival formalizations of computability turn out to share?</dt>
+<dd>exactly the same computable functions {% include knowledge_citation.html refs="logic-church-turing" %}</dd>
+</div>
+<div class="item"><dt>What does the Church&ndash;Turing thesis claim?</dt>
+<dd>mechanical computability is Turing computability {% include knowledge_citation.html refs="logic-church-turing" %}</dd>
+</div>
+<div class="item"><dt>Why is the thesis not a theorem?</dt>
+<dd>one side is informal &mdash; nothing to prove from {% include knowledge_citation.html refs="logic-church-turing" %}</dd>
+</div>
+<div class="item"><dt>What supports the thesis?</dt>
+<dd>the convergence of independently developed formal models and analyses of effective calculation {% include knowledge_citation.html refs="logic-church-turing" %}</dd>
+</div>
+<div class="item"><dt>What does the thesis let an impossibility proof conclude?</dt>
+<dd>if no Turing machine solves the problem, then no effective mechanical method does, assuming the thesis {% include knowledge_citation.html refs="logic-church-turing" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The halting problem</h3>
+<p class="concept-claim">No program can decide, for every program and input, whether that program
+      eventually halts; the proof feeds a hypothetical halting-decider a
+      twisted copy of itself and derives a contradiction &mdash; the same
+      diagonal move as G&ouml;del's, run on machines.
+     {% include knowledge_citation.html refs="logic-undecidability" %}</p>
+<dl class="item-list"><div class="item"><dt>What question does the halting problem ask?</dt>
+<dd>will this program on this input ever halt? {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+<div class="item"><dt>What is the verdict?</dt>
+<dd>no algorithm decides it for all cases {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+<div class="item"><dt>What is the proof's key construction?</dt>
+<dd>a program that does the opposite of its predicted behavior on itself {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+<div class="item"><dt>Does undecidability forbid deciding halting for many particular programs?</dt>
+<dd>no &mdash; only for all programs uniformly {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+<div class="item"><dt>Which earlier result shares the halting problem's diagonal engine?</dt>
+<dd>the first incompleteness theorem {% include knowledge_citation.html refs="logic-godel-theorems,logic-undecidability" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Reduction: spreading undecidability</h3>
+<p class="concept-claim">A computable reduction converts instances of one problem into instances of another while preserving the answer. If a decider for problem B would thereby decide the halting problem, B is undecidable. This method establishes limits for first-order validity and for deciding whether two arbitrary programs compute the same partial function. {% include knowledge_citation.html refs="logic-undecidability" %}</p>
+<dl class="item-list"><div class="item"><dt>How does a reduction prove B undecidable?</dt>
+<dd>a B-solver would solve the halting problem {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+<div class="item"><dt>Which way must the reduction run?</dt>
+<dd>from the known-hard problem to B {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+<div class="item"><dt>Can an algorithm decide whether any two programs compute the same partial function?</dt>
+<dd>no; compare an always-diverging program with one that simulates a given run and returns 0 only if that run halts {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+<div class="item"><dt>What did Church and Turing show about first-order validity?</dt>
+<dd>it is undecidable &mdash; no decision procedure exists {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+<div class="item"><dt>How does first-order logic remain complete yet undecidable?</dt>
+<dd>systematic proof enumeration eventually finds valid sentences; it need not terminate for invalid ones {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Living with the limits</h3>
+<p class="concept-claim">Useful program analysis remains possible despite undecidability. Tools can approximate behavior and report uncertainty, or restrict the inputs and properties they handle. A timeout also limits how long a tool runs, but it cannot establish that the analyzed program would never halt. Each guarantee must be read with these limits in mind. {% include knowledge_citation.html refs="logic-static-analysis,logic-undecidability" %}</p>
+<dl class="item-list"><div class="item"><dt>What do the limit theorems constrain?</dt>
+<dd>what a single effective method can correctly settle across all inputs in its stated domain {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+<div class="item"><dt>What is the three-way-answer dodge?</dt>
+<dd>allow "yes", "no", and "cannot tell" {% include knowledge_citation.html refs="logic-static-analysis" %}</dd>
+</div>
+<div class="item"><dt>Can restricting a formal problem make it decidable?</dt>
+<dd>yes; for example, arithmetic with addition alone is decidable, unlike sufficiently expressive arithmetic with addition and multiplication {% include knowledge_citation.html refs="logic-godel-theorems" %}</dd>
+</div>
+<div class="item"><dt>Why is a timeout not a halting-problem solver?</dt>
+<dd>a timeout proves slowness, not non-halting {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+<div class="item"><dt>Did incompleteness halt mathematics?</dt>
+<dd>no &mdash; it mapped the limits of formalization {% include knowledge_citation.html refs="logic-incompleteness-intro" %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Practice</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Walk the diagonal proof that no program <var>H</var>(<var>prog</var>, <var>input</var>)
+      correctly decides halting in every case.</p>
+<p class="problem-drills">Drills: the self-reference twist, step by step.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Suppose <var>H</var> exists: it returns "halts" or "loops", always correctly.</li>
+<li>Build <var>D</var>(<var>x</var>): run <var>H</var>(<var>x</var>, <var>x</var>); if it says "halts", loop forever; if "loops", halt.</li>
+<li>Programs are data, so <var>D</var> can be fed its own description: consider <var>D</var>(<var>D</var>).</li>
+<li>If <var>H</var> says <var>D</var>(<var>D</var>) halts, then <var>D</var>(<var>D</var>) loops &mdash; <var>H</var> was wrong.</li>
+<li>If <var>H</var> says <var>D</var>(<var>D</var>) loops, then <var>D</var>(<var>D</var>) halts &mdash; wrong again.</li>
+<li>Every candidate <var>H</var> fails on some input, so no halting decider exists.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-undecidability" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Sketch the incompleteness argument for an effectively axiomatized theory S with sufficient arithmetic, assuming S proves only true arithmetic sentences. Use its standard Gödel sentence <var>G</var>, which expresses its own unprovability in S.</p>
+<p class="problem-drills">Drills: the fork that leaves <var>G</var> true but unprovable.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Case 1: S proves <var>G</var>. Then <var>G</var> is true (S proves only truths), but <var>G</var> says it is unprovable &mdash; contradiction.</li>
+<li>So S does not prove <var>G</var>.</li>
+<li>But that is exactly what <var>G</var> asserts &mdash; so <var>G</var> is true.</li>
+<li>Case 2: could S prove &not;<var>G</var>? That would be proving a falsehood, which S never does.</li>
+<li>So S proves neither <var>G</var> nor &not;<var>G</var>: a true sentence of arithmetic lies beyond S's proofs.</li>
+<li>This sketch assumes arithmetic soundness. Gödel weakened that assumption; Rosser’s modified construction establishes incompleteness from consistency alone.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-godel-theorems" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Show by reduction that "does program <var>P</var> ever print the word
+      ERROR?" is undecidable.</p>
+<p class="problem-drills">Drills: reductions as undecidability carriers.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Suppose a decider <var>E</var>(<var>P</var>) answers the ERROR question for every program.</li>
+<li>Given any program <var>Q</var> and input <var>i</var>, build <var>P</var>: "run <var>Q</var> on <var>i</var>, printing nothing; when it finishes, print ERROR".</li>
+<li><var>P</var> prints ERROR exactly when <var>Q</var> halts on <var>i</var>.</li>
+<li>So <var>E</var>(<var>P</var>) answers whether <var>Q</var> halts on <var>i</var> &mdash; a halting decider.</li>
+<li>No halting decider exists, so <var>E</var> cannot exist either.</li>
+<li>The essential step is the answer-preserving construction: a decider for the ERROR question would decide halting. Other properties require their own valid reductions.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-undecidability" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">A vendor claims an analyzer always returns a correct termination verdict for every program and input in a Turing-complete language, assuming unbounded memory. Diagnose the claim.</p>
+<p class="problem-drills">Drills: applying the limit theorems to a real-world claim.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Correctly classifying every run as terminating or nonterminating, while always returning an answer, would decide the halting problem.</li>
+<li>The halting theorem rules out such an algorithm under the stated computation model.</li>
+<li>So the claim as stated is false. What could be true instead?</li>
+<li>A tool covering this full input class must sometimes err, return unknown, or fail to terminate; restricting the input class changes the claim.</li>
+<li>A useful tool can provide correct partial answers or guarantees for restricted cases. Check exactly which inputs and outcomes its guarantee covers.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-undecidability,logic-static-analysis" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Let S be an effectively axiomatized extension of Peano arithmetic using the standard consistency statement. Explain what follows if S proves that statement, by the second incompleteness theorem.</p>
+<p class="problem-drills">Drills: reading the second theorem's contrapositive.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>With these hypotheses fixed, if S is consistent, it cannot prove its standard consistency statement.</li>
+<li>Contrapositive: if S does prove its own consistency, S is inconsistent.</li>
+<li>An inconsistent system proves everything &mdash; including its own consistency &mdash; by explosion.</li>
+<li>So the certificate is exactly what a broken system would also hand you; from inside, it carries no weight.</li>
+<li>Confidence in S must come from outside: a stronger system, or informal mathematical judgment.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-godel-theorems,logic-deduction-rules" kind="method" %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li>Torkel Franz&eacute;n, <cite>G&ouml;del's Theorem: An Incomplete Guide to Its Use and Abuse</cite> &mdash; what the theorems do and do not say, against the folklore.</li>
+<li>George Boolos, John Burgess, and Richard Jeffrey, <cite>Computability and Logic</cite> &mdash; the standard rigorous route through Turing machines to incompleteness.</li>
+<li>Charles Petzold, <cite>The Annotated Turing</cite> &mdash; Turing's 1936 paper read line by line.</li>
+<li>Douglas Hofstadter, <cite>G&ouml;del, Escher, Bach</cite> &mdash; the self-reference engine made vivid.</li>
+</ul>

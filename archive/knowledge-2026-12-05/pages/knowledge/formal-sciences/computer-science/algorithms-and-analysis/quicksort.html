@@ -1,0 +1,73 @@
+---
+layout: learning_path
+discipline: formal-sciences
+subdiscipline: computer-science
+topic: algorithms-and-analysis
+learning_path: quicksort
+title: Quicksort
+description: Partition around a pivot and see why balance determines cost.
+lang: en
+knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/quicksort
+---
+{% include knowledge_locale.html %}
+<h2 id="idea">The whole, before the parts</h2>
+<p>Quicksort orders a collection by separating values around a chosen value, then sorting the smaller groups. Each separation establishes which groups belong before or after others in the final result. {% include knowledge_citation.html %}</p>
+<p>The central operation is partitioning: move values into groups according to how they compare with the chosen pivot. The recursive calls then handle each group independently. Partition balance determines the depth of that work, connecting the pivot choice to the difference between typical and worst-case performance. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminology and core concepts</h2>
+<p>A pivot is a selected value used to divide a list into smaller, equal, and larger values. Recursively sorting the smaller and larger parts is enough: every smaller value belongs before the equal group, and every larger one belongs after it. This readable version uses three temporary lists and returns a new list. It chooses the middle position, which does not guarantee a median value or a balanced partition. {% include knowledge_citation.html %}</p>
+{% include knowledge_study_sequence.html %}
+<h2 id="trace">Trace an example</h2>
+<figure><pre tabindex="0" aria-label="Worked trace for Quicksort">input      [7, 2, 5, 2, 9]    pivot = 5
+partition  [2, 2] | [5] | [7, 9]
+recurse    [2, 2] | [5] | [7] [9]
+combine    [2, 2, 5, 7, 9]</pre>
+<figcaption>Equal values form a finished middle group, so they do not re-enter recursion.</figcaption>
+</figure>
+<h2 id="code">Implement it in Python</h2>
+<p>Read the loop alongside the trace, then run this self-contained example with Python 3.
+The assertions show expected results. Inputs use ordinary Python lists and dictionaries;
+comparisons and numeric operations are assumed to behave normally. {% include knowledge_citation.html %}</p>
+<div class="code-example" tabindex="0" role="region" aria-label="Python implementation of Quicksort">{% highlight python %}
+def quicksort(values):
+    if len(values) <= 1:
+        return values[:]
+    pivot = values[len(values) // 2]
+    smaller = [x for x in values if x < pivot]
+    equal = [x for x in values if x == pivot]
+    larger = [x for x in values if x > pivot]
+    return quicksort(smaller) + equal + quicksort(larger)
+
+assert quicksort([7, 2, 5, 2, 9]) == [2, 2, 5, 7, 9]
+assert quicksort([]) == []
+assert quicksort([3, 3, 3]) == [3, 3, 3]
+{% endhighlight %}
+<p class="code-reference">{% include knowledge_citation.html %}</p>
+</div>
+<h2 id="analysis">Analyze the cost</h2>
+<p>Balanced partitions yield O(n log n) time; repeatedly removing only one element yields O(n²). Randomly ordered distinct inputs give expected O(n log n) time. All-equal input takes O(n). This list-based version uses O(n) peak extra space when balanced but can retain O(n²) elements across a worst-case recursion chain. It is not the usual in-place quicksort. {% include knowledge_citation.html %}</p>
+<h3>A mistake to watch for</h3>
+<p>A middle-position pivot is not necessarily the middle-ranked value. Deep recursion can exceed Python’s recursion limit; this is teaching code for small inputs. {% include knowledge_citation.html %}</p>
+<h2 id="practice">Practice</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">What happens when every input value equals the pivot?</p>
+<p>Work it out before opening the solution. {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Show the reasoning</summary>
+<ol><li>The smaller and larger lists are empty.</li>
+<li>All values enter the equal list in one partition pass.</li>
+<li>Both recursive calls stop immediately; total work is linear.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+<dl class="item-list"><div class="item"><dt>What partition shape causes quadratic quicksort time?</dt>
+<dd>Repeatedly splitting into zero and n - 1 elements. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+<p>To check your understanding, reproduce the implementation without looking, explain why
+its main step is safe, and test an edge case before moving to the next algorithm. {% include knowledge_citation.html %}</p>
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://algs4.cs.princeton.edu/20sorting/">Princeton: Algorithms — sorting</a> — further study of the underlying algorithm and analysis.</li>
+<li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein,
+    <cite>Introduction to Algorithms</cite> — correctness arguments and complexity analysis.</li>
+</ul>

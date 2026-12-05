@@ -1,0 +1,74 @@
+---
+layout: learning_path
+learning_path: fibonacci
+topic: algorithms-and-analysis
+subdiscipline: computer-science
+discipline: formal-sciences
+lang: es
+knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/fibonacci
+title: Fibonacci por programación dinámica
+description: Reemplazar el trabajo recursivo repetido con las respuestas de subproblemas
+  almacenadas.
+---
+{% include knowledge_locale.html %}
+<h2 id="idea">El todo, antes de las partes</h2>
+<p>Esta ruta utiliza números de Fibonacci para mostrar cómo guardar respuestas anteriores evita repetir el trabajo. La secuencia da un pequeño ejemplo de un método más amplio: construir un resultado de resultados más pequeños que ya se conocen. {% include knowledge_citation.html %}</p>
+<p>La pregunta central es cuántas veces se responde a la misma pregunta pequeña. Un procedimiento recursivo directo la repite; guardar sus resultados cambia el trabajo necesario. Comparar recursión, una tabla y un pequeño estado acumulado distingue la definición matemática del modo en que un programa la evalúa. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<p>Los números de Fibonacci comienzan con F(0) = 0 y F(1) = 1, luego F(n) = F(n - 1) + F(n - 2). La recursión ingenua recalcula los mismos valores muchas veces. La tabulación de abajo arriba llena una tabla de los casos básicos hacia el índice solicitado, por lo que cada adición utiliza respuestas ya disponibles. La tabla se mantiene deliberadamente aquí para hacer visibles los subproblemas. {% include knowledge_citation.html %}</p>
+{% include knowledge_study_sequence.html %}
+<h2 id="trace">Rastrear un ejemplo</h2>
+<figure><pre tabindex="0" aria-label="Trazado trabajado para Fibonacci por programación dinámica">index          0  1  2  3  4  5  6
+stored value   0  1  1  2  3  5  8
+F(4) reads F(3)=2 and F(2)=1, then stores 3
+F(5) reads F(4)=3 and F(3)=2, then stores 5
+F(6) reads F(5)=5 and F(4)=3, then stores 8</pre>
+<figcaption>Cada entrada de la tabla se calcula exactamente una vez en lugar de ser recomputada en muchas ramas recursivas.</figcaption>
+</figure>
+<h2 id="code">Implementarlo en Python</h2>
+<p>Lea el bucle junto con el trazo, luego ejecute este ejemplo con contenido propio con Python 3. Las aserciones muestran resultados esperados. Las entradas utilizan listas y diccionarios ordinarios de Python; las comparaciones y las operaciones numéricas se asumen que se comportan normalmente. {% include knowledge_citation.html %}</p>
+<div class="code-example" tabindex="0" role="region" aria-label="Python implementación de Fibonacci por programación dinámica">{% highlight python %}
+def fibonacci(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError('n must be a non-negative integer')
+    if n < 2:
+        return n
+    table = [0] * (n + 1)
+    table[1] = 1
+    for i in range(2, n + 1):
+        table[i] = table[i - 1] + table[i - 2]
+    return table[n]
+
+assert fibonacci(6) == 8
+assert fibonacci(0) == 0
+assert fibonacci(1) == 1
+{% endhighlight %}
+<p class="code-reference">{% include knowledge_citation.html %}</p>
+</div>
+<h2 id="analysis">Analizar el costo</h2>
+<p>La tabla utiliza las adiciones O(n) y O(n) números almacenados. Bajo el modelo aritmético de coste constante esto es O(n) tiempo y espacio. Los enteros Python crecen con n: F(n) tiene bits فارسى(n), por lo que esta implementación toma O(n)²) operaciones de bits y O(n²) bits de almacenamiento de la tabla. Mantener sólo los dos últimos valores reduce el número de enteros almacenados a O(1). {% include knowledge_citation.html %}</p>
+<h3>Un error para mirar</h3>
+<p>Una caché sólo es útil si cada estado almacenado tiene un significado preciso. Aquí el índice identifica completamente el subproblema. No confunda las adiciones lineales con la aritmética de tamaño entero constante para n muy grande. {% include knowledge_citation.html %}</p>
+<h2 id="practice">Práctica</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">¿Qué dos valores son suficientes para calcular F(7) después de F(6)?</p>
+<p>Arréglalo antes de abrir la solución. {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Mostrar el razonamiento</summary>
+<ol><li>Mantener F(5) = 5 y F(6) = 8.</li>
+<li>Añádalos para obtener F(7) = 13.</li>
+<li>Para el siguiente paso retenga 8 y 13; los valores anteriores ya no son necesarios.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+<dl class="item-list"><div class="item"><dt>¿Qué trabajo repetido elimina la tabla?</dt>
+<dd>Recomputando el mismo subproblema de Fibonacci. {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+<p>Para comprobar su comprensión, reproduzca la implementación sin mirar, explique por qué su paso principal es seguro, y pruebe un caso de borde antes de pasar al siguiente algoritmo. {% include knowledge_citation.html %}</p>
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/">MIT OpenCourseWare: Introducción a los algoritmos — notas de conferencia</a> — estudio más a fondo del algoritmo y análisis subyacente.</li>
+<li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest y Clifford Stein,
+    <cite>Introducción a los algoritmos</cite> — argumentos de corrección y análisis de complejidad.</li>
+</ul>

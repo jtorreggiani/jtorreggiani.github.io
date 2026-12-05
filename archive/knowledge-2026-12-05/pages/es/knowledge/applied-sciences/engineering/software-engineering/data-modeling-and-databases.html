@@ -1,0 +1,52 @@
+---
+layout: topic
+topic: data-modeling-and-databases
+subdiscipline: software-engineering
+discipline: applied-sciences/engineering
+lang: es
+knowledge_ref: applied-sciences/engineering/software-engineering/data-modeling-and-databases
+title: Modelado de datos y bases de datos
+description: Diseño, normalización, indexación y transacciones relacionales.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>El modelado de datos describe qué hechos almacena un sistema y cómo se relacionan. Las bases de datos organizan esos hechos y proporcionan formas controladas de leerlos y cambiarlos. {% include knowledge_citation.html %}</p>
+<p>Por ejemplo, un sistema de pedidos necesita distinguir clientes y pedidos, conectar cada pedido con el cliente adecuado y guardar los cambios relacionados de forma consistente. {% include knowledge_citation.html %}</p>
+<p>Los conceptos pasan de las cosas representadas, a sus identificadores, a grupos de cambios manejados como una sola operación. La pregunta de organización es cómo los hechos almacenados siguen siendo significativos a medida que la aplicación los lee y los cambia. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Entidad</h3>
+<p class="concept-claim">Una entidad es una cosa distinguible representada en un modelo de datos. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué podría representar un registro de cliente?</dt>
+<dd>una entidad cliente {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Clave</h3>
+<p class="concept-claim">Una clave identifica un registro dentro de una tabla o colección. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Por qué una clave única elegida debe distinguir los registros?</dt>
+<dd>por lo que una referencia identifica el registro previsto {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Transacción</h3>
+<p class="concept-claim">Una transacción agrupa las operaciones en una unidad de trabajo controlada. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Por qué agrupar un débito y un crédito equivalente en una transacción?</dt>
+<dd>para evitar grabar sólo la mitad de la transferencia {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Práctica</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Una orden se refiere a un cliente que no existe. ¿Qué tipo de regla de base de datos podría prevenir esto? {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Mostrar el razonamiento</summary>
+<p>Una restricción de clave extranjera puede requerir que exista el cliente referenciado. La regla protege una relación en lugar de simplemente el formato de un campo.</p>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li><a href="https://abseil.io/resources/swe-book">Ingeniería de software en Google</a> — los antecedentes y el estudio ulterior de esta introducción.</li>
+</ul>
+<p class="note-method">Notas básicas examinadas <time datetime="2026-11-25">25 de noviembre de 2026</time>.</p>

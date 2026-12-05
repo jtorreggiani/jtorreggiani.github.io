@@ -1,0 +1,52 @@
+---
+layout: topic
+topic: distributed-systems
+subdiscipline: software-engineering
+discipline: applied-sciences/engineering
+lang: es
+knowledge_ref: applied-sciences/engineering/software-engineering/distributed-systems
+title: Sistemas distribuidos
+description: Coherencia, tolerancia a la partición, consenso y fracaso.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>Un sistema distribuido tiene componentes que se comunican a través de una red. Los componentes pueden fallar independientemente, y una respuesta retardada puede ser difícil de distinguir de una operación fallida. {% include knowledge_citation.html %}</p>
+<p>Por ejemplo, después de una solicitud de pago, el que llama puede no saber si el pago ocurrió. El reintentar requiere un diseño que explique esta incertidumbre. {% include knowledge_citation.html %}</p>
+<p>Los conceptos conectan el fallo de un componente, la repetición segura de una operación y el mantenimiento de copias en diferentes máquinas. Cada uno se refiere a cómo se comporta el servicio cuando falla la comunicación o los componentes individuales. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Fallo parcial</h3>
+<p class="concept-claim">La falla parcial ocurre cuando algunos componentes fallan mientras otros continúan. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Un servicio no disponible prueba que todo el sistema se detuvo?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Idempotencia</h3>
+<p class="concept-claim">Una operación es idempotente al repetirla tiene el mismo efecto que hacerlo una vez. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Por qué es útil la idempotencia para los reintentos?</dt>
+<dd>evita que las peticiones repetidas multipliquen el efecto {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Replicación</h3>
+<p class="concept-claim">La replicación almacena o mantiene copias en todos los componentes. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Por qué las réplicas pueden estar temporalmente en desacuerdo?</dt>
+<dd>actualizaciones toman tiempo para llegar a ellos {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Práctica</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Una solicitud de pago se agota. ¿Es la emisión inmediata de un nuevo pago con un nuevo identificador seguro? {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Mostrar el razonamiento</summary>
+<p>No necesariamente. El primer pago puede haber tenido éxito a pesar de la respuesta perdida. Reutilizar un identificador de solicitud acordado puede permitir que el servicio reconozca el reintento.</p>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li><a href="https://abseil.io/resources/swe-book">Ingeniería de software en Google</a> — los antecedentes y el estudio ulterior de esta introducción.</li>
+</ul>
+<p class="note-method">Notas básicas examinadas <time datetime="2026-11-25">25 de noviembre de 2026</time>.</p>

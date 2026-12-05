@@ -1,0 +1,224 @@
+---
+layout: topic
+discipline: formal-sciences
+subdiscipline: statistics-and-probability
+topic: regression-and-modeling
+title: Regression and Modeling
+description: 'Notes on Regression and Modeling in Joe Torreggiani''s knowledge base:
+  Fitting models to data and interpreting coefficients.'
+lang: en
+knowledge_ref: formal-sciences/statistics-and-probability/regression-and-modeling
+---
+{% include knowledge_locale.html %}
+<h2>The whole, before the parts</h2>
+<p>Regression summarizes how one variable moves, on average, as another moves
+  &mdash; a line, or a surface, drawn through a cloud of points. The single
+  idea that carries the subject is the residual: the gap between what the
+  model predicts and what the data say. Fitting a model means making the
+  residuals small; trusting a model means checking the residuals are
+  patternless; and almost every abuse of regression is a coefficient read as
+  a cause when the fit only ever earned it the rank of a summary.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminology and core concepts</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">The regression line</h3>
+<p class="concept-claim">The regression of <var>y</var> on <var>x</var> is the line
+      <var>&#375; = a + bx</var> predicting the average <var>y</var> at each
+      <var>x</var>; its slope is <var>b = r &middot; s&#8371;/s&#8339;</var>
+      &mdash; the correlation coefficient times the ratio of standard
+      deviations &mdash; and it always passes through the point of means.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does &#375; at a given x estimate?</dt>
+<dd>the average y among points near that x {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the regression slope in terms of r and the two standard deviations?</dt>
+<dd>r &times; (SD of y)/(SD of x) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which point does every regression line pass through?</dt>
+<dd>(mean of x, mean of y) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is the regression of y on x the same line as x on y?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Least squares</h3>
+<p class="concept-claim">A residual is an observed <var>y</var> minus its prediction &#375;, and
+      the least-squares line is the one minimizing the sum of squared
+      residuals &mdash; squared so that misses count by size and the calculus
+      gives a unique answer.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What is a residual?</dt>
+<dd>observed y minus predicted y {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What quantity does least squares minimize?</dt>
+<dd>the sum of squared residuals {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What do the residuals of a least-squares fit sum to?</dt>
+<dd>zero {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why do outliers pull a least-squares line so hard?</dt>
+<dd>squaring makes big misses dominate {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>A point has y = 12 and &#375; = 9; its residual?</dt>
+<dd>+3 {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Reading the coefficients</h3>
+<p class="concept-claim">The slope says how the predicted average of <var>y</var> differs
+      between points one unit apart in <var>x</var> &mdash; a comparison
+      across observed cases, not a promise about what intervening on
+      <var>x</var> would do.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does a slope of 3 say, carefully?</dt>
+<dd>cases 1 unit apart in x average 3 apart in y {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When is the intercept meaningful?</dt>
+<dd>when x = 0 lies among the data and makes sense {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does a fitted slope show that changing x changes y?</dt>
+<dd>no &mdash; a confounder can produce the slope {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is extrapolation?</dt>
+<dd>predicting outside the range of the observed x {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is extrapolation dangerous?</dt>
+<dd>the line was never tested out there {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">How good is the fit: r&sup2;</h3>
+<p class="concept-claim">r&sup2;, the square of the correlation coefficient, is the fraction of
+      the variance of <var>y</var> that the line accounts for; the rest stays
+      in the residuals &mdash; and a high r&sup2; certifies neither causation
+      nor that the line is the right shape.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What fraction of y's variance does r = 0.5 explain?</dt>
+<dd>25% {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Where does the unexplained variance live?</dt>
+<dd>in the residuals {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Can a curved relation give a high r&sup2; to a wrong straight line?</dt>
+<dd>yes {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does r&sup2; = 0.9 establish causation?</dt>
+<dd>no &mdash; it measures fit only {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Residual plots as the model's x-ray</h3>
+<p class="concept-claim">Plot residuals against the predictions: a healthy model leaves a
+      patternless horizontal band, a curve betrays a wrong shape, and a fan
+      that widens betrays spread that changes with the prediction.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does a healthy residual plot look like?</dt>
+<dd>a patternless horizontal band {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a U-shape in the residuals mean?</dt>
+<dd>the true relation is curved, not linear {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a widening fan of residuals mean?</dt>
+<dd>spread grows with the prediction {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why plot residuals rather than admire r&sup2;?</dt>
+<dd>patterns invisible in r&sup2; show up there {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Regression to the mean</h3>
+<p class="concept-claim">Whenever correlation is imperfect, extreme cases are predicted to be
+      less extreme next time &mdash; purely because luck does not repeat
+      &mdash; and mistaking this drift for a real effect is the
+      regression fallacy.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>Why do the top scorers on a test average lower on a retest?</dt>
+<dd>part of their score was luck, and luck resets {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When does regression to the mean vanish?</dt>
+<dd>when correlation is perfect {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the regression fallacy?</dt>
+<dd>explaining mean-reversion with a causal story {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why do patients recruited at their sickest improve under any treatment?</dt>
+<dd>extremes revert toward the mean regardless {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Multiple regression and "holding constant"</h3>
+<p class="concept-claim">Multiple regression predicts <var>y</var> from several variables at
+      once; each coefficient compares cases that differ in one variable with
+      the others held fixed &mdash; statistically, in the fit, which is far
+      weaker than holding them fixed in the world.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does a coefficient in multiple regression compare?</dt>
+<dd>cases differing in that variable, others held fixed {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why can adding a variable flip another's coefficient sign?</dt>
+<dd>the comparison changes to within-group {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does controlling for a variable in the fit equal controlling it in an experiment?</dt>
+<dd>no &mdash; only measured variables can be adjusted {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is left uncontrolled by any regression adjustment?</dt>
+<dd>confounders that were never measured {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Overfitting and out-of-sample honesty</h3>
+<p class="concept-claim">A model with enough knobs can fit the noise in its own data perfectly
+      and predict nothing; the honest test of any model is performance on
+      data it never saw, which is why data are split into a fitting set and
+      a held-out test set.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What is overfitting?</dt>
+<dd>fitting the noise instead of the pattern {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What happens to fit on the training data as knobs are added?</dt>
+<dd>it always improves {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the honest test of a model?</dt>
+<dd>prediction on data it never saw {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a held-out test set?</dt>
+<dd>data kept away from the fitting {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>A degree-9 polynomial through 10 points fits perfectly; trust it?</dt>
+<dd>no &mdash; it has memorized the noise {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Practice</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Fit the least-squares line to (1, 2), (2, 3), (3, 5).</p>
+<p class="problem-drills">Drills: a complete small fit, through the point of means.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Means: x&#772; = 2, y&#772; = 10/3.</li>
+<li>Deviations in x: &minus;1, 0, 1; in y: &minus;4/3, &minus;1/3, 5/3.</li>
+<li>Slope = &Sigma;(dx &middot; dy) / &Sigma;(dx&sup2;) = (4/3 + 0 + 5/3)/2 = 3/2.</li>
+<li>Intercept from the point of means: 10/3 &minus; (3/2)(2) = 1/3.</li>
+<li>Line: &#375; = 1/3 + 1.5x. Check residuals: 1/6, &minus;1/3, 1/6 &mdash; sum 0. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">An airline praises pilots after harsh criticism: criticized pilots improved next flight, praised ones got worse. Reconstruct the statistical explanation.</p>
+<p class="problem-drills">Drills: spotting the regression fallacy in a causal story.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Flights are skill plus luck; criticism follows the unluckiest flights, praise the luckiest.</li>
+<li>Luck does not persist, so extremes revert toward each pilot's average.</li>
+<li>Improvement after criticism and decline after praise are exactly what reversion predicts with no effect at all.</li>
+<li>To detect a real effect of feedback, randomize who gets criticized &mdash; which breaks the link to luck.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li>David Freedman, Robert Pisani, and Roger Purves, <cite>Statistics</cite> &mdash; the regression and residuals treatment these notes compress.</li>
+<li>Andrew Gelman and Jennifer Hill, <cite>Data Analysis Using Regression and Multilevel/Hierarchical Models</cite> &mdash; what coefficients do and do not mean.</li>
+<li>Daniel Kahneman, <cite>Thinking, Fast and Slow</cite> &mdash; the flight-instructor story and the regression fallacy.</li>
+</ul>

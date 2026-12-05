@@ -1,0 +1,197 @@
+---
+layout: topic
+topic: regression-and-modeling
+subdiscipline: statistics-and-probability
+discipline: formal-sciences
+lang: es
+knowledge_ref: formal-sciences/statistics-and-probability/regression-and-modeling
+title: Regresión y modelado
+description: Ajustar los modelos a los coeficientes de datos e interpretación.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>La regresión resume cómo una variable se mueve, en promedio, como otra se mueve: una línea, o una superficie, dibujada a través de una nube de puntos. La única idea que lleva al sujeto es la residual: la brecha entre lo que el modelo predice y lo que dicen los datos. Ajustar un modelo significa hacer que los residuos sean pequeños; confiar en un modelo significa comprobar que los residuos no tienen patrón; y casi todos los abusos de regresión son un coeficiente leído como una causa cuando el ajuste sólo le valió el rango de un resumen.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">La línea de regresión</h3>
+<p class="concept-claim">La regresión de <var>y</var> on <var>x</var> es la línea
+      <var>&#375; = a + bx</var> prediciendo el promedio <var>y</var> a cada una de ellas
+      <var>x</var>; su pendiente es <var>b = r &middot; s&#8371;/s&#8339;</var>
+      — el coeficiente de correlación multiplicado por la relación de las desviaciones típicas — y siempre pasa por el punto de los medios.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué hace ŷ en una estimación de x dada?</dt>
+<dd>el promedio y entre los puntos cerca de que x {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la pendiente de regresión en términos de r y las dos desviaciones estándar?</dt>
+<dd>r &times; (SD of y)/(SD of x) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿A qué punto pasan todas las líneas de regresión?</dt>
+<dd>(media de x, media de y) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Es la regresión de y en x la misma línea que x en y?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Menos cuadrados</h3>
+<p class="concept-claim">Un residual es un <var>y</var> menos su predicción ŷ, y la línea de mínimos cuadrados es la que minimiza la suma de los residuos cuadrados — al cuadrado de modo que falla cuenta por tamaño y el cálculo da una respuesta única.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es un residuo?</dt>
+<dd>observado y menos predicho y {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué cantidad minimiza los mínimos cuadrados?</dt>
+<dd>la suma de los residuos al cuadrado {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿A qué se ajustan los residuos de una suma de mínimos cuadrados?</dt>
+<dd>cero {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué los atípicos tiran tan fuerte de una línea de mínimos cuadrados?</dt>
+<dd>squaring hace que las grandes fallas dominen {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Un punto tiene y = 12 y ŷ = 9; ¿su residual?</dt>
+<dd>+3 {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Lectura de los coeficientes</h3>
+<p class="concept-claim">La pendiente dice cómo el promedio predicho de <var>y</var> diferencia entre los puntos una unidad aparte en <var>x</var> — una comparación entre los casos observados, no una promesa sobre lo que
+      <var>x</var> lo haría.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué dice una pendiente de 3 con cuidado?</dt>
+<dd>casos 1 unidad aparte en x promedio 3 aparte en y {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuándo tiene sentido la intercepción?</dt>
+<dd>cuando x = 0 se encuentra entre los datos y tiene sentido {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Una pendiente ajustada muestra que cambiar x cambia y?</dt>
+<dd>no — un confundador puede producir la pendiente {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es la extrapolación?</dt>
+<dd>prediciendo fuera del rango de las x observadas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué es peligrosa la extrapolación?</dt>
+<dd>la línea nunca fue probada por ahí {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Cuán bueno es el ajuste: r²</h3>
+<p class="concept-claim">r², el cuadrado del coeficiente de correlación, es la fracción de la varianza de <var>y</var> que la línea representa; el resto permanece en los residuos — y una alta r² no certifica ni causalidad ni que la línea es la forma correcta.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué fracción de la varianza de y explica r = 0.5?</dt>
+<dd>25% {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Dónde vive la varianza inexplicable?</dt>
+<dd>en los residuos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Puede una relación curva dar un alto r² ¿A una línea recta equivocada?</dt>
+<dd>Sí {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does r² = 0.9 ¿Establecer la causalidad?</dt>
+<dd>no — medidas que sólo encajan {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Parcelas residuales como radiografía del modelo</h3>
+<p class="concept-claim">Residuos de trama contra las predicciones: un modelo saludable deja una banda horizontal sin patrón, una curva revela una forma incorrecta, y un ventilador que se ensancha traiciona la propagación que cambia con la predicción.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cómo es una trama residual saludable?</dt>
+<dd>una banda horizontal sin patrón {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué significa una forma de U en los residuos?</dt>
+<dd>la verdadera relación es curva, no lineal {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué significa un ventilador cada vez mayor de residuos?</dt>
+<dd>crece con la predicción {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué trazar residuos en lugar de admirar r²?</dt>
+<dd>patrones invisibles en r² Aparecer allí {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Regresión a la media</h3>
+<p class="concept-claim">Siempre que la correlación es imperfecta, se predice que los casos extremos serán menos extremos la próxima vez — simplemente porque la suerte no se repite — y confundir esta deriva con un efecto real es la falacia de regresión.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Por qué los mejores anotadores en un promedio de prueba bajan en una reprueba?</dt>
+<dd>parte de su puntuación fue la suerte, y la suerte se reinicia {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuándo desaparece la regresión a la media?</dt>
+<dd>cuando la correlación es perfecta {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la falacia de regresión?</dt>
+<dd>explicar la media-reversión con una historia causal {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué los pacientes reclutados en su estado más enfermo mejoran bajo cualquier tratamiento?</dt>
+<dd>los extremos vuelven a la media, sin importar {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Regresión múltiple y "constante de retención"</h3>
+<p class="concept-claim">Previsiones de regresión múltiple <var>y</var> de varias variables a la vez; cada coeficiente compara casos que difieren en una variable con los otros mantenidos fijos — estadísticamente, en el ajuste, que es mucho más débil que mantenerlos fijos en el mundo.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué compara un coeficiente de regresión múltiple?</dt>
+<dd>casos diferentes en esa variable, otros mantenidos fijos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué puede agregar una variable voltear el signo de coeficiente de otro?</dt>
+<dd>los cambios en la comparación con dentro del grupo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Controlar para una variable en el ajuste es igual que controlarlo en un experimento?</dt>
+<dd>no — solo se pueden ajustar las variables medidas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué queda descontrolado por cualquier ajuste de regresión?</dt>
+<dd>confundadores que nunca fueron medidos {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Honestidad exagerada y fuera de la muestra</h3>
+<p class="concept-claim">Un modelo con suficientes perillas puede encajar perfectamente el ruido en sus propios datos y no predecir nada; la prueba honesta de cualquier modelo es el rendimiento en los datos que nunca vio, por lo que los datos se dividen en un conjunto de ajustes y un conjunto de pruebas de retención.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es demasiado apropiado?</dt>
+<dd>ajuste del ruido en lugar del patrón {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué pasa para encajar en los datos de entrenamiento como se agregan perillas?</dt>
+<dd>Siempre mejora {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la prueba honesta de un modelo?</dt>
+<dd>predicción sobre los datos que nunca vio {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es un conjunto de pruebas de bloqueo?</dt>
+<dd>datos mantenidos alejados de la instalación {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Un polinomio grado-9 a través de 10 puntos encaja perfectamente; ¿confíe en él?</dt>
+<dd>no — ha memorizado el ruido {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Práctica</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Ajuste la línea de mínimos cuadrados a (1, 2), (2, 3), (3, 5).</p>
+<p class="problem-drills">Taladros: un ajuste pequeño completo, a través de los medios.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Significa: x̄ = 2,  = 10/3.</li>
+<li>Desviaciones en x: −1, 0, 1; in y: −4/3, −1/3, 5/3.</li>
+<li>Slope = (dx · dy) / (dx²) = (4/3 + 0 + 5/3)/2 = 3/2.</li>
+<li>Intercepción desde el punto de los medios: 10/3 − (3/2)(2) = 1/3.</li>
+<li>Línea: ŷ = 1/3 + 1.5x. Residuos de comprobación: 1/6, −1/3, 1/6 — suma 0. ✓</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Una aerolínea elogia a los pilotos después de duras críticas: los pilotos criticados mejoraron el próximo vuelo, elogiaron a los peores. Reconstruir la explicación estadística.</p>
+<p class="problem-drills">Perforaciones: detectar la falacia de regresión en una historia causal.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Los vuelos son habilidad más suerte; la crítica sigue los vuelos más desafortunados, elogian a los más afortunados.</li>
+<li>La suerte no persiste, por lo que los extremos vuelven hacia el promedio de cada piloto.</li>
+<li>La mejora después de la crítica y el declive después de los elogios son exactamente lo que predice la reversión sin ningún efecto.</li>
+<li>Para detectar un efecto real de retroalimentación, al azar que se critica — lo que rompe el vínculo con la suerte.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li>David Freedman, Robert Pisani y Roger Purves, <cite>Estadística</cite> — la regresión y el tratamiento de residuos de estas notas comprimen.</li>
+<li>Andrew Gelman y Jennifer Hill, <cite>Análisis de datos mediante regresión y modelos multinivel/hierrárquicos</cite> — lo que los coeficientes hacen y no significan.</li>
+<li>Daniel Kahneman, <cite>Pensar, rápido y lento</cite> — la historia del instructor de vuelo y la falacia de regresión.</li>
+</ul>

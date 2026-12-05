@@ -38,7 +38,7 @@
             },
             {
               "type": "explanation",
-              "content": "Un sistema formal fija tres cosas: un lenguaje formal (que las cadenas de símbolos cuentan como fórmulas bien formadas), axiomas (fórmulas aceptadas directamente), y reglas de inferencia (patrones para producir una nueva fórmula de los viejos) — todos definidos por la forma sola, nunca por el significado.\n     {% include knowledge_citation.html %}",
+              "content": "Un sistema formal fija tres cosas: un lenguaje formal (que las cadenas de símbolos cuentan como fórmulas bien formadas), axiomas (fórmulas aceptadas directamente), y reglas de inferencia (patrones para producir una nueva fórmula de los viejos) — todos definidos por la forma sola, nunca por el significado.\n     {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
               "id": "block_5_1_2"
             },
             {
@@ -54,7 +54,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "que las cadenas de símbolo son fórmulas bien formadas {% include knowledge_citation.html %}",
+                      "content": "que las cadenas de símbolo son fórmulas bien formadas {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_1_3_1_2"
                     }
                   ],
@@ -70,7 +70,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "Derivados sin locales: punto de partida libre {% include knowledge_citation.html %}",
+                      "content": "Derivados sin locales: punto de partida libre {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_1_3_2_2"
                     }
                   ],
@@ -86,7 +86,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "escribir una nueva fórmula dadas fórmulas de la forma correcta {% include knowledge_citation.html %}",
+                      "content": "escribir una nueva fórmula dadas fórmulas de la forma correcta {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_1_3_3_2"
                     }
                   ],
@@ -102,7 +102,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "sólo su forma, nunca su significado {% include knowledge_citation.html %}",
+                      "content": "sólo su forma, nunca su significado {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_1_3_4_2"
                     }
                   ],
@@ -118,7 +118,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "para que una máquina pueda comprobar cualquier prueba reclamada {% include knowledge_citation.html %}",
+                      "content": "para que una máquina pueda comprobar cualquier prueba reclamada {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_1_3_5_2"
                     }
                   ],
@@ -140,7 +140,7 @@
             },
             {
               "type": "explanation",
-              "content": "Una derivación es una secuencia finita de fórmulas en la que cada línea es un axioma, una premisa, o sigue de líneas anteriores por una regla; un teorema del sistema es cualquier fórmula derivable de los axiomas solamente, escrito <var>A</var>.\n     {% include knowledge_citation.html %}",
+              "content": "Una derivación es una secuencia finita de fórmulas en la que cada línea es un axioma, una premisa, o sigue de líneas anteriores por una regla; un teorema del sistema es cualquier fórmula derivable de los axiomas solamente, escrito <var>A</var>.\n     {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
               "id": "block_5_2_2"
             },
             {
@@ -156,7 +156,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "axioma, premisa, o una regla aplicada a líneas anteriores {% include knowledge_citation.html %}",
+                      "content": "axioma, premisa, o una regla aplicada a líneas anteriores {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_2_3_1_2"
                     }
                   ],
@@ -172,7 +172,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "cualquier longitud finita {% include knowledge_citation.html %}",
+                      "content": "cualquier longitud finita {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_2_3_2_2"
                     }
                   ],
@@ -188,7 +188,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "<var>A</var> es derivable sólo de los axiomas {% include knowledge_citation.html %}",
+                      "content": "<var>A</var> es derivable sólo de los axiomas {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_2_3_3_2"
                     }
                   ],
@@ -204,7 +204,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "<var>A</var> es derivable de las instalaciones en {% include knowledge_citation.html %}",
+                      "content": "<var>A</var> es derivable de las instalaciones en {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_2_3_4_2"
                     }
                   ],
@@ -215,12 +215,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Qué habilidad requiere la verificación de una derivación?",
+                      "content": "¿Qué debe verificar un comprobador de pruebas en una derivación?",
                       "id": "block_5_2_3_5_1"
                     },
                     {
                       "type": "answer",
-                      "content": "nada más que coincidencia de patrones, línea por línea {% include knowledge_citation.html %}",
+                      "content": "que cada línea sea un axioma o supuesto permitido, o se siga de una regla cumpliendo todas sus condiciones {% include knowledge_citation.html refs=\"logic-proof-systems\" %}",
                       "id": "block_5_2_3_5_2"
                     }
                   ],
@@ -242,7 +242,7 @@
             },
             {
               "type": "explanation",
-              "content": "La derivabilidad () es un hecho sobre la manipulación de símbolos; consecuencia lógica () —la verdad de la conclusión en cada modelo de las premisas— es un hecho sobre el significado; la teoría de la prueba vive manteniendo separadas las dos nociones y luego preguntando cómo se relacionan.\n     {% include knowledge_citation.html %}",
+              "content": "La derivabilidad () es un hecho sobre la manipulación de símbolos; consecuencia lógica () —la verdad de la conclusión en cada modelo de las premisas— es un hecho sobre el significado; la teoría de la prueba vive manteniendo separadas las dos nociones y luego preguntando cómo se relacionan.\n     {% include knowledge_citation.html refs=\"logic-fol-proofs\" %}",
               "id": "block_5_3_2"
             },
             {
@@ -258,7 +258,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "sintaxis — manipulación de símbolos {% include knowledge_citation.html %}",
+                      "content": "sintaxis — manipulación de símbolos {% include knowledge_citation.html refs=\"logic-fol-proofs\" %}",
                       "id": "block_5_3_3_1_2"
                     }
                   ],
@@ -274,7 +274,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "semántica: la verdad en los modelos {% include knowledge_citation.html %}",
+                      "content": "semántica: la verdad en los modelos {% include knowledge_citation.html refs=\"logic-fol-proofs\" %}",
                       "id": "block_5_3_3_2_2"
                     }
                   ],
@@ -290,7 +290,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "cada modelo de  hace <var>A</var> verdadero {% include knowledge_citation.html %}",
+                      "content": "cada modelo de  hace <var>A</var> verdadero {% include knowledge_citation.html refs=\"logic-fol-proofs\" %}",
                       "id": "block_5_3_3_3_2"
                     }
                   ],
@@ -306,7 +306,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "Sí — nada en sintaxis por sí solo lo impide {% include knowledge_citation.html %}",
+                      "content": "Sí — nada en sintaxis por sí solo lo impide {% include knowledge_citation.html refs=\"logic-fol-proofs\" %}",
                       "id": "block_5_3_3_4_2"
                     }
                   ],
@@ -322,7 +322,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "si la prueba y la verdad coinciden {% include knowledge_citation.html %}",
+                      "content": "si la derivabilidad formal coincide con la consecuencia semántica {% include knowledge_citation.html refs=\"logic-fol-proofs\" %}",
                       "id": "block_5_3_3_5_2"
                     }
                   ],
@@ -344,7 +344,7 @@
             },
             {
               "type": "explanation",
-              "content": "Un sistema es sano cuando todo derivable es una consecuencia genuina ( implica ) — un primo más estricto de la solidez de un solo argumento — y se demuestra mostrando cada axioma válido y cada regla que conserva la verdad, por lo que la validez pasa por debajo de cada derivación.\n     {% include knowledge_citation.html %}",
+              "content": "Un sistema de prueba lógico es correcto cuando &Gamma; &#8866; <var>A</var> implica &Gamma; &#8872; <var>A</var>: sus derivaciones preservan la consecuencia a partir de las premisas. Para un sistema axiomático, se demuestra la validez de sus axiomas lógicos y que sus reglas preservan la verdad, y se usa inducción sobre las derivaciones. Esto difiere de llamar sólido a un argumento particular, lo que exige además premisas verdaderas. {% include knowledge_citation.html refs=\"logic-system-soundness,logic-proof-systems,logic-soundness\" %}",
               "id": "block_5_4_2"
             },
             {
@@ -360,7 +360,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "cualquier cosa que se deriva es una consecuencia real {% include knowledge_citation.html %}",
+                      "content": "cualquier cosa que se deriva es una consecuencia real {% include knowledge_citation.html refs=\"logic-system-soundness,logic-proof-systems\" %}",
                       "id": "block_5_4_3_1_2"
                     }
                   ],
@@ -371,12 +371,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "Para que un sistema de prueba sea sano, ¿qué debe ser cierto de sus axiomas?",
+                      "content": "Para que un sistema de prueba de lógica pura sea correcto, ¿qué debe cumplirse de sus axiomas lógicos?",
                       "id": "block_5_4_3_2_1"
                     },
                     {
                       "type": "answer",
-                      "content": "son válidos {% include knowledge_citation.html %}",
+                      "content": "son válidos {% include knowledge_citation.html refs=\"logic-system-soundness,logic-proof-systems\" %}",
                       "id": "block_5_4_3_2_2"
                     }
                   ],
@@ -392,7 +392,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "verdad {% include knowledge_citation.html %}",
+                      "content": "verdad {% include knowledge_citation.html refs=\"logic-system-soundness,logic-proof-systems\" %}",
                       "id": "block_5_4_3_3_2"
                     }
                   ],
@@ -408,7 +408,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "derivaciones se construyen una aplicación de regla a la vez {% include knowledge_citation.html %}",
+                      "content": "derivaciones se construyen una aplicación de regla a la vez {% include knowledge_citation.html refs=\"logic-system-soundness,logic-proof-systems\" %}",
                       "id": "block_5_4_3_4_2"
                     }
                   ],
@@ -424,7 +424,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "el sistema no es sólido {% include knowledge_citation.html %}",
+                      "content": "el sistema no es sólido {% include knowledge_citation.html refs=\"logic-system-soundness,logic-proof-systems\" %}",
                       "id": "block_5_4_3_5_2"
                     }
                   ],
@@ -435,12 +435,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Qué implica la solidez en cuanto a derivar una contradicción?",
+                      "content": "¿Puede un sistema de prueba clásico correcto derivar una contradicción de premisas satisfacibles?",
                       "id": "block_5_4_3_6_1"
                     },
                     {
                       "type": "answer",
-                      "content": "imposible, por lo que el sistema es coherente {% include knowledge_citation.html %}",
+                      "content": "no; un modelo de esas premisas tendría entonces que satisfacer una contradicción {% include knowledge_citation.html refs=\"logic-system-soundness,logic-proof-systems\" %}",
                       "id": "block_5_4_3_6_2"
                     }
                   ],
@@ -462,7 +462,7 @@
             },
             {
               "type": "explanation",
-              "content": "Un sistema está completo cuando cada consecuencia genuina es derivable ( implica ); el teorema de la integridad de Gödel dice que la lógica predicada de primer orden tiene un sistema de prueba sano y completo, por lo que para ello, la derivabilidad y la consecuencia son una relación vista desde dos lados.\n     {% include knowledge_citation.html %}",
+              "content": "Un sistema está completo cuando cada consecuencia genuina es derivable ( implica ); el teorema de la integridad de Gödel dice que la lógica predicada de primer orden tiene un sistema de prueba sano y completo, por lo que para ello, la derivabilidad y la consecuencia son una relación vista desde dos lados.\n     {% include knowledge_citation.html refs=\"logic-proof-systems,logic-fol-proofs\" %}",
               "id": "block_5_5_2"
             },
             {
@@ -478,7 +478,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "cada consecuencia real tiene una derivación {% include knowledge_citation.html %}",
+                      "content": "cada consecuencia real tiene una derivación {% include knowledge_citation.html refs=\"logic-proof-systems,logic-fol-proofs\" %}",
                       "id": "block_5_5_3_1_2"
                     }
                   ],
@@ -494,7 +494,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&#8866; to &#8872; {% include knowledge_citation.html %}",
+                      "content": "&#8866; to &#8872; {% include knowledge_citation.html refs=\"logic-proof-systems,logic-fol-proofs\" %}",
                       "id": "block_5_5_3_2_2"
                     }
                   ],
@@ -510,7 +510,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "lógica de primer orden tiene un sistema de sonido, prueba completa {% include knowledge_citation.html %}",
+                      "content": "lógica de primer orden tiene un sistema de sonido, prueba completa {% include knowledge_citation.html refs=\"logic-proof-systems,logic-fol-proofs\" %}",
                       "id": "block_5_5_3_3_2"
                     }
                   ],
@@ -526,7 +526,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "nunca {% include knowledge_citation.html %}",
+                      "content": "nunca {% include knowledge_citation.html refs=\"logic-proof-systems,logic-fol-proofs\" %}",
                       "id": "block_5_5_3_4_2"
                     }
                   ],
@@ -542,7 +542,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no — un teorema diferente sobre una pregunta diferente {% include knowledge_citation.html %}",
+                      "content": "no — un teorema diferente sobre una pregunta diferente {% include knowledge_citation.html refs=\"logic-incompleteness-intro\" %}",
                       "id": "block_5_5_3_5_2"
                     }
                   ],
@@ -564,7 +564,7 @@
             },
             {
               "type": "explanation",
-              "content": "Un sistema es consistente cuando nunca deriva tanto una fórmula como su negación; el precio del fracaso es total, porque de una contradicción las reglas estándar derivan cualquier fórmula —el principio de explosión—.\n     {% include knowledge_citation.html %}",
+              "content": "En lógica clásica, una teoría es consistente cuando no deriva a la vez una fórmula y su negación. Si lo hace, el principio de explosión permite derivar cualquier fórmula. Con un sistema de prueba clásico correcto y completo, la consistencia coincide con tener un modelo. {% include knowledge_citation.html refs=\"logic-fol-proofs,logic-deduction-rules\" %}",
               "id": "block_5_6_2"
             },
             {
@@ -575,12 +575,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Qué deriva un sistema inconsistente?",
+                      "content": "¿Qué deriva una teoría inconsistente en lógica clásica?",
                       "id": "block_5_6_3_1_1"
                     },
                     {
                       "type": "answer",
-                      "content": "todo {% include knowledge_citation.html %}",
+                      "content": "todo {% include knowledge_citation.html refs=\"logic-consistency,logic-deduction-rules\" %}",
                       "id": "block_5_6_3_1_2"
                     }
                   ],
@@ -596,7 +596,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "de una contradicción, cualquier fórmula sigue {% include knowledge_citation.html %}",
+                      "content": "de una contradicción, cualquier fórmula sigue {% include knowledge_citation.html refs=\"logic-consistency,logic-deduction-rules\" %}",
                       "id": "block_5_6_3_2_2"
                     }
                   ],
@@ -607,12 +607,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Por qué es inútil un sistema inconsistente en lugar de ser medio útil?",
+                      "content": "¿Por qué la explosión perjudica a una teoría clásica como forma de distinguir afirmaciones?",
                       "id": "block_5_6_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "sus teoremas ya no distinguen nada {% include knowledge_citation.html %}",
+                      "content": "sus teoremas ya no distinguen nada {% include knowledge_citation.html refs=\"logic-consistency,logic-deduction-rules\" %}",
                       "id": "block_5_6_3_3_2"
                     }
                   ],
@@ -628,7 +628,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "desde <var>p</var> inferir <var>p</var> &or; <var>q</var>; con ¬<var>p</var>, inferir <var>q</var> {% include knowledge_citation.html %}",
+                      "content": "desde <var>p</var> inferir <var>p</var> &or; <var>q</var>; con ¬<var>p</var>, inferir <var>q</var> {% include knowledge_citation.html refs=\"logic-deduction-rules,logic-derived-rules\" %}",
                       "id": "block_5_6_3_4_2"
                     }
                   ],
@@ -639,12 +639,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Cuál es el gemelo semántico de la consistencia?",
+                      "content": "Con un sistema de prueba clásico correcto y completo, ¿qué propiedad semántica corresponde a la consistencia?",
                       "id": "block_5_6_3_5_1"
                     },
                     {
                       "type": "answer",
-                      "content": "satisfacción — que tenga al menos un modelo {% include knowledge_citation.html %}",
+                      "content": "satisfacción — que tenga al menos un modelo {% include knowledge_citation.html refs=\"logic-fol-proofs\" %}",
                       "id": "block_5_6_3_5_2"
                     }
                   ],
@@ -666,7 +666,7 @@
             },
             {
               "type": "explanation",
-              "content": "Tramitaciones de deducción natural largas listas de axiomas para reglas de introducción y eliminación emparejadas por conectivo, más el dispositivo de una subprueba — asumir <var>A</var> temporalmente, derivar <var>B</var>, aprobar el supuesto y concluir <var>A</var> &rarr; <var>B</var>.\n     {% include knowledge_citation.html %}",
+              "content": "Tramitaciones de deducción natural largas listas de axiomas para reglas de introducción y eliminación emparejadas por conectivo, más el dispositivo de una subprueba — asumir <var>A</var> temporalmente, derivar <var>B</var>, aprobar el supuesto y concluir <var>A</var> &rarr; <var>B</var>.\n     {% include knowledge_citation.html refs=\"logic-natural-deduction,logic-deduction-rules\" %}",
               "id": "block_5_7_2"
             },
             {
@@ -682,7 +682,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "una regla de introducción {% include knowledge_citation.html %}",
+                      "content": "una regla de introducción {% include knowledge_citation.html refs=\"logic-natural-deduction,logic-deduction-rules\" %}",
                       "id": "block_5_7_3_1_2"
                     }
                   ],
@@ -698,7 +698,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "una norma de eliminación {% include knowledge_citation.html %}",
+                      "content": "una norma de eliminación {% include knowledge_citation.html refs=\"logic-natural-deduction,logic-deduction-rules\" %}",
                       "id": "block_5_7_3_2_2"
                     }
                   ],
@@ -714,7 +714,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "lo descarga en el antecedente del condicional {% include knowledge_citation.html %}",
+                      "content": "lo descarga en el antecedente del condicional {% include knowledge_citation.html refs=\"logic-natural-deduction,logic-deduction-rules\" %}",
                       "id": "block_5_7_3_3_2"
                     }
                   ],
@@ -730,7 +730,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "la regla de eliminación para → {% include knowledge_citation.html %}",
+                      "content": "la regla de eliminación para → {% include knowledge_citation.html refs=\"logic-natural-deduction,logic-deduction-rules\" %}",
                       "id": "block_5_7_3_4_2"
                     }
                   ],
@@ -746,7 +746,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "Asumir —<var>A</var>, derivar una contradicción, concluir <var>A</var> {% include knowledge_citation.html %}",
+                      "content": "Asumir —<var>A</var>, derivar una contradicción, concluir <var>A</var> {% include knowledge_citation.html refs=\"logic-natural-deduction,logic-deduction-rules\" %}",
                       "id": "block_5_7_3_5_2"
                     }
                   ],
@@ -762,7 +762,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "sus reglas reflejan cómo los matemáticos realmente argumentan {% include knowledge_citation.html %}",
+                      "content": "sus reglas reflejan cómo los matemáticos realmente argumentan {% include knowledge_citation.html refs=\"logic-natural-deduction,logic-deduction-rules\" %}",
                       "id": "block_5_7_3_6_2"
                     }
                   ],
@@ -784,7 +784,7 @@
             },
             {
               "type": "explanation",
-              "content": "Un procedimiento de decisión es un método mecánico garantizado para responder, en tiempo finito, si una fórmula dada es válida; la lógica proposicional tiene una (tablas de la verdad), y si los sistemas más ricos lo hacen es una pregunta genuinamente abierta en este punto de la secuencia, resuelta en el siguiente tema.\n     {% include knowledge_citation.html %}",
+              "content": "Un procedimiento de decisión siempre termina con la respuesta correcta de sí o no a su problema. Las tablas de verdad deciden la validez proposicional. La validez de primer orden es indecidible, aunque enumerar sistemáticamente las pruebas acaba encontrando una prueba de cualquier enunciado válido de primer orden. Para uno inválido, esa búsqueda puede no terminar. {% include knowledge_citation.html refs=\"logic-complete-tables,logic-undecidability\" %}",
               "id": "block_5_8_2"
             },
             {
@@ -800,7 +800,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "una respuesta correcta sí/no en tiempo finito, siempre {% include knowledge_citation.html %}",
+                      "content": "una respuesta correcta sí/no en tiempo finito, siempre {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_8_3_1_2"
                     }
                   ],
@@ -816,7 +816,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "la tabla de la verdad {% include knowledge_citation.html %}",
+                      "content": "la tabla de la verdad {% include knowledge_citation.html refs=\"logic-complete-tables\" %}",
                       "id": "block_5_8_3_2_2"
                     }
                   ],
@@ -827,12 +827,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Es la búsqueda de una derivación un procedimiento de decisión?",
+                      "content": "¿Enumerar pruebas de primer orden decide la validez de todo enunciado de entrada?",
                       "id": "block_5_8_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "No — no encontrar a uno nunca termina la pregunta {% include knowledge_citation.html %}",
+                      "content": "no; para un enunciado inválido, la enumeración puede continuar indefinidamente sin encontrar una prueba {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_8_3_3_2"
                     }
                   ],
@@ -848,7 +848,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "una prueba existe y la búsqueda la encontrará {% include knowledge_citation.html %}",
+                      "content": "existe una prueba; una enumeración efectiva que cubra todas las pruebas finitas acabará encontrándola {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_8_3_4_2"
                     }
                   ],
@@ -864,7 +864,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "que cualquier búsqueda volverá y lo dirá {% include knowledge_citation.html %}",
+                      "content": "que cualquier búsqueda volverá y lo dirá {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_8_3_5_2"
                     }
                   ],
@@ -941,7 +941,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-deduction-rules\" kind=\"method\" %}",
                   "id": "block_7_1_3_3"
                 }
               ],
@@ -996,7 +996,7 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "Cierre la subprueba: la suposición es la culpa, así que concluya ¬<var>p</var>.",
+                      "content": "Cerrar la subprueba y descargar <var>p</var> mediante introducción de la negación, obteniendo &not;<var>p</var> de las premisas originales.",
                       "id": "block_7_2_3_2_5"
                     },
                     {
@@ -1009,7 +1009,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-deduction-rules\" kind=\"method\" %}",
                   "id": "block_7_2_3_3"
                 }
               ],
@@ -1049,7 +1049,7 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "Introducción: <var>p</var>, inferir <var>p</var> &or; <var>q</var> (siempre se permite la debilidad).",
+                      "content": "Introducción de &or;: de <var>p</var>, inferir <var>p</var> &or; <var>q</var>.",
                       "id": "block_7_3_3_2_2"
                     },
                     {
@@ -1072,7 +1072,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-deduction-rules,logic-derived-rules\" kind=\"method\" %}",
                   "id": "block_7_3_3_3"
                 }
               ],
@@ -1086,7 +1086,7 @@
           "blocks": [
             {
               "type": "problem_question",
-              "content": "Dibuja el argumento de solidez para un sistema cuya única regla es modus ponens y cuyos axiomas son todas tautologías.",
+              "content": "Esboza por qué es válido todo teorema de un sistema cuya única regla es modus ponens y cuyos axiomas son tautologías. Considera pruebas sin premisas adicionales.",
               "id": "block_7_4_1"
             },
             {
@@ -1117,7 +1117,7 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "Paso inductivo: supongamos que cada línea anterior es una tautología, y una nueva línea <var>B</var> viene por modus ponens de líneas anteriores <var>A</var> y <var>A</var> &rarr; <var>B</var>.",
+                      "content": "Para cada línea posterior, un axioma vuelve a ser una tautología. En otro caso, supón que todas las líneas anteriores son tautologías y la nueva línea <var>B</var> se sigue por modus ponens de <var>A</var> y <var>A</var> &rarr; <var>B</var>.",
                       "id": "block_7_4_3_2_3"
                     },
                     {
@@ -1140,7 +1140,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-system-soundness,logic-valid-patterns\" kind=\"method\" %}",
                   "id": "block_7_4_3_3"
                 }
               ],
@@ -1154,7 +1154,7 @@
           "blocks": [
             {
               "type": "problem_question",
-              "content": "Un amigo afirma que su nuevo sistema deriva <var>p</var> &rarr; <var>q</var> desde\n      <var>q</var> &rarr; <var>p</var>Sin leer la derivación, mostrar algo debe estar mal con el sistema.",
+              "content": "Supón que un sistema de prueba permite realmente derivar <var>p</var> &rarr; <var>q</var> de <var>q</var> &rarr; <var>p</var>, para letras proposicionales distintas. Demuestra que el sistema no es correcto.",
               "id": "block_7_5_1"
             },
             {
@@ -1203,7 +1203,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-proof-systems,logic-truth-tables\" kind=\"method\" %}",
                   "id": "block_7_5_3_3"
                 }
               ],
@@ -1242,7 +1242,7 @@
       "id": "block_9"
     }
   ],
-  "source_revision": "ab6762a884f1d50cad3b9ec325fb37cca37a6d757e45b38e183d5242810b0216",
+  "source_revision": "29494c552ced51d0692a5220e73a98b1aa238eb32ecbf8d4cf81b5163c80c58f",
   "translation_method": "machine",
   "translation_model": "Helsinki-NLP/opus-mt-en-es"
 }

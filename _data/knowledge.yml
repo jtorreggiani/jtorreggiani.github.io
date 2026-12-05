@@ -40,25 +40,34 @@
   terms:
   - term: "Structure"
     def: "objects and the relationships or rules connecting them"
+    refs: "formal-structures"
   - term: "Assumption"
     def: "a statement taken as a starting point for reasoning"
+    refs: "mathematics-proof"
   - term: "Proof"
     refs: "mathematics-proof"
     def: "a logical argument establishing a claim from stated assumptions"
   - term: "Model"
     def: "a representation used to reason about a system or situation"
+    refs: "mathematical-models"
   - term: "Variable"
     def: "a symbol that can stand for different values"
+    refs: "algebra-language"
   - term: "Function"
     def: "a rule that assigns exactly one output to each allowed input"
+    refs: "algebra-functions"
   - term: "Set"
     def: "a collection of distinct objects considered together"
+    refs: "mathematics-sets"
   - term: "Algorithm"
     def: "a finite sequence of precise instructions for carrying out a task"
+    refs: "algorithms-definition"
   - term: "Probability"
     def: "a numerical measure of how likely an event is, from zero to one"
+    refs: "probability-terminology"
   - term: "Information"
     def: "content that distinguishes among possibilities and can reduce uncertainty"
+    refs: "information-uncertainty"
   title: "Formal Sciences"
   summary: "The study of formal systems: what follows from what, and what can be computed."
   definition: Formal sciences study abstract structures using explicit rules and logical
@@ -68,14 +77,16 @@
   core:
   - q: "What kind of structures do formal sciences study?"
     a: "abstract structures"
+    refs: "formal-structures"
   - q: "Formal reasoning derives conclusions from explicit rules and […]."
     refs: "mathematics-proof"
     a: "assumptions"
   - q: "Why can one triangle proof apply to many triangles?"
     a: "each triangle satisfies the same assumptions"
-  - q: What establishes a theorem within a formal system?
     refs: "mathematics-proof"
-    a: a proof from that system’s assumptions
+  - q: "What establishes a theorem within a formal system?"
+    refs: "mathematics-proof"
+    a: "a proof from that system’s assumptions"
   subdisciplines:
     - slug: mathematics
       overview: "Begin with numbers and operations, then use algebra to describe unknown quantities and relationships. Geometry studies shape, calculus studies change, linear algebra organizes many quantities together, and discrete mathematics develops counting and proof for separate objects. These branches share a concern with relationships that can be stated precisely and checked by reasoning. The learning path moves from calculating with particular values to expressing general rules, then explaining why those rules hold and where they apply."
@@ -89,10 +100,13 @@
       terms:
       - term: "number"
         def: "a mathematical object used to express quantity or position"
+        refs: "arithmetic-whole-numbers"
       - term: "variable"
         def: "a symbol representing a value that can change or is not yet known"
+        refs: "algebra-language"
       - term: "function"
         def: "a rule assigning exactly one output to each allowed input"
+        refs: "algebra-functions"
       - term: "axiom"
         refs: "mathematics-proof"
         def: "a starting rule accepted without proof"
@@ -104,33 +118,41 @@
         def: "a statement proved from the axioms"
       - term: "conjecture"
         def: "a statement believed true but not yet proved"
+        refs: "mathematics-proof"
       - term: "counterexample"
-        refs: "logic-counterexamples"
+        refs: "mathematics-proof"
         def: "one case that shows a general claim false"
       core:
       - q: "What distinguishes a mathematical proof from checking examples?"
         a: "it covers every case satisfying its assumptions"
-      - q: "Twelve tiles each cover one square metre. What area do they cover?"
+        refs: "mathematics-proof"
+      - q: "Twelve non-overlapping tiles each cover one square metre. What area do they cover?"
         a: "twelve square metres"
+        refs: "arithmetic-multiplication"
       - q: "Which operation converts equal tile areas into a total area?"
         a: "multiplication"
-      - q: What settles a mathematical claim?
-        a: a proof, not an observation
-      - q: What does a proof start from?
+        refs: "arithmetic-multiplication"
+      - q: "What establishes a mathematical theorem from stated assumptions?"
+        a: "a proof using valid rules of inference"
         refs: "mathematics-proof"
-        a: axioms and already-proved theorems
-      - q: What turns a conjecture into a theorem?
+      - q: "What does a proof start from?"
         refs: "mathematics-proof"
-        a: a proof
+        a: "axioms and already-proved theorems"
+      - q: "What turns a conjecture into a theorem?"
+        refs: "mathematics-proof"
+        a: "a proof"
       - q: "What does one counterexample do to a universal conjecture?"
-        refs: "logic-counterexamples"
-        a: refutes it outright
-      - q: Can an experiment settle a mathematical claim?
-        a: no — only a proof can
-      - q: What does changing an axiom change?
-        a: which theorems follow
-      - q: Why does mathematics carry across fields?
-        a: it fixes the form of a problem, not its subject
+        refs: "mathematics-proof"
+        a: "refutes it outright"
+      - q: "Can checking examples establish a claim about infinitely many cases?"
+        a: "no; a general proof is needed"
+        refs: "mathematics-proof"
+      - q: "What does changing an axiom change?"
+        a: "which theorems follow"
+        refs: "formal-structures"
+      - q: "Why does mathematics carry across fields?"
+        a: "it fixes the form of a problem, not its subject"
+        refs: "mathematical-models"
       sources:
       - title: 'OpenStax: Prealgebra 2e'
         url: https://openstax.org/details/books/prealgebra-2e
@@ -178,39 +200,47 @@
         def: "premises offered in support of a conclusion"
       - term: "validity"
         def: "the premises cannot be true while the conclusion is false"
+        refs: "logic-validity"
       - term: "soundness"
         def: "validity plus all premises actually true"
+        refs: "logic-soundness"
       - term: "axiom"
-        refs: "mathematics-proof"
+        refs: "logic-proof-systems"
         def: "a starting statement accepted within a formal system"
       - term: "inference rule"
-        refs: "mathematics-proof"
+        refs: "logic-proof-systems"
         def: "a rule for deriving a statement from other statements"
       - term: "formal system"
         def: "precisely specified statements, starting assumptions, and rules of inference"
+        refs: "logic-proof-systems"
       - term: "consistency"
         def: "never proving both a statement and its negation"
+        refs: "logic-consistency"
       core:
       - q: "What relationship does logic study in an argument?"
         refs: "logic-arguments"
         a: "whether the premises support the conclusion"
       - q: "All whales are mammals; a blue whale is a whale. What follows?"
         a: "a blue whale is a mammal"
-      - q: What is a premise's role in an argument?
+        refs: "logic-validity"
+      - q: "What is a premise's role in an argument?"
         refs: "logic-arguments"
-        a: it provides a starting reason for the conclusion
-      - q: Can a valid argument have a false conclusion?
-        a: yes, if at least one premise is false
-      - q: Can an invalid argument have a true conclusion?
-        refs: "logic-arguments"
-        a: yes; its premises do not guarantee that conclusion
-      - q: What does soundness guarantee about a conclusion?
-        a: it is true
-      - q: What makes a formal proof checkable?
-        refs: "mathematics-proof"
-        a: each step follows a specified inference rule
-      - q: Does consistency alone guarantee every truth can be proved?
-        a: 'no'
+        a: "it provides a starting reason for the conclusion"
+      - q: "Can a valid argument have a false conclusion?"
+        a: "yes, if at least one premise is false"
+        refs: "logic-validity"
+      - q: "Can an invalid argument have a true conclusion?"
+        refs: "logic-validity"
+        a: "yes; its premises do not guarantee that conclusion"
+      - q: "What does soundness guarantee about a conclusion?"
+        a: "it is true"
+        refs: "logic-soundness"
+      - q: "What makes a formal proof checkable?"
+        refs: "logic-proof-systems"
+        a: "each step follows a specified inference rule"
+      - q: "Does consistency alone guarantee every truth can be proved?"
+        a: "no"
+        refs: "logic-incompleteness-intro"
       sources:
       - title: Open Logic Project
         url: https://openlogicproject.org/

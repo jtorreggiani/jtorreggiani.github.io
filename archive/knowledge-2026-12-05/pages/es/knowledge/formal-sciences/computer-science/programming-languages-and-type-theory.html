@@ -1,0 +1,249 @@
+---
+layout: topic
+topic: programming-languages-and-type-theory
+subdiscipline: computer-science
+discipline: formal-sciences
+lang: es
+knowledge_ref: formal-sciences/computer-science/programming-languages-and-type-theory
+title: Lenguajes de programación y teoría de tipos
+description: Semántica, sistemas de tipo, y lo que un tipo realmente garantiza.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>Un lenguaje de programación es una notación para la computación lo suficientemente precisa como para que una máquina pueda ejecutarlo, y este tema estudia la notación misma: lo que significa el texto de un programa, y lo que se puede saber sobre un programa antes de que se ejecute.La única idea que lo lleva es que el significado y las garantías pueden ser dadas por reglas tan exactas como las propias del programa — reglas para evaluar una expresión, y reglas para asignarlo un tipo — por lo que las afirmaciones como "este programa no puede estrellarse de esa manera" se convierten en cosas que probar en lugar de esperar.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Sintaxis y semántica</h3>
+<p class="concept-claim">Un idioma <em>sintaxis</em> es qué cadenas de símbolos cuentan como programas, fijados por un <em>gramática</em> — normas para la creación de frases más grandes de las más pequeñas; <em>semántica</em> es lo que significan esos programas, y los dos están separados: una oración puede ser gramatical y todavía tonterías.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué decide una gramática sobre una cuerda?</dt>
+<dd>si cuenta como un programa en absoluto {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué asigna la semántica a un programa sintácticamente válido?</dt>
+<dd>su significado — lo que hace al correr {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Puede un programa ser gramatical y sin sentido?</dt>
+<dd>sí — la sintaxis no fija el sentido {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es el análisis?</dt>
+<dd>recuperar la estructura de frases de un programa de su texto {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué las gramáticas definen frases grandes de frases más pequeñas?</dt>
+<dd>por lo que el significado se puede asignar pieza por pieza, por estructura {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Semántica operacional</h3>
+<p class="concept-claim">La semántica operativa da sentido a las reglas de evaluación: pequeños pasos que reescriben una expresión hacia una <em>valor</em>, una expresión que no puede dar un paso más; el significado de un programa es la secuencia de pasos que sus fuerzas de texto — la misma regla paso a paso-seguimiento que define el cálculo, ahora aplicada a la notación.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cuál es el valor de la semántica operativa?</dt>
+<dd>una expresión que no puede ser evaluada más adelante {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace un pequeño paso?</dt>
+<dd>reescribe la expresión por una regla exacta {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es una expresión que no es un valor pero que no tiene ninguna regla aplicable?</dt>
+<dd>atascada — la imagen formal de un accidente {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo lo hace? <var>(2 + 3) &times; 4</var> ¿Evaluar en pequeños pasos?</dt>
+<dd><var>(2+3)&times;4 &rarr; 5&times;4 &rarr; 20</var> {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">El cálculo lambda</h3>
+<p class="concept-claim">El cálculo lambda es el lenguaje mínimo bajo todos ellos: nada más que variables, función-construcción (λ<var>x</var>.<var>body</var>), y la aplicación de la función, con una regla de evaluación —
+      <em>reducción beta</em>, sustituyendo el argumento para la variable unida — sin embargo, calcula todo lo que una máquina de Turing puede.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cuáles son las tres formas de expresión del cálculo lambda?</dt>
+<dd>variable, abstracción λ<var>x</var>.<var>e</var>, aplicación {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace la reducción beta?</dt>
+<dd>sustituye el argumento para la variable ligada en el cuerpo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace (λ<var>x</var>.<var>x</var>+1) 5 ¿reducir a?</dt>
+<dd>6 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuánto puede calcular el cálculo lambda?</dt>
+<dd>exactamente lo que una máquina de Turing puede {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo aparece una función de dos argumentos en el cálculo de lambda?</dt>
+<dd>como una función que devuelve una función — λ<var>x</var>.&lambda;<var>y</var>.<var>e</var> {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Vinculación y ámbito de aplicación</h3>
+<p class="concept-claim">Una variable <em>alcance</em> es la región de texto donde su nombre se refiere a una determinada vinculante; <em>Ámbito léxico</em> esa región es leída fuera de la estructura del programa, por lo que el significado de un nombre se fija donde se escribe la función, no donde se llama.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué fija el significado de un nombre bajo el alcance léxico?</dt>
+<dd>donde se escribe la función {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es una variable libre?</dt>
+<dd>uno no ligado dentro de la expresión a mano {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>In &lambda;<var>x</var>.<var>x</var> + <var>y</var>, ¿qué variable es libre?</dt>
+<dd><var>y</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es un cierre?</dt>
+<dd>una función empaquetada con las fijaciones que se escribió entre {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué la sustitución renombra variables unidas cuando es necesario?</dt>
+<dd>para evitar que una variable libre sea capturada por un aglutinante {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Tipos como predicciones</h3>
+<p class="concept-claim">A <em>tipo</em> clasifica las expresiones por el tipo de valor que producirán, y un <em>sistema de tipo</em> es un conjunto de reglas asignando tipos de estructura solamente — una predicción sobre cada ejecución del programa, hecha sin ejecutarlo ni una sola vez.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué predice el tipo de expresión?</dt>
+<dd>el tipo de valor que cada ejecución producirá {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué entrada necesita el tipo de verificación que no necesita la prueba?</dt>
+<dd>ninguno adicional — sólo el texto del programa {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué tipo de función <var>A &rarr; B</var> ¿Decir?</dt>
+<dd>an <var>A</var>, devuelve un <var>B</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿En qué se diferencia la comprobación de las pruebas en la cobertura?</dt>
+<dd>control cubre todas las carreras; una prueba cubre una {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es la inferencia de tipo?</dt>
+<dd>los tipos que deducen los verificadores nunca se escriben {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Sonido: los programas bien mecanografiados no se atascan</h3>
+<p class="concept-claim">Un sistema de tipo es <em>sonido</em> cuando sus predicciones nunca se equivocan, probado en dos mitades — <em>Progresos</em>: una expresión bien tecleada es un valor o puede dar un paso; <em>conservación</em>: un paso mantiene el tipo — que juntos descartan llegar a una expresión atascada.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué garantiza el progreso de una expresión bien mecanografiada?</dt>
+<dd>es un valor o puede dar un paso {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué garantiza la preservación a través de un paso?</dt>
+<dd>el tipo permanece igual {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué excluyen los dos lemas conjuntamente?</dt>
+<dd>un programa bien escrito que nunca se atasca {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Promete la solidez que se detiene un programa?</dt>
+<dd>No, sólo que nunca se atasca {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Promete la solidez que la respuesta es la que querías?</dt>
+<dd>no — los tipos limitan la bondad, no la corrección {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Comprobación estática y dinámica</h3>
+<p class="concept-claim">La comprobación estática rechaza los programas incorrectos de tipo antes de cualquier ejecución; la comprobación dinámica de etiquetas valores y fallas en el momento del mal uso — un comercio de certeza temprana contra la flexibilidad, ya que cada verificador estático debe rechazar algunos programas que de hecho se ejecutarían bien.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cuándo un verificador estático detecta un error de tipo?</dt>
+<dd>antes de que el programa se ejecute {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuándo lo atrapa un control dinámico?</dt>
+<dd>en el momento en que el valor es mal utilizado, a mitad de carrera {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué un verificador estático debe rechazar algunos programas finos?</dt>
+<dd>Las preguntas exactas sobre el comportamiento son indecibles, por lo que se aproximan con seguridad {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué lleva un lenguaje dinámico en el tiempo de ejecución que uno estático puede arrojar?</dt>
+<dd>una etiqueta de tipo en cada valor {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Polimorfismo</h3>
+<p class="concept-claim">El polimorfismo permite que una definición lleve muchos tipos: una función como obras inversas <em>para todos</em> tipos de elementos porque nunca mira dentro de un elemento — y que la ignorancia limita su comportamiento, ya que una función de tipo "para todos <var>A</var>,
+      <var>A &rarr; A</var>" sólo puede ser la identidad.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué hace que el trabajo a la inversa en las listas de cualquier cosa?</dt>
+<dd>nunca inspecciona los elementos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es la única función de tipo "para todos <var>A</var>, <var>A &rarr; A</var>"?</dt>
+<dd>la identidad {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué un tipo polimórfico puede restringir el comportamiento tan fuertemente?</dt>
+<dd>la función debe funcionar idénticamente para cada tipo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué ahorra el polimorfismo al escribir una versión por tipo?</dt>
+<dd>una definición, revisada una vez, reutilizada en todas partes {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">La correspondencia Curry-Howard</h3>
+<p class="concept-claim">Tipos se alinean con proposiciones y programas con pruebas: un valor de tipo <var>A &rarr; B</var> es un método para convertir la evidencia de
+      <var>A</var> como prueba de <var>B</var>, que es exactamente lo que una prueba de una implicación es — por lo que el tipo de verificación de un programa es la comprobación de una prueba, y los asistentes de prueba se basan precisamente en esto.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿A qué corresponde un tipo bajo Curry-Howard?</dt>
+<dd>una propuesta {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿A qué corresponde un programa de ese tipo?</dt>
+<dd>una prueba de la proposición {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué conjuntivo lógico coincide con el tipo de función?</dt>
+<dd>implicancia {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué coincide con el tipo de pareja?</dt>
+<dd>conjuntion {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿ A qué corresponde un tipo vacío — sin valores —?</dt>
+<dd>una proposición imposible de probar {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Práctica</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Beta-reduce (λ<var>f</var>.&lambda;<var>x</var>.<var>f</var> (<var>f</var> <var>x</var>)) (&lambda;<var>y</var>.<var>y</var>+1) 3 a valor.</p>
+<p class="problem-drills">Perforaciones: sustitución como motor único de evaluación.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Aplicar la abstracción externa: sustituir λ<var>y</var>.<var>y</var>+1 <var>f</var>, dando λ<var>x</var>.(&lambda;<var>y</var>.<var>y</var>+1) ((&lambda;<var>y</var>.<var>y</var>+1) <var>x</var>).</li>
+<li>Aplicar a 3: sustituir 3 por <var>x</var>, dando (λ<var>y</var>.<var>y</var>+1) ((&lambda;<var>y</var>.<var>y</var>+1) 3).</li>
+<li>Reducir la aplicación interna: (λ<var>y</var>.<var>y</var>+1) 3 &rarr; 4.</li>
+<li>Reducir el exterior: (λ<var>y</var>.<var>y</var>+1) 4 &rarr; 5.</li>
+<li>Valor: 5. El primer argumento fue aplicado dos veces — el término es la función "hacerlo dos veces".</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Asignar un tipo a la función de composición λ<var>f</var>.&lambda;<var>g</var>.&lambda;<var>x</var>.<var>f</var> (<var>g</var> <var>x</var>).</p>
+<p class="problem-drills">Perforaciones: leer un tipo fuera de la estructura de un término, el propio razonamiento del verificador.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Dar <var>x</var> un tipo desconocido <var>A</var>.</li>
+<li><var>g</var> se aplica a <var>x</var>, so <var>g</var> : <var>A &rarr; B</var> para algunos <var>B</var>.</li>
+<li><var>f</var> se aplica a <var>g</var> <var>x</var> : <var>B</var>, so <var>f</var> : <var>B &rarr; C</var>.</li>
+<li>El cuerpo <var>f</var> (<var>g</var> <var>x</var>) tiene tipo <var>C</var>, so &lambda;<var>x</var>.&hellip; : <var>A &rarr; C</var>.</li>
+<li>Ensamblando los tres ligantes: (<var>B &rarr; C</var>) &rarr; (<var>A &rarr; B</var>) &rarr; (<var>A &rarr; C</var>) — para todos <var>A</var>, <var>B</var>, <var>C</var>.</li>
+<li>Bajo Curry-Howard esta es la prueba de que las cadenas de implicación: de <var>B</var>&rArr;<var>C</var> y <var>A</var>&rArr;<var>B</var>, concluir <var>A</var>&rArr;<var>C</var>.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Rastrear donde el alcance léxico obtiene su respuesta: <var>a</var> = 10; definir <var>f</var>(<var>x</var>) = <var>x</var> + <var>a</var>; dentro de otra función donde <var>a</var> = 99, llamada <var>f</var>(1).</p>
+<p class="problem-drills">Taladros: sitio de definición versus sitio de llamada, la pregunta de alcance en miniatura.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li><var>f</var>el cuerpo menciona <var>a</var> libre; el alcance léxico lo resuelve cuando <var>f</var> está escrito.</li>
+<li>Ahí, <var>a</var> = 10, y <var>f</var> está empaquetado con esa unión — un cierre.</li>
+<li>En el sitio de llamadas <var>a</var> = 99, pero las fijaciones del sitio de llamada son irrelevantes para <var>f</var>Es el cuerpo.</li>
+<li><var>f</var>(1) = 1 + 10 = 11, no 100.</li>
+<li>Bajo la alternativa histórica —la resolución de nombres en el sitio de llamadas— la respuesta dependería silenciosamente de cada persona que llama, razón por la cual ganó el alcance léxico.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Usando pares como conjunciones, escriba el programa que demuestra "<var>A</var> y <var>B</var> implica <var>B</var> y <var>A</var>".</p>
+<p class="problem-drills">Perforaciones: Curry-Howard utilizado en la ira — una prueba como un programa pequeño.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>La propuesta dice como un tipo: (<var>A</var> &times; <var>B</var>) &rarr; (<var>B</var> &times; <var>A</var>), con × el tipo de par.</li>
+<li>Un programa de ese tipo toma un par y debe devolver un par, intercambiado.</li>
+<li>Escríbelo: λ<var>p</var>. (segundo <var>p</var>, primero <var>p</var>).</li>
+<li>Comprobación: segundo <var>p</var> : <var>B</var>, primero <var>p</var> : <var>A</var>, por lo que el resultado es <var>B</var> &times; <var>A</var>Bien escrito.</li>
+<li>El tipo de programa comprueba, por lo que la propuesta se demuestra — el verificador era el verificador de pruebas.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li>Benjamin Pierce, <cite>Tipos y lenguajes de programación</cite> — la semántica operativa, el progreso y la conservación, y el cálculo lambda, realizado rigurosamente.</li>
+<li>Harold Abelson y Gerald Jay Sussman, <cite>Estructura e interpretación de los programas informáticos</cite> — alcance, cierres y evaluación construidos desde cero.</li>
+<li>Robert Harper, <cite>Fundamentos prácticos para la programación de idiomas</cite> — la visión teórica de tipo que se lleva a cabo a través de todo un zoológico lingüístico.</li>
+<li>Philip Wadler, <cite>Proposiciones como tipos</cite> — la historia de Curry-Howard, contada para el programador.</li>
+</ul>

@@ -38,7 +38,7 @@
             },
             {
               "type": "explanation",
-              "content": "A logic program has exactly two kinds of clause &mdash; facts, which\n      assert an atomic sentence outright, and rules, which assert a head\n      conditional on a body of goals &mdash; and running the program means\n      posing a query for the system to prove from them.\n     {% include knowledge_citation.html %}",
+              "content": "The definite-clause core of Prolog uses facts and rules. A fact has no body; a rule has a head that follows if its body goals hold. A query asks the system to find a proof and any variable bindings that make the goals succeed. {% include knowledge_citation.html refs=\"prolog-basics\" %}",
               "id": "block_5_1_2"
             },
             {
@@ -54,7 +54,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "that <var>tom</var> is a parent of <var>bob</var>, unconditionally {% include knowledge_citation.html %}",
+                      "content": "that <var>tom</var> is a parent of <var>bob</var>, unconditionally {% include knowledge_citation.html refs=\"prolog-basics\" %}",
                       "id": "block_5_1_3_1_2"
                     }
                   ],
@@ -70,7 +70,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "head holds if every goal in the body holds {% include knowledge_citation.html %}",
+                      "content": "head holds if every goal in the body holds {% include knowledge_citation.html refs=\"prolog-basics\" %}",
                       "id": "block_5_1_3_2_2"
                     }
                   ],
@@ -86,7 +86,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a conditional, written backwards {% include knowledge_citation.html %}",
+                      "content": "a conditional, written backwards {% include knowledge_citation.html refs=\"prolog-basics\" %}",
                       "id": "block_5_1_3_3_2"
                     }
                   ],
@@ -102,7 +102,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a goal the system tries to prove from the program {% include knowledge_citation.html %}",
+                      "content": "a goal the system tries to prove from the program {% include knowledge_citation.html refs=\"prolog-basics\" %}",
                       "id": "block_5_1_3_4_2"
                     }
                   ],
@@ -118,7 +118,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "\"and\" {% include knowledge_citation.html %}",
+                      "content": "\"and\" {% include knowledge_citation.html refs=\"prolog-basics\" %}",
                       "id": "block_5_1_3_5_2"
                     }
                   ],
@@ -134,7 +134,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "variables capitalized, constants lowercase {% include knowledge_citation.html %}",
+                      "content": "variables begin with an uppercase letter or underscore; ordinary unquoted atom names begin lowercase, while constants also include numbers and quoted atoms {% include knowledge_citation.html refs=\"prolog-syntax\" %}",
                       "id": "block_5_1_3_6_2"
                     }
                   ],
@@ -151,12 +151,12 @@
           "blocks": [
             {
               "type": "concept_title",
-              "content": "Horn clauses: the restriction that buys speed",
+              "content": "Horn and definite clauses",
               "id": "block_5_2_1"
             },
             {
               "type": "explanation",
-              "content": "Facts and rules are Horn clauses &mdash; clauses with at most one\n      positive conclusion; giving up full predicate logic's freedom (no\n      disjunctive heads, no unrestricted negation) is what makes proof search\n      efficient enough to be a programming language.\n     {% include knowledge_citation.html %}",
+              "content": "A Horn clause has at most one positive literal; a definite clause has exactly one. The latter gives a rule one head to prove from its body, enabling a directed proof procedure. This restriction simplifies execution but does not guarantee that every query runs quickly or terminates. {% include knowledge_citation.html refs=\"prolog-definite-clauses,prolog-sld\" %}",
               "id": "block_5_2_2"
             },
             {
@@ -172,7 +172,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "at most one positive (head) literal {% include knowledge_citation.html %}",
+                      "content": "at most one positive (head) literal {% include knowledge_citation.html refs=\"prolog-definite-clauses\" %}",
                       "id": "block_5_2_3_1_2"
                     }
                   ],
@@ -183,12 +183,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "Can a Prolog rule conclude \"A or B\"?",
+                      "content": "Can a definite clause have the disjunctive head “A or B”?",
                       "id": "block_5_2_3_2_1"
                     },
                     {
                       "type": "answer",
-                      "content": "no &mdash; one head only {% include knowledge_citation.html %}",
+                      "content": "no &mdash; one head only {% include knowledge_citation.html refs=\"prolog-definite-clauses\" %}",
                       "id": "block_5_2_3_2_2"
                     }
                   ],
@@ -204,7 +204,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a fact {% include knowledge_citation.html %}",
+                      "content": "a fact {% include knowledge_citation.html refs=\"prolog-definite-clauses\" %}",
                       "id": "block_5_2_3_3_2"
                     }
                   ],
@@ -220,7 +220,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "it makes proof search efficient and directed {% include knowledge_citation.html %}",
+                      "content": "a single head supports a simple, directed procedure: prove that head by proving its body {% include knowledge_citation.html refs=\"prolog-definite-clauses\" %}",
                       "id": "block_5_2_3_4_2"
                     }
                   ],
@@ -236,7 +236,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "universal quantification {% include knowledge_citation.html %}",
+                      "content": "universal quantification {% include knowledge_citation.html refs=\"prolog-relational-clauses\" %}",
                       "id": "block_5_2_3_5_2"
                     }
                   ],
@@ -258,7 +258,7 @@
             },
             {
               "type": "explanation",
-              "content": "Unification is two-way pattern matching: it finds a substitution for\n      variables making two terms identical &mdash; <var>parent(X, bob)</var>\n      unifies with <var>parent(tom, bob)</var> by X = tom &mdash; and it is\n      the single mechanism behind parameter passing, binding, and data\n      construction.\n     {% include knowledge_citation.html %}",
+              "content": "Unification is two-way pattern matching: it finds a substitution for\n      variables making two terms identical &mdash; <var>parent(X, bob)</var>\n      unifies with <var>parent(tom, bob)</var> by X = tom &mdash; and it is\n      the single mechanism behind parameter passing, binding, and data\n      construction.\n     {% include knowledge_citation.html refs=\"prolog-unification\" %}",
               "id": "block_5_3_2"
             },
             {
@@ -274,7 +274,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a substitution making both terms identical {% include knowledge_citation.html %}",
+                      "content": "a substitution making both terms identical {% include knowledge_citation.html refs=\"prolog-unification\" %}",
                       "id": "block_5_3_3_1_2"
                     }
                   ],
@@ -290,7 +290,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "yes: X = tom, Y = bob {% include knowledge_citation.html %}",
+                      "content": "yes: X = tom, Y = bob {% include knowledge_citation.html refs=\"prolog-unification\" %}",
                       "id": "block_5_3_3_2_2"
                     }
                   ],
@@ -306,7 +306,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no &mdash; distinct constants never match {% include knowledge_citation.html %}",
+                      "content": "no &mdash; distinct constants never match {% include knowledge_citation.html refs=\"prolog-unification\" %}",
                       "id": "block_5_3_3_3_2"
                     }
                   ],
@@ -322,7 +322,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "yes &mdash; they become aliases of one another {% include knowledge_citation.html %}",
+                      "content": "yes &mdash; they become aliases of one another {% include knowledge_citation.html refs=\"prolog-unification\" %}",
                       "id": "block_5_3_3_4_2"
                     }
                   ],
@@ -338,7 +338,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the substitution that binds no more than necessary {% include knowledge_citation.html %}",
+                      "content": "the substitution that binds no more than necessary {% include knowledge_citation.html refs=\"prolog-relational-clauses\" %}",
                       "id": "block_5_3_3_5_2"
                     }
                   ],
@@ -354,7 +354,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "variables may appear, and bind, on both sides {% include knowledge_citation.html %}",
+                      "content": "variables may appear, and bind, on both sides {% include knowledge_citation.html refs=\"prolog-unification\" %}",
                       "id": "block_5_3_3_6_2"
                     }
                   ],
@@ -376,7 +376,7 @@
             },
             {
               "type": "explanation",
-              "content": "Resolution is a single inference rule that cancels a goal against a\n      clause head when the two unify, replacing the goal with the clause's\n      body; it generalizes modus ponens, and repeating it until no goals\n      remain is the entire execution model.\n     {% include knowledge_citation.html %}",
+              "content": "In SLD-resolution, the selected goal is unified with a fresh instance of a clause head. The goal is replaced by the clause body, and the substitution is applied throughout the remaining goals. Reaching the empty goal establishes success, with the accumulated bindings giving the answer. {% include knowledge_citation.html refs=\"prolog-sld\" %}",
               "id": "block_5_4_2"
             },
             {
@@ -392,7 +392,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "replaces it with the body of a unifying clause {% include knowledge_citation.html %}",
+                      "content": "unifies a selected goal with a clause head, substitutes throughout the goals, and replaces the selected goal with the clause body {% include knowledge_citation.html refs=\"prolog-sld\" %}",
                       "id": "block_5_4_3_1_2"
                     }
                   ],
@@ -408,7 +408,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "when no goals remain {% include knowledge_citation.html %}",
+                      "content": "when no goals remain {% include knowledge_citation.html refs=\"prolog-sld\" %}",
                       "id": "block_5_4_3_2_2"
                     }
                   ],
@@ -419,12 +419,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What propositional rule does resolving a goal against a fact resemble?",
+                      "content": "What happens when the selected goal resolves against a matching fact?",
                       "id": "block_5_4_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "modus ponens {% include knowledge_citation.html %}",
+                      "content": "the goal is discharged without adding body goals, because a fact has an empty body {% include knowledge_citation.html refs=\"prolog-sld\" %}",
                       "id": "block_5_4_3_3_2"
                     }
                   ],
@@ -440,7 +440,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the accumulated variable bindings {% include knowledge_citation.html %}",
+                      "content": "the accumulated variable bindings {% include knowledge_citation.html refs=\"prolog-sld\" %}",
                       "id": "block_5_4_3_4_2"
                     }
                   ],
@@ -456,7 +456,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "by refutation &mdash; the negated query yields a contradiction {% include knowledge_citation.html %}",
+                      "content": "by refutation &mdash; the negated query yields a contradiction {% include knowledge_citation.html refs=\"prolog-sld\" %}",
                       "id": "block_5_4_3_5_2"
                     }
                   ],
@@ -478,7 +478,7 @@
             },
             {
               "type": "explanation",
-              "content": "Prolog tries clauses top to bottom and goals left to right, diving\n      depth-first; on failure it backtracks &mdash; undoes the latest bindings\n      and tries the next clause &mdash; so clause order changes efficiency and\n      even termination, which is where the clean logic meets the machine.\n     {% include knowledge_citation.html %}",
+              "content": "Prolog tries clauses top to bottom and goals left to right, diving\n      depth-first; on failure it backtracks &mdash; undoes the latest bindings\n      and tries the next clause &mdash; so clause order changes efficiency and\n      even termination, which is where the clean logic meets the machine.\n     {% include knowledge_citation.html refs=\"prolog-search,prolog-sld\" %}",
               "id": "block_5_5_2"
             },
             {
@@ -494,7 +494,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "top to bottom, as written {% include knowledge_citation.html %}",
+                      "content": "top to bottom, as written {% include knowledge_citation.html refs=\"prolog-search,prolog-sld\" %}",
                       "id": "block_5_5_3_1_2"
                     }
                   ],
@@ -510,7 +510,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "left to right {% include knowledge_citation.html %}",
+                      "content": "left to right {% include knowledge_citation.html refs=\"prolog-search,prolog-sld\" %}",
                       "id": "block_5_5_3_2_2"
                     }
                   ],
@@ -526,7 +526,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the bindings made since the last choice point {% include knowledge_citation.html %}",
+                      "content": "the bindings made since the last choice point {% include knowledge_citation.html refs=\"prolog-search,prolog-sld\" %}",
                       "id": "block_5_5_3_3_2"
                     }
                   ],
@@ -542,7 +542,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "yes &mdash; depth-first search can dive forever {% include knowledge_citation.html %}",
+                      "content": "yes &mdash; depth-first search can dive forever {% include knowledge_citation.html refs=\"prolog-search,prolog-sld\" %}",
                       "id": "block_5_5_3_4_2"
                     }
                   ],
@@ -558,7 +558,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "force backtracking after a success {% include knowledge_citation.html %}",
+                      "content": "force backtracking after a success {% include knowledge_citation.html refs=\"prolog-search,prolog-sld\" %}",
                       "id": "block_5_5_3_5_2"
                     }
                   ],
@@ -574,7 +574,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "before the recursive clause {% include knowledge_citation.html %}",
+                      "content": "usually before the recursive clause; this is a useful heuristic, not a termination guarantee {% include knowledge_citation.html refs=\"prolog-search,prolog-sld\" %}",
                       "id": "block_5_5_3_6_2"
                     }
                   ],
@@ -596,7 +596,7 @@
             },
             {
               "type": "explanation",
-              "content": "Every clause has two readings &mdash; declarative (a logical statement\n      about the relation) and procedural (a recipe for the search) &mdash; and\n      good logic programming keeps both true at once, because a relation\n      unlike a function can be queried in any direction.\n     {% include knowledge_citation.html %}",
+              "content": "A definite clause has a declarative reading as a logical implication and a procedural reading as instructions for proving its head. Relational predicates such as append can support several input/output patterns. Whether a particular query succeeds or terminates also depends on the predicate and the search strategy. {% include knowledge_citation.html refs=\"prolog-definite-clauses,prolog-append\" %}",
               "id": "block_5_6_2"
             },
             {
@@ -612,7 +612,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a true statement about the relation {% include knowledge_citation.html %}",
+                      "content": "a logical claim that the head holds whenever the body holds {% include knowledge_citation.html refs=\"prolog-definite-clauses,prolog-append\" %}",
                       "id": "block_5_6_3_1_2"
                     }
                   ],
@@ -628,7 +628,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a recipe: to prove the head, prove the body in order {% include knowledge_citation.html %}",
+                      "content": "a recipe: to prove the head, prove the body in order {% include knowledge_citation.html refs=\"prolog-definite-clauses,prolog-append\" %}",
                       "id": "block_5_6_3_2_2"
                     }
                   ],
@@ -639,12 +639,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What can <var>append(X, Y, [1,2])</var> compute that a function could not?",
+                      "content": "What does <var>append(X, Y, [1,2])</var> enumerate with the usual relational definition?",
                       "id": "block_5_6_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "every split of the list, run backwards {% include knowledge_citation.html %}",
+                      "content": "every split of the list, run backwards {% include knowledge_citation.html refs=\"prolog-definite-clauses,prolog-append\" %}",
                       "id": "block_5_6_3_3_2"
                     }
                   ],
@@ -660,7 +660,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "any argument may be left as an unbound variable {% include knowledge_citation.html %}",
+                      "content": "unification can solve for variables in different argument positions, when the predicate supports those query patterns {% include knowledge_citation.html refs=\"prolog-definite-clauses,prolog-append\" %}",
                       "id": "block_5_6_3_4_2"
                     }
                   ],
@@ -676,7 +676,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "when clause order makes a true relation loop {% include knowledge_citation.html %}",
+                      "content": "when clause order makes a true relation loop {% include knowledge_citation.html refs=\"prolog-sld\" %}",
                       "id": "block_5_6_3_5_2"
                     }
                   ],
@@ -698,7 +698,7 @@
             },
             {
               "type": "explanation",
-              "content": "Prolog's \"not\" means \"I could not prove it\": under the closed-world\n      assumption &mdash; that the program states everything true &mdash;\n      failure to prove counts as falsity, which is useful and correct exactly\n      as far as that assumption is.\n     {% include knowledge_citation.html %}",
+              "content": "Prolog’s negation as failure succeeds when the attempted goal finitely fails; it does not succeed merely because a search has not finished. The closed-world assumption treats underivable ground claims as false. To use this sensibly, check that the knowledge is sufficiently complete and that negated calls are grounded and terminate. {% include knowledge_citation.html refs=\"prolog-finite-failure,prolog-negation,prolog-closed-world\" %}",
               "id": "block_5_7_2"
             },
             {
@@ -714,7 +714,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "that the proof search for the goal fails {% include knowledge_citation.html %}",
+                      "content": "that attempting to prove the goal ends in finite failure {% include knowledge_citation.html refs=\"prolog-finite-failure\" %}",
                       "id": "block_5_7_3_1_2"
                     }
                   ],
@@ -730,7 +730,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "anything not derivable from the program is false {% include knowledge_citation.html %}",
+                      "content": "anything not derivable from the program is false {% include knowledge_citation.html refs=\"prolog-negation,prolog-closed-world\" %}",
                       "id": "block_5_7_3_2_2"
                     }
                   ],
@@ -741,12 +741,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "When does negation as failure give wrong answers?",
+                      "content": "What can make negation as failure disagree with the intended meaning?",
                       "id": "block_5_7_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "when the program is missing true facts {% include knowledge_citation.html %}",
+                      "content": "missing true facts or calling a negated goal with unbound variables; a nonterminating inner search may produce no answer at all {% include knowledge_citation.html refs=\"prolog-negation,prolog-finite-failure\" %}",
                       "id": "block_5_7_3_3_2"
                     }
                   ],
@@ -762,7 +762,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no &mdash; unprovable is weaker than false {% include knowledge_citation.html %}",
+                      "content": "no &mdash; unprovable is weaker than false {% include knowledge_citation.html refs=\"prolog-negation,prolog-closed-world\" %}",
                       "id": "block_5_7_3_4_2"
                     }
                   ],
@@ -778,7 +778,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "unbound variables make its meaning shift to \"no instance provable\" {% include knowledge_citation.html %}",
+                      "content": "unbound variables make its meaning shift to \"no instance provable\" {% include knowledge_citation.html refs=\"prolog-negation,prolog-closed-world\" %}",
                       "id": "block_5_7_3_5_2"
                     }
                   ],
@@ -860,7 +860,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"prolog-sld,prolog-unification\" kind=\"method\" %}",
                   "id": "block_7_1_3_3"
                 }
               ],
@@ -923,7 +923,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"prolog-unification,prolog-relational-clauses\" kind=\"method\" %}",
                   "id": "block_7_2_3_3"
                 }
               ],
@@ -991,7 +991,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"prolog-append,prolog-search\" kind=\"method\" %}",
                   "id": "block_7_3_3_3"
                 }
               ],

@@ -1,0 +1,174 @@
+---
+layout: topic
+topic: version-control-and-collaboration
+subdiscipline: software-engineering
+discipline: applied-sciences/engineering
+lang: es
+knowledge_ref: applied-sciences/engineering/software-engineering/version-control-and-collaboration
+title: Control de versiones y colaboración
+description: Git, ramificación, revisión y trabajo en equipo.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>El control de versiones permite comparar, coordinar e investigar la historia de un proyecto. Los cambios guardados registran su desarrollo y las líneas de trabajo separadas permiten explorar o contribuir sin sustituir de inmediato cambios ajenos. La idea central es que una historia útil explica decisiones además de conservar estados anteriores. {% include knowledge_citation.html %}</p>
+<p>Los temas conectan instantáneas y áreas de trabajo con ramas, integración, publicación y revisión. Examinar el registro ayuda a localizar cambios y entender efectos. Las contribuciones pequeñas y claras permiten seguir tanto qué cambió como por qué. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Commits: historia como instantáneas</h3>
+<p class="concept-claim">Un commit es una instantánea guardada de todo el proyecto más un mensaje y un puntero al commit antes de él, por lo que la historia forma una cadena — y, una vez que el trabajo se divide, un gráfico.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es un registro de confirmación del proyecto?</dt>
+<dd>una instantánea de todos sus archivos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué vincula a uno a la historia?</dt>
+<dd>un puntero a su comisión principal {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cómo se identifica un compromiso en git?</dt>
+<dd>por un hash de su contenido {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué cambiar un viejo compromiso cambia su identidad?</dt>
+<dd>el hash cubre el contenido {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué produce la comparación de dos commits?</dt>
+<dd>una diferencia de lo que cambió entre ellos {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Las tres áreas</h3>
+<p class="concept-claim">Git separa sus archivos editables (el árbol de trabajo), el conjunto de cambios que ha marcado para el siguiente commit (el área de puesta en escena), y el historial permanente (el repositorio) — la puesta en escena es lo que permite que una sesión se convierta en varios commits limpio.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Dónde viven sus ediciones antes de cualquier comando git?</dt>
+<dd>el árbol de trabajo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace? <var>git add</var> do?</dt>
+<dd>mueve un cambio en el área de puesta en escena {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace? <var>git commit</var> tomar su contenido de?</dt>
+<dd>el área de parada, no el árbol de trabajo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué poner en escena sólo una parte de tus ediciones?</dt>
+<dd>dividir una sesión en compromisos centrados {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Sucursales</h3>
+<p class="concept-claim">Una rama es sólo un nombre móvil apuntando a un commit; crear uno es libre, y cometer mueve el nombre hacia adelante — que es por lo que líneas paralelas de trabajo no cuestan nada hasta que deben ser combinados.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es una rama, concretamente?</dt>
+<dd>un puntero nombrado a una confirmación {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué sucede con la rama actual cuando se compromete?</dt>
+<dd>avanza hacia el nuevo compromiso {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué crear una sucursal es barato?</dt>
+<dd>escribe un puntero, no copia nada {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es lo que cambia al revisar una sucursal?</dt>
+<dd>el árbol de trabajo, a la instantánea de ese commit {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es un buen alcance para una sucursal?</dt>
+<dd>un cambio con un propósito {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Fusión y conflictos</h3>
+<p class="concept-claim">Una fusión crea un compromiso con dos padres, combinando dos líneas de trabajo; un conflicto es git admitir que ambas líneas cambiaron el mismo texto y sólo un humano sabe qué significado sobrevive.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cuántos padres tiene un commit de fusión?</dt>
+<dd>dos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuándo ocurre un conflicto de fusión?</dt>
+<dd>ambas ramas cambiaron las mismas líneas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Puede git resolver un conflicto en sí?</dt>
+<dd>no — no puede juzgar la intención {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué debe verificar después de resolver un conflicto?</dt>
+<dd>el código combinado sigue construyendo y supera las pruebas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace que los conflictos sean más raros?</dt>
+<dd>pequeñas ramas se fusionan a menudo {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Rebase versus fusión</h3>
+<p class="concept-claim">Rebase reproduce sus compromisos en la parte superior de otra rama, reescribiéndolos en nuevos compromisos con una historia de línea recta; el comercio es una historia más limpia contra la regla de que la historia compartida nunca debe ser reescrita.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué hace la rebase a sus compromisos?</dt>
+<dd>los recrea en una nueva base {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué rebase da que la fusión no?</dt>
+<dd>un historial en línea recta {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué nunca rebase compromete otros ya tienen?</dt>
+<dd>su historia y la tuya ahora no están de acuerdo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué registros de lo que realmente sucedió: fusión o rebase?</dt>
+<dd>fusión {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Remotas y sincronización</h3>
+<p class="concept-claim">Cada clon es una copia completa de la historia; un remoto es otra copia con la que se compromete el intercambio: la búsqueda te trae sus compromisos, empuja envía el tuyo, y nada se sincroniza a menos que lo pidas.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué contiene un clon?</dt>
+<dd>la historia completa, no sólo los últimos archivos {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace? <var>fetch</var> do?</dt>
+<dd>descarga el control remoto sin cambiar su trabajo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es <var>pull</var>?</dt>
+<dd>obtener seguido de la fusión en su rama {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué puede rechazarse un empujón?</dt>
+<dd>el control remoto te ha comprometido a faltar {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">La historia como herramienta</h3>
+<p class="concept-claim">Un mensaje de confirmación indica por qué se hizo un cambio, porque el diff ya muestra qué; buenos mensajes convierten la historia en la mejor documentación del sistema y le permiten buscar como evidencia.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué debería explicar un mensaje de confirmación?</dt>
+<dd>por qué se hizo el cambio {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace? <var>git blame</var> ¿Te hablo de una línea?</dt>
+<dd>la comisión y autor que por última vez la tocó {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace? <var>git bisect</var> ¿Encontrar?</dt>
+<dd>el primer delito en el que se ha producido una ruptura {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace que el bisectriz se desvíe rápidamente? <var>n</var> ¿Compromisos?</dt>
+<dd>búsqueda binaria - sobre registro <var>n</var> controles {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué responde el control de la versión en un incidente?</dt>
+<dd>lo que cambió justo antes de que esto se rompiera {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Revisión del código</h3>
+<p class="concept-claim">Review es un segundo lector que comprueba un cambio antes de unirse a la historia compartida; su rendimiento es más alto en pequeños cambios, y sus productos reales son conocimientos compartidos y un estándar legible, no sólo los errores capturados.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Por qué los cambios pequeños obtienen mejores críticas?</dt>
+<dd>el revisor puede realmente mantenerlos en mente {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué debería comentar un revisor además de los errores?</dt>
+<dd>claridad para el siguiente lector {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Quién aprende de una crítica?</dt>
+<dd>autor y revisor {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es lo que la revisión se difunde a través de un equipo?</dt>
+<dd>conocimiento del código que nadie posee {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué tono mantiene útil la revisión?</dt>
+<dd>comentarios sobre el código, nunca el autor {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li>Scott Chacon y Ben Straub, <cite>Pro Git</cite> — la referencia estándar, más fuerte sobre lo que git realmente almacena.</li>
+<li>Titus Winters, Tom Manshreck, y Hyrum Wright, <cite>Ingeniería de software en Google</cite> — revisión de códigos y colaboración como práctica de ingeniería a escala.</li>
+<li>David Thomas y Andrew Hunt, <cite>El programador pragmático</cite> — control de versiones como disciplina diaria, no como herramienta de emergencia.</li>
+</ul>

@@ -38,7 +38,7 @@
             },
             {
               "type": "explanation",
-              "content": "La numeración de Gödel asigna a cada fórmula y a cada derivación un número natural único, por lo que las declaraciones sobre las pruebas se convierten en declaraciones sobre los números, y un sistema que puede hablar de números puede hablar de sí mismo.\n     {% include knowledge_citation.html %}",
+              "content": "La numeración de Gödel codifica fórmulas y derivaciones finitas como números naturales. Con una codificación efectiva y suficiente aritmética para representar la comprobación de pruebas, una teoría puede expresar afirmaciones sobre sus propias fórmulas y pruebas. La codificación sola no basta; la teoría también debe permitir el razonamiento pertinente sobre números. {% include knowledge_citation.html refs=\"logic-godel-numbering,logic-godel-theorems\" %}",
               "id": "block_5_1_2"
             },
             {
@@ -54,7 +54,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "un número natural único {% include knowledge_citation.html %}",
+                      "content": "un número natural único {% include knowledge_citation.html refs=\"logic-godel-numbering,logic-godel-theorems\" %}",
                       "id": "block_5_1_3_1_2"
                     }
                   ],
@@ -70,7 +70,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "declaraciones sobre números {% include knowledge_citation.html %}",
+                      "content": "declaraciones sobre números {% include knowledge_citation.html refs=\"logic-godel-numbering,logic-godel-theorems\" %}",
                       "id": "block_5_1_3_2_2"
                     }
                   ],
@@ -86,7 +86,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "sus propias fórmulas se convierten en objetos de los que puede hablar {% include knowledge_citation.html %}",
+                      "content": "sus propias fórmulas se convierten en objetos de los que puede hablar {% include knowledge_citation.html refs=\"logic-godel-numbering,logic-godel-theorems\" %}",
                       "id": "block_5_1_3_3_2"
                     }
                   ],
@@ -102,7 +102,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "prueba-control de sí mismo {% include knowledge_citation.html %}",
+                      "content": "prueba-control de sí mismo {% include knowledge_citation.html refs=\"logic-godel-numbering,logic-godel-theorems\" %}",
                       "id": "block_5_1_3_4_2"
                     }
                   ],
@@ -113,12 +113,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿ Qué hecho moderno hace que la arithmetización no sea sorprendente?",
+                      "content": "¿Qué idea similar permite a una máquina universal simular otras máquinas?",
                       "id": "block_5_1_3_5_1"
                     },
                     {
                       "type": "answer",
-                      "content": "programas y datos son sólo bytes {% include knowledge_citation.html %}",
+                      "content": "una descripción finita de una máquina puede codificarse como datos de entrada {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_1_3_5_2"
                     }
                   ],
@@ -140,7 +140,7 @@
             },
             {
               "type": "explanation",
-              "content": "Usando la codificación, Gödel construyó una frase <var>G</var> que en efecto dice \"esta frase no es demostrable en este sistema\"; si el sistema es coherente puede probar que ninguno de los dos <var>G</var> nor ¬<var>G</var>, por lo que cualquier sistema formal consistente que contenga suficiente aritmética es incompleto.\n     {% include knowledge_citation.html %}",
+              "content": "Toda teoría consistente y efectivamente axiomatizada que contenga suficiente aritmética es incompleta: deja algún enunciado sin decidir. El enunciado autorreferente original de Gödel requiere una hipótesis más fuerte para establecer ambas direcciones de la independencia. El refinamiento de Rosser obtiene un enunciado independiente usando solo la consistencia. {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-incompleteness-intro\" %}",
               "id": "block_5_2_2"
             },
             {
@@ -156,7 +156,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "su propia improbabilidad en el sistema {% include knowledge_citation.html %}",
+                      "content": "su propia improbabilidad en el sistema {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-incompleteness-intro\" %}",
                       "id": "block_5_2_3_1_2"
                     }
                   ],
@@ -172,7 +172,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "probaría una falsedad sobre sí mismo {% include knowledge_citation.html %}",
+                      "content": "bajo las hipótesis habituales de codificación y aritmética, sería inconsistente {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-incompleteness-intro\" %}",
                       "id": "block_5_2_3_2_2"
                     }
                   ],
@@ -188,7 +188,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "indecibles en (independientemente de) el sistema {% include knowledge_citation.html %}",
+                      "content": "indecibles en (independientemente de) el sistema {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-incompleteness-intro\" %}",
                       "id": "block_5_2_3_3_2"
                     }
                   ],
@@ -204,7 +204,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "consistentes que contienen suficiente aritmética {% include knowledge_citation.html %}",
+                      "content": "teorías consistentes y efectivamente axiomatizadas con suficiente aritmética, como las extensiones de la aritmética de Robinson Q {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-incompleteness-intro\" %}",
                       "id": "block_5_2_3_4_2"
                     }
                   ],
@@ -220,7 +220,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no — el sistema ampliado tiene su propia sentencia Gödel {% include knowledge_citation.html %}",
+                      "content": "no; una extensión consistente que siga siendo efectivamente axiomatizada aún cumple las hipótesis del teorema de incompletitud {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-incompleteness-intro\" %}",
                       "id": "block_5_2_3_5_2"
                     }
                   ],
@@ -236,7 +236,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "No —que se refiere únicamente a la lógica, se refiere a las teorías aritméticas {% include knowledge_citation.html %}",
+                      "content": "No —que se refiere únicamente a la lógica, se refiere a las teorías aritméticas {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-incompleteness-intro\" %}",
                       "id": "block_5_2_3_6_2"
                     }
                   ],
@@ -258,7 +258,7 @@
             },
             {
               "type": "explanation",
-              "content": "La declaración \"este sistema es consistente\" puede ser escrita como una frase aritmética, y el segundo teorema de Gödel dice que un sistema consistente de la fuerza requerida no puede probarlo — un sistema no puede certificar su propia fiabilidad.\n     {% include knowledge_citation.html %}",
+              "content": "Para una extensión consistente y efectivamente axiomatizada de la aritmética de Peano, el segundo teorema de incompletitud impide demostrar su enunciado aritmético habitual de consistencia. Importa la elección del predicado de demostrabilidad: debe satisfacer las condiciones de derivabilidad del teorema. El resultado no impide demostrar la consistencia en una teoría más fuerte. {% include knowledge_citation.html refs=\"logic-godel-theorems\" %}",
               "id": "block_5_3_2"
             },
             {
@@ -269,12 +269,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Qué puede no probar un sistema consistente de fuerza suficiente sobre sí mismo?",
+                      "content": "Bajo las hipótesis del segundo teorema, ¿qué enunciado habitual no puede demostrar una teoría consistente?",
                       "id": "block_5_3_3_1_1"
                     },
                     {
                       "type": "answer",
-                      "content": "su propia coherencia {% include knowledge_citation.html %}",
+                      "content": "su propia coherencia {% include knowledge_citation.html refs=\"logic-godel-theorems\" %}",
                       "id": "block_5_3_3_1_2"
                     }
                   ],
@@ -290,7 +290,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "ningún código de número prueba de una contradicción {% include knowledge_citation.html %}",
+                      "content": "ningún código de número prueba de una contradicción {% include knowledge_citation.html refs=\"logic-godel-theorems\" %}",
                       "id": "block_5_3_3_2_2"
                     }
                   ],
@@ -306,7 +306,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "Demostrar que las matemáticas son consistentes por medios elementales {% include knowledge_citation.html %}",
+                      "content": "Demostrar que las matemáticas son consistentes por medios elementales {% include knowledge_citation.html refs=\"logic-godel-theorems\" %}",
                       "id": "block_5_3_3_3_2"
                     }
                   ],
@@ -322,7 +322,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "Sí — la barra está sólo en la auto-certificación {% include knowledge_citation.html %}",
+                      "content": "sí, en algunos casos; el teorema no excluye tales pruebas relativas de consistencia {% include knowledge_citation.html refs=\"logic-godel-theorems\" %}",
                       "id": "block_5_3_3_4_2"
                     }
                   ],
@@ -333,12 +333,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Qué revelaría realmente un sistema que demuestra su propia consistencia?",
+                      "content": "Si se cumplen las demás hipótesis del segundo teorema, ¿qué se sigue de demostrar internamente el enunciado habitual de consistencia?",
                       "id": "block_5_3_3_5_1"
                     },
                     {
                       "type": "answer",
-                      "content": "que es inconsistente {% include knowledge_citation.html %}",
+                      "content": "que es inconsistente {% include knowledge_citation.html refs=\"logic-godel-theorems\" %}",
                       "id": "block_5_3_3_5_2"
                     }
                   ],
@@ -360,7 +360,7 @@
             },
             {
               "type": "explanation",
-              "content": "Una máquina de Turing es una tabla finita de estados que conduce una cabeza de lectura/escritura sobre una cinta sin acotar; es el modelo honesto más simple de \"procedimiento mecánico\", y medios computables computables por alguna máquina de Turing.\n     {% include knowledge_citation.html %}",
+              "content": "Una máquina de Turing tiene un conjunto finito de estados, un alfabeto de cinta finito e instrucciones que controlan un cabezal de lectura y escritura sobre una cinta ilimitada. Su regla de transición especifica cómo el estado actual y el símbolo leído determinan la siguiente acción. Una función es computable por Turing cuando alguna máquina así la calcula. {% include knowledge_citation.html refs=\"logic-turing-machines\" %}",
               "id": "block_5_4_2"
             },
             {
@@ -371,12 +371,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Cuáles son los dos componentes de una máquina Turing?",
+                      "content": "¿Qué partes principales componen el modelo de máquina de Turing?",
                       "id": "block_5_4_3_1_1"
                     },
                     {
                       "type": "answer",
-                      "content": "una tabla de estado finito y una cinta sin acotar {% include knowledge_citation.html %}",
+                      "content": "control e instrucciones finitos, un alfabeto finito y una cinta ilimitada con un cabezal de lectura y escritura {% include knowledge_citation.html refs=\"logic-turing-machines\" %}",
                       "id": "block_5_4_3_1_2"
                     }
                   ],
@@ -392,7 +392,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "leer, escribir, mover una celda, cambiar de estado {% include knowledge_citation.html %}",
+                      "content": "leer el símbolo actual, escribir un símbolo, actualizar el estado y mover el cabezal según las instrucciones; algunas convenciones permiten también no moverlo {% include knowledge_citation.html refs=\"logic-turing-machines\" %}",
                       "id": "block_5_4_3_2_2"
                     }
                   ],
@@ -408,7 +408,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "alguna máquina de Turing lo calcula {% include knowledge_citation.html %}",
+                      "content": "alguna máquina de Turing lo calcula {% include knowledge_citation.html refs=\"logic-church-turing\" %}",
                       "id": "block_5_4_3_3_2"
                     }
                   ],
@@ -424,7 +424,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "ningún límite fijo se ajusta a cada cálculo {% include knowledge_citation.html %}",
+                      "content": "ningún límite fijo se ajusta a cada cálculo {% include knowledge_citation.html refs=\"logic-turing-machines\" %}",
                       "id": "block_5_4_3_4_2"
                     }
                   ],
@@ -440,7 +440,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "uno que funciona cualquier máquina de su descripción {% include knowledge_citation.html %}",
+                      "content": "uno que funciona cualquier máquina de su descripción {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_4_3_5_2"
                     }
                   ],
@@ -462,7 +462,7 @@
             },
             {
               "type": "explanation",
-              "content": "Cada intento independiente de formalizar \"mecánicamente computable\" — máquinas Turing, cálculo lambda de Church, funciones recursivas — resultó calcular exactamente las mismas funciones; la tesis toma esta convergencia como evidencia de que la noción informal ha sido capturada.\n     {% include knowledge_citation.html %}",
+              "content": "Las máquinas de Turing, el cálculo lambda y las funciones recursivas generales caracterizan la misma clase de funciones computables. La tesis de Church–Turing identifica esta clase formal con lo que puede calcular un método mecánico efectivo. Su equivalencia es evidencia matemática a favor de la tesis, no una prueba que equipare una definición formal con una noción informal. {% include knowledge_citation.html refs=\"logic-church-turing\" %}",
               "id": "block_5_5_2"
             },
             {
@@ -478,7 +478,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "exactamente las mismas funciones computables {% include knowledge_citation.html %}",
+                      "content": "exactamente las mismas funciones computables {% include knowledge_citation.html refs=\"logic-church-turing\" %}",
                       "id": "block_5_5_3_1_2"
                     }
                   ],
@@ -494,7 +494,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "computabilidad mecánica es computabilidad Turing {% include knowledge_citation.html %}",
+                      "content": "computabilidad mecánica es computabilidad Turing {% include knowledge_citation.html refs=\"logic-church-turing\" %}",
                       "id": "block_5_5_3_2_2"
                     }
                   ],
@@ -510,7 +510,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "un lado es informal, nada que probar de {% include knowledge_citation.html %}",
+                      "content": "un lado es informal, nada que probar de {% include knowledge_citation.html refs=\"logic-church-turing\" %}",
                       "id": "block_5_5_3_3_2"
                     }
                   ],
@@ -521,12 +521,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Qué licencias de la tesis de todos modos?",
+                      "content": "¿Qué apoya la tesis?",
                       "id": "block_5_5_3_4_1"
                     },
                     {
                       "type": "answer",
-                      "content": "todos los modelos propuestos han estado de acuerdo con el resto {% include knowledge_citation.html %}",
+                      "content": "la convergencia de modelos formales desarrollados de forma independiente y los análisis del cálculo efectivo {% include knowledge_citation.html refs=\"logic-church-turing\" %}",
                       "id": "block_5_5_3_4_2"
                     }
                   ],
@@ -542,7 +542,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "ninguna máquina significa ningún algoritmo de cualquier tipo {% include knowledge_citation.html %}",
+                      "content": "si ninguna máquina de Turing resuelve el problema, tampoco lo hace ningún método mecánico efectivo, suponiendo la tesis {% include knowledge_citation.html refs=\"logic-church-turing\" %}",
                       "id": "block_5_5_3_5_2"
                     }
                   ],
@@ -564,7 +564,7 @@
             },
             {
               "type": "explanation",
-              "content": "Ningún programa puede decidir, para cada programa y entrada, si ese programa eventualmente se detiene; la prueba alimenta una hipotética copia de detener-decidir una copia retorcida de sí mismo y deriva una contradicción — el mismo movimiento diagonal que Gödel, ejecutar en máquinas.\n     {% include knowledge_citation.html %}",
+              "content": "Ningún programa puede decidir, para cada programa y entrada, si ese programa eventualmente se detiene; la prueba alimenta una hipotética copia de detener-decidir una copia retorcida de sí mismo y deriva una contradicción — el mismo movimiento diagonal que Gödel, ejecutar en máquinas.\n     {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
               "id": "block_5_6_2"
             },
             {
@@ -580,7 +580,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "¿Se detendrá este programa en esta entrada? {% include knowledge_citation.html %}",
+                      "content": "¿Se detendrá este programa en esta entrada? {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_6_3_1_2"
                     }
                   ],
@@ -596,7 +596,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "Ningún algoritmo lo decide para todos los casos {% include knowledge_citation.html %}",
+                      "content": "Ningún algoritmo lo decide para todos los casos {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_6_3_2_2"
                     }
                   ],
@@ -612,7 +612,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "un programa que hace lo contrario de su comportamiento predicho en sí mismo {% include knowledge_citation.html %}",
+                      "content": "un programa que hace lo contrario de su comportamiento predicho en sí mismo {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_6_3_3_2"
                     }
                   ],
@@ -628,7 +628,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no — sólo para todos los programas de manera uniforme {% include knowledge_citation.html %}",
+                      "content": "no — sólo para todos los programas de manera uniforme {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_6_3_4_2"
                     }
                   ],
@@ -644,7 +644,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "el primer teorema de incompletitud {% include knowledge_citation.html %}",
+                      "content": "el primer teorema de incompletitud {% include knowledge_citation.html refs=\"logic-godel-theorems,logic-undecidability\" %}",
                       "id": "block_5_6_3_5_2"
                     }
                   ],
@@ -666,7 +666,7 @@
             },
             {
               "type": "explanation",
-              "content": "Una reducción convierte un problema en otro: si resolver el problema B le permitiría resolver el problema de detener, entonces B es indecible también — y por esta ruta la indecibilidad se propaga a equivalencia de programa, validez de primer orden, y casi todas las preguntas interesantes sobre el comportamiento del programa.\n     {% include knowledge_citation.html %}",
+              "content": "Una reducción computable convierte instancias de un problema en instancias de otro conservando la respuesta. Si un decisor del problema B permitiera así decidir el problema de la parada, B sería indecidible. Este método establece límites para la validez de primer orden y para decidir si dos programas arbitrarios calculan la misma función parcial. {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
               "id": "block_5_7_2"
             },
             {
@@ -682,7 +682,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a B-solver resolvería el problema de detener {% include knowledge_citation.html %}",
+                      "content": "a B-solver resolvería el problema de detener {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_7_3_1_2"
                     }
                   ],
@@ -698,7 +698,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "del problema conocido-duro a B {% include knowledge_citation.html %}",
+                      "content": "del problema conocido-duro a B {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_7_3_2_2"
                     }
                   ],
@@ -709,12 +709,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Es \"estos dos programas se comportan de manera idéntica?\"",
+                      "content": "¿Puede un algoritmo decidir si dos programas cualesquiera calculan la misma función parcial?",
                       "id": "block_5_7_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "no — el desbloqueo se reduce {% include knowledge_citation.html %}",
+                      "content": "no; compara un programa que siempre diverge con otro que simula una ejecución dada y devuelve 0 solo si esta termina {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_7_3_3_2"
                     }
                   ],
@@ -730,7 +730,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "es indecible — no existe un procedimiento de decisión {% include knowledge_citation.html %}",
+                      "content": "es indecible — no existe un procedimiento de decisión {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_7_3_4_2"
                     }
                   ],
@@ -746,7 +746,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "fórmulas válidas se encuentran; las inválidas pueden buscar para siempre {% include knowledge_citation.html %}",
+                      "content": "la enumeración sistemática de pruebas acaba encontrando los enunciados válidos; no tiene por qué terminar para los inválidos {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_7_3_5_2"
                     }
                   ],
@@ -768,7 +768,7 @@
             },
             {
               "type": "explanation",
-              "content": "Los teoremas ataron lo que los métodos mecánicos uniformes pueden hacer, no lo que se puede saber: herramientas prácticas esquivan la pared aceptando respuestas de tres vías (sí, no, renunciar), restringiendo los programas considerados, o estableciendo límites de tiempo, por lo que existen chequeras de tipo y analizadores estáticos a pesar de Turing.\n     {% include knowledge_citation.html %}",
+              "content": "El análisis útil de programas sigue siendo posible pese a la indecidibilidad. Las herramientas pueden aproximar el comportamiento e indicar incertidumbre, o restringir las entradas y propiedades que manejan. Un límite de tiempo también acota cuánto se ejecuta una herramienta, pero no demuestra que el programa analizado nunca terminaría. Cada garantía debe leerse teniendo presentes estos límites. {% include knowledge_citation.html refs=\"logic-static-analysis,logic-undecidability\" %}",
               "id": "block_5_8_2"
             },
             {
@@ -784,7 +784,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "métodos mecánicos uniformes, no el conocimiento mismo {% include knowledge_citation.html %}",
+                      "content": "lo que un único método efectivo puede resolver correctamente para todas las entradas de su dominio declarado {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_8_3_1_2"
                     }
                   ],
@@ -800,7 +800,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "permitir que \"sí\", \"no\", y \"no puede decir\" {% include knowledge_citation.html %}",
+                      "content": "permitir que \"sí\", \"no\", y \"no puede decir\" {% include knowledge_citation.html refs=\"logic-static-analysis\" %}",
                       "id": "block_5_8_3_2_2"
                     }
                   ],
@@ -811,12 +811,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Cómo ayuda restringir el lenguaje de entrada?",
+                      "content": "¿Puede restringir un problema formal hacerlo decidible?",
                       "id": "block_5_8_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "la pregunta restringida puede ser decidible {% include knowledge_citation.html %}",
+                      "content": "sí; por ejemplo, la aritmética solo con suma es decidible, a diferencia de una aritmética suficientemente expresiva con suma y multiplicación {% include knowledge_citation.html refs=\"logic-godel-theorems\" %}",
                       "id": "block_5_8_3_3_2"
                     }
                   ],
@@ -832,7 +832,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "un tiempo de espera demuestra lentitud, no no {% include knowledge_citation.html %}",
+                      "content": "un tiempo de espera demuestra lentitud, no no {% include knowledge_citation.html refs=\"logic-undecidability\" %}",
                       "id": "block_5_8_3_4_2"
                     }
                   ],
@@ -848,7 +848,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no — mapeó los límites de la formalización {% include knowledge_citation.html %}",
+                      "content": "no — mapeó los límites de la formalización {% include knowledge_citation.html refs=\"logic-incompleteness-intro\" %}",
                       "id": "block_5_8_3_5_2"
                     }
                   ],
@@ -930,7 +930,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-undecidability\" kind=\"method\" %}",
                   "id": "block_7_1_3_3"
                 }
               ],
@@ -944,7 +944,7 @@
           "blocks": [
             {
               "type": "problem_question",
-              "content": "Reconstruir el primer argumento de incompletitud de la frase\n      <var>G</var> = \"G no es demostrable en el sistema S\", asumiendo que S es consistente y prueba sólo verdades de aritmética.",
+              "content": "Esboza el argumento de incompletitud para una teoría S efectivamente axiomatizada con suficiente aritmética, suponiendo que S solo demuestra enunciados aritméticos verdaderos. Usa su enunciado habitual de Gödel <var>G</var>, que expresa su propia indemostrabilidad en S.",
               "id": "block_7_2_1"
             },
             {
@@ -990,7 +990,7 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "La prueba real de Gödel reemplaza \"proba solo verdades\" con condiciones de consistencia, pero este es el esqueleto.",
+                      "content": "Este esbozo supone corrección aritmética. Gödel debilitó esa hipótesis; la construcción modificada de Rosser establece incompletitud a partir de la consistencia sola.",
                       "id": "block_7_2_3_2_6"
                     }
                   ],
@@ -998,7 +998,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-godel-theorems\" kind=\"method\" %}",
                   "id": "block_7_2_3_3"
                 }
               ],
@@ -1058,7 +1058,7 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "La misma plantilla mata casi cualquier pregunta sobre lo que un programa eventualmente hará.",
+                      "content": "El paso esencial es la construcción que conserva la respuesta: un decisor de la pregunta sobre ERROR decidiría la parada. Otras propiedades requieren sus propias reducciones válidas.",
                       "id": "block_7_3_3_2_6"
                     }
                   ],
@@ -1066,7 +1066,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-undecidability\" kind=\"method\" %}",
                   "id": "block_7_3_3_3"
                 }
               ],
@@ -1080,7 +1080,7 @@
           "blocks": [
             {
               "type": "problem_question",
-              "content": "Un vendedor afirma que su analizador \"detecta todos los bucles infinitos en cualquier código JavaScript, sin falsas alarmas\". Diagnostique la reclamación.",
+              "content": "Un proveedor afirma que un analizador siempre devuelve un veredicto correcto de terminación para todo programa y entrada de un lenguaje Turing-completo, suponiendo memoria ilimitada. Evalúa la afirmación.",
               "id": "block_7_4_1"
             },
             {
@@ -1101,12 +1101,12 @@
                   "blocks": [
                     {
                       "type": "list_item",
-                      "content": "Señalar todas y sólo las ejecuciones sin corte de aire está decidiendo el problema de frenado, ya que JavaScript puede expresar cualquier máquina Turing.",
+                      "content": "Clasificar correctamente cada ejecución como terminante o no terminante, devolviendo siempre una respuesta, decidiría el problema de la parada.",
                       "id": "block_7_4_3_2_1"
                     },
                     {
                       "type": "list_item",
-                      "content": "Por el teorema de Turing y la tesis Iglesia-Turing, no existe tal analizador en ningún idioma o cadena de herramientas.",
+                      "content": "El teorema de la parada descarta ese algoritmo bajo el modelo de computación indicado.",
                       "id": "block_7_4_3_2_2"
                     },
                     {
@@ -1116,12 +1116,12 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "O bien se pierde algunos bucles infinitos (falsos negativos), o marca algún código de terminación (falsas alarmas), o responde \"desconocido\" a veces.",
+                      "content": "Una herramienta que abarque toda esa clase de entradas debe a veces errar, devolver «desconocido» o no terminar; restringir la clase de entradas cambia la afirmación.",
                       "id": "block_7_4_3_2_4"
                     },
                     {
                       "type": "list_item",
-                      "content": "Las herramientas honestas escogen un carril: patrones restringidos captados con sonido, o heurística con falsas alarmas. La pregunta correcta para el vendedor es cuál.",
+                      "content": "Una herramienta útil puede dar respuestas parciales correctas o garantías para casos restringidos. Comprueba qué entradas y resultados abarca exactamente su garantía.",
                       "id": "block_7_4_3_2_5"
                     }
                   ],
@@ -1129,7 +1129,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-undecidability,logic-static-analysis\" kind=\"method\" %}",
                   "id": "block_7_4_3_3"
                 }
               ],
@@ -1143,7 +1143,7 @@
           "blocks": [
             {
               "type": "problem_question",
-              "content": "Explicar por qué un sistema S que demuestra \"S es consistente\" sería malas noticias, no buenas noticias, utilizando el segundo teorema de la incompletitud.",
+              "content": "Sea S una extensión efectivamente axiomatizada de la aritmética de Peano que usa el enunciado habitual de consistencia. Explica qué se sigue si S demuestra ese enunciado, según el segundo teorema de incompletitud.",
               "id": "block_7_5_1"
             },
             {
@@ -1164,7 +1164,7 @@
                   "blocks": [
                     {
                       "type": "list_item",
-                      "content": "El teorema: si S es consistente (y lo suficientemente fuerte), S no puede demostrar su propia consistencia.",
+                      "content": "Fijadas estas hipótesis, si S es consistente, no puede demostrar su enunciado habitual de consistencia.",
                       "id": "block_7_5_3_2_1"
                     },
                     {
@@ -1192,7 +1192,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-godel-theorems,logic-deduction-rules\" kind=\"method\" %}",
                   "id": "block_7_5_3_3"
                 }
               ],
@@ -1236,7 +1236,7 @@
       "id": "block_9"
     }
   ],
-  "source_revision": "adc0bd936e499669dbd8282b06e4b126783caf47a297219c71f619e1ec633d31",
+  "source_revision": "6f5115e22ccf364ea25bf6cf1410e29546cad8f3e4940612854eb7dd6705fb27",
   "translation_method": "machine",
   "translation_model": "Helsinki-NLP/opus-mt-en-es"
 }

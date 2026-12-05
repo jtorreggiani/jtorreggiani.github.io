@@ -1,0 +1,53 @@
+---
+layout: topic
+discipline: applied-sciences/engineering
+subdiscipline: software-engineering
+topic: security
+title: Security
+description: 'Notes on Security in Joe Torreggiani''s knowledge base: Threat modeling,
+  cryptographic primitives, and common classes of flaw.'
+lang: en
+knowledge_ref: applied-sciences/engineering/software-engineering/security
+---
+{% include knowledge_locale.html %}
+<h2>The whole, before the parts</h2>
+<p>Software security reduces the chance and impact of unauthorized actions. It starts by identifying what needs protection and how boundaries could be crossed, then checks that controls actually enforce those boundaries. {% include knowledge_citation.html %}</p>
+<p>For example, a document service must let an owner read a private file while preventing another signed-in user from reading it. Recognizing a user is only one part of enforcing that rule. {% include knowledge_citation.html %}</p>
+<p>The concepts follow a request from checking identity to deciding whether the action is allowed, then limiting the access each part of the service receives. Together they connect the protection goal to enforceable boundaries. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminology and core concepts</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Authentication</h3>
+<p class="concept-claim">Authentication checks a claimed identity. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>Does knowing who someone is prove they may read any record?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Authorization</h3>
+<p class="concept-claim">Authorization determines whether an actor may perform an action on a resource. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What should a private-record request check after identity?</dt>
+<dd>permission to access that record {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Least privilege</h3>
+<p class="concept-claim">Least privilege gives only the permissions needed for a task. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>Why avoid giving every service administrator access?</dt>
+<dd>to limit damage from mistakes or compromise {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Practice</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">A signed-in user changes an order number in a URL and sees another customer’s order. What check is missing? {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Show the reasoning</summary>
+<p>The service checked identity but did not verify permission to access that particular order. Authorization must be enforced for the requested resource.</p>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li><a href="https://abseil.io/resources/swe-book">Software Engineering at Google</a> — background and further study for this introduction.</li>
+</ul>
+<p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

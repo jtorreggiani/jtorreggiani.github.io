@@ -38,7 +38,7 @@
             },
             {
               "type": "explanation",
-              "content": "A predicate names a property or relation, a term names an object, and\n      an atomic sentence applies a predicate to enough terms &mdash;\n      <var>Mortal(socrates)</var>, <var>Loves(ana, ben)</var> &mdash; giving\n      logic its first look inside the proposition.\n     {% include knowledge_citation.html %}",
+              "content": "A predicate expresses a property or relation, while terms refer to objects. Applying a predicate to the required number of terms forms an atomic formula; when it has no free variables, it is an atomic sentence, such as <var>Mortal(socrates)</var> or <var>Loves(ana, ben)</var>. {% include knowledge_citation.html refs=\"logic-predicates,logic-free-variables\" %}",
               "id": "block_5_1_2"
             },
             {
@@ -54,7 +54,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a property of a single object {% include knowledge_citation.html %}",
+                      "content": "a property of a single object {% include knowledge_citation.html refs=\"logic-predicates,logic-quantifier-order\" %}",
                       "id": "block_5_1_3_1_2"
                     }
                   ],
@@ -70,7 +70,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a relation between two objects {% include knowledge_citation.html %}",
+                      "content": "a relation between two objects {% include knowledge_citation.html refs=\"logic-predicates,logic-quantifier-order\" %}",
                       "id": "block_5_1_3_2_2"
                     }
                   ],
@@ -86,7 +86,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "terms naming objects {% include knowledge_citation.html %}",
+                      "content": "terms naming objects {% include knowledge_citation.html refs=\"logic-predicates,logic-quantifier-order\" %}",
                       "id": "block_5_1_3_3_2"
                     }
                   ],
@@ -102,7 +102,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "yes &mdash; loving is not always mutual {% include knowledge_citation.html %}",
+                      "content": "yes &mdash; loving is not always mutual {% include knowledge_citation.html refs=\"logic-predicates,logic-quantifier-order\" %}",
                       "id": "block_5_1_3_4_2"
                     }
                   ],
@@ -118,7 +118,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "only an unanalyzed letter {% include knowledge_citation.html %}",
+                      "content": "only an unanalyzed letter {% include knowledge_citation.html refs=\"logic-predicates,logic-quantifier-order\" %}",
                       "id": "block_5_1_3_5_2"
                     }
                   ],
@@ -140,7 +140,7 @@
             },
             {
               "type": "explanation",
-              "content": "A variable is a placeholder for an object, and a quantifier says how\n      many objects make the formula true: &forall;<var>x</var> (\"for all\")\n      claims every object does, &exist;<var>x</var> (\"there exists\") claims at\n      least one does.\n     {% include knowledge_citation.html %}",
+              "content": "A variable is a placeholder for an object, and a quantifier says how\n      many objects make the formula true: &forall;<var>x</var> (\"for all\")\n      claims every object does, &exist;<var>x</var> (\"there exists\") claims at\n      least one does.\n     {% include knowledge_citation.html refs=\"logic-predicates,logic-fol-truth\" %}",
               "id": "block_5_2_2"
             },
             {
@@ -156,7 +156,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "every object has property <var>P</var> {% include knowledge_citation.html %}",
+                      "content": "every object in the chosen domain has property <var>P</var> {% include knowledge_citation.html refs=\"logic-predicates,logic-fol-truth\" %}",
                       "id": "block_5_2_3_1_2"
                     }
                   ],
@@ -172,7 +172,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "at least one object has <var>P</var> {% include knowledge_citation.html %}",
+                      "content": "at least one object in the chosen domain has <var>P</var> {% include knowledge_citation.html refs=\"logic-predicates,logic-fol-truth\" %}",
                       "id": "block_5_2_3_2_2"
                     }
                   ],
@@ -188,7 +188,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "one is enough {% include knowledge_citation.html %}",
+                      "content": "one is enough {% include knowledge_citation.html refs=\"logic-predicates,logic-fol-truth\" %}",
                       "id": "block_5_2_3_3_2"
                     }
                   ],
@@ -204,7 +204,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "one counterexample object {% include knowledge_citation.html %}",
+                      "content": "one counterexample object {% include knowledge_citation.html refs=\"logic-predicates,logic-fol-truth\" %}",
                       "id": "block_5_2_3_4_2"
                     }
                   ],
@@ -220,7 +220,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a free variable {% include knowledge_citation.html %}",
+                      "content": "a free variable {% include knowledge_citation.html refs=\"logic-free-variables\" %}",
                       "id": "block_5_2_3_5_2"
                     }
                   ],
@@ -231,12 +231,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "Is a formula with a free variable true or false by itself?",
+                      "content": "What extra information is generally needed to evaluate an open formula in an interpretation?",
                       "id": "block_5_2_3_6_1"
                     },
                     {
                       "type": "answer",
-                      "content": "neither &mdash; it awaits a value {% include knowledge_citation.html %}",
+                      "content": "an assignment of objects to its free variables {% include knowledge_citation.html refs=\"logic-free-variables,logic-fol-truth\" %}",
                       "id": "block_5_2_3_6_2"
                     }
                   ],
@@ -258,7 +258,7 @@
             },
             {
               "type": "explanation",
-              "content": "The two standard shapes differ in their inner connective: \"all A are B\"\n      is &forall;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)),\n      while \"some A are B\" is &exist;<var>x</var>(<var>A</var>(<var>x</var>) &and; <var>B</var>(<var>x</var>))\n      &mdash; swapping the connectives is the classic translation blunder.\n     {% include knowledge_citation.html %}",
+              "content": "The two standard shapes differ in their inner connective: \"all A are B\"\n      is &forall;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)),\n      while \"some A are B\" is &exist;<var>x</var>(<var>A</var>(<var>x</var>) &and; <var>B</var>(<var>x</var>))\n      &mdash; swapping the connectives is the classic translation blunder.\n     {% include knowledge_citation.html refs=\"logic-single-quantifiers\" %}",
               "id": "block_5_3_2"
             },
             {
@@ -274,7 +274,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&rarr; {% include knowledge_citation.html %}",
+                      "content": "&rarr; {% include knowledge_citation.html refs=\"logic-single-quantifiers\" %}",
                       "id": "block_5_3_3_1_2"
                     }
                   ],
@@ -290,7 +290,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&and; {% include knowledge_citation.html %}",
+                      "content": "&and; {% include knowledge_citation.html refs=\"logic-single-quantifiers\" %}",
                       "id": "block_5_3_3_2_2"
                     }
                   ],
@@ -306,7 +306,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "truth via any non-<var>A</var> object {% include knowledge_citation.html %}",
+                      "content": "truth via any non-<var>A</var> object {% include knowledge_citation.html refs=\"logic-single-quantifiers\" %}",
                       "id": "block_5_3_3_3_2"
                     }
                   ],
@@ -322,7 +322,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "always &mdash; it is vacuously true {% include knowledge_citation.html %}",
+                      "content": "always &mdash; it is vacuously true {% include knowledge_citation.html refs=\"logic-single-quantifiers\" %}",
                       "id": "block_5_3_3_4_2"
                     }
                   ],
@@ -338,7 +338,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&forall;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; &not;<var>B</var>(<var>x</var>)) {% include knowledge_citation.html %}",
+                      "content": "&forall;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; &not;<var>B</var>(<var>x</var>)) {% include knowledge_citation.html refs=\"logic-single-quantifiers\" %}",
                       "id": "block_5_3_3_5_2"
                     }
                   ],
@@ -360,7 +360,7 @@
             },
             {
               "type": "explanation",
-              "content": "When quantifiers nest, their order is content:\n      &forall;<var>x</var>&exist;<var>y</var> <var>Loves</var>(<var>x</var>,<var>y</var>)\n      says everyone loves someone or other, while\n      &exist;<var>y</var>&forall;<var>x</var> <var>Loves</var>(<var>x</var>,<var>y</var>)\n      says one person is loved by everyone &mdash; the second claim is far stronger.\n     {% include knowledge_citation.html %}",
+              "content": "In a domain of people, &forall;<var>x</var>&exist;<var>y</var> <var>Loves</var>(<var>x</var>,<var>y</var>) allows a different beloved for each person. By contrast, &exist;<var>y</var>&forall;<var>x</var> <var>Loves</var>(<var>x</var>,<var>y</var>) requires someone loved by everyone. The second entails the first, but the reverse implication can fail. {% include knowledge_citation.html refs=\"logic-quantifier-order\" %}",
               "id": "block_5_4_2"
             },
             {
@@ -376,7 +376,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "yes &mdash; each <var>x</var> gets its own <var>y</var> {% include knowledge_citation.html %}",
+                      "content": "yes; different values of <var>x</var> may use different witnesses <var>y</var>, but need not {% include knowledge_citation.html refs=\"logic-quantifier-order\" %}",
                       "id": "block_5_4_3_1_2"
                     }
                   ],
@@ -392,7 +392,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no &mdash; one <var>y</var> must serve all <var>x</var> {% include knowledge_citation.html %}",
+                      "content": "no &mdash; one <var>y</var> must serve all <var>x</var> {% include knowledge_citation.html refs=\"logic-quantifier-order\" %}",
                       "id": "block_5_4_3_2_2"
                     }
                   ],
@@ -403,12 +403,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "Which implies which: &exist;&forall; or &forall;&exist;?",
+                      "content": "Which entails the other: &exist;<var>y</var>&forall;<var>x</var> <var>R</var>(<var>x</var>,<var>y</var>) or &forall;<var>x</var>&exist;<var>y</var> <var>R</var>(<var>x</var>,<var>y</var>)?",
                       "id": "block_5_4_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "&exist;&forall; implies &forall;&exist; {% include knowledge_citation.html %}",
+                      "content": "&exist;&forall; implies &forall;&exist; {% include knowledge_citation.html refs=\"logic-quantifier-order\" %}",
                       "id": "block_5_4_3_3_2"
                     }
                   ],
@@ -424,7 +424,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no &mdash; like quantifiers commute {% include knowledge_citation.html %}",
+                      "content": "no &mdash; like quantifiers commute {% include knowledge_citation.html refs=\"logic-quantifier-order\" %}",
                       "id": "block_5_4_3_4_2"
                     }
                   ],
@@ -440,7 +440,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&forall;<var>x</var>&exist;<var>y</var> {% include knowledge_citation.html %}",
+                      "content": "&forall;<var>x</var>&exist;<var>y</var> {% include knowledge_citation.html refs=\"logic-quantifier-order\" %}",
                       "id": "block_5_4_3_5_2"
                     }
                   ],
@@ -462,7 +462,7 @@
             },
             {
               "type": "explanation",
-              "content": "A negation pushes through a quantifier by flipping it: &not;&forall; becomes\n      &exist;&not;, and &not;&exist; becomes &forall;&not; &mdash; De Morgan's laws scaled up,\n      because &forall; behaves like a large conjunction and &exist; like a large disjunction.\n     {% include knowledge_citation.html %}",
+              "content": "A negation pushes through a quantifier by flipping it: &not;&forall; becomes\n      &exist;&not;, and &not;&exist; becomes &forall;&not; &mdash; De Morgan's laws scaled up,\n      because &forall; behaves like a large conjunction and &exist; like a large disjunction.\n     {% include knowledge_citation.html refs=\"logic-quantifier-negation\" %}",
               "id": "block_5_5_2"
             },
             {
@@ -478,7 +478,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&exist;<var>x</var> &not;<var>P</var>(<var>x</var>) {% include knowledge_citation.html %}",
+                      "content": "&exist;<var>x</var> &not;<var>P</var>(<var>x</var>) {% include knowledge_citation.html refs=\"logic-quantifier-negation\" %}",
                       "id": "block_5_5_3_1_2"
                     }
                   ],
@@ -494,7 +494,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&forall;<var>x</var> &not;<var>P</var>(<var>x</var>) {% include knowledge_citation.html %}",
+                      "content": "&forall;<var>x</var> &not;<var>P</var>(<var>x</var>) {% include knowledge_citation.html refs=\"logic-quantifier-negation\" %}",
                       "id": "block_5_5_3_2_2"
                     }
                   ],
@@ -510,7 +510,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "someone failed {% include knowledge_citation.html %}",
+                      "content": "someone did not pass {% include knowledge_citation.html refs=\"logic-quantifier-negation\" %}",
                       "id": "block_5_5_3_3_2"
                     }
                   ],
@@ -526,7 +526,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "it asserts <var>P</var> of every object at once {% include knowledge_citation.html %}",
+                      "content": "it asserts <var>P</var> of every object at once {% include knowledge_citation.html refs=\"logic-quantifier-negation\" %}",
                       "id": "block_5_5_3_4_2"
                     }
                   ],
@@ -542,7 +542,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&exist;<var>x</var>&forall;<var>y</var> &not;<var>R</var>(<var>x</var>,<var>y</var>) {% include knowledge_citation.html %}",
+                      "content": "&exist;<var>x</var>&forall;<var>y</var> &not;<var>R</var>(<var>x</var>,<var>y</var>) {% include knowledge_citation.html refs=\"logic-quantifier-negation\" %}",
                       "id": "block_5_5_3_5_2"
                     }
                   ],
@@ -564,7 +564,7 @@
             },
             {
               "type": "explanation",
-              "content": "A model is a chosen universe of objects plus an assignment of meaning to\n      every predicate and name; a formula is true or false only in a model,\n      and an argument is valid exactly when no model makes its premises true\n      and conclusion false.\n     {% include knowledge_citation.html %}",
+              "content": "An interpretation specifies a nonempty domain and what each name and predicate denotes. A sentence is evaluated in that interpretation; an open formula also needs values for its free variables. An interpretation satisfying a sentence is a model of it. An argument is valid when no interpretation makes all its premises true and its conclusion false. {% include knowledge_citation.html refs=\"logic-fol-truth,logic-fol-semantics\" %}",
               "id": "block_5_6_2"
             },
             {
@@ -575,12 +575,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What two things does a model fix?",
+                      "content": "What does an interpretation specify for the language used here?",
                       "id": "block_5_6_3_1_1"
                     },
                     {
                       "type": "answer",
-                      "content": "a universe of objects and the predicates' meanings {% include knowledge_citation.html %}",
+                      "content": "a nonempty domain, the object named by each name, and the objects or ordered tuples satisfying each predicate {% include knowledge_citation.html refs=\"logic-fol-truth,logic-fol-semantics\" %}",
                       "id": "block_5_6_3_1_2"
                     }
                   ],
@@ -596,7 +596,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "one model: premises true, conclusion false {% include knowledge_citation.html %}",
+                      "content": "one model: premises true, conclusion false {% include knowledge_citation.html refs=\"logic-fol-truth,logic-fol-semantics\" %}",
                       "id": "block_5_6_3_2_2"
                     }
                   ],
@@ -612,7 +612,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a countermodel {% include knowledge_citation.html %}",
+                      "content": "a countermodel {% include knowledge_citation.html refs=\"logic-fol-truth,logic-fol-semantics\" %}",
                       "id": "block_5_6_3_3_2"
                     }
                   ],
@@ -623,12 +623,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "Can the same formula be true in one model and false in another?",
+                      "content": "Can the same sentence be true in one interpretation and false in another?",
                       "id": "block_5_6_3_4_1"
                     },
                     {
                       "type": "answer",
-                      "content": "yes &mdash; unless it is valid or unsatisfiable {% include knowledge_citation.html %}",
+                      "content": "yes &mdash; unless it is valid or unsatisfiable {% include knowledge_citation.html refs=\"logic-fol-truth,logic-fol-semantics\" %}",
                       "id": "block_5_6_3_4_2"
                     }
                   ],
@@ -639,12 +639,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What does \"satisfiable\" mean?",
+                      "content": "What does it mean for a sentence to be satisfiable?",
                       "id": "block_5_6_3_5_1"
                     },
                     {
                       "type": "answer",
-                      "content": "true in at least one model {% include knowledge_citation.html %}",
+                      "content": "true in at least one model {% include knowledge_citation.html refs=\"logic-fol-truth,logic-fol-semantics\" %}",
                       "id": "block_5_6_3_5_2"
                     }
                   ],
@@ -660,7 +660,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "as small as one object, if that breaks the argument {% include knowledge_citation.html %}",
+                      "content": "as small as one object, if that breaks the argument {% include knowledge_citation.html refs=\"logic-countermodels\" %}",
                       "id": "block_5_6_3_6_2"
                     }
                   ],
@@ -682,7 +682,7 @@
             },
             {
               "type": "explanation",
-              "content": "The identity sign <var>x</var> = <var>y</var> says two terms name one\n      object, which is what lets logic count (\"at least two\", \"exactly one\");\n      relations themselves are classified by whether each object bears them to\n      itself (reflexive), both ways (symmetric), or along chains (transitive).\n     {% include knowledge_citation.html %}",
+              "content": "The identity sign <var>x</var> = <var>y</var> says two terms name one\n      object, which is what lets logic count (\"at least two\", \"exactly one\");\n      relations themselves are classified by whether each object bears them to\n      itself (reflexive), both ways (symmetric), or along chains (transitive).\n     {% include knowledge_citation.html refs=\"logic-identity,logic-relations\" %}",
               "id": "block_5_7_2"
             },
             {
@@ -698,7 +698,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "that <var>a</var> and <var>b</var> name the same object {% include knowledge_citation.html %}",
+                      "content": "that <var>a</var> and <var>b</var> name the same object {% include knowledge_citation.html refs=\"logic-identity,logic-relations\" %}",
                       "id": "block_5_7_3_1_2"
                     }
                   ],
@@ -714,7 +714,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&exist;<var>x</var>&exist;<var>y</var>(<var>P</var>(<var>x</var>) &and; <var>P</var>(<var>y</var>) &and; <var>x</var> &ne; <var>y</var>) {% include knowledge_citation.html %}",
+                      "content": "&exist;<var>x</var>&exist;<var>y</var>(<var>P</var>(<var>x</var>) &and; <var>P</var>(<var>y</var>) &and; <var>x</var> &ne; <var>y</var>) {% include knowledge_citation.html refs=\"logic-identity,logic-relations\" %}",
                       "id": "block_5_7_3_2_2"
                     }
                   ],
@@ -730,7 +730,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "every object bears it to itself {% include knowledge_citation.html %}",
+                      "content": "every object bears it to itself {% include knowledge_citation.html refs=\"logic-identity,logic-relations\" %}",
                       "id": "block_5_7_3_3_2"
                     }
                   ],
@@ -746,7 +746,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "<var>R</var>(<var>x</var>,<var>y</var>) always yields <var>R</var>(<var>y</var>,<var>x</var>) {% include knowledge_citation.html %}",
+                      "content": "<var>R</var>(<var>x</var>,<var>y</var>) always yields <var>R</var>(<var>y</var>,<var>x</var>) {% include knowledge_citation.html refs=\"logic-identity,logic-relations\" %}",
                       "id": "block_5_7_3_4_2"
                     }
                   ],
@@ -762,7 +762,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "<var>R</var>(<var>x</var>,<var>y</var>) and <var>R</var>(<var>y</var>,<var>z</var>) yield <var>R</var>(<var>x</var>,<var>z</var>) {% include knowledge_citation.html %}",
+                      "content": "<var>R</var>(<var>x</var>,<var>y</var>) and <var>R</var>(<var>y</var>,<var>z</var>) yield <var>R</var>(<var>x</var>,<var>z</var>) {% include knowledge_citation.html refs=\"logic-identity,logic-relations\" %}",
                       "id": "block_5_7_3_5_2"
                     }
                   ],
@@ -778,7 +778,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no &mdash; it is transitive but asymmetric {% include knowledge_citation.html %}",
+                      "content": "no; with heights measured on the same scale, <var>x</var> taller than <var>y</var> rules out <var>y</var> taller than <var>x</var> {% include knowledge_citation.html refs=\"logic-identity,logic-relations\" %}",
                       "id": "block_5_7_3_6_2"
                     }
                   ],
@@ -800,7 +800,7 @@
             },
             {
               "type": "explanation",
-              "content": "The truth-table method dies with quantifiers &mdash; a universe can be\n      infinite, so there is no finite list of rows to scan; validity can still\n      be demonstrated by derivation, but there is no all-purpose mechanical\n      test that settles every predicate-logic question either way.\n     {% include knowledge_citation.html %}",
+              "content": "First-order validity ranges over interpretations with domains of arbitrary size, including infinite ones, so a finite propositional truth table does not cover them. More strongly, first-order validity is undecidable: no algorithm always terminates with the correct yes-or-no answer. Valid arguments still have derivations in a sound and complete proof system. {% include knowledge_citation.html refs=\"logic-decision-problem,logic-fol-proofs\" %}",
               "id": "block_5_8_2"
             },
             {
@@ -811,12 +811,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "Why can't truth tables decide quantified formulas?",
+                      "content": "Why does a finite propositional truth table not test first-order validity in general?",
                       "id": "block_5_8_3_1_1"
                     },
                     {
                       "type": "answer",
-                      "content": "a universe may be infinite &mdash; no finite rows {% include knowledge_citation.html %}",
+                      "content": "it does not cover all interpretations over domains of arbitrary size, including infinite ones {% include knowledge_citation.html refs=\"logic-fol-truth,logic-fol-semantics\" %}",
                       "id": "block_5_8_3_1_2"
                     }
                   ],
@@ -832,7 +832,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "by a derivation from the premises {% include knowledge_citation.html %}",
+                      "content": "by deriving the conclusion from the premises using a sound proof system {% include knowledge_citation.html refs=\"logic-decision-problem,logic-fol-proofs\" %}",
                       "id": "block_5_8_3_2_2"
                     }
                   ],
@@ -848,7 +848,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "by exhibiting a countermodel {% include knowledge_citation.html %}",
+                      "content": "by exhibiting a countermodel {% include knowledge_citation.html refs=\"logic-countermodels\" %}",
                       "id": "block_5_8_3_3_2"
                     }
                   ],
@@ -864,7 +864,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no &mdash; unlike the propositional case {% include knowledge_citation.html %}",
+                      "content": "no &mdash; unlike the propositional case {% include knowledge_citation.html refs=\"logic-decision-problem,logic-fol-proofs\" %}",
                       "id": "block_5_8_3_4_2"
                     }
                   ],
@@ -941,7 +941,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-single-quantifiers\" kind=\"method\" %}",
                   "id": "block_7_1_3_3"
                 }
               ],
@@ -1004,7 +1004,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-quantifier-negation,logic-truth-tables\" kind=\"method\" %}",
                   "id": "block_7_2_3_3"
                 }
               ],
@@ -1072,7 +1072,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-countermodels,logic-single-quantifiers\" kind=\"method\" %}",
                   "id": "block_7_3_3_3"
                 }
               ],
@@ -1135,7 +1135,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-quantifier-order,logic-countermodels\" kind=\"method\" %}",
                   "id": "block_7_4_3_3"
                 }
               ],
@@ -1193,7 +1193,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-identity\" kind=\"method\" %}",
                   "id": "block_7_5_3_3"
                 }
               ],
@@ -1207,7 +1207,7 @@
           "blocks": [
             {
               "type": "problem_question",
-              "content": "Classify the relation \"is an ancestor of\" as reflexive, symmetric, or\n      transitive, with a one-line justification each.",
+              "content": "For the relation <var>x</var> &lt; <var>y</var> on integers, test reflexivity, symmetry, and transitivity. Justify each answer.",
               "id": "block_7_6_1"
             },
             {
@@ -1228,22 +1228,22 @@
                   "blocks": [
                     {
                       "type": "list_item",
-                      "content": "Reflexive? No one is their own ancestor. Not reflexive.",
+                      "content": "Not reflexive: no integer is less than itself.",
                       "id": "block_7_6_3_2_1"
                     },
                     {
                       "type": "list_item",
-                      "content": "Symmetric? An ancestor's descendant is not their ancestor. Not symmetric.",
+                      "content": "Not symmetric: 1 &lt; 2, but 2 &lt; 1 is false.",
                       "id": "block_7_6_3_2_2"
                     },
                     {
                       "type": "list_item",
-                      "content": "Transitive? An ancestor of my ancestor is my ancestor. Transitive.",
+                      "content": "Transitive: if <var>x</var> &lt; <var>y</var> and <var>y</var> &lt; <var>z</var>, then <var>x</var> &lt; <var>z</var>.",
                       "id": "block_7_6_3_2_3"
                     },
                     {
                       "type": "list_item",
-                      "content": "Summary: transitive only &mdash; like \"taller than\", unlike \"sibling of\".",
+                      "content": "Thus, among these three properties, the relation has transitivity only.",
                       "id": "block_7_6_3_2_4"
                     }
                   ],
@@ -1251,7 +1251,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-relations\" kind=\"method\" %}",
                   "id": "block_7_6_3_3"
                 }
               ],

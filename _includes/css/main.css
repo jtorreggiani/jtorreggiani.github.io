@@ -2667,7 +2667,6 @@ html.js.reveal-enabled .knowledge-index .section {
   outline: 2px solid var(--color-primary);
   outline-offset: .3rem;
 }
-.review-eligibility { font-size: .85rem; color: var(--color-text-muted); }
 
 .concept-list {
   list-style: none;
@@ -3018,13 +3017,9 @@ html.js.reveal-enabled .knowledge-index .section {
 
 /* Authored passages stay linked to their review items in reading and review modes. */
 .review-linked-chunk {
-  border-inline-start: 2px dotted var(--color-border-strong);
-  padding-inline-start: 1rem;
   scroll-margin-top: 6rem;
 }
 .review-linked-chunk:focus-within, .review-linked-chunk.chunk-selected {
-  border-inline-start-style: solid;
-  border-inline-start-color: var(--color-text);
   background: var(--color-bg-subtle);
 }
 
@@ -3032,17 +3027,24 @@ html.js.reveal-enabled .knowledge-index .section {
    The marker on the inline-start edge carries its schedule state, so the
    colour is a second signal -- the panel always states the schedule in words. */
 .review-item {
-  border-inline-start: 2px solid transparent;
-  padding-inline-start: .65rem;
-  margin-inline-start: -.65rem;
+  position: relative;
   scroll-margin-top: 6rem;
 }
-.review-item[data-review-state="due"] { border-inline-start-color: var(--color-border-strong); }
-.review-item[data-review-state="scheduled"] { border-inline-start-color: var(--color-border); }
+.review-item::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -.65rem;
+  width: 2px;
+  background: var(--review-marker-color, transparent);
+  pointer-events: none;
+}
+.review-item[data-review-state="due"] { --review-marker-color: var(--color-border-strong); }
+.review-item[data-review-state="scheduled"] { --review-marker-color: var(--color-border); }
 .review-item:focus-within { background: var(--color-bg-subtle); }
 .review-item.item-selected {
   background: var(--color-bg-subtle);
-  border-inline-start-color: var(--color-text);
+  --review-marker-color: var(--color-text);
 }
 .item-trigger {
   appearance: none; display: block; width: 100%; margin: 0; padding: .15rem 0;

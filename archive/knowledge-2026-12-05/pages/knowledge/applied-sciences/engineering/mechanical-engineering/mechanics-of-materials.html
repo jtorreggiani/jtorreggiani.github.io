@@ -1,0 +1,213 @@
+---
+layout: topic
+discipline: applied-sciences/engineering
+subdiscipline: mechanical-engineering
+topic: mechanics-of-materials
+title: Mechanics of Materials
+description: 'Notes on Mechanics of Materials in Joe Torreggiani''s knowledge base:
+  Stress, strain, and material failure.'
+lang: en
+knowledge_ref: applied-sciences/engineering/mechanical-engineering/mechanics-of-materials
+---
+{% include knowledge_locale.html %}
+<h2>The whole, before the parts</h2>
+<p>Mechanics of materials studies how solid parts carry loads and deform. Stress relates internal force to area, while strain relates deformation to an original dimension. These measures connect the behavior of a material to the geometry and loading of a particular part, within the assumptions of the model being used. {% include knowledge_citation.html %}</p>
+<p>The topics build from those measures to tension, twisting, bending, buckling, and repeated loading. Their common question is how a part responds and which limits matter for its intended use. Material properties, shape, supports, and loading must be considered together to explain the complete behavior. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminology and core concepts</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Stress: force spread over area</h3>
+<p class="concept-claim">Stress is load divided by the area carrying it; normal stress acts
+      perpendicular to the surface (pulling or pushing), shear stress acts
+      along it (sliding).
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What is the average axial stress in a 100 mm&sup2; bar pulled with 5 kN?</dt>
+<dd>50 MPa {% include knowledge_citation.html refs="mechanics-stress" %}</dd>
+</div>
+<div class="item"><dt>How does normal stress differ from shear stress in direction?</dt>
+<dd>normal is perpendicular to the surface, shear along it {% include knowledge_citation.html refs="mechanics-stress" %}</dd>
+</div>
+<div class="item"><dt>At fixed axial force and uniform loading, why does halving a bar's area double average stress?</dt>
+<dd>the same force spreads over half the area {% include knowledge_citation.html refs="mechanics-stress" %}</dd>
+</div>
+<div class="item"><dt>Why does stress, not force, decide whether material fails?</dt>
+<dd>failure is local: the material feels force per area {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What loading puts a rivet joining two sliding plates in shear?</dt>
+<dd>the plates pulling in opposite directions along the joint {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Strain: deformation made dimensionless</h3>
+<p class="concept-claim">Strain is the change in length divided by the original length, a pure
+      number, so a 1 m bar and a 1 km cable at the same strain are stretched
+      in exactly the same proportion.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>A 2 m rod stretches 1 mm &mdash; what is its strain?</dt>
+<dd>0.0005 {% include knowledge_citation.html refs="mechanics-stress" %}</dd>
+</div>
+<div class="item"><dt>What unit does strain carry?</dt>
+<dd>none; it is a ratio {% include knowledge_citation.html refs="mechanics-stress" %}</dd>
+</div>
+<div class="item"><dt>Why divide elongation by original length?</dt>
+<dd>so size drops out and only material behavior remains {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Two bars of one material, same stress, different lengths &mdash; which has larger strain?</dt>
+<dd>neither; strain is equal {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Hooke's law and Young's modulus</h3>
+<p class="concept-claim">In the working range stress is proportional to strain, and the
+      constant of proportionality, Young's modulus <var>E</var>, is the
+      material's stiffness &mdash; steel's is about 200 GPa, aluminum's
+      about a third of that.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does Young's modulus measure?</dt>
+<dd>stress per unit strain &mdash; material stiffness {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>In the linear elastic range, steel at 100 MPa with <var>E</var> = 200 GPa has what strain?</dt>
+<dd>0.0005 {% include knowledge_citation.html refs="mechanics-stress" %}</dd>
+</div>
+<div class="item"><dt>Does a stiffer material stretch more or less at a given stress?</dt>
+<dd>less {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is <var>E</var> a property of the part or the material?</dt>
+<dd>the material {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does swapping steel for aluminum, same geometry, do to deflection?</dt>
+<dd>roughly triples it {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Elastic limit, yield, and the stress-strain curve</h3>
+<p class="concept-claim">Proportionality ends at the yield strength: below it the material
+      springs back (elastic), beyond it deformation becomes permanent
+      (plastic), and a ductile material stretches far past yield before
+      fracture while a brittle one breaks with almost no warning.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What distinguishes elastic from plastic deformation?</dt>
+<dd>elastic springs back; plastic is permanent {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is yield strength?</dt>
+<dd>the stress where permanent deformation begins {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What makes a material ductile?</dt>
+<dd>large plastic stretch before fracture {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is ductile failure kinder than brittle failure?</dt>
+<dd>it gives visible warning before breaking {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Against which strength is the working stress usually compared?</dt>
+<dd>yield strength {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Torsion: twisting shafts</h3>
+<p class="concept-claim">A torque twists a shaft and loads it in shear, with the shear stress
+      zero at the axis and largest at the outer surface &mdash; which is why
+      a hollow shaft gives up little strength for a lot of weight.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What kind of stress does torque produce in a shaft?</dt>
+<dd>shear stress {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Where is that stress greatest across the section?</dt>
+<dd>at the outer surface {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does boring out a shaft's center cost little strength?</dt>
+<dd>the center carries almost no shear stress {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What transmits power down a rotating drive shaft?</dt>
+<dd>torque {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Bending: beams</h3>
+<p class="concept-claim">A sideways load bends a beam, stretching one face and compressing the
+      other around an unstressed neutral axis; stress grows with distance
+      from that axis, so material does the most good placed far from it
+      &mdash; the whole case for the I-shaped beam.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>Where in a bent beam's depth is the stress zero?</dt>
+<dd>at the neutral axis {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the top face of a sagging beam doing?</dt>
+<dd>compressing {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is the I-beam shape efficient?</dt>
+<dd>it puts material far from the neutral axis {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does doubling a rectangular beam's depth do to its bending strength?</dt>
+<dd>quadruples it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>For a beam loaded at midspan, where is bending most severe?</dt>
+<dd>at midspan {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Buckling: failure by geometry</h3>
+<p class="concept-claim">A slender column in compression can fail by bowing sideways at a load
+      well below what would crush the material; this buckling load falls with
+      the square of length, so slenderness, not strength, governs long
+      compression members.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does a buckling column do?</dt>
+<dd>bows sideways under compression {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does buckling require the material to yield first?</dt>
+<dd>no &mdash; it can occur at low stress {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does doubling a column's length do to its buckling load?</dt>
+<dd>cuts it to a quarter {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does stronger material barely help a slender column?</dt>
+<dd>buckling depends on stiffness and shape, not strength {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which members of a structure can buckle: tension or compression?</dt>
+<dd>compression only {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Stress concentration and fatigue</h3>
+<p class="concept-claim">Holes, notches, and sharp corners multiply the local stress several
+      times over the average; under repeated loading, cracks start at these
+      spots and grow a little per cycle until the part snaps at loads it once
+      carried easily &mdash; fatigue, the most common service failure.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What does a hole in a loaded plate do to the stress beside it?</dt>
+<dd>multiplies it, roughly threefold {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why round off interior corners?</dt>
+<dd>sharp corners concentrate stress {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What makes fatigue insidious?</dt>
+<dd>failure at loads the part survived many times {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Where do fatigue cracks begin?</dt>
+<dd>at stress concentrations and surface flaws {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What loading causes fatigue: steady or repeated?</dt>
+<dd>repeated {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Practice</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">A 10 kN load must be carried at a factor of safety of 2 against a
+      250 MPa yield strength. What rod diameter is needed?</p>
+<p class="problem-drills">Drills: sizing backwards from allowable stress.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Allowable stress = yield / factor of safety = 250 / 2 = 125 MPa.</li>
+<li>Required area = force / allowable = 10 000 / 125 = 80 mm&sup2;.</li>
+<li>Diameter: &pi;<var>d</var>&sup2;/4 = 80, so <var>d</var>&sup2; &asymp; 102, <var>d</var> &asymp; 10.1 mm.</li>
+<li>Round up to a stock size, 12 mm &mdash; sizing always rounds toward safety.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Sources and further reading</h2>
+<ul class="source-list"><li>J. E. Gordon, <cite>Structures: Or Why Things Don't Fall Down</cite> &mdash; the ideas of stress, strain, and failure with almost no equations and no loss of truth.</li>
+<li>James Gere and Barry Goodno, <cite>Mechanics of Materials</cite> &mdash; the standard course text, with the derivations in full.</li>
+<li>Ferdinand Beer and E. Russell Johnston, <cite>Mechanics of Materials</cite> &mdash; a second standard treatment, strong on worked examples.</li>
+</ul>

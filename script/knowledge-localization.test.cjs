@@ -48,7 +48,7 @@ const md=music.window.document;
 assert.equal(md.querySelector('h1').textContent,'Fundamentos de la música');
 md.querySelector('dialog').showModal=function(){this.open=true;};
 music.window.eval(fs.readFileSync('js/knowledge-review.js','utf8'));
-assert.match(md.querySelector('.review-eligibility').textContent,/No hay elementos listos para repasar/);
+assert.equal(md.querySelector('.review-eligibility'),null);
 assert.equal(md.querySelectorAll('.item-trigger').length,0);
 music.window.close();
 const overview=read('/es/knowledge/humanities/');const w=overview.window,d=w.document;

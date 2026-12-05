@@ -1,0 +1,200 @@
+---
+layout: topic
+topic: programming-fundamentals
+subdiscipline: software-engineering
+discipline: applied-sciences/engineering
+lang: es
+knowledge_ref: applied-sciences/engineering/software-engineering/programming-fundamentals
+title: Fundamentos de programación
+description: Controla el flujo, las funciones y la descomposición en la práctica.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>Programar consiste en expresar un procedimiento con precisión suficiente para que lo ejecute una máquina. La tarea central conecta el comportamiento previsto con instrucciones cuyos efectos pueden entenderse y comprobarse. Dividir el problema en partes pequeñas hace visible esa conexión, siempre que sus relaciones permanezcan claras. {% include knowledge_citation.html %}</p>
+<p>Los temas avanzan desde valores y orden de ejecución hasta funciones, nombres y manejo de errores. Explicitar resultados esperados y condiciones que deben mantenerse apoya las pruebas y la depuración. Estas prácticas explican cómo construir un programa e investigar la diferencia entre lo que debería hacer y lo que hace. {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Estado y cesión</h3>
+<p class="concept-claim">Un programa en ejecución es un conjunto de valores nombrados —su estado— y una variable es un nombre para uno de ellos; la asignación reemplaza el valor al que se refiere un nombre, razón por la cual el orden de ejecución importa en absoluto.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cuál es el estado de un programa en un momento?</dt>
+<dd>los valores de todas sus variables {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace la asignación a una variable?</dt>
+<dd>sustituye su valor actual {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Después <var>x = 3</var> entonces <var>x = x + 1</var>, lo que es <var>x</var>?</dt>
+<dd>4 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué cambiar dos asignaciones cambia un programa?</dt>
+<dd>el segundo dice que el primero escribió {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué significa que un valor sea inmutable?</dt>
+<dd>no se puede cambiar después de la creación {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Control del flujo</h3>
+<p class="concept-claim">Tres formas componen cada programa: secuencia (hacer esto, luego aquello), selección (hacer una rama o la otra), e iteración (hacerlo otra vez mientras una condición se mantiene).
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué decide qué rama de una selección se ejecuta?</dt>
+<dd>una condición evaluada en ese momento {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuándo se hace un <var>while</var> ¿Parada de bucle?</dt>
+<dd>cuando su condición se vuelve falsa {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué causa un bucle infinito?</dt>
+<dd>el cuerpo nunca falsifica la condición {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuántas veces hace un bucle sobre los índices 0 a <var>n</var>-1 ¿Correr?</dt>
+<dd><var>n</var> veces {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es un error fuera de uno?</dt>
+<dd>un lazo atado mal por exactamente un paso {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Funciones</h3>
+<p class="concept-claim">Una función empaqueta un cálculo detrás de un nombre, tomando las entradas como parámetros y devolviendo un valor de retorno; el llamante necesita el nombre y el contrato, no el cuerpo.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué necesita saber un llamante sobre una función?</dt>
+<dd>su nombre, parámetros, y lo que devuelve {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es un parámetro?</dt>
+<dd>una entrada nombrada que una función recibe {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es un efecto secundario?</dt>
+<dd>cualquier cambio más allá del valor de retorno {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué son más fáciles de probar las funciones sin efectos secundarios?</dt>
+<dd>las mismas entradas siempre dan la misma salida {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el alcance de una variable local?</dt>
+<dd>la función que lo declara {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Descomposición</h3>
+<p class="concept-claim">La descomposición es dividir un problema en funciones para que cada una haga una cosa que se pueda nombrar; una función que no se puede nombrar en una frase corta es hacer más de una.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué señales una función está haciendo demasiado?</dt>
+<dd>no tiene un nombre honesto corto {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué compra el lector la descomposición?</dt>
+<dd>entender una pieza a la vez {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el costo de una función utilizada una sola vez?</dt>
+<dd>un nombre y un salto para el lector {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuándo debe convertirse en una función el código repetido?</dt>
+<dd>cuando las copias deben cambiar juntas {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Nombre y legibilidad</h3>
+<p class="concept-claim">El código se lee con mucha más frecuencia de lo que está escrito, por lo que un nombre es una inversión: debe decir para qué es la cosa, no cómo se almacena.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Quién es el público principal del código fuente?</dt>
+<dd>el siguiente lector, no la máquina {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué debe describir un nombre de variable?</dt>
+<dd>su finalidad, no su tipo {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Cuál es el mejor nombre para un conteo de reintentos: <var>n</var> or <var>retries</var>?</dt>
+<dd><var>retries</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué debería explicar un comentario que ese código no puede?</dt>
+<dd>¿Por qué, no lo que {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Errores y rutas de fallo</h3>
+<p class="concept-claim">Cada operación que toca el mundo exterior puede fallar, y la trayectoria de fracaso es parte del programa: manejar significa decidir, en cada nivel, si recuperar, informar o detener.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué operaciones deben asumirse capaces de fallar?</dt>
+<dd>cualquier que toque archivos, redes o entrada {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace una excepción cuando no se atrapa?</dt>
+<dd>se propaga hasta que algo lo maneja {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hay de malo en ignorar silenciosamente un error?</dt>
+<dd>el fracaso reaparece más tarde, lejos de su causa {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Dónde debe manejarse un error?</dt>
+<dd>en el nivel que realmente puede decidir qué hacer {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué debe llevar un mensaje de error?</dt>
+<dd>lo que falló, con los valores involucrados {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Invariantes y razonamiento</h3>
+<p class="concept-claim">Un invariante es una declaración sobre el estado que se mantiene en un punto elegido cada vez que la ejecución lo pasa; un bucle invariante que se mantiene antes y después de cada paso es cómo argumentas que un bucle es correcto sin ejecutarlo.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué es un bucle invariante?</dt>
+<dd>una reclamación verdadera antes y después de cada iteración {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué dan el invariante y la condición de salida juntos?</dt>
+<dd>lo que es cierto cuando el bucle termina {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué es una condición previa?</dt>
+<dd>lo que debe mantenerse antes de que se ejecute una función {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace una afirmación?</dt>
+<dd>detiene el programa cuando un invariante reclamado falla {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Disciplina de depuración</h3>
+<p class="concept-claim">La depuración es una prueba de hipótesis contra un programa en ejecución: reproducir el fallo, adivinar una causa, hacer la única observación que lo refutaría, y reducir el caso de fracaso hasta que el error no tiene ningún lugar para ocultar.
+     {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>¿Cuál es el primer paso de cualquier sesión de depuración?</dt>
+<dd>reproducir el fallo de forma fiable {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Por qué encoger una entrada fallida?</dt>
+<dd>menos códigos corre, así que menos lugares para buscar {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Para qué se debe diseñar una observación de depuración?</dt>
+<dd>refutar una hipótesis específica {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Qué significa cuando un insecto desaparece bajo observación?</dt>
+<dd>la observación cambió el momento o el estado {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el último paso después de reparar un error?</dt>
+<dd>añadir una prueba que lo hubiera atrapado {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Práctica</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Rastrea esto a mano: <var>total = 0</var>; para cada uno <var>i</var> del 1 al 4,
+      <var>total = total + i &times; i</var>. ¿Qué es <var>total</var> ¿Al final?</p>
+<p class="problem-drills">Perforaciones: seguimiento del estado a través de la iteración sin ejecutar el código.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Inicio: <var>total</var> = 0.</li>
+<li><var>i</var> = 1: <var>total</var> = 0 + 1 = 1.</li>
+<li><var>i</var> = 2: <var>total</var> = 1 + 4 = 5.</li>
+<li><var>i</var> = 3: <var>total</var> = 5 + 9 = 14.</li>
+<li><var>i</var> = 4: <var>total</var> = 14 + 16 = 30.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Indicar el bucle invariante para sumar un array: después de procesar el primero <var>k</var> elementos, lo que debe ser cierto de <var>sum</var>?</p>
+<p class="problem-drills">Perforaciones: usar un invariante para argumentar un bucle correcto.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Invariante: <var>sum</var> es igual al total de elementos 0 a través <var>k</var>-1.</li>
+<li>Antes del bucle, <var>k</var> = 0 y <var>sum</var> = 0: el total de ningún elemento.</li>
+<li>Cada paso añade elemento <var>k</var> e incrementos <var>k</var>, restaurando la reclamación.</li>
+<li>El bucle sale cuando <var>k</var> = <var>n</var>; el invariante entonces dice <var>sum</var> es el total de todos <var>n</var> elementos.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li>Brian Kernighan y Rob Pike, <cite>La práctica de la programación</cite> — estilo, depuración y diseño enseñados a través del código de trabajo.</li>
+<li>Harold Abelson y Gerald Jay Sussman, <cite>Estructura e interpretación de los programas informáticos</cite> — funciones y abstracción como sustancia de la programación.</li>
+<li>Steve McConnell, <cite>Código completo</cite> — la enciclopedia de las embarcaciones de nivel de construcción, incluida la denominación.</li>
+</ul>

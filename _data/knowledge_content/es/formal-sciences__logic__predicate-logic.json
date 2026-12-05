@@ -38,7 +38,7 @@
             },
             {
               "type": "explanation",
-              "content": "Un predicado nombra una propiedad o relación, un término nombra un objeto, y una oración atómica aplica un predicado a términos suficientes —\n      <var>Mortal(socrates)</var>, <var>Loves(ana, ben)</var> — dar a la lógica su primera mirada dentro de la propuesta.\n     {% include knowledge_citation.html %}",
+              "content": "Un predicado expresa una propiedad o relación, mientras que los términos se refieren a objetos. Aplicar un predicado al número requerido de términos forma una fórmula atómica; cuando no tiene variables libres, es un enunciado atómico, como <var>Mortal(socrates)</var> o <var>Loves(ana, ben)</var>. {% include knowledge_citation.html refs=\"logic-predicates,logic-free-variables\" %}",
               "id": "block_5_1_2"
             },
             {
@@ -54,7 +54,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "una propiedad de un solo objeto {% include knowledge_citation.html %}",
+                      "content": "una propiedad de un solo objeto {% include knowledge_citation.html refs=\"logic-predicates,logic-quantifier-order\" %}",
                       "id": "block_5_1_3_1_2"
                     }
                   ],
@@ -70,7 +70,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "una relación entre dos objetos {% include knowledge_citation.html %}",
+                      "content": "una relación entre dos objetos {% include knowledge_citation.html refs=\"logic-predicates,logic-quantifier-order\" %}",
                       "id": "block_5_1_3_2_2"
                     }
                   ],
@@ -86,7 +86,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "términos nombre objetos {% include knowledge_citation.html %}",
+                      "content": "términos nombre objetos {% include knowledge_citation.html refs=\"logic-predicates,logic-quantifier-order\" %}",
                       "id": "block_5_1_3_3_2"
                     }
                   ],
@@ -102,7 +102,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "Sí, amar no siempre es mutuo {% include knowledge_citation.html %}",
+                      "content": "Sí, amar no siempre es mutuo {% include knowledge_citation.html refs=\"logic-predicates,logic-quantifier-order\" %}",
                       "id": "block_5_1_3_4_2"
                     }
                   ],
@@ -118,7 +118,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "sólo una carta no analizada {% include knowledge_citation.html %}",
+                      "content": "sólo una carta no analizada {% include knowledge_citation.html refs=\"logic-predicates,logic-quantifier-order\" %}",
                       "id": "block_5_1_3_5_2"
                     }
                   ],
@@ -140,7 +140,7 @@
             },
             {
               "type": "explanation",
-              "content": "Una variable es un marcador de posición para un objeto, y un cuantificador dice cuántos objetos hacen que la fórmula sea verdadera:<var>x</var> (\"para todos\") afirma que cada objeto lo hace,<var>x</var> (\"existe\") afirma que al menos uno lo hace.\n     {% include knowledge_citation.html %}",
+              "content": "Una variable es un marcador de posición para un objeto, y un cuantificador dice cuántos objetos hacen que la fórmula sea verdadera:<var>x</var> (\"para todos\") afirma que cada objeto lo hace,<var>x</var> (\"existe\") afirma que al menos uno lo hace.\n     {% include knowledge_citation.html refs=\"logic-predicates,logic-fol-truth\" %}",
               "id": "block_5_2_2"
             },
             {
@@ -156,7 +156,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "cada objeto tiene propiedad <var>P</var> {% include knowledge_citation.html %}",
+                      "content": "todo objeto del dominio elegido tiene la propiedad <var>P</var> {% include knowledge_citation.html refs=\"logic-predicates,logic-fol-truth\" %}",
                       "id": "block_5_2_3_1_2"
                     }
                   ],
@@ -172,7 +172,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "al menos un objeto tiene <var>P</var> {% include knowledge_citation.html %}",
+                      "content": "al menos un objeto del dominio elegido tiene <var>P</var> {% include knowledge_citation.html refs=\"logic-predicates,logic-fol-truth\" %}",
                       "id": "block_5_2_3_2_2"
                     }
                   ],
@@ -188,7 +188,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "uno es suficiente {% include knowledge_citation.html %}",
+                      "content": "uno es suficiente {% include knowledge_citation.html refs=\"logic-predicates,logic-fol-truth\" %}",
                       "id": "block_5_2_3_3_2"
                     }
                   ],
@@ -204,7 +204,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "un objeto de contraejemplo {% include knowledge_citation.html %}",
+                      "content": "un objeto de contraejemplo {% include knowledge_citation.html refs=\"logic-predicates,logic-fol-truth\" %}",
                       "id": "block_5_2_3_4_2"
                     }
                   ],
@@ -220,7 +220,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "una variable libre {% include knowledge_citation.html %}",
+                      "content": "una variable libre {% include knowledge_citation.html refs=\"logic-free-variables\" %}",
                       "id": "block_5_2_3_5_2"
                     }
                   ],
@@ -231,12 +231,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Es una fórmula con una variable libre verdadera o falsa por sí misma?",
+                      "content": "¿Qué información adicional suele necesitarse para evaluar una fórmula abierta en una interpretación?",
                       "id": "block_5_2_3_6_1"
                     },
                     {
                       "type": "answer",
-                      "content": "ni — espera un valor {% include knowledge_citation.html %}",
+                      "content": "una asignación de objetos a sus variables libres {% include knowledge_citation.html refs=\"logic-free-variables,logic-fol-truth\" %}",
                       "id": "block_5_2_3_6_2"
                     }
                   ],
@@ -258,7 +258,7 @@
             },
             {
               "type": "explanation",
-              "content": "Las dos formas estándar difieren en su conectivo interno: \"todos A son B\" es<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)), mientras que \"algunas A son B\" es \"<var>x</var>(<var>A</var>(<var>x</var>) &and; <var>B</var>(<var>x</var>)) — el intercambio de los conjuntivos es el error clásico de traducción.\n     {% include knowledge_citation.html %}",
+              "content": "Las dos formas estándar difieren en su conectivo interno: \"todos A son B\" es<var>x</var>(<var>A</var>(<var>x</var>) &rarr; <var>B</var>(<var>x</var>)), mientras que \"algunas A son B\" es \"<var>x</var>(<var>A</var>(<var>x</var>) &and; <var>B</var>(<var>x</var>)) — el intercambio de los conjuntivos es el error clásico de traducción.\n     {% include knowledge_citation.html refs=\"logic-single-quantifiers\" %}",
               "id": "block_5_3_2"
             },
             {
@@ -274,7 +274,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&rarr; {% include knowledge_citation.html %}",
+                      "content": "&rarr; {% include knowledge_citation.html refs=\"logic-single-quantifiers\" %}",
                       "id": "block_5_3_3_1_2"
                     }
                   ],
@@ -290,7 +290,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&and; {% include knowledge_citation.html %}",
+                      "content": "&and; {% include knowledge_citation.html refs=\"logic-single-quantifiers\" %}",
                       "id": "block_5_3_3_2_2"
                     }
                   ],
@@ -306,7 +306,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "verdad a través de cualquier no-<var>A</var> objeto {% include knowledge_citation.html %}",
+                      "content": "verdad a través de cualquier no-<var>A</var> objeto {% include knowledge_citation.html refs=\"logic-single-quantifiers\" %}",
                       "id": "block_5_3_3_3_2"
                     }
                   ],
@@ -322,7 +322,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "siempre — es vacuosamente cierto {% include knowledge_citation.html %}",
+                      "content": "siempre — es vacuosamente cierto {% include knowledge_citation.html refs=\"logic-single-quantifiers\" %}",
                       "id": "block_5_3_3_4_2"
                     }
                   ],
@@ -338,7 +338,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&forall;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; &not;<var>B</var>(<var>x</var>)) {% include knowledge_citation.html %}",
+                      "content": "&forall;<var>x</var>(<var>A</var>(<var>x</var>) &rarr; &not;<var>B</var>(<var>x</var>)) {% include knowledge_citation.html refs=\"logic-single-quantifiers\" %}",
                       "id": "block_5_3_3_5_2"
                     }
                   ],
@@ -360,7 +360,7 @@
             },
             {
               "type": "explanation",
-              "content": "Cuando los cuantificadores anidan, su orden es el contenido:<var>x</var>&exist;<var>y</var> <var>Loves</var>(<var>x</var>,<var>y</var>) dice que todo el mundo ama a alguien o a otro, mientras que<var>y</var>&forall;<var>x</var> <var>Loves</var>(<var>x</var>,<var>y</var>) dice que una persona es amada por todos — la segunda afirmación es mucho más fuerte.\n     {% include knowledge_citation.html %}",
+              "content": "En un dominio de personas, &forall;<var>x</var>&exist;<var>y</var> <var>Loves</var>(<var>x</var>,<var>y</var>) permite un ser amado distinto para cada persona. En cambio, &exist;<var>y</var>&forall;<var>x</var> <var>Loves</var>(<var>x</var>,<var>y</var>) exige alguien amado por todos. La segunda implica la primera, pero la implicación inversa puede fallar. {% include knowledge_citation.html refs=\"logic-quantifier-order\" %}",
               "id": "block_5_4_2"
             },
             {
@@ -376,7 +376,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "sí — cada uno <var>x</var> consigue lo suyo <var>y</var> {% include knowledge_citation.html %}",
+                      "content": "sí; distintos valores de <var>x</var> pueden usar distintos testigos <var>y</var>, aunque no es obligatorio {% include knowledge_citation.html refs=\"logic-quantifier-order\" %}",
                       "id": "block_5_4_3_1_2"
                     }
                   ],
@@ -392,7 +392,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no — uno <var>y</var> debe servir a todos <var>x</var> {% include knowledge_citation.html %}",
+                      "content": "no — uno <var>y</var> debe servir a todos <var>x</var> {% include knowledge_citation.html refs=\"logic-quantifier-order\" %}",
                       "id": "block_5_4_3_2_2"
                     }
                   ],
@@ -403,12 +403,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Qué implica cuál:  o ?",
+                      "content": "¿Cuál implica a cuál: &exist;<var>y</var>&forall;<var>x</var> <var>R</var>(<var>x</var>,<var>y</var>) o &forall;<var>x</var>&exist;<var>y</var> <var>R</var>(<var>x</var>,<var>y</var>)?",
                       "id": "block_5_4_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "implica {% include knowledge_citation.html %}",
+                      "content": "implica {% include knowledge_citation.html refs=\"logic-quantifier-order\" %}",
                       "id": "block_5_4_3_3_2"
                     }
                   ],
@@ -424,7 +424,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no — como los cuantificadores viajan {% include knowledge_citation.html %}",
+                      "content": "no — como los cuantificadores viajan {% include knowledge_citation.html refs=\"logic-quantifier-order\" %}",
                       "id": "block_5_4_3_4_2"
                     }
                   ],
@@ -440,7 +440,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&forall;<var>x</var>&exist;<var>y</var> {% include knowledge_citation.html %}",
+                      "content": "&forall;<var>x</var>&exist;<var>y</var> {% include knowledge_citation.html refs=\"logic-quantifier-order\" %}",
                       "id": "block_5_4_3_5_2"
                     }
                   ],
@@ -462,7 +462,7 @@
             },
             {
               "type": "explanation",
-              "content": "Una negación empuja a través de un cuantificador al voltearlo:  se convierte , y  se convierte en  — leyes de De Morgan escalado, porque ♥ se comporta como una gran conjunción y  como una gran disyunción.\n     {% include knowledge_citation.html %}",
+              "content": "Una negación empuja a través de un cuantificador al voltearlo:  se convierte , y  se convierte en  — leyes de De Morgan escalado, porque ♥ se comporta como una gran conjunción y  como una gran disyunción.\n     {% include knowledge_citation.html refs=\"logic-quantifier-negation\" %}",
               "id": "block_5_5_2"
             },
             {
@@ -478,7 +478,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&exist;<var>x</var> &not;<var>P</var>(<var>x</var>) {% include knowledge_citation.html %}",
+                      "content": "&exist;<var>x</var> &not;<var>P</var>(<var>x</var>) {% include knowledge_citation.html refs=\"logic-quantifier-negation\" %}",
                       "id": "block_5_5_3_1_2"
                     }
                   ],
@@ -494,7 +494,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&forall;<var>x</var> &not;<var>P</var>(<var>x</var>) {% include knowledge_citation.html %}",
+                      "content": "&forall;<var>x</var> &not;<var>P</var>(<var>x</var>) {% include knowledge_citation.html refs=\"logic-quantifier-negation\" %}",
                       "id": "block_5_5_3_2_2"
                     }
                   ],
@@ -510,7 +510,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "alguien falló {% include knowledge_citation.html %}",
+                      "content": "alguien no aprobó {% include knowledge_citation.html refs=\"logic-quantifier-negation\" %}",
                       "id": "block_5_5_3_3_2"
                     }
                   ],
@@ -526,7 +526,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "afirma que <var>P</var> de cada objeto a la vez {% include knowledge_citation.html %}",
+                      "content": "afirma que <var>P</var> de cada objeto a la vez {% include knowledge_citation.html refs=\"logic-quantifier-negation\" %}",
                       "id": "block_5_5_3_4_2"
                     }
                   ],
@@ -542,7 +542,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&exist;<var>x</var>&forall;<var>y</var> &not;<var>R</var>(<var>x</var>,<var>y</var>) {% include knowledge_citation.html %}",
+                      "content": "&exist;<var>x</var>&forall;<var>y</var> &not;<var>R</var>(<var>x</var>,<var>y</var>) {% include knowledge_citation.html refs=\"logic-quantifier-negation\" %}",
                       "id": "block_5_5_3_5_2"
                     }
                   ],
@@ -564,7 +564,7 @@
             },
             {
               "type": "explanation",
-              "content": "Un modelo es un universo elegido de objetos más una asignación de significado a cada predicado y nombre; una fórmula es verdadera o falsa sólo en un modelo, y un argumento es válido exactamente cuando ningún modelo hace sus premisas verdaderas y la conclusión falsa.\n     {% include knowledge_citation.html %}",
+              "content": "Una interpretación especifica un dominio no vacío y qué denota cada nombre y predicado. Un enunciado se evalúa en esa interpretación; una fórmula abierta necesita además valores para sus variables libres. Una interpretación que satisface un enunciado es un modelo suyo. Un argumento es válido cuando ninguna interpretación hace verdaderas todas sus premisas y falsa su conclusión. {% include knowledge_citation.html refs=\"logic-fol-truth,logic-fol-semantics\" %}",
               "id": "block_5_6_2"
             },
             {
@@ -575,12 +575,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Qué dos cosas arregla un modelo?",
+                      "content": "¿Qué especifica una interpretación para el lenguaje utilizado aquí?",
                       "id": "block_5_6_3_1_1"
                     },
                     {
                       "type": "answer",
-                      "content": "un universo de objetos y los significados de los predicados {% include knowledge_citation.html %}",
+                      "content": "un dominio no vacío, el objeto designado por cada nombre y los objetos o tuplas ordenadas que satisfacen cada predicado {% include knowledge_citation.html refs=\"logic-fol-truth,logic-fol-semantics\" %}",
                       "id": "block_5_6_3_1_2"
                     }
                   ],
@@ -596,7 +596,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "un modelo: premisas verdaderas, conclusión falsa {% include knowledge_citation.html %}",
+                      "content": "un modelo: premisas verdaderas, conclusión falsa {% include knowledge_citation.html refs=\"logic-fol-truth,logic-fol-semantics\" %}",
                       "id": "block_5_6_3_2_2"
                     }
                   ],
@@ -612,7 +612,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "un contramodelo {% include knowledge_citation.html %}",
+                      "content": "un contramodelo {% include knowledge_citation.html refs=\"logic-fol-truth,logic-fol-semantics\" %}",
                       "id": "block_5_6_3_3_2"
                     }
                   ],
@@ -623,12 +623,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Puede la misma fórmula ser verdadera en un modelo y falsa en otro?",
+                      "content": "¿Puede un mismo enunciado ser verdadero en una interpretación y falso en otra?",
                       "id": "block_5_6_3_4_1"
                     },
                     {
                       "type": "answer",
-                      "content": "sí — a menos que sea válido o insatisfactorio {% include knowledge_citation.html %}",
+                      "content": "sí — a menos que sea válido o insatisfactorio {% include knowledge_citation.html refs=\"logic-fol-truth,logic-fol-semantics\" %}",
                       "id": "block_5_6_3_4_2"
                     }
                   ],
@@ -639,12 +639,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Qué significa \"satisfactorio\"?",
+                      "content": "¿Qué significa que un enunciado sea satisfacible?",
                       "id": "block_5_6_3_5_1"
                     },
                     {
                       "type": "answer",
-                      "content": "verdadero en al menos un modelo {% include knowledge_citation.html %}",
+                      "content": "verdadero en al menos un modelo {% include knowledge_citation.html refs=\"logic-fol-truth,logic-fol-semantics\" %}",
                       "id": "block_5_6_3_5_2"
                     }
                   ],
@@ -660,7 +660,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "tan pequeño como un objeto, si eso rompe el argumento {% include knowledge_citation.html %}",
+                      "content": "tan pequeño como un objeto, si eso rompe el argumento {% include knowledge_citation.html refs=\"logic-countermodels\" %}",
                       "id": "block_5_6_3_6_2"
                     }
                   ],
@@ -682,7 +682,7 @@
             },
             {
               "type": "explanation",
-              "content": "El signo de identidad <var>x</var> = <var>y</var> dice que dos términos llaman un objeto, que es lo que permite que la lógica cuente (\"al menos dos\", \"exactamente uno\"); las relaciones mismas se clasifican por si cada objeto los lleva consigo (reflexivo), ambos caminos (simétricos), o a lo largo de cadenas (transitivo).\n     {% include knowledge_citation.html %}",
+              "content": "El signo de identidad <var>x</var> = <var>y</var> dice que dos términos llaman un objeto, que es lo que permite que la lógica cuente (\"al menos dos\", \"exactamente uno\"); las relaciones mismas se clasifican por si cada objeto los lleva consigo (reflexivo), ambos caminos (simétricos), o a lo largo de cadenas (transitivo).\n     {% include knowledge_citation.html refs=\"logic-identity,logic-relations\" %}",
               "id": "block_5_7_2"
             },
             {
@@ -698,7 +698,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "que <var>a</var> y <var>b</var> nombre del mismo objeto {% include knowledge_citation.html %}",
+                      "content": "que <var>a</var> y <var>b</var> nombre del mismo objeto {% include knowledge_citation.html refs=\"logic-identity,logic-relations\" %}",
                       "id": "block_5_7_3_1_2"
                     }
                   ],
@@ -714,7 +714,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "&exist;<var>x</var>&exist;<var>y</var>(<var>P</var>(<var>x</var>) &and; <var>P</var>(<var>y</var>) &and; <var>x</var> &ne; <var>y</var>) {% include knowledge_citation.html %}",
+                      "content": "&exist;<var>x</var>&exist;<var>y</var>(<var>P</var>(<var>x</var>) &and; <var>P</var>(<var>y</var>) &and; <var>x</var> &ne; <var>y</var>) {% include knowledge_citation.html refs=\"logic-identity,logic-relations\" %}",
                       "id": "block_5_7_3_2_2"
                     }
                   ],
@@ -730,7 +730,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "cada objeto lo lleva consigo mismo {% include knowledge_citation.html %}",
+                      "content": "cada objeto lo lleva consigo mismo {% include knowledge_citation.html refs=\"logic-identity,logic-relations\" %}",
                       "id": "block_5_7_3_3_2"
                     }
                   ],
@@ -746,7 +746,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "<var>R</var>(<var>x</var>,<var>y</var>) siempre rendimientos <var>R</var>(<var>y</var>,<var>x</var>) {% include knowledge_citation.html %}",
+                      "content": "<var>R</var>(<var>x</var>,<var>y</var>) siempre rendimientos <var>R</var>(<var>y</var>,<var>x</var>) {% include knowledge_citation.html refs=\"logic-identity,logic-relations\" %}",
                       "id": "block_5_7_3_4_2"
                     }
                   ],
@@ -762,7 +762,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "<var>R</var>(<var>x</var>,<var>y</var>) y <var>R</var>(<var>y</var>,<var>z</var>) rendimiento <var>R</var>(<var>x</var>,<var>z</var>) {% include knowledge_citation.html %}",
+                      "content": "<var>R</var>(<var>x</var>,<var>y</var>) y <var>R</var>(<var>y</var>,<var>z</var>) rendimiento <var>R</var>(<var>x</var>,<var>z</var>) {% include knowledge_citation.html refs=\"logic-identity,logic-relations\" %}",
                       "id": "block_5_7_3_5_2"
                     }
                   ],
@@ -778,7 +778,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no — es transitivo pero asimétrico {% include knowledge_citation.html %}",
+                      "content": "no; con alturas medidas en la misma escala, que <var>x</var> sea más alto que <var>y</var> excluye que <var>y</var> sea más alto que <var>x</var> {% include knowledge_citation.html refs=\"logic-identity,logic-relations\" %}",
                       "id": "block_5_7_3_6_2"
                     }
                   ],
@@ -800,7 +800,7 @@
             },
             {
               "type": "explanation",
-              "content": "El método de la tabla de la verdad muere con los cuantificadores — un universo puede ser infinito, por lo que no hay una lista finita de filas que escanear; la validez todavía puede demostrarse por derivación, pero no hay ninguna prueba mecánica de propósito general que resuelva todas las cuestiones predicadas-lógicas de cualquier manera.\n     {% include knowledge_citation.html %}",
+              "content": "La validez de primer orden abarca interpretaciones con dominios de tamaño arbitrario, incluso infinitos, por lo que una tabla proposicional finita no los cubre. Más aún, la validez de primer orden es indecidible: ningún algoritmo termina siempre con la respuesta correcta de sí o no. Los argumentos válidos siguen teniendo derivaciones en un sistema de prueba correcto y completo. {% include knowledge_citation.html refs=\"logic-decision-problem,logic-fol-proofs\" %}",
               "id": "block_5_8_2"
             },
             {
@@ -811,12 +811,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "¿Por qué las tablas de la verdad no pueden decidir fórmulas cuantificadas?",
+                      "content": "¿Por qué una tabla de verdad proposicional finita no comprueba en general la validez de primer orden?",
                       "id": "block_5_8_3_1_1"
                     },
                     {
                       "type": "answer",
-                      "content": "un universo puede ser infinito — sin filas finitas {% include knowledge_citation.html %}",
+                      "content": "no abarca todas las interpretaciones sobre dominios de tamaño arbitrario, incluidos los infinitos {% include knowledge_citation.html refs=\"logic-fol-truth,logic-fol-semantics\" %}",
                       "id": "block_5_8_3_1_2"
                     }
                   ],
@@ -832,7 +832,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "por derivación de las instalaciones {% include knowledge_citation.html %}",
+                      "content": "derivando la conclusión de las premisas mediante un sistema de prueba correcto {% include knowledge_citation.html refs=\"logic-decision-problem,logic-fol-proofs\" %}",
                       "id": "block_5_8_3_2_2"
                     }
                   ],
@@ -848,7 +848,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "exhibiendo un contramodelo {% include knowledge_citation.html %}",
+                      "content": "exhibiendo un contramodelo {% include knowledge_citation.html refs=\"logic-countermodels\" %}",
                       "id": "block_5_8_3_3_2"
                     }
                   ],
@@ -864,7 +864,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "no — a diferencia del caso proposicional {% include knowledge_citation.html %}",
+                      "content": "no — a diferencia del caso proposicional {% include knowledge_citation.html refs=\"logic-decision-problem,logic-fol-proofs\" %}",
                       "id": "block_5_8_3_4_2"
                     }
                   ],
@@ -941,7 +941,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-single-quantifiers\" kind=\"method\" %}",
                   "id": "block_7_1_3_3"
                 }
               ],
@@ -1004,7 +1004,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-quantifier-negation,logic-truth-tables\" kind=\"method\" %}",
                   "id": "block_7_2_3_3"
                 }
               ],
@@ -1072,7 +1072,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-countermodels,logic-single-quantifiers\" kind=\"method\" %}",
                   "id": "block_7_3_3_3"
                 }
               ],
@@ -1135,7 +1135,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-quantifier-order,logic-countermodels\" kind=\"method\" %}",
                   "id": "block_7_4_3_3"
                 }
               ],
@@ -1193,7 +1193,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-identity\" kind=\"method\" %}",
                   "id": "block_7_5_3_3"
                 }
               ],
@@ -1207,7 +1207,7 @@
           "blocks": [
             {
               "type": "problem_question",
-              "content": "Clasificar la relación \"es un antepasado de\" como reflexiva, simétrica o transitiva, con una justificación de una línea cada una.",
+              "content": "Para la relación <var>x</var> &lt; <var>y</var> sobre los enteros, comprueba reflexividad, simetría y transitividad. Justifica cada respuesta.",
               "id": "block_7_6_1"
             },
             {
@@ -1228,22 +1228,22 @@
                   "blocks": [
                     {
                       "type": "list_item",
-                      "content": "Nadie es su propio antepasado, no reflexivo.",
+                      "content": "No reflexiva: ningún entero es menor que sí mismo.",
                       "id": "block_7_6_3_2_1"
                     },
                     {
                       "type": "list_item",
-                      "content": "El descendiente de un ancestro no es su ancestro, no simétrico.",
+                      "content": "No simétrica: 1 &lt; 2, pero 2 &lt; 1 es falso.",
                       "id": "block_7_6_3_2_2"
                     },
                     {
                       "type": "list_item",
-                      "content": "Un ancestro de mi ancestro es mi ancestro.",
+                      "content": "Transitiva: si <var>x</var> &lt; <var>y</var> y <var>y</var> &lt; <var>z</var>, entonces <var>x</var> &lt; <var>z</var>.",
                       "id": "block_7_6_3_2_3"
                     },
                     {
                       "type": "list_item",
-                      "content": "Resumen: sólo transitivo — como \"taller que\", a diferencia de \"hermano de\".",
+                      "content": "Por tanto, de estas tres propiedades, la relación solo tiene transitividad.",
                       "id": "block_7_6_3_2_4"
                     }
                   ],
@@ -1251,7 +1251,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"logic-relations\" kind=\"method\" %}",
                   "id": "block_7_6_3_3"
                 }
               ],
@@ -1290,7 +1290,7 @@
       "id": "block_9"
     }
   ],
-  "source_revision": "79ba396c4424504188d70233152f59df0b23f8aa68af15dd4db32527c4f33da5",
+  "source_revision": "6842ee8ffc665a42c759c1965e6123a41e4497703618afe6c5c4b98d1ba59da8",
   "translation_method": "machine",
   "translation_model": "Helsinki-NLP/opus-mt-en-es"
 }

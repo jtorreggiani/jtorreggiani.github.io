@@ -38,7 +38,7 @@
             },
             {
               "type": "explanation",
-              "content": "A vector space is any set where adding and scaling behave as expected, so\n      the theory applies at once to arrows, polynomials, and functions.\n     {% include knowledge_citation.html %}",
+              "content": "A vector space has addition and scalar multiplication satisfying specified algebraic rules. Its vectors can be arrows, polynomials, or functions. {% include knowledge_citation.html refs=\"linear-vector-spaces,linear-subspaces,linear-span\" %}",
               "id": "block_5_1_2"
             },
             {
@@ -54,7 +54,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "vector addition and scalar multiplication {% include knowledge_citation.html %}",
+                      "content": "vector addition and scalar multiplication {% include knowledge_citation.html refs=\"linear-vector-spaces,linear-subspaces,linear-span\" %}",
                       "id": "block_5_1_3_1_2"
                     }
                   ],
@@ -70,7 +70,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a sum of scaled vectors {% include knowledge_citation.html %}",
+                      "content": "a sum of scaled vectors {% include knowledge_citation.html refs=\"linear-vector-spaces,linear-subspaces,linear-span\" %}",
                       "id": "block_5_1_3_2_2"
                     }
                   ],
@@ -86,7 +86,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the set of all their linear combinations {% include knowledge_citation.html %}",
+                      "content": "the set of all their linear combinations {% include knowledge_citation.html refs=\"linear-vector-spaces,linear-subspaces,linear-span\" %}",
                       "id": "block_5_1_3_3_2"
                     }
                   ],
@@ -102,7 +102,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a subset closed under addition and scaling {% include knowledge_citation.html %}",
+                      "content": "a nonempty subset of a vector space closed under vector addition and scalar multiplication {% include knowledge_citation.html refs=\"linear-vector-spaces,linear-subspaces,linear-span\" %}",
                       "id": "block_5_1_3_4_2"
                     }
                   ],
@@ -118,7 +118,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "yes {% include knowledge_citation.html %}",
+                      "content": "yes {% include knowledge_citation.html refs=\"linear-vector-spaces,linear-subspaces,linear-span\" %}",
                       "id": "block_5_1_3_5_2"
                     }
                   ],
@@ -140,7 +140,7 @@
             },
             {
               "type": "explanation",
-              "content": "A basis is a minimal spanning set, and dimension is how many vectors that\n      takes &mdash; the count is the same whichever basis you pick.\n     {% include knowledge_citation.html %}",
+              "content": "A basis is a minimal spanning set, and dimension is how many vectors that\n      takes &mdash; the count is the same whichever basis you pick.\n     {% include knowledge_citation.html refs=\"linear-basis\" %}",
               "id": "block_5_2_2"
             },
             {
@@ -156,7 +156,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "when one is a linear combination of the others {% include knowledge_citation.html %}",
+                      "content": "when one is a linear combination of the others {% include knowledge_citation.html refs=\"linear-independence\" %}",
                       "id": "block_5_2_3_1_2"
                     }
                   ],
@@ -172,7 +172,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a linearly independent spanning set {% include knowledge_citation.html %}",
+                      "content": "a linearly independent spanning set {% include knowledge_citation.html refs=\"linear-basis\" %}",
                       "id": "block_5_2_3_2_2"
                     }
                   ],
@@ -188,7 +188,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the number of vectors in any basis {% include knowledge_citation.html %}",
+                      "content": "the number of vectors in any basis {% include knowledge_citation.html refs=\"linear-basis\" %}",
                       "id": "block_5_2_3_3_2"
                     }
                   ],
@@ -204,7 +204,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "at most three {% include knowledge_citation.html %}",
+                      "content": "at most three {% include knowledge_citation.html refs=\"linear-basis\" %}",
                       "id": "block_5_2_3_4_2"
                     }
                   ],
@@ -220,7 +220,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the chosen basis {% include knowledge_citation.html %}",
+                      "content": "the chosen basis {% include knowledge_citation.html refs=\"linear-coordinates\" %}",
                       "id": "block_5_2_3_5_2"
                     }
                   ],
@@ -242,7 +242,7 @@
             },
             {
               "type": "explanation",
-              "content": "Every matrix is a function satisfying <var>A(cx + y) = cAx + Ay</var>, and\n      its columns are the images of the basis vectors &mdash; which is the one\n      fact that makes matrix multiplication guessable rather than memorised.\n     {% include knowledge_citation.html %}",
+              "content": "A matrix defines a linear map: <var>A(cx + y) = cAx + Ay</var>. Its columns are the images of the standard basis vectors. {% include knowledge_citation.html refs=\"linear-maps\" %}",
               "id": "block_5_3_2"
             },
             {
@@ -258,7 +258,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "where <var>A</var> sends each basis vector {% include knowledge_citation.html %}",
+                      "content": "the images of the standard basis vectors under <var>A</var> {% include knowledge_citation.html refs=\"linear-maps\" %}",
                       "id": "block_5_3_3_1_2"
                     }
                   ],
@@ -274,7 +274,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "composition of the two maps {% include knowledge_citation.html %}",
+                      "content": "composition of the two maps {% include knowledge_citation.html refs=\"linear-multiplication\" %}",
                       "id": "block_5_3_3_2_2"
                     }
                   ],
@@ -285,12 +285,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "Why is matrix multiplication not commutative?",
+                      "content": "Why is matrix multiplication generally not commutative?",
                       "id": "block_5_3_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "composing functions in the other order is a different function {% include knowledge_citation.html %}",
+                      "content": "changing the order of composition can change the resulting map {% include knowledge_citation.html refs=\"linear-multiplication\" %}",
                       "id": "block_5_3_3_3_2"
                     }
                   ],
@@ -306,7 +306,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "columns of <var>A</var> must match rows of <var>B</var> {% include knowledge_citation.html %}",
+                      "content": "columns of <var>A</var> must match rows of <var>B</var> {% include knowledge_citation.html refs=\"linear-multiplication\" %}",
                       "id": "block_5_3_3_4_2"
                     }
                   ],
@@ -322,7 +322,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "leaves every vector unchanged {% include knowledge_citation.html %}",
+                      "content": "leaves every vector unchanged {% include knowledge_citation.html refs=\"linear-maps\" %}",
                       "id": "block_5_3_3_5_2"
                     }
                   ],
@@ -344,7 +344,7 @@
             },
             {
               "type": "explanation",
-              "content": "Rank is the dimension of the output; everything about solvability of\n      <var>Ax = b</var> is read off rank and the null space.\n     {% include knowledge_citation.html %}",
+              "content": "Rank is the dimension of the column space, the set of reachable outputs. The column space determines whether <var>Ax = b</var> has a solution; the null space describes the freedom in any solution. {% include knowledge_citation.html refs=\"linear-subspaces,linear-rank\" %}",
               "id": "block_5_4_2"
             },
             {
@@ -360,7 +360,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the span of its columns &mdash; all reachable outputs {% include knowledge_citation.html %}",
+                      "content": "the span of its columns &mdash; all reachable outputs {% include knowledge_citation.html refs=\"linear-subspaces,linear-rank\" %}",
                       "id": "block_5_4_3_1_2"
                     }
                   ],
@@ -376,7 +376,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "all <var>x</var> with <var>Ax = 0</var> {% include knowledge_citation.html %}",
+                      "content": "all <var>x</var> with <var>Ax = 0</var> {% include knowledge_citation.html refs=\"linear-subspaces,linear-rank\" %}",
                       "id": "block_5_4_3_2_2"
                     }
                   ],
@@ -392,7 +392,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the dimension of its column space {% include knowledge_citation.html %}",
+                      "content": "the dimension of its column space {% include knowledge_citation.html refs=\"linear-subspaces,linear-rank\" %}",
                       "id": "block_5_4_3_3_2"
                     }
                   ],
@@ -408,7 +408,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "rank + nullity = number of columns {% include knowledge_citation.html %}",
+                      "content": "rank + nullity = number of columns {% include knowledge_citation.html refs=\"linear-subspaces,linear-rank\" %}",
                       "id": "block_5_4_3_4_2"
                     }
                   ],
@@ -419,12 +419,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What does a non-trivial null space mean for solutions of <var>Ax = b</var>?",
+                      "content": "For a real linear system, what does a nontrivial null space mean for solutions of <var>Ax = b</var>?",
                       "id": "block_5_4_3_5_1"
                     },
                     {
                       "type": "answer",
-                      "content": "if one solution exists, infinitely many do {% include knowledge_citation.html %}",
+                      "content": "if one solution exists, infinitely many do {% include knowledge_citation.html refs=\"linear-solutions\" %}",
                       "id": "block_5_4_3_5_2"
                     }
                   ],
@@ -446,7 +446,7 @@
             },
             {
               "type": "explanation",
-              "content": "Gaussian elimination is the algorithm; the interesting part is what the\n      shape of the result tells you about existence and uniqueness.\n     {% include knowledge_citation.html %}",
+              "content": "Gaussian elimination is the algorithm; the interesting part is what the\n      shape of the result tells you about existence and uniqueness.\n     {% include knowledge_citation.html refs=\"linear-elimination,linear-solutions\" %}",
               "id": "block_5_5_2"
             },
             {
@@ -462,7 +462,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the solution set {% include knowledge_citation.html %}",
+                      "content": "the solution set {% include knowledge_citation.html refs=\"linear-elimination,linear-solutions\" %}",
                       "id": "block_5_5_3_1_2"
                     }
                   ],
@@ -478,7 +478,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "when <var>b</var> lies in the column space of <var>A</var> {% include knowledge_citation.html %}",
+                      "content": "when <var>b</var> lies in the column space of <var>A</var> {% include knowledge_citation.html refs=\"linear-subspaces\" %}",
                       "id": "block_5_5_3_2_2"
                     }
                   ],
@@ -494,7 +494,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the leading non-zero entry of a row after reduction {% include knowledge_citation.html %}",
+                      "content": "the first nonzero entry of a nonzero row in echelon form {% include knowledge_citation.html refs=\"linear-elimination,linear-solutions\" %}",
                       "id": "block_5_5_3_3_2"
                     }
                   ],
@@ -510,7 +510,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "a column without a pivot &mdash; a direction in the null space {% include knowledge_citation.html %}",
+                      "content": "a column without a pivot &mdash; a direction in the null space {% include knowledge_citation.html refs=\"linear-elimination,linear-solutions\" %}",
                       "id": "block_5_5_3_4_2"
                     }
                   ],
@@ -521,12 +521,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What is the general solution's structure?",
+                      "content": "What is the general solution of a consistent linear system?",
                       "id": "block_5_5_3_5_1"
                     },
                     {
                       "type": "answer",
-                      "content": "one particular solution plus anything in the null space {% include knowledge_citation.html %}",
+                      "content": "one particular solution plus anything in the null space {% include knowledge_citation.html refs=\"linear-elimination,linear-solutions\" %}",
                       "id": "block_5_5_3_5_2"
                     }
                   ],
@@ -548,7 +548,7 @@
             },
             {
               "type": "explanation",
-              "content": "The determinant is the signed volume scaling factor of the map, so it is\n      zero exactly when the map collapses space and cannot be undone.\n     {% include knowledge_citation.html %}",
+              "content": "The determinant is the signed volume scaling factor of the map, so it is\n      zero exactly when the map collapses space and cannot be undone.\n     {% include knowledge_citation.html refs=\"linear-determinants,linear-orientation\" %}",
               "id": "block_5_6_2"
             },
             {
@@ -564,7 +564,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the factor by which volume is scaled {% include knowledge_citation.html %}",
+                      "content": "its absolute value is the volume scale factor; its sign records whether orientation is preserved or reversed {% include knowledge_citation.html refs=\"linear-determinants,linear-orientation\" %}",
                       "id": "block_5_6_3_1_2"
                     }
                   ],
@@ -580,7 +580,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the matrix is singular &mdash; not invertible {% include knowledge_citation.html %}",
+                      "content": "the matrix is singular &mdash; not invertible {% include knowledge_citation.html refs=\"linear-determinants,linear-orientation\" %}",
                       "id": "block_5_6_3_2_2"
                     }
                   ],
@@ -596,7 +596,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the map reverses orientation {% include knowledge_citation.html %}",
+                      "content": "the map reverses orientation {% include knowledge_citation.html refs=\"linear-determinants,linear-orientation\" %}",
                       "id": "block_5_6_3_3_2"
                     }
                   ],
@@ -607,12 +607,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What is <var>det(AB)</var> in terms of the factors?",
+                      "content": "For square matrices of the same size, what is <var>det(AB)</var>?",
                       "id": "block_5_6_3_4_1"
                     },
                     {
                       "type": "answer",
-                      "content": "<var>det(A)det(B)</var> {% include knowledge_citation.html %}",
+                      "content": "<var>det(A)det(B)</var> {% include knowledge_citation.html refs=\"linear-determinants,linear-orientation\" %}",
                       "id": "block_5_6_3_4_2"
                     }
                   ],
@@ -628,7 +628,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "<var>ad - bc</var> {% include knowledge_citation.html %}",
+                      "content": "<var>ad - bc</var> {% include knowledge_citation.html refs=\"linear-determinants,linear-orientation\" %}",
                       "id": "block_5_6_3_5_2"
                     }
                   ],
@@ -650,7 +650,7 @@
             },
             {
               "type": "explanation",
-              "content": "An eigenvector is a direction the map only stretches, and its eigenvalue\n      is the stretch &mdash; which turns repeated application of a matrix into\n      multiplication by a number.\n     {% include knowledge_citation.html %}",
+              "content": "An eigenvector is a direction the map only stretches, and its eigenvalue\n      is the stretch &mdash; which turns repeated application of a matrix into\n      multiplication by a number.\n     {% include knowledge_citation.html refs=\"linear-eigenvectors\" %}",
               "id": "block_5_7_2"
             },
             {
@@ -666,7 +666,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "<var>Av = &lambda;v</var> with <var>v &ne; 0</var> {% include knowledge_citation.html %}",
+                      "content": "<var>Av = &lambda;v</var> with <var>v &ne; 0</var> {% include knowledge_citation.html refs=\"linear-eigenvectors\" %}",
                       "id": "block_5_7_3_1_2"
                     }
                   ],
@@ -682,7 +682,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "from <var>det(A - &lambda;I) = 0</var> {% include knowledge_citation.html %}",
+                      "content": "from <var>det(A - &lambda;I) = 0</var> {% include knowledge_citation.html refs=\"linear-characteristic\" %}",
                       "id": "block_5_7_3_2_2"
                     }
                   ],
@@ -693,12 +693,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What does diagonalisation express?",
+                      "content": "When an eigenbasis exists, what does diagonalisation express?",
                       "id": "block_5_7_3_3_1"
                     },
                     {
                       "type": "answer",
-                      "content": "<var>A = PDP&#8315;&sup1;</var> &mdash; the same map in an eigenbasis {% include knowledge_citation.html %}",
+                      "content": "<var>A = PDP&#8315;&sup1;</var> &mdash; the same map in an eigenbasis {% include knowledge_citation.html refs=\"linear-diagonalization\" %}",
                       "id": "block_5_7_3_3_2"
                     }
                   ],
@@ -714,7 +714,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "only the diagonal entries get raised to the power {% include knowledge_citation.html %}",
+                      "content": "only the diagonal entries get raised to the power {% include knowledge_citation.html refs=\"linear-diagonalization\" %}",
                       "id": "block_5_7_3_4_2"
                     }
                   ],
@@ -730,7 +730,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "they are real, with orthogonal eigenvectors {% include knowledge_citation.html %}",
+                      "content": "all eigenvalues are real, and an orthonormal basis of eigenvectors can be chosen {% include knowledge_citation.html refs=\"linear-spectral\" %}",
                       "id": "block_5_7_3_5_2"
                     }
                   ],
@@ -741,12 +741,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What does an eigenvalue of 1 mean for the long-run behaviour of a transition matrix?",
+                      "content": "What does <var>Av = v</var> mean for a probability vector <var>v</var> and transition matrix <var>A</var>?",
                       "id": "block_5_7_3_6_1"
                     },
                     {
                       "type": "answer",
-                      "content": "a steady state in that direction {% include knowledge_citation.html %}",
+                      "content": "<var>v</var> is a stationary distribution; this alone does not establish convergence from other initial distributions {% include knowledge_citation.html refs=\"linear-stochastic\" %}",
                       "id": "block_5_7_3_6_2"
                     }
                   ],
@@ -768,7 +768,7 @@
             },
             {
               "type": "explanation",
-              "content": "Projection finds the closest point in a subspace, which is why least\n      squares &mdash; the engine of regression &mdash; is a geometry problem.\n     {% include knowledge_citation.html %}",
+              "content": "Projection finds the closest point in a subspace, which is why least\n      squares &mdash; the engine of regression &mdash; is a geometry problem.\n     {% include knowledge_citation.html refs=\"linear-projection,linear-least-squares\" %}",
               "id": "block_5_8_2"
             },
             {
@@ -784,7 +784,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the vectors are orthogonal {% include knowledge_citation.html %}",
+                      "content": "the vectors are orthogonal {% include knowledge_citation.html refs=\"linear-dot\" %}",
                       "id": "block_5_8_3_1_2"
                     }
                   ],
@@ -795,12 +795,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What does the dot product compute, geometrically?",
+                      "content": "How is the dot product of two nonzero real vectors related to their angle?",
                       "id": "block_5_8_3_2_1"
                     },
                     {
                       "type": "answer",
-                      "content": "length times length times the cosine of the angle {% include knowledge_citation.html %}",
+                      "content": "length times length times the cosine of the angle {% include knowledge_citation.html refs=\"linear-dot\" %}",
                       "id": "block_5_8_3_2_2"
                     }
                   ],
@@ -816,7 +816,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the closest point in that subspace to <var>b</var> {% include knowledge_citation.html %}",
+                      "content": "the closest point in that subspace to <var>b</var> {% include knowledge_citation.html refs=\"linear-projection,linear-least-squares\" %}",
                       "id": "block_5_8_3_3_2"
                     }
                   ],
@@ -832,7 +832,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "<var>A&#7488;Ax = A&#7488;b</var> {% include knowledge_citation.html %}",
+                      "content": "<var>A&#7488;Ax = A&#7488;b</var> {% include knowledge_citation.html refs=\"linear-projection,linear-least-squares\" %}",
                       "id": "block_5_8_3_4_2"
                     }
                   ],
@@ -848,7 +848,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "otherwise part of it could be removed, giving a closer point {% include knowledge_citation.html %}",
+                      "content": "otherwise part of it could be removed, giving a closer point {% include knowledge_citation.html refs=\"linear-projection,linear-least-squares\" %}",
                       "id": "block_5_8_3_5_2"
                     }
                   ],
@@ -864,7 +864,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "mutually orthogonal unit vectors {% include knowledge_citation.html %}",
+                      "content": "a basis whose vectors are mutually orthogonal and all have unit length {% include knowledge_citation.html refs=\"linear-orthonormal\" %}",
                       "id": "block_5_8_3_6_2"
                     }
                   ],
@@ -886,7 +886,7 @@
             },
             {
               "type": "explanation",
-              "content": "One map has many matrices, one per basis; choosing the right basis is\n      most of applied linear algebra, and the singular value decomposition is\n      the general-purpose answer.\n     {% include knowledge_citation.html %}",
+              "content": "Changing bases changes the coordinates used to represent a linear map. The singular value decomposition uses orthonormal input and output bases to isolate scaling; retaining the largest singular values gives a low-rank approximation. {% include knowledge_citation.html refs=\"linear-coordinates,linear-svd,linear-low-rank\" %}",
               "id": "block_5_9_2"
             },
             {
@@ -902,7 +902,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "re-expresses the same vector in different coordinates {% include knowledge_citation.html %}",
+                      "content": "re-expresses the same vector in different coordinates {% include knowledge_citation.html refs=\"linear-coordinates\" %}",
                       "id": "block_5_9_3_1_2"
                     }
                   ],
@@ -913,12 +913,12 @@
                   "blocks": [
                     {
                       "type": "question",
-                      "content": "What does the SVD factor a matrix into?",
+                      "content": "What is the singular value decomposition of a real matrix?",
                       "id": "block_5_9_3_2_1"
                     },
                     {
                       "type": "answer",
-                      "content": "a rotation, a scaling, and another rotation {% include knowledge_citation.html %}",
+                      "content": "<var>A = U&Sigma;V&#7488;</var>, with orthogonal <var>U</var> and <var>V</var> and a rectangular diagonal <var>&Sigma;</var> with nonnegative entries {% include knowledge_citation.html refs=\"linear-svd\" %}",
                       "id": "block_5_9_3_2_2"
                     }
                   ],
@@ -934,7 +934,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "the directions by how much the map stretches them {% include knowledge_citation.html %}",
+                      "content": "the directions by how much the map stretches them {% include knowledge_citation.html refs=\"linear-svd\" %}",
                       "id": "block_5_9_3_3_2"
                     }
                   ],
@@ -950,7 +950,7 @@
                     },
                     {
                       "type": "answer",
-                      "content": "keeping the dominant structure and discarding the rest {% include knowledge_citation.html %}",
+                      "content": "keeping the dominant structure and discarding the rest {% include knowledge_citation.html refs=\"linear-low-rank\" %}",
                       "id": "block_5_9_3_4_2"
                     }
                   ],
@@ -1014,7 +1014,7 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "Their span is therefore 2-dimensional, a plane, not all of <var>&#8477;&sup3;</var>.",
+                      "content": "The third vector is not a multiple of the first, so their span is 2-dimensional: a plane in <var>&#8477;&sup3;</var>.",
                       "id": "block_7_1_3_2_4"
                     }
                   ],
@@ -1022,7 +1022,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"linear-independence,linear-basis\" kind=\"method\" %}",
                   "id": "block_7_1_3_3"
                 }
               ],
@@ -1085,7 +1085,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"linear-elimination,linear-rank\" kind=\"method\" %}",
                   "id": "block_7_2_3_3"
                 }
               ],
@@ -1143,7 +1143,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"linear-elimination,linear-determinants,linear-orientation\" kind=\"method\" %}",
                   "id": "block_7_3_3_3"
                 }
               ],
@@ -1188,12 +1188,12 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "For <var>&lambda; = 3</var>: <var>(A - 3I)v = 0</var> gives <var>-v&#8321; + v&#8322; = 0</var>, so <var>v</var> = (1,1).",
+                      "content": "For <var>&lambda; = 3</var>, <var>-v&#8321; + v&#8322; = 0</var>, so the eigenvectors are all nonzero multiples of (1,1).",
                       "id": "block_7_4_3_2_3"
                     },
                     {
                       "type": "list_item",
-                      "content": "For <var>&lambda; = 1</var>: <var>v&#8321; + v&#8322; = 0</var>, so <var>v</var> = (1,-1).",
+                      "content": "For <var>&lambda; = 1</var>, <var>v&#8321; + v&#8322; = 0</var>, so the eigenvectors are all nonzero multiples of (1,-1).",
                       "id": "block_7_4_3_2_4"
                     },
                     {
@@ -1206,7 +1206,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"linear-characteristic,linear-eigenvectors\" kind=\"method\" %}",
                   "id": "block_7_4_3_3"
                 }
               ],
@@ -1264,7 +1264,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"linear-projection,linear-orthonormal\" kind=\"method\" %}",
                   "id": "block_7_5_3_3"
                 }
               ],
@@ -1327,7 +1327,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"linear-least-squares\" kind=\"method\" %}",
                   "id": "block_7_6_3_3"
                 }
               ],
@@ -1385,7 +1385,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"linear-cofactors,linear-orientation\" kind=\"method\" %}",
                   "id": "block_7_7_3_3"
                 }
               ],
@@ -1435,7 +1435,7 @@
                     },
                     {
                       "type": "list_item",
-                      "content": "So two thirds end up in the first city, regardless of the starting split.",
+                      "content": "Every entry of this stochastic matrix is positive, so repeated transitions converge to this unique stationary distribution from any initial split: two thirds in the first city.",
                       "id": "block_7_8_3_2_4"
                     }
                   ],
@@ -1443,7 +1443,7 @@
                 },
                 {
                   "type": "reference",
-                  "content": "{% include knowledge_citation.html %}",
+                  "content": "{% include knowledge_citation.html refs=\"linear-stochastic\" kind=\"method\" %}",
                   "id": "block_7_8_3_3"
                 }
               ],

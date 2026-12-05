@@ -1,0 +1,251 @@
+---
+layout: topic
+topic: proof-theory-and-formal-systems
+subdiscipline: logic
+discipline: formal-sciences
+lang: es
+knowledge_ref: formal-sciences/logic/proof-theory-and-formal-systems
+title: Teoría de la prueba y sistemas formales
+description: Axiomas, reglas de inferencia, solidez y exhaustividad.
+---
+{% include knowledge_locale.html %}
+<h2>El todo, antes de las partes</h2>
+<p>Hasta ahora la validez ha sido juzgada semánticamente por tablas de la verdad o por la caza de contramodelos. La teoría de la prueba toma el camino opuesto: fija un pequeño stock de reglas de axiomas e inferencia y trata una prueba como una cadena finita de símbolos construida por esas reglas, de modo que la comprobación de una prueba no necesita entender en absoluto, sólo la coincidencia de patrones. La única idea que lleva el tema es el par de preguntas que esto plantea: ¿la maquinaria prueba sólo lo que es realmente válido (sonidad del sistema), y demuestra todo lo que es (completitud)? Para la lógica de primer orden la respuesta a ambos, notablemente, es sí.
+ {% include knowledge_citation.html %}</p>
+{% include knowledge_topic_map.html %}
+<h2>Terminología y conceptos básicos</h2>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">La anatomía de un sistema formal</h3>
+<p class="concept-claim">Un sistema formal fija tres cosas: un lenguaje formal (que las cadenas de símbolos cuentan como fórmulas bien formadas), axiomas (fórmulas aceptadas directamente), y reglas de inferencia (patrones para producir una nueva fórmula de los viejos) — todos definidos por la forma sola, nunca por el significado.
+     {% include knowledge_citation.html refs="logic-proof-systems" %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué arregla el lenguaje formal de un sistema?</dt>
+<dd>que las cadenas de símbolo son fórmulas bien formadas {% include knowledge_citation.html refs="logic-proof-systems" %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el estado de un axioma dentro del sistema?</dt>
+<dd>Derivados sin locales: punto de partida libre {% include knowledge_citation.html refs="logic-proof-systems" %}</dd>
+</div>
+<div class="item"><dt>¿Qué es una licencia de inferencia?</dt>
+<dd>escribir una nueva fórmula dadas fórmulas de la forma correcta {% include knowledge_citation.html refs="logic-proof-systems" %}</dd>
+</div>
+<div class="item"><dt>¿Qué puede inspeccionar una regla acerca de una fórmula?</dt>
+<dd>sólo su forma, nunca su significado {% include knowledge_citation.html refs="logic-proof-systems" %}</dd>
+</div>
+<div class="item"><dt>¿Por qué los axiomas y las reglas deben ser mecánicamente reconocibles?</dt>
+<dd>para que una máquina pueda comprobar cualquier prueba reclamada {% include knowledge_citation.html refs="logic-proof-systems" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Derivados y teoremas</h3>
+<p class="concept-claim">Una derivación es una secuencia finita de fórmulas en la que cada línea es un axioma, una premisa, o sigue de líneas anteriores por una regla; un teorema del sistema es cualquier fórmula derivable de los axiomas solamente, escrito <var>A</var>.
+     {% include knowledge_citation.html refs="logic-proof-systems" %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué puede justificar una línea de derivación?</dt>
+<dd>axioma, premisa, o una regla aplicada a líneas anteriores {% include knowledge_citation.html refs="logic-proof-systems" %}</dd>
+</div>
+<div class="item"><dt>¿Cuánto tiempo puede ser una derivación?</dt>
+<dd>cualquier longitud finita {% include knowledge_citation.html refs="logic-proof-systems" %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace <var>A</var> ¿Afirmar?</dt>
+<dd><var>A</var> es derivable sólo de los axiomas {% include knowledge_citation.html refs="logic-proof-systems" %}</dd>
+</div>
+<div class="item"><dt>¿Qué es lo que hace? <var>A</var> ¿Afirmar?</dt>
+<dd><var>A</var> es derivable de las instalaciones en {% include knowledge_citation.html refs="logic-proof-systems" %}</dd>
+</div>
+<div class="item"><dt>¿Qué debe verificar un comprobador de pruebas en una derivación?</dt>
+<dd>que cada línea sea un axioma o supuesto permitido, o se siga de una regla cumpliendo todas sus condiciones {% include knowledge_citation.html refs="logic-proof-systems" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Sintaxis versus semántica</h3>
+<p class="concept-claim">La derivabilidad () es un hecho sobre la manipulación de símbolos; consecuencia lógica () —la verdad de la conclusión en cada modelo de las premisas— es un hecho sobre el significado; la teoría de la prueba vive manteniendo separadas las dos nociones y luego preguntando cómo se relacionan.
+     {% include knowledge_citation.html refs="logic-fol-proofs" %}</p>
+<dl class="item-list"><div class="item"><dt>¿En qué lado de la división está ?</dt>
+<dd>sintaxis — manipulación de símbolos {% include knowledge_citation.html refs="logic-fol-proofs" %}</dd>
+</div>
+<div class="item"><dt>¿En qué lado está ?</dt>
+<dd>semántica: la verdad en los modelos {% include knowledge_citation.html refs="logic-fol-proofs" %}</dd>
+</div>
+<div class="item"><dt>¿Qué es lo que hace? <var>A</var> ¿Decir?</dt>
+<dd>cada modelo de  hace <var>A</var> verdadero {% include knowledge_citation.html refs="logic-fol-proofs" %}</dd>
+</div>
+<div class="item"><dt>¿Podría un sistema mal elegido derivar una fórmula que no es una consecuencia?</dt>
+<dd>Sí — nada en sintaxis por sí solo lo impide {% include knowledge_citation.html refs="logic-fol-proofs" %}</dd>
+</div>
+<div class="item"><dt>¿Qué pregunta hace precisa la división /?</dt>
+<dd>si la derivabilidad formal coincide con la consecuencia semántica {% include knowledge_citation.html refs="logic-fol-proofs" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Sonido de un sistema</h3>
+<p class="concept-claim">Un sistema de prueba lógico es correcto cuando &Gamma; &#8866; <var>A</var> implica &Gamma; &#8872; <var>A</var>: sus derivaciones preservan la consecuencia a partir de las premisas. Para un sistema axiomático, se demuestra la validez de sus axiomas lógicos y que sus reglas preservan la verdad, y se usa inducción sobre las derivaciones. Esto difiere de llamar sólido a un argumento particular, lo que exige además premisas verdaderas. {% include knowledge_citation.html refs="logic-system-soundness,logic-proof-systems,logic-soundness" %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué garantiza la solidez de un sistema?</dt>
+<dd>cualquier cosa que se deriva es una consecuencia real {% include knowledge_citation.html refs="logic-system-soundness,logic-proof-systems" %}</dd>
+</div>
+<div class="item"><dt>Para que un sistema de prueba de lógica pura sea correcto, ¿qué debe cumplirse de sus axiomas lógicos?</dt>
+<dd>son válidos {% include knowledge_citation.html refs="logic-system-soundness,logic-proof-systems" %}</dd>
+</div>
+<div class="item"><dt>Para que un sistema de pruebas sea sólido, ¿qué deben preservar sus reglas de inferencia?</dt>
+<dd>verdad {% include knowledge_citation.html refs="logic-system-soundness,logic-proof-systems" %}</dd>
+</div>
+<div class="item"><dt>¿Por qué es suficiente comprobar las reglas una a la vez?</dt>
+<dd>derivaciones se construyen una aplicación de regla a la vez {% include knowledge_citation.html refs="logic-system-soundness,logic-proof-systems" %}</dd>
+</div>
+<div class="item"><dt>¿Qué mostraría una derivable no-consecuencia?</dt>
+<dd>el sistema no es sólido {% include knowledge_citation.html refs="logic-system-soundness,logic-proof-systems" %}</dd>
+</div>
+<div class="item"><dt>¿Puede un sistema de prueba clásico correcto derivar una contradicción de premisas satisfacibles?</dt>
+<dd>no; un modelo de esas premisas tendría entonces que satisfacer una contradicción {% include knowledge_citation.html refs="logic-system-soundness,logic-proof-systems" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Completitud</h3>
+<p class="concept-claim">Un sistema está completo cuando cada consecuencia genuina es derivable ( implica ); el teorema de la integridad de Gödel dice que la lógica predicada de primer orden tiene un sistema de prueba sano y completo, por lo que para ello, la derivabilidad y la consecuencia son una relación vista desde dos lados.
+     {% include knowledge_citation.html refs="logic-proof-systems,logic-fol-proofs" %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué garantiza la integridad de un sistema?</dt>
+<dd>cada consecuencia real tiene una derivación {% include knowledge_citation.html refs="logic-proof-systems,logic-fol-proofs" %}</dd>
+</div>
+<div class="item"><dt>¿Qué dirección es la solidez,  a  o  a ?</dt>
+<dd>&#8866; to &#8872; {% include knowledge_citation.html refs="logic-proof-systems,logic-fol-proofs" %}</dd>
+</div>
+<div class="item"><dt>¿Qué estableció el teorema completo de Gödel?</dt>
+<dd>lógica de primer orden tiene un sistema de sonido, prueba completa {% include knowledge_citation.html refs="logic-proof-systems,logic-fol-proofs" %}</dd>
+</div>
+<div class="item"><dt>Dadas ambas propiedades, ¿cuándo carece una fórmula válida de una prueba?</dt>
+<dd>nunca {% include knowledge_citation.html refs="logic-proof-systems,logic-fol-proofs" %}</dd>
+</div>
+<div class="item"><dt>¿Es el teorema de integridad el mismo que los resultados de Gödel?</dt>
+<dd>no — un teorema diferente sobre una pregunta diferente {% include knowledge_citation.html refs="logic-incompleteness-intro" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Coherencia y precio</h3>
+<p class="concept-claim">En lógica clásica, una teoría es consistente cuando no deriva a la vez una fórmula y su negación. Si lo hace, el principio de explosión permite derivar cualquier fórmula. Con un sistema de prueba clásico correcto y completo, la consistencia coincide con tener un modelo. {% include knowledge_citation.html refs="logic-fol-proofs,logic-deduction-rules" %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué deriva una teoría inconsistente en lógica clásica?</dt>
+<dd>todo {% include knowledge_citation.html refs="logic-consistency,logic-deduction-rules" %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el principio de explosión?</dt>
+<dd>de una contradicción, cualquier fórmula sigue {% include knowledge_citation.html refs="logic-consistency,logic-deduction-rules" %}</dd>
+</div>
+<div class="item"><dt>¿Por qué la explosión perjudica a una teoría clásica como forma de distinguir afirmaciones?</dt>
+<dd>sus teoremas ya no distinguen nada {% include knowledge_citation.html refs="logic-consistency,logic-deduction-rules" %}</dd>
+</div>
+<div class="item"><dt>¿Cómo funciona la explosión, de <var>p</var> &and; &not;<var>p</var> a arbitrarios <var>q</var>?</dt>
+<dd>desde <var>p</var> inferir <var>p</var> &or; <var>q</var>; con ¬<var>p</var>, inferir <var>q</var> {% include knowledge_citation.html refs="logic-deduction-rules,logic-derived-rules" %}</dd>
+</div>
+<div class="item"><dt>Con un sistema de prueba clásico correcto y completo, ¿qué propiedad semántica corresponde a la consistencia?</dt>
+<dd>satisfacción — que tenga al menos un modelo {% include knowledge_citation.html refs="logic-fol-proofs" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Deducción natural</h3>
+<p class="concept-claim">Tramitaciones de deducción natural largas listas de axiomas para reglas de introducción y eliminación emparejadas por conectivo, más el dispositivo de una subprueba — asumir <var>A</var> temporalmente, derivar <var>B</var>, aprobar el supuesto y concluir <var>A</var> &rarr; <var>B</var>.
+     {% include knowledge_citation.html refs="logic-natural-deduction,logic-deduction-rules" %}</p>
+<dl class="item-list"><div class="item"><dt>En deducción natural, ¿qué tipo de regla establece una declaración compuesta?</dt>
+<dd>una regla de introducción {% include knowledge_citation.html refs="logic-natural-deduction,logic-deduction-rules" %}</dd>
+</div>
+<div class="item"><dt>En la deducción natural, ¿qué tipo de regla utiliza una declaración compuesta para derivar consecuencias?</dt>
+<dd>una norma de eliminación {% include knowledge_citation.html refs="logic-natural-deduction,logic-deduction-rules" %}</dd>
+</div>
+<div class="item"><dt>¿Qué hace la regla →-introducción con una suposición?</dt>
+<dd>lo descarga en el antecedente del condicional {% include knowledge_citation.html refs="logic-natural-deduction,logic-deduction-rules" %}</dd>
+</div>
+<div class="item"><dt>¿Qué es el modus ponens, en este vocabulario?</dt>
+<dd>la regla de eliminación para → {% include knowledge_citation.html refs="logic-natural-deduction,logic-deduction-rules" %}</dd>
+</div>
+<div class="item"><dt>¿Cómo funciona la prueba por la contradicción como una subprueba?</dt>
+<dd>Asumir —<var>A</var>, derivar una contradicción, concluir <var>A</var> {% include knowledge_citation.html refs="logic-natural-deduction,logic-deduction-rules" %}</dd>
+</div>
+<div class="item"><dt>¿Por qué "natural"?</dt>
+<dd>sus reglas reflejan cómo los matemáticos realmente argumentan {% include knowledge_citation.html refs="logic-natural-deduction,logic-deduction-rules" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">¿Qué es un procedimiento de decisión, y quién tiene uno</h3>
+<p class="concept-claim">Un procedimiento de decisión siempre termina con la respuesta correcta de sí o no a su problema. Las tablas de verdad deciden la validez proposicional. La validez de primer orden es indecidible, aunque enumerar sistemáticamente las pruebas acaba encontrando una prueba de cualquier enunciado válido de primer orden. Para uno inválido, esa búsqueda puede no terminar. {% include knowledge_citation.html refs="logic-complete-tables,logic-undecidability" %}</p>
+<dl class="item-list"><div class="item"><dt>¿Qué debe garantizar un procedimiento de decisión?</dt>
+<dd>una respuesta correcta sí/no en tiempo finito, siempre {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+<div class="item"><dt>¿Cuál es el procedimiento de decisión de la lógica proposicional?</dt>
+<dd>la tabla de la verdad {% include knowledge_citation.html refs="logic-complete-tables" %}</dd>
+</div>
+<div class="item"><dt>¿Enumerar pruebas de primer orden decide la validez de todo enunciado de entrada?</dt>
+<dd>no; para un enunciado inválido, la enumeración puede continuar indefinidamente sin encontrar una prueba {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+<div class="item"><dt>¿Qué garantiza la integridad de una fórmula válida de primer orden?</dt>
+<dd>existe una prueba; una enumeración efectiva que cubra todas las pruebas finitas acabará encontrándola {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+<div class="item"><dt>¿Qué no garantiza la integridad de una fórmula inválida?</dt>
+<dd>que cualquier búsqueda volverá y lo dirá {% include knowledge_citation.html refs="logic-undecidability" %}</dd>
+</div>
+</dl>
+</li>
+</ol>
+<h2>Práctica</h2>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Deducción natural <var>p</var> &rarr; <var>r</var> desde el local
+      <var>p</var> &rarr; <var>q</var> y <var>q</var> &rarr; <var>r</var>.</p>
+<p class="problem-drills">Perforaciones: subpruebas y descarga de una suposición con →-introducción.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Premisa 1: <var>p</var> &rarr; <var>q</var>. Premisa 2: <var>q</var> &rarr; <var>r</var>.</li>
+<li>Abrir una subprueba: asumir <var>p</var>.</li>
+<li>→-eliminación en la premisa 1 con <var>p</var>: obtener <var>q</var>.</li>
+<li>→-eliminación en la premisa 2 con <var>q</var>: obtener <var>r</var>.</li>
+<li>Cierre la subprueba, descargando <var>p</var>: concluir <var>p</var> &rarr; <var>r</var>.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-deduction-rules" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Derivado ¬<var>p</var> desde el local <var>p</var> &rarr; <var>q</var> y ¬<var>q</var>, usando un final subproof en contradicción.</p>
+<p class="problem-drills">Perforaciones: prueba por contradicción como regla formal, no un truco.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Locales: <var>p</var> &rarr; <var>q</var> y ¬<var>q</var>.</li>
+<li>Abrir una subprueba: asumir <var>p</var>.</li>
+<li>→-eliminación: obtener <var>q</var>.</li>
+<li><var>q</var> con premisa ¬<var>q</var> es una contradicción.</li>
+<li>Cerrar la subprueba y descargar <var>p</var> mediante introducción de la negación, obteniendo &not;<var>p</var> de las premisas originales.</li>
+<li>Esta derivación es exactamente modus tollens, ahora construido a partir de reglas más pequeñas.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-deduction-rules" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Caminar el principio de explosión: derivar un arbitrario <var>q</var> desde el local <var>p</var> y ¬<var>p</var>.</p>
+<p class="problem-drills">Perforaciones: ¿por qué una contradicción cuesta todo el sistema?</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Premisa: <var>p</var>.</li>
+<li>Introducción de &or;: de <var>p</var>, inferir <var>p</var> &or; <var>q</var>.</li>
+<li>Premisa:<var>p</var>.</li>
+<li>El silogismo disyuntivo en <var>p</var> &or; <var>q</var> y ¬<var>p</var>: inferir <var>q</var>.</li>
+<li><var>q</var> era arbitrario — cualquier fórmula en absoluto es derivable una vez que ambos <var>p</var> y ¬<var>p</var> Sí.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-deduction-rules,logic-derived-rules" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Esboza por qué es válido todo teorema de un sistema cuya única regla es modus ponens y cuyos axiomas son tautologías. Considera pruebas sin premisas adicionales.</p>
+<p class="problem-drills">Perforaciones: sonoridad como inducción a lo largo de la derivación.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Reclamación: cada fórmula derivable es una tautología.</li>
+<li>Caso base: la línea 1 de cualquier derivación es un axioma, de ahí una tautología por suposición.</li>
+<li>Para cada línea posterior, un axioma vuelve a ser una tautología. En otro caso, supón que todas las líneas anteriores son tautologías y la nueva línea <var>B</var> se sigue por modus ponens de <var>A</var> y <var>A</var> &rarr; <var>B</var>.</li>
+<li>En cualquier fila de una tabla de la verdad, <var>A</var> es cierto y <var>A</var> &rarr; <var>B</var> es cierto, así que <var>B</var> no puede ser falso en esa fila.</li>
+<li>So <var>B</var> es cierto en cada fila —una tautología— y la propiedad pasa toda la derivación.</li>
+<li>Por lo tanto, nada no válido es siempre derivable: el sistema es sólido.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-system-soundness,logic-valid-patterns" kind="method" %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Supón que un sistema de prueba permite realmente derivar <var>p</var> &rarr; <var>q</var> de <var>q</var> &rarr; <var>p</var>, para letras proposicionales distintas. Demuestra que el sistema no es correcto.</p>
+<p class="problem-drills">Perforaciones: uso de la semántica para la sintaxis de auditoría — solidez en reversa.</p>
+<details class="problem-steps"><summary>Etapas de la derivación</summary>
+<ol><li>Si el sistema es sano, cada relación derivable es una consecuencia genuina.</li>
+<li>Prueba de la consecuencia alegada con una valoración: <var>p</var> = T, <var>q</var> = F.</li>
+<li>Premisa <var>q</var> &rarr; <var>p</var>: antecedente falso, tan cierto.</li>
+<li>Conclusión <var>p</var> &rarr; <var>q</var>: T → F, tan falso.</li>
+<li>Premisa verdad, conclusión falsa: no es una consecuencia, por lo que el sistema es insondable: algún axioma o regla no conserva la verdad.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html refs="logic-proof-systems,logic-truth-tables" kind="method" %}</p>
+</details>
+</li>
+</ol>
+{% include knowledge_topic_continuation.html %}
+<h2>Fuentes y lecturas complementarias</h2>
+<ul class="source-list"><li>Dirk van Dalen, <cite>Lógica y estructura</cite> — una deducción natural con pruebas completas y completas.</li>
+<li>Herbert Enderton, <cite>Introducción matemática a la lógica</cite> — la cuidadosa declaración de  versus  y el teorema de la integridad.</li>
+<li>Douglas Hofstadter, <cite>Gödel, Escher, Bach</cite> — cómo se siente un sistema formal desde dentro, a través del rompecabezas de la MUI.</li>
+</ul>
