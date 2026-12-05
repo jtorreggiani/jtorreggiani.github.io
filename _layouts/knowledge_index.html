@@ -1,0 +1,67 @@
+---
+layout: base
+---
+{% assign catalog = site.data.knowledge_catalog[page.lang] %}
+{% assign scope = catalog.entries | where: 'id', page.catalog_scope | first %}
+{% assign page_heading = scope.title | default: catalog.title %}
+{% assign browse_heading = catalog.browse %}
+{% assign search_placeholder = catalog.placeholder %}
+{% assign default_kind = 'discipline' %}
+{% assign display_entries = catalog.entries %}
+{% if scope %}
+  {% assign default_kind = 'subdiscipline' %}
+  {% assign browse_heading = catalog.browse_subjects %}
+  {% assign search_placeholder = catalog.subject_placeholder %}
+  {% assign parent = catalog.entries | where: 'id', scope.parent_id | first %}
+  {% if scope.kind == 'collection' %}
+    {% assign display_entries = catalog.entries | sort: 'title' %}
+    {% assign default_kind = 'field' %}
+    {% assign browse_heading = catalog.browse_fields %}
+    {% assign search_placeholder = catalog.field_placeholder %}
+  {% endif %}
+  {% if scope.kind == 'subdiscipline' %}
+    {% assign default_kind = 'topic' %}
+    {% assign browse_heading = catalog.browse_topics %}
+    {% assign search_placeholder = catalog.topic_placeholder %}
+  {% endif %}
+{% endif %}
+<header class="page-header knowledge-index-header">
+  <div class="container">
+    {% if scope %}<a class="knowledge-back" href="{{ parent.url | default: site.data.knowledge_routes[page.lang][''] | relative_url }}">← {{ parent.title | default: catalog.title | escape }}</a>{% endif %}
+    <h1 class="page-title">{{ page_heading | escape }}</h1>
+    <p class="knowledge-intro">{{ scope.summary | default: catalog.intro | escape }}</p>
+  </div>
+</header>
+<section class="section knowledge-index" aria-label="{{ page_heading | escape }}">
+  <div class="container" data-knowledge-search data-scope="{{ page.catalog_scope | escape }}" data-default-kind="{{ default_kind }}" data-browse-heading="{{ browse_heading | escape }}">
+    <div class="knowledge-search" hidden>
+      <label class="visually-hidden" for="knowledge-query">{{ catalog.search_label | escape }}</label>
+      <div class="knowledge-search-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input id="knowledge-query" type="search" placeholder="{{ search_placeholder | escape }}" autocomplete="off" aria-controls="knowledge-grid">
+        <button type="button" class="knowledge-search-clear" hidden>{{ catalog.clear | escape }}</button>
+      </div>
+    </div>
+    <div class="knowledge-grid-heading"><h2 data-results-heading>{{ browse_heading | escape }}</h2><p class="knowledge-search-status" role="status" aria-live="polite" aria-atomic="true"></p></div>
+    <ul id="knowledge-grid" class="knowledge-grid" role="list">
+      {% for entry in display_entries %}
+      {% assign visible = false %}
+      {% if scope %}
+        {% if scope.kind == 'collection' and entry.collection_ids contains scope.id %}{% assign visible = true %}{% endif %}
+        {% if entry.parent_id == scope.id %}
+          {% if entry.kind == default_kind or entry.kind == 'group' %}{% assign visible = true %}{% endif %}
+        {% endif %}
+      {% elsif entry.kind == 'discipline' or entry.kind == 'collection' %}{% assign visible = true %}{% endif %}
+      {% if visible %}
+      <li class="knowledge-card">
+        <p class="knowledge-card-context">{{ catalog.types[entry.kind] | escape }}{% if scope and entry.context %} · {{ entry.context | escape }}{% endif %}</p>
+        <h3>{% if entry.url %}<a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h3>
+        <p>{{ entry.summary | escape }}</p>
+      </li>
+      {% endif %}{% endfor %}
+    </ul>
+    <p data-search-empty hidden>{{ catalog.empty | escape }}</p>
+    <script type="application/json" data-search-catalog>{{ catalog | jsonify | replace: '</', '<\/' }}</script>
+  </div>
+</section>
+<script src="{{ '/js/knowledge-search.js' | relative_url }}" data-baseurl="{{ site.baseurl | escape }}" defer></script>
