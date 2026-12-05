@@ -53,7 +53,7 @@
   --skip-fg: #ffffff;
 
   /* Hero lattice ink — decorative only, deliberately below contrast minimums */
-  --hero-field: rgba(23, 23, 23, 0.07);
+  --hero-field: rgba(23, 23, 23, 0.16);
 
   /* Footer (always a dark surface, both themes) */
   --footer-fg: #ffffff;
@@ -99,7 +99,7 @@
   --color-primary-rgb: 229, 229, 229;
 
   /* Inverted: light ink on the dark surface, same weight */
-  --hero-field: rgba(255, 255, 255, 0.08);
+  --hero-field: rgba(255, 255, 255, 0.18);
 
   --color-text: #f5f5f5;
   --color-text-secondary: #a3a3a3;
@@ -509,7 +509,7 @@ p, li {
   );
   pointer-events: none;
   z-index: 0;
-  animation: heroBreathe 20s ease-in-out infinite;
+  animation: heroBreathe 9s ease-in-out infinite;
 }
 
 /* Drifting dot lattice. Decorative: masked out behind the copy so it never
@@ -518,14 +518,14 @@ p, li {
   content: '';
   position: absolute;
   /* Bleed past the hero so the drift never exposes an edge (.hero clips). */
-  inset: -40px;
-  background-image: radial-gradient(var(--hero-field) 1px, transparent 1px);
-  background-size: 40px 40px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, transparent 20%, #000 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, transparent 20%, #000 75%);
+  inset: -32px;
+  background-image: radial-gradient(var(--hero-field) 1.4px, transparent 1.4px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 38%, transparent 25%, #000 90%);
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 38%, transparent 25%, #000 90%);
   pointer-events: none;
   z-index: 0;
-  animation: heroDrift 60s linear infinite;
+  animation: heroDrift 12s linear infinite;
 }
 
 .hero .container {
@@ -569,12 +569,12 @@ p, li {
 /* One grid cell of travel, so the end state is pixel-identical to the start. */
 @keyframes heroDrift {
   from { transform: translate(0, 0); }
-  to { transform: translate(40px, 40px); }
+  to { transform: translate(32px, 32px); }
 }
 
 @keyframes heroBreathe {
-  0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
-  50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+  0%, 100% { opacity: 0.35; transform: translateX(-50%) scale(0.9); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.25); }
 }
 
 @keyframes fadeInUp {
@@ -2278,6 +2278,93 @@ ol.discipline-card-topics li::before {
 }
 
 /* Shared foundations on the landing page. */
+/* Keep directory navigation available immediately, including off-screen links. */
+html.js.reveal-enabled .knowledge-index .section {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.knowledge-index-intro {
+  padding-top: var(--space-lg);
+}
+
+.knowledge-index .section-lead {
+  max-width: 65ch;
+}
+
+.knowledge-index-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-md) 0 0;
+}
+
+.knowledge-index-nav a,
+.knowledge-index .discipline-card-title a,
+.knowledge-index .foundation-title a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.knowledge-index a {
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.knowledge-index .discipline-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+
+.knowledge-index .discipline-grid > li {
+  min-width: 0;
+}
+
+.knowledge-index .discipline-card-topics li {
+  padding: 0;
+}
+
+.knowledge-index .discipline-card-topics a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  flex: 1 1 10rem;
+  padding: 0.5rem 0;
+}
+
+.knowledge-index .foundations-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  column-gap: var(--space-xl);
+}
+
+.knowledge-index .foundation {
+  min-width: 0;
+  padding: var(--space-lg) 0;
+}
+
+.knowledge-index .foundation:last-child {
+  border-bottom: 0;
+}
+
+.knowledge-index-guide {
+  padding-left: 1.5rem;
+}
+
+.knowledge-index-guide li {
+  padding-left: var(--space-xs);
+  margin-bottom: var(--space-md);
+  line-height: 1.7;
+}
+
+.knowledge-index-method {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
 .foundations-list {
   list-style: none;
   padding: 0;
@@ -2535,7 +2622,7 @@ ol.discipline-card-topics li::before {
   line-height: 1.5;
   color: var(--color-text-muted);
 }
-.knowledge-citation[data-citation-status="needed"] { font-style: italic; }
+.knowledge-citation[hidden] { display: none; }
 .review-eligibility { font-size: .85rem; color: var(--color-text-muted); }
 
 .concept-list {

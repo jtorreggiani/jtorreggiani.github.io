@@ -309,9 +309,8 @@ Neither pass certifies the factual accuracy of existing prose or recall items.
 
 Site descriptions, navigation, and illustrative introductions that explain how
 this knowledge base is organized do not need external citations. Check them
-against the current site. This includes the landing-page introduction and its
-water-system example; these orient the reader rather than teach a technical
-claim or provide an answer to memorize.
+against the current site. The landing-page introduction helps readers navigate
+the subjects and learning paths.
 The knowledge landing page is a site guide throughout: its subject summaries,
 counts, navigation terminology, study instructions, and foundation listings
 do not display pending citation markers. Keep direct source links where useful,
@@ -341,12 +340,12 @@ using `kind="method"`; check every step against the referenced rules and the sta
 assumptions. Overview data supports `definition_refs`, `overview_refs`,
 `example_refs`, `summary_refs`, and `refs` on each terminology/core item.
 
-Until specific support has been checked, use the include without `refs`. It renders
-**Citation needed** and excludes the affected answer/solution from memorization.
-Do not assign an unrelated reference to clear that marker. Existing general source
-lists remain further reading. Pending markers are intentionally visible in
-production; they are not certifications or citations themselves. Full sourcing of
-the existing knowledge base is unfinished. Do not describe citation-needed markers
+Until specific support has been checked, use the include without `refs`. It records
+an empty, hidden status marker and excludes the affected answer/solution from memorization.
+Missing-reference labels are not shown on the site. Actual references remain visible.
+Do not assign an unrelated reference to clear the internal status. Existing general source
+lists remain further reading. Full sourcing of
+the existing knowledge base is unfinished. Do not describe pending markers
 as completed citations or treat structural coverage as factual verification.
 
 Run `NODE_PATH=/path/to/node_modules node script/knowledge-citations.test.cjs`

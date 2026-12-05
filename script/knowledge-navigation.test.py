@@ -41,18 +41,24 @@ class KnowledgeNavigation(unittest.TestCase):
                 text = page(url)
                 headings = [unescape(re.sub('<[^>]+>', '', h)).strip()
                             for h in re.findall(r'<h2\b[^>]*>(.*?)</h2>', text, re.S)]
-                self.assertEqual(headings[0], 'The whole, before the parts')
-                self.assertNotIn('What this is', headings)
-                if match[1] in ('topic', 'learning_path'):
-                    self.assertEqual(headings[1], 'Terminology and core concepts')
+                if url == '/knowledge':
+                    self.assertEqual(headings[:3], ['Map of subjects', 'Shared foundations', 'Using these notes'])
+                    self.assertNotIn('class="term-list"', text)
+                    self.assertNotIn('class="item-list"', text)
+                    map_marker = 'id="disciplines-heading">Map of subjects'
                 else:
-                    self.assertEqual(headings[1:3], ['Terminology', 'Core questions'])
-                    self.assertIn('class="term-list"', text)
-                    self.assertIn('class="item-list"', text)
-                path_title = 'Learning paths' if match[1] == 'discipline' else 'Learning path'
-                self.assertIn(path_title, headings)
-                map_marker = 'Map of related subjects' if match[1] in ('topic', 'learning_path') else 'Map of subjects'
-                self.assertLess(text.index(map_marker), text.index(headings[1] + '</h2>'))
+                    self.assertEqual(headings[0], 'The whole, before the parts')
+                    self.assertNotIn('What this is', headings)
+                    if match[1] in ('topic', 'learning_path'):
+                        self.assertEqual(headings[1], 'Terminology and core concepts')
+                    else:
+                        self.assertEqual(headings[1:3], ['Terminology', 'Core questions'])
+                        self.assertIn('class="term-list"', text)
+                        self.assertIn('class="item-list"', text)
+                    path_title = 'Learning paths' if match[1] == 'discipline' else 'Learning path'
+                    self.assertIn(path_title, headings)
+                    map_marker = 'Map of related subjects' if match[1] in ('topic', 'learning_path') else 'Map of subjects'
+                    self.assertLess(text.index(map_marker), text.index(headings[1] + '</h2>'))
                 # Check actual map destinations, including nested engineering paths.
                 opening = text.split(map_marker, 1)[1].split('<h2', 1)[0]
                 destinations = Links(opening).links

@@ -31,7 +31,12 @@ for (const file of files(join(root, 'knowledge'))) {
   }
   for (const citation of main.querySelectorAll('.knowledge-citation')) {
     assert.ok(['cited', 'needed'].includes(citation.dataset.citationStatus), file);
-    if (citation.dataset.citationStatus === 'needed') { pending++; continue; }
+    if (citation.dataset.citationStatus === 'needed') {
+      assert.ok(citation.hidden, file + ': missing references must be hidden');
+      assert.equal(citation.textContent.trim(), '', file + ': missing references must have no visible label');
+      pending++;
+      continue;
+    }
     cited++;
     const links = citation.querySelectorAll('a[data-source-id]');
     assert.ok(links.length, file + ' has no source link');
