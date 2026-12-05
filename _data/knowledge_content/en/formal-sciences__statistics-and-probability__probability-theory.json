@@ -1,0 +1,1140 @@
+{
+  "id": "formal-sciences__statistics-and-probability__probability-theory",
+  "locale": "en",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "The whole, before the parts",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Probability is bookkeeping for uncertainty: write down everything that could\n  happen, assign each outcome a share of certainty that adds up to one, and\n  from then on every question is answered by adding up shares. The single idea\n  that carries the subject is conditioning &mdash; recomputing those shares\n  when something becomes known &mdash; and nearly every famous blunder in\n  reasoning about chance is a conditioning done backwards or not at all.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminology and core concepts",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Sample spaces and events",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "The sample space is the set of all possible outcomes of an experiment,\n      and an event is any subset of it &mdash; the event \"happens\" when the\n      actual outcome falls inside the subset.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the sample space for two coin flips?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "{HH, HT, TH, TT} {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "As a subset, what is the event \"at least one head\"?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "{HH, HT, TH} {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When has an event occurred?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "when the outcome lies in its subset {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why must the sample space be written before computing anything?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "probabilities are shares of its outcomes {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "The rules of probability",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A probability assigns each event a number between 0 and 1; the whole\n      sample space gets 1, and the probability of either of two events that\n      cannot co-occur is the sum of their probabilities.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the probability of the whole sample space?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "1 {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When may you add two events' probabilities directly?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "when they cannot both occur {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is P(not A)?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "1 &minus; P(A) {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does P(A or B) subtract from P(A) + P(B)?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "P(A and B) {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why subtract P(A and B) when calculating P(A or B)?",
+                      "id": "block_5_2_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the overlap was counted twice {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "For equally likely outcomes, what is P(A)?",
+                      "id": "block_5_2_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "outcomes in A divided by all outcomes {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_6"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Counting the outcomes",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "When outcomes are equally likely, probability reduces to counting, and\n      the counting tools are the multiplication principle, permutations for\n      ordered picks, and combinations for unordered ones.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How many outcomes do three choices with 4, 5, 2 options give?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "40 {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When do you use a combination rather than a permutation?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "when the order of the picks does not matter {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How many 2-card hands come from 5 cards?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "10 {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What trick computes \"at least one\" probabilities fastest?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "1 minus the probability of none {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Conditional probability",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "P(A | B), the probability of A given B, is the share of B's probability\n      that also lies in A &mdash; conditioning shrinks the sample space to B\n      and renormalizes.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the formula for P(A | B)?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "P(A and B) / P(B) {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does conditioning on B do to the sample space?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "shrinks it to B {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Given two flips landed differently, what is P(first was heads)?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "1/2 {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Are P(A | B) and P(B | A) generally equal?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What everyday error treats P(A | B) as P(B | A)?",
+                      "id": "block_5_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "confusing P(evidence | innocent) with P(innocent | evidence) {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_5"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Independence",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Events are independent when learning one does not change the probability\n      of the other &mdash; P(A | B) = P(A) &mdash; and only then does\n      P(A and B) factor into P(A)P(B).\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the test for independence of A and B?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "P(A and B) = P(A)P(B) {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Are \"mutually exclusive\" and \"independent\" the same?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; exclusive events are maximally dependent {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Does a fair coin remember five heads in a row?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; the next flip is still 1/2 {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the gambler's fallacy?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "expecting independent trials to self-correct {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Are two draws without replacement independent?",
+                      "id": "block_5_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; the first changes the pool {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_5"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "The multiplication rule and chains",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "P(A and B) = P(A) &times; P(B | A) always, and longer chains multiply on,\n      each factor conditioned on everything before it &mdash; this is how\n      sequential experiments are priced.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is P(two aces) drawing twice from 52 cards without replacement?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "4/52 &times; 3/51 = 1/221 {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is each factor in a chain conditioned on?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "all the events before it {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When does the chain collapse to a plain product of marginals?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "when the events are independent {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What diagram organizes a chain computation?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a probability tree {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "The law of total probability",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "If scenarios B&#8321;, B&#8322;, &hellip; split the sample space without\n      overlap, then P(A) is the weighted average of P(A | B&#7522;) with\n      weights P(B&#7522;) &mdash; compute the hard event scenario by scenario.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What must the scenarios B&#7522; do to the sample space?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cover it all with no overlap {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is P(A) in terms of two scenarios B and not-B?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "P(A|B)P(B) + P(A|not B)P(not B) {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What kind of average is the law of total probability?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a weighted average over scenarios {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Two factories make 60% and 40% of parts with defect rates 1% and 5%; overall defect rate?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "0.6 &times; 0.01 + 0.4 &times; 0.05 = 2.6% {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Bayes' rule",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Bayes' rule reverses a conditional: P(B | A) = P(A | B)P(B) / P(A). It\n      is how evidence updates belief, and the prior P(B) &mdash; the base rate\n      &mdash; is the term intuition habitually drops.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Which conditional does Bayes' rule convert P(A | B) into?",
+                      "id": "block_5_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "P(B | A) {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the base rate in a diagnostic problem?",
+                      "id": "block_5_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the prevalence of the condition before testing {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is base rate neglect?",
+                      "id": "block_5_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "judging from the test alone, ignoring prevalence {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What usually computes the denominator P(A)?",
+                      "id": "block_5_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the law of total probability {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why can a reliable test still yield mostly false alarms?",
+                      "id": "block_5_8_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "when the condition is rare, false positives dominate {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_5"
+                }
+              ],
+              "id": "block_5_8_3"
+            }
+          ],
+          "id": "block_5_8"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problems that prove it",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Two fair dice are rolled. Find P(sum = 7) and P(sum = 7 | first die shows 3).",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: writing the sample space, then shrinking it by conditioning.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "The sample space has 36 equally likely pairs.",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Sum 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) &mdash; six pairs, so P = 6/36 = 1/6.",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Condition on first die = 3: the space shrinks to six pairs (3,1)&hellip;(3,6).",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Of those, only (3,4) sums to 7, so P = 1/6.",
+                      "id": "block_7_1_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "The two answers agree &mdash; the sum's chance of being 7 is independent of the first die.",
+                      "id": "block_7_1_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "What is the probability of at least one six in four rolls of a die?",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: the complement trick plus independence.",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Compute the complement: no six in four rolls.",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Rolls are independent, so P(no six four times) = (5/6)&#8308;.",
+                      "id": "block_7_2_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "(5/6)&#8308; = 625/1296 &asymp; 0.482.",
+                      "id": "block_7_2_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "P(at least one six) = 1 &minus; 0.482 &asymp; 0.518.",
+                      "id": "block_7_2_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_2_3_3"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "A disease affects 1 in 1000 people. A test catches 99% of cases and false-alarms on 5% of the healthy. Given a positive test, what is the chance of disease?",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: Bayes' rule with the base rate kept honest.",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Imagine 100,000 people: 100 have the disease, 99,900 do not.",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "True positives: 99% of 100 = 99.",
+                      "id": "block_7_3_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "False positives: 5% of 99,900 = 4,995.",
+                      "id": "block_7_3_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "P(disease | positive) = 99 / (99 + 4,995) &asymp; 0.019.",
+                      "id": "block_7_3_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Under 2% &mdash; the rarity of the disease outweighs the quality of the test.",
+                      "id": "block_7_3_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_3_3_3"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "An urn holds 3 red and 2 blue balls. Two are drawn without replacement. Find P(second is red).",
+              "id": "block_7_4_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: the law of total probability over the first draw.",
+              "id": "block_7_4_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_7_4_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Scenario 1: first red (P = 3/5), then P(second red) = 2/4.",
+                      "id": "block_7_4_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Scenario 2: first blue (P = 2/5), then P(second red) = 3/4.",
+                      "id": "block_7_4_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Total: 3/5 &times; 2/4 + 2/5 &times; 3/4 = 6/20 + 6/20 = 12/20 = 3/5.",
+                      "id": "block_7_4_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Same as the first draw &mdash; symmetry: with nothing observed, every position is alike.",
+                      "id": "block_7_4_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_4_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_4_3_3"
+                }
+              ],
+              "id": "block_7_4_3"
+            }
+          ],
+          "id": "block_7_4"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "A and B are independent with P(A) = 0.3, P(B) = 0.5. Find P(A or B).",
+              "id": "block_7_5_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: the overlap subtraction, with independence supplying the overlap.",
+              "id": "block_7_5_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_7_5_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Independence gives P(A and B) = 0.3 &times; 0.5 = 0.15.",
+                      "id": "block_7_5_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "P(A or B) = P(A) + P(B) &minus; P(A and B).",
+                      "id": "block_7_5_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "= 0.3 + 0.5 &minus; 0.15 = 0.65.",
+                      "id": "block_7_5_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Check by complement: P(neither) = 0.7 &times; 0.5 = 0.35, and 1 &minus; 0.35 = 0.65. &#10003;",
+                      "id": "block_7_5_3_2_4"
+                    }
+                  ],
+                  "id": "block_7_5_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_5_3_3"
+                }
+              ],
+              "id": "block_7_5_3"
+            }
+          ],
+          "id": "block_7_5"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Sources",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Joseph Blitzstein and Jessica Hwang, <cite>Introduction to Probability</cite> &mdash; conditioning as the soul of the subject.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "William Feller, <cite>An Introduction to Probability Theory and Its Applications, Vol. 1</cite> &mdash; the classic sample-space-first treatment.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Charles Grinstead and J. Laurie Snell, <cite>Introduction to Probability</cite> &mdash; worked examples at exactly this level.",
+          "id": "block_9_3"
+        }
+      ],
+      "id": "block_9"
+    }
+  ]
+}

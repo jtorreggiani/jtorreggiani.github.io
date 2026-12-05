@@ -6,15 +6,14 @@
   Expects: include.ref
 {%- endcomment -%}
 {%- capture dependents -%}
-{%- include knowledge_reverse.html nodes=site.data.knowledge path='' ref=include.ref -%}
+{%- include knowledge_reverse.html nodes=kb_tree path='' ref=include.ref -%}
 {%- endcapture -%}
 {%- assign dependents = dependents | strip -%}
 {% if dependents != "" %}
 <section class="topic-crossrefs" aria-labelledby="relied-on-by-heading">
-  <h2 id="relied-on-by-heading">Relied on by</h2>
+  <h2 id="relied-on-by-heading">{{ kb_ui.label_relied_on_by }}</h2>
   <p class="crossrefs-note">
-    Topics filed elsewhere that name this one as a prerequisite. Knowledge
-    overlaps even though a tree can only file it once.
+    {{ kb_ui.topics_filed_elsewhere_that_name_this_one_as_a_prerequisite_knowl }}
   </p>
   <ul class="ref-list" role="list">{{ dependents }}</ul>
 </section>

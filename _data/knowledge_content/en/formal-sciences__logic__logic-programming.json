@@ -1,0 +1,1033 @@
+{
+  "id": "formal-sciences__logic__logic-programming",
+  "locale": "en",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "The whole, before the parts",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Logic programming turns the last five topics into a way of computing: write\n  down facts and rules about a problem as logical clauses, pose a query, and\n  let a built-in proof search find the answers. The single idea that carries\n  it is that a proof can be made to compute &mdash; the search for a\n  derivation of \"someone is X's grandparent\" does not merely answer yes or\n  no, it fills in who, because the proof procedure works by matching patterns\n  and the matches are the output. Prolog is the language where this idea\n  lives, and its whole behavior falls out of one rule format and one search\n  strategy.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminology and core concepts",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Facts, rules, and queries",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A logic program has exactly two kinds of clause &mdash; facts, which\n      assert an atomic sentence outright, and rules, which assert a head\n      conditional on a body of goals &mdash; and running the program means\n      posing a query for the system to prove from them.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does the fact <var>parent(tom, bob).</var> assert?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "that <var>tom</var> is a parent of <var>bob</var>, unconditionally {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "In <var>head :- body</var>, how does the rule read?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "head holds if every goal in the body holds {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does Prolog's <var>:-</var> correspond to logically?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a conditional, written backwards {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is a query?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a goal the system tries to prove from the program {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a comma between body goals mean?",
+                      "id": "block_5_1_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "\"and\" {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How does Prolog spell a variable versus a constant?",
+                      "id": "block_5_1_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "variables capitalized, constants lowercase {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_6"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Horn clauses: the restriction that buys speed",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Facts and rules are Horn clauses &mdash; clauses with at most one\n      positive conclusion; giving up full predicate logic's freedom (no\n      disjunctive heads, no unrestricted negation) is what makes proof search\n      efficient enough to be a programming language.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What limit defines a Horn clause?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "at most one positive (head) literal {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Can a Prolog rule conclude \"A or B\"?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; one head only {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is a rule with an empty body?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a fact {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why accept the restriction at all?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "it makes proof search efficient and directed {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What do all variables in a clause implicitly carry?",
+                      "id": "block_5_2_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "universal quantification {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_5"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Unification",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Unification is two-way pattern matching: it finds a substitution for\n      variables making two terms identical &mdash; <var>parent(X, bob)</var>\n      unifies with <var>parent(tom, bob)</var> by X = tom &mdash; and it is\n      the single mechanism behind parameter passing, binding, and data\n      construction.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does unification produce on success?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a substitution making both terms identical {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Do <var>parent(X, bob)</var> and <var>parent(tom, Y)</var> unify?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "yes: X = tom, Y = bob {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Do <var>foo(a)</var> and <var>foo(b)</var> unify?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; distinct constants never match {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Can two unbound variables unify?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "yes &mdash; they become aliases of one another {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the most general unifier?",
+                      "id": "block_5_3_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the substitution that binds no more than necessary {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How does unification differ from one-way pattern matching?",
+                      "id": "block_5_3_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "variables may appear, and bind, on both sides {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_6"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Resolution: one rule to run them all",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Resolution is a single inference rule that cancels a goal against a\n      clause head when the two unify, replacing the goal with the clause's\n      body; it generalizes modus ponens, and repeating it until no goals\n      remain is the entire execution model.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does one resolution step do to the current goal?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "replaces it with the body of a unifying clause {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When has the query been proved?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "when no goals remain {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What propositional rule does resolving a goal against a fact resemble?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "modus ponens {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What carries the answer out of the proof?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the accumulated variable bindings {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How does resolution prove a query, directly or by refutation?",
+                      "id": "block_5_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "by refutation &mdash; the negated query yields a contradiction {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_5"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "The search strategy: depth-first with backtracking",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Prolog tries clauses top to bottom and goals left to right, diving\n      depth-first; on failure it backtracks &mdash; undoes the latest bindings\n      and tries the next clause &mdash; so clause order changes efficiency and\n      even termination, which is where the clean logic meets the machine.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "In what order does Prolog try matching clauses?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "top to bottom, as written {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "In what order does it attack a rule's body goals?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "left to right {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does backtracking undo?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the bindings made since the last choice point {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Can reordering clauses turn a terminating program into a looping one?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "yes &mdash; depth-first search can dive forever {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How does the user ask for another solution?",
+                      "id": "block_5_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "force backtracking after a success {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Where should a recursive rule's base case go?",
+                      "id": "block_5_5_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "before the recursive clause {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_6"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Declarative and procedural readings",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Every clause has two readings &mdash; declarative (a logical statement\n      about the relation) and procedural (a recipe for the search) &mdash; and\n      good logic programming keeps both true at once, because a relation\n      unlike a function can be queried in any direction.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the declarative reading of a clause?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a true statement about the relation {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the procedural reading?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a recipe: to prove the head, prove the body in order {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What can <var>append(X, Y, [1,2])</var> compute that a function could not?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "every split of the list, run backwards {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why can one predicate answer several differently shaped questions?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "any argument may be left as an unbound variable {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When do the two readings come apart?",
+                      "id": "block_5_6_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "when clause order makes a true relation loop {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_5"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Negation as failure and the closed world",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Prolog's \"not\" means \"I could not prove it\": under the closed-world\n      assumption &mdash; that the program states everything true &mdash;\n      failure to prove counts as falsity, which is useful and correct exactly\n      as far as that assumption is.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does negation as failure actually test?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "that the proof search for the goal fails {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does the closed-world assumption say?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "anything not derivable from the program is false {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When does negation as failure give wrong answers?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "when the program is missing true facts {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Is negation as failure the logician's &not;?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; unprovable is weaker than false {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why should a negated goal be called with its variables already bound?",
+                      "id": "block_5_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "unbound variables make its meaning shift to \"no instance provable\" {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_5"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problems that prove it",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Given <var>parent(tom, bob).</var> <var>parent(bob, ann).</var>\n      <var>parent(bob, pat).</var> and the rule\n      <var>grandparent(X, Z) :- parent(X, Y), parent(Y, Z).</var>,\n      trace the query <var>grandparent(tom, Who)</var>.",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: resolution plus unification producing answers, not just yes.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "The query unifies with the rule head: X = tom, Z = Who.",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "New goals: <var>parent(tom, Y), parent(Y, Who)</var>.",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "First goal matches <var>parent(tom, bob)</var>: Y = bob.",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Second goal becomes <var>parent(bob, Who)</var>; first match: Who = ann.",
+                      "id": "block_7_1_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "No goals remain: answer Who = ann.",
+                      "id": "block_7_1_3_2_5"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Forcing backtracking retries the last choice: Who = pat. No further matches, so two answers in all.",
+                      "id": "block_7_1_3_2_6"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Compute the most general unifier of <var>f(X, g(Y), a)</var> and\n      <var>f(b, g(Z), W)</var>, or show none exists.",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: unification argument by argument, inside nested terms.",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Outer symbols match: both <var>f</var> with three arguments.",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Argument 1: X against b &mdash; bind X = b.",
+                      "id": "block_7_2_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Argument 2: g(Y) against g(Z) &mdash; same symbol, so unify insides: Y and Z alias (Y = Z).",
+                      "id": "block_7_2_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Argument 3: a against W &mdash; bind W = a.",
+                      "id": "block_7_2_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Unifier: {X = b, Y = Z, W = a}. It is most general: Y and Z stay unconstrained beyond aliasing.",
+                      "id": "block_7_2_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_2_3_3"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "With <var>append([], L, L).</var> and\n      <var>append([H|T], L, [H|R]) :- append(T, L, R).</var>,\n      trace <var>append(X, Y, [1,2])</var> and list every answer.",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: running a relation backwards &mdash; the declarative reading cashed out.",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Clause 1 unifies: X = [], Y = [1,2]. First answer.",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Backtrack to clause 2: X = [1|T], and the goal becomes <var>append(T, Y, [2])</var>.",
+                      "id": "block_7_3_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Clause 1 again: T = [], Y = [2] &mdash; so X = [1], Y = [2]. Second answer.",
+                      "id": "block_7_3_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Backtrack into clause 2 again: T = [2|T'], goal <var>append(T', Y, [])</var>.",
+                      "id": "block_7_3_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Clause 1: T' = [], Y = [] &mdash; so X = [1,2], Y = []. Third answer.",
+                      "id": "block_7_3_3_2_5"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Clause 2 cannot match an empty third list, so search ends: exactly the three splits of [1,2].",
+                      "id": "block_7_3_3_2_6"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_3_3_3"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Sources",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Ivan Bratko, <cite>Prolog Programming for Artificial Intelligence</cite> &mdash; the standard teaching text, strong on the two readings of a clause.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Leon Sterling and Ehud Shapiro, <cite>The Art of Prolog</cite> &mdash; the craft of logic programs, from unification up.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Robert Kowalski, <cite>Logic for Problem Solving</cite> &mdash; the founding view of computation as controlled deduction.",
+          "id": "block_9_3"
+        }
+      ],
+      "id": "block_9"
+    }
+  ]
+}

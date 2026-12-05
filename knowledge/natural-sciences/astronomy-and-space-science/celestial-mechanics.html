@@ -4,13 +4,14 @@ discipline: natural-sciences
 subdiscipline: astronomy-and-space-science
 topic: celestial-mechanics
 title: Celestial Mechanics
-description: "Notes on Celestial Mechanics in Joe Torreggiani's knowledge base: Orbits, Kepler's laws, and n-body dynamics."
+description: 'Notes on Celestial Mechanics in Joe Torreggiani''s knowledge base: Orbits,
+  Kepler''s laws, and n-body dynamics.'
+lang: en
+knowledge_ref: natural-sciences/astronomy-and-space-science/celestial-mechanics
 ---
-
+{% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-
-<p>
-  Celestial mechanics is the discovery that the sky obeys the same mechanics
+<p>Celestial mechanics is the discovery that the sky obeys the same mechanics
   as a thrown stone. The single idea that carries it is the glossary's
   definition of an orbit &mdash; falling sideways fast enough to keep missing
   the body below &mdash; because once an orbit is understood as perpetual free
@@ -19,241 +20,270 @@ description: "Notes on Celestial Mechanics in Joe Torreggiani's knowledge base: 
   explains why, and the hard residue of the subject is what happens when more
   than two bodies pull on each other at once.
  {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
-
-<ol class="concept-list" role="list">
-  <li class="concept">
-    <h3 class="concept-title">An orbit is free fall that keeps missing</h3>
-    <p class="concept-claim">
-      Newton's thought experiment: a cannonball fired horizontally from a
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">An orbit is free fall that keeps missing</h3>
+<p class="concept-claim">Newton's thought experiment: a cannonball fired horizontally from a
       mountain falls to Earth; fired fast enough, the Earth curves away beneath
       it as fast as it falls, and the fall never lands &mdash; that closed,
       endless fall is an orbit.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What force acts on a coasting satellite?</dt><dd>gravity alone {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why does an orbiting astronaut float?</dt><dd>astronaut and ship fall together {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Is there "no gravity" at the space station's altitude?</dt><dd>no &mdash; gravity there is nearly as strong as at the surface {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What happens to Newton's cannonball fired too slowly?</dt><dd>its curve meets the ground: it lands {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What keeps an orbit from needing an engine?</dt><dd>nothing opposes the motion; falling costs nothing {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The ellipse and its measurements</h3>
-    <p class="concept-claim">
-      An ellipse is a stretched circle with two special interior points called
+<dl class="item-list"><div class="item"><dt>What force acts on a coasting satellite?</dt>
+<dd>gravity alone {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does an orbiting astronaut float?</dt>
+<dd>astronaut and ship fall together {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is there "no gravity" at the space station's altitude?</dt>
+<dd>no &mdash; gravity there is nearly as strong as at the surface {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What happens to Newton's cannonball fired too slowly?</dt>
+<dd>its curve meets the ground: it lands {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What keeps an orbit from needing an engine?</dt>
+<dd>nothing opposes the motion; falling costs nothing {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The ellipse and its measurements</h3>
+<p class="concept-claim">An ellipse is a stretched circle with two special interior points called
       foci; its size is the semi-major axis (half the long diameter) and its
       stretch is the eccentricity, from 0 for a circle toward 1 for a long
       cigar.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the eccentricity of a perfect circle?</dt><dd>0 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does the semi-major axis measure?</dt><dd>half the ellipse's longest diameter {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a focus of an ellipse?</dt><dd>one of two interior points that define its shape {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>As eccentricity approaches 1, what does the ellipse look like?</dt><dd>an ever-thinner elongated loop {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Kepler's three laws</h3>
-    <p class="concept-claim">
-      From Tycho Brahe's naked-eye data, Kepler found: (1) each planet moves
+<dl class="item-list"><div class="item"><dt>What is the eccentricity of a perfect circle?</dt>
+<dd>0 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does the semi-major axis measure?</dt>
+<dd>half the ellipse's longest diameter {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a focus of an ellipse?</dt>
+<dd>one of two interior points that define its shape {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>As eccentricity approaches 1, what does the ellipse look like?</dt>
+<dd>an ever-thinner elongated loop {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Kepler's three laws</h3>
+<p class="concept-claim">From Tycho Brahe's naked-eye data, Kepler found: (1) each planet moves
       on an ellipse with the Sun at one focus; (2) the line from Sun to planet
       sweeps equal areas in equal times; (3) the square of the orbital period
       is proportional to the cube of the semi-major axis.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Where does the Sun sit in a planet's elliptical orbit?</dt><dd>at one focus, not the center {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does the equal-areas law imply about a planet's speed?</dt><dd>faster when nearer the Sun {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>In the third law, what does the period's square track?</dt><dd>the cube of the semi-major axis {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>An asteroid orbits at 4 times Earth's distance. Its period?</dt><dd>8 years, since &radic;(4&sup3;) = 8 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a planet's closest point to the Sun called?</dt><dd>perihelion {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Does the equal-areas law depend on what force acts?</dt><dd>only that it points at the Sun {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Newton's law of universal gravitation</h3>
-    <p class="concept-claim">
-      Every mass attracts every other with a force proportional to both masses
+<dl class="item-list"><div class="item"><dt>Where does the Sun sit in a planet's elliptical orbit?</dt>
+<dd>at one focus, not the center {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does the equal-areas law imply about a planet's speed?</dt>
+<dd>faster when nearer the Sun {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>In the third law, what does the period's square track?</dt>
+<dd>the cube of the semi-major axis {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>An asteroid orbits at 4 times Earth's distance. Its period?</dt>
+<dd>8 years, since &radic;(4&sup3;) = 8 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a planet's closest point to the Sun called?</dt>
+<dd>perihelion {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does the equal-areas law depend on what force acts?</dt>
+<dd>only that it points at the Sun {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Newton's law of universal gravitation</h3>
+<p class="concept-claim">Every mass attracts every other with a force proportional to both masses
       and inverse to the square of their separation; Kepler's laws are what
       this one force law produces, and the same law governs the apple &mdash;
       that unification is the birth of astrophysics.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>How does gravitational force change when separation doubles?</dt><dd>drops to a quarter {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What becomes of Kepler's laws under Newton?</dt><dd>theorems derived from the inverse-square force {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What did Newton show the Moon and the apple share?</dt><dd>the same fall, under the same law {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How does the third law generalize beyond the Sun?</dt><dd>the proportionality constant depends on the central mass {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does timing a moon's orbit therefore reveal?</dt><dd>the mass of the planet it circles {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Orbital speed and energy</h3>
-    <p class="concept-claim">
-      For a circular orbit, gravity must supply exactly the centripetal pull,
+<dl class="item-list"><div class="item"><dt>How does gravitational force change when separation doubles?</dt>
+<dd>drops to a quarter {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What becomes of Kepler's laws under Newton?</dt>
+<dd>theorems derived from the inverse-square force {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What did Newton show the Moon and the apple share?</dt>
+<dd>the same fall, under the same law {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How does the third law generalize beyond the Sun?</dt>
+<dd>the proportionality constant depends on the central mass {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does timing a moon's orbit therefore reveal?</dt>
+<dd>the mass of the planet it circles {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Orbital speed and energy</h3>
+<p class="concept-claim">For a circular orbit, gravity must supply exactly the centripetal pull,
       which fixes one speed per radius &mdash; lower orbits are faster; an
       orbit's total energy (kinetic plus gravitational) depends only on its
       semi-major axis, so adding energy raises and slows the orbit.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Which is faster: a low orbit or a high one?</dt><dd>the low one {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What single quantity fixes an orbit's total energy?</dt><dd>its semi-major axis {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>A satellite fires its engine forward (speeding up). What happens to its orbit?</dt><dd>it rises on the far side {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why does atmospheric drag make a satellite speed up?</dt><dd>it falls to a lower, faster orbit {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Where in an elliptical orbit is kinetic energy greatest?</dt><dd>at the closest point {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Escape velocity</h3>
-    <p class="concept-claim">
-      Escape velocity is the speed at which kinetic energy exactly cancels
+<dl class="item-list"><div class="item"><dt>Which is faster: a low orbit or a high one?</dt>
+<dd>the low one {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What single quantity fixes an orbit's total energy?</dt>
+<dd>its semi-major axis {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>A satellite fires its engine forward (speeding up). What happens to its orbit?</dt>
+<dd>it rises on the far side {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does atmospheric drag make a satellite speed up?</dt>
+<dd>it falls to a lower, faster orbit {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Where in an elliptical orbit is kinetic energy greatest?</dt>
+<dd>at the closest point {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Escape velocity</h3>
+<p class="concept-claim">Escape velocity is the speed at which kinetic energy exactly cancels
       gravitational binding, so the object coasts away never to return; it is
       &radic;2 times circular orbital speed at the same radius and is
       independent of the escaping object's mass.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is Earth's escape velocity from the surface, roughly?</dt><dd>about 11 km/s {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Does a heavier projectile need a higher escape speed?</dt><dd>no &mdash; escape speed is mass-independent {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How does escape speed relate to circular orbit speed at the same radius?</dt><dd>&radic;2 times it {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is an object's total orbital energy exactly at escape speed?</dt><dd>zero {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What shape is the path of an object exceeding escape speed?</dt><dd>a hyperbola {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Three bodies and beyond</h3>
-    <p class="concept-claim">
-      Two bodies under gravity have an exact, permanent solution; add a third
+<dl class="item-list"><div class="item"><dt>What is Earth's escape velocity from the surface, roughly?</dt>
+<dd>about 11 km/s {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does a heavier projectile need a higher escape speed?</dt>
+<dd>no &mdash; escape speed is mass-independent {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How does escape speed relate to circular orbit speed at the same radius?</dt>
+<dd>&radic;2 times it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is an object's total orbital energy exactly at escape speed?</dt>
+<dd>zero {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What shape is the path of an object exceeding escape speed?</dt>
+<dd>a hyperbola {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Three bodies and beyond</h3>
+<p class="concept-claim">Two bodies under gravity have an exact, permanent solution; add a third
       and no general formula exists &mdash; orbits must be computed stepwise,
       small tugs (perturbations) accumulate, and over long times the motion can
       be chaotic: tiny differences in start grow until prediction fails.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Why is the three-body problem famous?</dt><dd>it has no general closed-form solution {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a perturbation?</dt><dd>a small extra tug deforming a two-body orbit {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How was Neptune discovered?</dt><dd>from unexplained perturbations of Uranus {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does chaos mean for the solar system's far future?</dt><dd>exact positions become unpredictable {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How are spacecraft trajectories actually computed?</dt><dd>numerically, step by small step {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Lagrange points and resonances</h3>
-    <p class="concept-claim">
-      In the combined field of two orbiting bodies there are five points where
+<dl class="item-list"><div class="item"><dt>Why is the three-body problem famous?</dt>
+<dd>it has no general closed-form solution {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a perturbation?</dt>
+<dd>a small extra tug deforming a two-body orbit {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How was Neptune discovered?</dt>
+<dd>from unexplained perturbations of Uranus {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does chaos mean for the solar system's far future?</dt>
+<dd>exact positions become unpredictable {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How are spacecraft trajectories actually computed?</dt>
+<dd>numerically, step by small step {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Lagrange points and resonances</h3>
+<p class="concept-claim">In the combined field of two orbiting bodies there are five points where
       a third small body keeps station with them &mdash; the Lagrange points;
       and when two orbital periods form a small whole-number ratio (a
       resonance), the repeated aligned tugs can either lock the orbits or
       destabilize them.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is special about a Lagrange point?</dt><dd>a small body there orbits in step with the two large ones {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why do space telescopes favor the Sun&ndash;Earth L2 point?</dt><dd>it keeps station with Earth, Sun always behind {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is an orbital resonance?</dt><dd>two periods in a small whole-number ratio {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What carved the Kirkwood gaps in the asteroid belt?</dt><dd>destabilizing resonances with Jupiter {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What are the Trojan asteroids an example of?</dt><dd>bodies gathered at stable Lagrange points {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Tides and tidal locking</h3>
-    <p class="concept-claim">
-      Gravity's strength differs across a body's width, and that difference
+<dl class="item-list"><div class="item"><dt>What is special about a Lagrange point?</dt>
+<dd>a small body there orbits in step with the two large ones {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why do space telescopes favor the Sun&ndash;Earth L2 point?</dt>
+<dd>it keeps station with Earth, Sun always behind {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is an orbital resonance?</dt>
+<dd>two periods in a small whole-number ratio {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What carved the Kirkwood gaps in the asteroid belt?</dt>
+<dd>destabilizing resonances with Jupiter {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What are the Trojan asteroids an example of?</dt>
+<dd>bodies gathered at stable Lagrange points {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Tides and tidal locking</h3>
+<p class="concept-claim">Gravity's strength differs across a body's width, and that difference
       &mdash; the tidal force &mdash; stretches it along the line to its
       partner; the resulting bulges exert torques that slow rotation until one
       face is locked toward the partner, as the Moon's is toward Earth.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What causes tides: gravity, or its variation?</dt><dd>its variation across the body {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why are there two ocean bulges, not one?</dt><dd>near side is pulled more, far side less, than the center {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why do we see only one face of the Moon?</dt><dd>tidal torques locked its spin to its orbit {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is tidal friction slowly doing to Earth's day?</dt><dd>lengthening it {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the Moon's orbit doing as Earth's spin slows?</dt><dd>spiraling slowly outward {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
+<dl class="item-list"><div class="item"><dt>What causes tides: gravity, or its variation?</dt>
+<dd>its variation across the body {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why are there two ocean bulges, not one?</dt>
+<dd>near side is pulled more, far side less, than the center {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why do we see only one face of the Moon?</dt>
+<dd>tidal torques locked its spin to its orbit {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is tidal friction slowly doing to Earth's day?</dt>
+<dd>lengthening it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the Moon's orbit doing as Earth's spin slows?</dt>
+<dd>spiraling slowly outward {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
 </ol>
-
 <h2>Problems that prove it</h2>
-
-<ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">Derive the speed of a circular orbit of radius <var>r</var> around a mass <var>M</var>, and evaluate it for low Earth orbit.</p>
-    <p class="problem-drills">Drills: gravity as the centripetal force, the subject's one-line core.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Circular motion at speed <var>v</var> needs centripetal force <var>mv&sup2;/r</var>.</li>
-        <li>Gravity supplies <var>GMm/r&sup2;</var>.</li>
-        <li>Set equal: <var>mv&sup2;/r = GMm/r&sup2;</var>; the satellite mass <var>m</var> cancels.</li>
-        <li><var>v = &radic;(GM/r)</var>.</li>
-        <li>For Earth at low altitude, <var>GM &asymp; 4.0 &times; 10&sup1;&#8308; m&sup3;/s&sup2;</var> and <var>r &asymp; 6.6 &times; 10&#8310; m</var>, giving <var>v &asymp; 7.8</var> km/s.</li>
-        <li>Check: lower <var>r</var> gives higher <var>v</var>, as the energy concept requires. &#10003;</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">Use Kepler's third law to find the altitude of a geostationary orbit &mdash; one whose period is 24 hours.</p>
-    <p class="problem-drills">Drills: the period&ndash;radius scaling applied to a real engineering number.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>A low Earth orbit has radius about 6,600 km and period about 90 minutes.</li>
-        <li>Period ratio: 24 h / 1.5 h = 16.</li>
-        <li>Third law: <var>r&sup3; &prop; T&sup2;</var>, so the radius ratio is 16<sup>2/3</sup> = (16&sup2;)<sup>1/3</sup> = 256<sup>1/3</sup> &asymp; 6.35.</li>
-        <li>Geostationary radius &asymp; 6.35 &times; 6,600 km &asymp; 42,000 km from Earth's center.</li>
-        <li>Subtract Earth's radius (6,400 km): altitude &asymp; 36,000 km &mdash; the real figure. &#10003;</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">Derive escape velocity from energy, and show it is &radic;2 times circular orbit speed.</p>
-    <p class="problem-drills">Drills: the zero-total-energy definition of escape.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Gravitational potential energy at radius <var>r</var> is <var>-GMm/r</var>, zero at infinity.</li>
-        <li>Escape means arriving at infinity with nothing to spare: total energy zero.</li>
-        <li><var>&frac12;mv&sup2; - GMm/r = 0</var>.</li>
-        <li><var>v = &radic;(2GM/r)</var>.</li>
-        <li>Circular speed is &radic;(GM/r), so escape speed is &radic;2 times it. For Earth: 7.9 &times; 1.41 &asymp; 11.2 km/s. &#10003;</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">Jupiter's moon Io orbits at about 422,000 km with a period of 1.77 days. Estimate Jupiter's mass.</p>
-    <p class="problem-drills">Drills: weighing a planet from a moon's clock, Newton's great trick.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>For a circular orbit, <var>GM = v&sup2;r</var> from the first problem's result.</li>
-        <li>Io's speed: circumference over period = <var>2&pi; &times; 4.22 &times; 10&#8312; m / 1.53 &times; 10&#8309; s &asymp; 1.73 &times; 10&#8308; m/s</var>.</li>
-        <li><var>GM = (1.73 &times; 10&#8308;)&sup2; &times; 4.22 &times; 10&#8312; &asymp; 1.26 &times; 10&sup1;&#8311; m&sup3;/s&sup2;</var>.</li>
-        <li>Divide by <var>G &asymp; 6.67 &times; 10&#8315;&sup1;&sup1;</var>: <var>M &asymp; 1.9 &times; 10&sup2;&#8311;</var> kg.</li>
-        <li>About 300 times Earth's mass &mdash; the accepted value for Jupiter. &#10003;</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Derive the speed of a circular orbit of radius <var>r</var> around a mass <var>M</var>, and evaluate it for low Earth orbit.</p>
+<p class="problem-drills">Drills: gravity as the centripetal force, the subject's one-line core.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Circular motion at speed <var>v</var> needs centripetal force <var>mv&sup2;/r</var>.</li>
+<li>Gravity supplies <var>GMm/r&sup2;</var>.</li>
+<li>Set equal: <var>mv&sup2;/r = GMm/r&sup2;</var>; the satellite mass <var>m</var> cancels.</li>
+<li><var>v = &radic;(GM/r)</var>.</li>
+<li>For Earth at low altitude, <var>GM &asymp; 4.0 &times; 10&sup1;&#8308; m&sup3;/s&sup2;</var> and <var>r &asymp; 6.6 &times; 10&#8310; m</var>, giving <var>v &asymp; 7.8</var> km/s.</li>
+<li>Check: lower <var>r</var> gives higher <var>v</var>, as the energy concept requires. &#10003;</li>
 </ol>
-
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Use Kepler's third law to find the altitude of a geostationary orbit &mdash; one whose period is 24 hours.</p>
+<p class="problem-drills">Drills: the period&ndash;radius scaling applied to a real engineering number.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>A low Earth orbit has radius about 6,600 km and period about 90 minutes.</li>
+<li>Period ratio: 24 h / 1.5 h = 16.</li>
+<li>Third law: <var>r&sup3; &prop; T&sup2;</var>, so the radius ratio is 16<sup>2/3</sup> = (16&sup2;)<sup>1/3</sup> = 256<sup>1/3</sup> &asymp; 6.35.</li>
+<li>Geostationary radius &asymp; 6.35 &times; 6,600 km &asymp; 42,000 km from Earth's center.</li>
+<li>Subtract Earth's radius (6,400 km): altitude &asymp; 36,000 km &mdash; the real figure. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Derive escape velocity from energy, and show it is &radic;2 times circular orbit speed.</p>
+<p class="problem-drills">Drills: the zero-total-energy definition of escape.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Gravitational potential energy at radius <var>r</var> is <var>-GMm/r</var>, zero at infinity.</li>
+<li>Escape means arriving at infinity with nothing to spare: total energy zero.</li>
+<li><var>&frac12;mv&sup2; - GMm/r = 0</var>.</li>
+<li><var>v = &radic;(2GM/r)</var>.</li>
+<li>Circular speed is &radic;(GM/r), so escape speed is &radic;2 times it. For Earth: 7.9 &times; 1.41 &asymp; 11.2 km/s. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Jupiter's moon Io orbits at about 422,000 km with a period of 1.77 days. Estimate Jupiter's mass.</p>
+<p class="problem-drills">Drills: weighing a planet from a moon's clock, Newton's great trick.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>For a circular orbit, <var>GM = v&sup2;r</var> from the first problem's result.</li>
+<li>Io's speed: circumference over period = <var>2&pi; &times; 4.22 &times; 10&#8312; m / 1.53 &times; 10&#8309; s &asymp; 1.73 &times; 10&#8308; m/s</var>.</li>
+<li><var>GM = (1.73 &times; 10&#8308;)&sup2; &times; 4.22 &times; 10&#8312; &asymp; 1.26 &times; 10&sup1;&#8311; m&sup3;/s&sup2;</var>.</li>
+<li>Divide by <var>G &asymp; 6.67 &times; 10&#8315;&sup1;&sup1;</var>: <var>M &asymp; 1.9 &times; 10&sup2;&#8311;</var> kg.</li>
+<li>About 300 times Earth's mass &mdash; the accepted value for Jupiter. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
 <h2>Sources</h2>
-
-<ul class="source-list">
-  <li>Roger Bate, Donald Mueller, and Jerry White, <cite>Fundamentals of Astrodynamics</cite> &mdash; the classic working text on two-body orbits.</li>
-  <li>Carl Murray and Stanley Dermott, <cite>Solar System Dynamics</cite> &mdash; resonances, tides, and perturbations done rigorously.</li>
-  <li>Richard Feynman, <cite>The Feynman Lectures on Physics</cite>, Vol. I &mdash; gravitation and Kepler's laws from first principles.</li>
+<ul class="source-list"><li>Roger Bate, Donald Mueller, and Jerry White, <cite>Fundamentals of Astrodynamics</cite> &mdash; the classic working text on two-body orbits.</li>
+<li>Carl Murray and Stanley Dermott, <cite>Solar System Dynamics</cite> &mdash; resonances, tides, and perturbations done rigorously.</li>
+<li>Richard Feynman, <cite>The Feynman Lectures on Physics</cite>, Vol. I &mdash; gravitation and Kepler's laws from first principles.</li>
 </ul>

@@ -1,0 +1,4356 @@
+[
+  {
+    "slug": "formal-sciences",
+    "overview": "Mathematics describes abstract structures; logic examines valid reasoning; computer science studies computation. Probability and statistics connect models to uncertain evidence, while systems and information theory study relationships and communication.",
+    "terms": [
+      {
+        "term": "Structure",
+        "def": "objects and the relationships or rules connecting them"
+      },
+      {
+        "term": "Proof",
+        "refs": "mathematics-proof",
+        "def": "a logical argument establishing a claim from stated assumptions"
+      },
+      {
+        "term": "Model",
+        "def": "a representation used to reason about a system or situation"
+      }
+    ],
+    "title": "Ciencias formales",
+    "summary": "The study of formal systems: what follows from what, and what can be computed.",
+    "definition": "Formal sciences study abstract structures using explicit rules and logical reasoning.",
+    "example": "A proof can apply to every triangle satisfying its assumptions, without measuring every triangle.",
+    "core": [
+      {
+        "q": "What kind of structures do formal sciences study?",
+        "a": "abstract structures"
+      },
+      {
+        "q": "Formal reasoning derives conclusions from explicit rules and […].",
+        "refs": "mathematics-proof",
+        "a": "assumptions"
+      },
+      {
+        "q": "Why can one triangle proof apply to many triangles?",
+        "a": "each triangle satisfies the same assumptions"
+      },
+      {
+        "q": "What establishes a theorem within a formal system?",
+        "refs": "mathematics-proof",
+        "a": "a proof from that system’s assumptions"
+      }
+    ],
+    "subdisciplines": [
+      {
+        "slug": "mathematics",
+        "overview": "Begin with numbers and operations, then use algebra to describe unknown quantities and relationships. Geometry studies shape, calculus studies change, linear algebra organizes many quantities together, and discrete mathematics develops counting and proof for separate objects.",
+        "title": "Mathematics",
+        "summary": "Structure, quantity, and proof — the algebra, analysis, and discrete mathematics the rest of this depends on.",
+        "definition": "Mathematics studies numbers, shapes, patterns, and what follows from precisely stated rules.",
+        "example": "If every tile covers one square metre, a floor of twelve such tiles has an area of twelve square metres; the same multiplication works for a floor of any shape made from those tiles.",
+        "terms": [
+          {
+            "term": "axiom",
+            "refs": "mathematics-proof",
+            "def": "a starting rule accepted without proof"
+          },
+          {
+            "term": "theorem",
+            "refs": "mathematics-proof",
+            "def": "a statement proved from the axioms"
+          },
+          {
+            "term": "proof",
+            "refs": "mathematics-proof",
+            "def": "a sequence of valid deductions from assumptions and previously established results"
+          },
+          {
+            "term": "conjecture",
+            "def": "a statement believed true but not yet proved"
+          },
+          {
+            "term": "counterexample",
+            "refs": "logic-counterexamples",
+            "def": "one case that shows a general claim false"
+          }
+        ],
+        "core": [
+          {
+            "q": "What distinguishes a mathematical proof from checking examples?",
+            "a": "it covers every case satisfying its assumptions"
+          },
+          {
+            "q": "Twelve tiles each cover one square metre. What area do they cover?",
+            "a": "twelve square metres"
+          },
+          {
+            "q": "Which operation converts equal tile areas into a total area?",
+            "a": "multiplication"
+          },
+          {
+            "q": "What settles a mathematical claim?",
+            "a": "a proof, not an observation"
+          },
+          {
+            "q": "What does a proof start from?",
+            "refs": "mathematics-proof",
+            "a": "axioms and already-proved theorems"
+          },
+          {
+            "q": "What turns a conjecture into a theorem?",
+            "refs": "mathematics-proof",
+            "a": "a proof"
+          },
+          {
+            "q": "What does one counterexample do to a universal conjecture?",
+            "refs": "logic-counterexamples",
+            "a": "refutes it outright"
+          },
+          {
+            "q": "Can an experiment settle a mathematical claim?",
+            "a": "no — only a proof can"
+          },
+          {
+            "q": "What does changing an axiom change?",
+            "a": "which theorems follow"
+          },
+          {
+            "q": "Why does mathematics carry across fields?",
+            "a": "it fixes the form of a problem, not its subject"
+          }
+        ],
+        "sources": [
+          {
+            "title": "OpenStax: Prealgebra 2e",
+            "url": "https://openstax.org/details/books/prealgebra-2e"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "arithmetic-and-number",
+            "title": "Arithmetic &amp; Number",
+            "summary": "Number systems, operations, and place value."
+          },
+          {
+            "slug": "algebra",
+            "title": "Algebra",
+            "summary": "Variables, equations, and functions as objects in their own right."
+          },
+          {
+            "slug": "geometry-and-trigonometry",
+            "title": "Geometry &amp; Trigonometry",
+            "summary": "Shape, measure, angle, and the unit circle."
+          },
+          {
+            "slug": "calculus",
+            "title": "Calculus",
+            "summary": "Limits, derivatives, integrals — the mathematics of continuous change."
+          },
+          {
+            "slug": "linear-algebra",
+            "title": "Linear Algebra",
+            "summary": "Vectors, matrices, and linear transformations."
+          },
+          {
+            "slug": "discrete-mathematics",
+            "title": "Discrete Mathematics",
+            "summary": "Sets, combinatorics, recursion, and graphs.",
+            "requires": [
+              "formal-sciences/logic/propositional-logic"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "logic",
+        "definition_refs": "logic-arguments",
+        "overview": "Start by identifying claims and reasons in ordinary language. Propositional and predicate logic make their structure explicit; proof theory studies formal derivations, incompleteness examines their limits, and logic programming uses proof search to compute.",
+        "title": "Logic",
+        "summary": "Formal reasoning and its mechanization: propositional and predicate logic, proof theory, and logic programming.",
+        "definition": "Logic studies how reasons support a conclusion and when a conclusion must follow.",
+        "example": "All whales are mammals; a blue whale is a whale; therefore a blue whale is a mammal. The conclusion follows from the two starting statements.",
+        "terms": [
+          {
+            "term": "argument",
+            "refs": "logic-arguments",
+            "def": "premises offered in support of a conclusion"
+          },
+          {
+            "term": "premise",
+            "refs": "logic-arguments",
+            "def": "a statement an argument starts from"
+          },
+          {
+            "term": "conclusion",
+            "refs": "logic-arguments",
+            "def": "the statement an argument is meant to establish"
+          },
+          {
+            "term": "validity",
+            "def": "the premises cannot be true while the conclusion is false"
+          },
+          {
+            "term": "soundness",
+            "def": "validity plus all premises actually true"
+          },
+          {
+            "term": "formal system",
+            "def": "precisely specified statements, starting assumptions, and rules of inference"
+          },
+          {
+            "term": "consistency",
+            "def": "never proving both a statement and its negation"
+          },
+          {
+            "term": "axiom",
+            "refs": "mathematics-proof",
+            "def": "a starting statement accepted within a formal system"
+          },
+          {
+            "term": "inference rule",
+            "refs": "mathematics-proof",
+            "def": "a rule for deriving a statement from other statements"
+          }
+        ],
+        "core": [
+          {
+            "q": "What relationship does logic study in an argument?",
+            "refs": "logic-arguments",
+            "a": "whether the premises support the conclusion"
+          },
+          {
+            "q": "All whales are mammals; a blue whale is a whale. What follows?",
+            "a": "a blue whale is a mammal"
+          },
+          {
+            "q": "What is a premise's role in an argument?",
+            "refs": "logic-arguments",
+            "a": "it provides a starting reason for the conclusion"
+          },
+          {
+            "q": "Can a valid argument have a false conclusion?",
+            "a": "yes, if at least one premise is false"
+          },
+          {
+            "q": "Can an invalid argument have a true conclusion?",
+            "refs": "logic-arguments",
+            "a": "yes; its premises do not guarantee that conclusion"
+          },
+          {
+            "q": "What does soundness guarantee about a conclusion?",
+            "a": "it is true"
+          },
+          {
+            "q": "What makes a formal proof checkable?",
+            "refs": "mathematics-proof",
+            "a": "each step follows a specified inference rule"
+          },
+          {
+            "q": "Does consistency alone guarantee every truth can be proved?",
+            "a": "no"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Open Logic Project",
+            "url": "https://openlogicproject.org/"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "informal-reasoning-and-fallacies",
+            "title": "Informal Reasoning &amp; Fallacies",
+            "summary": "Argument structure and the common ways it fails, before any notation."
+          },
+          {
+            "slug": "propositional-logic",
+            "title": "Propositional Logic",
+            "summary": "Connectives, truth tables, and validity."
+          },
+          {
+            "slug": "predicate-logic",
+            "title": "Predicate Logic",
+            "summary": "Quantifiers, relations, and first-order models."
+          },
+          {
+            "slug": "proof-theory-and-formal-systems",
+            "title": "Proof Theory &amp; Formal Systems",
+            "summary": "Axioms, inference rules, soundness, and completeness."
+          },
+          {
+            "slug": "incompleteness-and-computability",
+            "title": "Incompleteness &amp; Computability",
+            "summary": "Gödel, the halting problem, and the hard limits of formal systems.",
+            "requires": [
+              "formal-sciences/mathematics/discrete-mathematics"
+            ]
+          },
+          {
+            "slug": "logic-programming",
+            "title": "Logic Programming",
+            "summary": "Resolution, unification, and computing by declaring relations.",
+            "requires": [
+              "formal-sciences/computer-science/programming-languages-and-type-theory"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "computer-science",
+        "definition_refs": "cs-computation",
+        "overview": "Computation and abstraction establish what a program does. Data structures and algorithms connect representation to efficient procedures; architecture explains the machine beneath them, while language theory and computability examine meaning, guarantees, and limits.",
+        "title": "Computer Science",
+        "summary": "Computation itself — algorithms, complexity, type theory, and languages.",
+        "definition": "Computer science studies how information can be represented and processed, and what limits those processes.",
+        "example": "To find a name in a sorted directory, repeatedly discard the half that cannot contain it. The procedure matters even if you perform it on paper.",
+        "terms": [
+          {
+            "term": "computation",
+            "def": "transforming input to output by fixed rules"
+          },
+          {
+            "term": "algorithm",
+            "refs": "cs-computation",
+            "def": "a precisely described procedure for solving a class of problems"
+          },
+          {
+            "term": "abstraction",
+            "def": "using a simplified description while leaving out irrelevant detail"
+          },
+          {
+            "term": "interface",
+            "def": "the defined ways to interact with a component"
+          },
+          {
+            "term": "data structure",
+            "def": "an arrangement of data that fixes which operations are cheap"
+          },
+          {
+            "term": "complexity",
+            "def": "how an algorithm's time or space cost grows with input size"
+          },
+          {
+            "term": "undecidable",
+            "def": "having no algorithm that always gives the correct yes-or-no answer"
+          }
+        ],
+        "core": [
+          {
+            "q": "Which property of a directory lets binary search discard half at each step?",
+            "a": "the entries are sorted"
+          },
+          {
+            "q": "Why can an algorithm be studied without running it on a computer?",
+            "refs": "cs-computation",
+            "a": "its rules can be followed independently of the hardware"
+          },
+          {
+            "q": "Is computer science limited to studying computer hardware?",
+            "refs": "cs-computation",
+            "a": "no; it also studies algorithms, computation, and their limits"
+          },
+          {
+            "q": "What resource does time complexity measure?",
+            "a": "how computation time grows with input size"
+          },
+          {
+            "q": "What resource does space complexity measure?",
+            "a": "how memory use grows with input size"
+          },
+          {
+            "q": "Why does complexity track growth rather than raw speed?",
+            "a": "hardware changes; growth rates do not"
+          },
+          {
+            "q": "What does choosing a data structure decide?",
+            "a": "which operations will be cheap"
+          },
+          {
+            "q": "What does abstraction buy?",
+            "a": "using a component without knowing its insides"
+          },
+          {
+            "q": "What is the classic undecidable problem?",
+            "a": "whether a program will halt"
+          },
+          {
+            "q": "Can a faster computer solve an undecidable problem?",
+            "a": "no — no algorithm exists at any speed"
+          }
+        ],
+        "sources": [
+          {
+            "title": "MIT: Mathematics for Computer Science",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "computation-and-abstraction",
+            "title": "Computation &amp; Abstraction",
+            "summary": "What a computation is, and why abstraction is the field's core move.",
+            "requires": [
+              "formal-sciences/logic/propositional-logic"
+            ]
+          },
+          {
+            "slug": "data-structures",
+            "title": "Data Structures",
+            "summary": "How representation choices determine what is cheap and what is expensive.",
+            "requires": [
+              "formal-sciences/mathematics/discrete-mathematics"
+            ]
+          },
+          {
+            "slug": "algorithms-and-analysis",
+            "title": "Algorithms &amp; Analysis",
+            "summary": "Classic algorithms and asymptotic reasoning about cost.",
+            "learning_paths": [
+              {
+                "slug": "binary-search",
+                "title": "Binary Search",
+                "summary": "Halve a sorted search interval and reason about its boundaries.",
+                "category": "Searching and sorting"
+              },
+              {
+                "slug": "insertion-sort",
+                "title": "Insertion Sort",
+                "summary": "Grow a sorted prefix by inserting one value at a time.",
+                "category": "Searching and sorting"
+              },
+              {
+                "slug": "merge-sort",
+                "title": "Merge Sort",
+                "summary": "Split a sequence, sort its halves, and merge in linear time.",
+                "category": "Searching and sorting"
+              },
+              {
+                "slug": "quicksort",
+                "title": "Quicksort",
+                "summary": "Partition around a pivot and see why balance determines cost.",
+                "category": "Searching and sorting"
+              },
+              {
+                "slug": "heapsort",
+                "title": "Heapsort",
+                "summary": "Use a max-heap to place the largest remaining item at the end.",
+                "category": "Searching and sorting"
+              },
+              {
+                "slug": "breadth-first-search",
+                "title": "Breadth-First Search",
+                "summary": "Explore a graph in layers and find paths with the fewest edges.",
+                "category": "Graphs and shortest paths"
+              },
+              {
+                "slug": "depth-first-search",
+                "title": "Depth-First Search",
+                "summary": "Follow a branch to its end, then backtrack to explore alternatives.",
+                "category": "Graphs and shortest paths"
+              },
+              {
+                "slug": "topological-sort",
+                "title": "Topological Sort",
+                "summary": "Order dependencies and detect when a cycle makes an order impossible.",
+                "category": "Graphs and shortest paths"
+              },
+              {
+                "slug": "dijkstra",
+                "title": "Dijkstra’s Algorithm",
+                "summary": "Find minimum-weight paths when every edge weight is non-negative.",
+                "category": "Graphs and shortest paths"
+              },
+              {
+                "slug": "bellman-ford",
+                "title": "Bellman–Ford",
+                "summary": "Relax every edge repeatedly to handle negative weights.",
+                "category": "Graphs and shortest paths"
+              },
+              {
+                "slug": "kruskal",
+                "title": "Kruskal’s Algorithm",
+                "summary": "Connect all vertices as cheaply as possible without forming cycles.",
+                "category": "Greedy optimization"
+              },
+              {
+                "slug": "interval-scheduling",
+                "title": "Interval Scheduling",
+                "summary": "Choose the largest compatible set of activities by earliest finish time.",
+                "category": "Greedy optimization"
+              },
+              {
+                "slug": "fibonacci",
+                "title": "Fibonacci by Dynamic Programming",
+                "summary": "Replace repeated recursive work with stored subproblem answers.",
+                "category": "Dynamic programming"
+              },
+              {
+                "slug": "coin-change",
+                "title": "Minimum Coin Change",
+                "summary": "Find the fewest coins even when a greedy choice fails.",
+                "category": "Dynamic programming"
+              },
+              {
+                "slug": "zero-one-knapsack",
+                "title": "0/1 Knapsack",
+                "summary": "Choose each item at most once while respecting a capacity limit.",
+                "category": "Dynamic programming"
+              }
+            ]
+          },
+          {
+            "slug": "computability-and-complexity",
+            "title": "Computability &amp; Complexity",
+            "summary": "Decidability, reductions, and the complexity classes.",
+            "requires": [
+              "formal-sciences/logic/incompleteness-and-computability"
+            ]
+          },
+          {
+            "slug": "programming-languages-and-type-theory",
+            "title": "Programming Languages &amp; Type Theory",
+            "summary": "Semantics, type systems, and what a type actually guarantees.",
+            "requires": [
+              "formal-sciences/logic/predicate-logic"
+            ]
+          },
+          {
+            "slug": "computer-architecture",
+            "title": "Computer Architecture",
+            "summary": "Logic gates up to memory hierarchies and instruction sets.",
+            "requires": [
+              "natural-sciences/physics/electricity-and-magnetism"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "statistics-and-probability",
+        "overview": "Describe the observations first, then use probability and distributions to model uncertainty. Inference and regression connect samples to broader claims; experiment design asks what evidence can support a causal explanation.",
+        "title": "Statistics &amp; Probability",
+        "summary": "Reasoning under uncertainty: distributions, inference, and experiment design.",
+        "definition": "Probability studies uncertainty using models; statistics uses data to estimate patterns and assess claims.",
+        "example": "A coin model predicts the chance of heads. Observed flips help us assess whether that model fits the coin; a short run of heads alone does not settle the question.",
+        "terms": [
+          {
+            "term": "model",
+            "def": "a simplified mathematical account of a process"
+          },
+          {
+            "term": "null hypothesis",
+            "def": "a specific claim used as the starting point for a statistical test"
+          },
+          {
+            "term": "p-value",
+            "def": "under the null model, the probability of a test result at least as extreme as the observed one"
+          },
+          {
+            "term": "confidence interval",
+            "refs": "statistics-confidence",
+            "def": "an estimated range from a method with a stated long-run coverage rate"
+          },
+          {
+            "term": "confounder",
+            "refs": "psychology-research-terms",
+            "def": "a common cause that can distort an apparent cause-and-effect relationship"
+          },
+          {
+            "term": "randomization",
+            "refs": "psychology-research-terms",
+            "def": "assigning treatment by chance"
+          },
+          {
+            "term": "correlation",
+            "refs": "psychology-research-terms",
+            "def": "a statistical association between variables"
+          },
+          {
+            "term": "variable",
+            "def": "a characteristic whose value can differ across observations"
+          }
+        ],
+        "core": [
+          {
+            "q": "A coin model predicts the chance of heads. Is this probability or statistics?",
+            "a": "probability"
+          },
+          {
+            "q": "Using observed coin flips to assess a model is […].",
+            "a": "statistics"
+          },
+          {
+            "q": "Which way does probability reason?",
+            "a": "from a model to possible data"
+          },
+          {
+            "q": "Which way does statistics reason?",
+            "a": "from observed data to estimates or assessments of models"
+          },
+          {
+            "q": "Does a p-value give the probability that the null hypothesis is true?",
+            "a": "no"
+          },
+          {
+            "q": "Why can correlation occur without direct causation?",
+            "refs": "psychology-research-terms",
+            "a": "both variables may share a cause"
+          },
+          {
+            "q": "What does randomization balance across groups on average?",
+            "a": "factors that could affect the outcome"
+          },
+          {
+            "q": "Does randomization guarantee identical groups in one study?",
+            "a": "no"
+          },
+          {
+            "q": "What does 95% confidence describe over repeated samples?",
+            "refs": "statistics-confidence",
+            "a": "about 95% of intervals cover the true value, if assumptions hold"
+          },
+          {
+            "q": "What usually makes an estimate's confidence interval wider?",
+            "a": "greater uncertainty in the estimate"
+          }
+        ],
+        "sources": [
+          {
+            "title": "NIST: Confidence intervals",
+            "url": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "descriptive-statistics",
+            "title": "Descriptive Statistics",
+            "summary": "Summarizing data honestly: center, spread, and shape."
+          },
+          {
+            "slug": "probability-theory",
+            "title": "Probability Theory",
+            "summary": "Sample spaces, conditioning, and Bayes' rule.",
+            "requires": [
+              "formal-sciences/mathematics/discrete-mathematics"
+            ]
+          },
+          {
+            "slug": "distributions-and-random-variables",
+            "title": "Distributions &amp; Random Variables",
+            "summary": "The standard distributions and when each is the right model.",
+            "requires": [
+              "formal-sciences/mathematics/calculus"
+            ]
+          },
+          {
+            "slug": "statistical-inference",
+            "title": "Statistical Inference",
+            "summary": "Estimation, confidence, hypothesis testing, and their misreadings."
+          },
+          {
+            "slug": "regression-and-modeling",
+            "title": "Regression &amp; Modeling",
+            "summary": "Fitting models to data and interpreting coefficients.",
+            "requires": [
+              "formal-sciences/mathematics/linear-algebra"
+            ]
+          },
+          {
+            "slug": "experiment-design-and-causal-inference",
+            "title": "Experiment Design &amp; Causal Inference",
+            "summary": "Randomization, confounding, and what earns a causal claim."
+          }
+        ]
+      },
+      {
+        "slug": "systems-and-information-theory",
+        "overview": "Systems thinking establishes boundaries and relationships. Feedback explains regulation, information theory examines communication, and complexity studies collective patterns; networks and cybernetics connect those views to structure and control.",
+        "title": "Systems &amp; Information Theory",
+        "summary": "Feedback, constraint, entropy, and the limits of what a channel can carry.",
+        "definition": "Systems theory studies how connected parts behave together; information theory studies the limits of storing and communicating information.",
+        "example": "A thermostat measures temperature and switches heating off when the room is warm enough. Its output changes the next measurement, creating a feedback loop.",
+        "terms": [
+          {
+            "term": "system",
+            "refs": "engineering-systems",
+            "def": "parts connected so they behave as a whole"
+          },
+          {
+            "term": "feedback loop",
+            "def": "an output that returns as an input"
+          },
+          {
+            "term": "balancing loop",
+            "def": "feedback that pushes a quantity back toward a target"
+          },
+          {
+            "term": "reinforcing loop",
+            "def": "feedback that amplifies its own change"
+          },
+          {
+            "term": "entropy",
+            "def": "average uncertainty per symbol in a specified information source"
+          },
+          {
+            "term": "channel",
+            "def": "a means of transmitting information"
+          },
+          {
+            "term": "emergence",
+            "refs": "engineering-systems",
+            "def": "a whole-system pattern arising from interactions among its parts"
+          },
+          {
+            "term": "channel capacity",
+            "def": "the highest rate of reliable communication allowed by a channel model"
+          }
+        ],
+        "core": [
+          {
+            "q": "What does systems theory study about connected parts?",
+            "refs": "engineering-systems",
+            "a": "how their interactions shape the behavior of the whole"
+          },
+          {
+            "q": "What makes a thermostat a feedback system?",
+            "a": "its heating output changes the temperature it next measures"
+          },
+          {
+            "q": "Information theory studies limits on storing and communicating […].",
+            "a": "information"
+          },
+          {
+            "q": "What does systems thinking look at instead of events?",
+            "a": "the structure that keeps producing them"
+          },
+          {
+            "q": "Which loop holds a thermostat at its setting?",
+            "a": "a balancing loop"
+          },
+          {
+            "q": "Which loop drives compound interest?",
+            "a": "a reinforcing loop"
+          },
+          {
+            "q": "What can delayed balancing feedback cause?",
+            "a": "overshoot or oscillation"
+          },
+          {
+            "q": "What does source entropy limit in lossless compression?",
+            "a": "the average length needed to encode symbols"
+          },
+          {
+            "q": "Can coding make errors arbitrarily rare above channel capacity?",
+            "a": "no, under the stated channel model"
+          },
+          {
+            "q": "Why can emergence not be found in a part?",
+            "a": "it lives in the connections"
+          }
+        ],
+        "sources": [
+          {
+            "title": "MIT: Information and Entropy",
+            "url": "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "systems-thinking-fundamentals",
+            "title": "Systems Thinking",
+            "summary": "Boundaries, relationships, feedback, and different approaches to understanding and changing systems.",
+            "learning_paths": [
+              {
+                "slug": "hard-systems",
+                "title": "Hard Systems Thinking",
+                "summary": "Define an agreed objective, model constraints, and compare possible solutions.",
+                "category": "Modeling behavior and decisions"
+              },
+              {
+                "slug": "system-dynamics",
+                "title": "System Dynamics",
+                "summary": "Explain behavior over time through stocks, flows, feedback, and delays.",
+                "category": "Modeling behavior and decisions"
+              },
+              {
+                "slug": "cybernetics",
+                "title": "Cybernetics",
+                "summary": "Study regulation, communication, and the observer's role in a system.",
+                "category": "Modeling behavior and decisions"
+              },
+              {
+                "slug": "soft-systems",
+                "title": "Soft Systems Methodology",
+                "summary": "Explore conflicting perspectives and find changes people can act on together.",
+                "category": "Exploring purpose and participation"
+              },
+              {
+                "slug": "critical-systems",
+                "title": "Critical Systems Thinking",
+                "summary": "Question boundaries, power, and whose interests a proposed improvement serves.",
+                "category": "Exploring purpose and participation"
+              },
+              {
+                "slug": "complexity",
+                "title": "Complexity and Adaptive Systems",
+                "summary": "Investigate how local interactions and adaptation produce collective patterns.",
+                "category": "Exploring emergence and adaptation"
+              }
+            ]
+          },
+          {
+            "slug": "feedback-and-control",
+            "title": "Feedback &amp; Control",
+            "summary": "Balancing and reinforcing loops, delay, and stability."
+          },
+          {
+            "slug": "information-and-entropy",
+            "title": "Information &amp; Entropy",
+            "summary": "Shannon information, channel capacity, and compression limits.",
+            "requires": [
+              "formal-sciences/statistics-and-probability/probability-theory"
+            ]
+          },
+          {
+            "slug": "complexity-and-emergence",
+            "title": "Complexity &amp; Emergence",
+            "summary": "Nonlinearity, attractors, and behavior no component explains."
+          },
+          {
+            "slug": "networks-and-cybernetics",
+            "title": "Networks &amp; Cybernetics",
+            "summary": "Graph structure, contagion, and governance of adaptive systems.",
+            "requires": [
+              "formal-sciences/mathematics/discrete-mathematics"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "natural-sciences",
+    "definition_refs": "biology-science",
+    "overview": "Physics studies matter, energy, and interactions; chemistry studies substances and transformations; biology studies living systems. Earth science connects rocks, water, air, and life, while astronomy extends observation and physical explanation beyond Earth.",
+    "terms": [
+      {
+        "term": "Observation",
+        "refs": "physics-models",
+        "def": "information gathered by examining the world"
+      },
+      {
+        "term": "Hypothesis",
+        "refs": "biology-science",
+        "def": "a proposed explanation that can be tested against evidence"
+      },
+      {
+        "term": "Model",
+        "refs": "physics-models",
+        "def": "a simplified representation used to explain or predict behavior"
+      }
+    ],
+    "title": "Ciencias naturales",
+    "summary": "The physical world and the laws that describe it, from particles to ecosystems.",
+    "definition": "Natural sciences investigate the physical and living world through observation, measurement, and testable explanations.",
+    "example": "A prediction about falling objects can be compared with measured motion. A mismatch can reveal a limit of the model.",
+    "core": [
+      {
+        "q": "Why compare a scientific prediction with observations?",
+        "refs": "physics-models",
+        "a": "to test whether the explanation fits the world"
+      }
+    ],
+    "subdisciplines": [
+      {
+        "slug": "physics",
+        "definition_refs": "physics-models",
+        "overview": "Measurement makes physical claims testable. Mechanics, energy, fields, and waves explain broad patterns of behavior; relativity and quantum mechanics examine settings where everyday models need to change.",
+        "title": "Physics",
+        "summary": "Matter, energy, and motion — classical mechanics through quantum theory and relativity.",
+        "definition": "Physics studies matter, energy, motion, and the interactions that shape the physical world.",
+        "example": "A rolling ball slows because it interacts with the floor and air. Energy moves into its surroundings rather than simply disappearing.",
+        "terms": [
+          {
+            "term": "physical law",
+            "refs": "physics-models",
+            "def": "a mathematical relationship supported by observations within its tested range"
+          },
+          {
+            "term": "energy",
+            "def": "the conserved quantity that measures capacity to cause change"
+          },
+          {
+            "term": "momentum",
+            "def": "mass times velocity in classical mechanics"
+          },
+          {
+            "term": "isolated system",
+            "def": "one that exchanges nothing with its surroundings"
+          },
+          {
+            "term": "classical mechanics",
+            "def": "the physics of everyday sizes and speeds"
+          },
+          {
+            "term": "relativity",
+            "def": "theories connecting space, time, motion, and gravity"
+          },
+          {
+            "term": "quantum mechanics",
+            "def": "the theory of physical states and measurement at quantum scales"
+          }
+        ],
+        "core": [
+          {
+            "q": "How is a proposed physical law tested?",
+            "refs": "physics-models",
+            "a": "compare its predictions with observations within its claimed domain"
+          },
+          {
+            "q": "What never changes in an isolated system?",
+            "a": "its total energy"
+          },
+          {
+            "q": "When is a system’s total momentum conserved?",
+            "a": "when the net external force is zero"
+          },
+          {
+            "q": "Where does classical mechanics stop working?",
+            "a": "near light speed, and at atomic scale"
+          },
+          {
+            "q": "What did relativity do to time?",
+            "a": "made its rate depend on the observer"
+          },
+          {
+            "q": "What does quantum mechanics predict about a measurement?",
+            "a": "probabilities of possible outcomes"
+          },
+          {
+            "q": "What is physics trying to minimise?",
+            "a": "the number of laws needed"
+          }
+        ],
+        "sources": [
+          {
+            "title": "OpenStax: University Physics, Volume 1",
+            "url": "https://openstax.org/details/books/university-physics-volume-1"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "measurement-and-units",
+            "title": "Measurement &amp; Units",
+            "summary": "Dimensional analysis, significant figures, and error."
+          },
+          {
+            "slug": "classical-mechanics",
+            "title": "Classical Mechanics",
+            "summary": "Newton's laws, momentum, and conservation.",
+            "requires": [
+              "formal-sciences/mathematics/calculus"
+            ]
+          },
+          {
+            "slug": "energy-and-thermodynamics",
+            "title": "Energy &amp; Thermodynamics",
+            "summary": "Heat, work, entropy, and the four laws."
+          },
+          {
+            "slug": "waves-and-optics",
+            "title": "Waves &amp; Optics",
+            "summary": "Oscillation, interference, and the behavior of light."
+          },
+          {
+            "slug": "electricity-and-magnetism",
+            "title": "Electricity &amp; Magnetism",
+            "summary": "Fields, circuits, and Maxwell's unification.",
+            "requires": [
+              "formal-sciences/mathematics/linear-algebra"
+            ]
+          },
+          {
+            "slug": "relativity",
+            "title": "Relativity",
+            "summary": "Special and general relativity, and what they do to space and time."
+          },
+          {
+            "slug": "quantum-mechanics",
+            "title": "Quantum Mechanics",
+            "summary": "States, superposition, and measurement.",
+            "requires": [
+              "formal-sciences/mathematics/linear-algebra",
+              "natural-sciences/chemistry/atomic-theory"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "chemistry",
+        "overview": "Atomic structure and the periodic table explain patterns among elements. Bonding connects atoms to substances; reactions track their rearrangement, thermochemistry and kinetics address energy and rate, and organic chemistry explores carbon compounds.",
+        "title": "Chemistry",
+        "summary": "Composition and reaction, and the bridge from physics up to biology.",
+        "definition": "Chemistry studies what substances are made of, their properties, and how they change into other substances.",
+        "example": "Iron rusts when it reacts with oxygen and water. The resulting material has different properties, but ordinary chemical reactions preserve the kinds and numbers of atoms.",
+        "terms": [
+          {
+            "term": "atom",
+            "refs": "chemistry-matter",
+            "def": "the smallest unit retaining the chemical identity of an element"
+          },
+          {
+            "term": "element",
+            "refs": "chemistry-matter",
+            "def": "a substance made of one kind of atom"
+          },
+          {
+            "term": "molecule",
+            "refs": "chemistry-matter",
+            "def": "a discrete group of two or more chemically bonded atoms"
+          },
+          {
+            "term": "chemical bond",
+            "def": "an attraction that holds atoms or ions together"
+          },
+          {
+            "term": "reaction",
+            "def": "a rearrangement of which atoms are bonded to which"
+          },
+          {
+            "term": "activation energy",
+            "def": "the energy barrier along a reaction pathway"
+          },
+          {
+            "term": "catalyst",
+            "def": "a substance that speeds a reaction without being consumed"
+          },
+          {
+            "term": "free energy",
+            "def": "an energy measure used to judge change at fixed temperature and pressure"
+          }
+        ],
+        "core": [
+          {
+            "q": "What is conserved in an ordinary chemical reaction?",
+            "a": "the number of atoms of each element"
+          },
+          {
+            "q": "What determines an element's chemistry?",
+            "a": "its outermost electrons"
+          },
+          {
+            "q": "Why is the periodic table periodic?",
+            "a": "electron shells repeat their filling pattern"
+          },
+          {
+            "q": "What does balancing an equation enforce?",
+            "a": "the same atoms on both sides"
+          },
+          {
+            "q": "At fixed temperature and pressure, what favors a reaction proceeding spontaneously?",
+            "a": "a decrease in free energy"
+          },
+          {
+            "q": "Does a favorable free-energy change guarantee a fast reaction?",
+            "a": "no; an energy barrier can make it slow"
+          },
+          {
+            "q": "How does a catalyst speed a reaction?",
+            "a": "it lowers the activation energy"
+          }
+        ],
+        "sources": [
+          {
+            "title": "OpenStax: Chemistry 2e",
+            "url": "https://openstax.org/details/books/chemistry-2e"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "atomic-theory",
+            "title": "Atomic Theory",
+            "summary": "Atomic structure and the evidence for it — the load-bearing idea shared by physics, chemistry, biology, and the earth sciences.",
+            "requires": [
+              "natural-sciences/physics/energy-and-thermodynamics"
+            ]
+          },
+          {
+            "slug": "the-periodic-table",
+            "title": "The Periodic Table",
+            "summary": "Periodicity as a consequence of electron structure."
+          },
+          {
+            "slug": "chemical-bonding",
+            "title": "Chemical Bonding",
+            "summary": "Ionic, covalent, and metallic bonding; molecular geometry.",
+            "requires": [
+              "natural-sciences/physics/quantum-mechanics"
+            ]
+          },
+          {
+            "slug": "reactions-and-stoichiometry",
+            "title": "Reactions &amp; Stoichiometry",
+            "summary": "Reaction types and quantitative bookkeeping."
+          },
+          {
+            "slug": "thermochemistry-and-kinetics",
+            "title": "Thermochemistry &amp; Kinetics",
+            "summary": "Energy change, equilibrium, and reaction rate.",
+            "requires": [
+              "natural-sciences/physics/energy-and-thermodynamics"
+            ]
+          },
+          {
+            "slug": "organic-chemistry",
+            "title": "Organic Chemistry",
+            "summary": "Carbon frameworks, functional groups, and mechanisms."
+          }
+        ]
+      },
+      {
+        "slug": "biology",
+        "definition_refs": "biology-science",
+        "overview": "Cells provide a starting point for understanding life. Genetics explains inheritance, metabolism explains chemical work, evolution connects generations, physiology connects organs, and ecology connects organisms to their surroundings.",
+        "title": "Biology",
+        "summary": "Living systems across scales: molecules, cells, organisms, and ecosystems.",
+        "definition": "Biology studies living things, how they function, and how they change across generations.",
+        "example": "In a bacterial population, an inherited trait may help some cells survive an antibiotic. Their descendants can become more common; the bacteria do not choose to adapt.",
+        "terms": [
+          {
+            "term": "cell",
+            "def": "the smallest unit that is alive"
+          },
+          {
+            "term": "DNA",
+            "def": "deoxyribonucleic acid — a molecule that stores inherited information in its sequence"
+          },
+          {
+            "term": "protein",
+            "def": "a chain of amino acids folded to perform a biological role"
+          },
+          {
+            "term": "heredity",
+            "def": "offspring resembling their parents"
+          },
+          {
+            "term": "variation",
+            "def": "individuals of a kind differing from one another"
+          },
+          {
+            "term": "natural selection",
+            "def": "change driven by inherited differences in reproductive success"
+          },
+          {
+            "term": "homeostasis",
+            "def": "holding internal conditions steady"
+          },
+          {
+            "term": "photosynthesis",
+            "def": "capturing sunlight as chemical energy"
+          },
+          {
+            "term": "metabolism",
+            "def": "the chemical reactions that sustain a living system"
+          },
+          {
+            "term": "genome",
+            "def": "an organism’s complete set of genetic material"
+          },
+          {
+            "term": "pH",
+            "def": "a measure of how acidic or basic a solution is"
+          }
+        ],
+        "core": [
+          {
+            "q": "What is biology's organizing theory?",
+            "a": "evolution by natural selection"
+          },
+          {
+            "q": "Which inherited differences can natural selection favor?",
+            "a": "those that increase reproductive success in that environment"
+          },
+          {
+            "q": "What do protein-coding genes provide?",
+            "a": "instructions used to make proteins"
+          },
+          {
+            "q": "Why does a body hold temperature and pH steady?",
+            "a": "its proteins only work in narrow conditions"
+          },
+          {
+            "q": "Where does almost all biological energy enter?",
+            "a": "sunlight, by photosynthesis"
+          },
+          {
+            "q": "What does a genome record besides instructions?",
+            "a": "ancestry"
+          },
+          {
+            "q": "What separates a virus from a cell?",
+            "a": "a virus cannot run its own metabolism"
+          }
+        ],
+        "sources": [
+          {
+            "title": "OpenStax: Biology 2e",
+            "url": "https://openstax.org/details/books/biology-2e"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "cells-and-life",
+            "title": "Cells &amp; Life",
+            "summary": "What distinguishes living systems, and cell structure.",
+            "requires": [
+              "natural-sciences/chemistry/atomic-theory",
+              "natural-sciences/chemistry/chemical-bonding"
+            ]
+          },
+          {
+            "slug": "biochemistry-and-metabolism",
+            "title": "Biochemistry &amp; Metabolism",
+            "summary": "Proteins, enzymes, and energy capture.",
+            "requires": [
+              "natural-sciences/chemistry/organic-chemistry"
+            ]
+          },
+          {
+            "slug": "genetics-and-molecular-biology",
+            "title": "Genetics &amp; Molecular Biology",
+            "summary": "Inheritance, DNA, transcription, and expression."
+          },
+          {
+            "slug": "evolution",
+            "title": "Evolution",
+            "summary": "Selection, drift, speciation — biology's organizing theory."
+          },
+          {
+            "slug": "physiology-and-organ-systems",
+            "title": "Physiology &amp; Organ Systems",
+            "summary": "Homeostasis and integrated organ function.",
+            "requires": [
+              "formal-sciences/systems-and-information-theory/feedback-and-control"
+            ]
+          },
+          {
+            "slug": "ecology-and-ecosystems",
+            "title": "Ecology &amp; Ecosystems",
+            "summary": "Populations, communities, and energy flow through ecosystems."
+          }
+        ]
+      },
+      {
+        "slug": "earth-and-environmental-science",
+        "overview": "Geology explains the changing solid Earth. Air and oceans move energy and water; climate and material cycles connect these processes over time. Resource and land-use decisions depend on understanding those connections.",
+        "title": "Earth &amp; Environmental Science",
+        "summary": "Climate, geology, and hydrology — the planetary systems sustainability work rests on.",
+        "definition": "Earth and environmental science studies the planet's rocks, air, water, and life, and how they interact.",
+        "example": "Rain can wear away rock, carry soil into a river, and change the habitat downstream. One event connects several Earth systems.",
+        "terms": [
+          {
+            "term": "plate tectonics",
+            "refs": "geology-plates",
+            "def": "the slow motion of the rigid plates that form Earth's surface"
+          },
+          {
+            "term": "rock cycle",
+            "def": "processes that transform rocks through formation, breakdown, and recycling"
+          },
+          {
+            "term": "deep time",
+            "def": "the billions of years that let slow processes do large work"
+          },
+          {
+            "term": "climate forcing",
+            "def": "an imposed change in Earth's energy balance"
+          },
+          {
+            "term": "climate feedback",
+            "def": "a response that amplifies or damps a forcing"
+          },
+          {
+            "term": "biogeochemical cycle",
+            "def": "one element's route through rock, air, water, and life"
+          }
+        ],
+        "core": [
+          {
+            "q": "What drives plate tectonics?",
+            "refs": "geology-plates",
+            "a": "mantle motion and gravitational forces, including slab pull and ridge push"
+          },
+          {
+            "q": "What drives circulation in the atmosphere and oceans?",
+            "a": "uneven solar heating"
+          },
+          {
+            "q": "What makes deep time explanatory?",
+            "a": "small rates times enormous time give large change"
+          },
+          {
+            "q": "How is CO2 added by fossil-fuel burning classified in climate models?",
+            "a": "as a climate forcing"
+          },
+          {
+            "q": "Why does melting ice amplify warming?",
+            "a": "darker surfaces absorb more sunlight"
+          },
+          {
+            "q": "What does a biogeochemical cycle conserve?",
+            "a": "the element — it moves, it is not used up"
+          },
+          {
+            "q": "Why study the earth systems together?",
+            "a": "each one's output is another's input"
+          }
+        ],
+        "sources": [
+          {
+            "title": "USGS: This Dynamic Earth",
+            "url": "https://pubs.usgs.gov/gip/dynamic/dynamic.html"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "geology-and-the-rock-cycle",
+            "title": "Geology &amp; the Rock Cycle",
+            "summary": "Minerals, plate tectonics, and deep time.",
+            "requires": [
+              "natural-sciences/chemistry/atomic-theory"
+            ]
+          },
+          {
+            "slug": "atmosphere-and-oceans",
+            "title": "Atmosphere &amp; Oceans",
+            "summary": "Circulation, heat transport, and weather.",
+            "requires": [
+              "natural-sciences/physics/energy-and-thermodynamics"
+            ]
+          },
+          {
+            "slug": "hydrology-and-biogeochemical-cycles",
+            "title": "Hydrology &amp; Biogeochemical Cycles",
+            "summary": "Water, carbon, and nitrogen moving through the earth system.",
+            "requires": [
+              "natural-sciences/biology/ecology-and-ecosystems"
+            ]
+          },
+          {
+            "slug": "climate-systems-and-change",
+            "title": "Climate Systems &amp; Change",
+            "summary": "Forcing, feedback, and the attribution of change.",
+            "requires": [
+              "formal-sciences/systems-and-information-theory/feedback-and-control"
+            ]
+          },
+          {
+            "slug": "resources-and-land-use",
+            "title": "Resources &amp; Land Use",
+            "summary": "Extraction, land cover, and environmental assessment."
+          }
+        ]
+      },
+      {
+        "slug": "astronomy-and-space-science",
+        "overview": "Observation supplies evidence from distant objects. Celestial mechanics explains motion, planetary and stellar science examine different kinds of bodies, cosmology studies the universe at large, and spaceflight applies these ideas to exploration.",
+        "title": "Astronomy &amp; Space Science",
+        "summary": "Cosmology, planetary science, and spaceflight.",
+        "definition": "Astronomy and space science study objects beyond Earth and how we observe and explore space.",
+        "example": "Light from a star carries clues about its temperature and composition. Because light takes time to travel, we see the star as it was when that light left.",
+        "terms": [
+          {
+            "term": "spectrum",
+            "refs": "astronomy-spectroscopy",
+            "def": "light split by wavelength"
+          },
+          {
+            "term": "nuclear fusion",
+            "def": "light nuclei merging and releasing energy"
+          },
+          {
+            "term": "orbit",
+            "def": "a path followed under gravity around another body or shared center"
+          },
+          {
+            "term": "redshift",
+            "def": "a shift of observed light toward longer wavelengths"
+          },
+          {
+            "term": "galaxy",
+            "def": "a large system of stars, gas, dust, and other matter held together by gravity"
+          },
+          {
+            "term": "cosmic microwave background",
+            "def": "light left over from the early universe"
+          }
+        ],
+        "core": [
+          {
+            "q": "What is nearly all astronomical evidence made of?",
+            "a": "light collected from far away"
+          },
+          {
+            "q": "How can a spectrum help identify a star’s composition?",
+            "refs": "astronomy-spectroscopy",
+            "a": "elements leave characteristic patterns of spectral lines"
+          },
+          {
+            "q": "What powers a main-sequence star such as the Sun?",
+            "a": "nuclear fusion in its core"
+          },
+          {
+            "q": "What balances inward gravity in a stable star?",
+            "a": "an outward pressure gradient"
+          },
+          {
+            "q": "What does the distance–redshift pattern of distant galaxies support?",
+            "a": "large-scale expansion of the universe"
+          },
+          {
+            "q": "What does the cosmic microwave background confirm?",
+            "a": "the universe was once hot and dense"
+          },
+          {
+            "q": "Why does an orbiting astronaut float?",
+            "a": "astronaut and ship are falling together"
+          }
+        ],
+        "sources": [
+          {
+            "title": "OpenStax: Astronomy 2e",
+            "url": "https://openstax.org/details/books/astronomy-2e"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "observational-astronomy",
+            "title": "Observational Astronomy",
+            "summary": "Telescopes, spectra, and the distance ladder.",
+            "requires": [
+              "natural-sciences/physics/waves-and-optics"
+            ]
+          },
+          {
+            "slug": "celestial-mechanics",
+            "title": "Celestial Mechanics",
+            "summary": "Orbits, Kepler's laws, and n-body dynamics.",
+            "requires": [
+              "natural-sciences/physics/classical-mechanics"
+            ]
+          },
+          {
+            "slug": "stellar-astrophysics",
+            "title": "Stellar Astrophysics",
+            "summary": "Stellar structure, fusion, and end states.",
+            "requires": [
+              "natural-sciences/physics/quantum-mechanics"
+            ]
+          },
+          {
+            "slug": "planetary-science",
+            "title": "Planetary Science",
+            "summary": "Formation, atmospheres, and comparative planetology."
+          },
+          {
+            "slug": "cosmology",
+            "title": "Cosmology",
+            "summary": "Expansion, the microwave background, and large-scale structure.",
+            "requires": [
+              "natural-sciences/physics/relativity"
+            ]
+          },
+          {
+            "slug": "spaceflight",
+            "title": "Spaceflight",
+            "summary": "Rocketry, mission design, and operating hardware off-planet.",
+            "requires": [
+              "applied-sciences/engineering/mechanical-engineering/thermodynamics-and-fluids"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "social-sciences",
+    "overview": "Economics examines choices and resources; psychology studies behavior and mental processes; sociology examines relationships and institutions. Political science studies collective power, while anthropology and geography connect culture, history, place, and environment.",
+    "terms": [
+      {
+        "term": "Institution",
+        "def": "an established arrangement of rules, roles, or social practices"
+      },
+      {
+        "term": "Evidence",
+        "def": "observations used to assess a claim"
+      },
+      {
+        "term": "Causal claim",
+        "def": "a claim that changing one thing would change another"
+      }
+    ],
+    "title": "Ciencias sociales",
+    "summary": "How people behave, individually and in the systems they build together.",
+    "definition": "Social sciences investigate human behavior, relationships, and institutions using systematic evidence.",
+    "example": "A study of school attendance can examine family circumstances and school policies alongside individual choices.",
+    "core": [
+      {
+        "q": "Why consider social context when explaining behavior?",
+        "refs": "sociology-perspective",
+        "a": "people act within relationships and institutions"
+      }
+    ],
+    "subdisciplines": [
+      {
+        "slug": "economics",
+        "overview": "Scarcity and incentives introduce choices and tradeoffs. Microeconomics examines individual decisions and markets; macroeconomics examines aggregate activity. Finance, institutions, behavioral research, and econometrics extend and test those explanations.",
+        "title": "Economics",
+        "summary": "Incentives, production, and allocation — micro, macro, and the behavioral corrections to both.",
+        "definition": "Economics studies how people and societies use limited resources and respond to choices and incentives.",
+        "example": "Spending an hour studying means giving up another use of that hour. Its opportunity cost is the value of the best alternative, such as rest.",
+        "terms": [
+          {
+            "term": "scarcity",
+            "def": "wanting more than there is"
+          },
+          {
+            "term": "opportunity cost",
+            "def": "the value of the best option given up"
+          },
+          {
+            "term": "margin",
+            "def": "the effect of one more unit"
+          },
+          {
+            "term": "market",
+            "def": "buyers and sellers setting prices by exchange"
+          },
+          {
+            "term": "price",
+            "def": "what a buyer pays — and the signal that rations what is scarce"
+          },
+          {
+            "term": "inflation",
+            "def": "a sustained rise in the general level of prices"
+          },
+          {
+            "term": "institution",
+            "def": "the durable rules a society's exchanges run under"
+          },
+          {
+            "term": "microeconomics",
+            "refs": "economics-micro-macro",
+            "def": "the study of choices by households and firms and their market interactions"
+          },
+          {
+            "term": "macroeconomics",
+            "refs": "economics-micro-macro",
+            "def": "the study of the economy as a whole"
+          },
+          {
+            "term": "behavioral economics",
+            "def": "the study of how psychological factors affect economic choices"
+          }
+        ],
+        "core": [
+          {
+            "q": "What is the true cost of any choice?",
+            "a": "its opportunity cost"
+          },
+          {
+            "q": "Why compare the benefit and cost of one more unit?",
+            "a": "to judge whether a small change is worthwhile"
+          },
+          {
+            "q": "What work does a price do beyond charging?",
+            "a": "it carries information and rations scarcity"
+          },
+          {
+            "q": "What does microeconomics study?",
+            "refs": "economics-micro-macro",
+            "a": "single markets, firms, and households"
+          },
+          {
+            "q": "What does macroeconomics study?",
+            "refs": "economics-micro-macro",
+            "a": "output, employment, and inflation economy-wide"
+          },
+          {
+            "q": "What does behavioral economics correct?",
+            "a": "the assumption of fully rational choice"
+          },
+          {
+            "q": "How can institutions affect long-run growth?",
+            "a": "they shape incentives to invest, exchange, and innovate"
+          }
+        ],
+        "sources": [
+          {
+            "title": "OpenStax: Principles of Economics 3e",
+            "url": "https://openstax.org/details/books/principles-economics-3e"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "scarcity-and-incentives",
+            "title": "Scarcity &amp; Incentives",
+            "summary": "Tradeoffs, opportunity cost, and marginal thinking."
+          },
+          {
+            "slug": "microeconomics",
+            "title": "Microeconomics",
+            "summary": "Supply, demand, firms, and market structure."
+          },
+          {
+            "slug": "macroeconomics",
+            "title": "Macroeconomics",
+            "summary": "Output, employment, inflation, and growth."
+          },
+          {
+            "slug": "money-banking-and-finance",
+            "title": "Money, Banking &amp; Finance",
+            "summary": "Credit creation, interest rates, and asset pricing."
+          },
+          {
+            "slug": "behavioral-economics",
+            "title": "Behavioral Economics",
+            "summary": "Where the rational-actor model breaks, and what replaces it.",
+            "requires": [
+              "social-sciences/psychology/judgment-and-decision-making"
+            ]
+          },
+          {
+            "slug": "institutional-and-development-economics",
+            "title": "Institutional &amp; Development Economics",
+            "summary": "Why institutions explain more of growth than inputs do.",
+            "requires": [
+              "social-sciences/political-science/institutions-and-the-state"
+            ]
+          },
+          {
+            "slug": "econometrics",
+            "title": "Econometrics",
+            "summary": "Identification and estimation with observational economic data.",
+            "requires": [
+              "formal-sciences/statistics-and-probability/regression-and-modeling"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "psychology",
+        "overview": "Research methods connect claims about minds to evidence. Biological processes, perception, learning, and development explain different aspects of behavior; judgment and clinical psychology apply and test those accounts in consequential settings.",
+        "title": "Psychology",
+        "summary": "Cognition, perception, development, and mental health.",
+        "definition": "Psychology studies behavior and mental processes using evidence and systematic investigation.",
+        "example": "To investigate memory, researchers compare later recall after different study methods. They need comparable groups before attributing a difference to the method.",
+        "terms": [
+          {
+            "term": "construct",
+            "def": "a concept such as anxiety that researchers study using observable indicators"
+          },
+          {
+            "term": "validity",
+            "refs": "psychology-research-terms",
+            "def": "whether a measure captures what it claims to"
+          },
+          {
+            "term": "reliability",
+            "refs": "psychology-research-terms",
+            "def": "consistency of measurement under comparable conditions"
+          },
+          {
+            "term": "sample",
+            "refs": "psychology-research-terms",
+            "def": "the subset of a population selected for a study"
+          },
+          {
+            "term": "replication",
+            "refs": "psychology-research-terms",
+            "def": "repeating a study with new data to assess whether its findings recur"
+          },
+          {
+            "term": "heuristic",
+            "def": "a mental shortcut that can help decisions but may produce errors"
+          },
+          {
+            "term": "bias",
+            "def": "a systematic error in one direction"
+          },
+          {
+            "term": "operationalization",
+            "refs": "psychology-research-terms",
+            "def": "specifying how a concept will be measured or changed in a study"
+          }
+        ],
+        "core": [
+          {
+            "q": "What makes psychology empirical?",
+            "a": "claims are tested against measured behavior"
+          },
+          {
+            "q": "Can a measure be reliable but not valid?",
+            "a": "yes — consistently measuring the wrong thing"
+          },
+          {
+            "q": "What was the replication crisis?",
+            "a": "published findings failing to replicate"
+          },
+          {
+            "q": "When can a heuristic produce bias?",
+            "a": "when its shortcut systematically misfits the situation"
+          },
+          {
+            "q": "Why are psychology's samples a standing problem?",
+            "a": "they are drawn from unusually narrow populations"
+          },
+          {
+            "q": "What does operationalizing a construct mean?",
+            "a": "choosing what will count as measuring it"
+          },
+          {
+            "q": "Does one failed replication prove the original claim false?",
+            "a": "no; methods, uncertainty, and context also need examination"
+          }
+        ],
+        "sources": [
+          {
+            "title": "OpenStax: Psychology 2e",
+            "url": "https://openstax.org/details/books/psychology-2e"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "research-methods-in-psychology",
+            "title": "Research Methods in Psychology",
+            "summary": "Measurement, validity, and the replication crisis.",
+            "requires": [
+              "formal-sciences/statistics-and-probability/experiment-design-and-causal-inference"
+            ]
+          },
+          {
+            "slug": "biological-basis-of-behavior",
+            "title": "Biological Basis of Behavior",
+            "summary": "Neurons, neurotransmitters, and brain organization.",
+            "requires": [
+              "natural-sciences/biology/physiology-and-organ-systems"
+            ]
+          },
+          {
+            "slug": "perception-and-attention",
+            "title": "Perception &amp; Attention",
+            "summary": "How sensory input becomes experience, and what attention costs."
+          },
+          {
+            "slug": "learning-and-memory",
+            "title": "Learning &amp; Memory",
+            "summary": "Conditioning, encoding, retrieval, and forgetting."
+          },
+          {
+            "slug": "judgment-and-decision-making",
+            "title": "Judgment &amp; Decision Making",
+            "summary": "Heuristics, biases, and reasoning under uncertainty."
+          },
+          {
+            "slug": "developmental-psychology",
+            "title": "Developmental Psychology",
+            "summary": "Cognitive and social development across the lifespan."
+          },
+          {
+            "slug": "clinical-psychology-and-mental-health",
+            "title": "Clinical Psychology &amp; Mental Health",
+            "summary": "Diagnosis, therapy, and the evidence base."
+          }
+        ]
+      },
+      {
+        "slug": "sociology",
+        "definition_refs": "sociology-perspective",
+        "overview": "Social theory introduces competing explanations of collective life. Institutions, inequality, identity, and networks examine how social arrangements work; research methods show how to investigate those explanations.",
+        "title": "Sociology",
+        "summary": "Institutions, inequality, and the structure of collective life.",
+        "definition": "Sociology studies social relationships, groups, and institutions, and how they shape people's lives.",
+        "example": "Two equally qualified people may hear about different jobs because their networks differ. Relationships can affect opportunity alongside individual skills.",
+        "terms": [
+          {
+            "term": "social structure",
+            "def": "the arrangement of positions people act from"
+          },
+          {
+            "term": "institution",
+            "def": "a durable pattern that organizes behavior — family, work, law"
+          },
+          {
+            "term": "norm",
+            "def": "an expected behavior that others enforce"
+          },
+          {
+            "term": "stratification",
+            "def": "unequal access arranged in persistent layers"
+          },
+          {
+            "term": "social capital",
+            "def": "resources reachable through relationships"
+          },
+          {
+            "term": "social network",
+            "def": "who is connected to whom"
+          }
+        ],
+        "core": [
+          {
+            "q": "What does a sociological perspective add to explanations of behavior?",
+            "refs": "sociology-perspective",
+            "a": "attention to social relationships, institutions, and historical context"
+          },
+          {
+            "q": "Why can a purely individual explanation of behavior be incomplete?",
+            "refs": "sociology-perspective",
+            "a": "social circumstances can influence individual choices"
+          },
+          {
+            "q": "How can a group enforce a norm informally?",
+            "a": "through approval or disapproval"
+          },
+          {
+            "q": "What does stratification distribute?",
+            "a": "income, health, schooling, and respect"
+          },
+          {
+            "q": "What does social capital convert into?",
+            "a": "jobs, information, and help"
+          },
+          {
+            "q": "How can a network’s structure affect information?",
+            "a": "it changes the routes along which information can spread"
+          },
+          {
+            "q": "What allows an institution to persist when members leave?",
+            "a": "shared rules and practices can be passed to new members"
+          }
+        ],
+        "sources": [
+          {
+            "title": "OpenStax: Introduction to Sociology 3e",
+            "url": "https://openstax.org/details/books/introduction-sociology-3e"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "social-theory-foundations",
+            "title": "Social Theory Foundations",
+            "summary": "Durkheim, Weber, Marx, and the questions they set."
+          },
+          {
+            "slug": "socialization-and-identity",
+            "title": "Socialization &amp; Identity",
+            "summary": "How people acquire roles, norms, and group membership.",
+            "requires": [
+              "social-sciences/psychology/developmental-psychology"
+            ]
+          },
+          {
+            "slug": "institutions-and-social-structure",
+            "title": "Institutions &amp; Social Structure",
+            "summary": "Family, religion, work, and education as structures."
+          },
+          {
+            "slug": "stratification-and-inequality",
+            "title": "Stratification &amp; Inequality",
+            "summary": "Class, race, and gender as systems of distribution."
+          },
+          {
+            "slug": "networks-and-collective-behavior",
+            "title": "Networks &amp; Collective Behavior",
+            "summary": "Diffusion, movements, and crowd dynamics.",
+            "requires": [
+              "formal-sciences/systems-and-information-theory/networks-and-cybernetics"
+            ]
+          },
+          {
+            "slug": "research-methods-in-sociology",
+            "title": "Research Methods in Sociology",
+            "summary": "Ethnography, survey design, and mixed methods."
+          }
+        ]
+      },
+      {
+        "slug": "political-science",
+        "overview": "Political theory asks how power is justified. Institutions and comparative politics examine how it is organized; political behavior studies participation, international relations studies interaction among states, and political economy connects power to resources.",
+        "title": "Political Science",
+        "summary": "Power, governance, and the design of political institutions.",
+        "definition": "Political science studies political power, government, and how people make and contest collective decisions.",
+        "example": "The same votes can produce different seat totals under different electoral rules. Studying those rules helps explain who gains authority.",
+        "terms": [
+          {
+            "term": "power",
+            "refs": "politics-legitimacy",
+            "def": "getting others to do what they otherwise would not"
+          },
+          {
+            "term": "legitimacy",
+            "refs": "politics-legitimacy",
+            "def": "being accepted as entitled to rule"
+          },
+          {
+            "term": "institution",
+            "def": "a rule of politics that outlasts whoever holds office"
+          },
+          {
+            "term": "separation of powers",
+            "def": "splitting state power so it checks itself"
+          },
+          {
+            "term": "electoral system",
+            "def": "the rule that turns votes into seats"
+          },
+          {
+            "term": "collective action problem",
+            "def": "a difficulty coordinating contributions toward a shared benefit"
+          },
+          {
+            "term": "anarchy",
+            "def": "the absence of any authority above states"
+          }
+        ],
+        "core": [
+          {
+            "q": "What does political science study?",
+            "a": "how power is gained, used, and limited"
+          },
+          {
+            "q": "How can perceived legitimacy reduce reliance on coercion?",
+            "refs": "politics-legitimacy",
+            "a": "people may accept authority without being forced to comply"
+          },
+          {
+            "q": "What is separation of powers for?",
+            "a": "keeping power from concentrating"
+          },
+          {
+            "q": "Why do identical votes yield different parliaments?",
+            "a": "different electoral systems"
+          },
+          {
+            "q": "How can institutions help solve a collective action problem?",
+            "a": "by creating incentives for people to contribute"
+          },
+          {
+            "q": "In international relations, what does anarchy mean?",
+            "a": "the absence of a central authority above states"
+          },
+          {
+            "q": "Why compare political systems?",
+            "a": "to investigate how different institutions relate to outcomes"
+          }
+        ],
+        "sources": [
+          {
+            "title": "OpenStax: Introduction to Political Science",
+            "url": "https://openstax.org/details/books/introduction-political-science"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "political-theory",
+            "title": "Political Theory",
+            "summary": "Authority, legitimacy, liberty, and justice."
+          },
+          {
+            "slug": "institutions-and-the-state",
+            "title": "Institutions &amp; the State",
+            "summary": "Constitutions, separation of powers, and bureaucracy."
+          },
+          {
+            "slug": "comparative-politics",
+            "title": "Comparative Politics",
+            "summary": "Regime types, democratization, and electoral systems."
+          },
+          {
+            "slug": "political-behavior-and-public-opinion",
+            "title": "Political Behavior &amp; Public Opinion",
+            "summary": "Voting, partisanship, and persuasion.",
+            "requires": [
+              "social-sciences/psychology/judgment-and-decision-making"
+            ]
+          },
+          {
+            "slug": "international-relations",
+            "title": "International Relations",
+            "summary": "Anarchy, cooperation, conflict, and global institutions."
+          },
+          {
+            "slug": "political-economy",
+            "title": "Political Economy",
+            "summary": "Where economic interest and political power intersect.",
+            "requires": [
+              "social-sciences/economics/macroeconomics"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "anthropology-and-geography",
+        "overview": "Evolution and archaeology study humans over long periods. Ethnography and linguistic anthropology examine cultural life; physical and human geography connect people to places, and spatial analysis investigates patterns across locations.",
+        "title": "Anthropology &amp; Geography",
+        "summary": "Culture and place: ethnography, material culture, and spatial analysis.",
+        "definition": "Anthropology studies humans across cultures and time; geography studies places, environments, and spatial relationships.",
+        "example": "To understand a market, an anthropologist might study trading customs while a geographer studies its location and transport connections.",
+        "terms": [
+          {
+            "term": "culture",
+            "refs": "anthropology-culture",
+            "def": "learned, shared ways of living"
+          },
+          {
+            "term": "ethnography",
+            "def": "research describing social life through sustained engagement and observation"
+          },
+          {
+            "term": "reflexivity",
+            "def": "accounting for the observer's effect on what is observed"
+          },
+          {
+            "term": "material record",
+            "def": "the objects and remains a people leaves behind"
+          },
+          {
+            "term": "map projection",
+            "def": "a rule for flattening the globe — each distorts something"
+          },
+          {
+            "term": "spatial autocorrelation",
+            "def": "a pattern in which values at nearby locations are related"
+          }
+        ],
+        "core": [
+          {
+            "q": "How are cultural practices usually transmitted?",
+            "refs": "anthropology-culture",
+            "a": "through social learning"
+          },
+          {
+            "q": "Why does ethnography require time in the field?",
+            "a": "what people say and what they do diverge"
+          },
+          {
+            "q": "What does reflexivity admit?",
+            "a": "the describer is part of the scene described"
+          },
+          {
+            "q": "What does the material record preserve that texts do not?",
+            "a": "the lives of people who wrote nothing"
+          },
+          {
+            "q": "Why must every map projection distort?",
+            "a": "a sphere cannot be flattened without stretching"
+          },
+          {
+            "q": "What does spatial autocorrelation break?",
+            "a": "the assumption that observations are independent"
+          },
+          {
+            "q": "What does geography add to an explanation?",
+            "a": "where it happens, and why there"
+          }
+        ],
+        "sources": [
+          {
+            "title": "OpenStax: Introduction to Anthropology",
+            "url": "https://openstax.org/details/books/introduction-anthropology"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "culture-and-ethnography",
+            "title": "Culture &amp; Ethnography",
+            "summary": "The concept of culture, fieldwork, and reflexivity."
+          },
+          {
+            "slug": "human-evolution-and-archaeology",
+            "title": "Human Evolution &amp; Archaeology",
+            "summary": "Hominin history and reading the material record.",
+            "requires": [
+              "natural-sciences/biology/evolution"
+            ]
+          },
+          {
+            "slug": "linguistic-anthropology",
+            "title": "Linguistic Anthropology",
+            "summary": "Language as social practice and marker of identity.",
+            "requires": [
+              "humanities/linguistics-and-languages/language-and-society"
+            ]
+          },
+          {
+            "slug": "physical-and-human-geography",
+            "title": "Physical &amp; Human Geography",
+            "summary": "Landforms, settlement, migration, and place.",
+            "requires": [
+              "natural-sciences/earth-and-environmental-science/resources-and-land-use"
+            ]
+          },
+          {
+            "slug": "spatial-analysis-and-gis",
+            "title": "Spatial Analysis &amp; GIS",
+            "summary": "Projections, spatial statistics, and mapping as argument.",
+            "requires": [
+              "formal-sciences/statistics-and-probability/descriptive-statistics"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "humanities",
+    "overview": "La filosofía examina las razones y los valores; la historia interpreta las pruebas del pasado. La lingüística estudia el lenguaje, la literatura estudia los textos y su interpretación, y las artes y la música relacionan las decisiones creativas con la experiencia y el significado.",
+    "terms": [
+      {
+        "term": "Interpretación",
+        "refs": "literature-close-reading",
+        "def": "una explicación del significado respaldada por razones y contexto"
+      },
+      {
+        "term": "Contexto",
+        "def": "las circunstancias relevantes para comprender una obra o un acontecimiento"
+      },
+      {
+        "term": "Argumento",
+        "refs": "logic-arguments",
+        "def": "razones que se ofrecen para respaldar una conclusión"
+      }
+    ],
+    "title": "Humanidades",
+    "summary": "Las disciplinas interpretativas: el significado, el lenguaje, la historia y los testimonios que dejamos.",
+    "definition": "Las humanidades estudian los significados, valores, expresiones y experiencias humanos mediante la interpretación y la argumentación.",
+    "example": "Dos lectores pueden interpretar un poema de manera diferente; cada uno puede explicar cómo determinadas palabras respaldan su lectura.",
+    "core": [
+      {
+        "q": "¿Qué permite evaluar una interpretación?",
+        "refs": "literature-close-reading",
+        "a": "razones y pruebas explícitas"
+      }
+    ],
+    "subdisciplines": [
+      {
+        "slug": "philosophy",
+        "overview": "Begin with philosophical questions and argument appraisal. Epistemology and metaphysics examine knowledge and reality; ethics and political philosophy examine values and collective life. Philosophy of mind, language, and science connect these questions to particular domains.",
+        "title": "Philosophy",
+        "summary": "Epistemology, metaphysics, ethics, and the philosophy of mind and language.",
+        "definition": "Philosophy examines basic questions about knowledge, reality, value, and reasoning by clarifying ideas and evaluating arguments.",
+        "example": "A promise may conflict with preventing harm. Ethics asks what reasons count in deciding what to do; knowing the facts helps, but does not by itself settle the value judgment.",
+        "terms": [
+          {
+            "term": "argument",
+            "refs": "logic-arguments",
+            "def": "reasons offered in support of a conclusion"
+          },
+          {
+            "term": "epistemology",
+            "def": "the study of what makes a belief knowledge"
+          },
+          {
+            "term": "metaphysics",
+            "def": "the study of what exists and what it is"
+          },
+          {
+            "term": "ethics",
+            "def": "the study of what one ought to do"
+          },
+          {
+            "term": "thought experiment",
+            "def": "an imagined case built to test a principle"
+          },
+          {
+            "term": "principle of charity",
+            "def": "engaging the strongest version an argument's words allow"
+          }
+        ],
+        "core": [
+          {
+            "q": "Why make the reasons for a philosophical claim explicit?",
+            "refs": "logic-arguments",
+            "a": "so others can examine the argument"
+          },
+          {
+            "q": "What counts as progress in philosophy?",
+            "a": "sharper questions and clearly mapped positions"
+          },
+          {
+            "q": "Which branch asks whether you can know you are not dreaming?",
+            "a": "epistemology"
+          },
+          {
+            "q": "Which branch asks whether the future is already fixed?",
+            "a": "metaphysics"
+          },
+          {
+            "q": "Which branch asks whether consequences are all that matter?",
+            "a": "ethics"
+          },
+          {
+            "q": "What is a thought experiment used to test?",
+            "a": "how an idea or principle applies in an imagined case"
+          },
+          {
+            "q": "Why read an opponent charitably?",
+            "a": "refuting a weak version proves nothing"
+          }
+        ],
+        "sources": [
+          {
+            "title": "OpenStax: Introduction to Philosophy",
+            "url": "https://openstax.org/details/books/introduction-philosophy"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "what-philosophy-is",
+            "title": "What Philosophy Is",
+            "summary": "The main branches, and what counts as progress in the field."
+          },
+          {
+            "slug": "logic-and-argument",
+            "title": "Logic &amp; Argument",
+            "summary": "Validity, soundness, and reconstructing an argument charitably.",
+            "requires": [
+              "formal-sciences/logic/informal-reasoning-and-fallacies"
+            ]
+          },
+          {
+            "slug": "critical-thinking",
+            "title": "Critical Thinking",
+            "summary": "Appraising arguments and evidence in the wild: what to ask of a claim before believing it.",
+            "requires": [
+              "formal-sciences/logic/informal-reasoning-and-fallacies",
+              "social-sciences/psychology/judgment-and-decision-making"
+            ]
+          },
+          {
+            "slug": "epistemology",
+            "title": "Epistemology",
+            "summary": "Knowledge, justification, and skepticism."
+          },
+          {
+            "slug": "metaphysics",
+            "title": "Metaphysics",
+            "summary": "Existence, identity, causation, and free will."
+          },
+          {
+            "slug": "ethics",
+            "title": "Ethics",
+            "summary": "Consequentialism, deontology, virtue ethics, metaethics, and how applied ethics actually gets done."
+          },
+          {
+            "slug": "philosophy-of-mind-and-language",
+            "title": "Philosophy of Mind &amp; Language",
+            "summary": "Consciousness, intentionality, reference, and meaning.",
+            "requires": [
+              "formal-sciences/logic/predicate-logic"
+            ]
+          },
+          {
+            "slug": "philosophy-of-science",
+            "title": "Philosophy of Science",
+            "summary": "Explanation, demarcation, theory change, and realism.",
+            "requires": [
+              "formal-sciences/statistics-and-probability/experiment-design-and-causal-inference"
+            ]
+          },
+          {
+            "slug": "political-philosophy",
+            "title": "Political Philosophy",
+            "summary": "The state, rights, distributive justice, and obligation.",
+            "requires": [
+              "social-sciences/political-science/political-theory"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "history",
+        "overview": "Historical method establishes how to reason from surviving evidence. Period studies provide chronological context, while economic, social, scientific, and technological history follow themes across those periods.",
+        "title": "History",
+        "summary": "How the past gets reconstructed, and the arguments about what it means.",
+        "definition": "History investigates the past by interpreting surviving evidence and comparing explanations.",
+        "example": "A diary and a tax record can describe the same town differently. Each was produced for a different purpose, so historians compare them rather than trusting either alone.",
+        "terms": [
+          {
+            "term": "source",
+            "def": "anything surviving from the past that carries evidence"
+          },
+          {
+            "term": "primary source",
+            "refs": "history-firsthand",
+            "def": "firsthand evidence related to the question studied, including later eyewitness recollections"
+          },
+          {
+            "term": "secondary source",
+            "refs": "history-primary-sources",
+            "def": "an interpretation or analysis of primary evidence"
+          },
+          {
+            "term": "historiography",
+            "refs": "history-primary-sources",
+            "def": "the study of how histories get written"
+          },
+          {
+            "term": "anachronism",
+            "def": "reading a later idea into an earlier time"
+          },
+          {
+            "term": "contingency",
+            "def": "the recognition that events could have gone otherwise"
+          }
+        ],
+        "core": [
+          {
+            "q": "Why ask who produced a historical source?",
+            "refs": "history-primary-sources",
+            "a": "their position may shape what they could observe"
+          },
+          {
+            "q": "What does a source's purpose tell you?",
+            "refs": "history-primary-sources",
+            "a": "which messages its creator wanted to emphasize or omit"
+          },
+          {
+            "q": "Does silence in surviving records prove an event never happened?",
+            "a": "no; records may never have been made or may have been lost"
+          },
+          {
+            "q": "Why is anachronism so hard to avoid?",
+            "a": "the present is the only vantage you have"
+          },
+          {
+            "q": "What does contingency guard against?",
+            "a": "treating what happened as inevitable"
+          },
+          {
+            "q": "Why do histories of one event keep changing?",
+            "a": "the questions change, and so does surviving evidence"
+          },
+          {
+            "q": "What separates history from the past?",
+            "a": "history is an argument from evidence; the past is gone"
+          }
+        ],
+        "sources": [
+          {
+            "title": "OpenStax: World History, Volume 2",
+            "url": "https://openstax.org/details/books/world-history-volume-2"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "historiography-and-method",
+            "title": "Historiography &amp; Method",
+            "summary": "Sources, evidence, bias, and how histories get written.",
+            "requires": [
+              "humanities/philosophy/critical-thinking"
+            ]
+          },
+          {
+            "slug": "ancient-world",
+            "title": "Ancient World",
+            "summary": "Early states, classical antiquity, and their legacies."
+          },
+          {
+            "slug": "medieval-and-early-modern",
+            "title": "Medieval &amp; Early Modern",
+            "summary": "Post-classical states, exchange, empire, and reformation."
+          },
+          {
+            "slug": "modern-era",
+            "title": "Modern Era",
+            "summary": "Industrialization, revolution, world wars, and decolonization."
+          },
+          {
+            "slug": "history-of-science-and-technology",
+            "title": "History of Science &amp; Technology",
+            "summary": "How knowledge and tools actually developed, contingency included.",
+            "requires": [
+              "humanities/philosophy/philosophy-of-science"
+            ]
+          },
+          {
+            "slug": "economic-and-social-history",
+            "title": "Economic &amp; Social History",
+            "summary": "Long-run growth, labor, and everyday life.",
+            "requires": [
+              "social-sciences/economics/institutional-and-development-economics"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "linguistics-and-languages",
+        "overview": "Sounds, word structure, and sentence structure describe how language is organized. Meaning and context explain interpretation; acquisition, social variation, and historical change explain how language develops and differs. Computation provides another way to model these patterns.",
+        "title": "Linguistics &amp; Languages",
+        "summary": "Language structure and acquisition, plus working notes on Italian, Spanish, and Mandarin.",
+        "definition": "Linguistics studies how languages are structured, learned, used, and changed.",
+        "example": "The word cats contains cat and an ending that marks more than one. A request such as Can you pass the salt? also shows how context adds meaning.",
+        "terms": [
+          {
+            "term": "descriptive",
+            "refs": "language-descriptive",
+            "def": "recording what speakers actually do"
+          },
+          {
+            "term": "prescriptive",
+            "refs": "language-descriptive",
+            "def": "dictating what speakers supposedly should do"
+          },
+          {
+            "term": "phonology",
+            "def": "the system of sound contrasts a language uses"
+          },
+          {
+            "term": "morpheme",
+            "def": "the smallest piece of language that carries meaning"
+          },
+          {
+            "term": "syntax",
+            "def": "the rules for combining words into sentences"
+          },
+          {
+            "term": "semantics",
+            "def": "literal meaning"
+          },
+          {
+            "term": "pragmatics",
+            "def": "meaning as context shifts it"
+          },
+          {
+            "term": "dialect",
+            "def": "a variety of a language, defined by its speakers, not its worth"
+          }
+        ],
+        "core": [
+          {
+            "q": "Is linguistics descriptive or prescriptive?",
+            "refs": "language-descriptive",
+            "a": "descriptive"
+          },
+          {
+            "q": "How many morphemes are in “untouchables”?",
+            "a": "four: un-touch-able-s"
+          },
+          {
+            "q": "What does syntax allow that no dictionary lists?",
+            "a": "sentences never said before"
+          },
+          {
+            "q": "What separates semantics from pragmatics?",
+            "a": "the sentence's meaning versus the speaker's"
+          },
+          {
+            "q": "In a meal setting, what does “Can you pass the salt?” usually request?",
+            "a": "that the listener pass the salt"
+          },
+          {
+            "q": "What does a dialect's low prestige reflect?",
+            "a": "its speakers' social position, not the grammar"
+          },
+          {
+            "q": "What does a regular sound change reveal?",
+            "a": "which languages share an ancestor"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Essentials of Linguistics, 2nd edition",
+            "url": "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "phonetics-and-phonology",
+            "title": "Phonetics &amp; Phonology",
+            "summary": "Speech sounds and the systems that organize them."
+          },
+          {
+            "slug": "morphology-and-syntax",
+            "title": "Morphology &amp; Syntax",
+            "summary": "Word formation and sentence structure."
+          },
+          {
+            "slug": "semantics-and-pragmatics",
+            "title": "Semantics &amp; Pragmatics",
+            "summary": "Meaning, reference, implicature, and context.",
+            "requires": [
+              "humanities/philosophy/philosophy-of-mind-and-language"
+            ]
+          },
+          {
+            "slug": "historical-linguistics",
+            "title": "Historical Linguistics",
+            "summary": "Sound change, language families, and reconstruction."
+          },
+          {
+            "slug": "language-acquisition",
+            "title": "Language Acquisition",
+            "summary": "First and second language learning.",
+            "requires": [
+              "social-sciences/psychology/developmental-psychology"
+            ]
+          },
+          {
+            "slug": "language-and-society",
+            "title": "Language &amp; Society",
+            "summary": "Dialect, register, prestige, and language policy."
+          },
+          {
+            "slug": "computational-linguistics",
+            "title": "Computational Linguistics",
+            "summary": "Parsing, corpora, and statistical models of language.",
+            "requires": [
+              "applied-sciences/artificial-intelligence/language-models-and-nlp"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "literature",
+        "overview": "Close reading grounds interpretation in textual evidence. Narrative and poetics examine how works are made; theory offers interpretive frameworks, literary history supplies context, and translation connects works across languages and audiences.",
+        "title": "Literature",
+        "summary": "Close reading, narrative form, and criticism.",
+        "definition": "Literature studies literary works, how they create meaning, and how readers interpret them.",
+        "example": "A story's narrator may praise an action while details invite the reader to question it. An interpretation needs evidence from the language and context.",
+        "terms": [
+          {
+            "term": "close reading",
+            "refs": "literature-close-reading",
+            "def": "attending to the words actually on the page"
+          },
+          {
+            "term": "form",
+            "def": "the arrangement that shapes a text's meaning"
+          },
+          {
+            "term": "narrator",
+            "def": "the voice telling the story, distinct from the author"
+          },
+          {
+            "term": "genre",
+            "def": "the conventions a text inherits and plays against"
+          },
+          {
+            "term": "interpretation",
+            "refs": "literature-close-reading",
+            "def": "a claim about meaning, answerable to the text"
+          },
+          {
+            "term": "critical theory",
+            "def": "a declared lens for reading — historical, feminist, psychoanalytic"
+          }
+        ],
+        "core": [
+          {
+            "q": "What makes an interpretation good?",
+            "refs": "literature-close-reading",
+            "a": "textual evidence that supports it"
+          },
+          {
+            "q": "Why separate the narrator from the author?",
+            "a": "the voice may be partial, lying, or invented"
+          },
+          {
+            "q": "What does genre give a reader?",
+            "a": "expectations the text can use or break"
+          },
+          {
+            "q": "What question does form answer?",
+            "a": "why this shape and not another"
+          },
+          {
+            "q": "What does a declared critical lens prevent?",
+            "a": "smuggling assumptions in unexamined"
+          },
+          {
+            "q": "Can a text support two conflicting readings?",
+            "a": "yes, when the evidence genuinely divides"
+          },
+          {
+            "q": "Why can a translation differ in effect from its source?",
+            "a": "languages organize sounds and associations differently"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Purdue OWL: Writing About Literature",
+            "url": "https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/index.html"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "close-reading-and-form",
+            "title": "Close Reading &amp; Form",
+            "summary": "Attending to the text itself: diction, image, structure."
+          },
+          {
+            "slug": "narrative-and-poetics",
+            "title": "Narrative &amp; Poetics",
+            "summary": "Plot, voice, genre, meter, and figuration."
+          },
+          {
+            "slug": "literary-history-and-movements",
+            "title": "Literary History &amp; Movements",
+            "summary": "Periods and movements as contexts for reading.",
+            "requires": [
+              "humanities/history/historiography-and-method"
+            ]
+          },
+          {
+            "slug": "critical-theory",
+            "title": "Critical Theory",
+            "summary": "Structuralism onward: the major interpretive frameworks.",
+            "requires": [
+              "humanities/philosophy/epistemology"
+            ]
+          },
+          {
+            "slug": "world-literature-and-translation",
+            "title": "World Literature &amp; Translation",
+            "summary": "Reading across languages, and what translation costs.",
+            "requires": [
+              "humanities/linguistics-and-languages/semantics-and-pragmatics"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "arts-and-music",
+        "overview": "La composición visual y los fundamentos musicales presentan los materiales de la creación. La historia del arte y la forma musical relacionan las decisiones con patrones más amplios; el cine combina imagen, movimiento y sonido, mientras que la estética examina la experiencia y el juicio en distintas formas artísticas.",
+        "title": "Artes y música",
+        "summary": "Artes visuales, teoría musical y cine.",
+        "definition": "Las artes y la música abarcan la creación, ejecución, interpretación y estudio de obras que utilizan imágenes, sonidos, movimientos u otras formas.",
+        "example": "Repetir una melodía permite reconocer su regreso; cambiar su ritmo puede hacerlo sorprendente. Podemos estudiar estas decisiones y también practicarlas.",
+        "terms": [
+          {
+            "term": "composición",
+            "def": "la disposición de las partes de una obra"
+          },
+          {
+            "term": "valor tonal",
+            "def": "el grado de claridad u oscuridad de una zona de una imagen"
+          },
+          {
+            "term": "altura",
+            "def": "la cualidad por la que percibimos un sonido como agudo o grave"
+          },
+          {
+            "term": "intervalo",
+            "def": "la distancia entre dos alturas"
+          },
+          {
+            "term": "tonalidad",
+            "def": "un marco tonal organizado en torno a una nota central y las alturas relacionadas"
+          },
+          {
+            "term": "acorde",
+            "def": "varias alturas que suenan simultáneamente"
+          },
+          {
+            "term": "corte",
+            "def": "la unión entre dos planos cinematográficos"
+          },
+          {
+            "term": "estética",
+            "def": "el estudio del arte, la belleza, la experiencia estética y el juicio estético"
+          },
+          {
+            "term": "octava",
+            "refs": "music-octaves",
+            "def": "el intervalo entre alturas cuyas frecuencias guardan una proporción de dos a uno"
+          }
+        ],
+        "core": [
+          {
+            "q": "¿Qué controla la composición?",
+            "a": "hacia dónde se dirige la mirada y en qué orden"
+          },
+          {
+            "q": "¿Qué puede revelar una imagen en escala de grises?",
+            "a": "su distribución de valores claros y oscuros"
+          },
+          {
+            "q": "¿Qué intervalo duplica la frecuencia de vibración?",
+            "refs": "music-octaves",
+            "a": "la octava"
+          },
+          {
+            "q": "¿Qué determina la función de un acorde?",
+            "a": "su relación con la tonalidad"
+          },
+          {
+            "q": "¿Qué indica el regreso al acorde principal de la tonalidad?",
+            "a": "llegada: resolución"
+          },
+          {
+            "q": "¿Qué controla un corte cinematográfico?",
+            "a": "el tiempo y la atención"
+          },
+          {
+            "q": "¿Es el gusto meramente subjetivo?",
+            "a": "es una cuestión central y debatida de la estética"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Open Music Theory",
+            "url": "https://viva.pressbooks.pub/openmusictheory/"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "visual-elements-and-composition",
+            "title": "Visual Elements &amp; Composition",
+            "summary": "Line, value, color, and how a picture is organized."
+          },
+          {
+            "slug": "art-history-and-movements",
+            "title": "Art History &amp; Movements",
+            "summary": "Periods, materials, and patronage.",
+            "requires": [
+              "humanities/history/historiography-and-method"
+            ]
+          },
+          {
+            "slug": "music-fundamentals",
+            "title": "Fundamentos de la música",
+            "summary": "Altura, ritmo, notación y física del sonido.",
+            "requires": [
+              "natural-sciences/physics/waves-and-optics"
+            ]
+          },
+          {
+            "slug": "harmony-and-form",
+            "title": "Harmony &amp; Form",
+            "summary": "Scales, chord function, counterpoint, and musical structure."
+          },
+          {
+            "slug": "film-and-moving-image",
+            "title": "Film &amp; Moving Image",
+            "summary": "Shot, cut, sound, and film form."
+          },
+          {
+            "slug": "aesthetics",
+            "title": "Aesthetics",
+            "summary": "Beauty, taste, interpretation, and artistic value.",
+            "requires": [
+              "humanities/philosophy/metaphysics"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "applied-sciences",
+    "definition_refs": "biology-science",
+    "overview": "Engineering turns requirements into working systems. Artificial intelligence develops systems that learn and reason; medicine connects evidence to health; agriculture and food systems connect biological production to dependable access to food.",
+    "terms": [
+      {
+        "term": "Application",
+        "refs": "biology-science",
+        "def": "using knowledge or a method to address a practical problem"
+      },
+      {
+        "term": "Constraint",
+        "def": "a condition an acceptable solution must satisfy"
+      },
+      {
+        "term": "Evaluation",
+        "refs": "policy-evaluation",
+        "def": "assessing results against stated aims and evidence"
+      }
+    ],
+    "title": "Ciencias aplicadas",
+    "summary": "Scientific knowledge in practice — engineering, artificial intelligence, health, agriculture, and food systems.",
+    "definition": "Applied sciences use scientific knowledge and practical investigation to address real-world problems.",
+    "example": "Designing a water filter requires understanding contamination and testing how the filter performs in use.",
+    "core": [
+      {
+        "q": "Why test a proposed solution in its intended setting?",
+        "refs": "policy-evaluation",
+        "a": "real conditions may differ from the design assumptions"
+      }
+    ],
+    "subdisciplines": [
+      {
+        "slug": "engineering",
+        "overview": "Engineering foundations establish design methods shared across branches. Mechanical, electrical, civil, and chemical engineering apply them to physical systems; software engineering applies them to programs and services. Their problems often require several branches working together.",
+        "terms": [
+          {
+            "term": "Requirement",
+            "refs": "engineering-systems",
+            "def": "a condition a design must meet"
+          },
+          {
+            "term": "Tradeoff",
+            "refs": "engineering-systems",
+            "def": "a choice that improves one aim at the expense of another"
+          },
+          {
+            "term": "Verification",
+            "refs": "engineering-systems",
+            "def": "checking whether a design meets its stated requirements"
+          }
+        ],
+        "title": "Engineering",
+        "summary": "Designing, building, and maintaining physical and software systems under practical constraints.",
+        "definition": "Engineering applies scientific and mathematical knowledge to design, build, and maintain systems that meet practical needs and constraints.",
+        "example": "A bridge and a payment service both need clear requirements, tested designs, and plans for handling failure.",
+        "core": [
+          {
+            "q": "What must an engineering design satisfy beyond technical feasibility?",
+            "refs": "engineering-systems",
+            "a": "practical requirements and constraints"
+          }
+        ],
+        "subdisciplines": [
+          {
+            "slug": "engineering-foundations",
+            "overview": "The design method connects a practical need to measurable requirements, proposed solutions, and tests. Models, manufacturing limits, and failure analysis help compare alternatives before and after construction.",
+            "title": "Engineering Foundations",
+            "summary": "Shared engineering methods: requirements, constraints, tolerance, and safety factors.",
+            "definition": "Engineering applies scientific and mathematical knowledge to designing solutions under practical constraints.",
+            "example": "A bridge must carry expected traffic while meeting limits on cost and materials. Engineers compare designs and check how each could fail.",
+            "terms": [
+              {
+                "term": "constraint",
+                "refs": "engineering-systems",
+                "def": "a condition the design must satisfy — cost, weight, code, deadline"
+              },
+              {
+                "term": "load",
+                "def": "the force a structure must carry"
+              },
+              {
+                "term": "tolerance",
+                "def": "how far a dimension may deviate and still work"
+              },
+              {
+                "term": "factor of safety",
+                "def": "the ratio of a specified failure limit to an expected working load or stress"
+              }
+            ],
+            "core": [
+              {
+                "q": "What must an engineering design satisfy beyond scientific plausibility?",
+                "refs": "engineering-systems",
+                "a": "the requirements and constraints of its intended use"
+              },
+              {
+                "q": "Why can design decisions require tradeoffs?",
+                "refs": "engineering-systems",
+                "a": "improving one objective can worsen another under the available constraints"
+              },
+              {
+                "q": "Why hold a factor of safety?",
+                "a": "the load and the material are both uncertain"
+              },
+              {
+                "q": "Why do tighter tolerances cost more?",
+                "a": "finer machines, slower work, more rejects"
+              }
+            ],
+            "sources": [
+              {
+                "title": "Engineering Statics: Open and Interactive",
+                "url": "https://engineeringstatics.org/"
+              }
+            ],
+            "reviewed": "2026-11-25",
+            "topics": [
+              {
+                "slug": "engineering-method-and-design",
+                "title": "Engineering Method &amp; Design",
+                "summary": "Requirements, constraints, tolerance, and safety factors.",
+                "requires": [
+                  "natural-sciences/physics/measurement-and-units"
+                ]
+              }
+            ]
+          },
+          {
+            "slug": "mechanical-engineering",
+            "overview": "Mechanics of materials asks how parts carry forces and deform. Thermodynamics and fluid mechanics track energy and flowing material. A machine design often needs both views to work reliably.",
+            "title": "Mechanical Engineering",
+            "summary": "Mechanics, materials, heat transfer, and fluid systems.",
+            "definition": "Mechanical engineering designs and analyzes machines and systems involving forces, motion, heat, and fluids.",
+            "example": "A pump design must move enough water while its shaft withstands the applied load.",
+            "terms": [
+              {
+                "term": "stress",
+                "refs": "mechanics-stress",
+                "def": "force per unit area inside a material"
+              },
+              {
+                "term": "strain",
+                "refs": "mechanics-stress",
+                "def": "deformation relative to original size"
+              },
+              {
+                "term": "control volume",
+                "def": "a chosen region used to account for flows and stored quantities"
+              }
+            ],
+            "core": [
+              {
+                "q": "Why use stress rather than total force to compare loads on parts?",
+                "refs": "mechanics-stress",
+                "a": "stress accounts for the area carrying the force"
+              },
+              {
+                "q": "Why draw a control-volume boundary?",
+                "a": "to identify what crosses it"
+              }
+            ],
+            "sources": [
+              {
+                "title": "Engineering Statics: Open and Interactive",
+                "url": "https://engineeringstatics.org/"
+              }
+            ],
+            "reviewed": "2026-11-26",
+            "topics": [
+              {
+                "slug": "mechanics-of-materials",
+                "title": "Mechanics of Materials",
+                "summary": "Stress, strain, and material failure.",
+                "requires": [
+                  "natural-sciences/physics/classical-mechanics",
+                  "applied-sciences/engineering/engineering-foundations/engineering-method-and-design"
+                ]
+              },
+              {
+                "slug": "thermodynamics-and-fluids",
+                "title": "Thermodynamics &amp; Fluids",
+                "summary": "Cycles, heat transfer, and fluid flow.",
+                "requires": [
+                  "natural-sciences/physics/energy-and-thermodynamics",
+                  "applied-sciences/engineering/engineering-foundations/engineering-method-and-design"
+                ]
+              }
+            ]
+          },
+          {
+            "slug": "electrical-engineering",
+            "overview": "Circuits explain how electrical components transfer energy and signals. Control systems use measurements and corrective actions to guide behavior, connecting the circuit to the process it operates.",
+            "title": "Electrical Engineering",
+            "summary": "Circuits, electronics, signals, and feedback control.",
+            "definition": "Electrical engineering designs systems that transfer or process electrical energy and signals.",
+            "example": "A motor controller measures speed and adjusts its electrical input to maintain a target speed.",
+            "terms": [
+              {
+                "term": "current",
+                "refs": "circuits-current",
+                "def": "the rate at which charge passes a point"
+              },
+              {
+                "term": "voltage",
+                "refs": "circuits-potential",
+                "def": "electric potential energy difference per unit charge"
+              },
+              {
+                "term": "feedback control",
+                "def": "control that adjusts action using a measurement of the result"
+              }
+            ],
+            "core": [
+              {
+                "q": "What does voltage compare between two points?",
+                "refs": "circuits-potential",
+                "a": "potential energy per unit charge"
+              },
+              {
+                "q": "What does feedback control use to adjust its action?",
+                "a": "a measurement of the result"
+              }
+            ],
+            "sources": [
+              {
+                "title": "OpenStax: University Physics, Volume 2",
+                "url": "https://openstax.org/details/books/university-physics-volume-2"
+              }
+            ],
+            "reviewed": "2026-11-26",
+            "topics": [
+              {
+                "slug": "electrical-and-electronics",
+                "title": "Electrical &amp; Electronics",
+                "summary": "Circuit analysis, signals, and semiconductor devices.",
+                "requires": [
+                  "natural-sciences/physics/electricity-and-magnetism",
+                  "applied-sciences/engineering/engineering-foundations/engineering-method-and-design"
+                ]
+              },
+              {
+                "slug": "control-systems",
+                "title": "Control Systems",
+                "summary": "Transfer functions, stability, and controller design.",
+                "requires": [
+                  "formal-sciences/systems-and-information-theory/feedback-and-control",
+                  "applied-sciences/engineering/engineering-foundations/engineering-method-and-design"
+                ]
+              }
+            ]
+          },
+          {
+            "slug": "civil-engineering",
+            "overview": "Civil and structural engineering connect infrastructure to the forces, ground conditions, and practical requirements it must handle. Tracing forces through the whole structure gives each component and connection a purpose.",
+            "title": "Civil Engineering",
+            "summary": "Structures, geotechnics, water systems, and infrastructure.",
+            "definition": "Civil engineering designs and maintains infrastructure such as roads, bridges, and water systems.",
+            "example": "A bridge design must carry forces through its connections and supports into the ground.",
+            "terms": [
+              {
+                "term": "load path",
+                "def": "the route through which forces pass to supports and the ground"
+              },
+              {
+                "term": "equilibrium",
+                "refs": "statics-equilibrium",
+                "def": "a state with zero net force and zero net turning effect"
+              },
+              {
+                "term": "buckling",
+                "def": "loss of stability in which a compressed member bends sideways"
+              }
+            ],
+            "core": [
+              {
+                "q": "Why inspect connections in a load path?",
+                "a": "forces must pass through them"
+              },
+              {
+                "q": "Can a slender column fail before its material crushes?",
+                "a": "yes, through buckling"
+              }
+            ],
+            "sources": [
+              {
+                "title": "Engineering Statics: Open and Interactive",
+                "url": "https://engineeringstatics.org/"
+              }
+            ],
+            "reviewed": "2026-11-26",
+            "topics": [
+              {
+                "slug": "civil-and-structural",
+                "title": "Civil &amp; Structural",
+                "summary": "Structures, geotechnics, and infrastructure.",
+                "requires": [
+                  "applied-sciences/engineering/engineering-foundations/engineering-method-and-design",
+                  "applied-sciences/engineering/mechanical-engineering/mechanics-of-materials"
+                ]
+              }
+            ]
+          },
+          {
+            "slug": "chemical-engineering",
+            "overview": "Process engineering connects individual transformations into a working plant. Material and energy accounting link each processing step to the behavior of the whole, especially when moving from laboratory to larger equipment.",
+            "title": "Chemical Engineering",
+            "summary": "Material transformations, reactors, separations, and process design.",
+            "definition": "Chemical engineering designs processes that transform materials at useful scales.",
+            "example": "Scaling up a mixer requires tracking material flows and how heat transfer and mixing change with size.",
+            "terms": [
+              {
+                "term": "mass balance",
+                "refs": "chemical-mass-balance",
+                "def": "an account of mass entering, leaving, and accumulating"
+              },
+              {
+                "term": "unit operation",
+                "def": "a basic processing step such as mixing or separation"
+              },
+              {
+                "term": "scale-up",
+                "def": "adapting a process to a larger operating size"
+              }
+            ],
+            "core": [
+              {
+                "q": "In steady operation without accumulation, how do total mass flows compare?",
+                "refs": "chemical-mass-balance",
+                "a": "total mass in equals total mass out"
+              },
+              {
+                "q": "Why can larger equipment behave differently?",
+                "a": "heat transfer, mixing, and flow do not scale identically"
+              }
+            ],
+            "sources": [
+              {
+                "title": "MIT: Chemical and Biological Engineering course materials",
+                "url": "https://ocw.mit.edu/search/?d=Chemical%20Engineering"
+              }
+            ],
+            "reviewed": "2026-11-26",
+            "topics": [
+              {
+                "slug": "chemical-and-process",
+                "title": "Chemical &amp; Process",
+                "summary": "Reactors, separations, and process design.",
+                "requires": [
+                  "natural-sciences/chemistry/thermochemistry-and-kinetics",
+                  "applied-sciences/engineering/engineering-foundations/engineering-method-and-design",
+                  "applied-sciences/engineering/mechanical-engineering/thermodynamics-and-fluids"
+                ]
+              }
+            ]
+          },
+          {
+            "slug": "software-engineering",
+            "overview": "Programming and version control establish how software is built and changed. Design and data modeling organize it; testing, distributed systems, security, and operations address how its parts work together and behave in use.",
+            "title": "Software Engineering",
+            "summary": "Architecture, testing, operations, and the craft of building systems that survive contact with users.",
+            "definition": "Software engineering applies systematic methods to designing, building, testing, and maintaining software.",
+            "example": "Changing a checkout rule should not silently break payment processing. Clear boundaries and tests help a team make the change and check its effects.",
+            "terms": [
+              {
+                "term": "coupling",
+                "def": "how much one part must know about another"
+              },
+              {
+                "term": "boundary",
+                "def": "a drawn line meant to keep a change local"
+              },
+              {
+                "term": "interface",
+                "def": "the surface a component promises to keep stable"
+              },
+              {
+                "term": "version control",
+                "def": "the recorded history of who changed what, and why"
+              },
+              {
+                "term": "test",
+                "def": "a check comparing observed behavior with an expected result"
+              },
+              {
+                "term": "observability",
+                "def": "the ability to infer a system’s internal behavior from its outputs"
+              },
+              {
+                "term": "threat model",
+                "def": "a named account of who attacks what, and how"
+              }
+            ],
+            "core": [
+              {
+                "q": "What does software engineering add to programming?",
+                "refs": "software-time",
+                "a": "keeping a system changeable over time"
+              },
+              {
+                "q": "Why is high coupling expensive?",
+                "a": "one change ripples everywhere"
+              },
+              {
+                "q": "What makes a boundary real rather than drawn?",
+                "a": "crossing it only through the interface"
+              },
+              {
+                "q": "What do tests actually buy?",
+                "a": "the confidence to change code"
+              },
+              {
+                "q": "What does version control answer in an incident?",
+                "a": "what changed just before this broke"
+              },
+              {
+                "q": "Why add useful logs and measurements before an outage?",
+                "a": "to preserve evidence needed to investigate it"
+              },
+              {
+                "q": "What question does a threat model help answer?",
+                "a": "how an attacker could harm the system"
+              }
+            ],
+            "sources": [
+              {
+                "title": "Software Engineering at Google",
+                "url": "https://abseil.io/resources/swe-book"
+              }
+            ],
+            "reviewed": "2026-11-25",
+            "topics": [
+              {
+                "slug": "programming-fundamentals",
+                "title": "Programming Fundamentals",
+                "summary": "Control flow, functions, and decomposition in practice.",
+                "requires": [
+                  "formal-sciences/computer-science/computation-and-abstraction"
+                ]
+              },
+              {
+                "slug": "version-control-and-collaboration",
+                "title": "Version Control &amp; Collaboration",
+                "summary": "Git, branching, review, and working in a team."
+              },
+              {
+                "slug": "data-modeling-and-databases",
+                "title": "Data Modeling &amp; Databases",
+                "summary": "Relational design, normalization, indexing, and transactions.",
+                "requires": [
+                  "formal-sciences/computer-science/data-structures"
+                ]
+              },
+              {
+                "slug": "software-design-and-architecture",
+                "title": "Software Design &amp; Architecture",
+                "summary": "Boundaries, coupling, and designing for change.",
+                "requires": [
+                  "formal-sciences/computer-science/programming-languages-and-type-theory"
+                ]
+              },
+              {
+                "slug": "testing-and-quality",
+                "title": "Testing &amp; Quality",
+                "summary": "Test design, coverage, and what tests actually buy you."
+              },
+              {
+                "slug": "distributed-systems",
+                "title": "Distributed Systems",
+                "summary": "Consistency, partition tolerance, consensus, and failure.",
+                "requires": [
+                  "formal-sciences/systems-and-information-theory/feedback-and-control"
+                ]
+              },
+              {
+                "slug": "operations-and-observability",
+                "title": "Operations &amp; Observability",
+                "summary": "Deployment, monitoring, incident response, and on-call."
+              },
+              {
+                "slug": "security",
+                "title": "Security",
+                "summary": "Threat modeling, cryptographic primitives, and common classes of flaw.",
+                "requires": [
+                  "formal-sciences/mathematics/discrete-mathematics"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "artificial-intelligence",
+        "overview": "Start by clarifying what an intelligent system is meant to do. Symbolic search and learning offer different ways to build it; neural networks and language models develop the learning approach. Agents connect models to actions, while evaluation checks behavior against intended goals.",
+        "title": "Artificial Intelligence &amp; Machine Learning",
+        "summary": "Machine learning, symbolic reasoning, agents, and AI-assisted development.",
+        "definition": "Artificial intelligence studies and builds systems that perform tasks such as learning, reasoning, and planning.",
+        "example": "A spam filter learns patterns from labeled messages. Testing on different messages checks whether it learned useful patterns rather than memorizing its examples.",
+        "terms": [
+          {
+            "term": "machine learning",
+            "def": "fitting rules from data instead of writing them"
+          },
+          {
+            "term": "supervised learning",
+            "def": "learning from labelled examples"
+          },
+          {
+            "term": "loss function",
+            "def": "the definition of how wrong a prediction is"
+          },
+          {
+            "term": "generalization",
+            "refs": "ai-overfitting",
+            "def": "performing on data never seen in training"
+          },
+          {
+            "term": "overfitting",
+            "refs": "ai-overfitting",
+            "def": "learning training-set details that do not generalize well to new data"
+          },
+          {
+            "term": "token",
+            "def": "the unit of text a language model reads and writes"
+          },
+          {
+            "term": "benchmark",
+            "def": "a fixed test used to compare systems"
+          },
+          {
+            "term": "autoregressive",
+            "def": "predicting the next part of a sequence from the parts already available"
+          },
+          {
+            "term": "held-out data",
+            "refs": "ai-overfitting",
+            "def": "examples reserved for evaluation rather than used to fit the model"
+          }
+        ],
+        "core": [
+          {
+            "q": "What separates machine learning from ordinary programming?",
+            "a": "the rules are fit, not written"
+          },
+          {
+            "q": "What does training actually minimise?",
+            "a": "the loss on the training data"
+          },
+          {
+            "q": "What does good performance on new examples demonstrate?",
+            "refs": "ai-overfitting",
+            "a": "evidence of generalization"
+          },
+          {
+            "q": "What pattern suggests overfitting?",
+            "refs": "ai-overfitting",
+            "a": "training improves while performance on held-out data worsens"
+          },
+          {
+            "q": "What does an autoregressive language model predict at each step?",
+            "a": "a distribution over the next token"
+          },
+          {
+            "q": "Why can a benchmark mislead?",
+            "a": "it can be passed without the ability it claims to measure"
+          },
+          {
+            "q": "Can an AI model’s bias come from choices beyond training data?",
+            "a": "yes; objectives, design, and deployment also matter"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Artificial Intelligence: A Modern Approach",
+            "url": "https://aima.cs.berkeley.edu/"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "what-ai-is",
+            "title": "What AI Is",
+            "summary": "The framing questions, and why they are partly philosophical.",
+            "requires": [
+              "humanities/philosophy/philosophy-of-mind-and-language"
+            ]
+          },
+          {
+            "slug": "search-and-symbolic-reasoning",
+            "title": "Search &amp; Symbolic Reasoning",
+            "summary": "State-space search, planning, and knowledge representation.",
+            "requires": [
+              "formal-sciences/logic/logic-programming"
+            ]
+          },
+          {
+            "slug": "machine-learning-foundations",
+            "title": "Machine Learning Foundations",
+            "summary": "Supervised and unsupervised learning, loss, and generalization.",
+            "requires": [
+              "formal-sciences/statistics-and-probability/regression-and-modeling"
+            ]
+          },
+          {
+            "slug": "neural-networks-and-deep-learning",
+            "title": "Neural Networks &amp; Deep Learning",
+            "summary": "Backpropagation, architectures, and training dynamics.",
+            "requires": [
+              "formal-sciences/mathematics/linear-algebra"
+            ]
+          },
+          {
+            "slug": "language-models-and-nlp",
+            "title": "Language Models &amp; NLP",
+            "summary": "Tokenization, transformers, and what a language model is doing."
+          },
+          {
+            "slug": "agents-and-tool-use",
+            "title": "Agents &amp; Tool Use",
+            "summary": "Harnesses, tool calling, and AI-assisted development in practice.",
+            "requires": [
+              "applied-sciences/engineering/software-engineering/software-design-and-architecture"
+            ]
+          },
+          {
+            "slug": "evaluation-and-alignment",
+            "title": "Evaluation &amp; Alignment",
+            "summary": "Benchmarks, failure modes, safety, and the normative questions.",
+            "requires": [
+              "humanities/philosophy/ethics",
+              "humanities/philosophy/critical-thinking"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "medicine-and-health-sciences",
+        "overview": "Structure and normal function provide the context for biochemical processes and disease. Epidemiology examines populations, clinical evidence supports decisions about individuals, and public health connects prevention and care to the organization of services.",
+        "title": "Medicine &amp; Health Sciences",
+        "summary": "Physiology, epidemiology, and public health.",
+        "definition": "Medicine and health sciences study health and illness and ways to prevent, diagnose, and treat disease.",
+        "example": "A test result changes an estimate of disease likelihood. Its meaning depends on the test's accuracy and how likely the disease was before testing.",
+        "terms": [
+          {
+            "term": "pathophysiology",
+            "def": "the mechanism by which a disease does harm"
+          },
+          {
+            "term": "dose-response",
+            "def": "how a drug's effect changes with its dose"
+          },
+          {
+            "term": "incidence",
+            "refs": "epidemiology-frequency",
+            "def": "new cases arising in a population during a specified period"
+          },
+          {
+            "term": "prevalence",
+            "refs": "epidemiology-frequency",
+            "def": "the proportion of a population with a condition at a specified time"
+          },
+          {
+            "term": "randomized trial",
+            "def": "a study assigning people to intervention groups by chance"
+          },
+          {
+            "term": "sensitivity",
+            "def": "the share of true cases a test catches"
+          },
+          {
+            "term": "specificity",
+            "def": "the share of non-cases a test correctly clears"
+          },
+          {
+            "term": "therapeutic window",
+            "def": "the range of drug exposure between useful and unacceptable harmful effects"
+          }
+        ],
+        "core": [
+          {
+            "q": "Why study a disease’s mechanism?",
+            "a": "it can suggest where a treatment might act"
+          },
+          {
+            "q": "Does understanding a mechanism prove that a treatment works?",
+            "a": "no; outcomes also need evidence"
+          },
+          {
+            "q": "Can prevalence rise while new-case incidence falls?",
+            "refs": "epidemiology-frequency",
+            "a": "yes, if people live with the condition for longer"
+          },
+          {
+            "q": "What does random treatment assignment reduce on average?",
+            "a": "systematic differences between comparison groups"
+          },
+          {
+            "q": "Does a negative result from a sensitive test always exclude disease?",
+            "a": "no; prior likelihood and test performance still matter"
+          },
+          {
+            "q": "When disease is rare, why can many positive results be false positives?",
+            "a": "there are many more people without the disease to test"
+          },
+          {
+            "q": "What does public health often target beyond individual treatment?",
+            "a": "conditions affecting health across a population"
+          }
+        ],
+        "sources": [
+          {
+            "title": "OpenStax: Anatomy and Physiology 2e",
+            "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "anatomy-and-physiology",
+            "title": "Anatomy &amp; Physiology",
+            "summary": "Structure and function of the human body.",
+            "requires": [
+              "natural-sciences/biology/physiology-and-organ-systems"
+            ]
+          },
+          {
+            "slug": "biochemistry-and-pharmacology",
+            "title": "Biochemistry &amp; Pharmacology",
+            "summary": "Drug action, metabolism, and dose-response.",
+            "requires": [
+              "natural-sciences/chemistry/organic-chemistry"
+            ]
+          },
+          {
+            "slug": "pathophysiology-and-disease",
+            "title": "Pathophysiology &amp; Disease",
+            "summary": "Mechanisms of disease and the major disease categories."
+          },
+          {
+            "slug": "epidemiology-and-biostatistics",
+            "title": "Epidemiology &amp; Biostatistics",
+            "summary": "Study design, risk measures, and screening.",
+            "requires": [
+              "formal-sciences/statistics-and-probability/statistical-inference"
+            ]
+          },
+          {
+            "slug": "clinical-practice-and-evidence",
+            "title": "Clinical Practice &amp; Evidence",
+            "summary": "Diagnosis, trials, guidelines, and clinical ethics.",
+            "requires": [
+              "humanities/philosophy/ethics",
+              "humanities/philosophy/critical-thinking"
+            ]
+          },
+          {
+            "slug": "public-health-and-health-systems",
+            "title": "Public Health &amp; Health Systems",
+            "summary": "Population health, prevention, and how care gets financed.",
+            "requires": [
+              "professional-disciplines/public-policy/policy-analysis"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "agriculture-and-food-systems",
+        "overview": "Soil and plant science explain the conditions for production. Water, nutrients, pest management, and technology support field decisions; food systems connect those decisions to distribution, access, and security.",
+        "title": "Agriculture &amp; Food Systems",
+        "summary": "Agronomy, soil science, and the supply chains that move food.",
+        "definition": "Agriculture produces crops and livestock; food systems connect production with processing, distribution, consumption, and waste.",
+        "example": "A crop may grow poorly because it lacks water. Extra fertilizer will not fix that shortage, and unused nutrients may leave the field in runoff.",
+        "terms": [
+          {
+            "term": "soil",
+            "def": "mineral particles, organic matter, water, and air, in structure"
+          },
+          {
+            "term": "yield",
+            "def": "harvest per unit of land"
+          },
+          {
+            "term": "limiting factor",
+            "def": "the scarcest required input, which caps the yield"
+          },
+          {
+            "term": "crop rotation",
+            "def": "changing the crop on a field from year to year"
+          },
+          {
+            "term": "integrated pest management",
+            "refs": "agriculture-ipm",
+            "def": "combining monitoring and suitable control methods to limit pest damage and risks"
+          },
+          {
+            "term": "irrigation",
+            "def": "supplying water beyond what rain delivers"
+          },
+          {
+            "term": "food security",
+            "def": "reliable access to enough safe, nutritious food for an active, healthy life"
+          }
+        ],
+        "core": [
+          {
+            "q": "What sets a field's yield?",
+            "a": "its limiting factor"
+          },
+          {
+            "q": "Why does adding a non-limiting input do nothing?",
+            "a": "the cap is elsewhere"
+          },
+          {
+            "q": "What does crop rotation break?",
+            "a": "pest and disease cycles"
+          },
+          {
+            "q": "Where does unabsorbed fertilizer nitrogen go?",
+            "a": "into water and the air"
+          },
+          {
+            "q": "Why monitor pest numbers before choosing a treatment?",
+            "refs": "agriculture-ipm",
+            "a": "to judge whether intervention is needed"
+          },
+          {
+            "q": "When does irrigation deplete a water store?",
+            "a": "when withdrawals exceed replenishment"
+          },
+          {
+            "q": "Can people lack food even when food is available nearby?",
+            "a": "yes; they may lack money or access to obtain it"
+          }
+        ],
+        "sources": [
+          {
+            "title": "FAO: Integrated Pest Management",
+            "url": "https://www.fao.org/agriculture/crops/thematic-sitemap/theme/compendium/tools-guidelines/what-is-ipm/en/"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "soil-science",
+            "title": "Soil Science",
+            "summary": "Soil formation, structure, chemistry, and biology.",
+            "requires": [
+              "natural-sciences/earth-and-environmental-science/geology-and-the-rock-cycle"
+            ]
+          },
+          {
+            "slug": "plant-science-and-agronomy",
+            "title": "Plant Science &amp; Agronomy",
+            "summary": "Crop physiology, breeding, and cropping systems.",
+            "requires": [
+              "natural-sciences/biology/biochemistry-and-metabolism"
+            ]
+          },
+          {
+            "slug": "water-and-nutrient-management",
+            "title": "Water &amp; Nutrient Management",
+            "summary": "Irrigation, fertility, and nutrient loss.",
+            "requires": [
+              "natural-sciences/earth-and-environmental-science/hydrology-and-biogeochemical-cycles"
+            ]
+          },
+          {
+            "slug": "pests-and-integrated-management",
+            "title": "Pests &amp; Integrated Management",
+            "summary": "Pests, pathogens, and ecological control strategies.",
+            "requires": [
+              "natural-sciences/biology/ecology-and-ecosystems"
+            ]
+          },
+          {
+            "slug": "agricultural-technology-and-data",
+            "title": "Agricultural Technology &amp; Data",
+            "summary": "Sensing, precision agriculture, and farm data systems.",
+            "requires": [
+              "applied-sciences/engineering/software-engineering/data-modeling-and-databases"
+            ]
+          },
+          {
+            "slug": "food-systems-and-security",
+            "title": "Food Systems &amp; Security",
+            "summary": "Supply chains, markets, waste, and access.",
+            "requires": [
+              "social-sciences/economics/institutional-and-development-economics"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "professional-disciplines",
+    "overview": "Business coordinates organizations and resources; law establishes recognized rules and procedures. Education develops learning, public policy organizes collective responses, and design shapes usable products and services.",
+    "terms": [
+      {
+        "term": "Practice",
+        "def": "the methods and activities used to carry out work"
+      },
+      {
+        "term": "Judgment",
+        "def": "a reasoned decision made with the evidence and context available"
+      },
+      {
+        "term": "Accountability",
+        "def": "responsibility for explaining decisions and their consequences"
+      }
+    ],
+    "title": "Disciplinas profesionales",
+    "summary": "The practices of organized work: running things, teaching, governing, and the rules all three operate under.",
+    "definition": "Professional disciplines develop the knowledge, judgment, and practices used in organized work and public service.",
+    "example": "A teacher chooses a lesson, observes learning, and adjusts the next lesson using that evidence.",
+    "core": [
+      {
+        "q": "Why does professional judgment need context?",
+        "refs": "policy-evaluation",
+        "a": "the same action can have different effects in different settings"
+      }
+    ],
+    "subdisciplines": [
+      {
+        "slug": "business-and-management",
+        "overview": "Accounting describes financial activity and finance examines the use of capital. Strategy, marketing, and operations connect goals to customers and delivery; organizational behavior and leadership address people, while entrepreneurship brings these concerns together under uncertainty.",
+        "title": "Business &amp; Management",
+        "summary": "Strategy, finance, operations, and organizational design.",
+        "definition": "Business and management study how organizations coordinate people and resources to achieve goals and sustain their work.",
+        "example": "A shop can record a profitable sale before the customer pays. It still needs enough cash to pay its staff and suppliers on time.",
+        "terms": [
+          {
+            "term": "revenue",
+            "refs": "business-statements",
+            "def": "income earned from ordinary business activities before expenses"
+          },
+          {
+            "term": "asset",
+            "refs": "business-statements",
+            "def": "an economic resource controlled by a business"
+          },
+          {
+            "term": "liability",
+            "refs": "business-statements",
+            "def": "what the business owes"
+          },
+          {
+            "term": "equity",
+            "refs": "business-statements",
+            "def": "assets minus liabilities — the owners' residual"
+          },
+          {
+            "term": "cash flow",
+            "refs": "business-statements",
+            "def": "money actually moving, as opposed to profit booked"
+          },
+          {
+            "term": "throughput",
+            "def": "what the whole system produces per unit time"
+          },
+          {
+            "term": "bottleneck",
+            "def": "the step that caps throughput"
+          },
+          {
+            "term": "competitive advantage",
+            "def": "what lets a firm earn returns rivals cannot copy away"
+          }
+        ],
+        "core": [
+          {
+            "q": "What does the income statement report?",
+            "refs": "business-statements",
+            "a": "revenue minus expenses over a period"
+          },
+          {
+            "q": "What does the balance sheet report?",
+            "refs": "business-statements",
+            "a": "assets, liabilities, and equity on one date"
+          },
+          {
+            "q": "Why can a profitable company still fail?",
+            "a": "profit is booked; payroll is paid in cash"
+          },
+          {
+            "q": "Will speeding up a non-bottleneck necessarily increase total throughput?",
+            "a": "no; the bottleneck may still limit output"
+          },
+          {
+            "q": "Why does a strategy need priorities?",
+            "a": "resources cannot support every possible goal"
+          },
+          {
+            "q": "What test must a competitive advantage pass?",
+            "a": "rivals trying to copy it, and failing"
+          },
+          {
+            "q": "How can rewards shape an organization’s culture?",
+            "a": "they encourage people to repeat particular behaviors"
+          }
+        ],
+        "sources": [
+          {
+            "title": "OpenStax: Principles of Management",
+            "url": "https://openstax.org/details/books/principles-management"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "accounting-and-financial-statements",
+            "title": "Accounting &amp; Financial Statements",
+            "summary": "Double-entry bookkeeping and reading the three statements."
+          },
+          {
+            "slug": "finance-and-capital",
+            "title": "Finance &amp; Capital",
+            "summary": "Time value of money, valuation, and capital structure.",
+            "requires": [
+              "social-sciences/economics/money-banking-and-finance"
+            ]
+          },
+          {
+            "slug": "marketing-and-customers",
+            "title": "Marketing &amp; Customers",
+            "summary": "Segmentation, positioning, pricing, and channels."
+          },
+          {
+            "slug": "operations-and-supply-chain",
+            "title": "Operations &amp; Supply Chain",
+            "summary": "Throughput, bottlenecks, inventory, and queues.",
+            "requires": [
+              "formal-sciences/systems-and-information-theory/feedback-and-control"
+            ]
+          },
+          {
+            "slug": "strategy",
+            "title": "Strategy",
+            "summary": "Competitive advantage, moats, and choosing what not to do.",
+            "requires": [
+              "social-sciences/economics/microeconomics"
+            ]
+          },
+          {
+            "slug": "organizational-behavior",
+            "title": "Organizational Behavior",
+            "summary": "Motivation, teams, culture, and organizational design.",
+            "requires": [
+              "social-sciences/psychology/judgment-and-decision-making"
+            ]
+          },
+          {
+            "slug": "leadership-and-people-management",
+            "title": "Leadership &amp; People Management",
+            "summary": "Hiring, feedback, performance, and growing people."
+          },
+          {
+            "slug": "entrepreneurship",
+            "title": "Entrepreneurship",
+            "summary": "Opportunity, validation, fundraising, and early-stage execution."
+          }
+        ]
+      },
+      {
+        "slug": "law",
+        "overview": "Legal systems and sources establish where rules come from. Constitutional and administrative law address public authority; contracts, torts, and intellectual property address different kinds of claims and rights. Jurisprudence examines the reasoning and authority underlying them.",
+        "title": "Law",
+        "summary": "Contracts, intellectual property, regulation, and how legal systems are structured.",
+        "definition": "Law studies the rules recognized by legal systems, their sources, and how they are interpreted and enforced.",
+        "example": "A dispute about a promise depends on the applicable legal system and the facts. A rule from one country or court does not automatically govern another.",
+        "terms": [
+          {
+            "term": "statute",
+            "def": "law written by a legislature"
+          },
+          {
+            "term": "precedent",
+            "def": "an earlier court decision used as authority in a later case"
+          },
+          {
+            "term": "holding",
+            "def": "the rule a decision actually settles"
+          },
+          {
+            "term": "common law",
+            "def": "a system where judicial decisions are a primary source of law"
+          },
+          {
+            "term": "civil law",
+            "def": "a system where the written code is the primary source"
+          },
+          {
+            "term": "contract",
+            "def": "an agreement the law will enforce"
+          },
+          {
+            "term": "consideration",
+            "refs": "law-consideration",
+            "def": "a bargained-for exchange required for many common-law contracts"
+          },
+          {
+            "term": "tort",
+            "def": "a civil wrong for which law provides a remedy"
+          },
+          {
+            "term": "negligence",
+            "def": "the tort of causing harm by failing to take reasonable care"
+          },
+          {
+            "term": "burden of proof",
+            "def": "the obligation to establish a claim to the required evidential standard"
+          },
+          {
+            "term": "jurisprudence",
+            "def": "the study of what law is, and of its relation to morality"
+          },
+          {
+            "term": "jurisdiction",
+            "def": "a legal authority’s area or scope of power"
+          }
+        ],
+        "core": [
+          {
+            "q": "Why identify the jurisdiction before applying a legal rule?",
+            "a": "different legal systems may apply different rules"
+          },
+          {
+            "q": "What makes a precedent binding rather than merely persuasive?",
+            "a": "the applicable court hierarchy and precedent rules"
+          },
+          {
+            "q": "Which part of a precedent contains the rule needed for its decision?",
+            "a": "the holding"
+          },
+          {
+            "q": "In many common-law contracts, what does consideration require?",
+            "refs": "law-consideration",
+            "a": "a bargained-for exchange"
+          },
+          {
+            "q": "Does consideration alone establish an enforceable contract?",
+            "a": "no; other requirements and exceptions apply"
+          },
+          {
+            "q": "In a negligence claim, what does causation connect?",
+            "a": "the breach of duty with the harm"
+          },
+          {
+            "q": "Why can one act lead to both civil and criminal proceedings?",
+            "a": "the two proceedings address different legal responsibilities"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Cornell Legal Information Institute: Wex",
+            "url": "https://www.law.cornell.edu/wex"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "legal-systems-and-sources",
+            "title": "Legal Systems &amp; Sources",
+            "summary": "Common vs. civil law, precedent, statutes, and how to read a case.",
+            "requires": [
+              "humanities/philosophy/critical-thinking"
+            ]
+          },
+          {
+            "slug": "constitutional-law",
+            "title": "Constitutional Law",
+            "summary": "Structure, rights, and judicial review.",
+            "requires": [
+              "social-sciences/political-science/institutions-and-the-state"
+            ]
+          },
+          {
+            "slug": "contracts",
+            "title": "Contracts",
+            "summary": "Formation, performance, breach, and remedies."
+          },
+          {
+            "slug": "torts-and-liability",
+            "title": "Torts &amp; Liability",
+            "summary": "Negligence, duty, causation, and damages."
+          },
+          {
+            "slug": "intellectual-property",
+            "title": "Intellectual Property",
+            "summary": "Copyright, patent, trademark, trade secret, and licensing."
+          },
+          {
+            "slug": "regulation-and-administrative-law",
+            "title": "Regulation &amp; Administrative Law",
+            "summary": "Agencies, rulemaking, and compliance.",
+            "requires": [
+              "professional-disciplines/public-policy/policy-analysis"
+            ]
+          },
+          {
+            "slug": "jurisprudence",
+            "title": "Jurisprudence",
+            "summary": "What law is, and its relation to morality.",
+            "requires": [
+              "humanities/philosophy/political-philosophy"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "education-and-pedagogy",
+        "overview": "Learning theory informs instructional choices. Curriculum connects goals to activities, assessment checks what learners can do, and equity examines who can participate. Technology is evaluated by how it supports those purposes.",
+        "title": "Education &amp; Pedagogy",
+        "summary": "Learning theory, curriculum design, and assessment.",
+        "definition": "Education and pedagogy study learning, teaching, and how to make learning opportunities effective and accessible.",
+        "example": "If the goal is to compare fractions, learners need practice comparing fractions. A quiz on vocabulary alone would not show whether they reached that goal.",
+        "terms": [
+          {
+            "term": "learning objective",
+            "refs": "education-backward-design",
+            "def": "an observable thing the learner will be able to do"
+          },
+          {
+            "term": "assessment",
+            "def": "gathering evidence of what was learned"
+          },
+          {
+            "term": "formative assessment",
+            "def": "assessment used to adjust the teaching"
+          },
+          {
+            "term": "summative assessment",
+            "def": "assessment of what was finally learned"
+          },
+          {
+            "term": "working memory",
+            "def": "the few items a mind can hold at once"
+          },
+          {
+            "term": "cognitive load",
+            "def": "how much working memory a task demands"
+          },
+          {
+            "term": "retrieval practice",
+            "def": "strengthening memory by recalling, not rereading"
+          },
+          {
+            "term": "backward design",
+            "refs": "education-backward-design",
+            "def": "fixing the goal first, then planning toward it"
+          }
+        ],
+        "core": [
+          {
+            "q": "Why must a learning objective be observable?",
+            "refs": "education-backward-design",
+            "a": "otherwise no assessment can detect it"
+          },
+          {
+            "q": "When is an assessment formative rather than summative?",
+            "a": "when the teaching still changes because of it"
+          },
+          {
+            "q": "Why does a cluttered example slow learning?",
+            "a": "it spends working memory on the clutter"
+          },
+          {
+            "q": "How does retrieval practice exercise memory?",
+            "a": "by recalling information instead of only seeing it again"
+          },
+          {
+            "q": "Why spread practice across separate sessions?",
+            "a": "to support retention beyond the current session"
+          },
+          {
+            "q": "What does backward design identify first?",
+            "refs": "education-backward-design",
+            "a": "the desired learning outcomes"
+          },
+          {
+            "q": "Why align an assessment with the learning objective?",
+            "refs": "education-backward-design",
+            "a": "to test the intended learning rather than a different skill"
+          }
+        ],
+        "sources": [
+          {
+            "title": "IES: Organizing Instruction and Study to Improve Student Learning",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "learning-theory",
+            "title": "Learning Theory",
+            "summary": "Behaviorism, constructivism, and cognitive load.",
+            "requires": [
+              "social-sciences/psychology/learning-and-memory"
+            ]
+          },
+          {
+            "slug": "curriculum-design",
+            "title": "Curriculum Design",
+            "summary": "Objectives, sequencing, and backward design."
+          },
+          {
+            "slug": "instructional-methods",
+            "title": "Instructional Methods",
+            "summary": "Direct instruction, inquiry, and project-based learning.",
+            "requires": [
+              "humanities/philosophy/critical-thinking"
+            ]
+          },
+          {
+            "slug": "assessment-and-measurement",
+            "title": "Assessment &amp; Measurement",
+            "summary": "Formative and summative assessment, reliability, and validity.",
+            "requires": [
+              "formal-sciences/statistics-and-probability/statistical-inference"
+            ]
+          },
+          {
+            "slug": "equity-and-access",
+            "title": "Equity &amp; Access",
+            "summary": "Who education reaches, and the barriers that persist.",
+            "requires": [
+              "social-sciences/sociology/stratification-and-inequality"
+            ]
+          },
+          {
+            "slug": "education-technology",
+            "title": "Education Technology",
+            "summary": "Tools, platforms, and claims that do not survive scrutiny.",
+            "requires": [
+              "applied-sciences/engineering/software-engineering/programming-fundamentals"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "public-policy",
+        "overview": "The policy process connects public concerns to decisions. Analysis compares alternatives; implementation turns decisions into action; evaluation checks their effects. Cost-benefit analysis and distributive justice examine different grounds for judging results.",
+        "title": "Public Policy &amp; Administration",
+        "summary": "Policy analysis, program evaluation, and public administration.",
+        "definition": "Public policy studies collective problems, government responses, and the effects of those responses.",
+        "example": "After a bus service expands, employment rises. Evaluation asks whether employment would have risen anyway before crediting the service with the change.",
+        "terms": [
+          {
+            "term": "policy",
+            "def": "a government's chosen course of action — or inaction"
+          },
+          {
+            "term": "policy analysis",
+            "def": "comparing alternative actions against explicit criteria"
+          },
+          {
+            "term": "cost-benefit analysis",
+            "def": "valuing a policy's gains and losses in common units"
+          },
+          {
+            "term": "discounting",
+            "def": "counting later costs and benefits as worth less than present ones"
+          },
+          {
+            "term": "counterfactual",
+            "refs": "policy-evaluation",
+            "def": "what would have happened without the program"
+          },
+          {
+            "term": "implementation",
+            "refs": "policy-evaluation",
+            "def": "the machinery that turns a decision into delivery"
+          }
+        ],
+        "core": [
+          {
+            "q": "What is the first step of policy analysis?",
+            "a": "defining the problem"
+          },
+          {
+            "q": "What marks a badly defined problem?",
+            "a": "it names a solution"
+          },
+          {
+            "q": "What does cost-benefit analysis force into the open?",
+            "a": "valuations usually left implicit"
+          },
+          {
+            "q": "What does a higher discount rate do to the present value of a future benefit?",
+            "a": "reduces it"
+          },
+          {
+            "q": "Why does an impact evaluation need a counterfactual?",
+            "refs": "policy-evaluation",
+            "a": "the improvement may have happened anyway"
+          },
+          {
+            "q": "Why evaluate policy implementation as well as policy design?",
+            "refs": "policy-evaluation",
+            "a": "a policy may not be delivered as intended"
+          },
+          {
+            "q": "What does a distributional question ask?",
+            "a": "who bears the cost and who gets the benefit"
+          }
+        ],
+        "sources": [
+          {
+            "title": "UK Government: The Magenta Book",
+            "url": "https://www.gov.uk/government/publications/the-magenta-book"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "the-policy-process",
+            "title": "The Policy Process",
+            "summary": "Agenda setting, formulation, adoption, and feedback.",
+            "requires": [
+              "social-sciences/political-science/institutions-and-the-state"
+            ]
+          },
+          {
+            "slug": "policy-analysis",
+            "title": "Policy Analysis",
+            "summary": "Problem definition, alternatives, and criteria.",
+            "requires": [
+              "social-sciences/economics/microeconomics",
+              "humanities/philosophy/critical-thinking"
+            ]
+          },
+          {
+            "slug": "cost-benefit-and-welfare",
+            "title": "Cost-Benefit &amp; Welfare Analysis",
+            "summary": "Valuation, discounting, and distributional effects."
+          },
+          {
+            "slug": "program-evaluation",
+            "title": "Program Evaluation",
+            "summary": "Logic models, impact evaluation, and measuring what changed.",
+            "requires": [
+              "formal-sciences/statistics-and-probability/experiment-design-and-causal-inference"
+            ]
+          },
+          {
+            "slug": "public-administration-and-implementation",
+            "title": "Public Administration &amp; Implementation",
+            "summary": "Why well-designed policy fails in delivery."
+          },
+          {
+            "slug": "ethics-and-distributive-justice",
+            "title": "Ethics &amp; Distributive Justice",
+            "summary": "Who bears costs, who gets benefits, and on what grounds.",
+            "requires": [
+              "humanities/philosophy/political-philosophy"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "design",
+        "overview": "Design fundamentals establish a process of inquiry, making, and testing. Typography and interaction shape how people encounter a product; accessibility examines barriers, design systems coordinate recurring choices, and service design connects the wider experience.",
+        "title": "Design",
+        "summary": "Interaction, visual, and systems design.",
+        "definition": "Design develops and tests ways for people to use products, services, and environments.",
+        "example": "A door handle suggests pulling, but a door may actually need pushing. Changing the cue can reduce confusion before a user needs instructions.",
+        "terms": [
+          {
+            "term": "visual hierarchy",
+            "def": "the arrangement that decides what is seen first"
+          },
+          {
+            "term": "affordance",
+            "def": "an action possible through the relationship between a person and an object"
+          },
+          {
+            "term": "feedback",
+            "def": "the sign that an action registered"
+          },
+          {
+            "term": "usability testing",
+            "def": "watching real users attempt real tasks"
+          },
+          {
+            "term": "accessibility",
+            "refs": "design-accessibility",
+            "def": "design that enables people with disabilities to perceive, understand, and use something"
+          },
+          {
+            "term": "design system",
+            "def": "reusable design decisions, documented"
+          },
+          {
+            "term": "signifier",
+            "def": "a perceivable cue indicating where or how to act"
+          },
+          {
+            "term": "service design",
+            "def": "designing the connected interactions involved in delivering a service"
+          }
+        ],
+        "core": [
+          {
+            "q": "What helps a user discover an available action?",
+            "a": "a clear signifier"
+          },
+          {
+            "q": "What does missing feedback cause?",
+            "a": "repeated actions and distrust"
+          },
+          {
+            "q": "Why watch users instead of asking them?",
+            "a": "what people do and what they say diverge"
+          },
+          {
+            "q": "Why include people with disabilities in design research?",
+            "a": "to identify barriers that assumptions alone can miss"
+          },
+          {
+            "q": "What does a design system trade?",
+            "a": "local invention for system-wide coherence"
+          },
+          {
+            "q": "Where does service design widen the frame to?",
+            "a": "the whole journey, not one screen"
+          },
+          {
+            "q": "What is the designer's chief temptation?",
+            "a": "designing for themselves"
+          }
+        ],
+        "sources": [
+          {
+            "title": "W3C: Introduction to Web Accessibility",
+            "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+          }
+        ],
+        "reviewed": "2026-11-25",
+        "topics": [
+          {
+            "slug": "design-fundamentals",
+            "title": "Design Fundamentals",
+            "summary": "Hierarchy, contrast, alignment, and visual grammar.",
+            "requires": [
+              "humanities/arts-and-music/visual-elements-and-composition"
+            ]
+          },
+          {
+            "slug": "typography-and-layout",
+            "title": "Typography &amp; Layout",
+            "summary": "Type anatomy, scale, grids, and rhythm."
+          },
+          {
+            "slug": "interaction-and-usability",
+            "title": "Interaction &amp; Usability",
+            "summary": "Affordance, feedback, and usability testing.",
+            "requires": [
+              "social-sciences/psychology/perception-and-attention"
+            ]
+          },
+          {
+            "slug": "accessibility-and-inclusive-design",
+            "title": "Accessibility &amp; Inclusive Design",
+            "summary": "WCAG, assistive technology, and designing for range."
+          },
+          {
+            "slug": "design-systems",
+            "title": "Design Systems",
+            "summary": "Tokens, components, and documentation as product.",
+            "requires": [
+              "applied-sciences/engineering/software-engineering/software-design-and-architecture"
+            ]
+          },
+          {
+            "slug": "service-and-systems-design",
+            "title": "Service &amp; Systems Design",
+            "summary": "Journeys, touchpoints, and designing the whole service.",
+            "requires": [
+              "formal-sciences/systems-and-information-theory/systems-thinking-fundamentals"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

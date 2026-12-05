@@ -198,7 +198,7 @@ class KnowledgeNavigation(unittest.TestCase):
             match = re.search(r'^redirect_to: (.+)$', source.read_text(), re.M)
             if not match:
                 continue
-            target = match[1]
+            target = match[1].strip('"\'')
             source_url = '/' + str(source.parent.relative_to(ROOT)) + '/'
             rendered = page(source_url)
             self.assertIn(f'content="0; url={target}"', rendered)

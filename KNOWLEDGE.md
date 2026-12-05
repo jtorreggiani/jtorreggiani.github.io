@@ -79,21 +79,95 @@ explicit prerequisite links, deduplicated, and sorted.
 
 | File or location | Owns |
 | --- | --- |
-| [`_data/knowledge.yml`](_data/knowledge.yml) | Taxonomy, display order, titles, summaries, overview content, and explicit prerequisites. |
-| [`_data/knowledge_foundations.yml`](_data/knowledge_foundations.yml) | Curated foundation references and explanatory notes. |
-| [`knowledge/index.html`](knowledge/index.html) | Handwritten landing-page structure and study guidance. |
-| `knowledge/**/*.html` below the landing page | Generated front matter followed by preserved, handwritten HTML bodies. Topic bodies hold the detailed notes. |
-| [`script/knowledge.rb`](script/knowledge.rb) | Taxonomy validation, front-matter generation, and removal of pages no longer in the taxonomy. |
-| `_layouts/discipline.html`, `_layouts/subdiscipline.html`, `_layouts/topic.html` | Shared rendering of the three hierarchy levels. |
-| `_includes/knowledge_breadcrumb.html`, `knowledge_ref.html`, `knowledge_dependents.html` | Breadcrumbs, canonical prerequisite links, and computed reverse links. |
-| [`_layouts/base.html`](_layouts/base.html), [`_includes/css/main.css`](_includes/css/main.css) | Shared document shell and presentation, including the `knowledge-main` width and responsive gutters. |
-| [`_includes/knowledge_review.html`](_includes/knowledge_review.html), [`js/knowledge-review.js`](js/knowledge-review.js) | Formal-sciences review interface and extraction of review cards from rendered content. |
+| `_data/knowledge.yml` | Canonical taxonomy, ordering, English overview content, and prerequisites. |
+| `_data/knowledge_content/en/*.json` | All 190 English topic notes and 21 child learning paths, as typed content blocks. |
+| `_data/knowledge_content/es/*.json` | Complete Spanish translations, with source revisions and matching block IDs. |
+| `_data/knowledge_content/<locale>/index.json` | Localized landing-page metadata. |
+| `_data/knowledge_ui/<locale>.json` | Shared headings, navigation, landing-page copy, and review controls/status messages. |
+| `_data/knowledge_translations/es.json` | Spanish taxonomy text overrides keyed by canonical reference; never a second hierarchy. |
+| `_data/knowledge_foundations.yml`, `_data/knowledge_sources.yml` | Curated foundation notes and shared citation records. |
+| `script/templates/knowledge-block-types.json`, `knowledge-block.erb` | Shared semantic HTML rendering for content blocks. |
+| `script/templates/knowledge-index.html` | Landing-page structure, using localized copy. |
+| `script/lib/knowledge_content.rb` | Content loading, schema validation, translation checks, and block rendering. |
+| `script/knowledge.rb` | Validates the graph and generates complete page sources, locale routes, and resolved taxonomy data. |
+| `_layouts/`, `_includes/knowledge_*.html` | Shared page layouts, navigation, citations, and locale controls. |
+| `knowledge/**/*.html`, `es/knowledge/**/*.html` | **Generated output. Do not author content here.** |
+| `_data/knowledge_localized/`, `_data/knowledge_routes.json` | Generated locale data. Do not edit manually. |
 
-The taxonomy owns structure and overview content; it does not contain the full
-topic notes. Generated front matter supplies layout, hierarchy slugs, title, and
-description. Do not hand-maintain that metadata independently of the YAML.
-GitHub Pages needs a real source file for each page, so run the generator after
-taxonomy changes. Never edit `_site/` as a source of content.
+The generator now owns entire generated pages, including their bodies. It no
+longer preserves hand-edited HTML. Edit the JSON/YAML sources, run `just knowledge`,
+and commit both sources and generated files. GitHub Pages can then use its normal
+Jekyll build without custom plugins. Never edit `_site/` as a source of content.
+
+### Authoring and translation
+
+The initial release contains the complete English knowledge base and a Spanish
+landing page, navigation, review interface, the Humanities and Arts & Music overviews, and the **Music Fundamentals** topic.
+Other subject pages remain in English. The Spanish landing page identifies its
+English subject map; Spanish pages explain that untranslated links lead to English.
+Only complete translated pages get Spanish URLs or alternate-language metadata.
+
+A document ID uses its canonical reference with `/` replaced by `__`. Each
+block has an immutable `id` and a semantic `type`, such as `paragraph`, `concept`,
+`recall_item`, `question`, `answer`, or `solution`. Keep existing block IDs when
+reordering or editing; assign a new unique ID when adding a block. For example:
+
+```json
+{
+  "id": "humanities__arts-and-music__music-fundamentals",
+  "locale": "en",
+  "blocks": [
+    {"id": "introduction", "type": "paragraph", "content": "An explanation."},
+    {"id": "questions", "type": "recall", "blocks": [
+      {"id": "pulse", "type": "recall_item", "blocks": [
+        {"id": "pulse_question", "type": "question", "content": "What coordinates musical time?"},
+        {"id": "pulse_answer", "type": "answer", "content": "A common pulse. {% include knowledge_citation.html %}"}
+      ]}
+    ]}
+  ]
+}
+```
+
+This abbreviated schema example is not a complete topic. Keep the orientation,
+subject map, concepts, and sources sections required by the validator. The citation
+include without references preserves an unresolved citation; it is not evidence.
+
+`blocks` contain ordered child blocks; `content` contains rich inline text.
+Inline mathematical HTML, links, existing anchor IDs, and Liquid citation or code
+highlight directives remain supported. `attributes` preserve accessibility and
+specialized diagrams. `rich_media` is an escape hatch for custom media such as SVG,
+not the default way to author paragraphs or concepts. Common HTML classes belong
+to the shared block-type template, not individual content files.
+
+To translate a topic:
+
+1. Copy its English JSON into `knowledge_content/es/`, preserving document and
+   block IDs, block types/order, citations, code, and link destinations.
+2. Set `locale` to `es` and translate all reader-facing text, including alt text.
+3. Add its translated title and summary to `knowledge_translations/es.json`.
+4. Set `source_revision` to the SHA-256 of the English JSON **after reviewing the
+   translation against that revision**. Obtain it with
+   `ruby script/knowledge.rb --source-revision <canonical-reference>`.
+5. Run `just knowledge` and `ruby script/knowledge.rb --check`, then build and
+   inspect both language versions. A changed English document makes its Spanish
+   translation stale and blocks generation until it is reconciled.
+
+To publish a translated discipline or subdiscipline, supply all its overview
+fields (`title`, `summary`, `definition`, `overview`, `example`, `terms`, `core`,
+and `sources` when present) in `knowledge_translations/es.json`. Preserve each
+term/core citation ID. Add `_publication: {"source_revision": "<hash>"}` using the
+same `--source-revision` command for that overview reference. Partial text
+overrides localize navigation labels but do not publish incomplete overview pages.
+
+English URLs remain `/knowledge/.../`; published Spanish equivalents use
+`/es/knowledge/.../`. Language controls and `hreflang` links list only real pages.
+The prerequisite graph and topic sequence remain shared across languages.
+Review history remains keyed by page URL, so Spanish and English practice do not
+share schedules. Existing English card IDs retain their content-based behavior.
+
+Validation checks structure and translation freshness, not translation accuracy
+or factual support. A matching revision is a record of editorial review, not a
+machine guarantee of quality.
 
 ### Data fields
 
@@ -110,7 +184,7 @@ taxonomy changes. Never edit `_site/` as a source of content.
   Their order suggests a study sequence; it does not add prerequisite graph
   edges or change the existing topic and subdiscipline counts. Child paths are
   reached through their parent topic and have breadcrumbs and previous/next links.
-  The generator preserves their authored bodies and checks metadata, content,
+  The generator renders their JSON bodies and checks metadata, content,
   source headings, and page drift just as it does for topic notes.
 - A foundation has `ref` and `note`.
 
@@ -155,14 +229,14 @@ slash, or a file extension. For example:
    The overview review date does not certify every topic or linked source.
    Check scope and dates when revising changeable claims.
 10. **Keep structure in data and presentation in shared templates.** Generate
-    front matter; author topic bodies below it. Let layouts supply the page
+    pages from JSON content blocks and locale data. Let layouts supply the page
     heading, summary, sequence, and prerequisite navigation. Preserve semantic
     markup and the shared alignment of knowledge pages.
 
 ## Topic note conventions
 
-Write note bodies as plain HTML with `<h2>` section headings; the layout owns
-the `<h1>`. Existing longer treatments commonly use an orientation (“The whole,
+Author note bodies as typed JSON blocks; `section_heading` renders an `<h2>`
+and the layout owns the `<h1>`. Existing longer treatments commonly use an orientation (“The whole,
 before the parts”), core concepts, worked problems, and sources. Introductory
 notes use a smaller set of definitions, focused recall questions, an example
 with collapsible reasoning, and further reading. Section names can fit the
@@ -205,7 +279,7 @@ These classes support presentation and review extraction. Keep mathematical
 markup intact. The checker currently recognizes exactly `<h2>Sources</h2>` or
 `<h2>Sources and further reading</h2>` for a topic's sources section.
 
-For syntax-highlighted Python in HTML notes, use Jekyll's `{% highlight python %}`
+For syntax-highlighted Python in a JSON content field, use Jekyll's `{% highlight python %}`
 and `{% endhighlight %}` tags around raw Python (do not HTML-escape the code).
 Wrap the block in `<div class="code-example" tabindex="0" role="region"
 aria-label="Python implementation of …">` for keyboard scrolling and a descriptive
@@ -333,7 +407,7 @@ source and check the entire claim, including assumptions, before attaching it;
 an existing book title or related subject is not evidence for an individual claim.
 An access date says when the source was consulted, not when the content became true.
 
-In HTML, append `{% include knowledge_citation.html refs="source-id" %}` to the
+In JSON rich text, append `{% include knowledge_citation.html refs="source-id" %}` to the
 answer (`dd`) or explanatory paragraph. Multiple IDs are comma-separated. For a
 worked solution, put the include in a `p.problem-reference` inside its `details`,
 using `kind="method"`; check every step against the referenced rules and the stated
@@ -383,12 +457,13 @@ This audit does not certify the surrounding topic prose, glossary, or recall ite
 1. Choose the canonical home and learning position. Edit
    `_data/knowledge.yml` for structural or overview changes, including external
    prerequisites. Edit foundations only when the curated landing view needs it.
-2. Run `ruby script/knowledge.rb` (or `just knowledge`) after taxonomy changes.
-   The generator replaces front matter and preserves existing bodies at the
-   same path. New topic files initially contain a placeholder comment.
-3. Write or update the HTML body, replacing any placeholder with actual notes,
-   recall items, an example, and sources. Update an overview's review date when
-   that overview is actually reviewed.
+2. Create or update the matching English JSON content document under
+   `_data/knowledge_content/en/`. Include orientation, concepts, recall items,
+   examples where appropriate, and sources. Update an overview's review date
+   only when that overview is actually reviewed.
+3. Reconcile any Spanish translation and its source revision, then run
+   `ruby script/knowledge.rb` (or `just knowledge`). The generator replaces
+   complete HTML pages from the data and shared templates.
 4. Run `ruby script/knowledge.rb --check` (or `just knowledge-check`), then
    `bundle exec jekyll build` (or `just build`). Inspect the changed pages for
    reading order, navigation, terminology, and usable layout.
@@ -405,16 +480,14 @@ This audit does not certify the surrounding topic prose, glossary, or recall ite
 
 ### Move, rename, or remove a topic
 
-A slug is part of both the reference and public URL. Before regeneration,
-preserve or move the authored body to its intended new source path and update
-all `requires`, foundation references, and handwritten links. Decide how old
-public URLs should be handled; add old-to-new paths in `_data/knowledge_redirects.yml` to generate redirects.
+A slug is part of both the reference and public URL. Move the authored JSON
+record and update its document ID, translations, source revision, taxonomy
+references, foundation references, and inline links together. Add old-to-new
+paths in `_data/knowledge_redirects.yml` to preserve English public URLs.
 
-The generator **deletes HTML pages absent from the taxonomy, including their
-bodies**, and removes empty directories. Body preservation applies to pages
-remaining at the same path; it is not an automatic content migration. Run
-`--check` first to see missing, stale, and orphaned pages before a structural
-change is applied. The handwritten `knowledge/index.html` is exempt from pruning.
+The generator deletes obsolete generated HTML pages, including obsolete Spanish
+routes; it never deletes authored JSON content. Run `--check` to inspect drift
+before regenerating. The landing page is generated from its shared template.
 
 ### What validation does and does not prove
 

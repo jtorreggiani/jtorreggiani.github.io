@@ -1,6 +1,6 @@
 {%- comment -%}Resolve any taxonomy path; returns knowledge_node and knowledge_trail.{%- endcomment -%}
 {%- assign resolve_parts = include.ref | split: '/' -%}
-{%- assign resolve_children = site.data.knowledge -%}
+{%- assign resolve_children = kb_tree -%}
 {%- assign knowledge_trail = '' -%}
 {%- for resolve_slug in resolve_parts -%}
   {%- assign knowledge_node = resolve_children | where: 'slug', resolve_slug | first -%}

@@ -1,6 +1,6 @@
-<nav class="breadcrumb" aria-label="Breadcrumb">
+<nav class="breadcrumb" aria-label="{{ kb_ui.breadcrumb }}">
   <ol role="list">
-    <li><a href="{{ site.baseurl }}/knowledge/">Knowledge</a></li>
+    <li><a href="{{ site.baseurl }}/knowledge/">{{ kb_ui.label_knowledge }}</a></li>
     {% assign crumb_parts = page.discipline | split: '/' %}
     {% assign crumb_path = '' %}
     {% for crumb_slug in crumb_parts %}

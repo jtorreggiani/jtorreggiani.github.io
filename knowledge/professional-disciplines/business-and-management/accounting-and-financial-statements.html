@@ -4,13 +4,14 @@ discipline: professional-disciplines
 subdiscipline: business-and-management
 topic: accounting-and-financial-statements
 title: Accounting and Financial Statements
-description: "Notes on Accounting and Financial Statements in Joe Torreggiani's knowledge base: Double-entry bookkeeping and reading the three statements."
+description: 'Notes on Accounting and Financial Statements in Joe Torreggiani''s knowledge
+  base: Double-entry bookkeeping and reading the three statements.'
+lang: en
+knowledge_ref: professional-disciplines/business-and-management/accounting-and-financial-statements
 ---
-
+{% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-
-<p>
-  Accounting is the discipline of writing down what a business did with money
+<p>Accounting is the discipline of writing down what a business did with money
   so that a stranger can check it. One identity carries the whole subject:
   everything the business holds was paid for either with someone else's money
   or with the owners' &mdash; assets equal liabilities plus equity. Every
@@ -19,201 +20,213 @@ description: "Notes on Accounting and Financial Statements in Joe Torreggiani's 
   views of the same underlying ledger: what happened over a period, what is
   held at a moment, and where the cash actually went.
  {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
-
-<ol class="concept-list" role="list">
-  <li class="concept">
-    <h3 class="concept-title">The accounting equation</h3>
-    <p class="concept-claim">
-      Assets = liabilities + equity, always &mdash; because every asset was
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">The accounting equation</h3>
+<p class="concept-claim">Assets = liabilities + equity, always &mdash; because every asset was
       financed by a creditor or by the owners, there is no third source.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>A firm holds $500k of assets and owes $300k. What is equity?</dt><dd>$200k {% include knowledge_citation.html refs="business-statements" %}</dd></div>
-      <div class="item"><dt>A firm borrows $100k in cash. What happens to equity?</dt><dd>nothing &mdash; assets and liabilities rise together {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why can the accounting equation never go out of balance?</dt><dd>every asset has a funding source, by definition {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does negative equity mean?</dt><dd>liabilities exceed assets {% include knowledge_citation.html refs="business-statements" %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Double-entry bookkeeping</h3>
-    <p class="concept-claim">
-      Every transaction is recorded in at least two accounts, with debits
+<dl class="item-list"><div class="item"><dt>A firm holds $500k of assets and owes $300k. What is equity?</dt>
+<dd>$200k {% include knowledge_citation.html refs="business-statements" %}</dd>
+</div>
+<div class="item"><dt>A firm borrows $100k in cash. What happens to equity?</dt>
+<dd>nothing &mdash; assets and liabilities rise together {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why can the accounting equation never go out of balance?</dt>
+<dd>every asset has a funding source, by definition {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does negative equity mean?</dt>
+<dd>liabilities exceed assets {% include knowledge_citation.html refs="business-statements" %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Double-entry bookkeeping</h3>
+<p class="concept-claim">Every transaction is recorded in at least two accounts, with debits
       equal to credits, so the equation stays balanced by construction and
       errors announce themselves as imbalance.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Why two entries per transaction rather than one?</dt><dd>value always moves from somewhere to somewhere {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does a trial balance check?</dt><dd>that total debits equal total credits {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Buying a $10k machine with cash touches which accounts?</dt><dd>equipment up $10k, cash down $10k {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Can a trial balance that balances still hide an error?</dt><dd>yes &mdash; e.g. a transaction posted to the wrong accounts {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Accrual accounting</h3>
-    <p class="concept-claim">
-      Accrual accounting records revenue when it is earned and costs when they
+<dl class="item-list"><div class="item"><dt>Why two entries per transaction rather than one?</dt>
+<dd>value always moves from somewhere to somewhere {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a trial balance check?</dt>
+<dd>that total debits equal total credits {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Buying a $10k machine with cash touches which accounts?</dt>
+<dd>equipment up $10k, cash down $10k {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Can a trial balance that balances still hide an error?</dt>
+<dd>yes &mdash; e.g. a transaction posted to the wrong accounts {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Accrual accounting</h3>
+<p class="concept-claim">Accrual accounting records revenue when it is earned and costs when they
       are incurred, not when cash moves &mdash; matching each period's effort
       to its results.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>You deliver in March, get paid in May. When is the revenue recorded under accrual?</dt><dd>March {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does the matching principle pair together?</dt><dd>a period's revenue with the costs of earning it {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>A customer prepays for a year. What is the unearned part on day one?</dt><dd>a liability {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a receivable?</dt><dd>revenue earned but not yet collected in cash {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why does accrual accounting exist at all?</dt><dd>cash timing misstates when value was created {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The income statement</h3>
-    <p class="concept-claim">
-      The income statement reports revenue minus expenses over a period,
+<dl class="item-list"><div class="item"><dt>You deliver in March, get paid in May. When is the revenue recorded under accrual?</dt>
+<dd>March {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does the matching principle pair together?</dt>
+<dd>a period's revenue with the costs of earning it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>A customer prepays for a year. What is the unearned part on day one?</dt>
+<dd>a liability {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a receivable?</dt>
+<dd>revenue earned but not yet collected in cash {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does accrual accounting exist at all?</dt>
+<dd>cash timing misstates when value was created {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The income statement</h3>
+<p class="concept-claim">The income statement reports revenue minus expenses over a period,
       stepping down from gross profit (after direct costs) through operating
       profit to net income, the bottom line.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What period does an income statement cover?</dt><dd>a span of time, not a date {% include knowledge_citation.html refs="business-statements" %}</dd></div>
-      <div class="item"><dt>Revenue $400k, direct costs $150k. What is gross profit?</dt><dd>$250k {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What separates operating profit from gross profit?</dt><dd>overhead &mdash; selling, administrative, and similar costs {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a margin?</dt><dd>a profit line divided by revenue {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Where does net income go if it is not paid out to owners?</dt><dd>into equity, as retained earnings {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The balance sheet</h3>
-    <p class="concept-claim">
-      The balance sheet is the accounting equation photographed on one date,
+<dl class="item-list"><div class="item"><dt>What period does an income statement cover?</dt>
+<dd>a span of time, not a date {% include knowledge_citation.html refs="business-statements" %}</dd>
+</div>
+<div class="item"><dt>Revenue $400k, direct costs $150k. What is gross profit?</dt>
+<dd>$250k {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What separates operating profit from gross profit?</dt>
+<dd>overhead &mdash; selling, administrative, and similar costs {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a margin?</dt>
+<dd>a profit line divided by revenue {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Where does net income go if it is not paid out to owners?</dt>
+<dd>into equity, as retained earnings {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The balance sheet</h3>
+<p class="concept-claim">The balance sheet is the accounting equation photographed on one date,
       with assets and liabilities each split by how soon they turn into cash
       or come due &mdash; current within a year, long-term after.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does "current" mean on a balance sheet?</dt><dd>converting to cash or due within a year {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is working capital?</dt><dd>current assets minus current liabilities {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why is inventory an asset rather than an expense?</dt><dd>it is still held; it expenses only when sold {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What links this year's balance sheet to last year's?</dt><dd>the period's net income, retained into equity {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Depreciation and non-cash expenses</h3>
-    <p class="concept-claim">
-      Depreciation spreads a long-lived asset's cost over the years it is
+<dl class="item-list"><div class="item"><dt>What does "current" mean on a balance sheet?</dt>
+<dd>converting to cash or due within a year {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is working capital?</dt>
+<dd>current assets minus current liabilities {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is inventory an asset rather than an expense?</dt>
+<dd>it is still held; it expenses only when sold {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What links this year's balance sheet to last year's?</dt>
+<dd>the period's net income, retained into equity {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Depreciation and non-cash expenses</h3>
+<p class="concept-claim">Depreciation spreads a long-lived asset's cost over the years it is
       used, so the income statement charges each period for the wear it
       caused rather than the year of purchase for everything.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>A $50k machine lasts 10 years. What is the straight-line annual charge?</dt><dd>$5k {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Does the depreciation charge move any cash?</dt><dd>no &mdash; the cash left at purchase {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is book value?</dt><dd>original cost minus accumulated depreciation {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why does expensing a machine at purchase misstate profit?</dt><dd>one year bears a cost many years consume {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The cash flow statement</h3>
-    <p class="concept-claim">
-      The cash flow statement reconciles net income back to actual cash moved,
+<dl class="item-list"><div class="item"><dt>A $50k machine lasts 10 years. What is the straight-line annual charge?</dt>
+<dd>$5k {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does the depreciation charge move any cash?</dt>
+<dd>no &mdash; the cash left at purchase {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is book value?</dt>
+<dd>original cost minus accumulated depreciation {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does expensing a machine at purchase misstate profit?</dt>
+<dd>one year bears a cost many years consume {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The cash flow statement</h3>
+<p class="concept-claim">The cash flow statement reconciles net income back to actual cash moved,
       sorted into operating, investing, and financing activities &mdash; and it
       exists because accrual profit and cash are different things.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Why can a profitable company run out of cash?</dt><dd>profit is booked on earning; bills are paid in cash {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Where does buying equipment appear?</dt><dd>investing activities {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Where does taking a loan appear?</dt><dd>financing activities {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why is depreciation added back to net income here?</dt><dd>it reduced profit without using cash {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>A jump in receivables does what to operating cash flow?</dt><dd>reduces it &mdash; sales booked, cash not collected {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Reading the statements together</h3>
-    <p class="concept-claim">
-      No statement stands alone: ratios divide one line by another to make
+<dl class="item-list"><div class="item"><dt>Why can a profitable company run out of cash?</dt>
+<dd>profit is booked on earning; bills are paid in cash {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Where does buying equipment appear?</dt>
+<dd>investing activities {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Where does taking a loan appear?</dt>
+<dd>financing activities {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is depreciation added back to net income here?</dt>
+<dd>it reduced profit without using cash {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>A jump in receivables does what to operating cash flow?</dt>
+<dd>reduces it &mdash; sales booked, cash not collected {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Reading the statements together</h3>
+<p class="concept-claim">No statement stands alone: ratios divide one line by another to make
       firms of different sizes comparable, and the telling questions come
       from comparing statements &mdash; profit against cash, income against
       the assets used to earn it.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Net income $20k on $200k of equity. What is return on equity?</dt><dd>10% {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does the current ratio compare?</dt><dd>current assets to current liabilities {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Profit rising while operating cash flow falls suggests what?</dt><dd>earnings not converting to cash &mdash; investigate receivables and inventory {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why compare a ratio to its own history rather than to a fixed standard?</dt><dd>normal levels differ by industry and firm {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
+<dl class="item-list"><div class="item"><dt>Net income $20k on $200k of equity. What is return on equity?</dt>
+<dd>10% {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does the current ratio compare?</dt>
+<dd>current assets to current liabilities {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Profit rising while operating cash flow falls suggests what?</dt>
+<dd>earnings not converting to cash &mdash; investigate receivables and inventory {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why compare a ratio to its own history rather than to a fixed standard?</dt>
+<dd>normal levels differ by industry and firm {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
 </ol>
-
 <h2>Problems that prove it</h2>
-
-<ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">
-      A firm starts with $50k of owner cash. It borrows $30k, buys $60k of
-      equipment, and buys $10k of inventory. Build the balance sheet.
-    </p>
-    <p class="problem-drills">Drills: the accounting equation holding through every transaction.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Start: cash $50k = equity $50k.</li>
-        <li>Borrow: cash $80k; liabilities $30k, equity $50k.</li>
-        <li>Buy equipment: cash $20k, equipment $60k &mdash; assets still $80k.</li>
-        <li>Buy inventory: cash $10k, inventory $10k, equipment $60k.</li>
-        <li>Final: assets $80k = liabilities $30k + equity $50k. Balanced. &#10003;</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      A $36k van is expected to last 6 years and then sell for $6k. Compute
-      the straight-line charge and the book value after year 4.
-    </p>
-    <p class="problem-drills">Drills: depreciation as cost allocation, with salvage value.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Depreciable amount: $36k &minus; $6k salvage = $30k.</li>
-        <li>Annual charge: $30k / 6 = $5k.</li>
-        <li>Accumulated after 4 years: $20k.</li>
-        <li>Book value: $36k &minus; $20k = $16k.</li>
-        <li>Check: two years at $5k remain, ending exactly at the $6k salvage. &#10003;</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      Firm A: revenue $1M, net income $50k. Firm B: revenue $200k, net income
-      $30k. Which is more profitable, and in what sense?
-    </p>
-    <p class="problem-drills">Drills: ratios as the fix for size differences.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Absolute profit: A wins, $50k against $30k.</li>
-        <li>Net margin A: 50/1000 = 5%.</li>
-        <li>Net margin B: 30/200 = 15%.</li>
-        <li>Per dollar of sales, B keeps three times as much.</li>
-        <li>"More profitable" is ambiguous until you name the ratio &mdash; which is the lesson.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">A firm starts with $50k of owner cash. It borrows $30k, buys $60k of
+      equipment, and buys $10k of inventory. Build the balance sheet.</p>
+<p class="problem-drills">Drills: the accounting equation holding through every transaction.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Start: cash $50k = equity $50k.</li>
+<li>Borrow: cash $80k; liabilities $30k, equity $50k.</li>
+<li>Buy equipment: cash $20k, equipment $60k &mdash; assets still $80k.</li>
+<li>Buy inventory: cash $10k, inventory $10k, equipment $60k.</li>
+<li>Final: assets $80k = liabilities $30k + equity $50k. Balanced. &#10003;</li>
 </ol>
-
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">A $36k van is expected to last 6 years and then sell for $6k. Compute
+      the straight-line charge and the book value after year 4.</p>
+<p class="problem-drills">Drills: depreciation as cost allocation, with salvage value.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Depreciable amount: $36k &minus; $6k salvage = $30k.</li>
+<li>Annual charge: $30k / 6 = $5k.</li>
+<li>Accumulated after 4 years: $20k.</li>
+<li>Book value: $36k &minus; $20k = $16k.</li>
+<li>Check: two years at $5k remain, ending exactly at the $6k salvage. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Firm A: revenue $1M, net income $50k. Firm B: revenue $200k, net income
+      $30k. Which is more profitable, and in what sense?</p>
+<p class="problem-drills">Drills: ratios as the fix for size differences.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Absolute profit: A wins, $50k against $30k.</li>
+<li>Net margin A: 50/1000 = 5%.</li>
+<li>Net margin B: 30/200 = 15%.</li>
+<li>Per dollar of sales, B keeps three times as much.</li>
+<li>"More profitable" is ambiguous until you name the ratio &mdash; which is the lesson.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
 <h2>Sources</h2>
-
-<ul class="source-list">
-  <li>Thomas Ittelson, <cite>Financial Statements</cite> &mdash; builds all three statements transaction by transaction for one imagined company.</li>
-  <li>Karen Berman and Joe Knight, <cite>Financial Intelligence</cite> &mdash; what the numbers mean and where the estimates hide.</li>
-  <li>Howard Schilit, <cite>Financial Shenanigans</cite> &mdash; how statements are bent, which teaches how honest ones work.</li>
+<ul class="source-list"><li>Thomas Ittelson, <cite>Financial Statements</cite> &mdash; builds all three statements transaction by transaction for one imagined company.</li>
+<li>Karen Berman and Joe Knight, <cite>Financial Intelligence</cite> &mdash; what the numbers mean and where the estimates hide.</li>
+<li>Howard Schilit, <cite>Financial Shenanigans</cite> &mdash; how statements are bent, which teaches how honest ones work.</li>
 </ul>

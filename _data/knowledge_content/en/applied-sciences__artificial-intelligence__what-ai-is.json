@@ -1,0 +1,828 @@
+{
+  "id": "applied-sciences__artificial-intelligence__what-ai-is",
+  "locale": "en",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "The whole, before the parts",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Artificial intelligence is the project of building systems that do things\n  we would call intelligent if a person did them. The one idea that carries\n  this topic is that \"intelligent\" is not a technical term: every definition\n  of the field smuggles in a philosophical stance about what intelligence is\n  &mdash; behaviour, mechanism, or inner experience &mdash; and the classic\n  debates below are really arguments about which stance to take. Getting the\n  framing straight first keeps every later topic honest about what has and\n  has not been achieved.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "For example, a chess program can win a game without that result settling whether it thinks like a person. The example separates an observable achievement from claims about the process that produced it. {% include knowledge_citation.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "paragraph",
+      "content": "The concepts first compare ways of defining intelligence and arguments about understanding. They then distinguish breadth of ability, methods for building systems, and interaction with an environment, so later technical topics have a clear purpose. {% include knowledge_citation.html %}",
+      "id": "block_4"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminology and core concepts",
+      "id": "block_6"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Behaviour versus mechanism",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A definition of AI must choose its target: acting the way intelligent\n      beings act, or working the way intelligent minds work &mdash; and the\n      field has pursued both, with different success criteria for each.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a behavioural definition of AI judge?",
+                      "id": "block_7_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "outputs, not inner workings {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a mechanism definition of AI judge?",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "whether the process resembles thought {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Which stance does a chess engine satisfy?",
+                      "id": "block_7_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "behavioural only {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why can the two stances disagree about one system?",
+                      "id": "block_7_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "good outputs can come from un-mind-like processes {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_4"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "The Turing test",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Turing replaced \"can machines think?\" with an operational test: if a\n      judge conversing by text cannot tell machine from human, the machine\n      passes &mdash; deliberately making the question behavioural.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What question did Turing's test replace?",
+                      "id": "block_7_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "\"can machines think?\" {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does the judge in the test see?",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "only text replies {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why did Turing use conversation as the medium?",
+                      "id": "block_7_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "it can probe any subject {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does passing the test establish, at most?",
+                      "id": "block_7_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "indistinguishable behaviour, not thought {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the standard objection to the test?",
+                      "id": "block_7_2_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "imitation can succeed without understanding {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_5"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "The Chinese Room",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Searle's thought experiment &mdash; a person in a room manipulating\n      Chinese symbols by rulebook, convincing outsiders while understanding\n      nothing &mdash; argues that symbol manipulation alone cannot amount to\n      understanding.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does the person in the room lack?",
+                      "id": "block_7_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "understanding of Chinese {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does the room nonetheless produce?",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "convincing Chinese replies {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the argument's target?",
+                      "id": "block_7_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the claim that running the right program is thinking {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the systems reply?",
+                      "id": "block_7_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the whole room understands, not the person {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does the argument concede about behaviour?",
+                      "id": "block_7_3_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "it can be perfect without understanding {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_5"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Weak AI versus strong AI",
+              "id": "block_7_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Weak AI claims machines can act as if intelligent; strong AI claims a\n      suitably programmed machine literally has a mind &mdash; the engineering\n      project only needs the first claim.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does the weak AI claim assert?",
+                      "id": "block_7_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "machines can behave intelligently {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does the strong AI claim add?",
+                      "id": "block_7_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "that the machine really has a mind {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Which claim does the Chinese Room attack?",
+                      "id": "block_7_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "strong AI {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Which claim must an engineer defend to ship a useful system?",
+                      "id": "block_7_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "neither &mdash; usefulness is enough {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_4"
+                }
+              ],
+              "id": "block_7_4_3"
+            }
+          ],
+          "id": "block_7_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Narrow versus general ability",
+              "id": "block_7_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Every deployed AI system so far is narrow &mdash; strong inside the task\n      it was built or trained for, brittle outside it &mdash; while general\n      intelligence means competence that transfers across unanticipated tasks.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What makes a system narrow?",
+                      "id": "block_7_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "competence confined to its task {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the mark of general intelligence?",
+                      "id": "block_7_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "transfer to tasks never prepared for {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why is superhuman chess weak evidence of general ability?",
+                      "id": "block_7_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the skill does not transfer {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How does brittleness usually show itself?",
+                      "id": "block_7_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "small input changes cause large failures {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_4"
+                }
+              ],
+              "id": "block_7_5_3"
+            }
+          ],
+          "id": "block_7_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Two traditions: rules written and rules learned",
+              "id": "block_7_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Symbolic AI writes the rules by hand and reasons over explicit\n      representations; machine learning fits the rules from data &mdash; the\n      field's history is largely the shifting balance between the two.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Where do a symbolic system's rules come from?",
+                      "id": "block_7_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "people write them {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Where do a machine learning system's rules come from?",
+                      "id": "block_7_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "they are fit from data {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Which tradition is more transparent about why it answered?",
+                      "id": "block_7_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the symbolic one {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What defeated hand-written rules for perception tasks?",
+                      "id": "block_7_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the rules proved impossible to articulate {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Where does a learned system's bias come from?",
+                      "id": "block_7_6_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the data it was fit to {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_5"
+                }
+              ],
+              "id": "block_7_6_3"
+            }
+          ],
+          "id": "block_7_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Agents and environments",
+              "id": "block_7_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "The textbook framing calls anything that perceives its environment and\n      acts on it an agent, and defines success as acting rationally &mdash;\n      choosing actions expected to best achieve the agent's goals.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What two things must an agent do?",
+                      "id": "block_7_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "perceive and act {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What makes an agent rational?",
+                      "id": "block_7_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "choosing actions expected to best meet its goals {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Does rational mean omniscient?",
+                      "id": "block_7_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; best given what it knows {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why does the same agent score differently in different environments?",
+                      "id": "block_7_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "rationality is relative to the environment {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Is a thermostat an agent under this framing?",
+                      "id": "block_7_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "yes, a very simple one {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_5"
+                }
+              ],
+              "id": "block_7_7_3"
+            }
+          ],
+          "id": "block_7_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "The moving target",
+              "id": "block_7_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Once a capability is achieved by machine it tends to stop being called\n      intelligence &mdash; the \"AI effect\" &mdash; so claims about AI progress\n      must name concrete capabilities, not the shifting word.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the AI effect?",
+                      "id": "block_7_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "solved problems stop counting as AI {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What happened to the status of chess after 1997?",
+                      "id": "block_7_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "it was reclassified as mere search {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What discipline does the AI effect impose on progress claims?",
+                      "id": "block_7_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "name the capability, not the label {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why is \"is it really intelligent?\" often the wrong question?",
+                      "id": "block_7_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "it debates the word, not the system {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_4"
+                }
+              ],
+              "id": "block_7_8_3"
+            }
+          ],
+          "id": "block_7_8"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Sources",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Alan Turing, <cite>Computing Machinery and Intelligence</cite> &mdash; the original reframing, still the clearest statement of the behavioural stance.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "John Searle, <cite>Minds, Brains, and Programs</cite> &mdash; the Chinese Room and the replies, from the source.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Stuart Russell and Peter Norvig, <cite>Artificial Intelligence: A Modern Approach</cite> &mdash; the rational-agent framing the field actually uses.",
+          "id": "block_9_3"
+        },
+        {
+          "type": "list_item",
+          "content": "Melanie Mitchell, <cite>Artificial Intelligence: A Guide for Thinking Humans</cite> &mdash; a sober account of narrowness, brittleness, and the AI effect.",
+          "id": "block_9_4"
+        }
+      ],
+      "id": "block_9"
+    }
+  ]
+}

@@ -1,0 +1,967 @@
+{
+  "id": "natural-sciences__astronomy-and-space-science__spaceflight",
+  "locale": "en",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "The whole, before the parts",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Spaceflight is celestial mechanics with a budget. A rocket moves by\n  throwing mass backward, and the total change of velocity it can buy &mdash;\n  called delta-v &mdash; is fixed by its fuel fraction and the speed of its\n  exhaust, through one unforgiving equation. The single idea that carries the\n  subject is that delta-v is the currency of everything: reaching orbit,\n  changing orbit, visiting a planet, and coming home each carry a price in\n  delta-v that can be computed before any metal is cut, and mission design is\n  the art of paying less of it.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminology and core concepts",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Rockets move by throwing mass",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A rocket pushes exhaust backward and the exhaust pushes the rocket\n      forward &mdash; momentum conservation, needing nothing to push against\n      &mdash; so it works best in vacuum, and its thrust is simply exhaust\n      flow rate times exhaust velocity.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a rocket push against in space?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "its own exhaust &mdash; nothing else is needed {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What two factors set thrust?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "exhaust flow rate and exhaust velocity {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why do rocket engines perform better in vacuum than at sea level?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no air pressure pushes back on the exhaust {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What conservation law is a rocket an application of?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "conservation of momentum {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What single engine number measures fuel economy?",
+                      "id": "block_5_1_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "exhaust velocity (or equivalently specific impulse) {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_5"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "The rocket equation",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Tsiolkovsky's equation says delta-v equals exhaust velocity times the\n      natural log of initial over final mass &mdash; and because the mass\n      ratio sits inside a logarithm, every extra bit of delta-v demands\n      exponentially more fuel: the tyranny of the rocket equation.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What two quantities fix a rocket's total delta-v?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "exhaust velocity and the mass ratio {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why is the rocket equation called a tyranny?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "delta-v grows only as the log of fuel carried {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What delta-v does a rocket get when its mass ratio is <var>e</var> &asymp; 2.72?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "exactly one exhaust velocity {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What fraction of a typical orbital rocket at liftoff is propellant?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "around 90% {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why does added payload cost so much fuel?",
+                      "id": "block_5_2_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "fuel to push it needs fuel to push that fuel {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_5"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Staging: shedding dead weight",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Dropping an emptied tank and its engines mid-flight resets the mass\n      ratio, so a stack of smaller rockets reaches speeds no single rocket of\n      the same technology can &mdash; which is why every orbital launcher yet\n      flown has staged.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does dropping an empty stage improve?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the mass ratio for the remaining burn {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why can't a good enough single-stage rocket just carry more fuel?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "tankage grows with the fuel; the log defeats it {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How does total delta-v combine across stages?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "it adds, stage by stage {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the cost of staging?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "complexity and thrown-away hardware {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is reusability's challenge, in rocket-equation terms?",
+                      "id": "block_5_3_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "landing gear and reserve fuel eat the mass ratio {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_5"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Getting to orbit is about speed, not height",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Space begins about 100 km up, but orbit requires about 7.8 km/s of\n      sideways speed; a launcher climbs briefly to clear the thick air, then\n      pitches over to spend nearly everything on horizontal velocity, losing\n      an extra 1&ndash;2 km/s to gravity and drag along the way.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the hard part of reaching orbit: altitude or speed?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "speed &mdash; about 7.8 km/s sideways {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why does a launcher arc over soon after liftoff?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "orbit needs horizontal velocity, not height {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What are gravity losses?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "delta-v spent holding the rocket up while it climbs {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why do launch sites favor the equator, firing east?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Earth's spin donates up to 0.46 km/s {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Roughly what total delta-v does a launch to low orbit cost?",
+                      "id": "block_5_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "about 9&ndash;9.5 km/s with losses {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_5"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Maneuvers: the Hohmann transfer",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "The cheap route between two circular orbits is the Hohmann transfer: one\n      burn stretches the orbit into an ellipse touching the target circle, a\n      second burn at the far end circularizes &mdash; and because arrival is\n      half an orbit later, departure must be timed to a launch window when the\n      target will be there.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How many burns does a Hohmann transfer take?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "two &mdash; depart and circularize {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What shape is the transfer path?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "half an ellipse touching both circles {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why do Mars missions leave only every 26 months?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Earth and Mars align for the transfer that often {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why are plane changes so expensive?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "they redirect the full orbital velocity {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Where is a plane change cheapest?",
+                      "id": "block_5_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "where the craft moves slowest &mdash; far from the body {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_5"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Gravity assists: stealing speed from planets",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A spacecraft swinging behind a moving planet leaves the encounter with\n      the same speed relative to the planet but more speed relative to the\n      Sun, having skimmed a sliver of the planet's orbital momentum &mdash;\n      free delta-v that made the outer solar system reachable.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a spacecraft take from a gravity-assist planet?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a tiny share of its orbital momentum {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Relative to the planet, does flyby speed change?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; only the direction turns {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Relative to the Sun, why can speed increase?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the planet's own motion is added to the turned velocity {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Can a flyby slow a spacecraft down?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "yes &mdash; passing ahead of the planet sheds speed {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Which missions made gravity assists famous?",
+                      "id": "block_5_6_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the Voyagers' grand tour of the outer planets {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_5"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Coming home: reentry",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "An orbiting craft carries enormous kinetic energy, and reentry disposes\n      of nearly all of it as heat by ramming the atmosphere; the craft hides\n      behind a blunt heat shield &mdash; blunt because a strong detached shock\n      keeps most of the heat in the air rather than the hull &mdash; and the\n      entry angle must thread between skipping off and burning up.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Where does an orbiter's kinetic energy go during reentry?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "into heating the air it plows through {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why are heat shields blunt rather than pointed?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a blunt shock keeps the heat off the hull {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What happens on too shallow an entry?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the craft skips off the atmosphere {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What happens on too steep an entry?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "heating and deceleration exceed limits {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does an ablative heat shield do?",
+                      "id": "block_5_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "carries heat away by charring and eroding {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_5"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Operating hardware off-planet",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Beyond the rocket, a spacecraft is a self-contained settlement for\n      machines: it must make power, hold temperature in vacuum where only\n      radiation sheds heat, survive radiation that corrupts electronics, and\n      obey commands that arrive light-minutes late &mdash; so distant craft\n      must be trusted to act on their own.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How does a spacecraft dump waste heat in vacuum?",
+                      "id": "block_5_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "by radiating it &mdash; no air to carry it off {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What powers craft too far from the Sun for solar panels?",
+                      "id": "block_5_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "heat from radioactive decay driving generators {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the round-trip radio delay to Mars?",
+                      "id": "block_5_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "roughly 10 to 40 minutes {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why must a Mars lander descend autonomously?",
+                      "id": "block_5_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the landing is over before a command could arrive {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does space radiation do to ordinary electronics?",
+                      "id": "block_5_8_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "flips bits and degrades components {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why do launch masses obsess engineers more than almost anything?",
+                      "id": "block_5_8_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "every kilogram is paid for in fuel, exponentially {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_6"
+                }
+              ],
+              "id": "block_5_8_3"
+            }
+          ],
+          "id": "block_5_8"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problems that prove it",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "A stage with exhaust velocity 3.0 km/s is 85% propellant by mass. What delta-v does it deliver?",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: the rocket equation, forward direction.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Mass ratio: initial over final = 1 / (1 - 0.85) = 1/0.15 &asymp; 6.67.",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Rocket equation: delta-v = exhaust velocity &times; ln(mass ratio).",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "ln 6.67 &asymp; 1.90.",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Delta-v = 3.0 &times; 1.90 &asymp; 5.7 km/s.",
+                      "id": "block_7_1_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Short of the 9+ km/s a launch needs &mdash; which is the case for staging in one line.",
+                      "id": "block_7_1_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Sources",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "George Sutton and Oscar Biblarz, <cite>Rocket Propulsion Elements</cite> &mdash; the standard reference on engines, thrust, and propellants.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Roger Bate, Donald Mueller, and Jerry White, <cite>Fundamentals of Astrodynamics</cite> &mdash; transfers, windows, and patched trajectories.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Howard Curtis, <cite>Orbital Mechanics for Engineering Students</cite> &mdash; worked mission-design calculations end to end.",
+          "id": "block_9_3"
+        }
+      ],
+      "id": "block_9"
+    }
+  ]
+}

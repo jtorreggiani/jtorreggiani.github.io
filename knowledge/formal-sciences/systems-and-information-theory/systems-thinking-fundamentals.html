@@ -4,202 +4,219 @@ discipline: formal-sciences
 subdiscipline: systems-and-information-theory
 topic: systems-thinking-fundamentals
 title: Systems Thinking
-description: "Notes on Systems Thinking in Joe Torreggiani's knowledge base: Boundaries, relationships, feedback, and different approaches to understanding and changing systems."
+description: 'Notes on Systems Thinking in Joe Torreggiani''s knowledge base: Boundaries,
+  relationships, feedback, and different approaches to understanding and changing
+  systems.'
+lang: en
+knowledge_ref: formal-sciences/systems-and-information-theory/systems-thinking-fundamentals
 ---
-
+{% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-
-<p>
-  Systems thinking examines how relationships, boundaries, purposes, and feedback
+<p>Systems thinking examines how relationships, boundaries, purposes, and feedback
   shape what happens. Instead of stopping at a single event, it asks what patterns
   recur, what produces them, and whose perspective defines the problem.
   Behavior depends on both internal structure and interaction with the environment.
  {% include knowledge_citation.html %}</p>
-<p>
-  The concepts below provide a starting vocabulary, with stocks and flows drawn
+<p>The concepts below provide a starting vocabulary, with stocks and flows drawn
   especially from system dynamics. Other approaches emphasize regulation,
   competing purposes, power, or adaptation. After these foundations, follow the
   <a href="#learning-paths-heading">learning paths</a> to study those approaches.
  {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2 id="core-concepts">Terminology and core concepts</h2>
-
-<ol class="concept-list" role="list">
-  <li class="concept">
-    <h3 class="concept-title">What makes a system a system</h3>
-    <p class="concept-claim">
-      A system is parts plus connections plus a function the arrangement
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">What makes a system a system</h3>
+<p class="concept-claim">A system is parts plus connections plus a function the arrangement
       serves; remove the connections and you have only a heap, which behaves
       like the sum of its pieces.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What separates a system from a heap of parts?</dt><dd>the connections among the parts {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Is sand in a pile a system?</dt><dd>no &mdash; remove half and it behaves the same {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What usually survives when a system's parts are all replaced?</dt><dd>its behavior, because structure persists {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How do you infer a system's real purpose?</dt><dd>from what it consistently does, not what it claims {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Events, patterns, structure</h3>
-    <p class="concept-claim">
-      Every event sits on a pattern of behavior over time, and every pattern
+<dl class="item-list"><div class="item"><dt>What separates a system from a heap of parts?</dt>
+<dd>the connections among the parts {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is sand in a pile a system?</dt>
+<dd>no &mdash; remove half and it behaves the same {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What usually survives when a system's parts are all replaced?</dt>
+<dd>its behavior, because structure persists {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How do you infer a system's real purpose?</dt>
+<dd>from what it consistently does, not what it claims {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Events, patterns, structure</h3>
+<p class="concept-claim">Every event sits on a pattern of behavior over time, and every pattern
       sits on a structure that generates it; explanation gets more powerful
       as it moves down the stack.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What question moves you from an event to a pattern?</dt><dd>has this happened before, and how often? {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What question moves you from a pattern to structure?</dt><dd>what arrangement keeps producing this pattern? {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why do event-level fixes fail?</dt><dd>the structure regenerates the problem {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>A firm fires a "bad manager" and the next one fails too. What should be examined?</dt><dd>the structure the role sits in {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Stocks</h3>
-    <p class="concept-claim">
-      A stock is an accumulation you could measure at an instant &mdash;
+<dl class="item-list"><div class="item"><dt>What question moves you from an event to a pattern?</dt>
+<dd>has this happened before, and how often? {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What question moves you from a pattern to structure?</dt>
+<dd>what arrangement keeps producing this pattern? {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why do event-level fixes fail?</dt>
+<dd>the structure regenerates the problem {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>A firm fires a "bad manager" and the next one fails too. What should be examined?</dt>
+<dd>the structure the role sits in {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Stocks</h3>
+<p class="concept-claim">A stock is an accumulation you could measure at an instant &mdash;
       water in a tub, money in an account, trust in a team &mdash; and
       stocks are the memory of a system: they change only by filling or
       draining, never by jumping.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the test for whether something is a stock?</dt><dd>it can be measured at a single instant {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Is a company's headcount a stock?</dt><dd>yes &mdash; it exists at an instant {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why can a stock not change instantly?</dt><dd>it changes only through its inflows and outflows {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What role do stocks play in a system's sluggishness?</dt><dd>they act as buffers and delays {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Can a stock be intangible, like reputation?</dt><dd>yes, if it accumulates and drains {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Flows</h3>
-    <p class="concept-claim">
-      A flow is a rate that fills or drains a stock, measured per unit of
+<dl class="item-list"><div class="item"><dt>What is the test for whether something is a stock?</dt>
+<dd>it can be measured at a single instant {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is a company's headcount a stock?</dt>
+<dd>yes &mdash; it exists at an instant {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why can a stock not change instantly?</dt>
+<dd>it changes only through its inflows and outflows {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What role do stocks play in a system's sluggishness?</dt>
+<dd>they act as buffers and delays {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Can a stock be intangible, like reputation?</dt>
+<dd>yes, if it accumulates and drains {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Flows</h3>
+<p class="concept-claim">A flow is a rate that fills or drains a stock, measured per unit of
       time; confusing a stock with its flow &mdash; wealth with income, debt
       with deficit &mdash; is the single most common systems error.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the test for whether something is a flow?</dt><dd>it is measured per unit of time {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Is annual revenue a stock or a flow?</dt><dd>a flow {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Is the national debt a stock or a flow?</dt><dd>a stock {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>The deficit falls but the debt still rises. Why?</dt><dd>inflow still exceeds outflow, just by less {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Which is usually easier for policy to change, a stock or a flow?</dt><dd>a flow {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The bathtub rules</h3>
-    <p class="concept-claim">
-      A stock rises when inflow exceeds outflow, falls when outflow exceeds
+<dl class="item-list"><div class="item"><dt>What is the test for whether something is a flow?</dt>
+<dd>it is measured per unit of time {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is annual revenue a stock or a flow?</dt>
+<dd>a flow {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is the national debt a stock or a flow?</dt>
+<dd>a stock {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>The deficit falls but the debt still rises. Why?</dt>
+<dd>inflow still exceeds outflow, just by less {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which is usually easier for policy to change, a stock or a flow?</dt>
+<dd>a flow {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The bathtub rules</h3>
+<p class="concept-claim">A stock rises when inflow exceeds outflow, falls when outflow exceeds
       inflow, and holds steady when they are equal &mdash; and a steady
       stock therefore proves nothing about how large the flows through it
       are.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>When does a stock stay constant?</dt><dd>when inflow equals outflow {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Inflow 5/min, outflow 3/min: what does the stock do?</dt><dd>rises by 2 per minute {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Does a constant stock imply small flows?</dt><dd>no &mdash; only that they balance {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Besides raising inflow, how else can a stock be raised?</dt><dd>by cutting its outflow {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why is cutting outflow sometimes faster than raising inflow?</dt><dd>the outflow may respond sooner and is often overlooked {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Feedback: when a stock steers its own flows</h3>
-    <p class="concept-claim">
-      A feedback loop exists when the level of a stock changes the flows
+<dl class="item-list"><div class="item"><dt>When does a stock stay constant?</dt>
+<dd>when inflow equals outflow {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Inflow 5/min, outflow 3/min: what does the stock do?</dt>
+<dd>rises by 2 per minute {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does a constant stock imply small flows?</dt>
+<dd>no &mdash; only that they balance {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Besides raising inflow, how else can a stock be raised?</dt>
+<dd>by cutting its outflow {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is cutting outflow sometimes faster than raising inflow?</dt>
+<dd>the outflow may respond sooner and is often overlooked {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Feedback: when a stock steers its own flows</h3>
+<p class="concept-claim">A feedback loop exists when the level of a stock changes the flows
       into or out of that same stock, so the system regulates or amplifies
       itself without outside help.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What closes a feedback loop?</dt><dd>the stock's level influencing its own flow {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Interest earned on a balance is which part of a loop?</dt><dd>an inflow driven by the stock itself {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why does a feedback loop need no outside controller?</dt><dd>the stock's state carries the control signal {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Coffee cooling toward room temperature: is the loop balancing or reinforcing?</dt><dd>balancing {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Boundaries</h3>
-    <p class="concept-claim">
-      A system boundary is a choice, not a fact: you draw it wide enough to
+<dl class="item-list"><div class="item"><dt>What closes a feedback loop?</dt>
+<dd>the stock's level influencing its own flow {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Interest earned on a balance is which part of a loop?</dt>
+<dd>an inflow driven by the stock itself {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does a feedback loop need no outside controller?</dt>
+<dd>the stock's state carries the control signal {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Coffee cooling toward room temperature: is the loop balancing or reinforcing?</dt>
+<dd>balancing {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Boundaries</h3>
+<p class="concept-claim">A system boundary is a choice, not a fact: you draw it wide enough to
       include the structure producing the behavior you care about, and every
       boundary quietly decides what counts as "external."
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Are system boundaries discovered or chosen?</dt><dd>chosen, for the question at hand {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What goes wrong when a boundary is drawn too narrow?</dt><dd>the driving structure is treated as outside noise {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What goes wrong when it is drawn too wide?</dt><dd>the model drowns in irrelevant detail {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Traffic worsens after a road is widened. What boundary was too narrow?</dt><dd>one excluding drivers' route and travel choices {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Models and their limits</h3>
-    <p class="concept-claim">
-      Every account of a system is a model &mdash; a deliberate
+<dl class="item-list"><div class="item"><dt>Are system boundaries discovered or chosen?</dt>
+<dd>chosen, for the question at hand {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What goes wrong when a boundary is drawn too narrow?</dt>
+<dd>the driving structure is treated as outside noise {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What goes wrong when it is drawn too wide?</dt>
+<dd>the model drowns in irrelevant detail {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Traffic worsens after a road is widened. What boundary was too narrow?</dt>
+<dd>one excluding drivers' route and travel choices {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Models and their limits</h3>
+<p class="concept-claim">Every account of a system is a model &mdash; a deliberate
       simplification &mdash; and a model is judged by whether it reproduces
       the behavior pattern, not by how much detail it carries.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the test of a system model?</dt><dd>it reproduces the observed behavior pattern {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Does adding detail always improve a model?</dt><dd>no &mdash; it can bury the structure that matters {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What should you state alongside any model?</dt><dd>its boundary and its purpose {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why compare a model's output to history before trusting its forecast?</dt><dd>a model that cannot reproduce the past has no claim on the future {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
+<dl class="item-list"><div class="item"><dt>What is the test of a system model?</dt>
+<dd>it reproduces the observed behavior pattern {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does adding detail always improve a model?</dt>
+<dd>no &mdash; it can bury the structure that matters {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What should you state alongside any model?</dt>
+<dd>its boundary and its purpose {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why compare a model's output to history before trusting its forecast?</dt>
+<dd>a model that cannot reproduce the past has no claim on the future {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
 </ol>
-
 {% include knowledge_learning_paths.html %}
-
 <h2>Problems that prove it</h2>
-
-<ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">
-      A tub holds 50 L. Water enters at 4 L/min and drains at 6 L/min. When
-      is the tub empty, and what single change holds it at 50 L?
-    </p>
-    <p class="problem-drills">Drills: the bathtub rules as arithmetic.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Net flow = inflow &minus; outflow = 4 &minus; 6 = &minus;2 L/min.</li>
-        <li>The stock falls 2 L each minute: 50 / 2 = 25 minutes to empty.</li>
-        <li>To hold steady, make net flow zero: raise inflow to 6 or cut the drain to 4.</li>
-        <li>Either works &mdash; equilibrium cares only that the flows match.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      Emissions are cut by 20% and atmospheric CO&#8322; keeps rising.
-      Explain with the bathtub rules why this is not a paradox.
-    </p>
-    <p class="problem-drills">Drills: stock-flow confusion in a live policy debate.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>CO&#8322; concentration is the stock; emissions are the inflow; natural absorption is the outflow.</li>
-        <li>A 20% smaller inflow that still exceeds the outflow leaves the net flow positive.</li>
-        <li>Positive net flow means the stock still rises &mdash; only more slowly.</li>
-        <li>The stock falls only when inflow drops below the absorption outflow.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
+<ol class="problem-list"><li class="problem"><p class="problem-ask">A tub holds 50 L. Water enters at 4 L/min and drains at 6 L/min. When
+      is the tub empty, and what single change holds it at 50 L?</p>
+<p class="problem-drills">Drills: the bathtub rules as arithmetic.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Net flow = inflow &minus; outflow = 4 &minus; 6 = &minus;2 L/min.</li>
+<li>The stock falls 2 L each minute: 50 / 2 = 25 minutes to empty.</li>
+<li>To hold steady, make net flow zero: raise inflow to 6 or cut the drain to 4.</li>
+<li>Either works &mdash; equilibrium cares only that the flows match.</li>
 </ol>
-
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Emissions are cut by 20% and atmospheric CO&#8322; keeps rising.
+      Explain with the bathtub rules why this is not a paradox.</p>
+<p class="problem-drills">Drills: stock-flow confusion in a live policy debate.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>CO&#8322; concentration is the stock; emissions are the inflow; natural absorption is the outflow.</li>
+<li>A 20% smaller inflow that still exceeds the outflow leaves the net flow positive.</li>
+<li>Positive net flow means the stock still rises &mdash; only more slowly.</li>
+<li>The stock falls only when inflow drops below the absorption outflow.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
 <h2>Sources</h2>
-
-<ul class="source-list">
-  <li>Donella Meadows, <cite>Thinking in Systems: A Primer</cite> &mdash; the canonical short treatment of stocks, flows, and boundaries.</li>
-  <li>John Sterman, <cite>Business Dynamics</cite> &mdash; the rigorous textbook version, with the stock-flow arithmetic done properly.</li>
-  <li>Peter Senge, <cite>The Fifth Discipline</cite> &mdash; structure-over-events applied to organizations.</li>
+<ul class="source-list"><li>Donella Meadows, <cite>Thinking in Systems: A Primer</cite> &mdash; the canonical short treatment of stocks, flows, and boundaries.</li>
+<li>John Sterman, <cite>Business Dynamics</cite> &mdash; the rigorous textbook version, with the stock-flow arithmetic done properly.</li>
+<li>Peter Senge, <cite>The Fifth Discipline</cite> &mdash; structure-over-events applied to organizations.</li>
 </ul>

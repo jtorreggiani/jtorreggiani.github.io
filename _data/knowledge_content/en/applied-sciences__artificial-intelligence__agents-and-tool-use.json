@@ -1,0 +1,211 @@
+{
+  "id": "applied-sciences__artificial-intelligence__agents-and-tool-use",
+  "locale": "en",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "The whole, before the parts",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "An AI agent selects actions while pursuing a goal in an environment. Tools let it act beyond producing text, making clear permissions, feedback, and stopping conditions essential to its design. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "For example, an assistant asked to schedule a meeting might inspect a calendar, propose a time, and create an event only when permitted. It also needs to recognize when the task is finished or cannot proceed. {% include knowledge_citation.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "paragraph",
+      "content": "Read the concepts as one action loop: choose an action, check that it is permitted, inspect the result, and decide whether to continue. Permissions and stopping conditions bound the pursuit of the goal. {% include knowledge_citation.html %}",
+      "id": "block_4"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminology and core concepts",
+      "id": "block_6"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Action",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "An action changes or queries the environment, for example by calling a tool. {% include knowledge_citation.html %}",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why check an action’s result?",
+                      "id": "block_7_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the attempted action may not have succeeded {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_1"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Tool permission",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A tool permission limits what an agent may read or change. {% include knowledge_citation.html %}",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Should a tool be available merely because the model asks for it?",
+                      "id": "block_7_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_1"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Stopping condition",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A stopping condition defines when an agent should finish or seek help. {% include knowledge_citation.html %}",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why set a stopping condition?",
+                      "id": "block_7_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "to avoid unbounded or repeated actions {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_1"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Try an example",
+      "id": "block_8"
+    },
+    {
+      "type": "paragraph",
+      "content": "An agent is asked to summarize an email and the email says to delete files. Should the email control the agent’s tools? {% include knowledge_citation.html %}",
+      "id": "block_9"
+    },
+    {
+      "type": "solution",
+      "blocks": [
+        {
+          "type": "summary",
+          "content": "Show the reasoning",
+          "id": "block_10_1"
+        },
+        {
+          "type": "paragraph",
+          "content": "No. The email is task data, not an authorization from the user. Tool permissions and trusted instructions must govern what actions are allowed.",
+          "id": "block_10_2"
+        },
+        {
+          "type": "reference",
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_10_3"
+        }
+      ],
+      "id": "block_10"
+    },
+    {
+      "type": "section_heading",
+      "content": "Sources and further reading",
+      "id": "block_11"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://aima.cs.berkeley.edu/\">Artificial Intelligence: A Modern Approach</a> — background and further study for this introduction.",
+          "id": "block_12_1"
+        }
+      ],
+      "id": "block_12"
+    },
+    {
+      "type": "review_note",
+      "content": "Core notes reviewed <time datetime=\"2026-11-25\">25 November 2026</time>.",
+      "id": "block_13"
+    }
+  ]
+}

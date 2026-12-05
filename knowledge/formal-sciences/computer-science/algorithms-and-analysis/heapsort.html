@@ -5,35 +5,30 @@ subdiscipline: computer-science
 topic: algorithms-and-analysis
 learning_path: heapsort
 title: Heapsort
-description: "Use a max-heap to place the largest remaining item at the end."
+description: Use a max-heap to place the largest remaining item at the end.
+lang: en
+knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/heapsort
 ---
-
+{% include knowledge_locale.html %}
 <h2 id="idea">The whole, before the parts</h2>
 <p>Heapsort orders a collection by repeatedly selecting its largest remaining value. It organizes the unfinished portion so that the next largest value stays easy to find. {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
 <p>A max-heap is an array representing a complete binary tree in which each parent is at least as large as its children. At index i, the children are at 2i + 1 and 2i + 2. The root is therefore the maximum. Build a heap, swap its root with the last unsorted value, shrink the heap boundary, and sift the new root downward until the heap property is restored. The sorted suffix grows from right to left. {% include knowledge_citation.html %}</p>
-
 {% include knowledge_study_sequence.html %}
-
 <h2 id="trace">Trace an example</h2>
-<figure>
-  <pre tabindex="0" aria-label="Worked trace for Heapsort">input             [4, 1, 3, 2]
+<figure><pre tabindex="0" aria-label="Worked trace for Heapsort">input             [4, 1, 3, 2]
 build max-heap    [4, 2, 3, 1]
 extract 4         [3, 2, 1 | 4]
 extract 3         [2, 1 | 3, 4]
 extract 2         [1 | 2, 3, 4]</pre>
-  <figcaption>The prefix is a heap, not a sorted list; the suffix is in its final sorted order.</figcaption>
+<figcaption>The prefix is a heap, not a sorted list; the suffix is in its final sorted order.</figcaption>
 </figure>
-
 <h2 id="code">Implement it in Python</h2>
 <p>Read the loop alongside the trace, then run this self-contained example with Python 3.
 The assertions show expected results. Inputs use ordinary Python lists and dictionaries;
 comparisons and numeric operations are assumed to behave normally. {% include knowledge_citation.html %}</p>
-<div class="code-example" tabindex="0" role="region" aria-label="Python implementation of Heapsort">
-{% highlight python %}
+<div class="code-example" tabindex="0" role="region" aria-label="Python implementation of Heapsort">{% highlight python %}
 def heapsort(values):
     def sift(root, end):
         while 2 * root + 1 < end:
@@ -57,40 +52,32 @@ assert heapsort([4, 1, 3, 2]) == [1, 2, 3, 4]
 assert heapsort([]) == []
 assert heapsort([2, 2, 1]) == [1, 2, 2]
 {% endhighlight %}
-
 <p class="code-reference">{% include knowledge_citation.html %}</p>
 </div>
-
 <h2 id="analysis">Analyze the cost</h2>
 <p>Bottom-up heap construction takes O(n) because most nodes have little distance to sift. Each of n extractions costs at most O(log n), giving O(n log n) worst-case time. This iterative in-place version uses O(1) extra space. It is not stable. {% include knowledge_citation.html %}</p>
 <h3>A mistake to watch for</h3>
 <p>The end boundary is exclusive. Sifting into the sorted suffix would move values already placed correctly. {% include knowledge_citation.html %}</p>
-
 <h2 id="practice">Practice and recall</h2>
-<ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">What is the first extraction from max-heap [9, 4, 7, 1]?</p>
-    <p>Work it out before opening the solution. {% include knowledge_citation.html %}</p>
-    <details class="problem-steps">
-      <summary>Show the reasoning</summary>
-      <ol>
-    <li>Swap the root 9 with the final value 1. The suffix now contains 9.</li>
-    <li>Compare root 1 with children 4 and 7; swap with 7.</li>
-    <li>The remaining heap is [7, 4, 1], followed by sorted suffix [9].</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">What is the first extraction from max-heap [9, 4, 7, 1]?</p>
+<p>Work it out before opening the solution. {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Show the reasoning</summary>
+<ol><li>Swap the root 9 with the final value 1. The suffix now contains 9.</li>
+<li>Compare root 1 with children 4 and 7; swap with 7.</li>
+<li>The remaining heap is [7, 4, 1], followed by sorted suffix [9].</li>
 </ol>
-<dl class="item-list">
-  <div class="item"><dt>Why is the maximum at the root of a max-heap?</dt><dd>Every parent is at least as large as its children. {% include knowledge_citation.html %}</dd></div>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+<dl class="item-list"><div class="item"><dt>Why is the maximum at the root of a max-heap?</dt>
+<dd>Every parent is at least as large as its children. {% include knowledge_citation.html %}</dd>
+</div>
 </dl>
 <p>To check your understanding, reproduce the implementation without looking, explain why
 its main step is safe, and test an edge case before moving to the next algorithm. {% include knowledge_citation.html %}</p>
-
 <h2>Sources</h2>
-<ul class="source-list">
-  <li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/">MIT OpenCourseWare: Introduction to Algorithms — lecture notes</a> — further study of the underlying algorithm and analysis.</li>
-  <li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein,
+<ul class="source-list"><li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/">MIT OpenCourseWare: Introduction to Algorithms — lecture notes</a> — further study of the underlying algorithm and analysis.</li>
+<li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein,
     <cite>Introduction to Algorithms</cite> — correctness arguments and complexity analysis.</li>
 </ul>

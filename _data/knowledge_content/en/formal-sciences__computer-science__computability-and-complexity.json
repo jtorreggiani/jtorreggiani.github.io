@@ -1,0 +1,1120 @@
+{
+  "id": "formal-sciences__computer-science__computability-and-complexity",
+  "locale": "en",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "The whole, before the parts",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "This topic draws the two great boundary lines of the field: between what\n  any algorithm can solve at all, and &mdash; within the solvable &mdash;\n  between what can be solved affordably and what cannot. The single idea\n  that carries both halves is the reduction: translating one problem into\n  another so that a solution to the second would solve the first. Reductions\n  let a single impossibility (the halting problem) condemn whole families of\n  problems, and a single hard problem (satisfiability) stand for thousands.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminology and core concepts",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "The Turing machine",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A Turing machine is the field's reference model of computation: a\n      finite control reading and writing one symbol at a time on an\n      unbounded tape &mdash; deliberately minimal, so that anything proved\n      impossible for it is impossible for want of ideas, not want of parts.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What are a Turing machine's two components?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a finite control and an unbounded tape {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why is the model kept so minimal?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "so impossibility results cannot blame missing features {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is unbounded in a Turing machine?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the tape; the control stays finite {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Does giving a Turing machine more tapes enlarge what it can compute?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; only, at most, how fast {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is a universal Turing machine?",
+                      "id": "block_5_1_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "one that runs any machine from its encoded description {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_5"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "The Church-Turing thesis",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "The Church-Turing thesis holds that everything effectively computable\n      is computable by a Turing machine; it is a thesis, not a theorem,\n      because \"effectively computable\" is informal &mdash; but every\n      mechanical model ever proposed has turned out exactly equivalent.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why is the Church-Turing thesis not a theorem?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "\"effectively computable\" is an informal notion {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What evidence supports the thesis?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "every proposed mechanical model proves equivalent {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does the thesis let an impossibility proof claim?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no algorithm at all exists, in any formalism {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Does a modern programming language outcompute a Turing machine?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; it computes exactly the same functions {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Decidable and recognizable",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A yes/no problem is <em>decidable</em> when some algorithm answers\n      correctly and halts on every input; it is merely\n      <em>recognizable</em> when an algorithm halts with yes on every yes\n      instance but may run forever on a no &mdash; a one-sided guarantee.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a decider do on every input?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "halts with the correct yes-or-no answer {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Where may a recognizer fail to halt?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "on no instances {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Is every decidable problem recognizable?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "yes &mdash; a decider is already a recognizer {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "If a problem and its complement are both recognizable, what follows?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "it is decidable &mdash; run both recognizers in parallel {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "The halting problem",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Whether a given program halts on a given input is undecidable: any\n      claimed decider can be fed a program built to do the opposite of\n      whatever the decider predicts about it, a self-reference that leaves\n      no consistent answer &mdash; possible only because programs are data.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the halting problem?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "decide whether a given program halts on a given input {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What move defeats every claimed halting decider?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a program that does the opposite of the prediction about itself {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What earlier idea makes that self-reference possible?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "programs are data, so a program can take itself as input {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Is the halting problem recognizable?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "yes &mdash; run the program and say yes if it halts {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Can a cleverer language make halting decidable?",
+                      "id": "block_5_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; the diagonal argument applies to any formalism {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_5"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Reductions",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Problem <var>A</var> reduces to problem <var>B</var> when an algorithm\n      can translate any instance of <var>A</var> into an instance of\n      <var>B</var> with the same answer; hardness then flows backwards\n      &mdash; if <var>A</var> is undecidable and <var>A</var> reduces to\n      <var>B</var>, then <var>B</var> is undecidable too.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a reduction from <var>A</var> to <var>B</var> provide?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a translation of <var>A</var>-instances to <var>B</var>-instances, answers preserved {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Which direction does hardness flow along a reduction?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "from the reduced problem to the target {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "If undecidable <var>A</var> reduces to <var>B</var>, what is <var>B</var>?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "undecidable {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "If <var>A</var> reduces to decidable <var>B</var>, what is <var>A</var>?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "decidable &mdash; translate, then decide {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the usual proof that a new problem is undecidable?",
+                      "id": "block_5_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "reduce the halting problem to it {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_5"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Rice's theorem",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Rice's theorem generalises the halting result: every non-trivial\n      question about what a program <em>computes</em> &mdash; its\n      input/output behaviour, rather than its text &mdash; is undecidable,\n      which is why perfect automatic verification of behaviour is off the\n      table.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What kind of question does Rice's theorem cover?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "non-trivial questions about a program's input/output behaviour {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does \"non-trivial\" mean there?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "some programs have the property and some do not {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Is \"does this program ever output 0?\" decidable?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; it is a non-trivial behavioural property {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Is \"is this program longer than 100 symbols?\" decidable?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "yes &mdash; it asks about the text, not the behaviour {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "P and NP",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Among decidable problems, <var>P</var> holds those solvable in time\n      polynomial in the input size &mdash; the formal rendering of\n      \"affordable\" &mdash; while <var>NP</var> holds those whose yes\n      instances can be <em>verified</em> in polynomial time given a\n      certificate; whether finding is ever as easy as checking is the open\n      <var>P</var> vs <var>NP</var> question.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does membership in <var>P</var> mean?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "solvable in polynomial time {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does membership in <var>NP</var> mean?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "yes instances checkable in polynomial time with a certificate {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Is <var>P</var> contained in <var>NP</var>?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "yes &mdash; a solver is its own checker {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the certificate for \"this number is composite\"?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a non-trivial factor {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the status of <var>P</var> = <var>NP</var>?",
+                      "id": "block_5_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "open &mdash; neither proved nor refuted {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_5"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "NP-completeness",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "An <var>NP</var>-complete problem is one in <var>NP</var> to which\n      every problem in <var>NP</var> reduces in polynomial time; the\n      Cook-Levin theorem showed Boolean satisfiability is such a problem, so\n      a polynomial algorithm for any one of them would collapse all of\n      <var>NP</var> into <var>P</var>.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What two conditions make a problem <var>NP</var>-complete?",
+                      "id": "block_5_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "it is in <var>NP</var>, and all of <var>NP</var> reduces to it {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What did the Cook-Levin theorem establish?",
+                      "id": "block_5_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "Boolean satisfiability is <var>NP</var>-complete {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What would a polynomial algorithm for one <var>NP</var>-complete problem imply?",
+                      "id": "block_5_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>P</var> = <var>NP</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How is a new problem shown <var>NP</var>-complete in practice?",
+                      "id": "block_5_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "reduce a known <var>NP</var>-complete problem to it {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does an <var>NP</var>-completeness proof tell a practitioner?",
+                      "id": "block_5_8_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "stop seeking an exact fast algorithm; change the goal {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_5"
+                }
+              ],
+              "id": "block_5_8_3"
+            }
+          ],
+          "id": "block_5_8"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Living with hardness",
+              "id": "block_5_9_1"
+            },
+            {
+              "type": "explanation",
+              "content": "An intractable problem is not a dead end: approximation algorithms\n      trade exactness for a provable bound, heuristics trade guarantees for\n      typical-case speed, and restricting the inputs often lands the special\n      case back in <var>P</var>.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_9_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does an approximation algorithm guarantee?",
+                      "id": "block_5_9_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "an answer provably within a bound of optimal {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a heuristic give up?",
+                      "id": "block_5_9_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the guarantee &mdash; it may fail on some inputs {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How can restricting inputs defeat hardness?",
+                      "id": "block_5_9_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the special case may lie in <var>P</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Does <var>NP</var>-completeness forbid solving large real instances?",
+                      "id": "block_5_9_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; real instances are often far from worst case {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_4"
+                }
+              ],
+              "id": "block_5_9_3"
+            }
+          ],
+          "id": "block_5_9"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problems that prove it",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Reconstruct the diagonal argument that no halting decider exists.",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: the self-reference move, step by step, until the contradiction is forced.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Suppose decider <var>H</var>(<var>p</var>, <var>x</var>) correctly answers whether program <var>p</var> halts on input <var>x</var>.",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Build <var>D</var>(<var>p</var>): ask <var>H</var>(<var>p</var>, <var>p</var>); if yes, loop forever; if no, halt.",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>D</var> is a legitimate program &mdash; programs are data, so <var>D</var> can be built and can receive itself.",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Run <var>D</var>(<var>D</var>). If <var>H</var> says it halts, <var>D</var> loops; if <var>H</var> says it loops, <var>D</var> halts.",
+                      "id": "block_7_1_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Either way <var>H</var> was wrong about <var>D</var>(<var>D</var>). No such <var>H</var> exists.",
+                      "id": "block_7_1_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Show that \"does program <var>p</var> halt on empty input?\" is undecidable, by reduction from the halting problem.",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: building the translation, then checking hardness flows the right way.",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Given any halting instance (<var>p</var>, <var>x</var>), construct program <var>q</var>: \"ignore my input; run <var>p</var> on the hard-coded <var>x</var>.\"",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "<var>q</var> halts on empty input exactly when <var>p</var> halts on <var>x</var> &mdash; answers are preserved.",
+                      "id": "block_7_2_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "The construction of <var>q</var> is itself an algorithm: paste <var>x</var> into a template.",
+                      "id": "block_7_2_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "So a decider for empty-input halting would decide the halting problem.",
+                      "id": "block_7_2_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "The halting problem is undecidable, so empty-input halting is too. Note the direction: the known-hard problem was reduced <em>to</em> the new one.",
+                      "id": "block_7_2_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_2_3_3"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Show that Boolean satisfiability is in <var>NP</var>.",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: the certificate-and-checker pattern that defines <var>NP</var> membership.",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "The problem: does some true/false assignment make a given formula true?",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Certificate: the satisfying assignment itself &mdash; one truth value per variable, linear in size.",
+                      "id": "block_7_3_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Checker: substitute the values and evaluate the formula, one pass over its symbols.",
+                      "id": "block_7_3_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Evaluation is polynomial in the formula's length, so yes instances verify in polynomial time: satisfiability is in <var>NP</var>.",
+                      "id": "block_7_3_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Nothing here finds the assignment &mdash; that gap between checking and finding is the whole question.",
+                      "id": "block_7_3_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_3_3_3"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Sources",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Michael Sipser, <cite>Introduction to the Theory of Computation</cite> &mdash; the standard treatment of decidability, reductions, and the classes.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Sanjeev Arora and Boaz Barak, <cite>Computational Complexity: A Modern Approach</cite> &mdash; the complexity half in full depth.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Michael Garey and David Johnson, <cite>Computers and Intractability</cite> &mdash; the classic guide to <var>NP</var>-completeness and its catalogue of problems.",
+          "id": "block_9_3"
+        },
+        {
+          "type": "list_item",
+          "content": "Charles Petzold, <cite>The Annotated Turing</cite> &mdash; Turing's 1936 paper read line by line.",
+          "id": "block_9_4"
+        }
+      ],
+      "id": "block_9"
+    }
+  ]
+}

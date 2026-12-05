@@ -1,0 +1,243 @@
+{
+  "id": "formal-sciences__computer-science__algorithms-and-analysis__fibonacci",
+  "locale": "en",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "idea"
+      },
+      "content": "The whole, before the parts",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "This path uses Fibonacci numbers to show how saving earlier answers avoids repeating work. The sequence gives a small example of a broader method: build a result from smaller results that are already known. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminology and core concepts",
+      "id": "block_4"
+    },
+    {
+      "type": "paragraph",
+      "content": "Dynamic programming solves overlapping subproblems once and reuses their answers. Fibonacci numbers start with F(0) = 0 and F(1) = 1, then F(n) = F(n - 1) + F(n - 2). Naive recursion recalculates the same values many times. Bottom-up tabulation fills a table from the base cases toward the requested index, so each addition uses answers already available. The table is deliberately kept here to make the subproblems visible. {% include knowledge_citation.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_study_sequence.html %}",
+      "id": "block_6"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "trace"
+      },
+      "content": "Trace an example",
+      "id": "block_7"
+    },
+    {
+      "type": "figure",
+      "blocks": [
+        {
+          "type": "code",
+          "attributes": {
+            "tabindex": "0",
+            "aria-label": "Worked trace for Fibonacci by Dynamic Programming"
+          },
+          "content": "index          0  1  2  3  4  5  6\nstored value   0  1  1  2  3  5  8\nF(4) reads F(3)=2 and F(2)=1, then stores 3\nF(5) reads F(4)=3 and F(3)=2, then stores 5\nF(6) reads F(5)=5 and F(4)=3, then stores 8",
+          "id": "block_8_1"
+        },
+        {
+          "type": "caption",
+          "content": "Each table entry is computed exactly once instead of being recomputed in many recursive branches.",
+          "id": "block_8_2"
+        }
+      ],
+      "id": "block_8"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "code"
+      },
+      "content": "Implement it in Python",
+      "id": "block_9"
+    },
+    {
+      "type": "paragraph",
+      "content": "Read the loop alongside the trace, then run this self-contained example with Python 3.\nThe assertions show expected results. Inputs use ordinary Python lists and dictionaries;\ncomparisons and numeric operations are assumed to behave normally. {% include knowledge_citation.html %}",
+      "id": "block_10"
+    },
+    {
+      "type": "group",
+      "attributes": {
+        "class": "code-example",
+        "tabindex": "0",
+        "role": "region",
+        "aria-label": "Python implementation of Fibonacci by Dynamic Programming"
+      },
+      "blocks": [
+        {
+          "type": "template",
+          "content": "{% highlight python %}\ndef fibonacci(n):\n    if not isinstance(n, int) or n < 0:\n        raise ValueError('n must be a non-negative integer')\n    if n < 2:\n        return n\n    table = [0] * (n + 1)\n    table[1] = 1\n    for i in range(2, n + 1):\n        table[i] = table[i - 1] + table[i - 2]\n    return table[n]\n\nassert fibonacci(6) == 8\nassert fibonacci(0) == 0\nassert fibonacci(1) == 1\n{% endhighlight %}",
+          "id": "block_11_1"
+        },
+        {
+          "type": "paragraph",
+          "attributes": {
+            "class": "code-reference"
+          },
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_11_2"
+        }
+      ],
+      "id": "block_11"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "analysis"
+      },
+      "content": "Analyze the cost",
+      "id": "block_12"
+    },
+    {
+      "type": "paragraph",
+      "content": "The table uses O(n) additions and O(n) stored numbers. Under the constant-cost arithmetic model this is O(n) time and space. Python integers grow with n: F(n) has Θ(n) bits, so this implementation takes O(n²) bit operations and O(n²) bits of table storage. Keeping just the last two values reduces the number of stored integers to O(1). {% include knowledge_citation.html %}",
+      "id": "block_13"
+    },
+    {
+      "type": "heading",
+      "content": "A mistake to watch for",
+      "id": "block_14"
+    },
+    {
+      "type": "paragraph",
+      "content": "A cache is useful only if each stored state has a precise meaning. Here the index fully identifies the subproblem. Do not confuse linear additions with constant-sized integer arithmetic for very large n. {% include knowledge_citation.html %}",
+      "id": "block_15"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "practice"
+      },
+      "content": "Practice and recall",
+      "id": "block_16"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "What two values are sufficient to compute F(7) after F(6)?",
+              "id": "block_17_1_1"
+            },
+            {
+              "type": "paragraph",
+              "content": "Work it out before opening the solution. {% include knowledge_citation.html %}",
+              "id": "block_17_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Show the reasoning",
+                  "id": "block_17_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Keep F(5) = 5 and F(6) = 8.",
+                      "id": "block_17_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Add them to obtain F(7) = 13.",
+                      "id": "block_17_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "For the next step retain 8 and 13; earlier values are no longer needed.",
+                      "id": "block_17_1_3_2_3"
+                    }
+                  ],
+                  "id": "block_17_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_17_1_3_3"
+                }
+              ],
+              "id": "block_17_1_3"
+            }
+          ],
+          "id": "block_17_1"
+        }
+      ],
+      "id": "block_17"
+    },
+    {
+      "type": "recall",
+      "blocks": [
+        {
+          "type": "recall_item",
+          "blocks": [
+            {
+              "type": "question",
+              "content": "What repeated work does the table eliminate?",
+              "id": "block_18_1_1"
+            },
+            {
+              "type": "answer",
+              "content": "Recomputing the same Fibonacci subproblem. {% include knowledge_citation.html %}",
+              "id": "block_18_1_2"
+            }
+          ],
+          "id": "block_18_1"
+        }
+      ],
+      "id": "block_18"
+    },
+    {
+      "type": "paragraph",
+      "content": "To check your understanding, reproduce the implementation without looking, explain why\nits main step is safe, and test an edge case before moving to the next algorithm. {% include knowledge_citation.html %}",
+      "id": "block_19"
+    },
+    {
+      "type": "section_heading",
+      "content": "Sources",
+      "id": "block_20"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/\">MIT OpenCourseWare: Introduction to Algorithms — lecture notes</a> — further study of the underlying algorithm and analysis.",
+          "id": "block_21_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein,\n    <cite>Introduction to Algorithms</cite> — correctness arguments and complexity analysis.",
+          "id": "block_21_2"
+        }
+      ],
+      "id": "block_21"
+    }
+  ]
+}

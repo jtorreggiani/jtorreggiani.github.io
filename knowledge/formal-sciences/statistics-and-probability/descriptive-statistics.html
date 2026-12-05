@@ -4,239 +4,261 @@ discipline: formal-sciences
 subdiscipline: statistics-and-probability
 topic: descriptive-statistics
 title: Descriptive Statistics
-description: "Notes on Descriptive Statistics in Joe Torreggiani's knowledge base: Summarizing data honestly: center, spread, and shape."
+description: 'Notes on Descriptive Statistics in Joe Torreggiani''s knowledge base:
+  Summarizing data honestly: center, spread, and shape.'
+lang: en
+knowledge_ref: formal-sciences/statistics-and-probability/descriptive-statistics
 ---
-
+{% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-
-<p>
-  Descriptive statistics is the craft of replacing a list of numbers too long
+<p>Descriptive statistics is the craft of replacing a list of numbers too long
   to read with a few numbers short enough to think with &mdash; without lying
   in the process. Every summary throws information away; the whole subject is
   knowing what each summary throws away, so you can tell when the discarded
   part was the story. The one habit worth more than any formula is looking at
   a picture of the data before trusting any number computed from it.
  {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
-
-<ol class="concept-list" role="list">
-  <li class="concept">
-    <h3 class="concept-title">Variables and observations</h3>
-    <p class="concept-claim">
-      A dataset is a table whose rows are observations &mdash; the things
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Variables and observations</h3>
+<p class="concept-claim">A dataset is a table whose rows are observations &mdash; the things
       measured &mdash; and whose columns are variables, the measurements
       taken on each; a variable is categorical when its values are labels
       and numerical when they are quantities.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>In a table of patients, what is one row?</dt><dd>one observation &mdash; one patient {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Is blood type categorical or numerical?</dt><dd>categorical {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Is a zip code a quantity?</dt><dd>no &mdash; it is a label wearing digits {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why can you not average a categorical variable?</dt><dd>its values are labels, not quantities {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The distribution of a variable</h3>
-    <p class="concept-claim">
-      The distribution of a variable is the pattern of which values occur and
+<dl class="item-list"><div class="item"><dt>In a table of patients, what is one row?</dt>
+<dd>one observation &mdash; one patient {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is blood type categorical or numerical?</dt>
+<dd>categorical {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is a zip code a quantity?</dt>
+<dd>no &mdash; it is a label wearing digits {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why can you not average a categorical variable?</dt>
+<dd>its values are labels, not quantities {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The distribution of a variable</h3>
+<p class="concept-claim">The distribution of a variable is the pattern of which values occur and
       how often; a histogram draws it by cutting the range into bins and
       stacking a bar per bin, and it is the picture to look at first.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does a variable's distribution record?</dt><dd>which values occur and how often {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does one bar of a histogram show?</dt><dd>how many observations fall in that bin {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does changing the bin width change?</dt><dd>how much detail the histogram shows {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why look at the histogram before computing summaries?</dt><dd>summaries hide shape; the picture shows it {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The mean, and what pulls it</h3>
-    <p class="concept-claim">
-      The mean is the sum of the values divided by their count &mdash; the
+<dl class="item-list"><div class="item"><dt>What does a variable's distribution record?</dt>
+<dd>which values occur and how often {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does one bar of a histogram show?</dt>
+<dd>how many observations fall in that bin {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does changing the bin width change?</dt>
+<dd>how much detail the histogram shows {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why look at the histogram before computing summaries?</dt>
+<dd>summaries hide shape; the picture shows it {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The mean, and what pulls it</h3>
+<p class="concept-claim">The mean is the sum of the values divided by their count &mdash; the
       balance point of the distribution &mdash; and an outlier, a value far
       from the rest, pulls it the way a weight far out on a seesaw does.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the mean of 2, 4, 9?</dt><dd>5 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the mean, pictured on the histogram?</dt><dd>the balance point {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why does one billionaire move a town's mean income so much?</dt><dd>the mean weighs each value by its size {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>If every value increases by 10, what happens to the mean?</dt><dd>it increases by 10 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>If every value doubles, what happens to the mean?</dt><dd>it doubles {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Median and quantiles</h3>
-    <p class="concept-claim">
-      The median is the middle value once the data are sorted &mdash; half
+<dl class="item-list"><div class="item"><dt>What is the mean of 2, 4, 9?</dt>
+<dd>5 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the mean, pictured on the histogram?</dt>
+<dd>the balance point {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does one billionaire move a town's mean income so much?</dt>
+<dd>the mean weighs each value by its size {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>If every value increases by 10, what happens to the mean?</dt>
+<dd>it increases by 10 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>If every value doubles, what happens to the mean?</dt>
+<dd>it doubles {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Median and quantiles</h3>
+<p class="concept-claim">The median is the middle value once the data are sorted &mdash; half
       below, half above &mdash; and the quartiles cut the sorted data into
       quarters; because they only count positions, outliers barely move them.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the median of 1, 3, 7, 9, 40?</dt><dd>7 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How is the median found for an even count?</dt><dd>average the two middle values {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why is the median resistant to outliers?</dt><dd>it uses only the order, not the sizes {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What fraction of the data lies below the third quartile?</dt><dd>three quarters {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Which is the better "typical income" summary, mean or median?</dt><dd>the median &mdash; incomes have extreme high values {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Spread: variance and standard deviation</h3>
-    <p class="concept-claim">
-      The variance is the mean of the squared deviations from the mean, and
+<dl class="item-list"><div class="item"><dt>What is the median of 1, 3, 7, 9, 40?</dt>
+<dd>7 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How is the median found for an even count?</dt>
+<dd>average the two middle values {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is the median resistant to outliers?</dt>
+<dd>it uses only the order, not the sizes {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What fraction of the data lies below the third quartile?</dt>
+<dd>three quarters {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which is the better "typical income" summary, mean or median?</dt>
+<dd>the median &mdash; incomes have extreme high values {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Spread: variance and standard deviation</h3>
+<p class="concept-claim">The variance is the mean of the squared deviations from the mean, and
       the standard deviation is its square root &mdash; a typical distance
       from the mean, back in the data's own units.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is a deviation?</dt><dd>a value minus the mean {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why square the deviations before averaging?</dt><dd>otherwise they sum to zero {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why take the square root at the end?</dt><dd>to return to the original units {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does a standard deviation of zero mean?</dt><dd>every value is identical {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>If every value doubles, what happens to the standard deviation?</dt><dd>it doubles {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>If 10 is added to every value, what happens to the standard deviation?</dt><dd>nothing {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Interquartile range and the boxplot</h3>
-    <p class="concept-claim">
-      The interquartile range (IQR) is the distance between the first and
+<dl class="item-list"><div class="item"><dt>What is a deviation?</dt>
+<dd>a value minus the mean {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why square the deviations before averaging?</dt>
+<dd>otherwise they sum to zero {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why take the square root at the end?</dt>
+<dd>to return to the original units {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a standard deviation of zero mean?</dt>
+<dd>every value is identical {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>If every value doubles, what happens to the standard deviation?</dt>
+<dd>it doubles {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>If 10 is added to every value, what happens to the standard deviation?</dt>
+<dd>nothing {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Interquartile range and the boxplot</h3>
+<p class="concept-claim">The interquartile range (IQR) is the distance between the first and
       third quartiles &mdash; the spread of the middle half &mdash; and the
       boxplot draws median, quartiles, and flagged outliers in one glance.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does the box of a boxplot span?</dt><dd>first quartile to third quartile {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the line inside the box?</dt><dd>the median {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the usual fence for flagging an outlier?</dt><dd>more than 1.5 &times; IQR beyond a quartile {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why pair IQR with the median rather than the mean?</dt><dd>both are order-based and outlier-resistant {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Shape: skew and modes</h3>
-    <p class="concept-claim">
-      A distribution is skewed when one tail stretches farther than the other
+<dl class="item-list"><div class="item"><dt>What does the box of a boxplot span?</dt>
+<dd>first quartile to third quartile {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the line inside the box?</dt>
+<dd>the median {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the usual fence for flagging an outlier?</dt>
+<dd>more than 1.5 &times; IQR beyond a quartile {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why pair IQR with the median rather than the mean?</dt>
+<dd>both are order-based and outlier-resistant {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Shape: skew and modes</h3>
+<p class="concept-claim">A distribution is skewed when one tail stretches farther than the other
       &mdash; right-skewed means a long right tail &mdash; and a mode is a
       peak; two peaks usually mean two populations mixed together.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Which way is income skewed?</dt><dd>right &mdash; a long tail of high values {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>In a right-skewed distribution, which is larger, mean or median?</dt><dd>the mean {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does a two-peaked histogram usually signal?</dt><dd>two different groups mixed in one dataset {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When do mean and median roughly agree?</dt><dd>when the distribution is symmetric {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Standard units and z-scores</h3>
-    <p class="concept-claim">
-      A z-score restates a value as how many standard deviations it sits above
+<dl class="item-list"><div class="item"><dt>Which way is income skewed?</dt>
+<dd>right &mdash; a long tail of high values {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>In a right-skewed distribution, which is larger, mean or median?</dt>
+<dd>the mean {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a two-peaked histogram usually signal?</dt>
+<dd>two different groups mixed in one dataset {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When do mean and median roughly agree?</dt>
+<dd>when the distribution is symmetric {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Standard units and z-scores</h3>
+<p class="concept-claim">A z-score restates a value as how many standard deviations it sits above
       or below the mean, which is what makes scores from different scales
       comparable at all.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the z-score formula?</dt><dd>(value &minus; mean) / standard deviation {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does a z-score of &minus;2 mean?</dt><dd>two standard deviations below the mean {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What are the mean and standard deviation of z-scores?</dt><dd>0 and 1 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why convert two exam scores to z-scores before comparing?</dt><dd>it removes the difference in scale {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Correlation as a summary of a scatter</h3>
-    <p class="concept-claim">
-      A scatterplot plots two numerical variables against each other, and the
+<dl class="item-list"><div class="item"><dt>What is the z-score formula?</dt>
+<dd>(value &minus; mean) / standard deviation {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a z-score of &minus;2 mean?</dt>
+<dd>two standard deviations below the mean {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What are the mean and standard deviation of z-scores?</dt>
+<dd>0 and 1 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why convert two exam scores to z-scores before comparing?</dt>
+<dd>it removes the difference in scale {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Correlation as a summary of a scatter</h3>
+<p class="concept-claim">A scatterplot plots two numerical variables against each other, and the
       correlation coefficient <var>r</var> summarizes how tightly the cloud
       hugs a straight line, from &minus;1 to +1 &mdash; it measures linear
       association and nothing else.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does <var>r</var> = +1 mean?</dt><dd>the points lie exactly on a rising line {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does <var>r</var> near 0 mean?</dt><dd>no linear association {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Can <var>r</var> be 0 while the variables are strongly related?</dt><dd>yes &mdash; if the relation is curved {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Does changing units change <var>r</var>?</dt><dd>no &mdash; it is computed from z-scores {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What single outlier can do to <var>r</var>?</dt><dd>move it drastically {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
+<dl class="item-list"><div class="item"><dt>What does <var>r</var> = +1 mean?</dt>
+<dd>the points lie exactly on a rising line {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does <var>r</var> near 0 mean?</dt>
+<dd>no linear association {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Can <var>r</var> be 0 while the variables are strongly related?</dt>
+<dd>yes &mdash; if the relation is curved {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does changing units change <var>r</var>?</dt>
+<dd>no &mdash; it is computed from z-scores {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What single outlier can do to <var>r</var>?</dt>
+<dd>move it drastically {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
 </ol>
-
 <h2>Problems that prove it</h2>
-
-<ol class="problem-list">
-
-  <li class="problem">
-    <p class="problem-ask">Compute the standard deviation of 2, 4, 6, 8 (treating it as the whole population).</p>
-    <p class="problem-drills">Drills: deviations, squaring, averaging, and the root, by hand.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Mean = (2 + 4 + 6 + 8)/4 = 5.</li>
-        <li>Deviations: &minus;3, &minus;1, 1, 3.</li>
-        <li>Squares: 9, 1, 1, 9; their mean is 20/4 = 5.</li>
-        <li>Standard deviation = &radic;5 &asymp; 2.24.</li>
-        <li>Check the units: 2.24 is in the data's units, 5 is in squared units.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">Ana scored 82 on a test with mean 70 and standard deviation 8; Ben scored 90 on a test with mean 80 and standard deviation 10. Who did better relative to their class?</p>
-    <p class="problem-drills">Drills: z-scores as the common scale.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Ana: <var>z</var> = (82 &minus; 70)/8 = 1.5.</li>
-        <li>Ben: <var>z</var> = (90 &minus; 80)/10 = 1.0.</li>
-        <li>Ana sits 1.5 standard deviations above her class, Ben only 1.0.</li>
-        <li>Ana did better relative to her class, despite the lower raw score.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">For the data 1, 2, 2, 3, 4, 5, 6, 9, 24, find the quartiles, the IQR, and decide whether 24 is flagged as an outlier.</p>
-    <p class="problem-drills">Drills: the 1.5 &times; IQR fence in action.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Nine sorted values; the median is the 5th: 4.</li>
-        <li>Lower half 1, 2, 2, 3: first quartile = 2. Upper half 5, 6, 9, 24: third quartile = 7.5.</li>
-        <li>IQR = 7.5 &minus; 2 = 5.5.</li>
-        <li>Fence: 7.5 + 1.5 &times; 5.5 = 15.75.</li>
-        <li>24 &gt; 15.75, so 24 is flagged as an outlier.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">A firm reports that average employee pay rose 12% in a year when every salary was frozen. Explain how.</p>
-    <p class="problem-drills">Drills: reading a mean as a claim about composition, not just values.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>The mean depends on who is in the dataset as well as on the values.</li>
-        <li>If low-paid employees left, the remaining salaries average higher.</li>
-        <li>No individual's pay changed; the composition of the rows did.</li>
-        <li>Moral: ask whether the observations changed before believing the summary moved.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Compute the standard deviation of 2, 4, 6, 8 (treating it as the whole population).</p>
+<p class="problem-drills">Drills: deviations, squaring, averaging, and the root, by hand.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Mean = (2 + 4 + 6 + 8)/4 = 5.</li>
+<li>Deviations: &minus;3, &minus;1, 1, 3.</li>
+<li>Squares: 9, 1, 1, 9; their mean is 20/4 = 5.</li>
+<li>Standard deviation = &radic;5 &asymp; 2.24.</li>
+<li>Check the units: 2.24 is in the data's units, 5 is in squared units.</li>
 </ol>
-
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Ana scored 82 on a test with mean 70 and standard deviation 8; Ben scored 90 on a test with mean 80 and standard deviation 10. Who did better relative to their class?</p>
+<p class="problem-drills">Drills: z-scores as the common scale.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Ana: <var>z</var> = (82 &minus; 70)/8 = 1.5.</li>
+<li>Ben: <var>z</var> = (90 &minus; 80)/10 = 1.0.</li>
+<li>Ana sits 1.5 standard deviations above her class, Ben only 1.0.</li>
+<li>Ana did better relative to her class, despite the lower raw score.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">For the data 1, 2, 2, 3, 4, 5, 6, 9, 24, find the quartiles, the IQR, and decide whether 24 is flagged as an outlier.</p>
+<p class="problem-drills">Drills: the 1.5 &times; IQR fence in action.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Nine sorted values; the median is the 5th: 4.</li>
+<li>Lower half 1, 2, 2, 3: first quartile = 2. Upper half 5, 6, 9, 24: third quartile = 7.5.</li>
+<li>IQR = 7.5 &minus; 2 = 5.5.</li>
+<li>Fence: 7.5 + 1.5 &times; 5.5 = 15.75.</li>
+<li>24 &gt; 15.75, so 24 is flagged as an outlier.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">A firm reports that average employee pay rose 12% in a year when every salary was frozen. Explain how.</p>
+<p class="problem-drills">Drills: reading a mean as a claim about composition, not just values.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>The mean depends on who is in the dataset as well as on the values.</li>
+<li>If low-paid employees left, the remaining salaries average higher.</li>
+<li>No individual's pay changed; the composition of the rows did.</li>
+<li>Moral: ask whether the observations changed before believing the summary moved.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
 <h2>Sources</h2>
-
-<ul class="source-list">
-  <li>David Freedman, Robert Pisani, and Roger Purves, <cite>Statistics</cite> &mdash; the standard units and histogram treatment these notes follow.</li>
-  <li>John Tukey, <cite>Exploratory Data Analysis</cite> &mdash; the case for looking at the data before summarizing it.</li>
-  <li>Darrell Huff, <cite>How to Lie with Statistics</cite> &mdash; the catalogue of what each summary hides.</li>
+<ul class="source-list"><li>David Freedman, Robert Pisani, and Roger Purves, <cite>Statistics</cite> &mdash; the standard units and histogram treatment these notes follow.</li>
+<li>John Tukey, <cite>Exploratory Data Analysis</cite> &mdash; the case for looking at the data before summarizing it.</li>
+<li>Darrell Huff, <cite>How to Lie with Statistics</cite> &mdash; the catalogue of what each summary hides.</li>
 </ul>

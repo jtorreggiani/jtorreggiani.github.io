@@ -16,7 +16,7 @@
   function setNavOpen(isOpen) {
     nav.classList.toggle('nav-open', isOpen);
     navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    navToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    navToggle.setAttribute('aria-label', isOpen ? navToggle.dataset.closeLabel : navToggle.dataset.openLabel);
   }
 
   if (nav && navToggle) {
@@ -90,7 +90,7 @@
     // Describes the destination, matching the icon shown.
     themeToggle.setAttribute(
       'aria-label',
-      currentTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+      currentTheme() === 'dark' ? themeToggle.dataset.lightLabel : themeToggle.dataset.darkLabel
     );
   }
 

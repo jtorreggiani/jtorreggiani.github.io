@@ -4,13 +4,14 @@ discipline: formal-sciences
 subdiscipline: mathematics
 topic: discrete-mathematics
 title: Discrete Mathematics
-description: "Notes on Discrete Mathematics in Joe Torreggiani's knowledge base: Sets, combinatorics, recursion, and graphs."
+description: 'Notes on Discrete Mathematics in Joe Torreggiani''s knowledge base:
+  Sets, combinatorics, recursion, and graphs.'
+lang: en
+knowledge_ref: formal-sciences/mathematics/discrete-mathematics
 ---
-
+{% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-
-<p>
-  Discrete mathematics is what is left of mathematics when continuity is
+<p>Discrete mathematics is what is left of mathematics when continuity is
   removed: finite and countable structures, counted and proved about rather
   than measured. It is the native mathematics of computation, because a
   computer's states are discrete, and it is the first place where proof becomes
@@ -19,301 +20,313 @@ description: "Notes on Discrete Mathematics in Joe Torreggiani's knowledge base:
   space. The subject divides into three jobs: proving, counting, and
   representing structure as a graph.
  {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
-
-<ol class="concept-list" role="list">
-  <li class="concept">
-    <h3 class="concept-title">Sets, relations, functions</h3>
-    <p class="concept-claim">
-      The common vocabulary of the subject: a relation is a set of pairs, and a
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Sets, relations, functions</h3>
+<p class="concept-claim">The common vocabulary of the subject: a relation is a set of pairs, and a
       function is a relation that assigns exactly one output per input.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the cardinality of the power set of an <var>n</var>-element set?</dt><dd><var>2&#8319;</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What makes a function injective?</dt><dd>distinct inputs give distinct outputs {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What makes a function surjective?</dt><dd>every element of the codomain is hit {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a bijection?</dt><dd>injective and surjective at once {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What three properties define an equivalence relation?</dt><dd>reflexive, symmetric, transitive {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does an equivalence relation induce on its set?</dt><dd>a partition into classes {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Proof techniques</h3>
-    <p class="concept-claim">
-      Three methods carry nearly every proof here: direct, contradiction, and
+<dl class="item-list"><div class="item"><dt>What is the cardinality of the power set of an <var>n</var>-element set?</dt>
+<dd><var>2&#8319;</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What makes a function injective?</dt>
+<dd>distinct inputs give distinct outputs {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What makes a function surjective?</dt>
+<dd>every element of the codomain is hit {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a bijection?</dt>
+<dd>injective and surjective at once {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What three properties define an equivalence relation?</dt>
+<dd>reflexive, symmetric, transitive {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does an equivalence relation induce on its set?</dt>
+<dd>a partition into classes {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Proof techniques</h3>
+<p class="concept-claim">Three methods carry nearly every proof here: direct, contradiction, and
       induction &mdash; and knowing which to reach for is most of the skill.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does a proof by contradiction assume?</dt><dd>the negation of the claim, then derives an absurdity {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the contrapositive of "if P then Q"?</dt><dd>if not Q then not P {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Is the contrapositive logically equivalent to the original?</dt><dd>yes {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Which part of induction establishes the first case?</dt><dd>the base case {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What must the inductive step prove?</dt><dd>if the claim holds for n, it holds for n + 1 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does the inductive step prove?</dt><dd>that the claim at <var>n</var> forces it at <var>n+1</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does strong induction assume in the step?</dt><dd>the claim for all smaller cases, not just the previous one {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a counterexample enough to do?</dt><dd>refute a universal claim outright {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Counting</h3>
-    <p class="concept-claim">
-      Two rules &mdash; multiply independent choices, add exclusive cases
+<dl class="item-list"><div class="item"><dt>What does a proof by contradiction assume?</dt>
+<dd>the negation of the claim, then derives an absurdity {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the contrapositive of "if P then Q"?</dt>
+<dd>if not Q then not P {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is the contrapositive logically equivalent to the original?</dt>
+<dd>yes {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which part of induction establishes the first case?</dt>
+<dd>the base case {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What must the inductive step prove?</dt>
+<dd>if the claim holds for n, it holds for n + 1 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does the inductive step prove?</dt>
+<dd>that the claim at <var>n</var> forces it at <var>n+1</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does strong induction assume in the step?</dt>
+<dd>the claim for all smaller cases, not just the previous one {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a counterexample enough to do?</dt>
+<dd>refute a universal claim outright {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Counting</h3>
+<p class="concept-claim">Two rules &mdash; multiply independent choices, add exclusive cases
       &mdash; generate permutations and combinations; the hard part is deciding
       whether order matters.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does the product rule count?</dt><dd>sequences of independent choices, multiplied {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How many ways to order <var>n</var> distinct items?</dt><dd><var>n!</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does <var>C(n,k)</var> count?</dt><dd>unordered <var>k</var>-subsets of <var>n</var> items {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the formula for <var>C(n,k)</var>?</dt><dd><var>n! / (k!(n-k)!)</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why is <var>C(n,k) = C(n,n-k)</var>?</dt><dd>choosing what to keep is choosing what to leave {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When do you use permutations rather than combinations?</dt><dd>when order distinguishes the outcomes {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How many binary strings of length <var>n</var> are there?</dt><dd><var>2&#8319;</var> {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Inclusion&ndash;exclusion and pigeonhole</h3>
-    <p class="concept-claim">
-      Two counting arguments with outsized reach: one corrects for
+<dl class="item-list"><div class="item"><dt>What does the product rule count?</dt>
+<dd>sequences of independent choices, multiplied {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How many ways to order <var>n</var> distinct items?</dt>
+<dd><var>n!</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does <var>C(n,k)</var> count?</dt>
+<dd>unordered <var>k</var>-subsets of <var>n</var> items {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the formula for <var>C(n,k)</var>?</dt>
+<dd><var>n! / (k!(n-k)!)</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is <var>C(n,k) = C(n,n-k)</var>?</dt>
+<dd>choosing what to keep is choosing what to leave {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When do you use permutations rather than combinations?</dt>
+<dd>when order distinguishes the outcomes {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How many binary strings of length <var>n</var> are there?</dt>
+<dd><var>2&#8319;</var> {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Inclusion&ndash;exclusion and pigeonhole</h3>
+<p class="concept-claim">Two counting arguments with outsized reach: one corrects for
       double-counting, the other proves existence without constructing
       anything.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the inclusion&ndash;exclusion formula for two sets?</dt><dd><var>|A &cup; B| = |A| + |B| - |A &cap; B|</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does the pigeonhole principle state?</dt><dd><var>n+1</var> items in <var>n</var> boxes force a box with two {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What kind of conclusion does pigeonhole give?</dt><dd>existence, with no construction {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why must 13 people share a birth month?</dt><dd>13 items, 12 boxes {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Recurrences</h3>
-    <p class="concept-claim">
-      A recurrence defines a sequence by its own earlier terms, which is what a
+<dl class="item-list"><div class="item"><dt>What is the inclusion&ndash;exclusion formula for two sets?</dt>
+<dd><var>|A &cup; B| = |A| + |B| - |A &cap; B|</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does the pigeonhole principle state?</dt>
+<dd><var>n+1</var> items in <var>n</var> boxes force a box with two {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What kind of conclusion does pigeonhole give?</dt>
+<dd>existence, with no construction {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why must 13 people share a birth month?</dt>
+<dd>13 items, 12 boxes {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Recurrences</h3>
+<p class="concept-claim">A recurrence defines a sequence by its own earlier terms, which is what a
       recursive algorithm's cost looks like written down.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is a recurrence relation?</dt><dd>a definition of each term from earlier ones {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What recurrence defines the Fibonacci sequence?</dt><dd><var>F(n) = F(n-1) + F(n-2)</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does a closed form give you that a recurrence does not?</dt><dd>the term without computing all the earlier ones {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the recurrence for binary search's comparison count?</dt><dd><var>T(n) = T(n/2) + 1</var> {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Graphs</h3>
-    <p class="concept-claim">
-      A graph is vertices plus edges, and that is enough to model roads,
+<dl class="item-list"><div class="item"><dt>What is a recurrence relation?</dt>
+<dd>a definition of each term from earlier ones {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What recurrence defines the Fibonacci sequence?</dt>
+<dd><var>F(n) = F(n-1) + F(n-2)</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a closed form give you that a recurrence does not?</dt>
+<dd>the term without computing all the earlier ones {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the recurrence for binary search's comparison count?</dt>
+<dd><var>T(n) = T(n/2) + 1</var> {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Graphs</h3>
+<p class="concept-claim">A graph is vertices plus edges, and that is enough to model roads,
       dependencies, friendships, and circuits &mdash; which is why graph
       theorems pay off far outside mathematics.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the degree of a vertex?</dt><dd>the number of edges meeting it {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does the handshake lemma state?</dt><dd>the degrees sum to twice the number of edges {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a tree?</dt><dd>a connected graph with no cycles {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How many edges does a tree on <var>n</var> vertices have?</dt><dd><var>n - 1</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When does a connected graph have an Euler circuit?</dt><dd>when every vertex has even degree {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a bipartite graph?</dt><dd>one whose vertices split into two sides with no edge inside a side {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does a topological order require of a graph?</dt><dd>that it be directed and acyclic {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Modular arithmetic</h3>
-    <p class="concept-claim">
-      Arithmetic on remainders is a consistent system in its own right, and it
+<dl class="item-list"><div class="item"><dt>What is the degree of a vertex?</dt>
+<dd>the number of edges meeting it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does the handshake lemma state?</dt>
+<dd>the degrees sum to twice the number of edges {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a tree?</dt>
+<dd>a connected graph with no cycles {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How many edges does a tree on <var>n</var> vertices have?</dt>
+<dd><var>n - 1</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When does a connected graph have an Euler circuit?</dt>
+<dd>when every vertex has even degree {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a bipartite graph?</dt>
+<dd>one whose vertices split into two sides with no edge inside a side {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a topological order require of a graph?</dt>
+<dd>that it be directed and acyclic {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Modular arithmetic</h3>
+<p class="concept-claim">Arithmetic on remainders is a consistent system in its own right, and it
       is the arithmetic hashing, checksums, and public-key cryptography run on.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does <var>a &equiv; b (mod n)</var> mean?</dt><dd><var>n</var> divides <var>a - b</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is <var>17 mod 5</var>?</dt><dd>2 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When does <var>a</var> have a multiplicative inverse mod <var>n</var>?</dt><dd>when <var>gcd(a,n) = 1</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does Fermat's little theorem state for prime <var>p</var>?</dt><dd><var>a<sup>p-1</sup> &equiv; 1 (mod p)</var> when <var>p</var> does not divide <var>a</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does the Euclidean algorithm compute?</dt><dd>the GCD, by repeated remainder {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Boolean algebra</h3>
-    <p class="concept-claim">
-      The algebra of true and false, identical in structure to propositional
+<dl class="item-list"><div class="item"><dt>What does <var>a &equiv; b (mod n)</var> mean?</dt>
+<dd><var>n</var> divides <var>a - b</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is <var>17 mod 5</var>?</dt>
+<dd>2 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When does <var>a</var> have a multiplicative inverse mod <var>n</var>?</dt>
+<dd>when <var>gcd(a,n) = 1</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does Fermat's little theorem state for prime <var>p</var>?</dt>
+<dd><var>a<sup>p-1</sup> &equiv; 1 (mod p)</var> when <var>p</var> does not divide <var>a</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does the Euclidean algorithm compute?</dt>
+<dd>the GCD, by repeated remainder {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Boolean algebra</h3>
+<p class="concept-claim">The algebra of true and false, identical in structure to propositional
       logic and to the gates in a circuit.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does De Morgan's law say about <var>&not;(A &and; B)</var>?</dt><dd>it equals <var>&not;A &or; &not;B</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Which Boolean operation is equivalent to implication?</dt><dd><var>&not;A &or; B</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How many rows does a truth table with <var>n</var> variables have?</dt><dd><var>2&#8319;</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a tautology?</dt><dd>a formula true under every assignment {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Asymptotic growth</h3>
-    <p class="concept-claim">
-      Big-O discards constants to compare how cost grows, which is the only
+<dl class="item-list"><div class="item"><dt>What does De Morgan's law say about <var>&not;(A &and; B)</var>?</dt>
+<dd>it equals <var>&not;A &or; &not;B</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which Boolean operation is equivalent to implication?</dt>
+<dd><var>&not;A &or; B</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How many rows does a truth table with <var>n</var> variables have?</dt>
+<dd><var>2&#8319;</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a tautology?</dt>
+<dd>a formula true under every assignment {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Asymptotic growth</h3>
+<p class="concept-claim">Big-O discards constants to compare how cost grows, which is the only
       comparison that survives faster hardware.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does <var>O(f)</var> bound?</dt><dd>growth from above, up to a constant factor {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Which grows faster, <var>n log n</var> or <var>n&sup2;</var>?</dt><dd><var>n&sup2;</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the complexity of binary search?</dt><dd><var>O(log n)</var> {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why are constant factors dropped?</dt><dd>they do not change which function eventually dominates {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
+<dl class="item-list"><div class="item"><dt>What does <var>O(f)</var> bound?</dt>
+<dd>growth from above, up to a constant factor {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which grows faster, <var>n log n</var> or <var>n&sup2;</var>?</dt>
+<dd><var>n&sup2;</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the complexity of binary search?</dt>
+<dd><var>O(log n)</var> {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why are constant factors dropped?</dt>
+<dd>they do not change which function eventually dominates {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
 </ol>
-
 <h2>Problems that prove it</h2>
-
-<ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">Prove by induction that <var>1 + 2 + &hellip; + n = n(n+1)/2</var>.</p>
-    <p class="problem-drills">Drills: the shape of an induction proof, which never varies.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Base case <var>n = 1</var>: left side 1, right side 1(2)/2 = 1. &#10003;</li>
-        <li>Assume it holds for <var>n = k</var>: <var>1 + &hellip; + k = k(k+1)/2</var>.</li>
-        <li>Add <var>k+1</var> to both sides: <var>k(k+1)/2 + (k+1)</var>.</li>
-        <li>Factor: <var>(k+1)(k/2 + 1) = (k+1)(k+2)/2</var>.</li>
-        <li>That is the formula at <var>n = k+1</var>, so it holds for all <var>n &ge; 1</var>.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">Prove that <var>&radic;2</var> is irrational.</p>
-    <p class="problem-drills">Drills: contradiction, plus unique factorisation doing real work.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Suppose <var>&radic;2 = p/q</var> in lowest terms.</li>
-        <li>Then <var>p&sup2; = 2q&sup2;</var>, so <var>p&sup2;</var> is even, so <var>p</var> is even.</li>
-        <li>Write <var>p = 2m</var>: then <var>4m&sup2; = 2q&sup2;</var>, so <var>q&sup2; = 2m&sup2;</var>, so <var>q</var> is even too.</li>
-        <li>But <var>p/q</var> was in lowest terms &mdash; contradiction.</li>
-        <li>So no such fraction exists.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      How many five-card hands from a 52-card deck contain exactly two aces?
-    </p>
-    <p class="problem-drills">Drills: splitting a count into independent choices, order not mattering.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Choose 2 of the 4 aces: <var>C(4,2) = 6</var>.</li>
-        <li>Choose 3 of the 48 non-aces: <var>C(48,3) = 17,296</var>.</li>
-        <li>The choices are independent, so multiply: <var>6 &times; 17,296 = 103,776</var>.</li>
-        <li>Sanity check: it is a small fraction of <var>C(52,5) = 2,598,960</var>, about 4%. &#10003;</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      Of 100 students, 60 study French, 45 study German, and 20 study both. How
-      many study neither?
-    </p>
-    <p class="problem-drills">Drills: inclusion&ndash;exclusion, then complementing.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Either language: <var>60 + 45 - 20 = 85</var>.</li>
-        <li>Neither: <var>100 - 85 = 15</var>.</li>
-        <li>The subtraction of 20 is the whole point &mdash; without it the 20 are counted twice.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      Prove that in any group of six people, some three are mutual
-      acquaintances or some three are mutual strangers.
-    </p>
-    <p class="problem-drills">Drills: pigeonhole on a graph &mdash; existence without construction.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Model people as vertices, acquaintance as a red edge, strangeness as blue; every pair gets one colour.</li>
-        <li>Pick a person; they have five edges, so by pigeonhole at least three share a colour &mdash; say red, to <var>A</var>, <var>B</var>, <var>C</var>.</li>
-        <li>If any pair among <var>A</var>, <var>B</var>, <var>C</var> is red, that pair plus the original person is a red triangle.</li>
-        <li>If no pair among them is red, then <var>A</var>, <var>B</var>, <var>C</var> form a blue triangle.</li>
-        <li>Either way a monochromatic triangle exists. (This is the Ramsey number <var>R(3,3) = 6</var>.)</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      Show that the Königsberg bridge walk is impossible, given the degrees 3,
-      3, 3, 5.
-    </p>
-    <p class="problem-drills">Drills: applying the Euler condition instead of searching for a route.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>An Euler circuit needs every vertex even; an Euler path allows exactly two odd.</li>
-        <li>Each visit to a landmass uses one edge in and one out, pairing its edges.</li>
-        <li>Here all four vertices are odd, which is more than two.</li>
-        <li>So no walk crosses every bridge exactly once &mdash; no case-by-case search needed.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">Find the multiplicative inverse of 7 modulo 26.</p>
-    <p class="problem-drills">Drills: the Euclidean algorithm run backwards, the step behind RSA key generation.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li><var>gcd(7,26) = 1</var>, so an inverse exists.</li>
-        <li>Euclid: 26 = 3(7) + 5; 7 = 1(5) + 2; 5 = 2(2) + 1.</li>
-        <li>Back-substitute: 1 = 5 - 2(2) = 5 - 2(7 - 5) = 3(5) - 2(7).</li>
-        <li>And 5 = 26 - 3(7), so 1 = 3(26) - 11(7).</li>
-        <li>So <var>-11 &times; 7 &equiv; 1 (mod 26)</var>, and <var>-11 &equiv; 15</var>. Check: <var>7 &times; 15 = 105 = 4(26) + 1</var>. &#10003;</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      Solve <var>T(n) = 2T(n/2) + n</var> with <var>T(1) = 1</var>, and name the
-      algorithm it describes.
-    </p>
-    <p class="problem-drills">Drills: unrolling a recurrence into a closed form.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Unroll once: <var>T(n) = 2[2T(n/4) + n/2] + n = 4T(n/4) + 2n</var>.</li>
-        <li>After <var>k</var> levels: <var>T(n) = 2&#7503;T(n/2&#7503;) + kn</var>.</li>
-        <li>Recursion bottoms out at <var>k = log&#8322;n</var>, where <var>2&#7503; = n</var>.</li>
-        <li>So <var>T(n) = n + n log&#8322;n</var>, which is <var>O(n log n)</var>.</li>
-        <li>That is merge sort: each level does <var>n</var> work and there are <var>log n</var> levels.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Prove by induction that <var>1 + 2 + &hellip; + n = n(n+1)/2</var>.</p>
+<p class="problem-drills">Drills: the shape of an induction proof, which never varies.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Base case <var>n = 1</var>: left side 1, right side 1(2)/2 = 1. &#10003;</li>
+<li>Assume it holds for <var>n = k</var>: <var>1 + &hellip; + k = k(k+1)/2</var>.</li>
+<li>Add <var>k+1</var> to both sides: <var>k(k+1)/2 + (k+1)</var>.</li>
+<li>Factor: <var>(k+1)(k/2 + 1) = (k+1)(k+2)/2</var>.</li>
+<li>That is the formula at <var>n = k+1</var>, so it holds for all <var>n &ge; 1</var>.</li>
 </ol>
-
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Prove that <var>&radic;2</var> is irrational.</p>
+<p class="problem-drills">Drills: contradiction, plus unique factorisation doing real work.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Suppose <var>&radic;2 = p/q</var> in lowest terms.</li>
+<li>Then <var>p&sup2; = 2q&sup2;</var>, so <var>p&sup2;</var> is even, so <var>p</var> is even.</li>
+<li>Write <var>p = 2m</var>: then <var>4m&sup2; = 2q&sup2;</var>, so <var>q&sup2; = 2m&sup2;</var>, so <var>q</var> is even too.</li>
+<li>But <var>p/q</var> was in lowest terms &mdash; contradiction.</li>
+<li>So no such fraction exists.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">How many five-card hands from a 52-card deck contain exactly two aces?</p>
+<p class="problem-drills">Drills: splitting a count into independent choices, order not mattering.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Choose 2 of the 4 aces: <var>C(4,2) = 6</var>.</li>
+<li>Choose 3 of the 48 non-aces: <var>C(48,3) = 17,296</var>.</li>
+<li>The choices are independent, so multiply: <var>6 &times; 17,296 = 103,776</var>.</li>
+<li>Sanity check: it is a small fraction of <var>C(52,5) = 2,598,960</var>, about 4%. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Of 100 students, 60 study French, 45 study German, and 20 study both. How
+      many study neither?</p>
+<p class="problem-drills">Drills: inclusion&ndash;exclusion, then complementing.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Either language: <var>60 + 45 - 20 = 85</var>.</li>
+<li>Neither: <var>100 - 85 = 15</var>.</li>
+<li>The subtraction of 20 is the whole point &mdash; without it the 20 are counted twice.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Prove that in any group of six people, some three are mutual
+      acquaintances or some three are mutual strangers.</p>
+<p class="problem-drills">Drills: pigeonhole on a graph &mdash; existence without construction.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Model people as vertices, acquaintance as a red edge, strangeness as blue; every pair gets one colour.</li>
+<li>Pick a person; they have five edges, so by pigeonhole at least three share a colour &mdash; say red, to <var>A</var>, <var>B</var>, <var>C</var>.</li>
+<li>If any pair among <var>A</var>, <var>B</var>, <var>C</var> is red, that pair plus the original person is a red triangle.</li>
+<li>If no pair among them is red, then <var>A</var>, <var>B</var>, <var>C</var> form a blue triangle.</li>
+<li>Either way a monochromatic triangle exists. (This is the Ramsey number <var>R(3,3) = 6</var>.)</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Show that the Königsberg bridge walk is impossible, given the degrees 3,
+      3, 3, 5.</p>
+<p class="problem-drills">Drills: applying the Euler condition instead of searching for a route.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>An Euler circuit needs every vertex even; an Euler path allows exactly two odd.</li>
+<li>Each visit to a landmass uses one edge in and one out, pairing its edges.</li>
+<li>Here all four vertices are odd, which is more than two.</li>
+<li>So no walk crosses every bridge exactly once &mdash; no case-by-case search needed.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Find the multiplicative inverse of 7 modulo 26.</p>
+<p class="problem-drills">Drills: the Euclidean algorithm run backwards, the step behind RSA key generation.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li><var>gcd(7,26) = 1</var>, so an inverse exists.</li>
+<li>Euclid: 26 = 3(7) + 5; 7 = 1(5) + 2; 5 = 2(2) + 1.</li>
+<li>Back-substitute: 1 = 5 - 2(2) = 5 - 2(7 - 5) = 3(5) - 2(7).</li>
+<li>And 5 = 26 - 3(7), so 1 = 3(26) - 11(7).</li>
+<li>So <var>-11 &times; 7 &equiv; 1 (mod 26)</var>, and <var>-11 &equiv; 15</var>. Check: <var>7 &times; 15 = 105 = 4(26) + 1</var>. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Solve <var>T(n) = 2T(n/2) + n</var> with <var>T(1) = 1</var>, and name the
+      algorithm it describes.</p>
+<p class="problem-drills">Drills: unrolling a recurrence into a closed form.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Unroll once: <var>T(n) = 2[2T(n/4) + n/2] + n = 4T(n/4) + 2n</var>.</li>
+<li>After <var>k</var> levels: <var>T(n) = 2&#7503;T(n/2&#7503;) + kn</var>.</li>
+<li>Recursion bottoms out at <var>k = log&#8322;n</var>, where <var>2&#7503; = n</var>.</li>
+<li>So <var>T(n) = n + n log&#8322;n</var>, which is <var>O(n log n)</var>.</li>
+<li>That is merge sort: each level does <var>n</var> work and there are <var>log n</var> levels.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
 <h2>Sources</h2>
-
-<ul class="source-list">
-  <li>Kenneth Rosen, <cite>Discrete Mathematics and Its Applications</cite> &mdash; the standard reference for the counting and graph material.</li>
-  <li>Lehman, Leighton and Meyer, <cite>Mathematics for Computer Science</cite> (MIT 6.042, free) &mdash; proof technique taught as a craft.</li>
-  <li>Graham, Knuth and Patashnik, <cite>Concrete Mathematics</cite> &mdash; recurrences and sums, well past this level.</li>
+<ul class="source-list"><li>Kenneth Rosen, <cite>Discrete Mathematics and Its Applications</cite> &mdash; the standard reference for the counting and graph material.</li>
+<li>Lehman, Leighton and Meyer, <cite>Mathematics for Computer Science</cite> (MIT 6.042, free) &mdash; proof technique taught as a craft.</li>
+<li>Graham, Knuth and Patashnik, <cite>Concrete Mathematics</cite> &mdash; recurrences and sums, well past this level.</li>
 </ul>

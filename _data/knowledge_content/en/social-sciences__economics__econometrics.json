@@ -1,0 +1,946 @@
+{
+  "id": "social-sciences__economics__econometrics",
+  "locale": "en",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "The whole, before the parts",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Economic data is almost never from an experiment: the people who got the\n  treatment &mdash; the schooling, the minimum wage, the loan &mdash; chose\n  it or were chosen for it, for reasons tangled up with the outcome.\n  Econometrics is the craft of getting a causal answer out of such data\n  anyway. The one idea that carries it is identification: before any\n  estimate means anything, you must say where the comparison-like-an-\n  experiment is hiding in your data &mdash; a lottery, a border, a policy\n  date, a cutoff &mdash; and every method below is a named place to look.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminology and core concepts",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "The causal question and the missing counterfactual",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A causal effect is the difference between what happened and what would\n      have happened otherwise; the \"otherwise\" is never observed, so every\n      method is a strategy for finding a credible stand-in for it.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is a counterfactual?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the outcome that would have occurred without the treatment {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why can no individual's causal effect be observed directly?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "each person is seen under only one condition {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a control group stand in for?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the treated group's counterfactual {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When is a control group a bad stand-in?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "when it differs in ways that affect the outcome {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Confounding and selection",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A confounder is a variable that drives both treatment and outcome, and\n      selection is people sorting into treatment by traits that matter;\n      either one makes a raw comparison measure the sorting, not the\n      treatment.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What two arrows define a confounder?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "it affects both the treatment and the outcome {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why do hospital patients die more than non-patients?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the sick select into hospitals {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a raw treated-versus-untreated gap mix together?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the effect and the selection {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Ice cream sales and drownings rise together &mdash; name the confounder.",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "summer weather {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Identification versus estimation",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Identification asks whether the data could reveal the effect even with\n      infinite observations; estimation is the arithmetic afterward &mdash;\n      no sample size rescues a comparison that was confounded to begin with.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What question does identification settle?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "whether the effect is recoverable from this data at all {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Can a bigger sample fix a confounded design?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; it estimates the wrong number more precisely {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Which comes first in judging a study: the standard errors or the design?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the design {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is an identification strategy?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the argument for where experiment-like variation comes from {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Regression as controlled comparison",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Regression estimates the association between treatment and outcome\n      while holding the included variables fixed; the coefficient is causal\n      only if nothing relevant is left out &mdash; an assumption the\n      regression itself cannot check.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does \"controlling for X\" mean in a regression?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "comparing observations with the same X {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What must be true of omitted variables for a coefficient to be causal?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "none of them drive both treatment and outcome {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Can the data itself verify that nothing is omitted?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; that is an argument, not a test {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is a coefficient of 0.08 on schooling in a log-wage regression?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "about 8% higher wages per extra year, all else held {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Omitted variable bias",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Leaving out a confounder biases the coefficient by the omitted\n      variable's effect on the outcome times its correlation with the\n      treatment &mdash; and that formula lets you sign the bias before\n      anyone hands you better data.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What two ingredients set the direction of omitted variable bias?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the omitted factor's link to outcome and to treatment {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When do the two positive links produce upward bias?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "always &mdash; positive times positive overstates {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Omitting ability from a schooling-wage regression biases the return which way?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "upward, if ability raises both {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When does omitting a variable cause no bias?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "when it is unrelated to the treatment {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Randomized experiments",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Random assignment severs every link between treatment and prior traits,\n      observed or not, so the groups differ only by the treatment &mdash; the\n      benchmark every observational method imitates.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does randomization do to confounders?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "balances them across groups, seen and unseen {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why does a randomized difference in means estimate the causal effect?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the groups' only systematic difference is treatment {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a balance check on pre-treatment traits verify?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "that the randomization worked {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why can a flawless experiment still mislead about policy?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "its setting may not generalize {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Instrumental variables",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "An instrument is a variable that nudges the treatment but touches the\n      outcome through no other door; using only the instrument-driven part\n      of the treatment discards the self-selected part &mdash; at the price\n      of defending that \"no other door\" claim.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What two properties must an instrument have?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "it moves the treatment; it affects the outcome only through it {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Which of the two properties cannot be tested in the data?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the only-through-the-treatment (exclusion) claim {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why was the Vietnam draft lottery an instrument for military service?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "random numbers moved enlistment but nothing else {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is a weak instrument?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "one that barely moves the treatment {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Whose effect does an instrument estimate?",
+                      "id": "block_5_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "that of people the instrument actually moved {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_5"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Difference-in-differences",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "When a policy hits one group and not another, subtracting each group's\n      before&ndash;after change and then the changes from each other removes\n      both fixed group differences and shared trends &mdash; provided the\n      groups would have trended in parallel.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does the first difference (before vs after) remove?",
+                      "id": "block_5_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "fixed differences within each group {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does the second difference (across groups) remove?",
+                      "id": "block_5_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the trend both groups share {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the parallel-trends assumption?",
+                      "id": "block_5_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "absent the policy, both groups change alike {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What evidence supports parallel trends?",
+                      "id": "block_5_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the groups tracking each other before the policy {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_4"
+                }
+              ],
+              "id": "block_5_8_3"
+            }
+          ],
+          "id": "block_5_8"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Regression discontinuity",
+              "id": "block_5_9_1"
+            },
+            {
+              "type": "explanation",
+              "content": "When a rule assigns treatment by a cutoff &mdash; a test score, an age,\n      an income line &mdash; those just above and just below are nearly\n      identical except for treatment, so the jump in outcomes at the cutoff\n      is the effect.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_9_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why are observations just either side of a cutoff comparable?",
+                      "id": "block_5_9_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a hair's difference in score, nothing else {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What estimates the effect in a discontinuity design?",
+                      "id": "block_5_9_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the outcome jump exactly at the cutoff {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What behavior would wreck the design?",
+                      "id": "block_5_9_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "people maneuvering themselves across the cutoff {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does bunching of observations just past the cutoff suggest?",
+                      "id": "block_5_9_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "manipulation of the assignment score {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "For whom is the estimated effect valid?",
+                      "id": "block_5_9_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "those near the cutoff {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_5"
+                }
+              ],
+              "id": "block_5_9_3"
+            }
+          ],
+          "id": "block_5_9"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problems that prove it",
+      "id": "block_6"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "A state raises its minimum wage. Fast-food employment there goes from\n      20.4 to 21.0 per store; in a neighboring state with no change, from\n      23.3 to 21.2. Compute the difference-in-differences estimate.",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: the two subtractions, in order, and what each removes.",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Treated state's change: 21.0 - 20.4 = +0.6.",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Neighbor's change: 21.2 - 23.3 = -2.1 &mdash; the shared-trend estimate.",
+                      "id": "block_7_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Difference-in-differences: 0.6 - (-2.1) = +2.7 jobs per store.",
+                      "id": "block_7_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "The first subtraction removed each state's fixed level; the second removed the common downturn.",
+                      "id": "block_7_1_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "The estimate stands or falls on parallel trends &mdash; check the two states tracked before the law.",
+                      "id": "block_7_1_3_2_5"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_7_1_3_3"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Sources",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Joshua Angrist and J&ouml;rn-Steffen Pischke, <cite>Mostly Harmless Econometrics</cite> &mdash; identification strategies as the heart of the subject.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Joshua Angrist and J&ouml;rn-Steffen Pischke, <cite>Mastering 'Metrics</cite> &mdash; the same toolkit at introductory altitude, with the canonical examples.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Jeffrey Wooldridge, <cite>Introductory Econometrics: A Modern Approach</cite> &mdash; regression mechanics and omitted variable bias done carefully.",
+          "id": "block_9_3"
+        },
+        {
+          "type": "list_item",
+          "content": "Scott Cunningham, <cite>Causal Inference: The Mixtape</cite> &mdash; modern designs with worked data and code.",
+          "id": "block_9_4"
+        }
+      ],
+      "id": "block_9"
+    }
+  ]
+}

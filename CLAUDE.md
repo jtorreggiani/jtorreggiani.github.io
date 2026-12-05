@@ -25,7 +25,7 @@ just install          # bundle install
 just start            # bundle exec jekyll serve  -> http://localhost:4077 (port set in _config.yml)
 just build            # bundle exec jekyll build  -> _site/
 just clean
-just knowledge        # regenerate /knowledge/ page stubs from _data/knowledge.yml
+just knowledge        # regenerate knowledge pages from JSON/YAML and shared templates
 just knowledge-check   # validate the taxonomy without writing (exits non-zero on drift)
 ```
 
@@ -124,17 +124,19 @@ of truth; every page under `/knowledge/` renders its title, summary, and links f
   `topic.html` (leaf — prerequisites, computed dependents, prev/next, step N of M).
 
 GitHub Pages permits no page-generator plugin, so each URL needs a real file. Do not
-hand-write those stubs — after editing `_data/knowledge.yml`, run `just knowledge`.
+hand-write those pages — after editing the content or taxonomy, run `just knowledge`.
 
-`script/knowledge.rb` **owns only the front matter** of each generated page: it rewrites the
-block between the `---` fences, preserves any hand-written body below it, and prunes pages
-(and emptied directories) whose entry is gone. `knowledge/index.html` is hand-written and
-never pruned. `_data/knowledge_redirects.yml` preserves moved public URLs.
-Generated `discipline` front matter contains the full parent path, and shared
-includes resolve paths and traverse nested groups. After navigation changes, run
-`python3 script/knowledge-navigation.test.py` against a fresh build.
-Write topic notes as plain HTML `<h2>` sections in the body — the `<h1>`,
-summary, and prerequisites come from the layout. `just knowledge-check` validates without
+`script/knowledge.rb` owns complete generated page sources, including the landing
+page and published Spanish translations. Author topic/child content in
+`_data/knowledge_content/en/*.json`, Spanish equivalents in `es/`, and UI text in
+`_data/knowledge_ui/`. Shared block templates live under `script/templates/`.
+Do not edit generated HTML bodies. Read `KNOWLEDGE.md` for the block schema and
+translation revision workflow. Run `just knowledge` after content edits and commit
+the generated output. Navigation changes require
+`python3 script/knowledge-navigation.test.py` after a fresh build; language changes
+also require `script/knowledge-localization.test.cjs` against a development build.
+
+`just knowledge-check` validates without
 writing: every `requires` and foundation reference resolves, `requires` is only used across
 subdisciplines, no duplicate topic refs, and the prerequisite graph (declared *and*
 sequential edges) has no cycles.

@@ -31,9 +31,9 @@
 # re-defining them (the glossary teaches the word; the item tests the use).
 # No item may ask for a set ("name the four...", rule 9).
 #
-# Adding a topic means adding it HERE and creating the matching stub file at
-# knowledge/<discipline>/<subdiscipline>/<topic>.html -- GitHub Pages permits
-# no page-generator plugin, so a file must exist for a URL to exist.
+# Add a topic HERE and author its matching JSON in _data/knowledge_content/en/.
+# Run `just knowledge` to render the shared templates into page sources.
+# GitHub Pages serves those generated files without a page-generator plugin.
 
 - slug: formal-sciences
   overview: "Mathematics describes abstract structures; logic examines valid reasoning; computer science studies computation. Probability and statistics connect models to uncertain evidence, while systems and information theory study relationships and communication."

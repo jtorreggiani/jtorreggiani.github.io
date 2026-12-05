@@ -4,13 +4,14 @@ discipline: natural-sciences
 subdiscipline: physics
 topic: electricity-and-magnetism
 title: Electricity and Magnetism
-description: "Notes on Electricity and Magnetism in Joe Torreggiani's knowledge base: Fields, circuits, and Maxwell's unification."
+description: 'Notes on Electricity and Magnetism in Joe Torreggiani''s knowledge base:
+  Fields, circuits, and Maxwell''s unification.'
+lang: en
+knowledge_ref: natural-sciences/physics/electricity-and-magnetism
 ---
-
+{% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-
-<p>
-  Electricity and magnetism began as two subjects &mdash; sparks and
+<p>Electricity and magnetism began as two subjects &mdash; sparks and
   lodestones &mdash; and ended as one, plus a bonus: light. The single idea
   that carries it is the field: charge does not act on distant charge
   directly, but fills the space around itself with a condition that tells
@@ -19,233 +20,255 @@ description: "Notes on Electricity and Magnetism in Joe Torreggiani's knowledge 
   radiation all follow from a handful of rules about how charges make
   fields and fields move charges.
  {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
-
-<ol class="concept-list" role="list">
-  <li class="concept">
-    <h3 class="concept-title">Charge and Coulomb's law</h3>
-    <p class="concept-claim">
-      Electric charge comes in two signs that attract across and repel
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Charge and Coulomb's law</h3>
+<p class="concept-claim">Electric charge comes in two signs that attract across and repel
       alike, is conserved, and pulls with a force &mdash; Coulomb's law
       &mdash; proportional to the product of the charges over the square of
       their separation, just like gravity but enormously stronger and
       two-signed.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What do like charges do to each other?</dt><dd>repel {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How does the electric force change when separation doubles?</dt><dd>drops to a quarter {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does conservation of charge forbid?</dt><dd>creating net charge from nothing {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How does Coulomb's law differ in form from gravitation?</dt><dd>it doesn't &mdash; both are inverse-square {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why does bulk matter feel electrically neutral?</dt><dd>positive and negative charges cancel almost exactly {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The electric field</h3>
-    <p class="concept-claim">
-      The electric field at a point is the force a unit positive charge
+<dl class="item-list"><div class="item"><dt>What do like charges do to each other?</dt>
+<dd>repel {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How does the electric force change when separation doubles?</dt>
+<dd>drops to a quarter {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does conservation of charge forbid?</dt>
+<dd>creating net charge from nothing {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How does Coulomb's law differ in form from gravitation?</dt>
+<dd>it doesn't &mdash; both are inverse-square {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does bulk matter feel electrically neutral?</dt>
+<dd>positive and negative charges cancel almost exactly {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The electric field</h3>
+<p class="concept-claim">The electric field at a point is the force a unit positive charge
       would feel there; each charge sources a field everywhere, and a charge
       responds only to the field at its own location &mdash; which removes
       action at a distance.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does the electric field at a point tell you?</dt><dd>the force per unit charge placed there {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does a charge respond to?</dt><dd>the field where it sits, not distant charges directly {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Which way does the field of a positive charge point?</dt><dd>radially outward from it {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How do fields from several charges combine?</dt><dd>they add as vectors {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What do field lines' density and direction show?</dt><dd>field strength and field direction {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Potential and voltage</h3>
-    <p class="concept-claim">
-      Electric potential is potential energy per unit charge, and a voltage
+<dl class="item-list"><div class="item"><dt>What does the electric field at a point tell you?</dt>
+<dd>the force per unit charge placed there {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a charge respond to?</dt>
+<dd>the field where it sits, not distant charges directly {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which way does the field of a positive charge point?</dt>
+<dd>radially outward from it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How do fields from several charges combine?</dt>
+<dd>they add as vectors {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What do field lines' density and direction show?</dt>
+<dd>field strength and field direction {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Potential and voltage</h3>
+<p class="concept-claim">Electric potential is potential energy per unit charge, and a voltage
       is a difference in potential between two points &mdash; the electrical
       "height" that drives charge downhill, doing work on it as it falls.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is electric potential?</dt><dd>potential energy per unit charge {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a voltage?</dt><dd>a potential difference between two points {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How much work does 12 V do on each coulomb of charge?</dt><dd>12 joules {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Which way does positive charge move, left to itself?</dt><dd>from high potential to low {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why can a bird perch on one power line unharmed?</dt><dd>both feet share one potential &mdash; no voltage across it {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Current, resistance, Ohm's law</h3>
-    <p class="concept-claim">
-      Current is the rate of charge flow; resistance is how much a material
+<dl class="item-list"><div class="item"><dt>What is electric potential?</dt>
+<dd>potential energy per unit charge {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a voltage?</dt>
+<dd>a potential difference between two points {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How much work does 12 V do on each coulomb of charge?</dt>
+<dd>12 joules {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which way does positive charge move, left to itself?</dt>
+<dd>from high potential to low {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why can a bird perch on one power line unharmed?</dt>
+<dd>both feet share one potential &mdash; no voltage across it {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Current, resistance, Ohm's law</h3>
+<p class="concept-claim">Current is the rate of charge flow; resistance is how much a material
       impedes it; for many materials the two are tied by Ohm's law,
       <var>V = IR</var>, and the power dissipated is current times voltage.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is current?</dt><dd>charge flowing per second {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does Ohm's law say?</dt><dd>voltage = current &times; resistance {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What current does 12 V drive through 4 &Omega;?</dt><dd>3 amperes {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the power delivered to a circuit element?</dt><dd>current times the voltage across it {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Where does the energy lost to resistance go?</dt><dd>into heat {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Circuits: series and parallel</h3>
-    <p class="concept-claim">
-      Two conservation rules solve any circuit: charge is conserved, so
+<dl class="item-list"><div class="item"><dt>What is current?</dt>
+<dd>charge flowing per second {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does Ohm's law say?</dt>
+<dd>voltage = current &times; resistance {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What current does 12 V drive through 4 &Omega;?</dt>
+<dd>3 amperes {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the power delivered to a circuit element?</dt>
+<dd>current times the voltage across it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Where does the energy lost to resistance go?</dt>
+<dd>into heat {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Circuits: series and parallel</h3>
+<p class="concept-claim">Two conservation rules solve any circuit: charge is conserved, so
       current into a junction equals current out; energy is conserved, so
       voltages around any closed loop sum to zero &mdash; series elements
       share current, parallel elements share voltage.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What do series elements share?</dt><dd>the same current {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What do parallel elements share?</dt><dd>the same voltage {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What conservation law governs a junction?</dt><dd>charge &mdash; current in equals current out {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What conservation law governs a loop?</dt><dd>energy &mdash; voltages around it sum to zero {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What happens to total resistance when resistors are added in parallel?</dt><dd>it decreases {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Magnetism from moving charge</h3>
-    <p class="concept-claim">
-      A magnetic field is sourced by moving charge &mdash; currents &mdash;
+<dl class="item-list"><div class="item"><dt>What do series elements share?</dt>
+<dd>the same current {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What do parallel elements share?</dt>
+<dd>the same voltage {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What conservation law governs a junction?</dt>
+<dd>charge &mdash; current in equals current out {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What conservation law governs a loop?</dt>
+<dd>energy &mdash; voltages around it sum to zero {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What happens to total resistance when resistors are added in parallel?</dt>
+<dd>it decreases {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Magnetism from moving charge</h3>
+<p class="concept-claim">A magnetic field is sourced by moving charge &mdash; currents &mdash;
       and pushes only on moving charge, at right angles to the motion, so it
       steers charges without doing work on them; there are no isolated
       magnetic poles.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What sources a magnetic field?</dt><dd>moving charge &mdash; a current {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>On what does a magnetic field exert force?</dt><dd>moving charge only {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Which way is the magnetic force relative to the velocity?</dt><dd>at right angles to it {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why does a magnetic force do no work?</dt><dd>it is always perpendicular to the motion {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What happens when a bar magnet is cut in half?</dt><dd>two smaller magnets, each with both poles {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What makes an electromagnet?</dt><dd>current in a coil {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Electromagnetic induction</h3>
-    <p class="concept-claim">
-      A changing magnetic field through a loop drives a voltage around it
+<dl class="item-list"><div class="item"><dt>What sources a magnetic field?</dt>
+<dd>moving charge &mdash; a current {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>On what does a magnetic field exert force?</dt>
+<dd>moving charge only {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which way is the magnetic force relative to the velocity?</dt>
+<dd>at right angles to it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does a magnetic force do no work?</dt>
+<dd>it is always perpendicular to the motion {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What happens when a bar magnet is cut in half?</dt>
+<dd>two smaller magnets, each with both poles {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What makes an electromagnet?</dt>
+<dd>current in a coil {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Electromagnetic induction</h3>
+<p class="concept-claim">A changing magnetic field through a loop drives a voltage around it
       &mdash; Faraday's law &mdash; with a direction that opposes the change
       causing it; this is how generators turn motion into current.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What induces a voltage around a loop?</dt><dd>a changing magnetic field through it {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Does a steady field through a fixed loop induce anything?</dt><dd>no &mdash; only change induces {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Which way does an induced current flow?</dt><dd>so as to oppose the change inducing it {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does a generator do, in field terms?</dt><dd>moves a loop through a field to induce voltage {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why is a transformer an induction device?</dt><dd>one coil's changing field induces voltage in another {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Maxwell's unification and light</h3>
-    <p class="concept-claim">
-      Maxwell completed the rules &mdash; a changing electric field also
+<dl class="item-list"><div class="item"><dt>What induces a voltage around a loop?</dt>
+<dd>a changing magnetic field through it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does a steady field through a fixed loop induce anything?</dt>
+<dd>no &mdash; only change induces {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which way does an induced current flow?</dt>
+<dd>so as to oppose the change inducing it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a generator do, in field terms?</dt>
+<dd>moves a loop through a field to induce voltage {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is a transformer an induction device?</dt>
+<dd>one coil's changing field induces voltage in another {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Maxwell's unification and light</h3>
+<p class="concept-claim">Maxwell completed the rules &mdash; a changing electric field also
       makes a magnetic field &mdash; and the completed set predicts
       self-sustaining waves of the two fields travelling at a speed that
       came out equal to the measured speed of light: light is an
       electromagnetic wave.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What did Maxwell add to the known rules?</dt><dd>a changing electric field makes a magnetic field {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What keeps an electromagnetic wave going in empty space?</dt><dd>each changing field regenerates the other {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How was light identified with these waves?</dt><dd>the predicted wave speed matched light's measured speed {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How do radio waves and visible light differ?</dt><dd>only in wavelength and frequency {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Does an electromagnetic wave need a medium?</dt><dd>no &mdash; the fields carry themselves {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
+<dl class="item-list"><div class="item"><dt>What did Maxwell add to the known rules?</dt>
+<dd>a changing electric field makes a magnetic field {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What keeps an electromagnetic wave going in empty space?</dt>
+<dd>each changing field regenerates the other {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How was light identified with these waves?</dt>
+<dd>the predicted wave speed matched light's measured speed {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How do radio waves and visible light differ?</dt>
+<dd>only in wavelength and frequency {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does an electromagnetic wave need a medium?</dt>
+<dd>no &mdash; the fields carry themselves {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
 </ol>
-
 <h2>Problems that prove it</h2>
-
-<ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">Two equal positive charges repel with force <var>F</var>. One charge is doubled and the separation is doubled. Find the new force.</p>
-    <p class="problem-drills">Drills: reading Coulomb's law as proportionalities.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Doubling one charge doubles the product of charges: factor 2.</li>
-        <li>Doubling the separation quarters the inverse-square factor: factor 1/4.</li>
-        <li>Combined: 2 &times; 1/4 = 1/2.</li>
-        <li>New force: <var>F</var>/2, still repulsive.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">A 6 &Omega; and a 3 &Omega; resistor are wired in parallel across 12 V. Find each current, the total, and the single equivalent resistance.</p>
-    <p class="problem-drills">Drills: parallel elements share voltage; junction rule as a check.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Each resistor sees the full 12 V &mdash; that is what parallel means.</li>
-        <li>Currents by Ohm's law: 12/6 = 2 A and 12/3 = 4 A.</li>
-        <li>Junction rule: total current = 2 + 4 = 6 A.</li>
-        <li>Equivalent resistance: 12 V / 6 A = 2 &Omega;.</li>
-        <li>Check the pattern: 2 &Omega; is less than either resistor, as parallel must be.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">The same two resistors are rewired in series across 12 V. Find the current and the voltage across each.</p>
-    <p class="problem-drills">Drills: series elements share current; loop rule as a check.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Series resistances add: 6 + 3 = 9 &Omega;.</li>
-        <li>One shared current: 12/9 = 4/3 A.</li>
-        <li>Voltages: 6 &times; 4/3 = 8 V and 3 &times; 4/3 = 4 V.</li>
-        <li>Loop rule check: 8 + 4 = 12 V. &#10003;</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">A space heater draws 10 A from a 230 V outlet. Find its power and the energy it uses in 2 hours.</p>
-    <p class="problem-drills">Drills: power as current times voltage, and energy as power times time.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Power: 10 A &times; 230 V = 2300 W = 2.3 kW.</li>
-        <li>Energy: 2.3 kW &times; 2 h = 4.6 kWh.</li>
-        <li>In SI: 2300 W &times; 7200 s &asymp; 1.7 &times; 10&#8311; J &mdash; all of it ending as heat.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">A magnet is pushed north-pole-first into a coil of wire. Argue which way the induced current circulates and why pushing the magnet takes effort.</p>
-    <p class="problem-drills">Drills: induction with opposition, argued without formulas.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>The approaching pole increases the magnetic field through the coil &mdash; a change, so a voltage is induced.</li>
-        <li>The induced current must oppose that change, so it circulates to make the coil's near face a north pole.</li>
-        <li>Two north poles face each other: the coil repels the incoming magnet.</li>
-        <li>That repulsion is why pushing takes effort &mdash; the work done is exactly the electrical energy generated.</li>
-        <li>If the current instead aided the change, the magnet would be sucked in and energy created from nothing &mdash; forbidden.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Two equal positive charges repel with force <var>F</var>. One charge is doubled and the separation is doubled. Find the new force.</p>
+<p class="problem-drills">Drills: reading Coulomb's law as proportionalities.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Doubling one charge doubles the product of charges: factor 2.</li>
+<li>Doubling the separation quarters the inverse-square factor: factor 1/4.</li>
+<li>Combined: 2 &times; 1/4 = 1/2.</li>
+<li>New force: <var>F</var>/2, still repulsive.</li>
 </ol>
-
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">A 6 &Omega; and a 3 &Omega; resistor are wired in parallel across 12 V. Find each current, the total, and the single equivalent resistance.</p>
+<p class="problem-drills">Drills: parallel elements share voltage; junction rule as a check.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Each resistor sees the full 12 V &mdash; that is what parallel means.</li>
+<li>Currents by Ohm's law: 12/6 = 2 A and 12/3 = 4 A.</li>
+<li>Junction rule: total current = 2 + 4 = 6 A.</li>
+<li>Equivalent resistance: 12 V / 6 A = 2 &Omega;.</li>
+<li>Check the pattern: 2 &Omega; is less than either resistor, as parallel must be.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">The same two resistors are rewired in series across 12 V. Find the current and the voltage across each.</p>
+<p class="problem-drills">Drills: series elements share current; loop rule as a check.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Series resistances add: 6 + 3 = 9 &Omega;.</li>
+<li>One shared current: 12/9 = 4/3 A.</li>
+<li>Voltages: 6 &times; 4/3 = 8 V and 3 &times; 4/3 = 4 V.</li>
+<li>Loop rule check: 8 + 4 = 12 V. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">A space heater draws 10 A from a 230 V outlet. Find its power and the energy it uses in 2 hours.</p>
+<p class="problem-drills">Drills: power as current times voltage, and energy as power times time.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Power: 10 A &times; 230 V = 2300 W = 2.3 kW.</li>
+<li>Energy: 2.3 kW &times; 2 h = 4.6 kWh.</li>
+<li>In SI: 2300 W &times; 7200 s &asymp; 1.7 &times; 10&#8311; J &mdash; all of it ending as heat.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">A magnet is pushed north-pole-first into a coil of wire. Argue which way the induced current circulates and why pushing the magnet takes effort.</p>
+<p class="problem-drills">Drills: induction with opposition, argued without formulas.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>The approaching pole increases the magnetic field through the coil &mdash; a change, so a voltage is induced.</li>
+<li>The induced current must oppose that change, so it circulates to make the coil's near face a north pole.</li>
+<li>Two north poles face each other: the coil repels the incoming magnet.</li>
+<li>That repulsion is why pushing takes effort &mdash; the work done is exactly the electrical energy generated.</li>
+<li>If the current instead aided the change, the magnet would be sucked in and energy created from nothing &mdash; forbidden.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
 <h2>Sources</h2>
-
-<ul class="source-list">
-  <li>Richard P. Feynman, Robert B. Leighton, and Matthew Sands, <cite>The Feynman Lectures on Physics</cite>, Vol. II &mdash; the field concept taken seriously from the first page.</li>
-  <li>Edward M. Purcell and David J. Morin, <cite>Electricity and Magnetism</cite> &mdash; the classic undergraduate text; magnetism derived from moving charge.</li>
-  <li>Daniel Fleisch, <cite>A Student's Guide to Maxwell's Equations</cite> &mdash; each of the four rules unpacked slowly and concretely.</li>
+<ul class="source-list"><li>Richard P. Feynman, Robert B. Leighton, and Matthew Sands, <cite>The Feynman Lectures on Physics</cite>, Vol. II &mdash; the field concept taken seriously from the first page.</li>
+<li>Edward M. Purcell and David J. Morin, <cite>Electricity and Magnetism</cite> &mdash; the classic undergraduate text; magnetism derived from moving charge.</li>
+<li>Daniel Fleisch, <cite>A Student's Guide to Maxwell's Equations</cite> &mdash; each of the four rules unpacked slowly and concretely.</li>
 </ul>

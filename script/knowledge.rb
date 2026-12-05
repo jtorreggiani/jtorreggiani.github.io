@@ -5,8 +5,8 @@
 #
 # _data/knowledge.yml is the single source of truth for the taxonomy. GitHub
 # Pages allows no page-generator plugin, so every URL needs a real file; this
-# script creates the stub for each discipline, subdiscipline, and topic in the
-# data file, and deletes stubs whose entry has been removed.
+# script renders complete pages from structured JSON and shared templates,
+# and deletes generated pages whose entry has been removed.
 #
 # It also validates the prerequisite graph, which is the part worth running:
 #   * every `requires` reference resolves to a real topic
@@ -25,12 +25,31 @@ require "yaml"
 require "fileutils"
 require "date"
 require "uri"
+require_relative "lib/knowledge_content"
 
 ROOT = File.expand_path("..", __dir__)
 KB = File.join(ROOT, "knowledge")
 CHECK_ONLY = ARGV.include?("--check")
 
 tree = YAML.load_file(File.join(ROOT, "_data/knowledge.yml"))
+if ARGV.first == '--source-revision'
+  ref = ARGV.fetch(1)
+  if File.file?(KnowledgeContent.path(ref)) && ref != 'index'
+    puts KnowledgeContent.digest(ref)
+  else
+    children = tree
+    node = nil
+    ref.split('/').each do |slug|
+      node = children.find { |entry| entry['slug'] == slug }
+      abort "Unknown reference: #{ref}" unless node
+      children = node['subdisciplines'] || node['topics'] || node['learning_paths'] || []
+    end
+    original = node.reject { |k, _| %w[subdisciplines topics learning_paths].include?(k) }
+    puts Digest::SHA256.hexdigest(JSON.generate(original))
+  end
+  exit
+end
+
 # A container may contain further containers or ordered topic paths. Flatten
 # containers for validation/generation, retaining their full ancestral path.
 data = []
@@ -200,11 +219,11 @@ data.each do |d|
   end
 end
 
-# Check authored content without making it part of front-matter generation.
-# New stubs can still be generated; --check reports them until notes are added.
+# Validate authored records as semantic HTML before checking generated-file drift.
 if CHECK_ONLY
   Dir.glob(File.join(KB, '**/*.html')).each do |path|
-    html = File.read(path)
+    ref = path.delete_prefix(KB + "/").delete_suffix(".html")
+    html = ref != "index" && File.file?(KnowledgeContent.path(ref)) ? KnowledgeContent.render(ref) : File.read(path)
     html.scan(/\{%\s*include knowledge_citation\.html\s+refs=(["'])(.*?)\1/).each do |_, ids|
       check_source_ids.call(ids, path)
     end
@@ -220,7 +239,7 @@ if CHECK_ONLY
   (refs.keys + learning_paths.keys).each do |ref|
     path = File.join(KB, "#{ref}.html")
     next unless File.exist?(path) # The drift check below reports missing files.
-    body = File.read(path).sub(/\A---\n.*?\n---\n/m, "")
+    body = KnowledgeContent.render(ref)
     body = body.gsub(/\{%\s*comment\s*%\}.*?\{%\s*endcomment\s*%\}/m, "").strip
     if body.empty? || body.include?("Notes go here")
       errors << "missing topic content: #{ref}"
@@ -284,46 +303,33 @@ unless errors.empty?
   exit 1
 end
 
-# ---------------------------------------------------------------- stub pages
-# The front matter of every page under /knowledge/ is generated from the data
-# file; everything after it is hand-written notes and is PRESERVED. A stub is
-# only a stub until something is written in it, and regenerating the tree must
-# never cost that writing. So this script owns the front matter and nothing
-# else: it rewrites the block between the --- fences, keeps the body, and
-# reports front-matter drift under --check.
-#
+(refs.keys + learning_paths.keys).each { |ref| KnowledgeContent.load(ref) }
+
+# ---------------------------------------------------------- generated pages
+# Every page is derived from structured content and the shared block renderer.
+# Existing generated bodies are replaced, so all authoring belongs in _data.
 # Titles may carry HTML entities for display; front matter and meta text want
 # plain words instead.
 def plain(str)
   str.gsub("&amp;", "and").gsub('"', "'")
 end
 
-STUB_NOTE = <<~'NOTE'
-  {% comment %}
-    Notes go here as plain HTML sections, replacing this comment. While the body
-    is empty the layout shows a placeholder instead. Use <h2> for top-level note
-    headings -- the page <h1>, summary, and prerequisites are rendered by the
-    layout from _data/knowledge.yml.
-  {% endcomment %}
-NOTE
-
-FRONT_MATTER = /\A---\n.*?\n---\n/m
-
 wanted = []
 written = []
-# front:   the generated front matter, always rewritten.
-# default: the body used only when the file does not exist yet.
+# front: generated page metadata.
+# default: shared landing structure, or empty body for overview/redirect pages.
 emit = lambda do |path, front, default = ""|
   wanted << File.expand_path(path)
   existing = File.exist?(path) ? File.read(path) : nil
 
-  body =
-    if existing.nil? then default
-    elsif existing.match?(FRONT_MATTER) then existing.sub(FRONT_MATTER, "")
-    else existing # no fences to replace: treat the whole file as hand-written
-    end
-
-  content = front + body
+  ref = path.delete_prefix(KB + "/").delete_suffix(".html")
+  source = KnowledgeContent.path(ref)
+  body = ref != "index" && File.file?(source) ? KnowledgeContent.render(ref) : default
+  metadata = YAML.safe_load(front)
+  metadata['lang'] = 'en'
+  metadata['knowledge_ref'] = ref.delete_suffix('/index')
+  metadata['knowledge_ref'] = '' if ref == 'index'
+  content = YAML.dump(metadata) + "---\n{% include knowledge_locale.html %}\n" + body
   next if existing == content
 
   written << path.sub("#{ROOT}/", "")
@@ -355,7 +361,7 @@ data.each do |d|
     HTML
 
     s.fetch("topics").each do |t|
-      emit.call(File.join(KB, d["slug"], s["slug"], "#{t['slug']}.html"), <<~HTML, "\n" + STUB_NOTE)
+      emit.call(File.join(KB, d["slug"], s["slug"], "#{t['slug']}.html"), <<~HTML)
         ---
         layout: topic
         discipline: #{d['slug']}
@@ -367,7 +373,7 @@ data.each do |d|
       HTML
 
       (t['learning_paths'] || []).each do |child|
-        emit.call(File.join(KB, d['slug'], s['slug'], t['slug'], "#{child['slug']}.html"), <<~HTML, "\n" + STUB_NOTE)
+        emit.call(File.join(KB, d['slug'], s['slug'], t['slug'], "#{child['slug']}.html"), <<~HTML)
           ---
           layout: learning_path
           discipline: #{d['slug']}
@@ -383,6 +389,11 @@ data.each do |d|
     end
   end
 end
+
+# The landing template owns structure; all prose comes from locale data.
+landing = JSON.parse(File.read(File.join(ROOT, '_data/knowledge_content/en/index.json')))
+emit.call(File.join(KB, 'index.html'), YAML.dump(landing) + "---\n",
+          File.read(File.join(ROOT, 'script/templates/knowledge-index.html')))
 
 # Keep moved public URLs working. Targets must be canonical generated pages.
 redirects = YAML.load_file(File.join(ROOT, "_data/knowledge_redirects.yml")) || {}
@@ -401,8 +412,109 @@ redirects.each do |old, target|
   HTML
 end
 
+# Spanish pages are published only when a complete, current translation exists.
+# Structural overrides cannot change the hierarchy or prerequisite graph.
+locale_dir = File.join(ROOT, '_data/knowledge_translations')
+localized_outputs = []
+write_output = lambda do |path, text|
+  localized_outputs << path
+  next if File.file?(path) && File.read(path) == text
+  written << path.delete_prefix(ROOT + '/')
+  unless CHECK_ONLY
+    FileUtils.mkdir_p(File.dirname(path))
+    File.write(path, text)
+  end
+end
+routes = { 'en' => { '' => '/knowledge/' }, 'es' => { '' => '/es/knowledge/' } }
+canonical.each do |path|
+  ref = path.delete_prefix(KB + '/').delete_suffix('.html').delete_suffix('/index')
+  ref = '' if ref == 'index'
+  routes['en'][ref] = "/knowledge/#{ref}#{ref.empty? ? '' : '/'}"
+end
+Dir.glob(File.join(locale_dir, '*.json')).sort.each do |locale_file|
+  locale = File.basename(locale_file, '.json')
+  abort "Unsupported locale: #{locale}" unless locale == 'es'
+  overrides = JSON.parse(File.read(locale_file))
+  localized_tree = Marshal.load(Marshal.dump(tree))
+  seen = []
+  published_overviews = {}
+  localize = lambda do |nodes, parent|
+    nodes.each do |node|
+      ref = [parent, node['slug']].compact.join('/')
+      seen << ref
+      override = overrides.fetch(ref, {})
+      publication = override['_publication']
+      if publication
+        abort "Only overview nodes use _publication: #{ref}" unless node['subdisciplines'] || node['topics']
+        required = %w[title summary definition overview example terms core]
+        required << 'sources' if node['sources']
+        abort "Incomplete overview translation: #{ref}" unless required.all? { |field| override.key?(field) && !override[field].to_s.empty? }
+        original_content = node.reject { |k, _| %w[subdisciplines topics learning_paths].include?(k) }
+        expected = Digest::SHA256.hexdigest(JSON.generate(original_content))
+        abort "Stale overview translation: #{ref}" unless publication['source_revision'] == expected
+        %w[terms core].each do |field|
+          abort "Translation changed #{field} structure: #{ref}" unless override[field].is_a?(Array) && override[field].size == node[field].size
+          node[field].each_with_index do |item, i|
+            abort "Translation changed citation status: #{ref}" unless item['refs'] == override[field][i]['refs']
+          end
+        end
+        published_overviews[ref] = node['subdisciplines'] ? 'discipline' : 'subdiscipline'
+      end
+      forbidden = override.keys - %w[title summary definition overview example terms core sources category _publication]
+      abort "Translation changes structure: #{ref}: #{forbidden.join(', ')}" unless forbidden.empty?
+      node.merge!(override.reject { |k, _| k == '_publication' })
+      %w[subdisciplines topics learning_paths].each { |field| localize.call(node[field], ref) if node[field] }
+    end
+  end
+  localize.call(localized_tree, nil)
+  abort "Unknown translation references: #{(overrides.keys - seen).join(', ')}" unless (overrides.keys - seen).empty?
+  write_output.call(File.join(ROOT, '_data/knowledge_localized', "#{locale}.json"), JSON.pretty_generate(localized_tree) + "\n")
+  Dir.glob(File.join(ROOT, '_data/knowledge_content', locale, '*.json')).sort.each do |source|
+    next if File.basename(source) == 'index.json'
+    ref = JSON.parse(File.read(source)).fetch('id').gsub('__', '/')
+    abort "Unknown translated page: #{ref}" unless refs.key?(ref) || learning_paths.key?(ref)
+    KnowledgeContent.validate_translation(ref, locale)
+    abort "Missing translated title/summary: #{ref}" unless %w[title summary].all? { |k| overrides.dig(ref, k).to_s.length > 0 }
+    # Read generated metadata deterministically, including in check mode.
+    parts = ref.split('/')
+    front = { 'layout' => refs.key?(ref) ? 'topic' : 'learning_path' }
+    front['learning_path'] = parts.pop unless refs.key?(ref)
+    front['topic'] = parts.pop
+    front['subdiscipline'] = parts.pop
+    front['discipline'] = parts.join('/')
+    front.merge!('lang' => locale, 'knowledge_ref' => ref,
+                 'title' => overrides[ref]['title'], 'description' => overrides[ref]['summary'])
+    body = KnowledgeContent.render(ref, locale)
+    destination = File.join(ROOT, locale, 'knowledge', "#{ref}.html")
+    write_output.call(destination, YAML.dump(front) + "---\n{% include knowledge_locale.html %}\n" + body)
+    routes[locale][ref] = "/#{locale}/knowledge/#{ref}/"
+  end
+  published_overviews.each do |ref, layout|
+    front = { 'layout' => layout, 'lang' => locale, 'knowledge_ref' => ref,
+              'title' => overrides[ref]['title'], 'description' => overrides[ref]['summary'] }
+    if layout == 'discipline'
+      front['discipline'] = ref
+    else
+      parts = ref.split('/')
+      front['subdiscipline'] = parts.pop
+      front['discipline'] = parts.join('/')
+    end
+    write_output.call(File.join(ROOT, locale, 'knowledge', ref, 'index.html'),
+                      YAML.dump(front) + "---\n{% include knowledge_locale.html %}\n")
+    routes[locale][ref] = "/#{locale}/knowledge/#{ref}/"
+  end
+  landing = JSON.parse(File.read(File.join(ROOT, '_data/knowledge_content', locale, 'index.json')))
+  landing['knowledge_ref'] = ''
+  body = File.read(File.join(ROOT, 'script/templates/knowledge-index.html'))
+  write_output.call(File.join(ROOT, locale, 'knowledge/index.html'), YAML.dump(landing) + "---\n{% include knowledge_locale.html %}\n" + body)
+end
+write_output.call(File.join(ROOT, '_data/knowledge_routes.json'), JSON.pretty_generate(routes) + "\n")
+localized_stale = Dir.glob(File.join(ROOT, 'es/knowledge/**/*.html')) - localized_outputs
+written.concat(localized_stale.map { |f| "orphaned: #{f.delete_prefix(ROOT + '/')}" })
+localized_stale.each { |f| File.delete(f) } unless CHECK_ONLY
+
 # ---------------------------------------------------------------- prune
-# The hand-written landing page is not generated, so never remove it.
+# The generated landing page always belongs to the canonical route set.
 wanted << File.expand_path(File.join(KB, "index.html"))
 stale = Dir.glob(File.join(KB, "**", "*.html"))
              .reject { |f| wanted.include?(File.expand_path(f)) }
@@ -421,13 +533,13 @@ puts "pages: 1 landing + #{tree.size} disciplines + #{data.size - tree.size} nes
 
 if CHECK_ONLY
   if written.empty? && stale.empty?
-    puts "stubs are in sync with the data file"
+    puts "generated pages are in sync with their sources"
   else
-    warn "stubs are OUT OF SYNC -- run: ruby script/knowledge.rb"
+    warn "generated pages are OUT OF SYNC -- run: ruby script/knowledge.rb"
     written.each { |f| warn "  missing/stale: #{f}" }
     stale.each { |f| warn "  orphaned:      #{f.sub("#{ROOT}/", '')}" }
     exit 1
   end
 else
-  puts "wrote #{written.size} front matter block(s), pruned #{stale.size}" unless written.empty? && stale.empty?
+  puts "wrote #{written.size} generated file(s), pruned #{stale.size}" unless written.empty? && stale.empty?
 end

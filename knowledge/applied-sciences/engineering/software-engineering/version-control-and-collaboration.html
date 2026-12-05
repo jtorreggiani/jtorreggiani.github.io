@@ -4,13 +4,14 @@ discipline: applied-sciences/engineering
 subdiscipline: software-engineering
 topic: version-control-and-collaboration
 title: Version Control and Collaboration
-description: "Notes on Version Control and Collaboration in Joe Torreggiani's knowledge base: Git, branching, review, and working in a team."
+description: 'Notes on Version Control and Collaboration in Joe Torreggiani''s knowledge
+  base: Git, branching, review, and working in a team.'
+lang: en
+knowledge_ref: applied-sciences/engineering/software-engineering/version-control-and-collaboration
 ---
-
+{% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-
-<p>
-  Version control is the recorded history of who changed what, and why
+<p>Version control is the recorded history of who changed what, and why
   &mdash; and the single idea that carries it is that history is data you can
   work with. Once every change is a saved snapshot with an author and a
   reason, you can compare any two moments, work on two ideas in parallel,
@@ -19,147 +20,181 @@ description: "Notes on Version Control and Collaboration in Joe Torreggiani's kn
   around it &mdash; small changes, honest messages, review by a colleague
   &mdash; are what make the history worth reading.
  {% include knowledge_citation.html %}</p>
-
 <p>For example, two people editing the same project need to preserve their starting point, explain their changes, and combine the results. A useful history also helps them investigate a defect introduced later. {% include knowledge_citation.html %}</p>
-
 <p>Start with saved snapshots and the places changes live, then follow separate lines of work through combining and sharing them. History inspection and review turn that record into a tool for understanding and checking the project. {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
-
-<ol class="concept-list" role="list">
-  <li class="concept">
-    <h3 class="concept-title">Commits: history as snapshots</h3>
-    <p class="concept-claim">
-      A commit is a saved snapshot of the whole project plus a message and a
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Commits: history as snapshots</h3>
+<p class="concept-claim">A commit is a saved snapshot of the whole project plus a message and a
       pointer to the commit before it, so history forms a chain &mdash; and,
       once work splits, a graph.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does a commit record of the project?</dt><dd>a snapshot of all its files {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What links one commit to history?</dt><dd>a pointer to its parent commit {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How is a commit identified in git?</dt><dd>by a hash of its contents {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why does changing an old commit change its identity?</dt><dd>the hash covers the contents {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does comparing two commits produce?</dt><dd>a diff of what changed between them {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The three areas</h3>
-    <p class="concept-claim">
-      Git separates your editable files (the working tree), the set of changes
+<dl class="item-list"><div class="item"><dt>What does a commit record of the project?</dt>
+<dd>a snapshot of all its files {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What links one commit to history?</dt>
+<dd>a pointer to its parent commit {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How is a commit identified in git?</dt>
+<dd>by a hash of its contents {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does changing an old commit change its identity?</dt>
+<dd>the hash covers the contents {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does comparing two commits produce?</dt>
+<dd>a diff of what changed between them {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The three areas</h3>
+<p class="concept-claim">Git separates your editable files (the working tree), the set of changes
       you have marked for the next commit (the staging area), and the
       permanent history (the repository) &mdash; staging is what lets one
       session become several clean commits.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Where do your edits live before any git command?</dt><dd>the working tree {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does <var>git add</var> do?</dt><dd>moves a change into the staging area {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does <var>git commit</var> take its contents from?</dt><dd>the staging area, not the working tree {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why stage only part of your edits?</dt><dd>to split one session into focused commits {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Branches</h3>
-    <p class="concept-claim">
-      A branch is just a movable name pointing at a commit; creating one is
+<dl class="item-list"><div class="item"><dt>Where do your edits live before any git command?</dt>
+<dd>the working tree {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does <var>git add</var> do?</dt>
+<dd>moves a change into the staging area {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does <var>git commit</var> take its contents from?</dt>
+<dd>the staging area, not the working tree {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why stage only part of your edits?</dt>
+<dd>to split one session into focused commits {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Branches</h3>
+<p class="concept-claim">A branch is just a movable name pointing at a commit; creating one is
       free, and committing moves the name forward &mdash; which is why
       parallel lines of work cost nothing until they must be combined.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is a branch, concretely?</dt><dd>a named pointer to a commit {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What happens to the current branch when you commit?</dt><dd>it moves forward to the new commit {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why is creating a branch cheap?</dt><dd>it writes one pointer, copies nothing {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does checking out a branch change?</dt><dd>the working tree, to that commit's snapshot {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a good scope for one branch?</dt><dd>one change with one purpose {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Merging and conflicts</h3>
-    <p class="concept-claim">
-      A merge creates a commit with two parents, combining two lines of work;
+<dl class="item-list"><div class="item"><dt>What is a branch, concretely?</dt>
+<dd>a named pointer to a commit {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What happens to the current branch when you commit?</dt>
+<dd>it moves forward to the new commit {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is creating a branch cheap?</dt>
+<dd>it writes one pointer, copies nothing {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does checking out a branch change?</dt>
+<dd>the working tree, to that commit's snapshot {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a good scope for one branch?</dt>
+<dd>one change with one purpose {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Merging and conflicts</h3>
+<p class="concept-claim">A merge creates a commit with two parents, combining two lines of work;
       a conflict is git admitting that both lines changed the same text and
       only a human knows which meaning survives.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>How many parents does a merge commit have?</dt><dd>two {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When does a merge conflict occur?</dt><dd>both branches changed the same lines {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Can git resolve a conflict itself?</dt><dd>no &mdash; it cannot judge intent {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What must you verify after resolving a conflict?</dt><dd>the combined code still builds and passes tests {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What makes conflicts rarer?</dt><dd>small branches merged often {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Rebase versus merge</h3>
-    <p class="concept-claim">
-      Rebase replays your commits on top of another branch, rewriting them
+<dl class="item-list"><div class="item"><dt>How many parents does a merge commit have?</dt>
+<dd>two {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When does a merge conflict occur?</dt>
+<dd>both branches changed the same lines {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Can git resolve a conflict itself?</dt>
+<dd>no &mdash; it cannot judge intent {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What must you verify after resolving a conflict?</dt>
+<dd>the combined code still builds and passes tests {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What makes conflicts rarer?</dt>
+<dd>small branches merged often {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Rebase versus merge</h3>
+<p class="concept-claim">Rebase replays your commits on top of another branch, rewriting them
       into new commits with a straight-line history; the trade is a cleaner
       story against the rule that shared history must never be rewritten.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does rebase do to your commits?</dt><dd>recreates them on a new base {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does rebase give that merge does not?</dt><dd>a straight-line history {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why never rebase commits others already have?</dt><dd>their history and yours now disagree {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Which records what actually happened: merge or rebase?</dt><dd>merge {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Remotes and synchronisation</h3>
-    <p class="concept-claim">
-      Every clone is a full copy of the history; a remote is another copy you
+<dl class="item-list"><div class="item"><dt>What does rebase do to your commits?</dt>
+<dd>recreates them on a new base {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does rebase give that merge does not?</dt>
+<dd>a straight-line history {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why never rebase commits others already have?</dt>
+<dd>their history and yours now disagree {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which records what actually happened: merge or rebase?</dt>
+<dd>merge {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Remotes and synchronisation</h3>
+<p class="concept-claim">Every clone is a full copy of the history; a remote is another copy you
       exchange commits with &mdash; fetch brings its commits to you, push
       sends yours to it, and nothing synchronises unless you ask.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does a clone contain?</dt><dd>the full history, not just the latest files {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does <var>fetch</var> do?</dt><dd>downloads the remote's commits without changing your work {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is <var>pull</var>?</dt><dd>fetch followed by merging into your branch {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why can a push be rejected?</dt><dd>the remote has commits you lack {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">History as a tool</h3>
-    <p class="concept-claim">
-      A commit message states why a change was made, because the diff already
+<dl class="item-list"><div class="item"><dt>What does a clone contain?</dt>
+<dd>the full history, not just the latest files {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does <var>fetch</var> do?</dt>
+<dd>downloads the remote's commits without changing your work {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is <var>pull</var>?</dt>
+<dd>fetch followed by merging into your branch {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why can a push be rejected?</dt>
+<dd>the remote has commits you lack {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">History as a tool</h3>
+<p class="concept-claim">A commit message states why a change was made, because the diff already
       shows what; good messages turn history into the system's best
       documentation and let you search it like evidence.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What should a commit message explain?</dt><dd>why the change was made {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does <var>git blame</var> tell you about a line?</dt><dd>the commit and author that last touched it {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does <var>git bisect</var> find?</dt><dd>the first commit where a behaviour broke {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What makes bisect fast over <var>n</var> commits?</dt><dd>binary search &mdash; about log <var>n</var> checks {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does version control answer in an incident?</dt><dd>what changed just before this broke {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Code review</h3>
-    <p class="concept-claim">
-      Review is a second reader checking a change before it joins the shared
+<dl class="item-list"><div class="item"><dt>What should a commit message explain?</dt>
+<dd>why the change was made {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does <var>git blame</var> tell you about a line?</dt>
+<dd>the commit and author that last touched it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does <var>git bisect</var> find?</dt>
+<dd>the first commit where a behaviour broke {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What makes bisect fast over <var>n</var> commits?</dt>
+<dd>binary search &mdash; about log <var>n</var> checks {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does version control answer in an incident?</dt>
+<dd>what changed just before this broke {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Code review</h3>
+<p class="concept-claim">Review is a second reader checking a change before it joins the shared
       history; its yield is highest on small changes, and its real products
       are shared knowledge and a readable standard, not just caught bugs.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Why do small changes get better reviews?</dt><dd>the reviewer can actually hold them in mind {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What should a reviewer comment on besides bugs?</dt><dd>clarity for the next reader {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Who learns from a review?</dt><dd>both author and reviewer {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does review spread through a team?</dt><dd>knowledge of code no one person owns {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What tone keeps review useful?</dt><dd>comments about the code, never the author {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
+<dl class="item-list"><div class="item"><dt>Why do small changes get better reviews?</dt>
+<dd>the reviewer can actually hold them in mind {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What should a reviewer comment on besides bugs?</dt>
+<dd>clarity for the next reader {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Who learns from a review?</dt>
+<dd>both author and reviewer {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does review spread through a team?</dt>
+<dd>knowledge of code no one person owns {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What tone keeps review useful?</dt>
+<dd>comments about the code, never the author {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
 </ol>
-
 <h2>Sources</h2>
-
-<ul class="source-list">
-  <li>Scott Chacon and Ben Straub, <cite>Pro Git</cite> &mdash; the standard reference, strongest on what git actually stores.</li>
-  <li>Titus Winters, Tom Manshreck, and Hyrum Wright, <cite>Software Engineering at Google</cite> &mdash; code review and collaboration as engineering practice at scale.</li>
-  <li>David Thomas and Andrew Hunt, <cite>The Pragmatic Programmer</cite> &mdash; version control as a daily discipline, not an emergency tool.</li>
+<ul class="source-list"><li>Scott Chacon and Ben Straub, <cite>Pro Git</cite> &mdash; the standard reference, strongest on what git actually stores.</li>
+<li>Titus Winters, Tom Manshreck, and Hyrum Wright, <cite>Software Engineering at Google</cite> &mdash; code review and collaboration as engineering practice at scale.</li>
+<li>David Thomas and Andrew Hunt, <cite>The Pragmatic Programmer</cite> &mdash; version control as a daily discipline, not an emergency tool.</li>
 </ul>

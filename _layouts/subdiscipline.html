@@ -1,6 +1,7 @@
 ---
 layout: base
 ---
+{% include knowledge_locale.html %}
 {%- comment -%}
   A subdiscipline: the ordered learning path through its topics. Data order is
   the intended order, so topics are numbered and each one's outside
@@ -15,7 +16,7 @@ layout: base
 <header class="page-header page-header--ref">
   <div class="container">
     {% include knowledge_breadcrumb.html discipline=discipline current=sub.title %}
-    <p class="topic-step">{{ sub.topics | size }} topics, in order</p>
+    <p class="topic-step">{{ sub.topics | size }} {{ kb_ui.topics_in_order }}</p>
     <h1 class="page-title">{{ sub.title }}</h1>
     <p class="page-subtitle">{{ sub.summary }} {% include knowledge_citation.html refs=sub.summary_refs %}</p>
   </div>
@@ -26,11 +27,9 @@ layout: base
 
 <section class="section section--ref" id="path" aria-labelledby="path-heading">
   <div class="container container--narrow">
-    <h2 class="section-heading" id="path-heading">Learning path</h2>
+    <h2 class="section-heading" id="path-heading">{{ kb_ui.learning_path }}</h2>
     <p class="section-lead">
-      In order &mdash; each topic assumes the ones above it. Where a topic also
-      needs something filed under another discipline, that prerequisite is
-      linked with it.
+      {{ kb_ui.in_order_mdash_each_topic_assumes_the_ones_above_it_where_a_topic }}
     </p>
 
     <ol class="learning-path" role="list">
@@ -42,7 +41,7 @@ layout: base
         <p class="learning-path-summary">{{ topic.summary }} {% include knowledge_citation.html refs=topic.summary_refs %}</p>
         {% if topic.requires %}
         <p class="learning-path-requires">
-          <span class="requires-label">Also needs</span>
+          <span class="requires-label">{{ kb_ui.also_needs }}</span>
           {% for r in topic.requires %}
           {% include knowledge_ref.html ref=r %}{% unless forloop.last %}<span class="visually-hidden">, </span>{% endunless %}
           {% endfor %}
@@ -60,20 +59,20 @@ layout: base
 
 <section class="section section--ref" aria-labelledby="sources-heading">
   <div class="container container--narrow">
-    <h2 class="section-heading" id="sources-heading">Sources and further reading</h2>
+    <h2 class="section-heading" id="sources-heading">{{ kb_ui.sources_and_further_reading }}</h2>
     <ul class="source-list">
       {% for source in sub.sources %}
       <li><a href="{{ source.url | escape }}">{{ source.title }}</a></li>
       {% endfor %}
     </ul>
-    <p class="note-method">Core overview reviewed <time datetime="{{ sub.reviewed }}">{{ sub.reviewed | date: "%e %B %Y" }}</time>. Topic pages provide more specific explanations and reading.</p>
+    <p class="note-method">{{ kb_ui.core_overview_reviewed }} <time datetime="{{ sub.reviewed }}">{{ sub.reviewed | date: kb_ui.review_date_format }}</time>. {{ kb_ui.topic_pages_provide_more_specific_explanations_and_reading }}</p>
   </div>
 </section>
 
 <section class="section section--alt section--ref" aria-labelledby="sibling-subs-heading">
   <div class="container">
-    <h2 class="section-heading" id="sibling-subs-heading">More in {{ discipline.title }}</h2>
-    <nav class="discipline-switcher" aria-label="Other subdisciplines in {{ discipline.title | strip_html }}">
+    <h2 class="section-heading" id="sibling-subs-heading">{{ kb_ui.more_in }} {{ discipline.title }}</h2>
+    <nav class="discipline-switcher" aria-label="{{ kb_ui.other_subdisciplines_in }} {{ discipline.title | strip_html }}">
       <ul role="list">
         {% for sibling in discipline.subdisciplines %}
         {% unless sibling.slug == sub.slug %}

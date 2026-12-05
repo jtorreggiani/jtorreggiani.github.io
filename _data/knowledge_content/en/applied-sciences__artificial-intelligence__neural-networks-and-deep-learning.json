@@ -1,0 +1,211 @@
+{
+  "id": "applied-sciences__artificial-intelligence__neural-networks-and-deep-learning",
+  "locale": "en",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "The whole, before the parts",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "A neural network is a model built from connected layers of adjustable computations. Training changes numerical parameters to reduce a chosen error measure; adding layers does not remove the need for good data and evaluation. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "For example, a model predicting a number produces an output, compares it with an example answer, and adjusts its internal numbers. Repeating this process is how the model is fitted to the examples. {% include knowledge_citation.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "paragraph",
+      "content": "The concepts explain what can change, how error is measured, and how the effect of internal changes is calculated across layers. Together they describe the training loop; evaluation on separate data still checks whether the result is useful. {% include knowledge_citation.html %}",
+      "id": "block_4"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminology and core concepts",
+      "id": "block_6"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Parameter",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A parameter is a numerical value adjusted during model fitting. {% include knowledge_citation.html %}",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does training change in a neural network?",
+                      "id": "block_7_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "its parameters {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_1"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Loss",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A loss is a numerical measure of how poorly a model meets its training objective. {% include knowledge_citation.html %}",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What direction does ordinary loss-minimizing training seek?",
+                      "id": "block_7_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "lower loss {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_1"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Backpropagation",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Backpropagation efficiently calculates how parameters contribute to changes in loss. {% include knowledge_citation.html %}",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What information does backpropagation supply for an update?",
+                      "id": "block_7_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "gradients of the loss {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_1"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Try an example",
+      "id": "block_8"
+    },
+    {
+      "type": "paragraph",
+      "content": "Training error keeps falling while error on held-out data rises. Should more training automatically be preferred? {% include knowledge_citation.html %}",
+      "id": "block_9"
+    },
+    {
+      "type": "solution",
+      "blocks": [
+        {
+          "type": "summary",
+          "content": "Show the reasoning",
+          "id": "block_10_1"
+        },
+        {
+          "type": "paragraph",
+          "content": "No. This pattern suggests overfitting: the model is improving on its training examples without improving the intended generalization.",
+          "id": "block_10_2"
+        },
+        {
+          "type": "reference",
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_10_3"
+        }
+      ],
+      "id": "block_10"
+    },
+    {
+      "type": "section_heading",
+      "content": "Sources and further reading",
+      "id": "block_11"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://aima.cs.berkeley.edu/\">Artificial Intelligence: A Modern Approach</a> — background and further study for this introduction.",
+          "id": "block_12_1"
+        }
+      ],
+      "id": "block_12"
+    },
+    {
+      "type": "review_note",
+      "content": "Core notes reviewed <time datetime=\"2026-11-25\">25 November 2026</time>.",
+      "id": "block_13"
+    }
+  ]
+}

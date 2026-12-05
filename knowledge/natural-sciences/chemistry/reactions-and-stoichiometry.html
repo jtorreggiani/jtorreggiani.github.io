@@ -4,13 +4,14 @@ discipline: natural-sciences
 subdiscipline: chemistry
 topic: reactions-and-stoichiometry
 title: Reactions and Stoichiometry
-description: "Notes on Reactions and Stoichiometry in Joe Torreggiani's knowledge base: Reaction types and quantitative bookkeeping."
+description: 'Notes on Reactions and Stoichiometry in Joe Torreggiani''s knowledge
+  base: Reaction types and quantitative bookkeeping.'
+lang: en
+knowledge_ref: natural-sciences/chemistry/reactions-and-stoichiometry
 ---
-
+{% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-
-<p>
-  Stoichiometry is double-entry bookkeeping for atoms. A reaction rearranges
+<p>Stoichiometry is double-entry bookkeeping for atoms. A reaction rearranges
   bonds but never creates or destroys an atom, so every chemical equation
   must balance, and once it balances it becomes a recipe with exact
   proportions: this many of one thing yields that many of another. The whole
@@ -18,220 +19,229 @@ description: "Notes on Reactions and Stoichiometry in Joe Torreggiani's knowledg
   measure, and counts of particles, which the recipe is written in &mdash;
   plus a short field guide to the kinds of rearrangement that actually occur.
  {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
-
-<ol class="concept-list" role="list">
-  <li class="concept">
-    <h3 class="concept-title">The chemical equation</h3>
-    <p class="concept-claim">
-      An equation lists reactants (what goes in) on the left and products
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">The chemical equation</h3>
+<p class="concept-claim">An equation lists reactants (what goes in) on the left and products
       (what comes out) on the right; balancing it &mdash; adjusting the
       multipliers called coefficients, never the formulas &mdash; enforces
       conservation of every atom.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What may be changed when balancing an equation?</dt><dd>coefficients only, never formulas {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does a balanced equation conserve?</dt><dd>the count of each kind of atom {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why can't H&#8322;O be changed to H&#8322;O&#8322; to balance oxygen?</dt><dd>that names a different substance {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>In 2H&#8322; + O&#8322; &rarr; 2H&#8322;O, what does the 2 before H&#8322;O mean?</dt><dd>two water molecules per oxygen molecule {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Is mass conserved in a reaction?</dt><dd>yes &mdash; the same atoms leave as entered {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The mole</h3>
-    <p class="concept-claim">
-      A mole is a fixed count &mdash; Avogadro's number, about
+<dl class="item-list"><div class="item"><dt>What may be changed when balancing an equation?</dt>
+<dd>coefficients only, never formulas {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a balanced equation conserve?</dt>
+<dd>the count of each kind of atom {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why can't H&#8322;O be changed to H&#8322;O&#8322; to balance oxygen?</dt>
+<dd>that names a different substance {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>In 2H&#8322; + O&#8322; &rarr; 2H&#8322;O, what does the 2 before H&#8322;O mean?</dt>
+<dd>two water molecules per oxygen molecule {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is mass conserved in a reaction?</dt>
+<dd>yes &mdash; the same atoms leave as entered {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The mole</h3>
+<p class="concept-claim">A mole is a fixed count &mdash; Avogadro's number, about
       6.022&nbsp;&times;&nbsp;10&sup2;&sup3; &mdash; chosen so that one mole of
       atoms weighs, in grams, the element's atomic mass; it is the bridge
       between the scale and the recipe.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is a mole, in one phrase?</dt><dd>a count of about 6.022 &times; 10&sup2;&sup3; things {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does one mole of carbon-12 weigh?</dt><dd>exactly 12 grams, by construction {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why was Avogadro's number chosen as it is?</dt><dd>so atomic masses read directly in grams per mole {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How many molecules are in half a mole of water?</dt><dd>about 3.01 &times; 10&sup2;&sup3; {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Molar mass</h3>
-    <p class="concept-claim">
-      A compound's molar mass &mdash; grams per mole &mdash; is the sum of its
+<dl class="item-list"><div class="item"><dt>What is a mole, in one phrase?</dt>
+<dd>a count of about 6.022 &times; 10&sup2;&sup3; things {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does one mole of carbon-12 weigh?</dt>
+<dd>exactly 12 grams, by construction {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why was Avogadro's number chosen as it is?</dt>
+<dd>so atomic masses read directly in grams per mole {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How many molecules are in half a mole of water?</dt>
+<dd>about 3.01 &times; 10&sup2;&sup3; {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Molar mass</h3>
+<p class="concept-claim">A compound's molar mass &mdash; grams per mole &mdash; is the sum of its
       atoms' atomic masses, and dividing grams by it converts any weighed
       sample into moles.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the molar mass of water (H = 1.0, O = 16.0)?</dt><dd>18.0 g/mol {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How do you turn grams into moles?</dt><dd>divide by the molar mass {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How many moles is 88 g of CO&#8322; (44 g/mol)?</dt><dd>2 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does a mole-to-gram conversion multiply by?</dt><dd>the molar mass {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Mole ratios</h3>
-    <p class="concept-claim">
-      The coefficients of a balanced equation are exchange rates between
+<dl class="item-list"><div class="item"><dt>What is the molar mass of water (H = 1.0, O = 16.0)?</dt>
+<dd>18.0 g/mol {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How do you turn grams into moles?</dt>
+<dd>divide by the molar mass {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How many moles is 88 g of CO&#8322; (44 g/mol)?</dt>
+<dd>2 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a mole-to-gram conversion multiply by?</dt>
+<dd>the molar mass {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Mole ratios</h3>
+<p class="concept-claim">The coefficients of a balanced equation are exchange rates between
       substances; every stoichiometric calculation is the same three-step
       walk: grams to moles, moles to moles by the ratio, moles to grams.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Where do mole ratios come from?</dt><dd>the coefficients of the balanced equation {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is step 2 of any mass-to-mass calculation?</dt><dd>convert moles by the coefficient ratio {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>In 2H&#8322; + O&#8322; &rarr; 2H&#8322;O, how many moles of O&#8322; make 6 moles of water?</dt><dd>3 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why can't gram ratios be read from coefficients directly?</dt><dd>coefficients count particles, not mass {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Limiting reagent and yield</h3>
-    <p class="concept-claim">
-      The reactant that runs out first &mdash; the limiting reagent &mdash;
+<dl class="item-list"><div class="item"><dt>Where do mole ratios come from?</dt>
+<dd>the coefficients of the balanced equation {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is step 2 of any mass-to-mass calculation?</dt>
+<dd>convert moles by the coefficient ratio {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>In 2H&#8322; + O&#8322; &rarr; 2H&#8322;O, how many moles of O&#8322; make 6 moles of water?</dt>
+<dd>3 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why can't gram ratios be read from coefficients directly?</dt>
+<dd>coefficients count particles, not mass {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Limiting reagent and yield</h3>
+<p class="concept-claim">The reactant that runs out first &mdash; the limiting reagent &mdash;
       fixes how much product can form; the percent yield compares what a real
       experiment delivers against that theoretical maximum.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does the limiting reagent determine?</dt><dd>the maximum product possible {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How do you identify the limiting reagent?</dt><dd>the one giving the least product by its moles {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is percent yield?</dt><dd>actual yield over theoretical, times 100 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why is actual yield usually below theoretical?</dt><dd>side reactions and losses in handling {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What happens to the excess reagent?</dt><dd>some of it is left over, unreacted {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Solutions and concentration</h3>
-    <p class="concept-claim">
-      Most reactions run in solution, where amount is tracked as molarity
+<dl class="item-list"><div class="item"><dt>What does the limiting reagent determine?</dt>
+<dd>the maximum product possible {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How do you identify the limiting reagent?</dt>
+<dd>the one giving the least product by its moles {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is percent yield?</dt>
+<dd>actual yield over theoretical, times 100 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is actual yield usually below theoretical?</dt>
+<dd>side reactions and losses in handling {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What happens to the excess reagent?</dt>
+<dd>some of it is left over, unreacted {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Solutions and concentration</h3>
+<p class="concept-claim">Most reactions run in solution, where amount is tracked as molarity
       &mdash; moles of dissolved substance per liter &mdash; so volume times
       molarity gives moles, and dilution changes volume without changing moles.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does molarity measure?</dt><dd>moles of solute per liter of solution {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How many moles are in 250 mL of 2.0 M NaCl?</dt><dd>0.50 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What stays constant during a dilution?</dt><dd>the moles of solute {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What relation governs dilution?</dt><dd><var>M&#8321;V&#8321; = M&#8322;V&#8322;</var> {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Acids, bases, and pH</h3>
-    <p class="concept-claim">
-      An acid donates hydrogen ions (H&#8314;) and a base accepts them; their
+<dl class="item-list"><div class="item"><dt>What does molarity measure?</dt>
+<dd>moles of solute per liter of solution {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How many moles are in 250 mL of 2.0 M NaCl?</dt>
+<dd>0.50 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What stays constant during a dilution?</dt>
+<dd>the moles of solute {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What relation governs dilution?</dt>
+<dd><var>M&#8321;V&#8321; = M&#8322;V&#8322;</var> {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Acids, bases, and pH</h3>
+<p class="concept-claim">An acid donates hydrogen ions (H&#8314;) and a base accepts them; their
       meeting is neutralization, and pH measures H&#8314; concentration on a
       backwards logarithmic scale &mdash; each unit down is ten times more
       acidic, with 7 neutral in water.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does an acid donate?</dt><dd>a hydrogen ion, H&#8314; {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does a base do with H&#8314;?</dt><dd>accepts it {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How much more acidic is pH 3 than pH 5?</dt><dd>100 times {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What two products does a strong acid plus a strong base give?</dt><dd>water and a salt {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Is pH 9 acidic or basic?</dt><dd>basic {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Oxidation and reduction</h3>
-    <p class="concept-claim">
-      A redox reaction transfers electrons: the species losing them is
+<dl class="item-list"><div class="item"><dt>What does an acid donate?</dt>
+<dd>a hydrogen ion, H&#8314; {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a base do with H&#8314;?</dt>
+<dd>accepts it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How much more acidic is pH 3 than pH 5?</dt>
+<dd>100 times {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What two products does a strong acid plus a strong base give?</dt>
+<dd>water and a salt {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is pH 9 acidic or basic?</dt>
+<dd>basic {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Oxidation and reduction</h3>
+<p class="concept-claim">A redox reaction transfers electrons: the species losing them is
       oxidized, the one gaining them is reduced, and the two always happen
       together &mdash; combustion, rusting, and batteries are all this one
       pattern.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is oxidation, in terms of electrons?</dt><dd>loss of electrons {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is reduction, in terms of electrons?</dt><dd>gain of electrons {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why can neither oxidation nor reduction occur alone?</dt><dd>every lost electron must be gained somewhere {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>In Zn + Cu&sup2;&#8314; &rarr; Zn&sup2;&#8314; + Cu, what is oxidized?</dt><dd>the zinc {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does a battery do with a redox reaction?</dt><dd>routes the transferred electrons through a wire {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
+<dl class="item-list"><div class="item"><dt>What is oxidation, in terms of electrons?</dt>
+<dd>loss of electrons {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is reduction, in terms of electrons?</dt>
+<dd>gain of electrons {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why can neither oxidation nor reduction occur alone?</dt>
+<dd>every lost electron must be gained somewhere {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>In Zn + Cu&sup2;&#8314; &rarr; Zn&sup2;&#8314; + Cu, what is oxidized?</dt>
+<dd>the zinc {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a battery do with a redox reaction?</dt>
+<dd>routes the transferred electrons through a wire {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
 </ol>
-
 <h2>Problems that prove it</h2>
-
-<ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">Balance the combustion of propane: C&#8323;H&#8328; + O&#8322; &rarr; CO&#8322; + H&#8322;O.</p>
-    <p class="problem-drills">Drills: balancing by element, saving the lone element for last.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Balance carbon: 3 C on the left needs 3 CO&#8322;.</li>
-        <li>Balance hydrogen: 8 H needs 4 H&#8322;O.</li>
-        <li>Count oxygen on the right: 3 &times; 2 + 4 &times; 1 = 10, so 5 O&#8322;.</li>
-        <li>Result: C&#8323;H&#8328; + 5O&#8322; &rarr; 3CO&#8322; + 4H&#8322;O.</li>
-        <li>Check each element: C 3=3, H 8=8, O 10=10. &#10003;</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      How many grams of CO&#8322; come from burning 11.0 g of propane
-      (molar masses: C&#8323;H&#8328; 44.1, CO&#8322; 44.0)?
-    </p>
-    <p class="problem-drills">Drills: the grams&ndash;moles&ndash;moles&ndash;grams walk.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Grams to moles: 11.0 / 44.1 = 0.249 mol propane.</li>
-        <li>Mole ratio from the balanced equation: 3 CO&#8322; per propane, so 0.748 mol CO&#8322;.</li>
-        <li>Moles to grams: 0.748 &times; 44.0 = 32.9 g.</li>
-        <li>Sanity check: 3 molecules of nearly equal mass per one &mdash; about triple the input. &#10003;</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      2.0 mol of H&#8322; is mixed with 2.0 mol of O&#8322; and sparked. Which
-      reagent limits, and how much water forms?
-    </p>
-    <p class="problem-drills">Drills: limiting reagent by comparing product from each input.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Equation: 2H&#8322; + O&#8322; &rarr; 2H&#8322;O.</li>
-        <li>From the H&#8322;: 2.0 mol &times; (2 water / 2 H&#8322;) = 2.0 mol water.</li>
-        <li>From the O&#8322;: 2.0 mol &times; (2 water / 1 O&#8322;) = 4.0 mol water.</li>
-        <li>The smaller wins: hydrogen limits, 2.0 mol water forms.</li>
-        <li>Leftover oxygen: 2.0 &minus; 1.0 = 1.0 mol unreacted.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      What volume of 12.0 M hydrochloric acid makes 500 mL of 0.100 M solution?
-    </p>
-    <p class="problem-drills">Drills: dilution as conservation of moles.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Moles needed: 0.500 L &times; 0.100 M = 0.0500 mol.</li>
-        <li>Those moles must come from the stock: <var>V</var> = 0.0500 / 12.0.</li>
-        <li><var>V</var> = 0.00417 L = 4.17 mL.</li>
-        <li>Check with <var>M&#8321;V&#8321; = M&#8322;V&#8322;</var>: 12.0 &times; 4.17 &asymp; 0.100 &times; 500. &#10003;</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Balance the combustion of propane: C&#8323;H&#8328; + O&#8322; &rarr; CO&#8322; + H&#8322;O.</p>
+<p class="problem-drills">Drills: balancing by element, saving the lone element for last.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Balance carbon: 3 C on the left needs 3 CO&#8322;.</li>
+<li>Balance hydrogen: 8 H needs 4 H&#8322;O.</li>
+<li>Count oxygen on the right: 3 &times; 2 + 4 &times; 1 = 10, so 5 O&#8322;.</li>
+<li>Result: C&#8323;H&#8328; + 5O&#8322; &rarr; 3CO&#8322; + 4H&#8322;O.</li>
+<li>Check each element: C 3=3, H 8=8, O 10=10. &#10003;</li>
 </ol>
-
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">How many grams of CO&#8322; come from burning 11.0 g of propane
+      (molar masses: C&#8323;H&#8328; 44.1, CO&#8322; 44.0)?</p>
+<p class="problem-drills">Drills: the grams&ndash;moles&ndash;moles&ndash;grams walk.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Grams to moles: 11.0 / 44.1 = 0.249 mol propane.</li>
+<li>Mole ratio from the balanced equation: 3 CO&#8322; per propane, so 0.748 mol CO&#8322;.</li>
+<li>Moles to grams: 0.748 &times; 44.0 = 32.9 g.</li>
+<li>Sanity check: 3 molecules of nearly equal mass per one &mdash; about triple the input. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">2.0 mol of H&#8322; is mixed with 2.0 mol of O&#8322; and sparked. Which
+      reagent limits, and how much water forms?</p>
+<p class="problem-drills">Drills: limiting reagent by comparing product from each input.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Equation: 2H&#8322; + O&#8322; &rarr; 2H&#8322;O.</li>
+<li>From the H&#8322;: 2.0 mol &times; (2 water / 2 H&#8322;) = 2.0 mol water.</li>
+<li>From the O&#8322;: 2.0 mol &times; (2 water / 1 O&#8322;) = 4.0 mol water.</li>
+<li>The smaller wins: hydrogen limits, 2.0 mol water forms.</li>
+<li>Leftover oxygen: 2.0 &minus; 1.0 = 1.0 mol unreacted.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">What volume of 12.0 M hydrochloric acid makes 500 mL of 0.100 M solution?</p>
+<p class="problem-drills">Drills: dilution as conservation of moles.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Moles needed: 0.500 L &times; 0.100 M = 0.0500 mol.</li>
+<li>Those moles must come from the stock: <var>V</var> = 0.0500 / 12.0.</li>
+<li><var>V</var> = 0.00417 L = 4.17 mL.</li>
+<li>Check with <var>M&#8321;V&#8321; = M&#8322;V&#8322;</var>: 12.0 &times; 4.17 &asymp; 0.100 &times; 500. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
 <h2>Sources</h2>
-
-<ul class="source-list">
-  <li>Peter Atkins and Loretta Jones, <cite>Chemical Principles: The Quest for Insight</cite> &mdash; stoichiometry as bookkeeping, with the mole made central.</li>
-  <li>Steven S. Zumdahl and Susan A. Zumdahl, <cite>Chemistry</cite> &mdash; the standard trove of worked limiting-reagent and solution problems.</li>
-  <li>Primo Levi, <cite>The Periodic Table</cite> &mdash; what the laboratory practice of these calculations actually feels like.</li>
+<ul class="source-list"><li>Peter Atkins and Loretta Jones, <cite>Chemical Principles: The Quest for Insight</cite> &mdash; stoichiometry as bookkeeping, with the mole made central.</li>
+<li>Steven S. Zumdahl and Susan A. Zumdahl, <cite>Chemistry</cite> &mdash; the standard trove of worked limiting-reagent and solution problems.</li>
+<li>Primo Levi, <cite>The Periodic Table</cite> &mdash; what the laboratory practice of these calculations actually feels like.</li>
 </ul>

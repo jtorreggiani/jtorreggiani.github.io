@@ -1,6 +1,7 @@
 ---
 layout: base
 ---
+{% include knowledge_locale.html %}
 {%- comment -%}
   A discipline or nested group. The stub supplies `discipline:` (a full path);
   everything rendered here comes from _data/knowledge.yml.
@@ -20,10 +21,9 @@ layout: base
 
 <section class="section section--ref" id="subdisciplines" aria-labelledby="subdisciplines-heading">
   <div class="container">
-    <h2 class="section-heading" id="subdisciplines-heading">Learning paths</h2>
+    <h2 class="section-heading" id="subdisciplines-heading">{{ kb_ui.label_learning_paths }}</h2>
     <p class="section-lead">
-      Choose a subject from the map above. Within each learning path, follow
-      the numbered topics in order. The branches themselves are not a prerequisite sequence.
+      {{ kb_ui.choose_a_subject_from_the_map_above_within_each_learning_path_fol }}
     </p>
 
     <ul class="discipline-grid" role="list">
@@ -60,10 +60,10 @@ layout: base
 
 <section class="section section--alt section--ref" id="other-disciplines" aria-labelledby="other-disciplines-heading">
   <div class="container">
-    <h2 class="section-heading" id="other-disciplines-heading">Other disciplines</h2>
-    <nav class="discipline-switcher" aria-label="Other disciplines">
+    <h2 class="section-heading" id="other-disciplines-heading">{{ kb_ui.other_disciplines }}</h2>
+    <nav class="discipline-switcher" aria-label="{{ kb_ui.other_disciplines }}">
       <ul role="list">
-        {% for other in site.data.knowledge %}
+        {% for other in kb_tree %}
         {% unless other.slug == discipline.slug %}
         <li><a href="{{ site.baseurl }}/knowledge/{{ other.slug }}/">{{ other.title }}</a></li>
         {% endunless %}

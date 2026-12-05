@@ -4,13 +4,14 @@ discipline: natural-sciences
 subdiscipline: biology
 topic: physiology-and-organ-systems
 title: Physiology and Organ Systems
-description: "Notes on Physiology and Organ Systems in Joe Torreggiani's knowledge base: Homeostasis and integrated organ function."
+description: 'Notes on Physiology and Organ Systems in Joe Torreggiani''s knowledge
+  base: Homeostasis and integrated organ function.'
+lang: en
+knowledge_ref: natural-sciences/biology/physiology-and-organ-systems
 ---
-
+{% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-
-<p>
-  Physiology asks how a body of trillions of cells works as one organism.
+<p>Physiology asks how a body of trillions of cells works as one organism.
   The single idea that carries it is homeostasis run by negative feedback:
   every cell needs roughly the same narrow conditions its ancestors had in
   the sea &mdash; steady temperature, water, fuel, oxygen, acidity &mdash;
@@ -20,183 +21,218 @@ description: "Notes on Physiology and Organ Systems in Joe Torreggiani's knowled
   questions: which variable does it regulate, and where are its sensor and
   its corrector?
  {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
-
-<ol class="concept-list" role="list">
-  <li class="concept">
-    <h3 class="concept-title">Negative feedback: the body's control loop</h3>
-    <p class="concept-claim">
-      A homeostatic loop has three parts in a fixed order: (1) a sensor
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Negative feedback: the body's control loop</h3>
+<p class="concept-claim">A homeostatic loop has three parts in a fixed order: (1) a sensor
       measures the variable, (2) a control center compares it to the set
       point &mdash; the target value &mdash; and (3) an effector acts to
       push the variable back; the response opposes the disturbance, which
       is what "negative" means.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is a set point?</dt><dd>the target value a loop defends {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is part 3 of the loop, the effector?</dt><dd>whatever acts to correct the variable {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What makes feedback "negative"?</dt><dd>the response opposes the disturbance {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>In shivering, what is the effector?</dt><dd>the muscles, generating heat {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a fever, in loop terms?</dt><dd>the temperature set point raised on purpose {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why does a regulated variable still oscillate slightly?</dt><dd>correction only starts after drift is sensed {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Tissues, organs, systems</h3>
-    <p class="concept-claim">
-      Cells of one specialized type working together form a tissue; organs
+<dl class="item-list"><div class="item"><dt>What is a set point?</dt>
+<dd>the target value a loop defends {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is part 3 of the loop, the effector?</dt>
+<dd>whatever acts to correct the variable {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What makes feedback "negative"?</dt>
+<dd>the response opposes the disturbance {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>In shivering, what is the effector?</dt>
+<dd>the muscles, generating heat {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a fever, in loop terms?</dt>
+<dd>the temperature set point raised on purpose {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does a regulated variable still oscillate slightly?</dt>
+<dd>correction only starts after drift is sensed {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Tissues, organs, systems</h3>
+<p class="concept-claim">Cells of one specialized type working together form a tissue; organs
       are devices built from several tissues; an organ system is the set
       of organs cooperating on one regulatory job &mdash; so the body is
       organized as machinery, level by level.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is a tissue?</dt><dd>cells of one specialized type working together {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is an organ?</dt><dd>a device built from several tissues {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What groups organs into a system?</dt><dd>cooperation on one regulatory job {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Is blood a tissue?</dt><dd>yes &mdash; a liquid one {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How do you identify a system's job?</dt><dd>ask which variable it regulates {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Circulation: the internal delivery network</h3>
-    <p class="concept-claim">
-      No cell in a large body touches the outside, so the heart pumps
+<dl class="item-list"><div class="item"><dt>What is a tissue?</dt>
+<dd>cells of one specialized type working together {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is an organ?</dt>
+<dd>a device built from several tissues {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What groups organs into a system?</dt>
+<dd>cooperation on one regulatory job {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is blood a tissue?</dt>
+<dd>yes &mdash; a liquid one {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How do you identify a system's job?</dt>
+<dd>ask which variable it regulates {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Circulation: the internal delivery network</h3>
+<p class="concept-claim">No cell in a large body touches the outside, so the heart pumps
       blood through vessels to carry oxygen, fuel, wastes, and signals
       between every cell and the organs that exchange with the world;
       blood pressure is the driving force, itself a regulated variable.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Why does a large body need circulation at all?</dt><dd>diffusion is far too slow beyond millimeters {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does blood pressure drive?</dt><dd>blood flow through the vessels {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What carries almost all the blood's oxygen?</dt><dd>red blood cells {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Where does blood exchange with cells, exactly?</dt><dd>across the thin walls of capillaries {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is cardiac output?</dt><dd>blood pumped per minute: rate &times; volume per beat {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Gas exchange rides on diffusion gradients</h3>
-    <p class="concept-claim">
-      The lungs load oxygen and unload carbon dioxide by diffusion alone;
+<dl class="item-list"><div class="item"><dt>Why does a large body need circulation at all?</dt>
+<dd>diffusion is far too slow beyond millimeters {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does blood pressure drive?</dt>
+<dd>blood flow through the vessels {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What carries almost all the blood's oxygen?</dt>
+<dd>red blood cells {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Where does blood exchange with cells, exactly?</dt>
+<dd>across the thin walls of capillaries {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is cardiac output?</dt>
+<dd>blood pumped per minute: rate &times; volume per beat {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Gas exchange rides on diffusion gradients</h3>
+<p class="concept-claim">The lungs load oxygen and unload carbon dioxide by diffusion alone;
       all the machinery of breathing exists just to maintain the
       gradients, refreshing air on one side of a vast thin surface and
       blood on the other.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What force moves oxygen from air to blood?</dt><dd>diffusion down its concentration gradient {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does breathing actually accomplish?</dt><dd>refreshing air to maintain the gradients {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why is the lung surface huge and thin?</dt><dd>diffusion scales with area and shortness of path {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Which signal mainly drives the urge to breathe?</dt><dd>rising carbon dioxide, not low oxygen {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why does exercise raise breathing rate?</dt><dd>burning more fuel makes CO&#8322; faster {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Digestion: disassembly before absorption</h3>
-    <p class="concept-claim">
-      Food's polymers are too large to cross any membrane, so the gut
+<dl class="item-list"><div class="item"><dt>What force moves oxygen from air to blood?</dt>
+<dd>diffusion down its concentration gradient {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does breathing actually accomplish?</dt>
+<dd>refreshing air to maintain the gradients {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is the lung surface huge and thin?</dt>
+<dd>diffusion scales with area and shortness of path {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which signal mainly drives the urge to breathe?</dt>
+<dd>rising carbon dioxide, not low oxygen {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does exercise raise breathing rate?</dt>
+<dd>burning more fuel makes CO&#8322; faster {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Digestion: disassembly before absorption</h3>
+<p class="concept-claim">Food's polymers are too large to cross any membrane, so the gut
       breaks them to monomers with enzymes and absorbs the pieces across
       its folded wall into the blood; what the body builds from them is
       its own.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Why must food be digested before absorption?</dt><dd>polymers cannot cross membranes; monomers can {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does the gut use to break polymers?</dt><dd>enzymes {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why is the gut wall so heavily folded?</dt><dd>more surface area for absorption {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Where do absorbed monomers go first?</dt><dd>into the blood, toward the liver {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Does eaten protein become body protein directly?</dt><dd>no &mdash; it is rebuilt from its amino acids {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Kidneys: regulation by filtration and reclaim</h3>
-    <p class="concept-claim">
-      The kidney filters nearly everything small out of the blood, then
+<dl class="item-list"><div class="item"><dt>Why must food be digested before absorption?</dt>
+<dd>polymers cannot cross membranes; monomers can {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does the gut use to break polymers?</dt>
+<dd>enzymes {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why is the gut wall so heavily folded?</dt>
+<dd>more surface area for absorption {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Where do absorbed monomers go first?</dt>
+<dd>into the blood, toward the liver {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does eaten protein become body protein directly?</dt>
+<dd>no &mdash; it is rebuilt from its amino acids {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Kidneys: regulation by filtration and reclaim</h3>
+<p class="concept-claim">The kidney filters nearly everything small out of the blood, then
       reabsorbs exactly what the body should keep &mdash; water, salts,
       sugar &mdash; and lets the rest leave as urine; regulating by
       selective reclaim is what lets one organ balance water, salt, and
       waste at once.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the kidney's two-step strategy?</dt><dd>filter almost everything, reabsorb the keepers {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is urine, by this account?</dt><dd>the filtered remainder not reclaimed {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How does the body respond to dehydration?</dt><dd>reabsorbing more water, concentrating urine {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why does sugar in urine signal disease?</dt><dd>sugar is normally reabsorbed completely {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why filter first instead of excreting wastes selectively?</dt><dd>one reclaim list handles unknown wastes too {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Nerves: fast, addressed signaling</h3>
-    <p class="concept-claim">
-      A neuron is a cell shaped for signaling: it fires an action
+<dl class="item-list"><div class="item"><dt>What is the kidney's two-step strategy?</dt>
+<dd>filter almost everything, reabsorb the keepers {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is urine, by this account?</dt>
+<dd>the filtered remainder not reclaimed {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How does the body respond to dehydration?</dt>
+<dd>reabsorbing more water, concentrating urine {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why does sugar in urine signal disease?</dt>
+<dd>sugar is normally reabsorbed completely {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why filter first instead of excreting wastes selectively?</dt>
+<dd>one reclaim list handles unknown wastes too {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Nerves: fast, addressed signaling</h3>
+<p class="concept-claim">A neuron is a cell shaped for signaling: it fires an action
       potential &mdash; a brief electrical pulse that travels its length
       undiminished &mdash; and passes the message to specific target cells
       at junctions called synapses, giving the body a fast, point-to-point
       channel.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is an action potential?</dt><dd>a brief electrical pulse traveling a neuron {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a synapse?</dt><dd>the junction where a neuron signals its target {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How is signal strength encoded, if pulses are all-or-nothing?</dt><dd>in the rate of firing {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What crosses most synapses?</dt><dd>a chemical messenger, not the pulse itself {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What kind of addressing do nerves give?</dt><dd>point-to-point, by anatomical wiring {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Hormones: slow, broadcast signaling</h3>
-    <p class="concept-claim">
-      A hormone is a chemical signal released into the blood, reaching
+<dl class="item-list"><div class="item"><dt>What is an action potential?</dt>
+<dd>a brief electrical pulse traveling a neuron {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a synapse?</dt>
+<dd>the junction where a neuron signals its target {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How is signal strength encoded, if pulses are all-or-nothing?</dt>
+<dd>in the rate of firing {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What crosses most synapses?</dt>
+<dd>a chemical messenger, not the pulse itself {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What kind of addressing do nerves give?</dt>
+<dd>point-to-point, by anatomical wiring {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Hormones: slow, broadcast signaling</h3>
+<p class="concept-claim">A hormone is a chemical signal released into the blood, reaching
       every cell but acting only on those with its receptor &mdash; a
       slower broadcast channel suited to sustained adjustments, with
       insulin's control of blood sugar the standard example.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>How does a hormone travel?</dt><dd>through the blood, to everywhere {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What limits which cells respond to a broadcast hormone?</dt><dd>only cells with its receptor respond {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When is hormonal signaling the right channel?</dt><dd>for slow, sustained, body-wide adjustment {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does insulin signal?</dt><dd>blood sugar is high &mdash; store it {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Which is faster, nerve or hormone?</dt><dd>nerve, by orders of magnitude {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
+<dl class="item-list"><div class="item"><dt>How does a hormone travel?</dt>
+<dd>through the blood, to everywhere {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What limits which cells respond to a broadcast hormone?</dt>
+<dd>only cells with its receptor respond {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When is hormonal signaling the right channel?</dt>
+<dd>for slow, sustained, body-wide adjustment {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does insulin signal?</dt>
+<dd>blood sugar is high &mdash; store it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which is faster, nerve or hormone?</dt>
+<dd>nerve, by orders of magnitude {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
 </ol>
-
 <h2>Problems that prove it</h2>
-
-<ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">
-      You step into cold wind. Trace the temperature loop: name the
+<ol class="problem-list"><li class="problem"><p class="problem-ask">You step into cold wind. Trace the temperature loop: name the
       disturbance, sensor, set point comparison, both effectors, and what
-      ends the response.
-    </p>
-    <p class="problem-drills">Drills: walking one full negative feedback loop in order.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Disturbance: heat loss to the wind drops skin and blood temperature.</li>
-        <li>Sensors: temperature-sensitive nerve endings in skin and brain report the drop.</li>
-        <li>The brain's control center compares the reading to the ~37&deg;C set point and finds a deficit.</li>
-        <li>Effector 1: skin blood vessels narrow, cutting heat delivery to the surface.</li>
-        <li>Effector 2: muscles shiver, generating heat.</li>
-        <li>Temperature returns toward the set point; the sensed error shrinks, and the responses wind down &mdash; the loop closing is what "negative" buys.</li>
-      </ol>
-      <p class="problem-reference">{% include knowledge_citation.html refs="method-openstax-homeostasis-and-osmoregulation" kind="method" %}</p>
-    </details>
-  </li>
-
+      ends the response.</p>
+<p class="problem-drills">Drills: walking one full negative feedback loop in order.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Disturbance: heat loss to the wind drops skin and blood temperature.</li>
+<li>Sensors: temperature-sensitive nerve endings in skin and brain report the drop.</li>
+<li>The brain's control center compares the reading to the ~37&deg;C set point and finds a deficit.</li>
+<li>Effector 1: skin blood vessels narrow, cutting heat delivery to the surface.</li>
+<li>Effector 2: muscles shiver, generating heat.</li>
+<li>Temperature returns toward the set point; the sensed error shrinks, and the responses wind down &mdash; the loop closing is what "negative" buys.</li>
 </ol>
-
+<p class="problem-reference">{% include knowledge_citation.html refs="method-openstax-homeostasis-and-osmoregulation" kind="method" %}</p>
+</details>
+</li>
+</ol>
 <h2>Sources</h2>
-
-<ul class="source-list">
-  <li>Arthur Guyton and John Hall, <cite>Textbook of Medical Physiology</cite> &mdash; the standard reference, organized around regulation throughout.</li>
-  <li>Lauralee Sherwood, <cite>Human Physiology: From Cells to Systems</cite> &mdash; homeostasis-first teaching text this page's framing follows.</li>
-  <li>Knut Schmidt-Nielsen, <cite>Animal Physiology: Adaptation and Environment</cite> &mdash; the comparative view: the same loops solved differently across species.</li>
+<ul class="source-list"><li>Arthur Guyton and John Hall, <cite>Textbook of Medical Physiology</cite> &mdash; the standard reference, organized around regulation throughout.</li>
+<li>Lauralee Sherwood, <cite>Human Physiology: From Cells to Systems</cite> &mdash; homeostasis-first teaching text this page's framing follows.</li>
+<li>Knut Schmidt-Nielsen, <cite>Animal Physiology: Adaptation and Environment</cite> &mdash; the comparative view: the same loops solved differently across species.</li>
 </ul>

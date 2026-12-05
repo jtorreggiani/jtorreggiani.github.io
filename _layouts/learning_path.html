@@ -1,16 +1,17 @@
 ---
 layout: base
 ---
+{% include knowledge_locale.html %}
 {% include knowledge_resolve.html ref=page.discipline %}
 {% assign discipline = knowledge_node %}
 {% assign sub = discipline.subdisciplines | where: 'slug', page.subdiscipline | first %}
 {% assign topic = sub.topics | where: 'slug', page.topic | first %}
 {% assign child = topic.learning_paths | where: 'slug', page.learning_path | first %}
-{% assign path_label = 'path' %}
+{% assign path_label = kb_ui.path %}
 {% assign is_algorithm = false %}
 {% if page.topic == 'algorithms-and-analysis' %}
   {% assign is_algorithm = true %}
-  {% assign path_label = 'algorithm' %}
+  {% assign path_label = kb_ui.algorithm %}
 {% endif %}
 {% assign parent_url = '/knowledge/' | append: page.discipline | append: '/' | append: page.subdiscipline | append: '/' | append: page.topic | append: '/' %}
 {% for entry in topic.learning_paths %}
@@ -19,7 +20,7 @@ layout: base
 <header class="page-header page-header--ref">
   <div class="container container--ref">
     {% include knowledge_breadcrumb.html discipline=discipline subdiscipline=sub parent_topic=topic current=child.title %}
-    <p class="topic-step">{{ child.category }} · {{ path_label | capitalize }} {{ index | plus: 1 }} of {{ topic.learning_paths.size }}</p>
+    <p class="topic-step">{{ child.category }} · {{ path_label | capitalize }} {{ index | plus: 1 }} {{ kb_ui.of }} {{ topic.learning_paths.size }}</p>
     <h1 class="page-title">{{ child.title }}</h1>
     <p class="page-subtitle">{{ child.summary }} {% include knowledge_citation.html refs=child.summary_refs %}</p>
   </div>
@@ -29,33 +30,33 @@ layout: base
     <div class="topic-layout">
       <div class="topic-main">
         <div class="topic-notes algorithm-notes">{{ content }}</div>
-        <nav class="topic-pager" aria-label="Learning path sequence">
+        <nav class="topic-pager" aria-label="{{ kb_ui.learning_path_sequence }}">
           {% if index > 0 %}
           {% assign previous_index = index | minus: 1 %}{% assign previous = topic.learning_paths[previous_index] %}
-          <a class="topic-pager-prev" href="{{ site.baseurl }}{{ parent_url }}{{ previous.slug }}/"><span class="topic-pager-label">Previous {{ path_label }}</span><span class="topic-pager-title">{{ previous.title }}</span></a>
+          <a class="topic-pager-prev" href="{{ site.baseurl }}{{ parent_url }}{{ previous.slug }}/"><span class="topic-pager-label">{{ kb_ui.previous_item | replace: '[item]', path_label }}</span><span class="topic-pager-title">{{ previous.title }}</span></a>
           {% endif %}
           {% assign next_index = index | plus: 1 %}{% assign next = topic.learning_paths[next_index] %}
           {% if next %}
-          <a class="topic-pager-next" href="{{ site.baseurl }}{{ parent_url }}{{ next.slug }}/"><span class="topic-pager-label">Next {{ path_label }}</span><span class="topic-pager-title">{{ next.title }}</span></a>
+          <a class="topic-pager-next" href="{{ site.baseurl }}{{ parent_url }}{{ next.slug }}/"><span class="topic-pager-label">{{ kb_ui.next_item | replace: '[item]', path_label }}</span><span class="topic-pager-title">{{ next.title }}</span></a>
           {% endif %}
         </nav>
       </div>
-      <aside class="topic-aside" aria-label="Learning path context">
+      <aside class="topic-aside" aria-label="{{ kb_ui.learning_path_context }}">
         <section class="topic-crossrefs">
-          <h2>Before this</h2>
+          <h2>{{ kb_ui.before_this }}</h2>
           <ul class="ref-list" role="list">
             {% if is_algorithm %}
-            <li><a href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ page.subdiscipline }}/data-structures/">Data Structures</a></li>
-            <li><a href="{{ site.baseurl }}{{ parent_url }}#analysis-foundations">Analysis foundations</a></li>
+            <li><a href="{{ site.baseurl }}/knowledge/{{ page.discipline }}/{{ page.subdiscipline }}/data-structures/">{{ kb_ui.data_structures }}</a></li>
+            <li><a href="{{ site.baseurl }}{{ parent_url }}#analysis-foundations">{{ kb_ui.analysis_foundations }}</a></li>
             {% else %}
-            <li><a href="{{ site.baseurl }}{{ parent_url }}#core-concepts">Systems thinking core concepts</a></li>
+            <li><a href="{{ site.baseurl }}{{ parent_url }}#core-concepts">{{ kb_ui.systems_thinking_core_concepts }}</a></li>
             {% endif %}
           </ul>
         </section>
         <section class="topic-crossrefs">
-          <h2>Explore the learning paths</h2>
+          <h2>{{ kb_ui.explore_the_learning_paths }}</h2>
           <ul class="ref-list" role="list">
-            <li><a href="{{ site.baseurl }}{{ parent_url }}">All learning paths</a></li>
+            <li><a href="{{ site.baseurl }}{{ parent_url }}">{{ kb_ui.all_learning_paths }}</a></li>
             {% for entry in topic.learning_paths %}
             <li><a href="{{ site.baseurl }}{{ parent_url }}{{ entry.slug }}/"{% if entry.slug == child.slug %} aria-current="page"{% endif %}>{{ entry.title }}</a></li>
             {% endfor %}

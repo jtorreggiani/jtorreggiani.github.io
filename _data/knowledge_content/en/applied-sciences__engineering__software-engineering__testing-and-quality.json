@@ -1,0 +1,180 @@
+{
+  "id": "applied-sciences__engineering__software-engineering__testing-and-quality",
+  "locale": "en",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "The whole, before the parts",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Software testing compares observed behavior with expectations to find problems and support decisions. Tests provide evidence within the cases and conditions they cover; passing tests do not prove that a system has no defects. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "For example, for a checkout feature, expected behavior includes computing a total and passing the right amount to the payment component. A test needs an expected result before it can reveal a mismatch. {% include knowledge_citation.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "paragraph",
+      "content": "The concepts move from checking a small part, to checking connected parts, to preserving a check when the software changes. Together they build evidence about the feature while leaving the limits of that evidence visible. {% include knowledge_citation.html %}",
+      "id": "block_4"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminology and core concepts",
+      "id": "block_6"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Unit test",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A unit test checks a small part of a program in isolation or with controlled dependencies. {% include knowledge_citation.html %}",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a unit test keep relatively narrow?",
+                      "id": "block_7_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the behavior under examination {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_1"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Integration test",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "An integration test checks whether components work together. {% include knowledge_citation.html %}",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why can individually correct parts fail together?",
+                      "id": "block_7_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "their assumptions or interfaces may disagree {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_1"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Regression test",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A regression test checks that behavior still works after a change. {% include knowledge_citation.html %}",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a test for a previously fixed bug help prevent?",
+                      "id": "block_7_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the same failure returning unnoticed {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_1"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Sources and further reading",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://abseil.io/resources/swe-book\">Software Engineering at Google</a> — background and further study for this introduction.",
+          "id": "block_9_1"
+        }
+      ],
+      "id": "block_9"
+    },
+    {
+      "type": "review_note",
+      "content": "Core notes reviewed <time datetime=\"2026-11-25\">25 November 2026</time>.",
+      "id": "block_10"
+    }
+  ]
+}

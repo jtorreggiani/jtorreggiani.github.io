@@ -1,5 +1,6 @@
+{% include knowledge_locale.html %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ page.lang | default: 'en' }}">
   <head>
     <meta charset="utf-8">
     <title>{% if page.title %}{{ page.title }} | {{ site.name }}{% else %}{{ site.name }} — {{ site.skills }}{% endif %}</title>
@@ -8,9 +9,16 @@
     <meta name="description" content="{{ page_description }}">
     <meta name="keywords" content="{{ site.keywords }}">
     <meta name="author" content="{{ site.name }}">
-    <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.canonical_url }}">
+    <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.canonical_url }}">
 {% if site.blog_enabled %}
-    <link rel="alternate" type="application/atom+xml" title="{{ site.name }} — posts" href="{{ '/feed.xml' | prepend: site.canonical_url }}">{% endif %}
+    <link rel="alternate" type="application/atom+xml" title="{{ site.name }} — posts" href="{{ '/feed.xml' | prepend: site.baseurl | prepend: site.canonical_url }}">{% endif %}
+
+    {% if page.knowledge_ref != nil %}
+    {% for locale_entry in site.data.knowledge_routes %}
+      {% assign translation_url = locale_entry[1][page.knowledge_ref] %}
+      {% if translation_url %}<link rel="alternate" hreflang="{{ locale_entry[0] }}" href="{{ site.canonical_url }}{{ site.baseurl }}{{ translation_url }}">{% endif %}
+    {% endfor %}
+    {% endif %}
 
     <!-- Match the browser UI to the active theme -->
     <meta name="color-scheme" content="light dark">
@@ -22,7 +30,7 @@
     <meta property="og:site_name" content="{{ site.name }}">
     <meta property="og:title" content="{% if page.title %}{{ page.title }} | {{ site.name }}{% else %}{{ site.name }}{% endif %}">
     <meta property="og:description" content="{{ page_description }}">
-    <meta property="og:url" content="{{ page.url | replace:'index.html','' | prepend: site.canonical_url }}">
+    <meta property="og:url" content="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.canonical_url }}">
     <meta name="twitter:card" content="summary">
 
     <!-- Theme (prevent flash of wrong theme). Also marks the document as
@@ -55,16 +63,37 @@
     {% if site.bing_verify %}<meta name="msvalidate.01" content="{{ site.bing_verify }}">{% endif %}
   </head>
   <body id="page-top">
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">{% if kb_lang == 'es' %}Saltar al contenido{% else %}Skip to content{% endif %}</a>
 
     {% include nav.html %}
 
-    <main id="main-content" class="site-main{% if page.discipline or page.url == "/knowledge/" %} knowledge-main{% endif %}" tabindex="-1">
-      {{ content }}
+    <main id="main-content" class="site-main{% if page.discipline or page.knowledge_ref != nil %} knowledge-main{% endif %}" tabindex="-1">
+      {% if page.knowledge_ref != nil %}{% include knowledge_languages.html %}{% endif %}
+      {% assign localized_content = content %}
+      {% if kb_lang != 'en' %}
+        {% for route in site.data.knowledge_routes[kb_lang] %}
+          {% assign route_ref = route[0] %}
+          {% assign english_href = 'href="' | append: site.baseurl | append: site.data.knowledge_routes.en[route_ref] | append: '"' %}
+          {% assign localized_href = 'href="' | append: site.baseurl | append: route[1] | append: '"' %}
+          {% assign localized_content = localized_content | replace: english_href, localized_href %}
+        {% endfor %}
+      {% endif %}
+      {% if kb_lang == 'es' %}
+        {% for route in site.data.knowledge_routes.en %}
+          {% assign route_ref = route[0] %}
+          {% unless site.data.knowledge_routes.es[route_ref] %}
+            {% assign english_href = 'href="' | append: site.baseurl | append: route[1] | append: '"' %}
+            {% assign fallback_href = english_href | append: ' hreflang="en"' %}
+            {% assign localized_content = localized_content | replace: english_href, fallback_href %}
+          {% endunless %}
+        {% endfor %}
+      {% endif %}
+      {{ localized_content }}
     </main>
 
     {% if page.discipline and site.knowledge_review_enabled == true and jekyll.environment == 'development' %}
       {% include knowledge_review.html %}
+      <script id="knowledge-review-labels" type="application/json">{{ kb_ui.review | jsonify | replace: '</', '<\/' }}</script>
       <script src="{{ site.baseurl }}/js/knowledge-review.js" defer></script>
     {% endif %}
 

@@ -4,13 +4,14 @@ discipline: formal-sciences
 subdiscipline: logic
 topic: logic-programming
 title: Logic Programming
-description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Resolution, unification, and computing by declaring relations."
+description: 'Notes on Logic Programming in Joe Torreggiani''s knowledge base: Resolution,
+  unification, and computing by declaring relations.'
+lang: en
+knowledge_ref: formal-sciences/logic/logic-programming
 ---
-
+{% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-
-<p>
-  Logic programming turns the last five topics into a way of computing: write
+<p>Logic programming turns the last five topics into a way of computing: write
   down facts and rules about a problem as logical clauses, pose a query, and
   let a built-in proof search find the answers. The single idea that carries
   it is that a proof can be made to compute &mdash; the search for a
@@ -20,207 +21,228 @@ description: "Notes on Logic Programming in Joe Torreggiani's knowledge base: Re
   lives, and its whole behavior falls out of one rule format and one search
   strategy.
  {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
-
-<ol class="concept-list" role="list">
-  <li class="concept">
-    <h3 class="concept-title">Facts, rules, and queries</h3>
-    <p class="concept-claim">
-      A logic program has exactly two kinds of clause &mdash; facts, which
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Facts, rules, and queries</h3>
+<p class="concept-claim">A logic program has exactly two kinds of clause &mdash; facts, which
       assert an atomic sentence outright, and rules, which assert a head
       conditional on a body of goals &mdash; and running the program means
       posing a query for the system to prove from them.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does the fact <var>parent(tom, bob).</var> assert?</dt><dd>that <var>tom</var> is a parent of <var>bob</var>, unconditionally {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>In <var>head :- body</var>, how does the rule read?</dt><dd>head holds if every goal in the body holds {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does Prolog's <var>:-</var> correspond to logically?</dt><dd>a conditional, written backwards {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a query?</dt><dd>a goal the system tries to prove from the program {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does a comma between body goals mean?</dt><dd>"and" {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How does Prolog spell a variable versus a constant?</dt><dd>variables capitalized, constants lowercase {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Horn clauses: the restriction that buys speed</h3>
-    <p class="concept-claim">
-      Facts and rules are Horn clauses &mdash; clauses with at most one
+<dl class="item-list"><div class="item"><dt>What does the fact <var>parent(tom, bob).</var> assert?</dt>
+<dd>that <var>tom</var> is a parent of <var>bob</var>, unconditionally {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>In <var>head :- body</var>, how does the rule read?</dt>
+<dd>head holds if every goal in the body holds {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does Prolog's <var>:-</var> correspond to logically?</dt>
+<dd>a conditional, written backwards {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a query?</dt>
+<dd>a goal the system tries to prove from the program {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does a comma between body goals mean?</dt>
+<dd>"and" {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How does Prolog spell a variable versus a constant?</dt>
+<dd>variables capitalized, constants lowercase {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Horn clauses: the restriction that buys speed</h3>
+<p class="concept-claim">Facts and rules are Horn clauses &mdash; clauses with at most one
       positive conclusion; giving up full predicate logic's freedom (no
       disjunctive heads, no unrestricted negation) is what makes proof search
       efficient enough to be a programming language.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What limit defines a Horn clause?</dt><dd>at most one positive (head) literal {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Can a Prolog rule conclude "A or B"?</dt><dd>no &mdash; one head only {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is a rule with an empty body?</dt><dd>a fact {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why accept the restriction at all?</dt><dd>it makes proof search efficient and directed {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What do all variables in a clause implicitly carry?</dt><dd>universal quantification {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Unification</h3>
-    <p class="concept-claim">
-      Unification is two-way pattern matching: it finds a substitution for
+<dl class="item-list"><div class="item"><dt>What limit defines a Horn clause?</dt>
+<dd>at most one positive (head) literal {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Can a Prolog rule conclude "A or B"?</dt>
+<dd>no &mdash; one head only {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is a rule with an empty body?</dt>
+<dd>a fact {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why accept the restriction at all?</dt>
+<dd>it makes proof search efficient and directed {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What do all variables in a clause implicitly carry?</dt>
+<dd>universal quantification {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Unification</h3>
+<p class="concept-claim">Unification is two-way pattern matching: it finds a substitution for
       variables making two terms identical &mdash; <var>parent(X, bob)</var>
       unifies with <var>parent(tom, bob)</var> by X = tom &mdash; and it is
       the single mechanism behind parameter passing, binding, and data
       construction.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does unification produce on success?</dt><dd>a substitution making both terms identical {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Do <var>parent(X, bob)</var> and <var>parent(tom, Y)</var> unify?</dt><dd>yes: X = tom, Y = bob {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Do <var>foo(a)</var> and <var>foo(b)</var> unify?</dt><dd>no &mdash; distinct constants never match {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Can two unbound variables unify?</dt><dd>yes &mdash; they become aliases of one another {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the most general unifier?</dt><dd>the substitution that binds no more than necessary {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How does unification differ from one-way pattern matching?</dt><dd>variables may appear, and bind, on both sides {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Resolution: one rule to run them all</h3>
-    <p class="concept-claim">
-      Resolution is a single inference rule that cancels a goal against a
+<dl class="item-list"><div class="item"><dt>What does unification produce on success?</dt>
+<dd>a substitution making both terms identical {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Do <var>parent(X, bob)</var> and <var>parent(tom, Y)</var> unify?</dt>
+<dd>yes: X = tom, Y = bob {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Do <var>foo(a)</var> and <var>foo(b)</var> unify?</dt>
+<dd>no &mdash; distinct constants never match {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Can two unbound variables unify?</dt>
+<dd>yes &mdash; they become aliases of one another {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the most general unifier?</dt>
+<dd>the substitution that binds no more than necessary {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How does unification differ from one-way pattern matching?</dt>
+<dd>variables may appear, and bind, on both sides {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Resolution: one rule to run them all</h3>
+<p class="concept-claim">Resolution is a single inference rule that cancels a goal against a
       clause head when the two unify, replacing the goal with the clause's
       body; it generalizes modus ponens, and repeating it until no goals
       remain is the entire execution model.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does one resolution step do to the current goal?</dt><dd>replaces it with the body of a unifying clause {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When has the query been proved?</dt><dd>when no goals remain {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What propositional rule does resolving a goal against a fact resemble?</dt><dd>modus ponens {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What carries the answer out of the proof?</dt><dd>the accumulated variable bindings {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How does resolution prove a query, directly or by refutation?</dt><dd>by refutation &mdash; the negated query yields a contradiction {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The search strategy: depth-first with backtracking</h3>
-    <p class="concept-claim">
-      Prolog tries clauses top to bottom and goals left to right, diving
+<dl class="item-list"><div class="item"><dt>What does one resolution step do to the current goal?</dt>
+<dd>replaces it with the body of a unifying clause {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When has the query been proved?</dt>
+<dd>when no goals remain {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What propositional rule does resolving a goal against a fact resemble?</dt>
+<dd>modus ponens {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What carries the answer out of the proof?</dt>
+<dd>the accumulated variable bindings {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How does resolution prove a query, directly or by refutation?</dt>
+<dd>by refutation &mdash; the negated query yields a contradiction {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The search strategy: depth-first with backtracking</h3>
+<p class="concept-claim">Prolog tries clauses top to bottom and goals left to right, diving
       depth-first; on failure it backtracks &mdash; undoes the latest bindings
       and tries the next clause &mdash; so clause order changes efficiency and
       even termination, which is where the clean logic meets the machine.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>In what order does Prolog try matching clauses?</dt><dd>top to bottom, as written {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>In what order does it attack a rule's body goals?</dt><dd>left to right {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does backtracking undo?</dt><dd>the bindings made since the last choice point {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Can reordering clauses turn a terminating program into a looping one?</dt><dd>yes &mdash; depth-first search can dive forever {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How does the user ask for another solution?</dt><dd>force backtracking after a success {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Where should a recursive rule's base case go?</dt><dd>before the recursive clause {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Declarative and procedural readings</h3>
-    <p class="concept-claim">
-      Every clause has two readings &mdash; declarative (a logical statement
+<dl class="item-list"><div class="item"><dt>In what order does Prolog try matching clauses?</dt>
+<dd>top to bottom, as written {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>In what order does it attack a rule's body goals?</dt>
+<dd>left to right {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does backtracking undo?</dt>
+<dd>the bindings made since the last choice point {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Can reordering clauses turn a terminating program into a looping one?</dt>
+<dd>yes &mdash; depth-first search can dive forever {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How does the user ask for another solution?</dt>
+<dd>force backtracking after a success {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Where should a recursive rule's base case go?</dt>
+<dd>before the recursive clause {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Declarative and procedural readings</h3>
+<p class="concept-claim">Every clause has two readings &mdash; declarative (a logical statement
       about the relation) and procedural (a recipe for the search) &mdash; and
       good logic programming keeps both true at once, because a relation
       unlike a function can be queried in any direction.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the declarative reading of a clause?</dt><dd>a true statement about the relation {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the procedural reading?</dt><dd>a recipe: to prove the head, prove the body in order {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What can <var>append(X, Y, [1,2])</var> compute that a function could not?</dt><dd>every split of the list, run backwards {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why can one predicate answer several differently shaped questions?</dt><dd>any argument may be left as an unbound variable {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When do the two readings come apart?</dt><dd>when clause order makes a true relation loop {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Negation as failure and the closed world</h3>
-    <p class="concept-claim">
-      Prolog's "not" means "I could not prove it": under the closed-world
+<dl class="item-list"><div class="item"><dt>What is the declarative reading of a clause?</dt>
+<dd>a true statement about the relation {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the procedural reading?</dt>
+<dd>a recipe: to prove the head, prove the body in order {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What can <var>append(X, Y, [1,2])</var> compute that a function could not?</dt>
+<dd>every split of the list, run backwards {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why can one predicate answer several differently shaped questions?</dt>
+<dd>any argument may be left as an unbound variable {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When do the two readings come apart?</dt>
+<dd>when clause order makes a true relation loop {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Negation as failure and the closed world</h3>
+<p class="concept-claim">Prolog's "not" means "I could not prove it": under the closed-world
       assumption &mdash; that the program states everything true &mdash;
       failure to prove counts as falsity, which is useful and correct exactly
       as far as that assumption is.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does negation as failure actually test?</dt><dd>that the proof search for the goal fails {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does the closed-world assumption say?</dt><dd>anything not derivable from the program is false {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When does negation as failure give wrong answers?</dt><dd>when the program is missing true facts {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Is negation as failure the logician's &not;?</dt><dd>no &mdash; unprovable is weaker than false {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why should a negated goal be called with its variables already bound?</dt><dd>unbound variables make its meaning shift to "no instance provable" {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
+<dl class="item-list"><div class="item"><dt>What does negation as failure actually test?</dt>
+<dd>that the proof search for the goal fails {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does the closed-world assumption say?</dt>
+<dd>anything not derivable from the program is false {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When does negation as failure give wrong answers?</dt>
+<dd>when the program is missing true facts {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is negation as failure the logician's &not;?</dt>
+<dd>no &mdash; unprovable is weaker than false {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why should a negated goal be called with its variables already bound?</dt>
+<dd>unbound variables make its meaning shift to "no instance provable" {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
 </ol>
-
 <h2>Problems that prove it</h2>
-
-<ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">
-      Given <var>parent(tom, bob).</var> <var>parent(bob, ann).</var>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Given <var>parent(tom, bob).</var> <var>parent(bob, ann).</var>
       <var>parent(bob, pat).</var> and the rule
       <var>grandparent(X, Z) :- parent(X, Y), parent(Y, Z).</var>,
-      trace the query <var>grandparent(tom, Who)</var>.
-    </p>
-    <p class="problem-drills">Drills: resolution plus unification producing answers, not just yes.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>The query unifies with the rule head: X = tom, Z = Who.</li>
-        <li>New goals: <var>parent(tom, Y), parent(Y, Who)</var>.</li>
-        <li>First goal matches <var>parent(tom, bob)</var>: Y = bob.</li>
-        <li>Second goal becomes <var>parent(bob, Who)</var>; first match: Who = ann.</li>
-        <li>No goals remain: answer Who = ann.</li>
-        <li>Forcing backtracking retries the last choice: Who = pat. No further matches, so two answers in all.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      Compute the most general unifier of <var>f(X, g(Y), a)</var> and
-      <var>f(b, g(Z), W)</var>, or show none exists.
-    </p>
-    <p class="problem-drills">Drills: unification argument by argument, inside nested terms.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Outer symbols match: both <var>f</var> with three arguments.</li>
-        <li>Argument 1: X against b &mdash; bind X = b.</li>
-        <li>Argument 2: g(Y) against g(Z) &mdash; same symbol, so unify insides: Y and Z alias (Y = Z).</li>
-        <li>Argument 3: a against W &mdash; bind W = a.</li>
-        <li>Unifier: {X = b, Y = Z, W = a}. It is most general: Y and Z stay unconstrained beyond aliasing.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">
-      With <var>append([], L, L).</var> and
-      <var>append([H|T], L, [H|R]) :- append(T, L, R).</var>,
-      trace <var>append(X, Y, [1,2])</var> and list every answer.
-    </p>
-    <p class="problem-drills">Drills: running a relation backwards &mdash; the declarative reading cashed out.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Clause 1 unifies: X = [], Y = [1,2]. First answer.</li>
-        <li>Backtrack to clause 2: X = [1|T], and the goal becomes <var>append(T, Y, [2])</var>.</li>
-        <li>Clause 1 again: T = [], Y = [2] &mdash; so X = [1], Y = [2]. Second answer.</li>
-        <li>Backtrack into clause 2 again: T = [2|T'], goal <var>append(T', Y, [])</var>.</li>
-        <li>Clause 1: T' = [], Y = [] &mdash; so X = [1,2], Y = []. Third answer.</li>
-        <li>Clause 2 cannot match an empty third list, so search ends: exactly the three splits of [1,2].</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
+      trace the query <var>grandparent(tom, Who)</var>.</p>
+<p class="problem-drills">Drills: resolution plus unification producing answers, not just yes.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>The query unifies with the rule head: X = tom, Z = Who.</li>
+<li>New goals: <var>parent(tom, Y), parent(Y, Who)</var>.</li>
+<li>First goal matches <var>parent(tom, bob)</var>: Y = bob.</li>
+<li>Second goal becomes <var>parent(bob, Who)</var>; first match: Who = ann.</li>
+<li>No goals remain: answer Who = ann.</li>
+<li>Forcing backtracking retries the last choice: Who = pat. No further matches, so two answers in all.</li>
 </ol>
-
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Compute the most general unifier of <var>f(X, g(Y), a)</var> and
+      <var>f(b, g(Z), W)</var>, or show none exists.</p>
+<p class="problem-drills">Drills: unification argument by argument, inside nested terms.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Outer symbols match: both <var>f</var> with three arguments.</li>
+<li>Argument 1: X against b &mdash; bind X = b.</li>
+<li>Argument 2: g(Y) against g(Z) &mdash; same symbol, so unify insides: Y and Z alias (Y = Z).</li>
+<li>Argument 3: a against W &mdash; bind W = a.</li>
+<li>Unifier: {X = b, Y = Z, W = a}. It is most general: Y and Z stay unconstrained beyond aliasing.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">With <var>append([], L, L).</var> and
+      <var>append([H|T], L, [H|R]) :- append(T, L, R).</var>,
+      trace <var>append(X, Y, [1,2])</var> and list every answer.</p>
+<p class="problem-drills">Drills: running a relation backwards &mdash; the declarative reading cashed out.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Clause 1 unifies: X = [], Y = [1,2]. First answer.</li>
+<li>Backtrack to clause 2: X = [1|T], and the goal becomes <var>append(T, Y, [2])</var>.</li>
+<li>Clause 1 again: T = [], Y = [2] &mdash; so X = [1], Y = [2]. Second answer.</li>
+<li>Backtrack into clause 2 again: T = [2|T'], goal <var>append(T', Y, [])</var>.</li>
+<li>Clause 1: T' = [], Y = [] &mdash; so X = [1,2], Y = []. Third answer.</li>
+<li>Clause 2 cannot match an empty third list, so search ends: exactly the three splits of [1,2].</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
 <h2>Sources</h2>
-
-<ul class="source-list">
-  <li>Ivan Bratko, <cite>Prolog Programming for Artificial Intelligence</cite> &mdash; the standard teaching text, strong on the two readings of a clause.</li>
-  <li>Leon Sterling and Ehud Shapiro, <cite>The Art of Prolog</cite> &mdash; the craft of logic programs, from unification up.</li>
-  <li>Robert Kowalski, <cite>Logic for Problem Solving</cite> &mdash; the founding view of computation as controlled deduction.</li>
+<ul class="source-list"><li>Ivan Bratko, <cite>Prolog Programming for Artificial Intelligence</cite> &mdash; the standard teaching text, strong on the two readings of a clause.</li>
+<li>Leon Sterling and Ehud Shapiro, <cite>The Art of Prolog</cite> &mdash; the craft of logic programs, from unification up.</li>
+<li>Robert Kowalski, <cite>Logic for Problem Solving</cite> &mdash; the founding view of computation as controlled deduction.</li>
 </ul>

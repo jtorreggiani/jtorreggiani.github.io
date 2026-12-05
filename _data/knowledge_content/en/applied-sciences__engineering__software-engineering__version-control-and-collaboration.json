@@ -1,0 +1,839 @@
+{
+  "id": "applied-sciences__engineering__software-engineering__version-control-and-collaboration",
+  "locale": "en",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "The whole, before the parts",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Version control is the recorded history of who changed what, and why\n  &mdash; and the single idea that carries it is that history is data you can\n  work with. Once every change is a saved snapshot with an author and a\n  reason, you can compare any two moments, work on two ideas in parallel,\n  combine work from many hands, and walk backwards to find where something\n  broke. Git is one implementation of this idea; the collaboration practices\n  around it &mdash; small changes, honest messages, review by a colleague\n  &mdash; are what make the history worth reading.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "For example, two people editing the same project need to preserve their starting point, explain their changes, and combine the results. A useful history also helps them investigate a defect introduced later. {% include knowledge_citation.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "paragraph",
+      "content": "Start with saved snapshots and the places changes live, then follow separate lines of work through combining and sharing them. History inspection and review turn that record into a tool for understanding and checking the project. {% include knowledge_citation.html %}",
+      "id": "block_4"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminology and core concepts",
+      "id": "block_6"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Commits: history as snapshots",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A commit is a saved snapshot of the whole project plus a message and a\n      pointer to the commit before it, so history forms a chain &mdash; and,\n      once work splits, a graph.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a commit record of the project?",
+                      "id": "block_7_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a snapshot of all its files {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What links one commit to history?",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a pointer to its parent commit {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How is a commit identified in git?",
+                      "id": "block_7_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "by a hash of its contents {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why does changing an old commit change its identity?",
+                      "id": "block_7_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the hash covers the contents {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does comparing two commits produce?",
+                      "id": "block_7_1_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a diff of what changed between them {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_5"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "The three areas",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Git separates your editable files (the working tree), the set of changes\n      you have marked for the next commit (the staging area), and the\n      permanent history (the repository) &mdash; staging is what lets one\n      session become several clean commits.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Where do your edits live before any git command?",
+                      "id": "block_7_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the working tree {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does <var>git add</var> do?",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "moves a change into the staging area {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does <var>git commit</var> take its contents from?",
+                      "id": "block_7_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the staging area, not the working tree {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why stage only part of your edits?",
+                      "id": "block_7_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "to split one session into focused commits {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_4"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Branches",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A branch is just a movable name pointing at a commit; creating one is\n      free, and committing moves the name forward &mdash; which is why\n      parallel lines of work cost nothing until they must be combined.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is a branch, concretely?",
+                      "id": "block_7_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a named pointer to a commit {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What happens to the current branch when you commit?",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "it moves forward to the new commit {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why is creating a branch cheap?",
+                      "id": "block_7_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "it writes one pointer, copies nothing {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does checking out a branch change?",
+                      "id": "block_7_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the working tree, to that commit's snapshot {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is a good scope for one branch?",
+                      "id": "block_7_3_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "one change with one purpose {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_5"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Merging and conflicts",
+              "id": "block_7_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A merge creates a commit with two parents, combining two lines of work;\n      a conflict is git admitting that both lines changed the same text and\n      only a human knows which meaning survives.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How many parents does a merge commit have?",
+                      "id": "block_7_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "two {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When does a merge conflict occur?",
+                      "id": "block_7_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "both branches changed the same lines {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Can git resolve a conflict itself?",
+                      "id": "block_7_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; it cannot judge intent {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What must you verify after resolving a conflict?",
+                      "id": "block_7_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the combined code still builds and passes tests {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What makes conflicts rarer?",
+                      "id": "block_7_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "small branches merged often {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_5"
+                }
+              ],
+              "id": "block_7_4_3"
+            }
+          ],
+          "id": "block_7_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Rebase versus merge",
+              "id": "block_7_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Rebase replays your commits on top of another branch, rewriting them\n      into new commits with a straight-line history; the trade is a cleaner\n      story against the rule that shared history must never be rewritten.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does rebase do to your commits?",
+                      "id": "block_7_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "recreates them on a new base {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does rebase give that merge does not?",
+                      "id": "block_7_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a straight-line history {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why never rebase commits others already have?",
+                      "id": "block_7_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "their history and yours now disagree {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Which records what actually happened: merge or rebase?",
+                      "id": "block_7_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "merge {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_4"
+                }
+              ],
+              "id": "block_7_5_3"
+            }
+          ],
+          "id": "block_7_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Remotes and synchronisation",
+              "id": "block_7_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Every clone is a full copy of the history; a remote is another copy you\n      exchange commits with &mdash; fetch brings its commits to you, push\n      sends yours to it, and nothing synchronises unless you ask.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a clone contain?",
+                      "id": "block_7_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the full history, not just the latest files {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does <var>fetch</var> do?",
+                      "id": "block_7_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "downloads the remote's commits without changing your work {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is <var>pull</var>?",
+                      "id": "block_7_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "fetch followed by merging into your branch {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why can a push be rejected?",
+                      "id": "block_7_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the remote has commits you lack {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_4"
+                }
+              ],
+              "id": "block_7_6_3"
+            }
+          ],
+          "id": "block_7_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "History as a tool",
+              "id": "block_7_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A commit message states why a change was made, because the diff already\n      shows what; good messages turn history into the system's best\n      documentation and let you search it like evidence.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What should a commit message explain?",
+                      "id": "block_7_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "why the change was made {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does <var>git blame</var> tell you about a line?",
+                      "id": "block_7_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the commit and author that last touched it {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does <var>git bisect</var> find?",
+                      "id": "block_7_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the first commit where a behaviour broke {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What makes bisect fast over <var>n</var> commits?",
+                      "id": "block_7_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "binary search &mdash; about log <var>n</var> checks {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does version control answer in an incident?",
+                      "id": "block_7_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "what changed just before this broke {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_5"
+                }
+              ],
+              "id": "block_7_7_3"
+            }
+          ],
+          "id": "block_7_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Code review",
+              "id": "block_7_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Review is a second reader checking a change before it joins the shared\n      history; its yield is highest on small changes, and its real products\n      are shared knowledge and a readable standard, not just caught bugs.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why do small changes get better reviews?",
+                      "id": "block_7_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the reviewer can actually hold them in mind {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What should a reviewer comment on besides bugs?",
+                      "id": "block_7_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "clarity for the next reader {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Who learns from a review?",
+                      "id": "block_7_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "both author and reviewer {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does review spread through a team?",
+                      "id": "block_7_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "knowledge of code no one person owns {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What tone keeps review useful?",
+                      "id": "block_7_8_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "comments about the code, never the author {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_5"
+                }
+              ],
+              "id": "block_7_8_3"
+            }
+          ],
+          "id": "block_7_8"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Sources",
+      "id": "block_8"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Scott Chacon and Ben Straub, <cite>Pro Git</cite> &mdash; the standard reference, strongest on what git actually stores.",
+          "id": "block_9_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Titus Winters, Tom Manshreck, and Hyrum Wright, <cite>Software Engineering at Google</cite> &mdash; code review and collaboration as engineering practice at scale.",
+          "id": "block_9_2"
+        },
+        {
+          "type": "list_item",
+          "content": "David Thomas and Andrew Hunt, <cite>The Pragmatic Programmer</cite> &mdash; version control as a daily discipline, not an emergency tool.",
+          "id": "block_9_3"
+        }
+      ],
+      "id": "block_9"
+    }
+  ]
+}

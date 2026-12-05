@@ -1,13 +1,13 @@
 {%- assign overview_node = include.node -%}
 <section class="section section--ref" id="definition" aria-labelledby="definition-heading">
   <div class="container container--narrow">
-    <h2 class="section-heading" id="definition-heading">The whole, before the parts</h2>
+    <h2 class="section-heading" id="definition-heading">{{ kb_ui.the_whole_before_the_parts }}</h2>
     <p>{{ overview_node.definition }} {% include knowledge_citation.html refs=overview_node.definition_refs %}</p>
     <p>{{ overview_node.overview }} {% include knowledge_citation.html refs=overview_node.overview_refs %}</p>
-    <h3 class="core-heading">A concrete example</h3>
+    <h3 class="core-heading">{{ kb_ui.a_concrete_example }}</h3>
     <p>{{ overview_node.example }} {% include knowledge_citation.html refs=overview_node.example_refs %}</p>
     <nav aria-labelledby="subject-map-heading">
-      <h3 class="core-heading" id="subject-map-heading">Map of subjects</h3>
+      <h3 class="core-heading" id="subject-map-heading">{{ kb_ui.label_map_of_subjects }}</h3>
       <ul class="ref-list" role="list">
         {% if overview_node.subdisciplines %}
           {% assign map_subjects = overview_node.subdisciplines %}
@@ -24,7 +24,7 @@
 
 <section class="section section--ref" aria-labelledby="terminology-heading">
   <div class="container container--narrow">
-    <h2 class="section-heading" id="terminology-heading">Terminology</h2>
+    <h2 class="section-heading" id="terminology-heading">{{ kb_ui.terminology }}</h2>
     <dl class="term-list">
       {% for term in overview_node.terms %}
       <div class="term"><dt>{{ term.term }}</dt><dd>{{ term.def }} {% include knowledge_citation.html refs=term.refs %}</dd></div>
@@ -35,8 +35,8 @@
 
 <section class="section section--ref" aria-labelledby="core-heading">
   <div class="container container--narrow">
-    <h2 class="section-heading" id="core-heading">Core questions</h2>
-    <p>Use the overview and terminology to answer each question before reading its answer.</p>
+    <h2 class="section-heading" id="core-heading">{{ kb_ui.core_questions }}</h2>
+    <p>{{ kb_ui.use_the_overview_and_terminology_to_answer_each_question_before_r }}</p>
     <dl class="item-list">
       {% for item in overview_node.core %}
       <div class="item"><dt>{{ item.q }}</dt><dd>{{ item.a }} {% include knowledge_citation.html refs=item.refs %}</dd></div>

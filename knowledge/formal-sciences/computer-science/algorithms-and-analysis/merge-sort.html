@@ -5,35 +5,30 @@ subdiscipline: computer-science
 topic: algorithms-and-analysis
 learning_path: merge-sort
 title: Merge Sort
-description: "Split a sequence, sort its halves, and merge in linear time."
+description: Split a sequence, sort its halves, and merge in linear time.
+lang: en
+knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/merge-sort
 ---
-
+{% include knowledge_locale.html %}
 <h2 id="idea">The whole, before the parts</h2>
 <p>Merge sort orders a collection by splitting it into smaller collections, sorting those, and combining their results. The key connection is that combining two ordered lists is simpler than sorting an arbitrary list. {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
 <p>Divide and conquer means solving smaller copies of a problem and combining their answers. Merge sort stops at lists of length zero or one, sorts each half recursively, and merges them. During a merge, the smallest remaining value must be at the front of one of the two sorted halves. Choosing that value preserves the sorted output prefix. This version returns a new list and leaves the input unchanged. {% include knowledge_citation.html %}</p>
-
 {% include knowledge_study_sequence.html %}
-
 <h2 id="trace">Trace an example</h2>
-<figure>
-  <pre tabindex="0" aria-label="Worked trace for Merge Sort">                 [8, 3, 5, 1]
+<figure><pre tabindex="0" aria-label="Worked trace for Merge Sort">[8, 3, 5, 1]
 split          [8, 3]       [5, 1]
 split         [8] [3]     [5] [1]
 merge          [3, 8]       [1, 5]
 merge             [1, 3, 5, 8]</pre>
-  <figcaption>Read downward: splitting makes trivial problems, then merging rebuilds a sorted list.</figcaption>
+<figcaption>Read downward: splitting makes trivial problems, then merging rebuilds a sorted list.</figcaption>
 </figure>
-
 <h2 id="code">Implement it in Python</h2>
 <p>Read the loop alongside the trace, then run this self-contained example with Python 3.
 The assertions show expected results. Inputs use ordinary Python lists and dictionaries;
 comparisons and numeric operations are assumed to behave normally. {% include knowledge_citation.html %}</p>
-<div class="code-example" tabindex="0" role="region" aria-label="Python implementation of Merge Sort">
-{% highlight python %}
+<div class="code-example" tabindex="0" role="region" aria-label="Python implementation of Merge Sort">{% highlight python %}
 def merge_sort(values):
     if len(values) <= 1:
         return values[:]
@@ -57,40 +52,32 @@ assert merge_sort([8, 3, 5, 1]) == [1, 3, 5, 8]
 assert merge_sort([]) == []
 assert merge_sort([2, 2, 1]) == [1, 2, 2]
 {% endhighlight %}
-
 <p class="code-reference">{% include knowledge_citation.html %}</p>
 </div>
-
 <h2 id="analysis">Analyze the cost</h2>
 <p>Every level does O(n) splitting and merging work, and there are O(log n) levels: O(n log n) time in best and worst cases for this implementation. Peak extra storage is O(n), including slices and merge output; recursive depth is O(log n). Taking the left item on ties makes it stable. {% include knowledge_citation.html %}</p>
 <h3>A mistake to watch for</h3>
 <p>Using pop(0) on Python lists shifts the rest of the list each time and can destroy the linear merge bound. Use indices. {% include knowledge_citation.html %}</p>
-
 <h2 id="practice">Practice and recall</h2>
-<ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">Merge [2, 7] with [3, 6]. How many comparisons are needed?</p>
-    <p>Work it out before opening the solution. {% include knowledge_citation.html %}</p>
-    <details class="problem-steps">
-      <summary>Show the reasoning</summary>
-      <ol>
-    <li>Compare 2 and 3: take 2.</li>
-    <li>Compare 7 and 3: take 3.</li>
-    <li>Compare 7 and 6: take 6; then append 7. Three comparisons produce [2, 3, 6, 7].</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Merge [2, 7] with [3, 6]. How many comparisons are needed?</p>
+<p>Work it out before opening the solution. {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Show the reasoning</summary>
+<ol><li>Compare 2 and 3: take 2.</li>
+<li>Compare 7 and 3: take 3.</li>
+<li>Compare 7 and 6: take 6; then append 7. Three comparisons produce [2, 3, 6, 7].</li>
 </ol>
-<dl class="item-list">
-  <div class="item"><dt>Why can the merge compare only the two front values?</dt><dd>Each remaining half is already sorted. {% include knowledge_citation.html %}</dd></div>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+<dl class="item-list"><div class="item"><dt>Why can the merge compare only the two front values?</dt>
+<dd>Each remaining half is already sorted. {% include knowledge_citation.html %}</dd>
+</div>
 </dl>
 <p>To check your understanding, reproduce the implementation without looking, explain why
 its main step is safe, and test an edge case before moving to the next algorithm. {% include knowledge_citation.html %}</p>
-
 <h2>Sources</h2>
-<ul class="source-list">
-  <li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/">MIT OpenCourseWare: Introduction to Algorithms — lecture notes</a> — further study of the underlying algorithm and analysis.</li>
-  <li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein,
+<ul class="source-list"><li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/">MIT OpenCourseWare: Introduction to Algorithms — lecture notes</a> — further study of the underlying algorithm and analysis.</li>
+<li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein,
     <cite>Introduction to Algorithms</cite> — correctness arguments and complexity analysis.</li>
 </ul>

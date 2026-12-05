@@ -4,13 +4,14 @@ discipline: formal-sciences
 subdiscipline: statistics-and-probability
 topic: distributions-and-random-variables
 title: Distributions and Random Variables
-description: "Notes on Distributions and Random Variables in Joe Torreggiani's knowledge base: The standard distributions and when each is the right model."
+description: 'Notes on Distributions and Random Variables in Joe Torreggiani''s knowledge
+  base: The standard distributions and when each is the right model.'
+lang: en
+knowledge_ref: formal-sciences/statistics-and-probability/distributions-and-random-variables
 ---
-
+{% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-
-<p>
-  A random variable turns outcomes into numbers, and its distribution says
+<p>A random variable turns outcomes into numbers, and its distribution says
   which numbers come up how often &mdash; the same idea as a histogram, but
   for a process instead of a dataset. The subject is a small catalogue of
   standard distributions, each the inevitable consequence of a story about
@@ -19,231 +20,259 @@ description: "Notes on Distributions and Random Variables in Joe Torreggiani's k
   add up many small independent influences and a third appears no matter
   what you started with. Modeling is matching the story, not the shape.
  {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
-
-<ol class="concept-list" role="list">
-  <li class="concept">
-    <h3 class="concept-title">Random variables</h3>
-    <p class="concept-claim">
-      A random variable assigns a number to each outcome in the sample space;
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Random variables</h3>
+<p class="concept-claim">A random variable assigns a number to each outcome in the sample space;
       it is discrete when its possible values can be listed and continuous
       when they fill an interval.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does a random variable map outcomes to?</dt><dd>numbers {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Is "number of heads in 3 flips" discrete or continuous?</dt><dd>discrete {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Is "time until the next bus" discrete or continuous?</dt><dd>continuous {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>On the two-flip space, what is X(HT) for X = number of heads?</dt><dd>1 {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Distributions: pmf and pdf</h3>
-    <p class="concept-claim">
-      A discrete variable's distribution is its probability mass function
+<dl class="item-list"><div class="item"><dt>What does a random variable map outcomes to?</dt>
+<dd>numbers {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is "number of heads in 3 flips" discrete or continuous?</dt>
+<dd>discrete {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Is "time until the next bus" discrete or continuous?</dt>
+<dd>continuous {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>On the two-flip space, what is X(HT) for X = number of heads?</dt>
+<dd>1 {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Distributions: pmf and pdf</h3>
+<p class="concept-claim">A discrete variable's distribution is its probability mass function
       (pmf), giving P(X = x) for each value; a continuous one has a
       probability density function (pdf), where probability is the area under
       the curve over an interval and any single point has probability zero.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What must a pmf's values sum to?</dt><dd>1 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is P(X = x) exactly, for a continuous X?</dt><dd>0 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How is P(a &lt; X &lt; b) read off a pdf?</dt><dd>the area under the curve from a to b {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Can a pdf exceed 1 at a point?</dt><dd>yes &mdash; only areas must stay at most 1 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the total area under any pdf?</dt><dd>1 {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Expectation</h3>
-    <p class="concept-claim">
-      The expectation E[X] is the probability-weighted average of a random
+<dl class="item-list"><div class="item"><dt>What must a pmf's values sum to?</dt>
+<dd>1 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is P(X = x) exactly, for a continuous X?</dt>
+<dd>0 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How is P(a &lt; X &lt; b) read off a pdf?</dt>
+<dd>the area under the curve from a to b {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Can a pdf exceed 1 at a point?</dt>
+<dd>yes &mdash; only areas must stay at most 1 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the total area under any pdf?</dt>
+<dd>1 {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Expectation</h3>
+<p class="concept-claim">The expectation E[X] is the probability-weighted average of a random
       variable's values &mdash; the long-run average over many repetitions
       &mdash; and it is linear: E[aX + bY] = aE[X] + bE[Y] with no
       independence needed.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is E[X] for a fair die?</dt><dd>3.5 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Must E[X] be a value X can take?</dt><dd>no {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does linearity give for E[X + Y]?</dt><dd>E[X] + E[Y], always {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>A lottery ticket costs $2 and pays $500 with chance 1/1000; expected net?</dt><dd>&minus;$1.50 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does the law of large numbers say sample means do?</dt><dd>approach E[X] as trials grow {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Variance of a random variable</h3>
-    <p class="concept-claim">
-      The variance Var(X) = E[(X &minus; E[X])&sup2;] measures spread around
+<dl class="item-list"><div class="item"><dt>What is E[X] for a fair die?</dt>
+<dd>3.5 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Must E[X] be a value X can take?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does linearity give for E[X + Y]?</dt>
+<dd>E[X] + E[Y], always {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>A lottery ticket costs $2 and pays $500 with chance 1/1000; expected net?</dt>
+<dd>&minus;$1.50 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does the law of large numbers say sample means do?</dt>
+<dd>approach E[X] as trials grow {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Variance of a random variable</h3>
+<p class="concept-claim">The variance Var(X) = E[(X &minus; E[X])&sup2;] measures spread around
       the expectation, exactly as for data; variances of independent
       variables add, which is the fact the rest of statistics runs on.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is Var(X) in words?</dt><dd>expected squared deviation from the mean {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is Var(aX)?</dt><dd>a&sup2; Var(X) {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When does Var(X + Y) = Var(X) + Var(Y)?</dt><dd>when X and Y are independent {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the standard deviation of a random variable?</dt><dd>the square root of its variance {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does adding a constant do to Var(X)?</dt><dd>nothing {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Bernoulli and binomial</h3>
-    <p class="concept-claim">
-      A Bernoulli variable is a single success-or-failure trial with success
+<dl class="item-list"><div class="item"><dt>What is Var(X) in words?</dt>
+<dd>expected squared deviation from the mean {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is Var(aX)?</dt>
+<dd>a&sup2; Var(X) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When does Var(X + Y) = Var(X) + Var(Y)?</dt>
+<dd>when X and Y are independent {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the standard deviation of a random variable?</dt>
+<dd>the square root of its variance {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does adding a constant do to Var(X)?</dt>
+<dd>nothing {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Bernoulli and binomial</h3>
+<p class="concept-claim">A Bernoulli variable is a single success-or-failure trial with success
       probability <var>p</var>; the binomial counts successes in <var>n</var>
       independent such trials, with mean <var>np</var> and variance
       <var>np(1 &minus; p)</var>.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What story generates a binomial variable?</dt><dd>counting successes in n independent identical trials {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is P(X = k) for a binomial?</dt><dd>C(n,k) p&#7510;(1 &minus; p)&#8319;&#8315;&#7510; {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the mean number of sixes in 60 die rolls?</dt><dd>10 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Which binomial assumption fails for draws without replacement?</dt><dd>independence of trials {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the variance of a single Bernoulli trial?</dt><dd>p(1 &minus; p) {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Poisson</h3>
-    <p class="concept-claim">
-      The Poisson distribution counts events in a fixed window when events are
+<dl class="item-list"><div class="item"><dt>What story generates a binomial variable?</dt>
+<dd>counting successes in n independent identical trials {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is P(X = k) for a binomial?</dt>
+<dd>C(n,k) p&#7510;(1 &minus; p)&#8319;&#8315;&#7510; {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the mean number of sixes in 60 die rolls?</dt>
+<dd>10 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Which binomial assumption fails for draws without replacement?</dt>
+<dd>independence of trials {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the variance of a single Bernoulli trial?</dt>
+<dd>p(1 &minus; p) {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Poisson</h3>
+<p class="concept-claim">The Poisson distribution counts events in a fixed window when events are
       rare, independent, and arrive at a steady average rate &lambda;; its
       mean and variance are both &lambda;.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What story generates a Poisson count?</dt><dd>independent rare events at a steady rate {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What are the Poisson mean and variance?</dt><dd>both &lambda; {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is P(X = 0) for a Poisson?</dt><dd>e&#8315;&#955; {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When does the binomial become approximately Poisson?</dt><dd>large n, small p, with np moderate {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Calls arrive at 3 per minute; what distributes the count in one minute?</dt><dd>Poisson with &lambda; = 3 {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Uniform and exponential</h3>
-    <p class="concept-claim">
-      The uniform distribution spreads probability evenly over an interval
+<dl class="item-list"><div class="item"><dt>What story generates a Poisson count?</dt>
+<dd>independent rare events at a steady rate {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What are the Poisson mean and variance?</dt>
+<dd>both &lambda; {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is P(X = 0) for a Poisson?</dt>
+<dd>e&#8315;&#955; {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When does the binomial become approximately Poisson?</dt>
+<dd>large n, small p, with np moderate {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Calls arrive at 3 per minute; what distributes the count in one minute?</dt>
+<dd>Poisson with &lambda; = 3 {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Uniform and exponential</h3>
+<p class="concept-claim">The uniform distribution spreads probability evenly over an interval
       &mdash; total ignorance within known bounds &mdash; and the exponential
       gives the waiting time between Poisson events; it is memoryless: having
       waited changes nothing.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the pdf of a uniform on [0, 10]?</dt><dd>1/10 on the interval, 0 outside {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the mean of a uniform on [a, b]?</dt><dd>(a + b)/2 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What waiting times does the exponential model?</dt><dd>gaps between Poisson events {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does memoryless mean for a waiting time?</dt><dd>time already waited does not change what remains {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the mean wait when events arrive at rate &lambda;?</dt><dd>1/&lambda; {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The normal distribution</h3>
-    <p class="concept-claim">
-      The normal (Gaussian) distribution is the symmetric bell curve fixed
+<dl class="item-list"><div class="item"><dt>What is the pdf of a uniform on [0, 10]?</dt>
+<dd>1/10 on the interval, 0 outside {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the mean of a uniform on [a, b]?</dt>
+<dd>(a + b)/2 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What waiting times does the exponential model?</dt>
+<dd>gaps between Poisson events {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does memoryless mean for a waiting time?</dt>
+<dd>time already waited does not change what remains {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the mean wait when events arrive at rate &lambda;?</dt>
+<dd>1/&lambda; {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The normal distribution</h3>
+<p class="concept-claim">The normal (Gaussian) distribution is the symmetric bell curve fixed
       entirely by its mean &mu; and standard deviation &sigma;; z-scores
       reduce every normal to the standard one, and the 68&ndash;95&ndash;99.7
       rule gives the areas within one, two, and three &sigma;.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Which two numbers pin down a normal distribution?</dt><dd>its mean and standard deviation {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What fraction of a normal lies within 2&sigma; of the mean?</dt><dd>about 95% {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What are the parameters of the standard normal?</dt><dd>mean 0, standard deviation 1 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How is any normal converted to the standard one?</dt><dd>by taking z-scores {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Heights are normal with &mu; = 170, &sigma; = 8; about what share lies above 186?</dt><dd>about 2.5% {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The central limit theorem</h3>
-    <p class="concept-claim">
-      The central limit theorem says the sum &mdash; or mean &mdash; of many
+<dl class="item-list"><div class="item"><dt>Which two numbers pin down a normal distribution?</dt>
+<dd>its mean and standard deviation {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What fraction of a normal lies within 2&sigma; of the mean?</dt>
+<dd>about 95% {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What are the parameters of the standard normal?</dt>
+<dd>mean 0, standard deviation 1 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How is any normal converted to the standard one?</dt>
+<dd>by taking z-scores {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Heights are normal with &mu; = 170, &sigma; = 8; about what share lies above 186?</dt>
+<dd>about 2.5% {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The central limit theorem</h3>
+<p class="concept-claim">The central limit theorem says the sum &mdash; or mean &mdash; of many
       independent variables of comparable size is approximately normal
       whatever their individual distribution; this is why the bell curve is
       everywhere, and why averages of n values have standard deviation
       &sigma;/&radic;n.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What does the CLT say about sums of many independent variables?</dt><dd>they are approximately normal {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Must the summed variables themselves be normal?</dt><dd>no &mdash; that is the point {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the standard deviation of a mean of n independent values?</dt><dd>&sigma;/&radic;n {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>To halve the spread of an average, multiply the sample size by what?</dt><dd>4 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why do measurement errors tend to look normal?</dt><dd>they sum many small independent influences {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
+<dl class="item-list"><div class="item"><dt>What does the CLT say about sums of many independent variables?</dt>
+<dd>they are approximately normal {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Must the summed variables themselves be normal?</dt>
+<dd>no &mdash; that is the point {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the standard deviation of a mean of n independent values?</dt>
+<dd>&sigma;/&radic;n {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>To halve the spread of an average, multiply the sample size by what?</dt>
+<dd>4 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why do measurement errors tend to look normal?</dt>
+<dd>they sum many small independent influences {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
 </ol>
-
 <h2>Problems that prove it</h2>
-
-<ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">A game pays $10 with probability 0.2, $1 with probability 0.5, and nothing otherwise. Find E[X] and Var(X).</p>
-    <p class="problem-drills">Drills: expectation and variance straight from a pmf.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>E[X] = 10(0.2) + 1(0.5) + 0(0.3) = 2.5.</li>
-        <li>E[X&sup2;] = 100(0.2) + 1(0.5) + 0 = 20.5.</li>
-        <li>Var(X) = E[X&sup2;] &minus; (E[X])&sup2; = 20.5 &minus; 6.25 = 14.25.</li>
-        <li>Standard deviation = &radic;14.25 &asymp; 3.77 &mdash; the payouts are wildly spread around 2.5.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">A fair coin is flipped 5 times. Find P(exactly 3 heads).</p>
-    <p class="problem-drills">Drills: the binomial formula with the combination counted honestly.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>The story is binomial: n = 5 independent trials, p = 1/2.</li>
-        <li>C(5,3) = 10 orderings place the 3 heads.</li>
-        <li>Each ordering has probability (1/2)&sup3;(1/2)&sup2; = 1/32.</li>
-        <li>P = 10/32 = 5/16 &asymp; 0.3125.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">Test scores are normal with mean 100 and standard deviation 15. What share of scores falls between 85 and 130?</p>
-    <p class="problem-drills">Drills: z-scores plus the 68&ndash;95&ndash;99.7 rule.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>z for 85: (85 &minus; 100)/15 = &minus;1. z for 130: (130 &minus; 100)/15 = +2.</li>
-        <li>Below &minus;1 lies about 16% (half of the 32% outside &plusmn;1&sigma;).</li>
-        <li>Above +2 lies about 2.5%.</li>
-        <li>Between: 100% &minus; 16% &minus; 2.5% &asymp; 81.5%.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">Buses arrive as a Poisson process at 4 per hour. You have waited 10 minutes. What is the expected further wait?</p>
-    <p class="problem-drills">Drills: the exponential's memorylessness against intuition.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Gaps between Poisson events are exponential with rate &lambda; = 4 per hour.</li>
-        <li>Mean gap = 1/&lambda; = 15 minutes.</li>
-        <li>Memorylessness: the 10 minutes already waited change nothing.</li>
-        <li>Expected further wait: still 15 minutes.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">A game pays $10 with probability 0.2, $1 with probability 0.5, and nothing otherwise. Find E[X] and Var(X).</p>
+<p class="problem-drills">Drills: expectation and variance straight from a pmf.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>E[X] = 10(0.2) + 1(0.5) + 0(0.3) = 2.5.</li>
+<li>E[X&sup2;] = 100(0.2) + 1(0.5) + 0 = 20.5.</li>
+<li>Var(X) = E[X&sup2;] &minus; (E[X])&sup2; = 20.5 &minus; 6.25 = 14.25.</li>
+<li>Standard deviation = &radic;14.25 &asymp; 3.77 &mdash; the payouts are wildly spread around 2.5.</li>
 </ol>
-
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">A fair coin is flipped 5 times. Find P(exactly 3 heads).</p>
+<p class="problem-drills">Drills: the binomial formula with the combination counted honestly.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>The story is binomial: n = 5 independent trials, p = 1/2.</li>
+<li>C(5,3) = 10 orderings place the 3 heads.</li>
+<li>Each ordering has probability (1/2)&sup3;(1/2)&sup2; = 1/32.</li>
+<li>P = 10/32 = 5/16 &asymp; 0.3125.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Test scores are normal with mean 100 and standard deviation 15. What share of scores falls between 85 and 130?</p>
+<p class="problem-drills">Drills: z-scores plus the 68&ndash;95&ndash;99.7 rule.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>z for 85: (85 &minus; 100)/15 = &minus;1. z for 130: (130 &minus; 100)/15 = +2.</li>
+<li>Below &minus;1 lies about 16% (half of the 32% outside &plusmn;1&sigma;).</li>
+<li>Above +2 lies about 2.5%.</li>
+<li>Between: 100% &minus; 16% &minus; 2.5% &asymp; 81.5%.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">Buses arrive as a Poisson process at 4 per hour. You have waited 10 minutes. What is the expected further wait?</p>
+<p class="problem-drills">Drills: the exponential's memorylessness against intuition.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Gaps between Poisson events are exponential with rate &lambda; = 4 per hour.</li>
+<li>Mean gap = 1/&lambda; = 15 minutes.</li>
+<li>Memorylessness: the 10 minutes already waited change nothing.</li>
+<li>Expected further wait: still 15 minutes.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
 <h2>Sources</h2>
-
-<ul class="source-list">
-  <li>Joseph Blitzstein and Jessica Hwang, <cite>Introduction to Probability</cite> &mdash; distributions taught by the stories that generate them.</li>
-  <li>Sheldon Ross, <cite>A First Course in Probability</cite> &mdash; the standard catalogue with full derivations.</li>
-  <li>Larry Wasserman, <cite>All of Statistics</cite> &mdash; the compact reference for every distribution here.</li>
+<ul class="source-list"><li>Joseph Blitzstein and Jessica Hwang, <cite>Introduction to Probability</cite> &mdash; distributions taught by the stories that generate them.</li>
+<li>Sheldon Ross, <cite>A First Course in Probability</cite> &mdash; the standard catalogue with full derivations.</li>
+<li>Larry Wasserman, <cite>All of Statistics</cite> &mdash; the compact reference for every distribution here.</li>
 </ul>

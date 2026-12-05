@@ -1,0 +1,243 @@
+{
+  "id": "formal-sciences__computer-science__algorithms-and-analysis__heapsort",
+  "locale": "en",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "idea"
+      },
+      "content": "The whole, before the parts",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Heapsort orders a collection by repeatedly selecting its largest remaining value. It organizes the unfinished portion so that the next largest value stays easy to find. {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminology and core concepts",
+      "id": "block_4"
+    },
+    {
+      "type": "paragraph",
+      "content": "A max-heap is an array representing a complete binary tree in which each parent is at least as large as its children. At index i, the children are at 2i + 1 and 2i + 2. The root is therefore the maximum. Build a heap, swap its root with the last unsorted value, shrink the heap boundary, and sift the new root downward until the heap property is restored. The sorted suffix grows from right to left. {% include knowledge_citation.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_study_sequence.html %}",
+      "id": "block_6"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "trace"
+      },
+      "content": "Trace an example",
+      "id": "block_7"
+    },
+    {
+      "type": "figure",
+      "blocks": [
+        {
+          "type": "code",
+          "attributes": {
+            "tabindex": "0",
+            "aria-label": "Worked trace for Heapsort"
+          },
+          "content": "input             [4, 1, 3, 2]\nbuild max-heap    [4, 2, 3, 1]\nextract 4         [3, 2, 1 | 4]\nextract 3         [2, 1 | 3, 4]\nextract 2         [1 | 2, 3, 4]",
+          "id": "block_8_1"
+        },
+        {
+          "type": "caption",
+          "content": "The prefix is a heap, not a sorted list; the suffix is in its final sorted order.",
+          "id": "block_8_2"
+        }
+      ],
+      "id": "block_8"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "code"
+      },
+      "content": "Implement it in Python",
+      "id": "block_9"
+    },
+    {
+      "type": "paragraph",
+      "content": "Read the loop alongside the trace, then run this self-contained example with Python 3.\nThe assertions show expected results. Inputs use ordinary Python lists and dictionaries;\ncomparisons and numeric operations are assumed to behave normally. {% include knowledge_citation.html %}",
+      "id": "block_10"
+    },
+    {
+      "type": "group",
+      "attributes": {
+        "class": "code-example",
+        "tabindex": "0",
+        "role": "region",
+        "aria-label": "Python implementation of Heapsort"
+      },
+      "blocks": [
+        {
+          "type": "template",
+          "content": "{% highlight python %}\ndef heapsort(values):\n    def sift(root, end):\n        while 2 * root + 1 < end:\n            child = 2 * root + 1\n            if child + 1 < end and values[child] < values[child + 1]:\n                child += 1\n            if values[root] >= values[child]:\n                break\n            values[root], values[child] = values[child], values[root]\n            root = child\n\n    n = len(values)\n    for root in range(n // 2 - 1, -1, -1):\n        sift(root, n)\n    for end in range(n - 1, 0, -1):\n        values[0], values[end] = values[end], values[0]\n        sift(0, end)\n    return values\n\nassert heapsort([4, 1, 3, 2]) == [1, 2, 3, 4]\nassert heapsort([]) == []\nassert heapsort([2, 2, 1]) == [1, 2, 2]\n{% endhighlight %}",
+          "id": "block_11_1"
+        },
+        {
+          "type": "paragraph",
+          "attributes": {
+            "class": "code-reference"
+          },
+          "content": "{% include knowledge_citation.html %}",
+          "id": "block_11_2"
+        }
+      ],
+      "id": "block_11"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "analysis"
+      },
+      "content": "Analyze the cost",
+      "id": "block_12"
+    },
+    {
+      "type": "paragraph",
+      "content": "Bottom-up heap construction takes O(n) because most nodes have little distance to sift. Each of n extractions costs at most O(log n), giving O(n log n) worst-case time. This iterative in-place version uses O(1) extra space. It is not stable. {% include knowledge_citation.html %}",
+      "id": "block_13"
+    },
+    {
+      "type": "heading",
+      "content": "A mistake to watch for",
+      "id": "block_14"
+    },
+    {
+      "type": "paragraph",
+      "content": "The end boundary is exclusive. Sifting into the sorted suffix would move values already placed correctly. {% include knowledge_citation.html %}",
+      "id": "block_15"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "practice"
+      },
+      "content": "Practice and recall",
+      "id": "block_16"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "What is the first extraction from max-heap [9, 4, 7, 1]?",
+              "id": "block_17_1_1"
+            },
+            {
+              "type": "paragraph",
+              "content": "Work it out before opening the solution. {% include knowledge_citation.html %}",
+              "id": "block_17_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Show the reasoning",
+                  "id": "block_17_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Swap the root 9 with the final value 1. The suffix now contains 9.",
+                      "id": "block_17_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Compare root 1 with children 4 and 7; swap with 7.",
+                      "id": "block_17_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "The remaining heap is [7, 4, 1], followed by sorted suffix [9].",
+                      "id": "block_17_1_3_2_3"
+                    }
+                  ],
+                  "id": "block_17_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_17_1_3_3"
+                }
+              ],
+              "id": "block_17_1_3"
+            }
+          ],
+          "id": "block_17_1"
+        }
+      ],
+      "id": "block_17"
+    },
+    {
+      "type": "recall",
+      "blocks": [
+        {
+          "type": "recall_item",
+          "blocks": [
+            {
+              "type": "question",
+              "content": "Why is the maximum at the root of a max-heap?",
+              "id": "block_18_1_1"
+            },
+            {
+              "type": "answer",
+              "content": "Every parent is at least as large as its children. {% include knowledge_citation.html %}",
+              "id": "block_18_1_2"
+            }
+          ],
+          "id": "block_18_1"
+        }
+      ],
+      "id": "block_18"
+    },
+    {
+      "type": "paragraph",
+      "content": "To check your understanding, reproduce the implementation without looking, explain why\nits main step is safe, and test an edge case before moving to the next algorithm. {% include knowledge_citation.html %}",
+      "id": "block_19"
+    },
+    {
+      "type": "section_heading",
+      "content": "Sources",
+      "id": "block_20"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "<a href=\"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/\">MIT OpenCourseWare: Introduction to Algorithms — lecture notes</a> — further study of the underlying algorithm and analysis.",
+          "id": "block_21_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein,\n    <cite>Introduction to Algorithms</cite> — correctness arguments and complexity analysis.",
+          "id": "block_21_2"
+        }
+      ],
+      "id": "block_21"
+    }
+  ]
+}

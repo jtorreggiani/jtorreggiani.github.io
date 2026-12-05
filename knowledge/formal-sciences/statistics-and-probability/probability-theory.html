@@ -4,236 +4,251 @@ discipline: formal-sciences
 subdiscipline: statistics-and-probability
 topic: probability-theory
 title: Probability Theory
-description: "Notes on Probability Theory in Joe Torreggiani's knowledge base: Sample spaces, conditioning, and Bayes' rule."
+description: 'Notes on Probability Theory in Joe Torreggiani''s knowledge base: Sample
+  spaces, conditioning, and Bayes'' rule.'
+lang: en
+knowledge_ref: formal-sciences/statistics-and-probability/probability-theory
 ---
-
+{% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
-
-<p>
-  Probability is bookkeeping for uncertainty: write down everything that could
+<p>Probability is bookkeeping for uncertainty: write down everything that could
   happen, assign each outcome a share of certainty that adds up to one, and
   from then on every question is answered by adding up shares. The single idea
   that carries the subject is conditioning &mdash; recomputing those shares
   when something becomes known &mdash; and nearly every famous blunder in
   reasoning about chance is a conditioning done backwards or not at all.
  {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
-
-<ol class="concept-list" role="list">
-  <li class="concept">
-    <h3 class="concept-title">Sample spaces and events</h3>
-    <p class="concept-claim">
-      The sample space is the set of all possible outcomes of an experiment,
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Sample spaces and events</h3>
+<p class="concept-claim">The sample space is the set of all possible outcomes of an experiment,
       and an event is any subset of it &mdash; the event "happens" when the
       actual outcome falls inside the subset.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the sample space for two coin flips?</dt><dd>{HH, HT, TH, TT} {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>As a subset, what is the event "at least one head"?</dt><dd>{HH, HT, TH} {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When has an event occurred?</dt><dd>when the outcome lies in its subset {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why must the sample space be written before computing anything?</dt><dd>probabilities are shares of its outcomes {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The rules of probability</h3>
-    <p class="concept-claim">
-      A probability assigns each event a number between 0 and 1; the whole
+<dl class="item-list"><div class="item"><dt>What is the sample space for two coin flips?</dt>
+<dd>{HH, HT, TH, TT} {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>As a subset, what is the event "at least one head"?</dt>
+<dd>{HH, HT, TH} {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When has an event occurred?</dt>
+<dd>when the outcome lies in its subset {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why must the sample space be written before computing anything?</dt>
+<dd>probabilities are shares of its outcomes {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The rules of probability</h3>
+<p class="concept-claim">A probability assigns each event a number between 0 and 1; the whole
       sample space gets 1, and the probability of either of two events that
       cannot co-occur is the sum of their probabilities.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the probability of the whole sample space?</dt><dd>1 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When may you add two events' probabilities directly?</dt><dd>when they cannot both occur {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is P(not A)?</dt><dd>1 &minus; P(A) {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does P(A or B) subtract from P(A) + P(B)?</dt><dd>P(A and B) {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why subtract P(A and B) when calculating P(A or B)?</dt><dd>the overlap was counted twice {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>For equally likely outcomes, what is P(A)?</dt><dd>outcomes in A divided by all outcomes {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Counting the outcomes</h3>
-    <p class="concept-claim">
-      When outcomes are equally likely, probability reduces to counting, and
+<dl class="item-list"><div class="item"><dt>What is the probability of the whole sample space?</dt>
+<dd>1 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When may you add two events' probabilities directly?</dt>
+<dd>when they cannot both occur {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is P(not A)?</dt>
+<dd>1 &minus; P(A) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does P(A or B) subtract from P(A) + P(B)?</dt>
+<dd>P(A and B) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why subtract P(A and B) when calculating P(A or B)?</dt>
+<dd>the overlap was counted twice {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>For equally likely outcomes, what is P(A)?</dt>
+<dd>outcomes in A divided by all outcomes {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Counting the outcomes</h3>
+<p class="concept-claim">When outcomes are equally likely, probability reduces to counting, and
       the counting tools are the multiplication principle, permutations for
       ordered picks, and combinations for unordered ones.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>How many outcomes do three choices with 4, 5, 2 options give?</dt><dd>40 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When do you use a combination rather than a permutation?</dt><dd>when the order of the picks does not matter {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>How many 2-card hands come from 5 cards?</dt><dd>10 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What trick computes "at least one" probabilities fastest?</dt><dd>1 minus the probability of none {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Conditional probability</h3>
-    <p class="concept-claim">
-      P(A | B), the probability of A given B, is the share of B's probability
+<dl class="item-list"><div class="item"><dt>How many outcomes do three choices with 4, 5, 2 options give?</dt>
+<dd>40 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When do you use a combination rather than a permutation?</dt>
+<dd>when the order of the picks does not matter {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>How many 2-card hands come from 5 cards?</dt>
+<dd>10 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What trick computes "at least one" probabilities fastest?</dt>
+<dd>1 minus the probability of none {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Conditional probability</h3>
+<p class="concept-claim">P(A | B), the probability of A given B, is the share of B's probability
       that also lies in A &mdash; conditioning shrinks the sample space to B
       and renormalizes.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the formula for P(A | B)?</dt><dd>P(A and B) / P(B) {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What does conditioning on B do to the sample space?</dt><dd>shrinks it to B {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Given two flips landed differently, what is P(first was heads)?</dt><dd>1/2 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Are P(A | B) and P(B | A) generally equal?</dt><dd>no {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What everyday error treats P(A | B) as P(B | A)?</dt><dd>confusing P(evidence | innocent) with P(innocent | evidence) {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Independence</h3>
-    <p class="concept-claim">
-      Events are independent when learning one does not change the probability
+<dl class="item-list"><div class="item"><dt>What is the formula for P(A | B)?</dt>
+<dd>P(A and B) / P(B) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What does conditioning on B do to the sample space?</dt>
+<dd>shrinks it to B {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Given two flips landed differently, what is P(first was heads)?</dt>
+<dd>1/2 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Are P(A | B) and P(B | A) generally equal?</dt>
+<dd>no {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What everyday error treats P(A | B) as P(B | A)?</dt>
+<dd>confusing P(evidence | innocent) with P(innocent | evidence) {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Independence</h3>
+<p class="concept-claim">Events are independent when learning one does not change the probability
       of the other &mdash; P(A | B) = P(A) &mdash; and only then does
       P(A and B) factor into P(A)P(B).
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is the test for independence of A and B?</dt><dd>P(A and B) = P(A)P(B) {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Are "mutually exclusive" and "independent" the same?</dt><dd>no &mdash; exclusive events are maximally dependent {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Does a fair coin remember five heads in a row?</dt><dd>no &mdash; the next flip is still 1/2 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the gambler's fallacy?</dt><dd>expecting independent trials to self-correct {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Are two draws without replacement independent?</dt><dd>no &mdash; the first changes the pool {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The multiplication rule and chains</h3>
-    <p class="concept-claim">
-      P(A and B) = P(A) &times; P(B | A) always, and longer chains multiply on,
+<dl class="item-list"><div class="item"><dt>What is the test for independence of A and B?</dt>
+<dd>P(A and B) = P(A)P(B) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Are "mutually exclusive" and "independent" the same?</dt>
+<dd>no &mdash; exclusive events are maximally dependent {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Does a fair coin remember five heads in a row?</dt>
+<dd>no &mdash; the next flip is still 1/2 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the gambler's fallacy?</dt>
+<dd>expecting independent trials to self-correct {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Are two draws without replacement independent?</dt>
+<dd>no &mdash; the first changes the pool {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The multiplication rule and chains</h3>
+<p class="concept-claim">P(A and B) = P(A) &times; P(B | A) always, and longer chains multiply on,
       each factor conditioned on everything before it &mdash; this is how
       sequential experiments are priced.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What is P(two aces) drawing twice from 52 cards without replacement?</dt><dd>4/52 &times; 3/51 = 1/221 {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is each factor in a chain conditioned on?</dt><dd>all the events before it {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>When does the chain collapse to a plain product of marginals?</dt><dd>when the events are independent {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What diagram organizes a chain computation?</dt><dd>a probability tree {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">The law of total probability</h3>
-    <p class="concept-claim">
-      If scenarios B&#8321;, B&#8322;, &hellip; split the sample space without
+<dl class="item-list"><div class="item"><dt>What is P(two aces) drawing twice from 52 cards without replacement?</dt>
+<dd>4/52 &times; 3/51 = 1/221 {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is each factor in a chain conditioned on?</dt>
+<dd>all the events before it {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>When does the chain collapse to a plain product of marginals?</dt>
+<dd>when the events are independent {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What diagram organizes a chain computation?</dt>
+<dd>a probability tree {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">The law of total probability</h3>
+<p class="concept-claim">If scenarios B&#8321;, B&#8322;, &hellip; split the sample space without
       overlap, then P(A) is the weighted average of P(A | B&#7522;) with
       weights P(B&#7522;) &mdash; compute the hard event scenario by scenario.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>What must the scenarios B&#7522; do to the sample space?</dt><dd>cover it all with no overlap {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is P(A) in terms of two scenarios B and not-B?</dt><dd>P(A|B)P(B) + P(A|not B)P(not B) {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What kind of average is the law of total probability?</dt><dd>a weighted average over scenarios {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Two factories make 60% and 40% of parts with defect rates 1% and 5%; overall defect rate?</dt><dd>0.6 &times; 0.01 + 0.4 &times; 0.05 = 2.6% {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
-
-  <li class="concept">
-    <h3 class="concept-title">Bayes' rule</h3>
-    <p class="concept-claim">
-      Bayes' rule reverses a conditional: P(B | A) = P(A | B)P(B) / P(A). It
+<dl class="item-list"><div class="item"><dt>What must the scenarios B&#7522; do to the sample space?</dt>
+<dd>cover it all with no overlap {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is P(A) in terms of two scenarios B and not-B?</dt>
+<dd>P(A|B)P(B) + P(A|not B)P(not B) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What kind of average is the law of total probability?</dt>
+<dd>a weighted average over scenarios {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Two factories make 60% and 40% of parts with defect rates 1% and 5%; overall defect rate?</dt>
+<dd>0.6 &times; 0.01 + 0.4 &times; 0.05 = 2.6% {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Bayes' rule</h3>
+<p class="concept-claim">Bayes' rule reverses a conditional: P(B | A) = P(A | B)P(B) / P(A). It
       is how evidence updates belief, and the prior P(B) &mdash; the base rate
       &mdash; is the term intuition habitually drops.
      {% include knowledge_citation.html %}</p>
-    <dl class="item-list">
-      <div class="item"><dt>Which conditional does Bayes' rule convert P(A | B) into?</dt><dd>P(B | A) {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is the base rate in a diagnostic problem?</dt><dd>the prevalence of the condition before testing {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What is base rate neglect?</dt><dd>judging from the test alone, ignoring prevalence {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>What usually computes the denominator P(A)?</dt><dd>the law of total probability {% include knowledge_citation.html %}</dd></div>
-      <div class="item"><dt>Why can a reliable test still yield mostly false alarms?</dt><dd>when the condition is rare, false positives dominate {% include knowledge_citation.html %}</dd></div>
-    </dl>
-  </li>
+<dl class="item-list"><div class="item"><dt>Which conditional does Bayes' rule convert P(A | B) into?</dt>
+<dd>P(B | A) {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is the base rate in a diagnostic problem?</dt>
+<dd>the prevalence of the condition before testing {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What is base rate neglect?</dt>
+<dd>judging from the test alone, ignoring prevalence {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>What usually computes the denominator P(A)?</dt>
+<dd>the law of total probability {% include knowledge_citation.html %}</dd>
+</div>
+<div class="item"><dt>Why can a reliable test still yield mostly false alarms?</dt>
+<dd>when the condition is rare, false positives dominate {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
 </ol>
-
 <h2>Problems that prove it</h2>
-
-<ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">Two fair dice are rolled. Find P(sum = 7) and P(sum = 7 | first die shows 3).</p>
-    <p class="problem-drills">Drills: writing the sample space, then shrinking it by conditioning.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>The sample space has 36 equally likely pairs.</li>
-        <li>Sum 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) &mdash; six pairs, so P = 6/36 = 1/6.</li>
-        <li>Condition on first die = 3: the space shrinks to six pairs (3,1)&hellip;(3,6).</li>
-        <li>Of those, only (3,4) sums to 7, so P = 1/6.</li>
-        <li>The two answers agree &mdash; the sum's chance of being 7 is independent of the first die.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">What is the probability of at least one six in four rolls of a die?</p>
-    <p class="problem-drills">Drills: the complement trick plus independence.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Compute the complement: no six in four rolls.</li>
-        <li>Rolls are independent, so P(no six four times) = (5/6)&#8308;.</li>
-        <li>(5/6)&#8308; = 625/1296 &asymp; 0.482.</li>
-        <li>P(at least one six) = 1 &minus; 0.482 &asymp; 0.518.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">A disease affects 1 in 1000 people. A test catches 99% of cases and false-alarms on 5% of the healthy. Given a positive test, what is the chance of disease?</p>
-    <p class="problem-drills">Drills: Bayes' rule with the base rate kept honest.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Imagine 100,000 people: 100 have the disease, 99,900 do not.</li>
-        <li>True positives: 99% of 100 = 99.</li>
-        <li>False positives: 5% of 99,900 = 4,995.</li>
-        <li>P(disease | positive) = 99 / (99 + 4,995) &asymp; 0.019.</li>
-        <li>Under 2% &mdash; the rarity of the disease outweighs the quality of the test.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">An urn holds 3 red and 2 blue balls. Two are drawn without replacement. Find P(second is red).</p>
-    <p class="problem-drills">Drills: the law of total probability over the first draw.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Scenario 1: first red (P = 3/5), then P(second red) = 2/4.</li>
-        <li>Scenario 2: first blue (P = 2/5), then P(second red) = 3/4.</li>
-        <li>Total: 3/5 &times; 2/4 + 2/5 &times; 3/4 = 6/20 + 6/20 = 12/20 = 3/5.</li>
-        <li>Same as the first draw &mdash; symmetry: with nothing observed, every position is alike.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
-
-  <li class="problem">
-    <p class="problem-ask">A and B are independent with P(A) = 0.3, P(B) = 0.5. Find P(A or B).</p>
-    <p class="problem-drills">Drills: the overlap subtraction, with independence supplying the overlap.</p>
-    <details class="problem-steps">
-      <summary>Derivation steps</summary>
-      <ol>
-        <li>Independence gives P(A and B) = 0.3 &times; 0.5 = 0.15.</li>
-        <li>P(A or B) = P(A) + P(B) &minus; P(A and B).</li>
-        <li>= 0.3 + 0.5 &minus; 0.15 = 0.65.</li>
-        <li>Check by complement: P(neither) = 0.7 &times; 0.5 = 0.35, and 1 &minus; 0.35 = 0.65. &#10003;</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">Two fair dice are rolled. Find P(sum = 7) and P(sum = 7 | first die shows 3).</p>
+<p class="problem-drills">Drills: writing the sample space, then shrinking it by conditioning.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>The sample space has 36 equally likely pairs.</li>
+<li>Sum 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) &mdash; six pairs, so P = 6/36 = 1/6.</li>
+<li>Condition on first die = 3: the space shrinks to six pairs (3,1)&hellip;(3,6).</li>
+<li>Of those, only (3,4) sums to 7, so P = 1/6.</li>
+<li>The two answers agree &mdash; the sum's chance of being 7 is independent of the first die.</li>
 </ol>
-
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">What is the probability of at least one six in four rolls of a die?</p>
+<p class="problem-drills">Drills: the complement trick plus independence.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Compute the complement: no six in four rolls.</li>
+<li>Rolls are independent, so P(no six four times) = (5/6)&#8308;.</li>
+<li>(5/6)&#8308; = 625/1296 &asymp; 0.482.</li>
+<li>P(at least one six) = 1 &minus; 0.482 &asymp; 0.518.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">A disease affects 1 in 1000 people. A test catches 99% of cases and false-alarms on 5% of the healthy. Given a positive test, what is the chance of disease?</p>
+<p class="problem-drills">Drills: Bayes' rule with the base rate kept honest.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Imagine 100,000 people: 100 have the disease, 99,900 do not.</li>
+<li>True positives: 99% of 100 = 99.</li>
+<li>False positives: 5% of 99,900 = 4,995.</li>
+<li>P(disease | positive) = 99 / (99 + 4,995) &asymp; 0.019.</li>
+<li>Under 2% &mdash; the rarity of the disease outweighs the quality of the test.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">An urn holds 3 red and 2 blue balls. Two are drawn without replacement. Find P(second is red).</p>
+<p class="problem-drills">Drills: the law of total probability over the first draw.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Scenario 1: first red (P = 3/5), then P(second red) = 2/4.</li>
+<li>Scenario 2: first blue (P = 2/5), then P(second red) = 3/4.</li>
+<li>Total: 3/5 &times; 2/4 + 2/5 &times; 3/4 = 6/20 + 6/20 = 12/20 = 3/5.</li>
+<li>Same as the first draw &mdash; symmetry: with nothing observed, every position is alike.</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+<li class="problem"><p class="problem-ask">A and B are independent with P(A) = 0.3, P(B) = 0.5. Find P(A or B).</p>
+<p class="problem-drills">Drills: the overlap subtraction, with independence supplying the overlap.</p>
+<details class="problem-steps"><summary>Derivation steps</summary>
+<ol><li>Independence gives P(A and B) = 0.3 &times; 0.5 = 0.15.</li>
+<li>P(A or B) = P(A) + P(B) &minus; P(A and B).</li>
+<li>= 0.3 + 0.5 &minus; 0.15 = 0.65.</li>
+<li>Check by complement: P(neither) = 0.7 &times; 0.5 = 0.35, and 1 &minus; 0.35 = 0.65. &#10003;</li>
+</ol>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
 <h2>Sources</h2>
-
-<ul class="source-list">
-  <li>Joseph Blitzstein and Jessica Hwang, <cite>Introduction to Probability</cite> &mdash; conditioning as the soul of the subject.</li>
-  <li>William Feller, <cite>An Introduction to Probability Theory and Its Applications, Vol. 1</cite> &mdash; the classic sample-space-first treatment.</li>
-  <li>Charles Grinstead and J. Laurie Snell, <cite>Introduction to Probability</cite> &mdash; worked examples at exactly this level.</li>
+<ul class="source-list"><li>Joseph Blitzstein and Jessica Hwang, <cite>Introduction to Probability</cite> &mdash; conditioning as the soul of the subject.</li>
+<li>William Feller, <cite>An Introduction to Probability Theory and Its Applications, Vol. 1</cite> &mdash; the classic sample-space-first treatment.</li>
+<li>Charles Grinstead and J. Laurie Snell, <cite>Introduction to Probability</cite> &mdash; worked examples at exactly this level.</li>
 </ul>

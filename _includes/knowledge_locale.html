@@ -1,0 +1,3 @@
+{%- assign kb_lang = page.lang | default: 'en' -%}
+{%- assign kb_ui = site.data.knowledge_ui[kb_lang] -%}
+{%- assign kb_tree = site.data.knowledge_localized[kb_lang] | default: site.data.knowledge -%}

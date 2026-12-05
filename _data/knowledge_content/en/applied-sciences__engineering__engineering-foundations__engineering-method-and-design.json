@@ -1,0 +1,908 @@
+{
+  "id": "applied-sciences__engineering__engineering-foundations__engineering-method-and-design",
+  "locale": "en",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "content": "The whole, before the parts",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Engineering design is the discipline of making something work when you are\n  not allowed everything you want. One idea carries it: a design is never\n  judged against perfection, only against its stated requirements &mdash; and\n  because requirements conflict, every design is a negotiated trade. The\n  method below is a loop for making those trades deliberately: state what\n  must be true, propose something, predict how it fails, add margin for what\n  you could not predict, and test. The engineer's characteristic honesty is\n  writing down the failure before the customer finds it.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "paragraph",
+      "content": "For example, a shelf design starts with what it must hold, where it must fit, and what it may cost. Those requirements guide the choice of material and shape and the tests used to judge the result. {% include knowledge_citation.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "paragraph",
+      "content": "Follow the design from requirements and competing limits through models, manufacturing variation, and possible failures. Testing and the design record connect those individual checks back to whether the finished object meets its purpose. {% include knowledge_citation.html %}",
+      "id": "block_4"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_5"
+    },
+    {
+      "type": "section_heading",
+      "content": "Terminology and core concepts",
+      "id": "block_6"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Requirements before solutions",
+              "id": "block_7_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A requirement states what the design must do, measurably, without\n      saying how; a design that satisfies every requirement is done, even if\n      a better one exists.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What makes \"the bracket must be strong\" a bad requirement?",
+                      "id": "block_7_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "it names no measurable load {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Is \"use aluminum\" a requirement or a solution?",
+                      "id": "block_7_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a solution {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When is a design finished?",
+                      "id": "block_7_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "when every requirement is met {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why must a requirement be testable?",
+                      "id": "block_7_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "otherwise no one can show it was met {% include knowledge_citation.html %}",
+                      "id": "block_7_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_1_3_4"
+                }
+              ],
+              "id": "block_7_1_3"
+            }
+          ],
+          "id": "block_7_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Constraints and the trade space",
+              "id": "block_7_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Constraints bound the set of acceptable designs, and because they pull\n      in different directions, improving one measure almost always worsens\n      another.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What usually gives when a part is made lighter?",
+                      "id": "block_7_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cost or strength {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does it mean that two constraints conflict?",
+                      "id": "block_7_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "satisfying one more makes the other harder {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why pick the trade-off explicitly rather than by default?",
+                      "id": "block_7_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "an unexamined trade is still a trade, just a worse one {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the trade space?",
+                      "id": "block_7_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the set of designs the constraints still allow {% include knowledge_citation.html %}",
+                      "id": "block_7_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_2_3_4"
+                }
+              ],
+              "id": "block_7_2_3"
+            }
+          ],
+          "id": "block_7_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "The design loop",
+              "id": "block_7_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Design proceeds by iteration: define the need, generate concepts,\n      analyze, prototype, test, and revise &mdash; and the loop runs again\n      because the test teaches what the analysis missed.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is step 1 of the loop?",
+                      "id": "block_7_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "define the need as requirements {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What comes immediately after generating concepts?",
+                      "id": "block_7_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "analysis against the requirements {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why does the loop repeat?",
+                      "id": "block_7_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "tests reveal what analysis missed {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why generate several concepts before analyzing any?",
+                      "id": "block_7_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the first idea anchors thinking if it stands alone {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why prototype before committing to production?",
+                      "id": "block_7_3_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "errors are cheapest to fix early {% include knowledge_citation.html %}",
+                      "id": "block_7_3_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_3_3_5"
+                }
+              ],
+              "id": "block_7_3_3"
+            }
+          ],
+          "id": "block_7_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Models and estimation",
+              "id": "block_7_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Analysis works on a model &mdash; a deliberately simplified stand-in\n      for the real thing &mdash; and a rough estimate run first tells you\n      whether the detailed answer is even plausible.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is a model, in design analysis?",
+                      "id": "block_7_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a simplified stand-in that keeps what matters {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What question does an order-of-magnitude estimate answer?",
+                      "id": "block_7_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "whether the detailed answer is plausible {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why state a model's assumptions out loud?",
+                      "id": "block_7_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the model fails exactly where they do {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "A detailed result disagrees with the rough estimate tenfold &mdash; first move?",
+                      "id": "block_7_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "hunt for the error in both {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why check the units of every result?",
+                      "id": "block_7_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a unit mismatch proves the equation wrong {% include knowledge_citation.html %}",
+                      "id": "block_7_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_4_3_5"
+                }
+              ],
+              "id": "block_7_4_3"
+            }
+          ],
+          "id": "block_7_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Tolerance and interchangeability",
+              "id": "block_7_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "No dimension can be made exact, so each one is given a tolerance; parts\n      toleranced so any copy fits any mate are interchangeable, which is what\n      makes mass production possible.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why can no dimension be specified exactly?",
+                      "id": "block_7_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "every process varies {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What makes parts interchangeable?",
+                      "id": "block_7_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "any copy fits any mating copy {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why do tighter tolerances raise cost?",
+                      "id": "block_7_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "finer machines, slower work, more rejects {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is a tolerance stack-up?",
+                      "id": "block_7_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the accumulation of tolerances across assembled parts {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Where should the tightest tolerances go?",
+                      "id": "block_7_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "only on dimensions whose variation matters {% include knowledge_citation.html %}",
+                      "id": "block_7_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_5_3_5"
+                }
+              ],
+              "id": "block_7_5_3"
+            }
+          ],
+          "id": "block_7_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Factor of safety",
+              "id": "block_7_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "The factor of safety is the ratio of what the design can bear to what\n      it is expected to bear; it buys protection against uncertainty in the\n      load, the material, and the model itself.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How is a factor of safety computed?",
+                      "id": "block_7_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "capacity divided by expected load {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "A beam holds 12 kN and expects 4 kN &mdash; its factor of safety?",
+                      "id": "block_7_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "3 {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What three uncertainties does the margin cover?",
+                      "id": "block_7_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "load, material, and model {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why not just use an enormous factor everywhere?",
+                      "id": "block_7_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "margin costs weight and money {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When do codes demand higher factors?",
+                      "id": "block_7_6_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "when failure costs lives or loads are poorly known {% include knowledge_citation.html %}",
+                      "id": "block_7_6_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_6_3_5"
+                }
+              ],
+              "id": "block_7_6_3"
+            }
+          ],
+          "id": "block_7_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Failure modes, found in advance",
+              "id": "block_7_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A failure mode is one specific way the design can stop meeting a\n      requirement; listing them before building, and asking of each how\n      likely and how severe, is the cheapest safety work there is.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is a failure mode?",
+                      "id": "block_7_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "one specific way the design stops working {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What two questions rank a failure mode?",
+                      "id": "block_7_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "how likely and how severe {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is a single point of failure?",
+                      "id": "block_7_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "one part whose failure brings the whole down {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does redundancy buy?",
+                      "id": "block_7_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "survival of a single failure {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why study past failures in your field?",
+                      "id": "block_7_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "designs fail in ways analysis of successes never shows {% include knowledge_citation.html %}",
+                      "id": "block_7_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_7_7_3_5"
+                }
+              ],
+              "id": "block_7_7_3"
+            }
+          ],
+          "id": "block_7_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Codes, standards, and the record",
+              "id": "block_7_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A standard is a published agreement on how something is sized, rated,\n      or tested; following it inherits decades of other people's failures,\n      and documenting the design decisions makes them checkable by others.\n     {% include knowledge_citation.html %}",
+              "id": "block_7_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a standard encode?",
+                      "id": "block_7_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "lessons from prior practice and failure {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why prefer a standard part to a custom one?",
+                      "id": "block_7_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "it is cheaper, proven, and replaceable {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Who is design documentation really for?",
+                      "id": "block_7_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the next engineer, including future you {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What must a drawing carry besides geometry?",
+                      "id": "block_7_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "tolerances, material, and finish {% include knowledge_citation.html %}",
+                      "id": "block_7_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_7_8_3_4"
+                }
+              ],
+              "id": "block_7_8_3"
+            }
+          ],
+          "id": "block_7_8"
+        }
+      ],
+      "id": "block_7"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problems that prove it",
+      "id": "block_8"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Three plates, each 10 &plusmn; 0.2 mm thick, are stacked in a slot. What\n      slot depth guarantees the stack always fits?",
+              "id": "block_9_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: worst-case tolerance stack-up.",
+              "id": "block_9_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_9_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Worst case, every plate is at its maximum: 10.2 mm each.",
+                      "id": "block_9_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Stack maximum = 3 &times; 10.2 = 30.6 mm.",
+                      "id": "block_9_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "The slot must be at least 30.6 mm deep at its own minimum.",
+                      "id": "block_9_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Note the asymmetry: the nominal stack is 30 mm, but designing to 30 mm would reject real assemblies &mdash; tolerances add across parts.",
+                      "id": "block_9_1_3_2_4"
+                    }
+                  ],
+                  "id": "block_9_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_9_1_3_3"
+                }
+              ],
+              "id": "block_9_1_3"
+            }
+          ],
+          "id": "block_9_1"
+        }
+      ],
+      "id": "block_9"
+    },
+    {
+      "type": "section_heading",
+      "content": "Sources",
+      "id": "block_10"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Henry Petroski, <cite>To Engineer Is Human</cite> &mdash; failure as the engine of design knowledge.",
+          "id": "block_11_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Walter Vincenti, <cite>What Engineers Know and How They Know It</cite> &mdash; what engineering knowledge is, as distinct from science.",
+          "id": "block_11_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Gerhard Pahl and Wolfgang Beitz, <cite>Engineering Design: A Systematic Approach</cite> &mdash; the requirements-first design method in full.",
+          "id": "block_11_3"
+        }
+      ],
+      "id": "block_11"
+    }
+  ]
+}

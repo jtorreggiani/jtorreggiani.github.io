@@ -10,6 +10,8 @@
   const normalized = value => value.replace(/\s+/g, ' ').trim();
   const cards = [];
   const byId = new Map();
+  const reviewLabels = JSON.parse(document.getElementById('knowledge-review-labels')?.textContent || '{}');
+  const t = text => reviewLabels[text] || text;
   const DAY = 86400000;
   const page = location.pathname.replace(/\/index\.html$/, '/');
   const pageKey = 'knowledge-review:v2:' + page;
@@ -82,23 +84,23 @@
   }
   const reviewed = card => !!(history[card.id] && typeof history[card.id].lastReviewed === 'string');
   const due = card => !reviewed(card) || Date.parse(history[card.id].due) <= Date.now();
-  const stamp = value => new Date(value).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  const stamp = value => new Date(value).toLocaleDateString(document.documentElement.lang || undefined, { year: 'numeric', month: 'short', day: 'numeric' });
   function relativeDue(record) {
     const days = Math.round((Date.parse(record.due) - Date.now()) / DAY);
-    if (days <= 0) return 'due now';
-    if (days === 1) return 'due tomorrow';
-    return 'due in ' + days + ' days (' + stamp(record.due) + ')';
+    if (days <= 0) return t('due now');
+    if (days === 1) return t('due tomorrow');
+    return t('due in ') + days + t(' days (') + stamp(record.due) + ')';
   }
   function scheduleText(card) {
     const record = history[card.id];
-    if (!record) return 'New card · not yet reviewed';
-    return 'Last reviewed ' + stamp(record.lastReviewed) +
-      ' · ' + record.count + (record.count === 1 ? ' review' : ' reviews') +
-      ' · last grade ' + record.grade +
-      ' · ease ' + record.ease.toFixed(2) +
-      ' · interval ' + (record.interval ? record.interval + (record.interval === 1 ? ' day' : ' days') : 'relearning') +
+    if (!record) return t('New card · not yet reviewed');
+    return t('Last reviewed ') + stamp(record.lastReviewed) +
+      ' · ' + record.count + (record.count === 1 ? t(' review') : t(' reviews')) +
+      t(' · last grade ') + t(record.grade) +
+      t(' · ease ') + record.ease.toFixed(2) +
+      t(' · interval ') + (record.interval ? record.interval + (record.interval === 1 ? t(' day') : t(' days')) : t('relearning')) +
       ' · ' + relativeDue(record) +
-      (record.lapses ? ' · ' + record.lapses + (record.lapses === 1 ? ' lapse' : ' lapses') : '');
+      (record.lapses ? ' · ' + record.lapses + (record.lapses === 1 ? t(' lapse') : t(' lapses')) : '');
   }
 
   const chunks = new Map();
@@ -138,10 +140,10 @@
     const outstanding = chunk.cards.filter(due).length;
     const latest = seen.reduce((best, card) =>
       Math.max(best, Date.parse(history[card.id].lastReviewed) || 0), 0);
-    const counted = chunk.cards.length + (chunk.cards.length === 1 ? ' item' : ' items');
-    if (!seen.length) return 'This passage has ' + counted + ', none reviewed yet.';
-    return 'Passage last reviewed ' + stamp(latest) + ' · ' + seen.length + ' of ' + counted +
-      ' reviewed · ' + (outstanding ? outstanding + ' due now' : 'nothing due');
+    const counted = chunk.cards.length + (chunk.cards.length === 1 ? t(' item') : t(' items'));
+    if (!seen.length) return t('This passage has ') + counted + t(', none reviewed yet.');
+    return t('Passage last reviewed ') + stamp(latest) + ' · ' + seen.length + t(' of ') + counted +
+      t(' reviewed · ') + (outstanding ? outstanding + t(' due now') : t('nothing due'));
   }
   function copyContent(container, original, forReview = false) {
     const copy = original.cloneNode(true);
@@ -159,7 +161,7 @@
     });
     container.replaceChildren(...copy.childNodes);
     if (!container.textContent.trim() && !container.querySelector('img')) {
-      container.textContent = 'This passage contains the recall item itself. Use Reveal to see its answer.';
+      container.textContent = t('This passage contains the recall item itself. Use Reveal to see its answer.');
     }
   }
   function copySources(container, chunk) {
@@ -191,8 +193,8 @@
     const card = {
       id, kind, question, answer, context, hint: hint || '',
       chunk: chunkFor(node, context), sources,
-      sourceScope: kind === 'Recall' ? 'References attached to this answer.'
-        : 'Method references attached to this worked solution; the example is authored here.',
+      sourceScope: kind === 'Recall' ? t('References attached to this answer.')
+        : t('Method references attached to this worked solution; the example is authored here.'),
       hosts: [{ host, prompt }], triggers: []
     };
     byId.set(id, card);
@@ -211,7 +213,7 @@
       const answer = node.nextElementSibling;
       if (!answer || answer.tagName !== 'DD') return;
       const term = !!node.closest('.term-list');
-      add(node, 'Recall', term ? 'What does “' + node.innerHTML + '” mean?' : node.innerHTML,
+      add(node, 'Recall', term ? t('What does “') + node.innerHTML + t('” mean?') : node.innerHTML,
         answer.innerHTML, heading, '', node.closest('.item, .term') || node, node);
     } else if (node.matches('details.problem-steps') && !node.querySelector('li')) {
       const ask = node.previousElementSibling;
@@ -225,17 +227,17 @@
       const steps = Array.from(node.parentElement.children);
       const step = steps.indexOf(node);
       const ask = problem ? problem.querySelector('.problem-ask') : node.closest('details').previousElementSibling;
-      add(node, 'Worked step', 'What is the next step?', node.innerHTML,
-        heading + ' · Step ' + (step + 1),
+      add(node, 'Worked step', t('What is the next step?'), node.innerHTML,
+        heading + t(' · Step ') + (step + 1),
         (ask ? '<p>' + ask.innerHTML + '</p>' : '') +
-        (step ? '<p>Previous step: ' + steps[step - 1].innerHTML + '</p>' : '<p>Start the solution.</p>'),
+        (step ? t('<p>Previous step: ') + steps[step - 1].innerHTML + '</p>' : t('<p>Start the solution.</p>')),
         node, null);
     }
   });
   const eligibility = document.createElement('p');
   eligibility.className = 'review-eligibility';
-  eligibility.textContent = cards.length ? 'Review includes only items with specific supporting references.'
-    : 'No items are ready for review: add specific supporting references first.';
+  eligibility.textContent = cards.length ? t('Review includes only items with specific supporting references.')
+    : t('No items are ready for review: add specific supporting references first.');
   launch.before(eligibility);
   if (!cards.length) return;
 
@@ -260,7 +262,7 @@
   function renderItem() {
     const card = activeCard;
     if (!card) return;
-    itemField('context').textContent = card.kind + ' · ' + card.context;
+    itemField('context').textContent = t(card.kind) + ' · ' + card.context;
     itemField('question').innerHTML = card.question;
     itemField('hint').innerHTML = card.hint;
     itemField('answer').innerHTML = '';
@@ -270,7 +272,7 @@
     itemField('schedule').textContent = scheduleText(card);
     itemField('storage').hidden = storageOK;
     itemField('storage').textContent = storageOK ? ''
-      : 'Browser storage is unavailable. Grades are kept for this visit only.';
+      : t('Browser storage is unavailable. Grades are kept for this visit only.');
     itemField('chunk-title').textContent = card.chunk.title;
     copyContent(itemField('chunk'), card.chunk.passage, true);
     itemField('chunk-status').textContent = chunkStatus(card.chunk);
@@ -315,8 +317,8 @@
   itemPanel.querySelectorAll('[data-item-grade]').forEach(button => button.addEventListener('click', () => {
     if (!activeCard || itemField('answer').hidden) return;
     const record = applyGrade(activeCard, button.dataset.itemGrade);
-    itemField('schedule').textContent = 'Graded ' + record.grade + ' · ' + relativeDue(record) +
-      ' · ' + record.count + (record.count === 1 ? ' review' : ' reviews') + ' · ease ' + record.ease.toFixed(2);
+    itemField('schedule').textContent = t('Graded ') + t(record.grade) + ' · ' + relativeDue(record) +
+      ' · ' + record.count + (record.count === 1 ? t(' review') : t(' reviews')) + t(' · ease ') + record.ease.toFixed(2);
     itemField('chunk-status').textContent = chunkStatus(activeCard.chunk);
   }));
   itemField('close').addEventListener('click', () => closeItem(true));
@@ -349,8 +351,8 @@
         prompt.append(button);
       } else {
         button.className = 'item-trigger item-trigger--standalone';
-        button.textContent = 'Review this item';
-        button.setAttribute('aria-label', 'Review this item: ' + normalized(host.textContent).slice(0, 80));
+        button.textContent = t('Review this item');
+        button.setAttribute('aria-label', t('Review this item: ') + normalized(host.textContent).slice(0, 80));
         host.append(button);
       }
       host.classList.add('review-item');
@@ -379,11 +381,11 @@
   launch.hidden = false;
   function updateTotals() {
     const count = cards.filter(reviewed).length;
-    field('total').textContent = count + ' of ' + cards.length + ' cards reviewed · ' +
-      cards.filter(due).length + ' due';
+    field('total').textContent = count + t(' of ') + cards.length + t(' cards reviewed · ') +
+      cards.filter(due).length + t(' due');
     field('storage').hidden = storageOK;
     field('storage').textContent = storageOK ? ''
-      : 'Browser storage is unavailable. Progress is kept for this visit only.';
+      : t('Browser storage is unavailable. Progress is kept for this visit only.');
     refreshStates();
   }
   updateTotals();
@@ -402,16 +404,16 @@
     const card = queue[position];
     const finished = !card;
     const empty = queue.length === 0;
-    field('progress').textContent = finished ? 'End of queue · ' + queue.filter(reviewed).length + ' of ' + queue.length + ' reviewed' : (position + 1) + ' / ' + queue.length;
+    field('progress').textContent = finished ? t('End of queue · ') + queue.filter(reviewed).length + t(' of ') + queue.length + t(' reviewed') : (position + 1) + ' / ' + queue.length;
     field('meter').max = Math.max(1, queue.length);
     field('meter').value = finished ? queue.length : position + 1;
     field('prev').disabled = position === 0;
     ['reveal', 'next'].forEach(name => { field(name).hidden = finished; });
     field('grades').hidden = true;
     field('restart').hidden = !finished;
-    field('restart').textContent = empty ? 'Review all cards' : 'Review again';
+    field('restart').textContent = empty ? t('Review all cards') : t('Review again');
     field('context').textContent = title;
-    field('chunk-title').textContent = card ? card.chunk.title : 'No active review item';
+    field('chunk-title').textContent = card ? card.chunk.title : t('No active review item');
     field('origin').hidden = finished;
     if (card) {
       copyContent(field('chunk'), card.chunk.passage, true);
@@ -420,16 +422,16 @@
       field('origin').href = '#' + card.chunk.root.id;
       field('chunk-status').textContent = chunkStatus(card.chunk);
     } else {
-      field('chunk').textContent = 'Choose another item to see its related passage.';
+      field('chunk').textContent = t('Choose another item to see its related passage.');
       field('sources').replaceChildren();
       field('source-scope').textContent = '';
       field('chunk-status').textContent = '';
     }
-    dialog.querySelector('#review-question').innerHTML = finished ? (empty ? 'All caught up' : 'Queue complete')
+    dialog.querySelector('#review-question').innerHTML = finished ? (empty ? t('All caught up') : t('Queue complete'))
       : (card.hint ? '<span class="review-prompt-context">' + card.hint.replace(/<p>/g, '<span>').replace(/<\/p>/g, '</span>') + '</span>' : '') + card.question;
     field('hint').innerHTML = empty
-      ? '<p>There are no cards in this queue. You can review all cards again or return to the page.</p>'
-      : finished ? '<p>You can review again or return to the page. Skipped cards keep their schedule.</p>' : '';
+      ? t('<p>There are no cards in this queue. You can review all cards again or return to the page.</p>')
+      : finished ? t('<p>You can review again or return to the page. Skipped cards keep their schedule.</p>') : '';
     field('answer').replaceChildren();
     field('answer').hidden = true;
     field('reveal').hidden = finished;
@@ -445,7 +447,7 @@
     const mode = button.dataset.reviewStart;
     queue = cards.filter(card => mode === 'all' || (mode === 'new' ? !reviewed(card) : due(card)));
     position = 0;
-    dialog.querySelector('#review-title').textContent = title + ' · Review';
+    dialog.querySelector('#review-title').textContent = title + t(' · Review');
     previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     toggleDetails(false);

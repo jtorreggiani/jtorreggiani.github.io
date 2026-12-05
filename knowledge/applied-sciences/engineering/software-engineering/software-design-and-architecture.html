@@ -4,47 +4,47 @@ discipline: applied-sciences/engineering
 subdiscipline: software-engineering
 topic: software-design-and-architecture
 title: Software Design and Architecture
-description: "Notes on Software Design and Architecture in Joe Torreggiani's knowledge base: Boundaries, coupling, and designing for change."
+description: 'Notes on Software Design and Architecture in Joe Torreggiani''s knowledge
+  base: Boundaries, coupling, and designing for change.'
+lang: en
+knowledge_ref: applied-sciences/engineering/software-engineering/software-design-and-architecture
 ---
-
-
-
+{% include knowledge_locale.html %}
 <h2>The whole, before the parts</h2>
 <p>Software design organizes responsibilities and interactions so a system can meet its requirements and evolve. Architecture concerns choices with broad consequences, such as how data and services are divided. {% include knowledge_citation.html %}</p>
-
 <p>For example, in an order application, changing how receipts are formatted should have a clear relationship to the parts responsible for orders and payments. Design makes those responsibilities and connections explicit. {% include knowledge_citation.html %}</p>
-
 <p>The concepts examine which responsibilities belong together, how components depend on each other, and which competing needs guide the arrangement. Judge the parts by how well the whole system meets its requirements and accommodates change. {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
-<ol class="concept-list" role="list">
-  <li class="concept">
-    <h3 class="concept-title">Cohesion</h3>
-    <p class="concept-claim">Cohesion describes how closely a component’s responsibilities belong together. {% include knowledge_citation.html %}</p>
-    <dl class="item-list"><div class="item"><dt>Why group closely related responsibilities?</dt><dd>changes are easier to understand locally {% include knowledge_citation.html %}</dd></div></dl>
-  </li>
-  <li class="concept">
-    <h3 class="concept-title">Coupling</h3>
-    <p class="concept-claim">Coupling describes dependencies between components. {% include knowledge_citation.html %}</p>
-    <dl class="item-list"><div class="item"><dt>What can high coupling do to a small change?</dt><dd>make it require changes elsewhere {% include knowledge_citation.html %}</dd></div></dl>
-  </li>
-  <li class="concept">
-    <h3 class="concept-title">Tradeoff</h3>
-    <p class="concept-claim">A tradeoff exchanges an improvement in one property for a cost in another. {% include knowledge_citation.html %}</p>
-    <dl class="item-list"><div class="item"><dt>Can an architecture maximize every desirable property at once?</dt><dd>usually not {% include knowledge_citation.html %}</dd></div></dl>
-  </li>
+<ol class="concept-list" role="list"><li class="concept"><h3 class="concept-title">Cohesion</h3>
+<p class="concept-claim">Cohesion describes how closely a component’s responsibilities belong together. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>Why group closely related responsibilities?</dt>
+<dd>changes are easier to understand locally {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Coupling</h3>
+<p class="concept-claim">Coupling describes dependencies between components. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>What can high coupling do to a small change?</dt>
+<dd>make it require changes elsewhere {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
+<li class="concept"><h3 class="concept-title">Tradeoff</h3>
+<p class="concept-claim">A tradeoff exchanges an improvement in one property for a cost in another. {% include knowledge_citation.html %}</p>
+<dl class="item-list"><div class="item"><dt>Can an architecture maximize every desirable property at once?</dt>
+<dd>usually not {% include knowledge_citation.html %}</dd>
+</div>
+</dl>
+</li>
 </ol>
-
 <h2>Try an example</h2>
 <p>Two screens calculate the same price using separate copies of a rule. What risk does that create? {% include knowledge_citation.html %}</p>
-<details class="problem-steps">
-  <summary>Show the reasoning</summary>
-  <p>One copy may change while the other does not. A shared, clearly owned pricing rule can reduce disagreement, provided its interface suits both uses.</p>
- <p class="problem-reference">{% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Show the reasoning</summary>
+<p>One copy may change while the other does not. A shared, clearly owned pricing rule can reduce disagreement, provided its interface suits both uses.</p>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
 </details>
-
 <h2>Sources and further reading</h2>
-<ul class="source-list"><li><a href="https://abseil.io/resources/swe-book">Software Engineering at Google</a> — background and further study for this introduction.</li></ul>
+<ul class="source-list"><li><a href="https://abseil.io/resources/swe-book">Software Engineering at Google</a> — background and further study for this introduction.</li>
+</ul>
 <p class="note-method">Core notes reviewed <time datetime="2026-11-25">25 November 2026</time>.</p>

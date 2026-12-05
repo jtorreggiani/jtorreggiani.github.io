@@ -6,21 +6,13 @@
 {% if page.topic == 'algorithms-and-analysis' %}{% assign is_algorithm = true %}{% endif %}
 <section class="algorithm-paths" aria-labelledby="learning-paths-heading">
   {% if is_algorithm %}
-  <h2 id="learning-paths-heading">Algorithm learning paths</h2>
-  <p>Study one algorithm at a time: understand the idea, trace a small example,
-    read and run the Python code, explain its cost, then solve a practice problem.
-    Start with searching and sorting before moving to graphs and optimization. {% include knowledge_citation.html %}</p>
-  <p>New to analysis? Review the <a href="#core-concepts">core concepts above</a> before choosing a path.
-    These paths cover a core introductory curriculum; they are not an exhaustive catalog. {% include knowledge_citation.html %}</p>
+  <h2 id="learning-paths-heading">{{ kb_ui.algorithm_learning_paths }}</h2>
+  <p>{{ kb_ui.study_one_algorithm_at_a_time_understand_the_idea_trace_a_small_e }} {% include knowledge_citation.html %}</p>
+  <p>{{ kb_ui.new_to_analysis_review_the }} <a href="#core-concepts">{{ kb_ui.core_concepts_above }}</a> {{ kb_ui.before_choosing_a_path_these_paths_cover_a_core_introductory_curr }} {% include knowledge_citation.html %}</p>
   {% else %}
-  <h2 id="learning-paths-heading">Systems thinking learning paths</h2>
-  <p>Start with the shared concepts above, then choose an approach that fits your question.
-    Each path introduces its method, walks through an example, and ends with practice.
-    The order is a suggested introduction, not a prerequisite chain. {% include knowledge_citation.html %}</p>
-  <p>These approaches overlap and can be combined; this is a starting selection, not an exhaustive taxonomy.
-    Use hard systems for agreed objectives, system dynamics for change over time,
-    cybernetics for regulation, soft systems for differing perspectives,
-    critical systems for boundary and power questions, and complexity for interacting, adapting agents. {% include knowledge_citation.html %}</p>
+  <h2 id="learning-paths-heading">{{ kb_ui.systems_thinking_learning_paths }}</h2>
+  <p>{{ kb_ui.start_with_the_shared_concepts_above_then_choose_an_approach_that }} {% include knowledge_citation.html %}</p>
+  <p>{{ kb_ui.these_approaches_overlap_and_can_be_combined_this_is_a_starting_s }} {% include knowledge_citation.html %}</p>
   {% endif %}
   {% assign categories = path_topic.learning_paths | map: 'category' | uniq %}
   {% for category in categories %}

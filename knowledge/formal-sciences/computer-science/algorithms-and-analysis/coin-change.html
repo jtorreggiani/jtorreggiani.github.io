@@ -5,37 +5,32 @@ subdiscipline: computer-science
 topic: algorithms-and-analysis
 learning_path: coin-change
 title: Minimum Coin Change
-description: "Find the fewest coins even when a greedy choice fails."
+description: Find the fewest coins even when a greedy choice fails.
+lang: en
+knowledge_ref: formal-sciences/computer-science/algorithms-and-analysis/coin-change
 ---
-
+{% include knowledge_locale.html %}
 <h2 id="idea">The whole, before the parts</h2>
 <p>The coin-change problem asks for the fewest coins that make an exact amount, given allowed coin values. Solving smaller amounts first lets the complete solution reuse earlier answers. {% include knowledge_citation.html %}</p>
-
 {% include knowledge_topic_map.html %}
-
 <h2>Terminology and core concepts</h2>
 <p>Given positive integer coin denominations and an unlimited supply of each, find the minimum number of coins for an exact non-negative integer amount. Define best[a] as the fewest coins that make amount a. If the last coin has value c, the rest must make a - c, giving candidate best[a - c] + 1. Trying every possible last coin makes the recurrence complete. Zero needs no coins; an unreachable amount starts at infinity. {% include knowledge_citation.html %}</p>
-
 {% include knowledge_study_sequence.html %}
-
 <h2 id="trace">Trace an example</h2>
-<figure>
-  <pre tabindex="0" aria-label="Worked trace for Minimum Coin Change">coins [1, 3, 4]
+<figure><pre tabindex="0" aria-label="Worked trace for Minimum Coin Change">coins [1, 3, 4]
 amount           0  1  2  3  4  5  6
 fewest coins     0  1  2  1  1  2  2
 for amount 6:
 last 1: best[5] + 1 = 3
 last 3: best[3] + 1 = 2  (choose 3 + 3)
 last 4: best[2] + 1 = 3</pre>
-  <figcaption>Trying all last coins finds two coins; greedy largest-first would use 4 + 1 + 1.</figcaption>
+<figcaption>Trying all last coins finds two coins; greedy largest-first would use 4 + 1 + 1.</figcaption>
 </figure>
-
 <h2 id="code">Implement it in Python</h2>
 <p>Read the loop alongside the trace, then run this self-contained example with Python 3.
 The assertions show expected results. Inputs use ordinary Python lists and dictionaries;
 comparisons and numeric operations are assumed to behave normally. {% include knowledge_citation.html %}</p>
-<div class="code-example" tabindex="0" role="region" aria-label="Python implementation of Minimum Coin Change">
-{% highlight python %}
+<div class="code-example" tabindex="0" role="region" aria-label="Python implementation of Minimum Coin Change">{% highlight python %}
 def min_coins(coins, amount):
     if not isinstance(amount, int) or amount < 0:
         raise ValueError('amount must be a non-negative integer')
@@ -53,40 +48,32 @@ assert min_coins([1, 3, 4], 6) == 2
 assert min_coins([2], 3) == -1
 assert min_coins([], 0) == 0
 {% endhighlight %}
-
 <p class="code-reference">{% include knowledge_citation.html %}</p>
 </div>
-
 <h2 id="analysis">Analyze the cost</h2>
 <p>For k denominations and amount A, there are A states with k choices each: O(kA) time and O(A) space, apart from input validation. This is pseudo-polynomial: it depends on the numeric amount, which can be much larger than its digit count. {% include knowledge_citation.html %}</p>
 <h3>A mistake to watch for</h3>
 <p>This returns the count, not the actual coins. To reconstruct a solution, store which last coin achieved each best value. Zero or negative coin values break the smaller-subproblem reasoning. {% include knowledge_citation.html %}</p>
-
 <h2 id="practice">Practice and recall</h2>
-<ol class="problem-list">
-  <li class="problem">
-    <p class="problem-ask">For coins [2, 5], what does amount 6 return?</p>
-    <p>Work it out before opening the solution. {% include knowledge_citation.html %}</p>
-    <details class="problem-steps">
-      <summary>Show the reasoning</summary>
-      <ol>
-    <li>Amount 4 is reachable with two coins of value 2.</li>
-    <li>Ending with 2 gives best[4] + 1 = 3; ending with 5 leaves unreachable amount 1.</li>
-    <li>The minimum is three coins: 2 + 2 + 2.</li>
-      </ol>
-     <p class="problem-reference">{% include knowledge_citation.html %}</p>
-</details>
-  </li>
+<ol class="problem-list"><li class="problem"><p class="problem-ask">For coins [2, 5], what does amount 6 return?</p>
+<p>Work it out before opening the solution. {% include knowledge_citation.html %}</p>
+<details class="problem-steps"><summary>Show the reasoning</summary>
+<ol><li>Amount 4 is reachable with two coins of value 2.</li>
+<li>Ending with 2 gives best[4] + 1 = 3; ending with 5 leaves unreachable amount 1.</li>
+<li>The minimum is three coins: 2 + 2 + 2.</li>
 </ol>
-<dl class="item-list">
-  <div class="item"><dt>What does best[0] equal?</dt><dd>Zero: making amount zero needs no coins. {% include knowledge_citation.html %}</dd></div>
+<p class="problem-reference">{% include knowledge_citation.html %}</p>
+</details>
+</li>
+</ol>
+<dl class="item-list"><div class="item"><dt>What does best[0] equal?</dt>
+<dd>Zero: making amount zero needs no coins. {% include knowledge_citation.html %}</dd>
+</div>
 </dl>
 <p>To check your understanding, reproduce the implementation without looking, explain why
 its main step is safe, and test an edge case before moving to the next algorithm. {% include knowledge_citation.html %}</p>
-
 <h2>Sources</h2>
-<ul class="source-list">
-  <li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/">MIT OpenCourseWare: Introduction to Algorithms — lecture notes</a> — further study of the underlying algorithm and analysis.</li>
-  <li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein,
+<ul class="source-list"><li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/">MIT OpenCourseWare: Introduction to Algorithms — lecture notes</a> — further study of the underlying algorithm and analysis.</li>
+<li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein,
     <cite>Introduction to Algorithms</cite> — correctness arguments and complexity analysis.</li>
 </ul>

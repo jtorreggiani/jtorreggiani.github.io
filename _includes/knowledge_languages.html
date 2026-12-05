@@ -1,0 +1,12 @@
+<nav class="knowledge-languages container" aria-label="{{ kb_ui.language }}">
+  <ul role="list">
+    {% for locale_entry in site.data.knowledge_routes %}
+      {% assign locale_code = locale_entry[0] %}
+      {% assign translation_url = locale_entry[1][page.knowledge_ref] %}
+      {% if translation_url %}
+      <li><a href="{{ site.baseurl }}{{ translation_url }}" lang="{{ locale_code }}" hreflang="{{ locale_code }}"{% if locale_code == kb_lang %} aria-current="page"{% endif %}>{% if locale_code == 'es' %}Español{% else %}English{% endif %}</a></li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+  {% if kb_lang == 'es' %}<p>{{ kb_ui.untranslated }}</p>{% endif %}
+</nav>

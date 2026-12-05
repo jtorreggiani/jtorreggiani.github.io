@@ -1,0 +1,1285 @@
+{
+  "id": "formal-sciences__computer-science__algorithms-and-analysis",
+  "locale": "en",
+  "blocks": [
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "analysis-foundations"
+      },
+      "content": "The whole, before the parts",
+      "id": "block_1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Analysis of algorithms asks one question: as the input grows, how fast\n  does the cost grow? Raw seconds depend on this year's hardware; growth\n  rates do not, so the growth rate is the durable fact about an algorithm.\n  The single idea that carries the topic is that a handful of design\n  strategies &mdash; halving the problem, dividing and recombining, taking\n  the locally best step, remembering sub-answers &mdash; each stamp a\n  characteristic growth rate on whatever they touch, so you can often read\n  an algorithm's cost straight off its shape.\n {% include knowledge_citation.html %}",
+      "id": "block_2"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_topic_map.html %}",
+      "id": "block_3"
+    },
+    {
+      "type": "section_heading",
+      "attributes": {
+        "id": "core-concepts"
+      },
+      "content": "Terminology and core concepts",
+      "id": "block_4"
+    },
+    {
+      "type": "concepts",
+      "attributes": {
+        "role": "list"
+      },
+      "blocks": [
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Big-O notation",
+              "id": "block_5_1_1"
+            },
+            {
+              "type": "explanation",
+              "content": "<var>f</var> is <var>O(g)</var> when, for all large enough inputs,\n      <var>f</var> is at most a constant multiple of <var>g</var> &mdash; an\n      upper bound on growth that deliberately ignores constant factors and\n      small inputs, because those are facts about machines, not algorithms.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_1_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does <var>O(g)</var> bound?",
+                      "id": "block_5_1_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "growth from above, up to a constant factor {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why does Big-O drop constant factors?",
+                      "id": "block_5_1_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "they reflect the machine, not the algorithm {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Is <var>3n&sup2; + 50n</var> in <var>O(n&sup2;)</var>?",
+                      "id": "block_5_1_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "yes &mdash; for large <var>n</var>, 4<var>n</var>&sup2; dominates it {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Is an <var>O(n)</var> algorithm always faster than an <var>O(n&sup2;)</var> one?",
+                      "id": "block_5_1_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; only beyond some input size {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does &Theta;(g) add to <var>O(g)</var>?",
+                      "id": "block_5_1_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a matching lower bound &mdash; growth exactly like <var>g</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_1_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_1_3_5"
+                }
+              ],
+              "id": "block_5_1_3"
+            }
+          ],
+          "id": "block_5_1"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Reading cost from structure",
+              "id": "block_5_2_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Cost follows shape: a single pass is <var>O(n)</var>, a loop within a\n      loop over the same data is <var>O(n&sup2;)</var>, repeatedly halving\n      is <var>O(log n)</var>, and halving with a pass at each level is\n      <var>O(n log n)</var>.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_2_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What growth does a loop nested inside a loop over <var>n</var> items give?",
+                      "id": "block_5_2_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>O(n&sup2;)</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What growth does repeated halving give?",
+                      "id": "block_5_2_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>O(log n)</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What shape of algorithm costs <var>O(n log n)</var>?",
+                      "id": "block_5_2_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a full pass at each of log <var>n</var> halving levels {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Assuming runtime scales as <var>n&sup2;</var>, 1,000 items take 1 s. About how long do 10,000 items take?",
+                      "id": "block_5_2_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "about 100 s {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Which case &mdash; best, worst, or average &mdash; does analysis quote by default?",
+                      "id": "block_5_2_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the worst case {% include knowledge_citation.html %}",
+                      "id": "block_5_2_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_2_3_5"
+                }
+              ],
+              "id": "block_5_2_3"
+            }
+          ],
+          "id": "block_5_2"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Binary search",
+              "id": "block_5_3_1"
+            },
+            {
+              "type": "explanation",
+              "content": "On sorted data, comparing against the middle discards half the\n      candidates per step, finding any item in <var>O(log n)</var> &mdash;\n      the standing proof that paying once to organise data can repay itself\n      on every later query.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_3_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What precondition does binary search demand?",
+                      "id": "block_5_3_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the data is sorted {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does each comparison in binary search discard?",
+                      "id": "block_5_3_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "half the remaining candidates {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "At most how many probes into a sorted array of 1,000,000?",
+                      "id": "block_5_3_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "about 20 {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does linear search cost on the same array?",
+                      "id": "block_5_3_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "up to 1,000,000 probes {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When is sorting first not worth it for searching?",
+                      "id": "block_5_3_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "when you will search only once or twice {% include knowledge_citation.html %}",
+                      "id": "block_5_3_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_3_3_5"
+                }
+              ],
+              "id": "block_5_3_3"
+            }
+          ],
+          "id": "block_5_3"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Sorting, slow and fast",
+              "id": "block_5_4_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Insertion sort grows items into a sorted prefix at <var>O(n&sup2;)</var>\n      worst case; merge sort splits, sorts halves, and merges at\n      <var>O(n log n)</var> always; quicksort partitions around a pivot at\n      <var>O(n log n)</var> on average &mdash; and no sort that works by\n      comparing items can beat <var>O(n log n)</var> in the worst case.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_4_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is insertion sort's worst-case growth?",
+                      "id": "block_5_4_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>O(n&sup2;)</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "When is insertion sort nonetheless excellent?",
+                      "id": "block_5_4_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "on small or nearly sorted inputs {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is merge sort's growth on every input?",
+                      "id": "block_5_4_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>O(n log n)</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What triggers quicksort's <var>O(n&sup2;)</var> worst case?",
+                      "id": "block_5_4_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "pivots that split lopsidedly every time {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the comparison-sort lower bound?",
+                      "id": "block_5_4_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no comparison sort beats <var>O(n log n)</var> worst case {% include knowledge_citation.html %}",
+                      "id": "block_5_4_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_4_3_5"
+                }
+              ],
+              "id": "block_5_4_3"
+            }
+          ],
+          "id": "block_5_4"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Divide and conquer, and recurrences",
+              "id": "block_5_5_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Divide and conquer splits a problem into smaller copies of itself,\n      solves them recursively, and recombines; its cost is written as a\n      <em>recurrence</em> &mdash; an equation giving the cost at size\n      <var>n</var> in terms of the cost at smaller sizes &mdash; and solving\n      the recurrence is solving the analysis.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_5_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does divide and conquer do before solving subproblems?",
+                      "id": "block_5_5_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "splits the problem {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "How does divide and conquer solve its smaller subproblems?",
+                      "id": "block_5_5_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "recursively {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does divide and conquer do with the subproblem solutions?",
+                      "id": "block_5_5_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "combines them {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a recurrence express?",
+                      "id": "block_5_5_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "cost at size <var>n</var> in terms of smaller sizes {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What recurrence describes merge sort?",
+                      "id": "block_5_5_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>T(n) = 2T(n/2) + O(n)</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_5"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does <var>T(n) = T(n/2) + O(1)</var> solve to?",
+                      "id": "block_5_5_3_6_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>O(log n)</var> &mdash; binary search's cost {% include knowledge_citation.html %}",
+                      "id": "block_5_5_3_6_2"
+                    }
+                  ],
+                  "id": "block_5_5_3_6"
+                }
+              ],
+              "id": "block_5_5_3"
+            }
+          ],
+          "id": "block_5_5"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Greedy algorithms",
+              "id": "block_5_6_1"
+            },
+            {
+              "type": "explanation",
+              "content": "A greedy algorithm takes the locally best step and never reconsiders;\n      it is fast everywhere but correct only on problems where local best\n      provably leads to global best &mdash; so a greedy answer without that\n      proof is just a guess.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_6_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does a greedy algorithm never do?",
+                      "id": "block_5_6_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "revisit a choice already made {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What must be proved before trusting a greedy answer?",
+                      "id": "block_5_6_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "that local best leads to global best here {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Does greedy coin-change work for coins 1, 5, 10, 25?",
+                      "id": "block_5_6_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "yes &mdash; that system is provably greedy-safe {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Does greedy change-making work for coins 1, 3, 4 on amount 6?",
+                      "id": "block_5_6_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no &mdash; greedy gives 4+1+1, optimal is 3+3 {% include knowledge_citation.html %}",
+                      "id": "block_5_6_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_6_3_4"
+                }
+              ],
+              "id": "block_5_6_3"
+            }
+          ],
+          "id": "block_5_6"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Dynamic programming",
+              "id": "block_5_7_1"
+            },
+            {
+              "type": "explanation",
+              "content": "When a recursion meets the same subproblem over and over, dynamic\n      programming stores each sub-answer the first time and reuses it ever\n      after &mdash; trading memory for time, often collapsing exponential\n      work to polynomial.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_7_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What symptom calls for dynamic programming?",
+                      "id": "block_5_7_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the same subproblems recomputed many times {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What does dynamic programming trade for speed?",
+                      "id": "block_5_7_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "memory to store sub-answers {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is naive recursive Fibonacci's growth?",
+                      "id": "block_5_7_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "exponential in <var>n</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is Fibonacci's growth with stored sub-answers?",
+                      "id": "block_5_7_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "linear in <var>n</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What must subproblems have for stored answers to be reusable?",
+                      "id": "block_5_7_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "answers independent of how they were reached {% include knowledge_citation.html %}",
+                      "id": "block_5_7_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_7_3_5"
+                }
+              ],
+              "id": "block_5_7_3"
+            }
+          ],
+          "id": "block_5_7"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Graph traversal",
+              "id": "block_5_8_1"
+            },
+            {
+              "type": "explanation",
+              "content": "Breadth-first search explores a graph outward in rings using a queue,\n      finding fewest-edge paths; depth-first search follows one path to its\n      end using a stack before backing up, revealing structure like cycles\n      and ordering &mdash; both visiting every vertex and edge once, in\n      <var>O(V + E)</var>.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_8_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What structure drives breadth-first search?",
+                      "id": "block_5_8_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a queue {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What structure drives depth-first search?",
+                      "id": "block_5_8_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a stack {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Which traversal finds the fewest-edge path?",
+                      "id": "block_5_8_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "breadth-first search {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What is the cost of either traversal?",
+                      "id": "block_5_8_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "<var>O(V + E)</var> {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_4"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why must visited vertices be marked?",
+                      "id": "block_5_8_3_5_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "otherwise cycles trap the traversal forever {% include knowledge_citation.html %}",
+                      "id": "block_5_8_3_5_2"
+                    }
+                  ],
+                  "id": "block_5_8_3_5"
+                }
+              ],
+              "id": "block_5_8_3"
+            }
+          ],
+          "id": "block_5_8"
+        },
+        {
+          "type": "concept",
+          "blocks": [
+            {
+              "type": "concept_title",
+              "content": "Shortest paths by greedy: Dijkstra",
+              "id": "block_5_9_1"
+            },
+            {
+              "type": "explanation",
+              "content": "With non-negative edge weights, Dijkstra's algorithm repeatedly\n      finalises the unvisited vertex with the smallest known distance\n      &mdash; a greedy choice that is safe precisely because no later path\n      through heavier edges could undercut it.\n     {% include knowledge_citation.html %}",
+              "id": "block_5_9_2"
+            },
+            {
+              "type": "recall",
+              "blocks": [
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Which vertex does Dijkstra finalise next?",
+                      "id": "block_5_9_3_1_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "the unvisited one with smallest known distance {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_1_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_1"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What edge condition makes Dijkstra's greedy choice safe?",
+                      "id": "block_5_9_3_2_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "no negative weights {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_2_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_2"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "Why does a negative edge break Dijkstra?",
+                      "id": "block_5_9_3_3_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a finalised distance could later be undercut {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_3_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_3"
+                },
+                {
+                  "type": "recall_item",
+                  "blocks": [
+                    {
+                      "type": "question",
+                      "content": "What structure serves the smallest-distance vertex efficiently?",
+                      "id": "block_5_9_3_4_1"
+                    },
+                    {
+                      "type": "answer",
+                      "content": "a priority queue {% include knowledge_citation.html %}",
+                      "id": "block_5_9_3_4_2"
+                    }
+                  ],
+                  "id": "block_5_9_3_4"
+                }
+              ],
+              "id": "block_5_9_3"
+            }
+          ],
+          "id": "block_5_9"
+        }
+      ],
+      "id": "block_5"
+    },
+    {
+      "type": "template",
+      "content": "{% include knowledge_learning_paths.html %}",
+      "id": "block_6"
+    },
+    {
+      "type": "section_heading",
+      "content": "Problems that prove it",
+      "id": "block_7"
+    },
+    {
+      "type": "problems",
+      "blocks": [
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Show from the definition that <var>5n&sup2; + 3n + 20</var> is <var>O(n&sup2;)</var>.",
+              "id": "block_8_1_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: Big-O as a claim you exhibit constants for, not a vibe.",
+              "id": "block_8_1_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_8_1_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Need a constant <var>c</var> and threshold <var>n&#8320;</var> with <var>5n&sup2; + 3n + 20 &le; cn&sup2;</var> for all <var>n &ge; n&#8320;</var>.",
+                      "id": "block_8_1_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "For <var>n &ge; 1</var>: <var>3n &le; 3n&sup2;</var> and <var>20 &le; 20n&sup2;</var>.",
+                      "id": "block_8_1_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "So <var>5n&sup2; + 3n + 20 &le; 28n&sup2;</var> for all <var>n &ge; 1</var>.",
+                      "id": "block_8_1_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Take <var>c</var> = 28, <var>n&#8320;</var> = 1. Done &mdash; the bound holds, so the claim does.",
+                      "id": "block_8_1_3_2_4"
+                    }
+                  ],
+                  "id": "block_8_1_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_8_1_3_3"
+                }
+              ],
+              "id": "block_8_1_3"
+            }
+          ],
+          "id": "block_8_1"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Unroll <var>T(n) = 2T(n/2) + n</var>, <var>T(1) = 0</var>, and read off merge sort's growth.",
+              "id": "block_8_2_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: solving a recurrence by expanding it into levels.",
+              "id": "block_8_2_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_8_2_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Level 0 does <var>n</var> work and leaves two problems of size <var>n</var>/2.",
+                      "id": "block_8_2_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Level 1 does 2 &times; <var>n</var>/2 = <var>n</var> work; level 2 does 4 &times; <var>n</var>/4 = <var>n</var>.",
+                      "id": "block_8_2_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Every level does exactly <var>n</var> work.",
+                      "id": "block_8_2_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Halving from <var>n</var> to 1 takes log&#8322; <var>n</var> levels.",
+                      "id": "block_8_2_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Total: <var>n</var> work &times; log&#8322; <var>n</var> levels = <var>O(n log n)</var>.",
+                      "id": "block_8_2_3_2_5"
+                    }
+                  ],
+                  "id": "block_8_2_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_8_2_3_3"
+                }
+              ],
+              "id": "block_8_2_3"
+            }
+          ],
+          "id": "block_8_2"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Count the calls in naive recursive Fibonacci of 6, then redo it storing sub-answers.",
+              "id": "block_8_3_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: seeing the repeated subproblems that dynamic programming eliminates.",
+              "id": "block_8_3_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_8_3_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "fib(6) calls fib(5) and fib(4); fib(5) calls fib(4) and fib(3) &mdash; fib(4) is already being computed twice.",
+                      "id": "block_8_3_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Full count: fib(6) spawns 25 calls; fib(2) alone is computed 5 times.",
+                      "id": "block_8_3_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "With a table: compute fib(2) through fib(6) once each, reading stored values &mdash; 5 computations.",
+                      "id": "block_8_3_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "25 calls versus 5, and the gap widens exponentially: naive fib(50) makes billions of calls, the table makes 49.",
+                      "id": "block_8_3_3_2_4"
+                    }
+                  ],
+                  "id": "block_8_3_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_8_3_3_3"
+                }
+              ],
+              "id": "block_8_3_3"
+            }
+          ],
+          "id": "block_8_3"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Run Dijkstra from A on: A&rarr;B weight 1, A&rarr;C weight 4,\n      B&rarr;C weight 2, B&rarr;D weight 6, C&rarr;D weight 3.",
+              "id": "block_8_4_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: the finalise-smallest loop, and why the greedy choice is safe.",
+              "id": "block_8_4_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_8_4_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Start: A = 0; B, C, D unknown. Finalise A; relax its edges: B = 1, C = 4.",
+                      "id": "block_8_4_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Smallest unfinalised is B (1). Finalise; relax: C = min(4, 1+2) = 3, D = 1+6 = 7.",
+                      "id": "block_8_4_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Smallest is C (3). Finalise; relax: D = min(7, 3+3) = 6.",
+                      "id": "block_8_4_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Finalise D (6). Distances: A 0, B 1, C 3, D 6.",
+                      "id": "block_8_4_3_2_4"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Note C's first estimate (4) was undercut <em>before</em> finalising &mdash; after finalising, non-negative weights guarantee no undercut can come.",
+                      "id": "block_8_4_3_2_5"
+                    }
+                  ],
+                  "id": "block_8_4_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_8_4_3_3"
+                }
+              ],
+              "id": "block_8_4_3"
+            }
+          ],
+          "id": "block_8_4"
+        },
+        {
+          "type": "problem",
+          "blocks": [
+            {
+              "type": "problem_question",
+              "content": "Merge the sorted lists (2, 7, 9) and (3, 5, 11), counting comparisons.",
+              "id": "block_8_5_1"
+            },
+            {
+              "type": "drills",
+              "content": "Drills: the merge step that gives merge sort its linear per-level work.",
+              "id": "block_8_5_2"
+            },
+            {
+              "type": "solution",
+              "blocks": [
+                {
+                  "type": "summary",
+                  "content": "Derivation steps",
+                  "id": "block_8_5_3_1"
+                },
+                {
+                  "type": "ordered_list",
+                  "blocks": [
+                    {
+                      "type": "list_item",
+                      "content": "Compare fronts 2 vs 3: take 2. Compare 7 vs 3: take 3.",
+                      "id": "block_8_5_3_2_1"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Compare 7 vs 5: take 5. Compare 7 vs 11: take 7.",
+                      "id": "block_8_5_3_2_2"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Compare 9 vs 11: take 9. One list empty &mdash; append 11 free.",
+                      "id": "block_8_5_3_2_3"
+                    },
+                    {
+                      "type": "list_item",
+                      "content": "Result: 2, 3, 5, 7, 9, 11 in 5 comparisons &mdash; at most <var>n</var> - 1 for <var>n</var> total items, hence linear.",
+                      "id": "block_8_5_3_2_4"
+                    }
+                  ],
+                  "id": "block_8_5_3_2"
+                },
+                {
+                  "type": "reference",
+                  "content": "{% include knowledge_citation.html %}",
+                  "id": "block_8_5_3_3"
+                }
+              ],
+              "id": "block_8_5_3"
+            }
+          ],
+          "id": "block_8_5"
+        }
+      ],
+      "id": "block_8"
+    },
+    {
+      "type": "section_heading",
+      "content": "Sources",
+      "id": "block_9"
+    },
+    {
+      "type": "sources",
+      "blocks": [
+        {
+          "type": "list_item",
+          "content": "Thomas Cormen, Charles Leiserson, Ronald Rivest, and Clifford Stein, <cite>Introduction to Algorithms</cite> &mdash; the standard treatment of every algorithm and bound here.",
+          "id": "block_10_1"
+        },
+        {
+          "type": "list_item",
+          "content": "Jon Kleinberg and &Eacute;va Tardos, <cite>Algorithm Design</cite> &mdash; the design strategies as the organising idea, with the correctness proofs greedy demands.",
+          "id": "block_10_2"
+        },
+        {
+          "type": "list_item",
+          "content": "Steven Skiena, <cite>The Algorithm Design Manual</cite> &mdash; which strategy fits which problem, from war stories.",
+          "id": "block_10_3"
+        }
+      ],
+      "id": "block_10"
+    }
+  ]
+}
