@@ -16840,7 +16840,3560 @@
       "keywords": [],
       "context": "Ciencias aplicadas › Ingeniería › Ingeniería de software",
       "url": "/es/knowledge/applied-sciences/engineering/software-engineering/distributed-systems/",
-      "chunks": []
+      "chunks": [
+        {
+          "id": "distributed-system",
+          "type": "term",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "ds-happens-before"
+          ],
+          "term": "Sistema distribuido",
+          "question": "¿Qué es un sistema distribuido?",
+          "answer": "Un conjunto de procesos distintos, separados en el espacio, que se coordinan únicamente intercambiando mensajes."
+        },
+        {
+          "id": "node",
+          "type": "term",
+          "prerequisite_ids": [
+            "distributed-system"
+          ],
+          "source_ids": [
+            "ds-happens-before"
+          ],
+          "term": "Nodo",
+          "question": "¿Qué es un nodo en un sistema distribuido?",
+          "answer": "Un participante que ejecuta sus propias instrucciones y guarda su propio estado, como un proceso servidor o una máquina."
+        },
+        {
+          "id": "message",
+          "type": "term",
+          "prerequisite_ids": [
+            "node"
+          ],
+          "source_ids": [
+            "ds-happens-before"
+          ],
+          "term": "Mensaje",
+          "question": "¿Qué es un mensaje en un sistema distribuido?",
+          "answer": "Una unidad de datos que un nodo envía a otro; enviarlo y recibirlo son eventos distintos en nodos distintos."
+        },
+        {
+          "id": "no-shared-memory",
+          "type": "question",
+          "prerequisite_ids": [
+            "node",
+            "message"
+          ],
+          "source_ids": [
+            "ds-happens-before"
+          ],
+          "question": "¿Por qué un nodo no puede simplemente leer el estado actual de otro nodo?",
+          "answer": "Los nodos no comparten memoria. Un nodo solo conoce a otro mediante mensajes, que describen un estado que puede haber cambiado ya."
+        },
+        {
+          "id": "partial-failure",
+          "type": "term",
+          "prerequisite_ids": [
+            "message"
+          ],
+          "source_ids": [
+            "ds-leases"
+          ],
+          "term": "Fallo parcial",
+          "question": "¿Qué es un fallo parcial?",
+          "answer": "Un fallo en el que algunas partes del sistema siguen funcionando mientras otras se han caído o sus mensajes se pierden."
+        },
+        {
+          "id": "indistinguishable-failure",
+          "type": "question",
+          "prerequisite_ids": [
+            "partial-failure"
+          ],
+          "source_ids": [
+            "ds-flp"
+          ],
+          "question": "¿Por qué un nodo no puede distinguir un par caído de uno muy lento?",
+          "answer": "Desde fuera son idénticos: no llegó respuesta. Sin un límite en el retardo de los mensajes, ninguna espera demuestra una caída."
+        },
+        {
+          "id": "replication",
+          "type": "term",
+          "prerequisite_ids": [
+            "node",
+            "partial-failure"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "term": "Replicación",
+          "question": "¿Qué es la replicación en un sistema distribuido?",
+          "answer": "Mantener copias de los mismos datos o de la misma máquina de estados en varios nodos para seguir sirviendo si algunos fallan."
+        },
+        {
+          "id": "replica",
+          "type": "term",
+          "prerequisite_ids": [
+            "replication"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "term": "Réplica",
+          "question": "¿Qué es una réplica?",
+          "answer": "Un nodo que guarda una copia de los datos o de la máquina de estados replicados."
+        },
+        {
+          "id": "availability-property",
+          "type": "term",
+          "prerequisite_ids": [
+            "replication"
+          ],
+          "source_ids": [
+            "ds-cap-proof"
+          ],
+          "term": "Disponibilidad",
+          "question": "¿Qué significa disponibilidad en la formulación CAP?",
+          "answer": "Toda solicitud que llega a un nodo no caído recibe finalmente una respuesta."
+        },
+        {
+          "id": "scalability",
+          "type": "term",
+          "prerequisite_ids": [
+            "node"
+          ],
+          "source_ids": [
+            "ds-dynamo-partitioning"
+          ],
+          "term": "Escalabilidad incremental",
+          "question": "¿Qué es la escalabilidad incremental?",
+          "answer": "La capacidad de añadir nodos uno a uno y ganar capacidad sin interrumpir el sistema en funcionamiento."
+        },
+        {
+          "id": "why-distribute",
+          "type": "question",
+          "prerequisite_ids": [
+            "replication",
+            "scalability"
+          ],
+          "source_ids": [
+            "ds-dynamo-partitioning"
+          ],
+          "question": "¿Qué necesidad concreta cubre añadir réplicas y no puede cubrir una máquina más rápida?",
+          "answer": "Sobrevivir a la pérdida de una máquina. Una sola máquina, por rápida que sea, sigue siendo un punto único de fallo."
+        },
+        {
+          "id": "latency",
+          "type": "term",
+          "prerequisite_ids": [
+            "message"
+          ],
+          "source_ids": [
+            "ds-tail-at-scale"
+          ],
+          "term": "Latencia",
+          "question": "¿Qué es la latencia de una solicitud?",
+          "answer": "El tiempo entre emitir una solicitud y recibir su respuesta."
+        },
+        {
+          "id": "throughput",
+          "type": "term",
+          "prerequisite_ids": [
+            "latency"
+          ],
+          "source_ids": [
+            "ds-sre-overload"
+          ],
+          "term": "Rendimiento",
+          "question": "¿Qué es el rendimiento (throughput)?",
+          "answer": "La cantidad de trabajo que un sistema completa por unidad de tiempo, por ejemplo solicitudes atendidas por segundo."
+        },
+        {
+          "id": "latency-throughput",
+          "type": "question",
+          "prerequisite_ids": [
+            "latency",
+            "throughput"
+          ],
+          "source_ids": [
+            "ds-sre-overload"
+          ],
+          "question": "¿Cómo puede aumentar el rendimiento mientras empeora la latencia?",
+          "answer": "Acumular trabajo en cola mantiene ocupados los servidores, así que suben las operaciones por segundo, pero cada solicitud espera más en la cola."
+        },
+        {
+          "id": "round-trip-time",
+          "type": "term",
+          "prerequisite_ids": [
+            "latency"
+          ],
+          "source_ids": [
+            "ds-timeouts-retries"
+          ],
+          "term": "Tiempo de ida y vuelta",
+          "question": "¿Qué es el tiempo de ida y vuelta (RTT)?",
+          "answer": "El tiempo que tarda una solicitud en llegar a un nodo remoto más el que tarda su respuesta en volver."
+        },
+        {
+          "id": "propagation-floor",
+          "type": "question",
+          "prerequisite_ids": [
+            "round-trip-time"
+          ],
+          "source_ids": [
+            "ds-cisp"
+          ],
+          "question": "La luz viaja por fibra a unos 200 000 km/s. ¿Cuál es la entrega más rápida posible en un trayecto de fibra de 6000 km?",
+          "answer": "Unos 30 ms: 6000 km ÷ 200 000 km/s. Las colas, el enrutamiento y las rutas indirectas solo añaden tiempo a ese mínimo."
+        },
+        {
+          "id": "latency-design",
+          "type": "question",
+          "prerequisite_ids": [
+            "propagation-floor"
+          ],
+          "source_ids": [
+            "ds-cisp"
+          ],
+          "question": "¿Por qué la geografía limita el diseño de un sistema distribuido globalmente?",
+          "answer": "La distancia fija un mínimo por cada ida y vuelta, así que un diseño que necesite muchas idas y vueltas intercontinentales no puede ser rápido."
+        },
+        {
+          "id": "tail-latency",
+          "type": "term",
+          "prerequisite_ids": [
+            "latency"
+          ],
+          "source_ids": [
+            "ds-tail-at-scale"
+          ],
+          "term": "Latencia de cola",
+          "question": "¿Qué es la latencia de cola?",
+          "answer": "Los tiempos de respuesta de las solicitudes más lentas, descritos con percentiles altos en lugar de con la media."
+        },
+        {
+          "id": "percentile",
+          "type": "term",
+          "prerequisite_ids": [
+            "tail-latency"
+          ],
+          "source_ids": [
+            "ds-sre-slo"
+          ],
+          "term": "Percentil de latencia",
+          "question": "¿Qué indica el percentil 99 de la latencia?",
+          "answer": "El valor que el 99 % de las solicitudes medidas alcanza o mejora, dejando por encima el 1 % más lento."
+        },
+        {
+          "id": "percentile-example",
+          "type": "question",
+          "prerequisite_ids": [
+            "percentile"
+          ],
+          "source_ids": [
+            "ds-sre-slo"
+          ],
+          "question": "De 1000 solicitudes medidas, las 10 más lentas superan los 400 ms. ¿Qué percentil describe el valor 400 ms?",
+          "answer": "El percentil 99: 990 de las 1000 solicitudes, es decir el 99 %, terminan en 400 ms o menos."
+        },
+        {
+          "id": "average-hides-tail",
+          "type": "question",
+          "prerequisite_ids": [
+            "percentile-example"
+          ],
+          "source_ids": [
+            "ds-tail-at-scale"
+          ],
+          "question": "¿Por qué la media del tiempo de respuesta resume mal un servicio de cara al usuario?",
+          "answer": "Oculta las solicitudes lentas. Una fracción pequeña de respuestas muy lentas apenas mueve la media, pero es lo que el usuario percibe."
+        },
+        {
+          "id": "crash-fault",
+          "type": "term",
+          "prerequisite_ids": [
+            "partial-failure"
+          ],
+          "source_ids": [
+            "ds-flp"
+          ],
+          "term": "Fallo por caída",
+          "question": "¿Qué es un fallo por caída?",
+          "answer": "Un nodo deja de ejecutar y no envía más mensajes; nunca envía uno incorrecto."
+        },
+        {
+          "id": "omission-fault",
+          "type": "term",
+          "prerequisite_ids": [
+            "crash-fault"
+          ],
+          "source_ids": [
+            "ds-leases"
+          ],
+          "term": "Fallo por omisión",
+          "question": "¿Qué es un fallo por omisión?",
+          "answer": "Un mensaje que debía llegar se pierde, aunque emisor y receptor sigan funcionando."
+        },
+        {
+          "id": "byzantine-fault",
+          "type": "term",
+          "prerequisite_ids": [
+            "crash-fault"
+          ],
+          "source_ids": [
+            "ds-byzantine"
+          ],
+          "term": "Fallo bizantino",
+          "question": "¿Qué es un fallo bizantino?",
+          "answer": "Un nodo defectuoso se comporta de forma arbitraria: puede enviar información contradictoria o falsa a distintos pares."
+        },
+        {
+          "id": "fault-model-choice",
+          "type": "question",
+          "prerequisite_ids": [
+            "crash-fault",
+            "byzantine-fault"
+          ],
+          "source_ids": [
+            "ds-pbft"
+          ],
+          "question": "¿Por qué un protocolo declara su modelo de fallos antes de afirmar que es correcto?",
+          "answer": "La garantía solo vale para los fallos supuestos. Un nodo que miente puede romper un protocolo que solo tolera caídas."
+        },
+        {
+          "id": "crash-quorum-threshold",
+          "type": "question",
+          "prerequisite_ids": [
+            "crash-fault",
+            "replica"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "question": "¿Cuántos nodos necesita un clúster de consenso tolerante a caídas para sobrevivir a f caídas?",
+          "answer": "2f + 1 nodos, para que siga habiendo una mayoría de f + 1 supervivientes capaz de decidir."
+        },
+        {
+          "id": "byzantine-quorum-threshold",
+          "type": "question",
+          "prerequisite_ids": [
+            "byzantine-fault",
+            "crash-quorum-threshold"
+          ],
+          "source_ids": [
+            "ds-pbft"
+          ],
+          "question": "¿Cuántos nodos necesita la replicación tolerante a fallos bizantinos para sobrevivir a f nodos defectuosos?",
+          "answer": "3f + 1 nodos, porque los nodos correctos deben coincidir aunque f nodos envíen mensajes contradictorios."
+        },
+        {
+          "id": "threshold-example",
+          "type": "question",
+          "prerequisite_ids": [
+            "byzantine-quorum-threshold"
+          ],
+          "source_ids": [
+            "ds-pbft"
+          ],
+          "question": "Un servicio debe tolerar dos nodos que puedan enviar mensajes falsos. ¿Cuántas réplicas exige la tolerancia a fallos bizantinos?",
+          "answer": "Siete réplicas: 3f + 1 con f = 2."
+        },
+        {
+          "id": "slow-node",
+          "type": "term",
+          "prerequisite_ids": [
+            "tail-latency",
+            "crash-fault"
+          ],
+          "source_ids": [
+            "ds-tail-at-scale"
+          ],
+          "term": "Nodo lento",
+          "question": "¿Por qué un nodo que responde pero despacio es más difícil de gestionar que uno caído?",
+          "answer": "Como responde, sigue en servicio: las solicitudes se le siguen enviando y heredan su latencia en vez de pasar a otro nodo."
+        },
+        {
+          "id": "variability-sources",
+          "type": "question",
+          "prerequisite_ids": [
+            "slow-node"
+          ],
+          "source_ids": [
+            "ds-tail-at-scale"
+          ],
+          "question": "Indica una razón por la que la latencia de un servidor varía incluso con solicitudes idénticas.",
+          "answer": "Comparte recursos: otro trabajo en la misma máquina, el mantenimiento en segundo plano o las colas pueden retrasar cualquier solicitud."
+        },
+        {
+          "id": "failure-domain",
+          "type": "term",
+          "prerequisite_ids": [
+            "partial-failure"
+          ],
+          "source_ids": [
+            "ds-sre-cascading"
+          ],
+          "term": "Dominio de fallo",
+          "question": "¿Qué es un dominio de fallo?",
+          "answer": "Un conjunto de componentes que se espera que fallen juntos, como un rack, una fuente de alimentación o un centro de datos."
+        },
+        {
+          "id": "correlated-failure",
+          "type": "question",
+          "prerequisite_ids": [
+            "failure-domain",
+            "replication"
+          ],
+          "source_ids": [
+            "ds-sre-cascading"
+          ],
+          "question": "¿Por qué colocar tres réplicas en un mismo rack debilita la tolerancia a fallos?",
+          "answer": "Comparten dominio de fallo: un fallo a nivel de rack elimina las tres a la vez en lugar de una."
+        },
+        {
+          "id": "cascading-failure",
+          "type": "term",
+          "prerequisite_ids": [
+            "correlated-failure",
+            "throughput"
+          ],
+          "source_ids": [
+            "ds-sre-cascading"
+          ],
+          "term": "Fallo en cascada",
+          "question": "¿Qué es un fallo en cascada?",
+          "answer": "Un fallo que crece porque cada componente sobrecargado traslada su carga a los demás y los sobrecarga a su vez."
+        },
+        {
+          "id": "availability-serial",
+          "type": "question",
+          "prerequisite_ids": [
+            "availability-property",
+            "failure-domain"
+          ],
+          "source_ids": [
+            "ds-sre-risk"
+          ],
+          "question": "Una solicitud debe pasar por cuatro servicios independientes con 99,9 % de disponibilidad cada uno. ¿Cuál es la disponibilidad de extremo a extremo?",
+          "answer": "Cerca del 99,6 %: 0,999 elevado a la cuarta potencia es 0,9960."
+        },
+        {
+          "id": "availability-parallel",
+          "type": "question",
+          "prerequisite_ids": [
+            "availability-serial"
+          ],
+          "source_ids": [
+            "ds-sre-risk"
+          ],
+          "question": "Tres réplicas fallan de forma independiente el 1 % del tiempo y basta con una. ¿Cuál es la probabilidad de que las tres estén caídas a la vez?",
+          "answer": "Una en un millón: 0,01 al cubo, así que el grupo está disponible cerca del 99,9999 % del tiempo."
+        },
+        {
+          "id": "independence-assumption",
+          "type": "question",
+          "prerequisite_ids": [
+            "availability-parallel",
+            "correlated-failure"
+          ],
+          "source_ids": [
+            "ds-sre-risk"
+          ],
+          "question": "¿Por qué la disponibilidad calculada de componentes replicados puede ser demasiado optimista?",
+          "answer": "Supone fallos independientes. La alimentación, la red, la configuración o los errores de software compartidos hacen que las réplicas fallen juntas."
+        },
+        {
+          "id": "asynchronous-model",
+          "type": "term",
+          "prerequisite_ids": [
+            "indistinguishable-failure"
+          ],
+          "source_ids": [
+            "ds-flp"
+          ],
+          "term": "Modelo de sistema asíncrono",
+          "question": "¿Qué supone el modelo de sistema asíncrono?",
+          "answer": "Los mensajes se entregan en algún momento pero sin límite de retardo, y los procesos no avanzan a una velocidad relativa garantizada."
+        },
+        {
+          "id": "partially-synchronous-model",
+          "type": "term",
+          "prerequisite_ids": [
+            "asynchronous-model"
+          ],
+          "source_ids": [
+            "ds-cap-proof"
+          ],
+          "term": "Modelo parcialmente sincrónico",
+          "question": "¿Qué añade el modelo parcialmente sincrónico al asíncrono?",
+          "answer": "Los nodos tienen relojes que permiten medir esperas acotadas, de modo que un tiempo de espera sirve para sospechar un fallo."
+        },
+        {
+          "id": "network-partition",
+          "type": "term",
+          "prerequisite_ids": [
+            "asynchronous-model"
+          ],
+          "source_ids": [
+            "ds-cap-proof"
+          ],
+          "term": "Partición de red",
+          "question": "¿Qué es una partición de red?",
+          "answer": "Un fallo de red que divide los nodos en grupos entre los que los mensajes se pierden."
+        },
+        {
+          "id": "partition-unavoidable",
+          "type": "question",
+          "prerequisite_ids": [
+            "network-partition"
+          ],
+          "source_ids": [
+            "ds-cap-twelve"
+          ],
+          "question": "¿Por qué la tolerancia a particiones se trata como un requisito y no como una opción?",
+          "answer": "Las redes pierden y retrasan mensajes en la práctica, así que un sistema que supone que no hay particiones falla cuando ocurre una."
+        },
+        {
+          "id": "duplicate-delivery",
+          "type": "question",
+          "prerequisite_ids": [
+            "message",
+            "omission-fault"
+          ],
+          "source_ids": [
+            "ds-rpc"
+          ],
+          "question": "¿Por qué un receptor debe esperar mensajes duplicados cuando los emisores retransmiten?",
+          "answer": "La respuesta puede perderse después de procesar la solicitud, así que el emisor retransmite una solicitud que el receptor ya ejecutó."
+        },
+        {
+          "id": "reordering",
+          "type": "question",
+          "prerequisite_ids": [
+            "duplicate-delivery"
+          ],
+          "source_ids": [
+            "ds-rpc"
+          ],
+          "question": "¿Por qué dos mensajes enviados en orden pueden llegar desordenados?",
+          "answer": "Pueden seguir rutas de red distintas y encontrar colas distintas, así que el orden de entrega no es el de envío."
+        },
+        {
+          "id": "timeout",
+          "type": "term",
+          "prerequisite_ids": [
+            "partially-synchronous-model"
+          ],
+          "source_ids": [
+            "ds-timeouts-retries"
+          ],
+          "term": "Tiempo de espera",
+          "question": "¿Qué es un tiempo de espera en una llamada remota?",
+          "answer": "Un plazo tras el cual quien llama deja de esperar la respuesta y considera fallido el intento."
+        },
+        {
+          "id": "timeout-uncertainty",
+          "type": "question",
+          "prerequisite_ids": [
+            "timeout",
+            "duplicate-delivery"
+          ],
+          "source_ids": [
+            "ds-timeouts-retries"
+          ],
+          "question": "Tras un tiempo de espera, ¿qué sabe quien llama sobre si el trabajo se hizo?",
+          "answer": "Nada. La solicitud pudo perderse, ejecutarse y perderse la respuesta, o seguir en curso."
+        },
+        {
+          "id": "timeout-choice",
+          "type": "question",
+          "prerequisite_ids": [
+            "timeout"
+          ],
+          "source_ids": [
+            "ds-timeouts-retries"
+          ],
+          "question": "¿Qué ocurre si el tiempo de espera del cliente es mucho menor que la latencia normal en el peor caso del servicio?",
+          "answer": "Se abandonan y reintentan solicitudes sanas, lo que añade carga y convierte un servicio lento en un servicio que falla."
+        },
+        {
+          "id": "failure-detector",
+          "type": "term",
+          "prerequisite_ids": [
+            "timeout"
+          ],
+          "source_ids": [
+            "ds-phi"
+          ],
+          "term": "Detector de fallos",
+          "question": "¿Qué es un detector de fallos?",
+          "answer": "Un componente que informa de qué nodos sospecha que han fallado, a partir de los mensajes observados."
+        },
+        {
+          "id": "heartbeat",
+          "type": "term",
+          "prerequisite_ids": [
+            "failure-detector"
+          ],
+          "source_ids": [
+            "ds-phi"
+          ],
+          "term": "Latido",
+          "question": "¿Qué es un mensaje de latido?",
+          "answer": "Un mensaje periódico que un nodo envía para mostrar que sigue en marcha; su ausencia es la evidencia de fallo."
+        },
+        {
+          "id": "false-suspicion",
+          "type": "term",
+          "prerequisite_ids": [
+            "heartbeat"
+          ],
+          "source_ids": [
+            "ds-phi"
+          ],
+          "term": "Sospecha falsa",
+          "question": "¿Qué es una sospecha falsa de un detector de fallos?",
+          "answer": "Informar de que un nodo ha fallado cuando en realidad está vivo, normalmente porque su latido se retrasó o se perdió."
+        },
+        {
+          "id": "detector-tradeoff",
+          "type": "question",
+          "prerequisite_ids": [
+            "false-suspicion"
+          ],
+          "source_ids": [
+            "ds-phi"
+          ],
+          "question": "¿Cuál es el compromiso al acortar el tiempo de espera de un detector de fallos?",
+          "answer": "Se detectan antes los fallos, pero se sospecha falsamente de más nodos vivos, lo que provoca conmutaciones innecesarias."
+        },
+        {
+          "id": "accrual-detector",
+          "type": "term",
+          "prerequisite_ids": [
+            "detector-tradeoff"
+          ],
+          "source_ids": [
+            "ds-phi"
+          ],
+          "term": "Detector de fallos acumulativo",
+          "question": "¿Qué produce un detector de fallos acumulativo en lugar de un veredicto de sí o no?",
+          "answer": "Un nivel de sospecha actualizado continuamente, que cada aplicación compara con su propio umbral."
+        },
+        {
+          "id": "accrual-benefit",
+          "type": "question",
+          "prerequisite_ids": [
+            "accrual-detector"
+          ],
+          "source_ids": [
+            "ds-phi"
+          ],
+          "question": "¿Por qué un nivel de sospecha es más útil que un simple indicador de sospechoso o no?",
+          "answer": "Cada acción necesita otra confianza: un reintento barato puede actuar con sospecha débil; un cambio de líder, con sospecha fuerte."
+        },
+        {
+          "id": "wall-clock",
+          "type": "term",
+          "prerequisite_ids": [
+            "node"
+          ],
+          "source_ids": [
+            "ds-physical-clocks"
+          ],
+          "term": "Hora de reloj de pared",
+          "question": "¿Qué es la hora de reloj de pared en un nodo?",
+          "answer": "La estimación del tiempo civil que hace el nodo, leída de un reloj físico que puede ajustarse o retroceder."
+        },
+        {
+          "id": "monotonic-clock",
+          "type": "term",
+          "prerequisite_ids": [
+            "wall-clock"
+          ],
+          "source_ids": [
+            "ds-ntp"
+          ],
+          "term": "Reloj monótono",
+          "question": "¿Qué es un reloj monótono?",
+          "answer": "Un reloj que solo avanza y sirve para medir intervalos transcurridos, no fechas del calendario."
+        },
+        {
+          "id": "measure-with-monotonic",
+          "type": "question",
+          "prerequisite_ids": [
+            "monotonic-clock",
+            "wall-clock"
+          ],
+          "source_ids": [
+            "ds-ntp"
+          ],
+          "question": "¿Por qué conviene medir un tiempo de espera con un reloj monótono y no con la hora de pared?",
+          "answer": "La sincronización horaria puede mover la hora de pared hacia atrás o adelante, lo que acortaría o alargaría el intervalo medido."
+        },
+        {
+          "id": "clock-drift",
+          "type": "term",
+          "prerequisite_ids": [
+            "wall-clock"
+          ],
+          "source_ids": [
+            "ds-physical-clocks"
+          ],
+          "term": "Deriva del reloj",
+          "question": "¿Qué es la deriva del reloj?",
+          "answer": "La divergencia gradual de un reloj físico respecto al tiempo real porque su ritmo no es exactamente correcto."
+        },
+        {
+          "id": "clock-skew",
+          "type": "term",
+          "prerequisite_ids": [
+            "clock-drift"
+          ],
+          "source_ids": [
+            "ds-spanner"
+          ],
+          "term": "Desfase de reloj",
+          "question": "¿Qué es el desfase de reloj entre dos nodos?",
+          "answer": "La diferencia entre las lecturas de sus relojes en el mismo instante."
+        },
+        {
+          "id": "ntp",
+          "type": "term",
+          "prerequisite_ids": [
+            "clock-skew"
+          ],
+          "source_ids": [
+            "ds-ntp"
+          ],
+          "term": "Protocolo de tiempo de red",
+          "question": "¿Qué hace el protocolo de tiempo de red (NTP)?",
+          "answer": "Sincroniza el reloj de un nodo con fuentes de tiempo de referencia por la red, estimando y corrigiendo el desvío y el retardo."
+        },
+        {
+          "id": "ntp-limit",
+          "type": "question",
+          "prerequisite_ids": [
+            "ntp",
+            "clock-skew"
+          ],
+          "source_ids": [
+            "ds-ntp"
+          ],
+          "question": "¿Por qué la sincronización horaria reduce el desfase pero no lo elimina?",
+          "answer": "La corrección se estima a partir de intercambios de mensajes con retardo variable, así que siempre queda una incertidumbre residual."
+        },
+        {
+          "id": "truetime",
+          "type": "term",
+          "prerequisite_ids": [
+            "ntp-limit"
+          ],
+          "source_ids": [
+            "ds-spanner"
+          ],
+          "term": "Intervalo de TrueTime",
+          "question": "¿Qué devuelve una consulta a TrueTime en lugar de una marca de tiempo única?",
+          "answer": "Un intervalo que, con garantía, contiene el tiempo real actual, lo que hace explícita la incertidumbre del reloj."
+        },
+        {
+          "id": "truetime-use",
+          "type": "question",
+          "prerequisite_ids": [
+            "truetime"
+          ],
+          "source_ids": [
+            "ds-spanner"
+          ],
+          "question": "¿Cómo permite un intervalo de incertidumbre explícito ordenar transacciones por tiempo físico?",
+          "answer": "Una transacción puede esperar a que su intervalo haya pasado, de modo que cualquier transacción posterior tenga garantizada una marca mayor."
+        },
+        {
+          "id": "happens-before",
+          "type": "term",
+          "prerequisite_ids": [
+            "message"
+          ],
+          "source_ids": [
+            "ds-happens-before"
+          ],
+          "term": "Relación de precedencia causal",
+          "question": "¿Cuándo un evento a precede causalmente a un evento b?",
+          "answer": "Cuando a precede a b en el mismo nodo, cuando a envía un mensaje que b recibe, o cuando una cadena de tales pasos los enlaza."
+        },
+        {
+          "id": "concurrent-events",
+          "type": "term",
+          "prerequisite_ids": [
+            "happens-before"
+          ],
+          "source_ids": [
+            "ds-happens-before"
+          ],
+          "term": "Eventos concurrentes",
+          "question": "¿Cuándo son concurrentes dos eventos?",
+          "answer": "Cuando ninguno precede causalmente al otro, es decir, cuando ninguna cadena de orden local y mensajes los conecta."
+        },
+        {
+          "id": "partial-order",
+          "type": "question",
+          "prerequisite_ids": [
+            "concurrent-events"
+          ],
+          "source_ids": [
+            "ds-happens-before"
+          ],
+          "question": "¿Por qué la precedencia causal es un orden parcial y no un orden total de los eventos?",
+          "answer": "Los eventos concurrentes quedan sin ordenar, así que no todo par de eventos es comparable."
+        },
+        {
+          "id": "lamport-clock",
+          "type": "term",
+          "prerequisite_ids": [
+            "happens-before"
+          ],
+          "source_ids": [
+            "ds-logical-clocks"
+          ],
+          "term": "Reloj de Lamport",
+          "question": "¿Qué es un reloj de Lamport?",
+          "answer": "Un contador que cada nodo mantiene para que todo evento reciba un número coherente con la precedencia causal."
+        },
+        {
+          "id": "lamport-rules",
+          "type": "question",
+          "prerequisite_ids": [
+            "lamport-clock"
+          ],
+          "source_ids": [
+            "ds-logical-clocks"
+          ],
+          "question": "¿Cuáles son las dos reglas de actualización de un reloj de Lamport?",
+          "answer": "Incrementar el contador antes de cada evento local y, al recibir un mensaje, fijarlo en máx(local, mensaje) + 1."
+        },
+        {
+          "id": "lamport-example",
+          "type": "question",
+          "prerequisite_ids": [
+            "lamport-rules"
+          ],
+          "source_ids": [
+            "ds-logical-clocks"
+          ],
+          "question": "El nodo A envía un mensaje con la marca 5. El nodo B, cuyo contador es 2, lo recibe. ¿Cuál es el contador de B tras el evento de recepción?",
+          "answer": "6: máx(2, 5) + 1."
+        },
+        {
+          "id": "lamport-converse",
+          "type": "question",
+          "prerequisite_ids": [
+            "lamport-example",
+            "partial-order"
+          ],
+          "source_ids": [
+            "ds-logical-clocks"
+          ],
+          "question": "Si el evento a tiene una marca de Lamport menor que el evento b, ¿precede a causalmente a b?",
+          "answer": "No. La precedencia causal implica marca menor, pero eventos concurrentes también pueden recibir números distintos."
+        },
+        {
+          "id": "vector-clock",
+          "type": "term",
+          "prerequisite_ids": [
+            "lamport-converse"
+          ],
+          "source_ids": [
+            "ds-dynamo-versioning"
+          ],
+          "term": "Reloj vectorial",
+          "question": "¿Qué es un reloj vectorial?",
+          "answer": "Una lista con un contador por nodo, de modo que comparar dos listas revela si una versión precede causalmente a la otra."
+        },
+        {
+          "id": "vector-clock-compare",
+          "type": "question",
+          "prerequisite_ids": [
+            "vector-clock"
+          ],
+          "source_ids": [
+            "ds-dynamo-versioning"
+          ],
+          "question": "Dos versiones llevan los relojes vectoriales (A:2, B:1) y (A:1, B:2). ¿Cuál es su relación?",
+          "answer": "Son concurrentes: ninguna domina, porque cada una tiene un contador mayor para un nodo distinto."
+        },
+        {
+          "id": "vector-clock-dominates",
+          "type": "question",
+          "prerequisite_ids": [
+            "vector-clock-compare"
+          ],
+          "source_ids": [
+            "ds-dynamo-versioning"
+          ],
+          "question": "Dos versiones llevan los relojes vectoriales (A:3, B:2) y (A:1, B:2). ¿Cuál reemplaza a la otra?",
+          "answer": "La primera: todos sus contadores son mayores o iguales y al menos uno es estrictamente mayor, así que la sucede causalmente."
+        },
+        {
+          "id": "happens-before-diagram",
+          "type": "image",
+          "prerequisite_ids": [
+            "concurrent-events",
+            "lamport-rules"
+          ],
+          "source_ids": [
+            "ds-happens-before"
+          ],
+          "question": "En el diagrama, ¿están los eventos a1 y b1 ordenados por precedencia causal?",
+          "image": "/img/knowledge/ds-happens-before-diagram.svg",
+          "alt": "Dos líneas de tiempo. Nodo A: a1, luego a2, luego a3. Nodo B: b1, luego b2, luego b3. Una flecha va de a2 en el nodo A a b2 en el nodo B. No hay más flechas.",
+          "answer": "No. El único mensaje va de a2 a b2, y b1 precede a b2 en el nodo B, así que ninguna cadena enlaza a1 con b1: son concurrentes."
+        },
+        {
+          "id": "diagram-causal-pair",
+          "type": "question",
+          "prerequisite_ids": [
+            "happens-before-diagram"
+          ],
+          "source_ids": [
+            "ds-happens-before"
+          ],
+          "question": "Usando el mensaje de a2 a b2, ¿qué eventos del nodo A preceden con certeza a b3?",
+          "answer": "a1 y a2, y por tanto todo lo anterior a ellos, porque el mensaje traslada esa cadena a b2, que precede a b3."
+        },
+        {
+          "id": "leader",
+          "type": "term",
+          "prerequisite_ids": [
+            "replica"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "term": "Réplica líder",
+          "question": "¿Qué es una réplica líder?",
+          "answer": "La única réplica que acepta escrituras e indica a las demás qué aplicar y en qué orden."
+        },
+        {
+          "id": "follower",
+          "type": "term",
+          "prerequisite_ids": [
+            "leader"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "term": "Réplica seguidora",
+          "question": "¿Qué es una réplica seguidora?",
+          "answer": "Una réplica que aplica las escrituras que envía el líder y puede atender lecturas."
+        },
+        {
+          "id": "replicated-log",
+          "type": "term",
+          "prerequisite_ids": [
+            "leader",
+            "follower"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "term": "Registro replicado",
+          "question": "¿Qué es un registro replicado?",
+          "answer": "Una secuencia ordenada de comandos presente en cada réplica; aplicarla en orden lleva a las réplicas al mismo estado."
+        },
+        {
+          "id": "state-machine-replication",
+          "type": "question",
+          "prerequisite_ids": [
+            "replicated-log"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "question": "¿Por qué acordar un registro de comandos hace idénticas a las réplicas?",
+          "answer": "Cada réplica parte del mismo estado y aplica los mismos comandos deterministas en el mismo orden."
+        },
+        {
+          "id": "determinism-requirement",
+          "type": "question",
+          "prerequisite_ids": [
+            "state-machine-replication"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "question": "¿Por qué un comando replicado no debe leer el reloj local ni un número aleatorio?",
+          "answer": "Las réplicas calcularían resultados distintos a partir de la misma entrada del registro y sus estados divergirían."
+        },
+        {
+          "id": "synchronous-replication",
+          "type": "term",
+          "prerequisite_ids": [
+            "leader"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "term": "Replicación sincrónica",
+          "question": "¿Qué es la replicación sincrónica?",
+          "answer": "El líder confirma una escritura solo después de que las réplicas exigidas confirmen haberla almacenado."
+        },
+        {
+          "id": "asynchronous-replication",
+          "type": "term",
+          "prerequisite_ids": [
+            "synchronous-replication"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "term": "Replicación asíncrona",
+          "question": "¿Qué es la replicación asíncrona?",
+          "answer": "El líder confirma una escritura de inmediato y la propaga a las réplicas después."
+        },
+        {
+          "id": "async-replication-risk",
+          "type": "question",
+          "prerequisite_ids": [
+            "asynchronous-replication"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "question": "¿Qué puede perderse si un líder con replicación asíncrona se cae de forma permanente?",
+          "answer": "Toda escritura ya confirmada que aún no hubiera llegado a una réplica superviviente."
+        },
+        {
+          "id": "replication-lag",
+          "type": "term",
+          "prerequisite_ids": [
+            "asynchronous-replication"
+          ],
+          "source_ids": [
+            "ds-eventually-consistent"
+          ],
+          "term": "Retraso de replicación",
+          "question": "¿Qué es el retraso de replicación?",
+          "answer": "Cuánto se queda atrás el estado de una réplica respecto al líder, medido en tiempo o en escrituras sin aplicar."
+        },
+        {
+          "id": "stale-read",
+          "type": "question",
+          "prerequisite_ids": [
+            "replication-lag"
+          ],
+          "source_ids": [
+            "ds-eventually-consistent"
+          ],
+          "question": "¿Por qué leer de una seguidora puede devolver datos más antiguos que una escritura que el cliente acaba de hacer?",
+          "answer": "La seguidora puede no haber aplicado todavía esa escritura, así que sirve el valor anterior."
+        },
+        {
+          "id": "read-your-writes",
+          "type": "term",
+          "prerequisite_ids": [
+            "stale-read"
+          ],
+          "source_ids": [
+            "ds-eventually-consistent"
+          ],
+          "term": "Consistencia de lectura de las propias escrituras",
+          "question": "¿Qué garantiza la consistencia de lectura de las propias escrituras?",
+          "answer": "Un cliente que escribió un valor nunca lee después un valor más antiguo del mismo dato."
+        },
+        {
+          "id": "monotonic-reads",
+          "type": "term",
+          "prerequisite_ids": [
+            "read-your-writes"
+          ],
+          "source_ids": [
+            "ds-eventually-consistent"
+          ],
+          "term": "Lecturas monótonas",
+          "question": "¿Qué garantiza la consistencia de lecturas monótonas?",
+          "answer": "Una vez que un cliente ha visto un valor, las lecturas posteriores no devuelven un estado anterior de ese dato."
+        },
+        {
+          "id": "session-guarantee-use",
+          "type": "question",
+          "prerequisite_ids": [
+            "monotonic-reads"
+          ],
+          "source_ids": [
+            "ds-eventually-consistent"
+          ],
+          "question": "¿Qué anomalía visible para el cliente evita la lectura monótona cuando el cliente cambia de réplica?",
+          "answer": "Que el tiempo parezca retroceder: una segunda lectura en una réplica más atrasada que pierde datos que el cliente ya vio."
+        },
+        {
+          "id": "quorum",
+          "type": "term",
+          "prerequisite_ids": [
+            "replica"
+          ],
+          "source_ids": [
+            "ds-dynamo-quorum"
+          ],
+          "term": "Quórum",
+          "question": "¿Qué es un quórum en un sistema replicado?",
+          "answer": "Un conjunto de réplicas lo bastante grande para que dos conjuntos cualesquiera compartan al menos un miembro."
+        },
+        {
+          "id": "nwr",
+          "type": "term",
+          "prerequisite_ids": [
+            "quorum"
+          ],
+          "source_ids": [
+            "ds-dynamo-quorum"
+          ],
+          "term": "N, W y R",
+          "question": "En la replicación por quórum, ¿qué denotan N, W y R?",
+          "answer": "N es el número de réplicas, W las que deben confirmar una escritura y R las que se consultan en una lectura."
+        },
+        {
+          "id": "quorum-condition",
+          "type": "question",
+          "prerequisite_ids": [
+            "nwr"
+          ],
+          "source_ids": [
+            "ds-dynamo-quorum"
+          ],
+          "question": "¿Qué condición sobre N, W y R hace que una lectura vea la última escritura confirmada?",
+          "answer": "R + W > N, que obliga a que el conjunto de lectura y el de escritura se solapen en al menos una réplica."
+        },
+        {
+          "id": "quorum-cloze",
+          "type": "cloze",
+          "prerequisite_ids": [
+            "quorum-condition"
+          ],
+          "source_ids": [
+            "ds-dynamo-quorum"
+          ],
+          "question": "Completa la condición de solapamiento del quórum.",
+          "text": "Un conjunto de lectura de R réplicas y uno de escritura de W réplicas comparten una réplica cuando R + W > {{blank}}.",
+          "answer": "N"
+        },
+        {
+          "id": "quorum-example",
+          "type": "question",
+          "prerequisite_ids": [
+            "quorum-condition"
+          ],
+          "source_ids": [
+            "ds-dynamo-quorum"
+          ],
+          "question": "Con N = 5 réplicas y W = 3, ¿cuál es el menor R que garantiza leer la última escritura confirmada?",
+          "answer": "R = 3, porque R + W debe superar 5."
+        },
+        {
+          "id": "quorum-tradeoff",
+          "type": "question",
+          "prerequisite_ids": [
+            "quorum-example"
+          ],
+          "source_ids": [
+            "ds-dynamo-quorum"
+          ],
+          "question": "Con N = 5, ¿qué se gana y qué se pierde al bajar W de 3 a 1?",
+          "answer": "Las escrituras son más rápidas y toleran más réplicas caídas, pero las lecturas necesitan R = 5 para seguir garantizando datos frescos."
+        },
+        {
+          "id": "quorum-diagram",
+          "type": "image",
+          "prerequisite_ids": [
+            "quorum-example"
+          ],
+          "source_ids": [
+            "ds-dynamo-quorum"
+          ],
+          "question": "En el diagrama, ¿cuántas réplicas deben compartir el conjunto de lectura y el de escritura?",
+          "image": "/img/knowledge/ds-quorum-diagram.svg",
+          "alt": "Cinco réplicas en fila, numeradas del 1 al 5. Las réplicas 1, 2 y 3 están marcadas como conjunto de escritura W. Las réplicas 3, 4 y 5 están marcadas como conjunto de lectura R.",
+          "answer": "Una: la réplica 3. Los conjuntos tienen 3 + 3 miembros entre 5 réplicas, así que se solapan en 3 + 3 − 5 = 1 réplica."
+        },
+        {
+          "id": "sloppy-quorum",
+          "type": "term",
+          "prerequisite_ids": [
+            "quorum",
+            "network-partition"
+          ],
+          "source_ids": [
+            "ds-dynamo-antientropy"
+          ],
+          "term": "Quórum relajado",
+          "question": "¿Qué es un quórum relajado?",
+          "answer": "Aceptar una escritura en los primeros N nodos alcanzables en lugar de solo en las réplicas normalmente responsables de la clave."
+        },
+        {
+          "id": "hinted-handoff",
+          "type": "term",
+          "prerequisite_ids": [
+            "sloppy-quorum"
+          ],
+          "source_ids": [
+            "ds-dynamo-antientropy"
+          ],
+          "term": "Entrega sugerida",
+          "question": "¿Qué es la entrega sugerida (hinted handoff)?",
+          "answer": "Un nodo sustituto guarda una escritura destinada a una réplica inalcanzable y la entrega cuando esa réplica vuelve."
+        },
+        {
+          "id": "sloppy-quorum-cost",
+          "type": "question",
+          "prerequisite_ids": [
+            "sloppy-quorum",
+            "nwr"
+          ],
+          "source_ids": [
+            "ds-dynamo-antientropy"
+          ],
+          "question": "¿Qué garantía se abandona al aceptar escrituras en nodos sustitutos durante una partición?",
+          "answer": "El solapamiento R + W > N: una lectura de las réplicas habituales puede no ver una escritura guardada en otro nodo."
+        },
+        {
+          "id": "read-repair",
+          "type": "term",
+          "prerequisite_ids": [
+            "stale-read",
+            "quorum"
+          ],
+          "source_ids": [
+            "ds-dynamo-antientropy"
+          ],
+          "term": "Reparación en lectura",
+          "question": "¿Qué es la reparación en lectura?",
+          "answer": "Advertir durante una lectura que una réplica tiene un valor desactualizado y reescribirle el valor más reciente."
+        },
+        {
+          "id": "anti-entropy",
+          "type": "term",
+          "prerequisite_ids": [
+            "read-repair"
+          ],
+          "source_ids": [
+            "ds-dynamo-antientropy"
+          ],
+          "term": "Antientropía",
+          "question": "¿Qué es un proceso de antientropía?",
+          "answer": "Una comparación en segundo plano entre réplicas que encuentra y repara diferencias que las solicitudes normales no corrigen."
+        },
+        {
+          "id": "merkle-tree-use",
+          "type": "question",
+          "prerequisite_ids": [
+            "anti-entropy"
+          ],
+          "source_ids": [
+            "ds-dynamo-antientropy"
+          ],
+          "question": "¿Cómo reduce un árbol de hashes sobre un rango de claves el coste de comparar dos réplicas?",
+          "answer": "Si las raíces coinciden, los rangos son iguales; solo hay que intercambiar los subárboles cuyos hashes difieren."
+        },
+        {
+          "id": "gossip",
+          "type": "term",
+          "prerequisite_ids": [
+            "message",
+            "anti-entropy"
+          ],
+          "source_ids": [
+            "ds-gossip"
+          ],
+          "term": "Protocolo de rumor",
+          "question": "¿Qué es un protocolo de rumor (gossip)?",
+          "answer": "Un protocolo en el que cada nodo intercambia periódicamente estado con unos pocos pares aleatorios y así difunde las novedades por el clúster."
+        },
+        {
+          "id": "gossip-benefit",
+          "type": "question",
+          "prerequisite_ids": [
+            "gossip"
+          ],
+          "source_ids": [
+            "ds-gossip"
+          ],
+          "question": "¿Por qué el gossip tolera mejor los fallos que un único nodo difundiendo a todos?",
+          "answer": "Ningún nodo es imprescindible: muchos intercambios aleatorios redundantes siguen llevando la novedad a todos."
+        },
+        {
+          "id": "multi-leader",
+          "type": "term",
+          "prerequisite_ids": [
+            "leader"
+          ],
+          "source_ids": [
+            "ds-eventually-consistent"
+          ],
+          "term": "Replicación multilíder",
+          "question": "¿Qué es la replicación multilíder?",
+          "answer": "Un esquema en el que más de una réplica acepta escrituras y después las réplicas intercambian sus actualizaciones."
+        },
+        {
+          "id": "write-conflict",
+          "type": "term",
+          "prerequisite_ids": [
+            "multi-leader",
+            "concurrent-events"
+          ],
+          "source_ids": [
+            "ds-dynamo-versioning"
+          ],
+          "term": "Conflicto de escritura",
+          "question": "¿Qué es un conflicto de escritura?",
+          "answer": "Dos escrituras concurrentes sobre el mismo dato que no se vieron entre sí, por lo que ningún orden causal decide cuál debe ganar."
+        },
+        {
+          "id": "last-write-wins",
+          "type": "term",
+          "prerequisite_ids": [
+            "write-conflict",
+            "wall-clock"
+          ],
+          "source_ids": [
+            "ds-dynamo-versioning"
+          ],
+          "term": "Gana la última escritura",
+          "question": "¿Qué hace la regla «gana la última escritura» con escrituras en conflicto?",
+          "answer": "Conserva la escritura con la marca de tiempo mayor y descarta la otra en silencio."
+        },
+        {
+          "id": "lww-hazard",
+          "type": "question",
+          "prerequisite_ids": [
+            "last-write-wins",
+            "clock-skew"
+          ],
+          "source_ids": [
+            "ds-dynamo-versioning"
+          ],
+          "question": "¿Por qué «gana la última escritura» puede descartar la escritura que el usuario hizo después en tiempo real?",
+          "answer": "El orden depende de los relojes de los nodos. Un nodo adelantado marca una escritura anterior con una hora mayor."
+        },
+        {
+          "id": "sibling-version",
+          "type": "term",
+          "prerequisite_ids": [
+            "write-conflict",
+            "vector-clock"
+          ],
+          "source_ids": [
+            "ds-dynamo-versioning"
+          ],
+          "term": "Versiones hermanas",
+          "question": "¿Qué son versiones hermanas de un dato?",
+          "answer": "Versiones concurrentes que se conservan juntas porque sus relojes vectoriales muestran que ninguna reemplaza a la otra."
+        },
+        {
+          "id": "sibling-resolution",
+          "type": "question",
+          "prerequisite_ids": [
+            "sibling-version"
+          ],
+          "source_ids": [
+            "ds-dynamo-versioning"
+          ],
+          "question": "¿Por qué un servicio de carrito de compra prefiere fusionar versiones hermanas antes que elegir una?",
+          "answer": "La fusión conserva todos los artículos añadidos; elegir una versión descartaría en silencio una adición del cliente."
+        },
+        {
+          "id": "crdt",
+          "type": "term",
+          "prerequisite_ids": [
+            "sibling-resolution"
+          ],
+          "source_ids": [
+            "ds-crdt"
+          ],
+          "term": "Tipo de dato replicado sin conflictos",
+          "question": "¿Qué es un tipo de dato replicado sin conflictos (CRDT)?",
+          "answer": "Un tipo de dato cuya regla de fusión hace converger a las réplicas que recibieron las mismas actualizaciones, en cualquier orden y con repeticiones."
+        },
+        {
+          "id": "crdt-properties",
+          "type": "question",
+          "prerequisite_ids": [
+            "crdt"
+          ],
+          "source_ids": [
+            "ds-crdt"
+          ],
+          "question": "¿Qué tres propiedades algebraicas permiten que una fusión converja sin importar el orden de los mensajes?",
+          "answer": "Asociatividad, conmutatividad e idempotencia de la fusión."
+        },
+        {
+          "id": "crdt-counter",
+          "type": "question",
+          "prerequisite_ids": [
+            "crdt-properties"
+          ],
+          "source_ids": [
+            "ds-crdt"
+          ],
+          "question": "Un contador que solo crece guarda una cuenta por réplica. ¿Cómo se lee su valor?",
+          "answer": "Sumando las cuentas de cada réplica, ya que cada réplica solo incrementa su propia entrada."
+        },
+        {
+          "id": "crdt-set-merge",
+          "type": "question",
+          "prerequisite_ids": [
+            "crdt-properties"
+          ],
+          "source_ids": [
+            "ds-crdt"
+          ],
+          "question": "Dos réplicas de un conjunto que solo crece tienen {a, b} y {b, c}. ¿Cuál es el valor fusionado?",
+          "answer": "{a, b, c}: la unión, que es asociativa, conmutativa e idempotente."
+        },
+        {
+          "id": "crdt-limit",
+          "type": "question",
+          "prerequisite_ids": [
+            "crdt-set-merge"
+          ],
+          "source_ids": [
+            "ds-crdt"
+          ],
+          "question": "¿Por qué una fusión convergente puede seguir siendo la respuesta equivocada para una aplicación?",
+          "answer": "La convergencia solo garantiza un valor acordado; que refleje el resultado deseado por el negocio es una cuestión de diseño."
+        },
+        {
+          "id": "consistency-model",
+          "type": "term",
+          "prerequisite_ids": [
+            "replica"
+          ],
+          "source_ids": [
+            "ds-jepsen"
+          ],
+          "term": "Modelo de consistencia",
+          "question": "¿Qué es un modelo de consistencia?",
+          "answer": "Una especificación de los resultados que un sistema replicado puede devolver, es decir, de los historiales que le está permitido producir."
+        },
+        {
+          "id": "linearizability",
+          "type": "term",
+          "prerequisite_ids": [
+            "consistency-model"
+          ],
+          "source_ids": [
+            "ds-linearizability"
+          ],
+          "term": "Linealizabilidad",
+          "question": "¿Qué exige la linealizabilidad de un objeto concurrente?",
+          "answer": "Que cada operación parezca surtir efecto de forma instantánea en algún punto entre su invocación y su respuesta."
+        },
+        {
+          "id": "linearizability-consequence",
+          "type": "question",
+          "prerequisite_ids": [
+            "linearizability"
+          ],
+          "source_ids": [
+            "ds-linearizability"
+          ],
+          "question": "Si una escritura termina a las 10:00:01, ¿qué debe devolver una lectura que empieza a las 10:00:02 bajo linealizabilidad?",
+          "answer": "El valor de esa escritura o el de una escritura posterior; no puede devolver el valor anterior."
+        },
+        {
+          "id": "linearizability-cost",
+          "type": "question",
+          "prerequisite_ids": [
+            "linearizability",
+            "round-trip-time"
+          ],
+          "source_ids": [
+            "ds-pacelc"
+          ],
+          "question": "¿Por qué la linealizabilidad entre regiones aumenta la latencia?",
+          "answer": "Cada operación debe coordinarse con réplicas remotas antes de responder, así que paga al menos una ida y vuelta de área amplia."
+        },
+        {
+          "id": "sequential-consistency",
+          "type": "term",
+          "prerequisite_ids": [
+            "linearizability"
+          ],
+          "source_ids": [
+            "ds-jepsen"
+          ],
+          "term": "Consistencia secuencial",
+          "question": "¿En qué se diferencia la consistencia secuencial de la linealizabilidad?",
+          "answer": "Mantiene un orden único coherente con el orden propio de cada cliente, pero no tiene que respetar el orden temporal real de finalización."
+        },
+        {
+          "id": "causal-consistency",
+          "type": "term",
+          "prerequisite_ids": [
+            "happens-before",
+            "consistency-model"
+          ],
+          "source_ids": [
+            "ds-jepsen"
+          ],
+          "term": "Consistencia causal",
+          "question": "¿Qué garantiza la consistencia causal?",
+          "answer": "Que las operaciones relacionadas por precedencia causal se vean en ese orden en todos los nodos; las concurrentes pueden verse en órdenes distintos."
+        },
+        {
+          "id": "causal-example",
+          "type": "question",
+          "prerequisite_ids": [
+            "causal-consistency"
+          ],
+          "source_ids": [
+            "ds-jepsen"
+          ],
+          "question": "Un usuario publica un mensaje y después una respuesta a él. ¿Qué orden prohíbe la consistencia causal a los lectores?",
+          "answer": "Ver la respuesta antes del mensaje que contesta, ya que la publicación precede causalmente a la respuesta."
+        },
+        {
+          "id": "eventual-consistency",
+          "type": "term",
+          "prerequisite_ids": [
+            "causal-consistency",
+            "replication-lag"
+          ],
+          "source_ids": [
+            "ds-eventually-consistent"
+          ],
+          "term": "Consistencia eventual",
+          "question": "¿Qué promete la consistencia eventual?",
+          "answer": "Que si las actualizaciones cesan, las réplicas convergen al mismo valor; no dice nada sobre lo que devuelven las lecturas antes."
+        },
+        {
+          "id": "eventual-critique",
+          "type": "question",
+          "prerequisite_ids": [
+            "eventual-consistency"
+          ],
+          "source_ids": [
+            "ds-eventually-consistent"
+          ],
+          "question": "¿Por qué «eventualmente» es una garantía insatisfactoria para quien desarrolla una aplicación?",
+          "answer": "No se da ningún límite, así que la aplicación debe seguir gestionando lecturas que contradicen escrituras recientes."
+        },
+        {
+          "id": "consistency-hierarchy",
+          "type": "question",
+          "prerequisite_ids": [
+            "linearizability",
+            "causal-consistency",
+            "eventual-consistency"
+          ],
+          "source_ids": [
+            "ds-jepsen"
+          ],
+          "question": "Ordena linealizabilidad, consistencia causal y consistencia eventual de la más fuerte a la más débil.",
+          "answer": "Linealizabilidad, consistencia causal y consistencia eventual: cada una permite más historiales que la anterior."
+        },
+        {
+          "id": "strong-model-cost",
+          "type": "question",
+          "prerequisite_ids": [
+            "consistency-hierarchy"
+          ],
+          "source_ids": [
+            "ds-jepsen"
+          ],
+          "question": "¿Por qué un modelo de consistencia más fuerte limita más la disponibilidad que uno más débil?",
+          "answer": "Permite menos historiales, así que a veces un nodo debe rechazar o retrasar la respuesta en lugar de contestar localmente."
+        },
+        {
+          "id": "cap-theorem",
+          "type": "term",
+          "prerequisite_ids": [
+            "linearizability",
+            "availability-property",
+            "network-partition"
+          ],
+          "source_ids": [
+            "ds-cap-proof"
+          ],
+          "term": "Teorema CAP",
+          "question": "¿Qué afirma el teorema CAP?",
+          "answer": "En una red asíncrona ningún servicio replicado puede ser a la vez linealizable y disponible para toda solicitud cuando se pierden los mensajes entre nodos."
+        },
+        {
+          "id": "cap-argument",
+          "type": "question",
+          "prerequisite_ids": [
+            "cap-theorem"
+          ],
+          "source_ids": [
+            "ds-cap-proof"
+          ],
+          "question": "¿Por qué un nodo particionado debe elegir entre datos obsoletos y rechazar la solicitud?",
+          "answer": "No puede conocer las escrituras del otro lado: responder arriesga devolver datos obsoletos y no responder sacrifica la disponibilidad."
+        },
+        {
+          "id": "cap-cloze",
+          "type": "cloze",
+          "prerequisite_ids": [
+            "cap-argument"
+          ],
+          "source_ids": [
+            "ds-cap-proof"
+          ],
+          "question": "Completa la elección a la que se enfrenta una réplica durante una partición de red.",
+          "text": "Una réplica aislada de sus pares debe devolver datos posiblemente obsoletos o rechazar la solicitud, renunciando a la {{blank}}.",
+          "answer": "disponibilidad"
+        },
+        {
+          "id": "cap-misreading",
+          "type": "question",
+          "prerequisite_ids": [
+            "cap-theorem"
+          ],
+          "source_ids": [
+            "ds-cap-twelve"
+          ],
+          "question": "¿Por qué «elige dos de tres» resume mal el teorema CAP?",
+          "answer": "Las particiones son raras, así que la elección entre consistencia y disponibilidad solo rige mientras duran, y puede variar según la operación."
+        },
+        {
+          "id": "cap-granularity",
+          "type": "question",
+          "prerequisite_ids": [
+            "cap-misreading"
+          ],
+          "source_ids": [
+            "ds-cap-twelve"
+          ],
+          "question": "¿Por qué un mismo servicio puede hacer elecciones CAP distintas según la operación?",
+          "answer": "El compromiso es por invariante: un pago puede exigir consistencia mientras una vista de página puede servir datos obsoletos sin riesgo."
+        },
+        {
+          "id": "pacelc",
+          "type": "term",
+          "prerequisite_ids": [
+            "cap-theorem",
+            "linearizability-cost"
+          ],
+          "source_ids": [
+            "ds-pacelc"
+          ],
+          "term": "PACELC",
+          "question": "¿Qué añade PACELC a la formulación CAP?",
+          "answer": "Pregunta también qué sacrifica el sistema sin partición: en caso contrario (E), latencia (L) frente a consistencia (C)."
+        },
+        {
+          "id": "pacelc-why",
+          "type": "question",
+          "prerequisite_ids": [
+            "pacelc"
+          ],
+          "source_ids": [
+            "ds-pacelc"
+          ],
+          "question": "¿Por qué el compromiso sin partición es el que la mayoría de los sistemas sufre a diario?",
+          "answer": "Las particiones son ocasionales, pero toda operación fuertemente consistente paga latencia de coordinación todo el tiempo."
+        },
+        {
+          "id": "partition-diagram",
+          "type": "image",
+          "prerequisite_ids": [
+            "cap-argument",
+            "quorum"
+          ],
+          "source_ids": [
+            "ds-cap-proof"
+          ],
+          "question": "En el diagrama, ¿qué lado de la partición puede seguir confirmando escrituras con quórums de mayoría?",
+          "image": "/img/knowledge/ds-partition-diagram.svg",
+          "alt": "Cinco réplicas separadas por un enlace de red roto: un grupo de tres a la izquierda y un grupo de dos a la derecha. Las escrituras necesitan una mayoría de las cinco.",
+          "answer": "El grupo de tres. Tres de cinco es mayoría; el grupo de dos nunca puede alcanzarla, así que debe dejar de aceptar escrituras."
+        },
+        {
+          "id": "minority-side-reads",
+          "type": "question",
+          "prerequisite_ids": [
+            "partition-diagram"
+          ],
+          "source_ids": [
+            "ds-cap-twelve"
+          ],
+          "question": "¿Qué puede seguir sirviendo con seguridad el lado minoritario de una partición y con qué advertencia?",
+          "answer": "Lecturas, advirtiendo que pueden estar obsoletas, porque no ve las escrituras confirmadas por el lado mayoritario."
+        },
+        {
+          "id": "consensus",
+          "type": "term",
+          "prerequisite_ids": [
+            "replicated-log",
+            "quorum"
+          ],
+          "source_ids": [
+            "ds-paxos-simple"
+          ],
+          "term": "Consenso",
+          "question": "¿Cuál es el problema del consenso?",
+          "answer": "Lograr que un grupo de nodos acuerde un único valor entre los propuestos, a pesar de los fallos."
+        },
+        {
+          "id": "consensus-safety",
+          "type": "question",
+          "prerequisite_ids": [
+            "consensus"
+          ],
+          "source_ids": [
+            "ds-paxos-simple"
+          ],
+          "question": "¿Qué dos requisitos de seguridad debe cumplir un algoritmo de consenso?",
+          "answer": "Solo puede elegirse un valor propuesto y ningún par de nodos puede aprender valores elegidos distintos."
+        },
+        {
+          "id": "consensus-liveness",
+          "type": "question",
+          "prerequisite_ids": [
+            "consensus-safety"
+          ],
+          "source_ids": [
+            "ds-paxos-simple"
+          ],
+          "question": "¿Cuál es el requisito de vivacidad del consenso?",
+          "answer": "Que finalmente se elija y se aprenda algún valor propuesto, en lugar de que el algoritmo no decida nunca."
+        },
+        {
+          "id": "flp-result",
+          "type": "term",
+          "prerequisite_ids": [
+            "consensus-liveness",
+            "asynchronous-model"
+          ],
+          "source_ids": [
+            "ds-flp"
+          ],
+          "term": "Imposibilidad FLP",
+          "question": "¿Qué demuestra el resultado FLP sobre el consenso?",
+          "answer": "Ningún algoritmo determinista puede garantizar el consenso en un sistema asíncrono si incluso un solo nodo puede caerse."
+        },
+        {
+          "id": "flp-interpretation",
+          "type": "question",
+          "prerequisite_ids": [
+            "flp-result"
+          ],
+          "source_ids": [
+            "ds-flp"
+          ],
+          "question": "¿Significa FLP que los sistemas de consenso prácticos no pueden funcionar?",
+          "answer": "No. Prohíbe garantizar un plazo de decisión; los sistemas reales mantienen siempre la seguridad y deciden cuando la red se comporta."
+        },
+        {
+          "id": "flp-escape",
+          "type": "question",
+          "prerequisite_ids": [
+            "flp-interpretation",
+            "partially-synchronous-model"
+          ],
+          "source_ids": [
+            "ds-raft-timing"
+          ],
+          "question": "¿Qué supuesto práctico permite a los algoritmos de consenso avanzar a pesar de FLP?",
+          "answer": "Que la red y los nodos sean finalmente lo bastante puntuales para elegir un líder y mantener el contacto."
+        },
+        {
+          "id": "leader-election",
+          "type": "term",
+          "prerequisite_ids": [
+            "leader",
+            "consensus"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "term": "Elección de líder",
+          "question": "¿Qué es la elección de líder?",
+          "answer": "El procedimiento por el que las réplicas acuerdan cuál de ellas actúa como líder en cada momento."
+        },
+        {
+          "id": "term-number",
+          "type": "term",
+          "prerequisite_ids": [
+            "leader-election"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "term": "Mandato",
+          "question": "¿Qué es un mandato (term) en Raft?",
+          "answer": "Un periodo numerado con un líder como máximo; el número aumenta en cada nueva elección."
+        },
+        {
+          "id": "term-use",
+          "type": "question",
+          "prerequisite_ids": [
+            "term-number"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "question": "¿Cómo usa un nodo los números de mandato para rechazar a un líder obsoleto?",
+          "answer": "Ignora los mensajes con un mandato menor que el suyo, porque un mandato mayor significa que hubo una elección posterior."
+        },
+        {
+          "id": "election-majority",
+          "type": "question",
+          "prerequisite_ids": [
+            "leader-election",
+            "crash-quorum-threshold"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "question": "¿Por qué un candidato debe reunir los votos de una mayoría para ser líder?",
+          "answer": "Dos mayorías siempre se cruzan, así que dos candidatos del mismo mandato no pueden ganar los dos."
+        },
+        {
+          "id": "randomised-election-timeout",
+          "type": "question",
+          "prerequisite_ids": [
+            "election-majority",
+            "flp-escape"
+          ],
+          "source_ids": [
+            "ds-raft-timing"
+          ],
+          "question": "¿Por qué Raft elige cada tiempo de espera electoral al azar en un rango como 150-300 ms?",
+          "answer": "El azar hace que un candidato empiece primero y gane, en vez de que los nodos dividan el voto repetidamente."
+        },
+        {
+          "id": "log-matching",
+          "type": "question",
+          "prerequisite_ids": [
+            "replicated-log",
+            "term-use"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "question": "¿Por qué un líder Raft rechaza añadir entradas si la entrada previa de un seguidor no coincide?",
+          "answer": "Hacer coincidir el índice y el mandato previos es lo que mantiene idénticos los registros; el seguidor debe quitar antes las entradas divergentes."
+        },
+        {
+          "id": "commit-index",
+          "type": "term",
+          "prerequisite_ids": [
+            "log-matching",
+            "quorum"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "term": "Entrada confirmada",
+          "question": "¿Cuándo se considera confirmada una entrada del registro replicado en Raft?",
+          "answer": "Cuando el líder la ha almacenado en una mayoría de réplicas; a partir de ahí nunca se eliminará."
+        },
+        {
+          "id": "uncommitted-entry",
+          "type": "question",
+          "prerequisite_ids": [
+            "commit-index"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "question": "¿Por qué un cliente no puede considerar duradera una entrada confirmada por un solo seguidor?",
+          "answer": "Sin una mayoría, un líder futuro que nunca la recibió todavía puede sobrescribirla."
+        },
+        {
+          "id": "paxos-prepare",
+          "type": "question",
+          "prerequisite_ids": [
+            "consensus-safety"
+          ],
+          "source_ids": [
+            "ds-paxos-simple"
+          ],
+          "question": "¿Qué aprende un proponente de Paxos de las respuestas a su petición prepare?",
+          "answer": "Si ya se aceptó algún valor con un número de propuesta menor, valor que entonces debe proponer él mismo."
+        },
+        {
+          "id": "paxos-numbers",
+          "type": "question",
+          "prerequisite_ids": [
+            "paxos-prepare"
+          ],
+          "source_ids": [
+            "ds-paxos-simple"
+          ],
+          "question": "¿Por qué cada propuesta de Paxos lleva un número único creciente?",
+          "answer": "Así los aceptadores pueden ignorar propuestas desfasadas, lo que evita que un proponente antiguo revoque un valor ya elegido."
+        },
+        {
+          "id": "paxos-vs-raft",
+          "type": "question",
+          "prerequisite_ids": [
+            "paxos-numbers",
+            "log-matching"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "question": "¿Qué añade Raft al núcleo del consenso que Paxos deja abierto?",
+          "answer": "Un diseño prescrito basado en un líder para un registro ordenado, con reglas de elección y de reparación del registro."
+        },
+        {
+          "id": "split-brain",
+          "type": "term",
+          "prerequisite_ids": [
+            "leader-election",
+            "network-partition"
+          ],
+          "source_ids": [
+            "ds-leases"
+          ],
+          "term": "Cerebro dividido",
+          "question": "¿Qué es el cerebro dividido (split brain)?",
+          "answer": "Un estado en el que dos nodos creen ser el líder y actúan en consecuencia."
+        },
+        {
+          "id": "lease",
+          "type": "term",
+          "prerequisite_ids": [
+            "split-brain",
+            "timeout"
+          ],
+          "source_ids": [
+            "ds-leases"
+          ],
+          "term": "Concesión",
+          "question": "¿Qué es una concesión (lease)?",
+          "answer": "Un permiso otorgado por un tiempo acotado que su titular debe renovar y que caduca por sí solo si no lo hace."
+        },
+        {
+          "id": "lease-clock-dependency",
+          "type": "question",
+          "prerequisite_ids": [
+            "lease",
+            "clock-drift"
+          ],
+          "source_ids": [
+            "ds-leases"
+          ],
+          "question": "¿Por qué un líder basado en concesiones depende de ritmos de reloj acotados?",
+          "answer": "Ambas partes miden el intervalo con sus propios relojes, así que un reloj muy rápido o lento puede solapar dos liderazgos."
+        },
+        {
+          "id": "fencing-token",
+          "type": "term",
+          "prerequisite_ids": [
+            "lease"
+          ],
+          "source_ids": [
+            "ds-leases"
+          ],
+          "term": "Ficha de exclusión",
+          "question": "¿Qué es una ficha de exclusión (fencing token)?",
+          "answer": "Un número que crece con cada concesión de liderazgo y se adjunta a las solicitudes para que el almacenamiento rechace a un líder antiguo."
+        },
+        {
+          "id": "fencing-use",
+          "type": "question",
+          "prerequisite_ids": [
+            "fencing-token",
+            "split-brain"
+          ],
+          "source_ids": [
+            "ds-leases"
+          ],
+          "question": "¿Cómo impide una ficha de exclusión que un antiguo líder pausado corrompa los datos al reanudarse?",
+          "answer": "Su ficha es menor que la que el servicio de almacenamiento ya vio, así que sus escrituras se rechazan."
+        },
+        {
+          "id": "membership-change",
+          "type": "question",
+          "prerequisite_ids": [
+            "commit-index"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "question": "¿Por qué cambiar la composición de un clúster de consenso de un nodo en uno es más seguro que un cambio masivo?",
+          "answer": "Las mayorías antigua y nueva siguen solapándose en cada paso, así que no pueden formarse dos mayorías disjuntas durante el cambio."
+        },
+        {
+          "id": "consensus-write-cost",
+          "type": "question",
+          "prerequisite_ids": [
+            "commit-index",
+            "round-trip-time"
+          ],
+          "source_ids": [
+            "ds-raft"
+          ],
+          "question": "¿Por qué toda escritura confirmada en un clúster de consenso cuesta al menos una ida y vuelta?",
+          "answer": "El líder debe recibir respuesta de una mayoría de réplicas antes de informar de que la entrada está confirmada."
+        },
+        {
+          "id": "byzantine-agreement-need",
+          "type": "question",
+          "prerequisite_ids": [
+            "byzantine-fault",
+            "consensus-safety"
+          ],
+          "source_ids": [
+            "ds-byzantine"
+          ],
+          "question": "¿Cuándo es el acuerdo bizantino, y no el consenso tolerante a caídas, el requisito adecuado?",
+          "answer": "Cuando algunos participantes pueden estar comprometidos o tan defectuosos que envíen información contradictoria, no solo detenerse."
+        },
+        {
+          "id": "pbft-view-change",
+          "type": "question",
+          "prerequisite_ids": [
+            "byzantine-agreement-need",
+            "leader-election"
+          ],
+          "source_ids": [
+            "ds-pbft"
+          ],
+          "question": "¿Qué logra un cambio de vista en la tolerancia práctica a fallos bizantinos?",
+          "answer": "Sustituye a un primario en el que las réplicas correctas ya no confían para avanzar, y lleva al grupo a una vista nueva numerada."
+        },
+        {
+          "id": "signature-role",
+          "type": "question",
+          "prerequisite_ids": [
+            "byzantine-agreement-need"
+          ],
+          "source_ids": [
+            "ds-pbft"
+          ],
+          "question": "¿Por qué los protocolos bizantinos autentican criptográficamente los mensajes?",
+          "answer": "De lo contrario, un nodo defectuoso podría falsificar mensajes atribuidos a nodos correctos y romper el acuerdo."
+        },
+        {
+          "id": "atomic-commit",
+          "type": "term",
+          "prerequisite_ids": [
+            "consensus"
+          ],
+          "source_ids": [
+            "ds-transaction-commit"
+          ],
+          "term": "Confirmación atómica",
+          "question": "¿Cuál es el problema de la confirmación atómica?",
+          "answer": "Lograr que todos los participantes de una transacción la confirmen o la aborten todos."
+        },
+        {
+          "id": "commit-vs-consensus",
+          "type": "question",
+          "prerequisite_ids": [
+            "atomic-commit",
+            "consensus-safety"
+          ],
+          "source_ids": [
+            "ds-transaction-commit"
+          ],
+          "question": "¿En qué se diferencia la confirmación atómica del consenso corriente sobre un valor?",
+          "answer": "Cualquier participante puede vetar: el resultado debe ser abortar salvo que todos voten confirmar."
+        },
+        {
+          "id": "two-phase-commit",
+          "type": "term",
+          "prerequisite_ids": [
+            "atomic-commit"
+          ],
+          "source_ids": [
+            "ds-transaction-commit"
+          ],
+          "term": "Confirmación en dos fases",
+          "question": "¿Cuáles son las dos fases de la confirmación en dos fases?",
+          "answer": "Una fase de preparación que recoge los votos de todos los participantes y luego una fase que anuncia confirmar o abortar."
+        },
+        {
+          "id": "prepared-obligation",
+          "type": "question",
+          "prerequisite_ids": [
+            "two-phase-commit"
+          ],
+          "source_ids": [
+            "ds-transaction-commit"
+          ],
+          "question": "¿Qué ha prometido un participante al votar por confirmar en la fase de preparación?",
+          "answer": "Que puede confirmar si se le pide: debe mantener sus bloqueos y su estado recuperable hasta conocer la decisión."
+        },
+        {
+          "id": "coordinator-failure",
+          "type": "question",
+          "prerequisite_ids": [
+            "prepared-obligation"
+          ],
+          "source_ids": [
+            "ds-transaction-commit"
+          ],
+          "question": "¿Por qué se dice que la confirmación en dos fases se bloquea si el coordinador falla tras recoger los votos?",
+          "answer": "Los participantes preparados no pueden confirmar ni abortar por su cuenta, así que retienen recursos hasta recuperar la decisión."
+        },
+        {
+          "id": "paxos-commit",
+          "type": "question",
+          "prerequisite_ids": [
+            "coordinator-failure",
+            "consensus"
+          ],
+          "source_ids": [
+            "ds-transaction-commit"
+          ],
+          "question": "¿Cómo mejora la confirmación atómica sustituir el coordinador único por un grupo de consenso?",
+          "answer": "La decisión sobrevive a la pérdida de cualquier minoría de coordinadores, así que una sola caída no bloquea a los participantes preparados."
+        },
+        {
+          "id": "serializability",
+          "type": "term",
+          "prerequisite_ids": [
+            "atomic-commit"
+          ],
+          "source_ids": [
+            "ds-isolation-critique"
+          ],
+          "term": "Serializabilidad",
+          "question": "¿Qué exige la serializabilidad de las transacciones concurrentes?",
+          "answer": "Que su efecto conjunto sea igual al de algún orden en el que se hubieran ejecutado una tras otra."
+        },
+        {
+          "id": "serializability-vs-linearizability",
+          "type": "question",
+          "prerequisite_ids": [
+            "serializability",
+            "linearizability"
+          ],
+          "source_ids": [
+            "ds-jepsen"
+          ],
+          "question": "¿En qué se diferencian serializabilidad y linealizabilidad en cuanto a lo que ordenan?",
+          "answer": "La serializabilidad ordena transacciones completas sobre varios objetos; la linealizabilidad ordena operaciones de un solo objeto en tiempo real."
+        },
+        {
+          "id": "snapshot-isolation",
+          "type": "term",
+          "prerequisite_ids": [
+            "serializability"
+          ],
+          "source_ids": [
+            "ds-isolation-critique"
+          ],
+          "term": "Aislamiento de instantáneas",
+          "question": "¿Qué lee una transacción bajo aislamiento de instantáneas?",
+          "answer": "Una instantánea coherente de los datos confirmados en el momento de su inicio, sin ver confirmaciones posteriores."
+        },
+        {
+          "id": "write-skew",
+          "type": "term",
+          "prerequisite_ids": [
+            "snapshot-isolation"
+          ],
+          "source_ids": [
+            "ds-isolation-critique"
+          ],
+          "term": "Sesgo de escritura",
+          "question": "¿Qué es el sesgo de escritura?",
+          "answer": "Dos transacciones leen cada una una condición y luego escriben filas distintas, así que ambas confirman y juntas rompen la condición."
+        },
+        {
+          "id": "write-skew-example",
+          "type": "question",
+          "prerequisite_ids": [
+            "write-skew"
+          ],
+          "source_ids": [
+            "ds-isolation-critique"
+          ],
+          "question": "Dos médicos deben mantener al menos uno de guardia. Cada uno ve al otro de guardia y se quita él. ¿Qué falla?",
+          "answer": "Ambos confirman desde la misma instantánea y nadie queda de guardia; la regla se cumplía por separado, pero no en conjunto."
+        },
+        {
+          "id": "ssi-detection",
+          "type": "question",
+          "prerequisite_ids": [
+            "write-skew-example"
+          ],
+          "source_ids": [
+            "ds-ssi"
+          ],
+          "question": "¿Cómo evita el aislamiento de instantáneas serializable el sesgo de escritura sin bloquear las lecturas?",
+          "answer": "Registra las dependencias de lectura y escritura entre transacciones concurrentes y aborta una cuando forman un patrón no serializable."
+        },
+        {
+          "id": "optimistic-cost",
+          "type": "question",
+          "prerequisite_ids": [
+            "ssi-detection"
+          ],
+          "source_ids": [
+            "ds-ssi"
+          ],
+          "question": "¿Cuál es el coste de una estrategia optimista de control de concurrencia con alta contención?",
+          "answer": "Se hace trabajo y se desecha: las transacciones en conflicto se abortan y hay que reintentarlas."
+        },
+        {
+          "id": "saga",
+          "type": "term",
+          "prerequisite_ids": [
+            "two-phase-commit"
+          ],
+          "source_ids": [
+            "ds-sagas"
+          ],
+          "term": "Saga",
+          "question": "¿Qué es una saga?",
+          "answer": "Una transacción larga dividida en transacciones más pequeñas, cada una con una transacción compensadora que deshace su efecto."
+        },
+        {
+          "id": "saga-compensation",
+          "type": "question",
+          "prerequisite_ids": [
+            "saga"
+          ],
+          "source_ids": [
+            "ds-sagas"
+          ],
+          "question": "¿Cómo se recupera una saga cuando falla un paso posterior?",
+          "answer": "Ejecuta las transacciones compensadoras de los pasos completados, en orden inverso, en lugar de revertir una gran transacción."
+        },
+        {
+          "id": "saga-visibility",
+          "type": "question",
+          "prerequisite_ids": [
+            "saga-compensation",
+            "serializability"
+          ],
+          "source_ids": [
+            "ds-sagas"
+          ],
+          "question": "¿Qué garantía abandona una saga frente a una transacción atómica única?",
+          "answer": "El aislamiento: sus estados intermedios son visibles, así que otros procesos pueden observar efectos que luego se compensan."
+        },
+        {
+          "id": "compensation-design",
+          "type": "question",
+          "prerequisite_ids": [
+            "saga-compensation"
+          ],
+          "source_ids": [
+            "ds-sagas"
+          ],
+          "question": "¿Por qué una transacción compensadora no es simplemente la inversa de la operación original?",
+          "answer": "El mundo ha cambiado: una cancelación puede requerir una comisión, un aviso o un registro nuevo en lugar de borrar el historial."
+        },
+        {
+          "id": "idempotent-operation",
+          "type": "term",
+          "prerequisite_ids": [
+            "duplicate-delivery"
+          ],
+          "source_ids": [
+            "ds-rpc"
+          ],
+          "term": "Operación idempotente",
+          "question": "¿Qué es una operación idempotente?",
+          "answer": "Una cuya ejecución repetida con la misma entrada deja el mismo resultado que una sola ejecución."
+        },
+        {
+          "id": "idempotency-key",
+          "type": "term",
+          "prerequisite_ids": [
+            "idempotent-operation"
+          ],
+          "source_ids": [
+            "ds-outbox"
+          ],
+          "term": "Clave de idempotencia",
+          "question": "¿Qué es una clave de idempotencia?",
+          "answer": "Un identificador que el cliente aporta y el servidor guarda con el resultado, para que un reintento devuelva ese resultado en vez de actuar dos veces."
+        },
+        {
+          "id": "idempotency-example",
+          "type": "question",
+          "prerequisite_ids": [
+            "idempotency-key",
+            "timeout-uncertainty"
+          ],
+          "source_ids": [
+            "ds-outbox"
+          ],
+          "question": "Una solicitud de pago agota el tiempo de espera y el cliente reintenta con la misma clave de idempotencia. ¿Cuántos cargos deben producirse?",
+          "answer": "Uno. El servidor reconoce la clave y devuelve el resultado original en vez de cobrar de nuevo."
+        },
+        {
+          "id": "outbox-pattern",
+          "type": "term",
+          "prerequisite_ids": [
+            "idempotency-key",
+            "atomic-commit"
+          ],
+          "source_ids": [
+            "ds-outbox"
+          ],
+          "term": "Bandeja de salida transaccional",
+          "question": "¿Qué problema resuelve el patrón de bandeja de salida transaccional?",
+          "answer": "Actualizar una base de datos y publicar un mensaje de forma atómica, escribiendo primero el mensaje en la misma transacción de base de datos."
+        },
+        {
+          "id": "dual-write-problem",
+          "type": "question",
+          "prerequisite_ids": [
+            "outbox-pattern"
+          ],
+          "source_ids": [
+            "ds-outbox"
+          ],
+          "question": "¿Qué puede ocurrir si un servicio escribe en su base de datos y luego publica un evento sin una transacción común?",
+          "answer": "O la escritura se confirma sin publicar el evento, o se publica un evento de una escritura que falló."
+        },
+        {
+          "id": "outbox-delivery",
+          "type": "question",
+          "prerequisite_ids": [
+            "outbox-pattern",
+            "idempotent-operation"
+          ],
+          "source_ids": [
+            "ds-outbox"
+          ],
+          "question": "¿Por qué los consumidores de los mensajes de la bandeja de salida deben ser idempotentes?",
+          "answer": "El reenviador puede publicar un mensaje guardado más de una vez si se cae tras enviarlo y antes de marcarlo como enviado."
+        },
+        {
+          "id": "rpc",
+          "type": "term",
+          "prerequisite_ids": [
+            "message"
+          ],
+          "source_ids": [
+            "ds-rpc"
+          ],
+          "term": "Llamada a procedimiento remoto",
+          "question": "¿Qué es una llamada a procedimiento remoto?",
+          "answer": "Una llamada que parece local pero se ejecuta en otro nodo, con argumentos y resultados enviados como mensajes."
+        },
+        {
+          "id": "rpc-leaky-abstraction",
+          "type": "question",
+          "prerequisite_ids": [
+            "rpc",
+            "partial-failure"
+          ],
+          "source_ids": [
+            "ds-rpc"
+          ],
+          "question": "¿Qué fallo puede tener una llamada a procedimiento remoto que no puede tener una local?",
+          "answer": "La llamada puede fallar o agotar el tiempo de espera sin que quien llama sepa si el procedimiento remoto se ejecutó."
+        },
+        {
+          "id": "at-most-once",
+          "type": "term",
+          "prerequisite_ids": [
+            "rpc",
+            "timeout-uncertainty"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "term": "Entrega como máximo una vez",
+          "question": "¿Qué garantiza la entrega como máximo una vez?",
+          "answer": "Que un mensaje nunca se procesa dos veces, pero puede perderse y no procesarse nunca."
+        },
+        {
+          "id": "at-least-once",
+          "type": "term",
+          "prerequisite_ids": [
+            "at-most-once"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "term": "Entrega al menos una vez",
+          "question": "¿Qué garantiza la entrega al menos una vez?",
+          "answer": "Que un mensaje nunca se pierde, pero los reintentos pueden hacer que se procese más de una vez."
+        },
+        {
+          "id": "delivery-choice",
+          "type": "question",
+          "prerequisite_ids": [
+            "at-least-once"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "question": "¿Por qué la mayoría de los sistemas eligen la entrega al menos una vez en lugar de como máximo una vez?",
+          "answer": "Los duplicados pueden eliminarse con procesamiento idempotente, mientras que un mensaje perdido no se puede recuperar."
+        },
+        {
+          "id": "exactly-once-claim",
+          "type": "question",
+          "prerequisite_ids": [
+            "delivery-choice",
+            "idempotent-operation"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "question": "¿En qué sentido puede un sistema ofrecer procesamiento exactamente una vez?",
+          "answer": "Combinando entrega al menos una vez con deduplicación o escrituras transaccionales, de modo que las entregas repetidas surtan efecto una sola vez."
+        },
+        {
+          "id": "message-broker",
+          "type": "term",
+          "prerequisite_ids": [
+            "message"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "term": "Intermediario de mensajes",
+          "question": "¿Qué es un intermediario de mensajes (broker)?",
+          "answer": "Un servicio que acepta mensajes de los productores y los conserva hasta que los consumidores los leen."
+        },
+        {
+          "id": "broker-decoupling",
+          "type": "question",
+          "prerequisite_ids": [
+            "message-broker",
+            "partial-failure"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "question": "¿Cómo ayuda un intermediario entre dos servicios cuando el consumidor está caído?",
+          "answer": "Los mensajes se acumulan de forma duradera en el intermediario, así que el productor sigue trabajando y el consumidor se pone al día después."
+        },
+        {
+          "id": "log-partition",
+          "type": "term",
+          "prerequisite_ids": [
+            "message-broker",
+            "replicated-log"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "term": "Partición de registro",
+          "question": "¿Qué es una partición de un tema basado en registro?",
+          "answer": "Una secuencia de mensajes que solo se añade y que es la unidad de orden, replicación y consumo paralelo."
+        },
+        {
+          "id": "partition-ordering",
+          "type": "question",
+          "prerequisite_ids": [
+            "log-partition",
+            "reordering"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "question": "¿Qué garantía de orden ofrece un registro particionado entre particiones distintas?",
+          "answer": "Ninguna. El orden solo se garantiza dentro de una partición, así que los mensajes relacionados deben compartir clave de partición."
+        },
+        {
+          "id": "consumer-offset",
+          "type": "question",
+          "prerequisite_ids": [
+            "log-partition"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "question": "¿Qué registra el desplazamiento confirmado de un consumidor en una partición?",
+          "answer": "Hasta dónde ha procesado, para que un consumidor reiniciado continúe desde esa posición y no desde el principio."
+        },
+        {
+          "id": "offset-commit-order",
+          "type": "question",
+          "prerequisite_ids": [
+            "consumer-offset",
+            "at-least-once"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "question": "¿Por qué confirmar el desplazamiento antes de procesar un mensaje arriesga perder trabajo?",
+          "answer": "Una caída entre la confirmación y el procesamiento hace que el consumidor se salte ese mensaje al reiniciar."
+        },
+        {
+          "id": "backpressure",
+          "type": "term",
+          "prerequisite_ids": [
+            "throughput",
+            "message-broker"
+          ],
+          "source_ids": [
+            "ds-sre-overload"
+          ],
+          "term": "Contrapresión",
+          "question": "¿Qué es la contrapresión?",
+          "answer": "Una señal que hace que el productor reduzca su ritmo porque el consumidor o la cola no pueden absorber más trabajo."
+        },
+        {
+          "id": "unbounded-queue-risk",
+          "type": "question",
+          "prerequisite_ids": [
+            "backpressure",
+            "latency"
+          ],
+          "source_ids": [
+            "ds-sre-overload"
+          ],
+          "question": "¿Por qué es peligrosa una cola sin límite delante de un consumidor lento?",
+          "answer": "Oculta la sobrecarga mientras la latencia crece sin límite, y el trabajo almacenado puede ser inútil cuando por fin se atiende."
+        },
+        {
+          "id": "dead-letter-queue",
+          "type": "term",
+          "prerequisite_ids": [
+            "at-least-once"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "term": "Cola de mensajes fallidos",
+          "question": "¿Qué es una cola de mensajes fallidos?",
+          "answer": "Un destino aparte para los mensajes que fallan repetidamente al procesarse, de modo que dejen de bloquear el flujo principal."
+        },
+        {
+          "id": "poison-message",
+          "type": "question",
+          "prerequisite_ids": [
+            "dead-letter-queue"
+          ],
+          "source_ids": [
+            "ds-kafka-design"
+          ],
+          "question": "¿Qué efecto tiene un mensaje que siempre falla al procesarse en una partición ordenada?",
+          "answer": "Bloquea todos los mensajes posteriores de esa partición hasta que se omite o se desvía."
+        },
+        {
+          "id": "change-data-capture",
+          "type": "term",
+          "prerequisite_ids": [
+            "log-partition"
+          ],
+          "source_ids": [
+            "ds-debezium"
+          ],
+          "term": "Captura de cambios de datos",
+          "question": "¿Qué es la captura de cambios de datos?",
+          "answer": "Leer los cambios confirmados de una base de datos desde su registro de transacciones y publicarlos como un flujo de eventos."
+        },
+        {
+          "id": "cdc-benefit",
+          "type": "question",
+          "prerequisite_ids": [
+            "change-data-capture",
+            "dual-write-problem"
+          ],
+          "source_ids": [
+            "ds-debezium"
+          ],
+          "question": "¿Por qué la captura de cambios de datos evita el problema de la doble escritura?",
+          "answer": "Los eventos se derivan del registro de transacciones confirmado, así que ningún evento existe sin su cambio confirmado."
+        },
+        {
+          "id": "event-time",
+          "type": "term",
+          "prerequisite_ids": [
+            "message"
+          ],
+          "source_ids": [
+            "ds-dataflow"
+          ],
+          "term": "Tiempo del evento",
+          "question": "¿Qué es el tiempo del evento en el procesamiento de flujos?",
+          "answer": "El momento en que el evento ocurrió realmente, frente al momento en que el sistema lo procesó."
+        },
+        {
+          "id": "out-of-order-arrival",
+          "type": "question",
+          "prerequisite_ids": [
+            "event-time",
+            "reordering"
+          ],
+          "source_ids": [
+            "ds-dataflow"
+          ],
+          "question": "¿Por qué los eventos llegan desordenados respecto al tiempo del evento en una tubería distribuida?",
+          "answer": "Viajan por rutas distintas con retardos distintos, y las fuentes pueden desconectarse y enviar eventos antiguos más tarde."
+        },
+        {
+          "id": "watermark",
+          "type": "term",
+          "prerequisite_ids": [
+            "out-of-order-arrival"
+          ],
+          "source_ids": [
+            "ds-dataflow"
+          ],
+          "term": "Marca de agua",
+          "question": "¿Qué afirma una marca de agua en una tubería de flujos?",
+          "answer": "Que ya no se esperan eventos con tiempos de evento anteriores, así que una ventana puede cerrarse y emitirse."
+        },
+        {
+          "id": "watermark-tradeoff",
+          "type": "question",
+          "prerequisite_ids": [
+            "watermark"
+          ],
+          "source_ids": [
+            "ds-dataflow"
+          ],
+          "question": "¿Cuál es el compromiso al avanzar la marca de agua de forma agresiva?",
+          "answer": "Los resultados se emiten antes, pero se pierden eventos tardíos; esperar más da más completitud y más retraso."
+        },
+        {
+          "id": "sharding",
+          "type": "term",
+          "prerequisite_ids": [
+            "scalability"
+          ],
+          "source_ids": [
+            "ds-dynamo-partitioning"
+          ],
+          "term": "Particionado horizontal",
+          "question": "¿Qué es el particionado horizontal (sharding)?",
+          "answer": "Dividir un conjunto de datos entre nodos para que cada nodo almacene y sirva solo parte de las claves."
+        },
+        {
+          "id": "sharding-vs-replication",
+          "type": "question",
+          "prerequisite_ids": [
+            "sharding",
+            "replication"
+          ],
+          "source_ids": [
+            "ds-dynamo-partitioning"
+          ],
+          "question": "¿Cómo abordan problemas distintos el particionado y la replicación?",
+          "answer": "El particionado añade capacidad dividiendo los datos; la replicación añade tolerancia a fallos duplicándolos."
+        },
+        {
+          "id": "range-partitioning",
+          "type": "term",
+          "prerequisite_ids": [
+            "sharding"
+          ],
+          "source_ids": [
+            "ds-dynamo-partitioning"
+          ],
+          "term": "Particionado por rangos",
+          "question": "¿Qué es el particionado por rangos?",
+          "answer": "Asignar a cada nodo un intervalo contiguo del orden de las claves, lo que mantiene locales los recorridos por rango."
+        },
+        {
+          "id": "hash-partitioning",
+          "type": "term",
+          "prerequisite_ids": [
+            "range-partitioning"
+          ],
+          "source_ids": [
+            "ds-dynamo-partitioning"
+          ],
+          "term": "Particionado por hash",
+          "question": "¿Qué es el particionado por hash?",
+          "answer": "Asignar una clave a un nodo aplicándole una función hash, lo que separa claves vecinas."
+        },
+        {
+          "id": "partitioning-choice",
+          "type": "question",
+          "prerequisite_ids": [
+            "hash-partitioning",
+            "range-partitioning"
+          ],
+          "source_ids": [
+            "ds-dynamo-partitioning"
+          ],
+          "question": "¿Qué esquema de particionado conviene a consultas que recorren un intervalo de tiempo, y por qué?",
+          "answer": "El particionado por rangos de tiempo, porque las claves recorridas son contiguas y caen en pocos nodos."
+        },
+        {
+          "id": "hotspot",
+          "type": "term",
+          "prerequisite_ids": [
+            "sharding"
+          ],
+          "source_ids": [
+            "ds-consistent-hashing"
+          ],
+          "term": "Punto caliente",
+          "question": "¿Qué es un punto caliente en un sistema particionado?",
+          "answer": "Una partición que recibe una proporción desmedida del tráfico, lo que limita el rendimiento pese a la capacidad total."
+        },
+        {
+          "id": "hotspot-example",
+          "type": "question",
+          "prerequisite_ids": [
+            "hotspot",
+            "hash-partitioning"
+          ],
+          "source_ids": [
+            "ds-consistent-hashing"
+          ],
+          "question": "Un artículo muy popular se indexa por su identificador de producto. ¿Por qué añadir nodos no alivia su carga?",
+          "answer": "Todas las solicitudes de esa clave se asignan a la misma partición, así que solo ese nodo la atiende."
+        },
+        {
+          "id": "consistent-hashing",
+          "type": "term",
+          "prerequisite_ids": [
+            "hash-partitioning"
+          ],
+          "source_ids": [
+            "ds-consistent-hashing"
+          ],
+          "term": "Hashing consistente",
+          "question": "¿Qué problema resuelve el hashing consistente?",
+          "answer": "Que añadir o quitar un nodo mueva solo una pequeña parte de las claves en lugar de reasignar casi todas."
+        },
+        {
+          "id": "modulo-rehash",
+          "type": "question",
+          "prerequisite_ids": [
+            "consistent-hashing"
+          ],
+          "source_ids": [
+            "ds-consistent-hashing"
+          ],
+          "question": "Si las claves se asignan por el hash módulo el número de nodos, ¿qué ocurre al añadir un nodo?",
+          "answer": "Cambia el divisor, así que la mayoría de las claves se asignan a otro nodo y hay que mover casi todos los datos."
+        },
+        {
+          "id": "virtual-node",
+          "type": "term",
+          "prerequisite_ids": [
+            "consistent-hashing"
+          ],
+          "source_ids": [
+            "ds-dynamo-partitioning"
+          ],
+          "term": "Nodo virtual",
+          "question": "¿Qué es un nodo virtual en el hashing consistente?",
+          "answer": "Una de varias posiciones del anillo que posee el mismo nodo físico, para repartir la carga y los rangos de claves más uniformemente."
+        },
+        {
+          "id": "virtual-node-benefit",
+          "type": "question",
+          "prerequisite_ids": [
+            "virtual-node"
+          ],
+          "source_ids": [
+            "ds-dynamo-partitioning"
+          ],
+          "question": "¿Por qué los nodos virtuales facilitan absorber la carga de un nodo que se va?",
+          "answer": "Sus muchos rangos pequeños los asumen muchos nodos distintos en lugar de un único sucesor."
+        },
+        {
+          "id": "rebalancing",
+          "type": "term",
+          "prerequisite_ids": [
+            "virtual-node"
+          ],
+          "source_ids": [
+            "ds-dynamo-partitioning"
+          ],
+          "term": "Reequilibrado",
+          "question": "¿Qué es el reequilibrado en un almacén particionado?",
+          "answer": "Mover rangos de claves entre nodos para que el almacenamiento y el tráfico sigan repartidos cuando cambia la composición."
+        },
+        {
+          "id": "rebalancing-cost",
+          "type": "question",
+          "prerequisite_ids": [
+            "rebalancing",
+            "backpressure"
+          ],
+          "source_ids": [
+            "ds-dynamo-antientropy"
+          ],
+          "question": "¿Por qué debe limitarse el ritmo del reequilibrado?",
+          "answer": "Copiar datos compite con el tráfico real por red y disco, así que un movimiento sin freno degrada el servicio."
+        },
+        {
+          "id": "service-discovery",
+          "type": "term",
+          "prerequisite_ids": [
+            "node",
+            "membership-change"
+          ],
+          "source_ids": [
+            "ds-sre-lb"
+          ],
+          "term": "Descubrimiento de servicios",
+          "question": "¿Qué proporciona el descubrimiento de servicios a un cliente?",
+          "answer": "El conjunto actual de puntos finales sanos de un servicio, para que los clientes no mantengan direcciones fijas."
+        },
+        {
+          "id": "load-balancing",
+          "type": "term",
+          "prerequisite_ids": [
+            "service-discovery",
+            "throughput"
+          ],
+          "source_ids": [
+            "ds-sre-lb"
+          ],
+          "term": "Balanceo de carga",
+          "question": "¿Qué decide un balanceador de carga?",
+          "answer": "Qué instancia del servicio debe atender cada solicitud entrante."
+        },
+        {
+          "id": "round-robin-weakness",
+          "type": "question",
+          "prerequisite_ids": [
+            "load-balancing",
+            "slow-node"
+          ],
+          "source_ids": [
+            "ds-sre-lb"
+          ],
+          "question": "¿Por qué el balanceo por turnos puede funcionar mal cuando las solicitudes tienen costes distintos?",
+          "answer": "Ignora cuán ocupado está cada servidor, así que las solicitudes costosas pueden acumularse en una instancia ya cargada."
+        },
+        {
+          "id": "least-loaded-cost",
+          "type": "question",
+          "prerequisite_ids": [
+            "round-robin-weakness"
+          ],
+          "source_ids": [
+            "ds-power-of-two"
+          ],
+          "question": "¿Cuál es el inconveniente de elegir siempre el servidor menos cargado?",
+          "answer": "Exige conocer la carga actual de todos los servidores, algo costoso de recopilar y que se desactualiza rápido."
+        },
+        {
+          "id": "power-of-two-choices",
+          "type": "question",
+          "prerequisite_ids": [
+            "least-loaded-cost"
+          ],
+          "source_ids": [
+            "ds-power-of-two"
+          ],
+          "question": "¿Qué logra muestrear dos servidores al azar y elegir el menos cargado?",
+          "answer": "Casi todo el beneficio de enrutar al menos cargado sin apenas coordinación, reduciendo mucho las colas más largas."
+        },
+        {
+          "id": "cache",
+          "type": "term",
+          "prerequisite_ids": [
+            "latency"
+          ],
+          "source_ids": [
+            "ds-caching"
+          ],
+          "term": "Caché",
+          "question": "¿Qué almacena una caché?",
+          "answer": "Una copia de un resultado ya calculado u obtenido, guardada cerca de quien la pide para responder más rápido a las repeticiones."
+        },
+        {
+          "id": "cache-modality-shift",
+          "type": "question",
+          "prerequisite_ids": [
+            "cache",
+            "throughput"
+          ],
+          "source_ids": [
+            "ds-caching"
+          ],
+          "question": "¿Por qué es frágil un servicio que depende de una tasa de acierto de caché alta?",
+          "answer": "Si la caché se vacía, todas las solicitudes llegan al servicio de fondo a la vez, y este nunca se dimensionó para esa carga."
+        },
+        {
+          "id": "thundering-herd",
+          "type": "term",
+          "prerequisite_ids": [
+            "cache-modality-shift"
+          ],
+          "source_ids": [
+            "ds-caching"
+          ],
+          "term": "Estampida",
+          "question": "¿Qué es una estampida ante un fallo de caché?",
+          "answer": "Muchas solicitudes concurrentes de la misma clave caducada que recalculan el valor todas a la vez."
+        },
+        {
+          "id": "herd-mitigation",
+          "type": "question",
+          "prerequisite_ids": [
+            "thundering-herd"
+          ],
+          "source_ids": [
+            "ds-caching"
+          ],
+          "question": "¿Qué mecanismo evita el recálculo duplicado cuando caduca una entrada de caché popular?",
+          "answer": "Dejar que una sola solicitud recalcule mientras las demás esperan o sirven el valor anterior."
+        },
+        {
+          "id": "cache-staleness",
+          "type": "question",
+          "prerequisite_ids": [
+            "cache",
+            "lease"
+          ],
+          "source_ids": [
+            "ds-caching"
+          ],
+          "question": "¿Qué compromiso establece el tiempo de vida de una entrada de caché?",
+          "answer": "Frescura frente a carga: una vida más larga implica menos llamadas al servicio de fondo y una ventana mayor de respuestas obsoletas."
+        },
+        {
+          "id": "retry",
+          "type": "term",
+          "prerequisite_ids": [
+            "timeout-uncertainty",
+            "idempotent-operation"
+          ],
+          "source_ids": [
+            "ds-timeouts-retries"
+          ],
+          "term": "Reintento",
+          "question": "¿Qué es un reintento?",
+          "answer": "Volver a enviar una solicitud fallida con la esperanza de que el fallo fuera transitorio."
+        },
+        {
+          "id": "retry-safety",
+          "type": "question",
+          "prerequisite_ids": [
+            "retry"
+          ],
+          "source_ids": [
+            "ds-timeouts-retries"
+          ],
+          "question": "¿Qué propiedad debe tener una operación para que un cliente pueda reintentarla automáticamente?",
+          "answer": "Idempotencia, o una clave de deduplicación en el servidor, para que los intentos repetidos no dupliquen su efecto."
+        },
+        {
+          "id": "retry-storm",
+          "type": "question",
+          "prerequisite_ids": [
+            "retry",
+            "cascading-failure"
+          ],
+          "source_ids": [
+            "ds-timeouts-retries"
+          ],
+          "question": "¿Por qué los reintentos inmediatos pueden convertir una sobrecarga breve en una caída sostenida?",
+          "answer": "Añaden carga justo cuando el servicio ya está saturado, así que nunca se recupera lo suficiente para vaciar su cola."
+        },
+        {
+          "id": "retry-amplification",
+          "type": "question",
+          "prerequisite_ids": [
+            "retry-storm"
+          ],
+          "source_ids": [
+            "ds-timeouts-retries"
+          ],
+          "question": "Cada una de tres capas apiladas reintenta tres veces una llamada fallida. ¿Cuántos intentos puede provocar una sola llamada del cliente?",
+          "answer": "Veintisiete: 3 × 3 × 3, porque cada capa multiplica los intentos de la capa inferior."
+        },
+        {
+          "id": "retry-budget",
+          "type": "question",
+          "prerequisite_ids": [
+            "retry-amplification"
+          ],
+          "source_ids": [
+            "ds-timeouts-retries"
+          ],
+          "question": "¿Cómo limita un presupuesto de reintentos esa amplificación?",
+          "answer": "Limita los reintentos a una fracción del tráfico normal, así que un fallo generalizado no puede multiplicar la carga total."
+        },
+        {
+          "id": "exponential-backoff",
+          "type": "term",
+          "prerequisite_ids": [
+            "retry-storm"
+          ],
+          "source_ids": [
+            "ds-backoff-jitter"
+          ],
+          "term": "Retroceso exponencial",
+          "question": "¿Qué es el retroceso exponencial?",
+          "answer": "Duplicar la espera antes de cada reintento sucesivo, de modo que los fallos repetidos generen una presión rápidamente decreciente."
+        },
+        {
+          "id": "backoff-example",
+          "type": "question",
+          "prerequisite_ids": [
+            "exponential-backoff"
+          ],
+          "source_ids": [
+            "ds-backoff-jitter"
+          ],
+          "question": "Un cliente espera 100 ms antes del primer reintento y duplica cada vez. ¿Cuánto espera antes del cuarto reintento?",
+          "answer": "800 ms: 100 ms × 2³."
+        },
+        {
+          "id": "jitter",
+          "type": "term",
+          "prerequisite_ids": [
+            "exponential-backoff"
+          ],
+          "source_ids": [
+            "ds-backoff-jitter"
+          ],
+          "term": "Fluctuación aleatoria",
+          "question": "¿Qué es la fluctuación aleatoria en una planificación de reintentos?",
+          "answer": "Aleatorizar cada espera para que los clientes que fallaron juntos no reintenten en el mismo instante."
+        },
+        {
+          "id": "jitter-cloze",
+          "type": "cloze",
+          "prerequisite_ids": [
+            "jitter"
+          ],
+          "source_ids": [
+            "ds-backoff-jitter"
+          ],
+          "question": "Completa la razón para añadir fluctuación aleatoria al retroceso exponencial.",
+          "text": "Sin fluctuación, los clientes que fallaron en el mismo momento reintentan de forma {{blank}} y recrean el pico de carga original.",
+          "answer": "sincronizada"
+        },
+        {
+          "id": "circuit-breaker",
+          "type": "term",
+          "prerequisite_ids": [
+            "retry-storm",
+            "failure-detector"
+          ],
+          "source_ids": [
+            "ds-circuit-breaker"
+          ],
+          "term": "Cortacircuitos",
+          "question": "¿Qué hace un cortacircuitos cuando una dependencia sigue fallando?",
+          "answer": "Deja de enviarle solicitudes durante un tiempo y las falla de inmediato; luego envía una solicitud de prueba para comprobar la recuperación."
+        },
+        {
+          "id": "circuit-breaker-states",
+          "type": "question",
+          "prerequisite_ids": [
+            "circuit-breaker"
+          ],
+          "source_ids": [
+            "ds-circuit-breaker"
+          ],
+          "question": "¿Qué hace el estado semiabierto de un cortacircuitos?",
+          "answer": "Admite un número limitado de solicitudes de prueba para ver si la dependencia se recuperó, sin reanudar todo el tráfico."
+        },
+        {
+          "id": "fail-fast-benefit",
+          "type": "question",
+          "prerequisite_ids": [
+            "circuit-breaker",
+            "latency"
+          ],
+          "source_ids": [
+            "ds-circuit-breaker"
+          ],
+          "question": "¿Por qué es mejor fallar rápido que esperar un tiempo de espera en una dependencia que se sabe caída?",
+          "answer": "Quien llama libera de inmediato su hilo o conexión en lugar de acumular trabajo bloqueado y agotar el tiempo de todos modos."
+        },
+        {
+          "id": "bulkhead",
+          "type": "term",
+          "prerequisite_ids": [
+            "cascading-failure"
+          ],
+          "source_ids": [
+            "ds-sre-cascading"
+          ],
+          "term": "Aislamiento por compartimentos",
+          "question": "¿Qué es el aislamiento por compartimentos?",
+          "answer": "Dar a cada dependencia o clase de trabajo su propio conjunto limitado de recursos para que ninguna agote todo el servicio."
+        },
+        {
+          "id": "load-shedding",
+          "type": "term",
+          "prerequisite_ids": [
+            "backpressure",
+            "cascading-failure"
+          ],
+          "source_ids": [
+            "ds-load-shedding"
+          ],
+          "term": "Descarte de carga",
+          "question": "¿Qué es el descarte de carga?",
+          "answer": "Rechazar rápidamente las solicitudes excedentes para que las aceptadas aún puedan atenderse dentro de sus plazos."
+        },
+        {
+          "id": "shedding-vs-queueing",
+          "type": "question",
+          "prerequisite_ids": [
+            "load-shedding",
+            "unbounded-queue-risk"
+          ],
+          "source_ids": [
+            "ds-load-shedding"
+          ],
+          "question": "¿Por qué es mejor rechazar una solicitud que ponerla en cola cuando el servicio supera su capacidad?",
+          "answer": "Una solicitud en cola sigue consumiendo recursos y puede responderse cuando quien llamó ya se rindió, desperdiciando el trabajo."
+        },
+        {
+          "id": "priority-shedding",
+          "type": "question",
+          "prerequisite_ids": [
+            "load-shedding"
+          ],
+          "source_ids": [
+            "ds-load-shedding"
+          ],
+          "question": "¿Cómo mejora la priorización de solicitudes el descarte de carga?",
+          "answer": "Se descarta primero el tráfico de menor valor, así que las solicitudes críticas siguen funcionando durante la sobrecarga."
+        },
+        {
+          "id": "rate-limit",
+          "type": "term",
+          "prerequisite_ids": [
+            "load-shedding"
+          ],
+          "source_ids": [
+            "ds-sre-overload"
+          ],
+          "term": "Límite de tasa",
+          "question": "¿Qué impone un límite de tasa?",
+          "answer": "Un número máximo de solicitudes que un cliente puede hacer por unidad de tiempo; el exceso se rechaza o se retrasa."
+        },
+        {
+          "id": "rate-limit-example",
+          "type": "question",
+          "prerequisite_ids": [
+            "rate-limit"
+          ],
+          "source_ids": [
+            "ds-sre-overload"
+          ],
+          "question": "Un cliente tiene un límite de 100 solicitudes por segundo y envía 150 en un segundo. ¿Cuántas se rechazan?",
+          "answer": "Cincuenta: las 50 solicitudes que exceden las 100 permitidas."
+        },
+        {
+          "id": "graceful-degradation",
+          "type": "question",
+          "prerequisite_ids": [
+            "load-shedding",
+            "cache"
+          ],
+          "source_ids": [
+            "ds-sre-cascading"
+          ],
+          "question": "¿Qué significa degradación elegante para un servicio cuyo motor de recomendaciones está caído?",
+          "answer": "Que sigue devolviendo la página con una lista por omisión o en caché en lugar de fallar toda la solicitud."
+        },
+        {
+          "id": "hedged-request",
+          "type": "term",
+          "prerequisite_ids": [
+            "tail-latency",
+            "slow-node"
+          ],
+          "source_ids": [
+            "ds-tail-at-scale"
+          ],
+          "term": "Solicitud cubierta",
+          "question": "¿Qué es una solicitud cubierta (hedged request)?",
+          "answer": "Enviar la misma solicitud a una segunda réplica tras un breve retardo y usar la respuesta que llegue primero."
+        },
+        {
+          "id": "hedge-cost",
+          "type": "question",
+          "prerequisite_ids": [
+            "hedged-request",
+            "throughput"
+          ],
+          "source_ids": [
+            "ds-tail-at-scale"
+          ],
+          "question": "¿Por qué una solicitud cubierta se emite tras un retardo y no de inmediato?",
+          "answer": "Esperar hasta que el primer intento parezca lento mantiene la carga adicional en una fracción pequeña de las solicitudes."
+        },
+        {
+          "id": "fanout-amplification",
+          "type": "question",
+          "prerequisite_ids": [
+            "tail-latency",
+            "percentile"
+          ],
+          "source_ids": [
+            "ds-tail-at-scale"
+          ],
+          "question": "¿Por qué una solicitud que se reparte entre muchos servicios tarda más que la respuesta típica de cualquiera de ellos?",
+          "answer": "Debe esperar la respuesta más lenta, así que la probabilidad de encontrar al menos un servicio lento crece con el reparto."
+        },
+        {
+          "id": "fanout-diagram",
+          "type": "image",
+          "prerequisite_ids": [
+            "fanout-amplification"
+          ],
+          "source_ids": [
+            "ds-tail-at-scale"
+          ],
+          "question": "En el diagrama, ¿cuál es la probabilidad de que la solicitud repartida espere más de 100 ms?",
+          "image": "/img/knowledge/ds-fanout-diagram.svg",
+          "alt": "Una solicitud se reparte entre 10 servicios independientes y espera todas las respuestas. Cada servicio supera los 100 ms en 1 de cada 100 solicitudes.",
+          "answer": "Cerca del 9,6 %: la solicitud es rápida solo si los diez lo son, y 1 − 0,99¹⁰ ≈ 0,096."
+        },
+        {
+          "id": "fanout-mitigation",
+          "type": "question",
+          "prerequisite_ids": [
+            "fanout-diagram",
+            "hedged-request"
+          ],
+          "source_ids": [
+            "ds-tail-at-scale"
+          ],
+          "question": "¿Qué dos técnicas reducen la cola de una solicitud repartida?",
+          "answer": "Cubrir las subsolicitudes lentas con otra réplica y devolver un resultado parcial cuando un servicio se retrasa."
+        },
+        {
+          "id": "sli",
+          "type": "term",
+          "prerequisite_ids": [
+            "percentile",
+            "availability-property"
+          ],
+          "source_ids": [
+            "ds-sre-slo"
+          ],
+          "term": "Indicador de nivel de servicio",
+          "question": "¿Qué es un indicador de nivel de servicio?",
+          "answer": "Una cantidad medida que describe la calidad del servicio, como la fracción de solicitudes atendidas con éxito dentro de un objetivo de latencia."
+        },
+        {
+          "id": "slo",
+          "type": "term",
+          "prerequisite_ids": [
+            "sli"
+          ],
+          "source_ids": [
+            "ds-sre-slo"
+          ],
+          "term": "Objetivo de nivel de servicio",
+          "question": "¿Qué es un objetivo de nivel de servicio?",
+          "answer": "Un valor o rango objetivo para un indicador de nivel de servicio durante un periodo declarado."
+        },
+        {
+          "id": "error-budget",
+          "type": "term",
+          "prerequisite_ids": [
+            "slo"
+          ],
+          "source_ids": [
+            "ds-sre-risk"
+          ],
+          "term": "Presupuesto de error",
+          "question": "¿Qué es un presupuesto de error?",
+          "answer": "La cantidad de falta de fiabilidad que permite un objetivo y que puede gastarse en cambios y riesgos."
+        },
+        {
+          "id": "error-budget-example",
+          "type": "question",
+          "prerequisite_ids": [
+            "error-budget"
+          ],
+          "source_ids": [
+            "ds-sre-risk"
+          ],
+          "question": "Un objetivo de 99,9 % de disponibilidad en un mes de 30 días permite cuánto tiempo de caída?",
+          "answer": "Unos 43 minutos: el 0,1 % de 43 200 minutos."
+        },
+        {
+          "id": "budget-use",
+          "type": "question",
+          "prerequisite_ids": [
+            "error-budget-example"
+          ],
+          "source_ids": [
+            "ds-sre-risk"
+          ],
+          "question": "¿Cómo convierte un presupuesto de error la fiabilidad en una regla de decisión?",
+          "answer": "Mientras quede presupuesto, pueden lanzarse cambios arriesgados; cuando se agota, el trabajo se centra en la fiabilidad hasta recuperarlo."
+        },
+        {
+          "id": "hundred-percent",
+          "type": "question",
+          "prerequisite_ids": [
+            "slo"
+          ],
+          "source_ids": [
+            "ds-sre-risk"
+          ],
+          "question": "¿Por qué un objetivo de disponibilidad del 100 % es un objetivo equivocado para un servicio distribuido?",
+          "answer": "Es inalcanzable con dependencias y redes de por medio, y perseguirlo bloquea todo cambio sin beneficio visible para el usuario."
+        },
+        {
+          "id": "distributed-trace",
+          "type": "term",
+          "prerequisite_ids": [
+            "rpc",
+            "latency"
+          ],
+          "source_ids": [
+            "ds-dapper"
+          ],
+          "term": "Traza distribuida",
+          "question": "¿Qué es una traza distribuida?",
+          "answer": "Un registro del recorrido de una solicitud por los servicios, formado por tramos cronometrados unidos por un identificador común."
+        },
+        {
+          "id": "trace-propagation",
+          "type": "question",
+          "prerequisite_ids": [
+            "distributed-trace"
+          ],
+          "source_ids": [
+            "ds-dapper"
+          ],
+          "question": "¿Qué debe hacer cada servicio para que el trazado funcione en una cadena de llamadas?",
+          "answer": "Propagar los identificadores de traza con cada solicitud saliente, para que los tramos se unan en un solo árbol."
+        },
+        {
+          "id": "trace-value",
+          "type": "question",
+          "prerequisite_ids": [
+            "distributed-trace",
+            "fanout-amplification"
+          ],
+          "source_ids": [
+            "ds-dapper"
+          ],
+          "question": "¿Qué pregunta responde una traza que las métricas por servicio no pueden responder?",
+          "answer": "Dónde pasó realmente su tiempo una solicitud lenta concreta a lo largo de los servicios."
+        },
+        {
+          "id": "sampling-tradeoff",
+          "type": "question",
+          "prerequisite_ids": [
+            "distributed-trace",
+            "throughput"
+          ],
+          "source_ids": [
+            "ds-dapper"
+          ],
+          "question": "¿Por qué se usa el muestreo de trazas en sistemas de mucho tráfico?",
+          "answer": "Registrar todas las solicitudes cuesta demasiado almacenamiento y sobrecarga, y una muestra ya caracteriza el comportamiento."
+        },
+        {
+          "id": "client-side-measurement",
+          "type": "question",
+          "prerequisite_ids": [
+            "sli",
+            "distributed-trace"
+          ],
+          "source_ids": [
+            "ds-sre-monitoring"
+          ],
+          "question": "¿Por qué la métrica de latencia de un servicio puede parecer sana mientras los usuarios ven fallos?",
+          "answer": "Omite lo que ocurre fuera del servidor: colas, pérdidas de red, reintentos y errores del balanceador de carga."
+        },
+        {
+          "id": "rolling-upgrade",
+          "type": "term",
+          "prerequisite_ids": [
+            "membership-change"
+          ],
+          "source_ids": [
+            "ds-canary"
+          ],
+          "term": "Actualización progresiva",
+          "question": "¿Qué es una actualización progresiva?",
+          "answer": "Sustituir las instancias por una versión nueva unas pocas a la vez, de modo que el servicio siga disponible todo el tiempo."
+        },
+        {
+          "id": "mixed-version-state",
+          "type": "question",
+          "prerequisite_ids": [
+            "rolling-upgrade"
+          ],
+          "source_ids": [
+            "ds-protobuf"
+          ],
+          "question": "¿Qué propiedad debe tener un formato de mensaje para que una actualización progresiva sea segura?",
+          "answer": "Compatibilidad en ambos sentidos: las instancias antiguas deben tolerar los mensajes nuevos y las nuevas leer los antiguos."
+        },
+        {
+          "id": "field-removal-rule",
+          "type": "question",
+          "prerequisite_ids": [
+            "mixed-version-state"
+          ],
+          "source_ids": [
+            "ds-protobuf"
+          ],
+          "question": "¿Por qué nunca debe reutilizarse el número de un campo eliminado para un campo nuevo?",
+          "answer": "Un emisor antiguo puede seguir usando ese número, así que el lector nuevo interpretaría su valor como el campo nuevo."
+        },
+        {
+          "id": "two-phase-rollout",
+          "type": "question",
+          "prerequisite_ids": [
+            "mixed-version-state"
+          ],
+          "source_ids": [
+            "ds-protobuf"
+          ],
+          "question": "¿Por qué un cambio de formato se despliega normalmente primero como soporte de lectura y después de escritura?",
+          "answer": "Así todas las instancias entienden la forma nueva antes de que alguna empiece a producirla."
+        },
+        {
+          "id": "canary-release",
+          "type": "term",
+          "prerequisite_ids": [
+            "rolling-upgrade",
+            "sli"
+          ],
+          "source_ids": [
+            "ds-canary"
+          ],
+          "term": "Lanzamiento canario",
+          "question": "¿Qué es un lanzamiento canario?",
+          "answer": "Exponer una versión nueva a una porción pequeña del tráfico y comparar su comportamiento medido con el de la versión actual."
+        },
+        {
+          "id": "canary-limits",
+          "type": "question",
+          "prerequisite_ids": [
+            "canary-release"
+          ],
+          "source_ids": [
+            "ds-canary"
+          ],
+          "question": "¿Qué tipo de defecto suele pasar inadvertido en un canario pequeño?",
+          "answer": "Uno que solo aparece a escala completa o en casos raros, porque la muestra puede ser demasiado pequeña para mostrarlo."
+        },
+        {
+          "id": "testing-difficulty",
+          "type": "question",
+          "prerequisite_ids": [
+            "partial-failure",
+            "concurrent-events"
+          ],
+          "source_ids": [
+            "ds-fdb"
+          ],
+          "question": "¿Por qué los errores de los sistemas distribuidos son difíciles de reproducir con pruebas ordinarias?",
+          "answer": "Dependen de entrelazados y de momentos de fallo concretos que una ejecución de prueba normal rara vez produce."
+        },
+        {
+          "id": "deterministic-simulation",
+          "type": "term",
+          "prerequisite_ids": [
+            "testing-difficulty"
+          ],
+          "source_ids": [
+            "ds-fdb"
+          ],
+          "term": "Pruebas por simulación determinista",
+          "question": "¿Qué son las pruebas por simulación determinista?",
+          "answer": "Ejecutar el código real contra tiempo, red y disco simulados con fallos inyectados, de modo que cualquier fallo pueda reproducirse igual."
+        },
+        {
+          "id": "simulation-benefit",
+          "type": "question",
+          "prerequisite_ids": [
+            "deterministic-simulation"
+          ],
+          "source_ids": [
+            "ds-fdb"
+          ],
+          "question": "¿Por qué el determinismo importa más que el número de fallos inyectados?",
+          "answer": "Sin él, un error descubierto no puede reproducirse, así que no puede diagnosticarse ni confirmarse su corrección."
+        },
+        {
+          "id": "simulation-limit",
+          "type": "question",
+          "prerequisite_ids": [
+            "simulation-benefit"
+          ],
+          "source_ids": [
+            "ds-fdb"
+          ],
+          "question": "¿Qué clase de problema no revela de forma fiable la simulación?",
+          "answer": "Los problemas de rendimiento, porque la temporización simulada no reproduce el comportamiento real de los recursos."
+        },
+        {
+          "id": "model-checking",
+          "type": "term",
+          "prerequisite_ids": [
+            "consensus-safety"
+          ],
+          "source_ids": [
+            "ds-formal-methods"
+          ],
+          "term": "Verificación de modelos",
+          "question": "¿Qué hace la verificación de modelos de un diseño?",
+          "answer": "Explora los estados alcanzables de una especificación precisa para encontrar un comportamiento que viole una propiedad declarada."
+        },
+        {
+          "id": "specification-value",
+          "type": "question",
+          "prerequisite_ids": [
+            "model-checking"
+          ],
+          "source_ids": [
+            "ds-formal-methods"
+          ],
+          "question": "¿Qué defectos detecta la verificación de una especificación que la revisión de código suele omitir?",
+          "answer": "Errores de diseño sutiles que requieren muchos pasos poco frecuentes, porque el verificador explora entrelazados que nadie enumera a mano."
+        },
+        {
+          "id": "specification-gap",
+          "type": "question",
+          "prerequisite_ids": [
+            "specification-value"
+          ],
+          "source_ids": [
+            "ds-formal-methods"
+          ],
+          "question": "¿Por qué una especificación verificada no demuestra que el sistema en ejecución sea correcto?",
+          "answer": "La implementación, sus bibliotecas y su entorno de ejecución todavía pueden diferir del modelo especificado."
+        },
+        {
+          "id": "consistency-testing",
+          "type": "question",
+          "prerequisite_ids": [
+            "consistency-model",
+            "linearizability"
+          ],
+          "source_ids": [
+            "ds-jepsen"
+          ],
+          "question": "¿Cómo se prueba un almacén en funcionamiento frente a un modelo de consistencia?",
+          "answer": "Registrando operaciones concurrentes con sus tiempos y comprobando si algún orden legal explica los resultados."
+        },
+        {
+          "id": "testing-evidence",
+          "type": "question",
+          "prerequisite_ids": [
+            "consistency-testing",
+            "specification-gap"
+          ],
+          "source_ids": [
+            "ds-jepsen"
+          ],
+          "question": "¿Qué establece una prueba de consistencia superada y qué no?",
+          "answer": "Que no se observó ninguna violación con los fallos aplicados; no puede demostrar que no exista en otras condiciones."
+        },
+        {
+          "id": "design-tradeoff-summary",
+          "type": "question",
+          "prerequisite_ids": [
+            "cap-granularity",
+            "pacelc-why",
+            "slo"
+          ],
+          "source_ids": [
+            "ds-cap-twelve"
+          ],
+          "question": "¿Qué pregunta decide la mayoría de los compromisos de un sistema distribuido para una operación dada?",
+          "answer": "Qué invariante debe cumplirse: la coordinación es necesaria donde la corrección depende de ella, y se evita en el resto."
+        }
+      ]
     },
     {
       "id": "applied-sciences/engineering/software-engineering/operations-and-observability",
