@@ -22,6 +22,10 @@ module KnowledgeChunks
       chunks.each do |chunk|
         id = chunk.fetch('id')
         raise "Invalid/duplicate chunk ID: #{id}" unless id.match?(/\A[a-z][a-z0-9-]*\z/) && !seen.include?(id)
+        prerequisites = chunk.fetch('prerequisite_ids', [])
+        unless prerequisites.is_a?(Array) && prerequisites.uniq == prerequisites && prerequisites.all? { |prerequisite| seen.include?(prerequisite) }
+          raise "Prerequisites must name distinct earlier cards in the same topic: #{id}"
+        end
         seen << id
         fields = FIELDS.fetch(chunk.fetch('type')) { raise "Unknown chunk type: #{chunk['type']}" }
         fields.each { |field| raise "Missing #{field}: #{id}" unless chunk[field].is_a?(String) && !chunk[field].strip.empty? }

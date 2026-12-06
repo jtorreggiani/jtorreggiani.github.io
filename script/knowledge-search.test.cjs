@@ -138,16 +138,16 @@ for (const locale of ['en', 'es']) {
   assert.ok(ai.collection_ids.includes('interdisciplinary-fields'));
 }
 for (const locale of ['en', 'es']) {
+  const topicData = JSON.parse(fs.readFileSync(`_data/knowledge_catalog/${locale}.json`)).entries.find(e => e.id === 'formal-sciences/mathematics/arithmetic-and-number');
   const prefix = locale === 'en' ? '' : '/es';
   const path = `${prefix}/knowledge/formal-sciences/mathematics/arithmetic-and-number/`;
   const dom = new JSDOM(fs.readFileSync(`_site${path}index.html`, 'utf8'));
   const doc = dom.window.document;
-  assert.equal(doc.querySelectorAll('[data-chunk-type]').length, 4);
-  assert.equal(doc.querySelectorAll('.knowledge-chunk details').length, 4);
+  assert.equal(doc.querySelectorAll('[data-chunk-type]').length, topicData.chunks.length);
+  assert.equal(doc.querySelectorAll('.knowledge-chunk details').length, topicData.chunks.length);
   assert.equal(doc.querySelectorAll('.knowledge-chunk details[open]').length, 0);
   assert.equal(doc.querySelectorAll('.knowledge-chunk-type').length, 0);
   assert.ok(doc.querySelector('.knowledge-cloze-prompt').textContent.includes('[…]'));
-  const topicData = JSON.parse(fs.readFileSync(`_data/knowledge_catalog/${locale}.json`)).entries.find(e => e.id === 'formal-sciences/mathematics/arithmetic-and-number');
   for (const chunk of topicData.chunks) {
     assert.equal(doc.querySelector(`#chunk-${chunk.id} h2`).textContent, chunk.question);
   }
@@ -176,29 +176,30 @@ console.log('Topic/chunk pages: all 380 routes, four chunk renderers, references
 for (const locale of ['en', 'es']) {
   const prefix = locale === 'en' ? '' : '/es';
   const dom = new JSDOM(fs.readFileSync(`_site${prefix}/knowledge/formal-sciences/mathematics/arithmetic-and-number/index.html`, 'utf8'), { runScripts: 'outside-only' });
+  const topicData = JSON.parse(fs.readFileSync(`_data/knowledge_catalog/${locale}.json`)).entries.find(e => e.id === 'formal-sciences/mathematics/arithmetic-and-number');
   const { document, Event } = dom.window;
-  assert.equal(document.querySelectorAll('.knowledge-chunks > li').length, 4, 'Cards render without JS');
+  assert.equal(document.querySelectorAll('.knowledge-chunks > li').length, topicData.chunks.length, 'Cards render without JS');
   dom.window.eval(fs.readFileSync('js/knowledge-topic-search.js', 'utf8'));
   const input = document.querySelector('input[type=search]');
   const search = query => { input.value = query; input.dispatchEvent(new Event('input')); };
   const visible = () => [...document.querySelectorAll('.knowledge-chunks > li')].filter(card => !card.hidden);
-  const details = document.querySelector('[data-chunk-type=question] details');
+  const details = document.querySelector('#chunk-identify-hundreds details');
   details.open = true;
-  search(locale === 'en' ? 'SEVEN' : 'SIETE');
+  search(locale === 'en' ? 'SEVEN HUNDREDS' : 'SIETE CENTENAS');
   assert.equal(visible().length, 1, 'Search includes answer text');
   assert.ok(visible()[0].contains(details));
-  search(locale === 'en' ? 'respective' : 'respectivos');
+  search(locale === 'en' ? 'respective values' : 'valores respectivos');
   assert.equal(visible().length, 1, 'Search includes image alt text');
   assert.ok(visible()[0].querySelector('img'));
   search('does-not-exist');
   assert.equal(visible().length, 0);
   assert.equal(document.querySelector('[data-search-empty]').hidden, false);
   document.querySelector('.knowledge-search-clear').click();
-  assert.equal(visible().length, 4);
+  assert.equal(visible().length, topicData.chunks.length);
   assert.equal(document.activeElement, input);
   assert.equal(details.open, true, 'Filtering preserves answer disclosure state');
   search(locale === 'en' ? 'IMAGE' : 'IMAGEN');
-  assert.equal(visible().length, 1, 'Card type is searchable, ignoring accents');
+  assert.equal(visible().length, topicData.chunks.filter(c => c.type === 'image').length, 'Card type is searchable, ignoring accents');
   dom.window.close();
 }
 console.log('Single-column topic cards: answer/graphic/type search, empty and reset states, and preserved disclosure state pass.');

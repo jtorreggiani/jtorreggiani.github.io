@@ -32,8 +32,8 @@ class KnowledgeChunksTest < Minitest::Test
     [-> { @topic['chunks'][1].delete('answer') },
      -> { @topic['chunks'][1]['id'] = @topic['chunks'][0]['id'] },
      -> { @topic['chunks'][0]['source_ids'] = ['not-a-source'] },
-     -> { @topic['chunks'][3].delete('alt') },
-     -> { @topic['chunks'][2]['text'] = 'No blank marker' },
+     -> { @topic['chunks'].find { |c| c['type'] == 'image' }.delete('alt') },
+     -> { @topic['chunks'].find { |c| c['type'] == 'cloze' }['text'] = 'No blank marker' },
      -> { @topic['chunks'][0].delete('answer') }].each do |mutate|
       mutate.call
       assert_raises(RuntimeError) { validate }
@@ -43,13 +43,28 @@ class KnowledgeChunksTest < Minitest::Test
   end
 
   def test_search_points_to_chunk_not_a_separate_page
-    chunk = @topic['chunks'][0]
+    chunk = @topic['chunks'].find { |c| c['id'] == 'place-value' }
     record = KnowledgeChunks.search_record(@topic, chunk, @catalog['chunk_types'])
     assert_equal @topic['url'] + '#chunk-place-value', record['url']
     assert_equal @topic['id'], record['parent_id']
     assert_equal chunk['question'], record['title']
     assert_equal '', record['summary']
     assert_includes record['keywords'], chunk['answer']
+  end
+
+  def test_prerequisites_must_be_distinct_earlier_cards
+    first, second = @topic['chunks'].first(2)
+    [nil, 'not-an-array', ['unknown'], [second['id']], [first['id']]].each do |invalid|
+      first['prerequisite_ids'] = invalid
+      assert_raises(RuntimeError) { validate }
+    end
+    first['prerequisite_ids'] = []
+    second['prerequisite_ids'] = [first['id'], first['id']]
+    assert_raises(RuntimeError) { validate }
+    second['prerequisite_ids'] = [first['id']]
+    validate
+    @topic['chunks'][0], @topic['chunks'][1] = second, first
+    assert_raises(RuntimeError) { validate }
   end
 
   def test_every_chunk_type_requires_an_explicit_question

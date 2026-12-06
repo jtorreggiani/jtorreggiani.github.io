@@ -468,6 +468,89 @@
       "url": "/knowledge/formal-sciences/mathematics/arithmetic-and-number/",
       "chunks": [
         {
+          "id": "whole-number",
+          "type": "question",
+          "question": "What are whole numbers?",
+          "answer": "Zero and the counting numbers: 0, 1, 2, 3, and so on. They can count complete objects, including none.",
+          "source_ids": [
+            "arithmetic-whole-numbers"
+          ],
+          "prerequisite_ids": []
+        },
+        {
+          "id": "digit-number",
+          "type": "question",
+          "question": "How does a digit differ from a number?",
+          "answer": "A digit is a written symbol, such as 6. A number is a quantity or value; 606 uses three digits to represent one number.",
+          "source_ids": [
+            "arithmetic-whole-numbers"
+          ],
+          "prerequisite_ids": [
+            "whole-number"
+          ]
+        },
+        {
+          "id": "addition-meaning",
+          "type": "question",
+          "question": "What does addition mean, and what is a sum?",
+          "answer": "Addition combines quantities to find a total, called the sum. The symbol + means add; 2 + 3 = 5 says the combined quantity equals five.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "whole-number"
+          ]
+        },
+        {
+          "id": "inequality",
+          "type": "question",
+          "question": "What do <, >, and = mean?",
+          "answer": "Less than, greater than, and equal to. The open side of an inequality symbol faces the larger value: 3 < 8.",
+          "source_ids": [
+            "arithmetic-whole-numbers"
+          ],
+          "prerequisite_ids": [
+            "addition-meaning"
+          ]
+        },
+        {
+          "id": "number-line",
+          "type": "question",
+          "question": "What is a number line?",
+          "answer": "A line on which equal numerical steps have equal spacing. Numbers increase to the right; zero is a reference point.",
+          "source_ids": [
+            "arithmetic-whole-numbers"
+          ],
+          "prerequisite_ids": [
+            "inequality"
+          ]
+        },
+        {
+          "id": "signed-number",
+          "type": "question",
+          "question": "What do positive and negative mean on a number line?",
+          "answer": "Positive numbers are greater than zero and lie to its right; negative numbers are less than zero and lie to its left. A leading minus sign marks a negative value. Zero is neither positive nor negative.",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "number-line"
+          ]
+        },
+        {
+          "id": "integer",
+          "type": "question",
+          "question": "What is an integer?",
+          "answer": "Zero, the positive counting numbers, and their negatives: …, −2, −1, 0, 1, 2, … .",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "signed-number",
+            "whole-number"
+          ]
+        },
+        {
           "id": "place-value",
           "type": "term",
           "term": "Place value",
@@ -475,7 +558,47 @@
             "arithmetic-operations"
           ],
           "answer": "The value a digit represents because of its position in a number. In 4,703, the 7 represents 700.",
-          "question": "What is the meaning of place value?"
+          "question": "What is the meaning of place value?",
+          "prerequisite_ids": [
+            "digit-number"
+          ]
+        },
+        {
+          "id": "base-ten",
+          "type": "question",
+          "question": "What does base ten mean?",
+          "answer": "Each place is worth ten times the place immediately to its right. Ten ones can be regrouped as one ten.",
+          "source_ids": [
+            "arithmetic-whole-numbers"
+          ],
+          "prerequisite_ids": [
+            "place-value"
+          ]
+        },
+        {
+          "id": "zero-placeholder",
+          "type": "question",
+          "question": "Why can the zero in 502 not simply be removed?",
+          "answer": "It holds the tens place. 502 has five hundreds and two ones; 52 has five tens and two ones.",
+          "source_ids": [
+            "arithmetic-whole-numbers"
+          ],
+          "prerequisite_ids": [
+            "base-ten"
+          ]
+        },
+        {
+          "id": "expanded-form-meaning",
+          "type": "question",
+          "question": "What is expanded form?",
+          "answer": "Writing a number as the sum of its place-value contributions. For example, 253 = 200 + 50 + 3.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "place-value",
+            "addition-meaning"
+          ]
         },
         {
           "id": "identify-hundreds",
@@ -484,6 +607,9 @@
           "answer": "700, or seven hundreds.",
           "source_ids": [
             "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "place-value"
           ]
         },
         {
@@ -494,7 +620,11 @@
           ],
           "text": "4,703 = 4,000 + {{blank}} + 3",
           "answer": "700",
-          "question": "Which number fills the blank in this expanded form?"
+          "question": "Which number fills the blank in this expanded form?",
+          "prerequisite_ids": [
+            "expanded-form-meaning",
+            "identify-hundreds"
+          ]
         },
         {
           "id": "place-value-diagram",
@@ -506,7 +636,2161 @@
             "arithmetic-operations"
           ],
           "answer": "Add the value contributed by each digit: 4,000 + 700 + 0 + 3 = 4,703.",
-          "question": "How do the four values in this place-value diagram combine to form the number?"
+          "question": "How do the four values in this place-value diagram combine to form the number?",
+          "prerequisite_ids": [
+            "expanded-form-meaning"
+          ]
+        },
+        {
+          "id": "compare-whole",
+          "type": "question",
+          "question": "Which is larger, 8092 or 8902, and how can you tell?",
+          "answer": "8902. The thousands match, but its hundreds digit is larger: 9 rather than 0.",
+          "source_ids": [
+            "arithmetic-whole-numbers"
+          ],
+          "prerequisite_ids": [
+            "place-value",
+            "inequality"
+          ]
+        },
+        {
+          "id": "regrouping",
+          "type": "question",
+          "question": "What does regrouping mean in base ten?",
+          "answer": "Exchanging equal amounts between neighboring places: ten ones for one ten, or one hundred for ten tens. The total value stays the same.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "base-ten"
+          ]
+        },
+        {
+          "id": "column-addition",
+          "type": "question",
+          "question": "How do you add whole numbers in columns?",
+          "answer": "Align ones with ones, tens with tens, and so on. Add from right to left; whenever a column totals ten or more, regroup ten of its units into one unit of the next place.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "regrouping",
+            "addition-meaning"
+          ]
+        },
+        {
+          "id": "addition-regrouping",
+          "type": "question",
+          "question": "What is 487 + 356, and why is regrouping needed?",
+          "answer": "843. The ones total 13, giving 3 ones and 1 ten; the tens then total 14, giving 4 tens and 1 hundred.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "column-addition"
+          ]
+        },
+        {
+          "id": "subtraction-meaning",
+          "type": "question",
+          "question": "What does subtraction mean, and what is a difference?",
+          "answer": "Subtraction finds what remains after removing an amount, or the gap between amounts. Its result is the difference. The symbol − means subtract; addition can check the result.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "addition-meaning"
+          ]
+        },
+        {
+          "id": "column-subtraction",
+          "type": "question",
+          "question": "How do you subtract whole numbers in columns when the result is nonnegative?",
+          "answer": "Align place values and work right to left. If a place has too few units, exchange one unit from a higher place for ten of the next lower place, repeating across zeros as needed.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "subtraction-meaning",
+            "regrouping"
+          ]
+        },
+        {
+          "id": "subtraction-regrouping",
+          "type": "question",
+          "question": "What is 602 − 278?",
+          "answer": "324. Regroup 602 as 5 hundreds, 9 tens, and 12 ones; subtract each place. Check: 324 + 278 = 602.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "column-subtraction"
+          ]
+        },
+        {
+          "id": "rounding-method",
+          "type": "question",
+          "question": "What does rounding to a place value mean, and how do you do it for whole numbers?",
+          "answer": "Choose the nearest value at that place, such as the nearest ten or hundred. Look at the next digit: 0–4 rounds down; 5–9 rounds up. Replace the remaining digits with zeros. Here halfway cases round upward.",
+          "source_ids": [
+            "arithmetic-whole-numbers"
+          ],
+          "prerequisite_ids": [
+            "place-value",
+            "number-line"
+          ]
+        },
+        {
+          "id": "round-versus-exact",
+          "type": "question",
+          "question": "Does rounding preserve the exact value of a number?",
+          "answer": "Usually not. Rounding gives an approximation at a chosen precision; use ≈ rather than = when the values differ.",
+          "source_ids": [
+            "arithmetic-whole-numbers"
+          ],
+          "prerequisite_ids": [
+            "rounding-method"
+          ]
+        },
+        {
+          "id": "round-hundreds",
+          "type": "question",
+          "question": "What is 3672 rounded to the nearest hundred?",
+          "answer": "3700. The tens digit is 7, so round upward; 3672 is closer to 3700 than to 3600.",
+          "source_ids": [
+            "arithmetic-whole-numbers"
+          ],
+          "prerequisite_ids": [
+            "rounding-method"
+          ]
+        },
+        {
+          "id": "estimate-sum",
+          "type": "question",
+          "question": "How can you quickly check whether 398 + 207 = 505 is plausible?",
+          "answer": "Round to 400 + 200 = 600. The exact sum is 605, so 505 is too small by about one hundred.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "round-hundreds",
+            "addition-regrouping"
+          ]
+        },
+        {
+          "id": "multiplication-meaning",
+          "type": "question",
+          "question": "What does multiplication mean for whole numbers, and what is a product?",
+          "answer": "It finds the total in equal groups. The product 4 × 3 = 12 can represent four groups of three. Each number being multiplied is a factor.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "addition-meaning"
+          ]
+        },
+        {
+          "id": "units-meaning",
+          "type": "question",
+          "question": "What is a measurement unit, and what does converting units do?",
+          "answer": "A unit is a standard amount used to express a measurement, such as a meter or a minute. Conversion changes the number and unit together while preserving the quantity; use a known equivalence between units.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "whole-number"
+          ]
+        },
+        {
+          "id": "division-vocabulary",
+          "type": "question",
+          "question": "What do division, dividend, divisor, and quotient mean?",
+          "answer": "Division splits an amount into equal groups or finds how many equal groups fit. In 12 ÷ 3 = 4, 12 is the dividend, 3 the divisor, and 4 the quotient. Here the divisor must be nonzero.",
+          "source_ids": [
+            "arithmetic-division"
+          ],
+          "prerequisite_ids": [
+            "multiplication-meaning"
+          ]
+        },
+        {
+          "id": "division-meanings",
+          "type": "question",
+          "question": "What two questions can 20 ÷ 4 answer?",
+          "answer": "How many items each of four equal groups receives, or how many groups of four can be made from twenty. Both give 5, with different meanings for the unit.",
+          "source_ids": [
+            "arithmetic-division"
+          ],
+          "prerequisite_ids": [
+            "division-vocabulary"
+          ]
+        },
+        {
+          "id": "operation-names",
+          "type": "question",
+          "question": "What are a sum, difference, product, and quotient?",
+          "answer": "The results of addition, subtraction, multiplication, and division, respectively.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "addition-meaning",
+            "subtraction-meaning",
+            "multiplication-meaning",
+            "division-vocabulary"
+          ]
+        },
+        {
+          "id": "inverse-check",
+          "type": "question",
+          "question": "How can multiplication check that 156 ÷ 12 = 13?",
+          "answer": "Multiply 13 × 12. It equals 156, recovering the dividend.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "division-vocabulary",
+            "multiplication-meaning"
+          ]
+        },
+        {
+          "id": "remainder-meaning",
+          "type": "question",
+          "question": "What is a remainder in whole-number division?",
+          "answer": "The amount left after making as many complete groups as possible. Dividend = divisor × whole-number quotient + remainder; for a positive divisor, the remainder is at least zero and smaller than the divisor.",
+          "source_ids": [
+            "arithmetic-division"
+          ],
+          "prerequisite_ids": [
+            "division-vocabulary"
+          ]
+        },
+        {
+          "id": "remainder",
+          "type": "question",
+          "question": "What are the quotient and remainder when 59 is divided by 8?",
+          "answer": "7 remainder 3, because 59 = 8 × 7 + 3. The remainder 3 is nonnegative and smaller than the divisor 8.",
+          "source_ids": [
+            "arithmetic-division"
+          ],
+          "prerequisite_ids": [
+            "remainder-meaning"
+          ]
+        },
+        {
+          "id": "remainder-size",
+          "type": "question",
+          "question": "Why must a remainder be smaller than a positive whole-number divisor?",
+          "answer": "Otherwise another complete group could be taken out, increasing the quotient.",
+          "source_ids": [
+            "arithmetic-division"
+          ],
+          "prerequisite_ids": [
+            "remainder-meaning"
+          ]
+        },
+        {
+          "id": "round-up-groups",
+          "type": "question",
+          "question": "How many 8-seat vans are needed for 59 people if everyone needs a seat?",
+          "answer": "8 vans. Seven carry 56 people; the remaining three need another van.",
+          "source_ids": [
+            "arithmetic-division"
+          ],
+          "prerequisite_ids": [
+            "remainder",
+            "rounding-method"
+          ]
+        },
+        {
+          "id": "expression-equation",
+          "type": "question",
+          "question": "What are an expression, an equation, and a variable?",
+          "answer": "An expression describes a value, such as 2 + 3. An equation states that two expressions are equal, such as 2 + 3 = 5. A variable is a letter standing for a number; ab means a × b.",
+          "source_ids": [
+            "arithmetic-properties"
+          ],
+          "prerequisite_ids": [
+            "addition-meaning",
+            "multiplication-meaning",
+            "inequality"
+          ]
+        },
+        {
+          "id": "equals-meaning",
+          "type": "question",
+          "question": "Why is 2 + 3 = 5 × 4 = 20 an incorrect chain of equalities?",
+          "answer": "It says 5 equals 20. Write (2 + 3) × 4 = 5 × 4 = 20, or write the two steps as separate equations.",
+          "source_ids": [
+            "arithmetic-order"
+          ],
+          "prerequisite_ids": [
+            "expression-equation"
+          ]
+        },
+        {
+          "id": "commutative",
+          "type": "question",
+          "question": "What does the commutative property say?",
+          "answer": "Changing the order does not change a sum or product: a + b = b + a and ab = ba.",
+          "source_ids": [
+            "arithmetic-properties"
+          ],
+          "prerequisite_ids": [
+            "expression-equation"
+          ]
+        },
+        {
+          "id": "associative",
+          "type": "question",
+          "question": "What does the associative property allow for addition and multiplication?",
+          "answer": "Regrouping without changing order or value: (a + b) + c = a + (b + c), and (ab)c = a(bc).",
+          "source_ids": [
+            "arithmetic-properties"
+          ],
+          "prerequisite_ids": [
+            "expression-equation",
+            "commutative"
+          ]
+        },
+        {
+          "id": "identities",
+          "type": "question",
+          "question": "What are the additive and multiplicative identities?",
+          "answer": "0 for addition and 1 for multiplication: a + 0 = a and a × 1 = a.",
+          "source_ids": [
+            "arithmetic-properties"
+          ],
+          "prerequisite_ids": [
+            "expression-equation"
+          ]
+        },
+        {
+          "id": "zero-product",
+          "type": "question",
+          "question": "What happens when any number is multiplied by zero?",
+          "answer": "The product is zero: a × 0 = 0. Zero equal groups contain no items.",
+          "source_ids": [
+            "arithmetic-properties"
+          ],
+          "prerequisite_ids": [
+            "expression-equation",
+            "multiplication-meaning"
+          ]
+        },
+        {
+          "id": "zero-dividend",
+          "type": "question",
+          "question": "What is 0 ÷ 9?",
+          "answer": "0, because 9 × 0 = 0.",
+          "source_ids": [
+            "arithmetic-division"
+          ],
+          "prerequisite_ids": [
+            "zero-product",
+            "division-vocabulary"
+          ]
+        },
+        {
+          "id": "zero-divisor",
+          "type": "question",
+          "question": "Why is 9 ÷ 0 undefined?",
+          "answer": "It would require a number q with 0 × q = 9. No such number exists.",
+          "source_ids": [
+            "arithmetic-division"
+          ],
+          "prerequisite_ids": [
+            "zero-product",
+            "division-vocabulary"
+          ]
+        },
+        {
+          "id": "zero-over-zero",
+          "type": "question",
+          "question": "Why is 0 ÷ 0 also undefined?",
+          "answer": "Every number q satisfies 0 × q = 0, so division cannot select a unique quotient.",
+          "source_ids": [
+            "arithmetic-division"
+          ],
+          "prerequisite_ids": [
+            "zero-divisor"
+          ]
+        },
+        {
+          "id": "distributive-meaning",
+          "type": "question",
+          "question": "What is the distributive property?",
+          "answer": "Multiplying a sum multiplies each part: a × (b + c) = a × b + a × c. Parentheses group a value together. The same rule works with a difference: a × (b − c) = a × b − a × c.",
+          "source_ids": [
+            "arithmetic-properties"
+          ],
+          "prerequisite_ids": [
+            "expression-equation"
+          ]
+        },
+        {
+          "id": "distributive",
+          "type": "question",
+          "question": "How does the distributive property help calculate 7 × 98?",
+          "answer": "686. Write 7 × (100 − 2) = 700 − 14. Multiplication distributes over both terms.",
+          "source_ids": [
+            "arithmetic-properties"
+          ],
+          "prerequisite_ids": [
+            "distributive-meaning"
+          ]
+        },
+        {
+          "id": "partial-products",
+          "type": "question",
+          "question": "How can you calculate 23 × 14 using partial products?",
+          "answer": "322. Split 14 into 10 + 4: 23 × 10 + 23 × 4 = 230 + 92.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "distributive-meaning",
+            "place-value"
+          ]
+        },
+        {
+          "id": "area-meaning",
+          "type": "question",
+          "question": "What is the area of a rectangle, and how is it calculated?",
+          "answer": "Area counts the unit squares covering a surface. For a rectangle, multiply its length by its width; the result is measured in square units.",
+          "source_ids": [
+            "arithmetic-operations"
+          ],
+          "prerequisite_ids": [
+            "units-meaning",
+            "multiplication-meaning"
+          ]
+        },
+        {
+          "id": "area-product",
+          "type": "image",
+          "question": "How does this split rectangle show the value of 13 × 4?",
+          "answer": "52 square units. The two areas are 10 × 4 = 40 and 3 × 4 = 12; add them to get 52.",
+          "alt": "A rectangle of height 4 split into adjoining widths of 10 and 3.",
+          "image": "/img/knowledge/area-product.svg",
+          "source_ids": [
+            "arithmetic-multiplication"
+          ],
+          "prerequisite_ids": [
+            "area-meaning",
+            "partial-products"
+          ]
+        },
+        {
+          "id": "exponent-meaning",
+          "type": "question",
+          "question": "What are a base and a positive whole-number exponent?",
+          "answer": "In 2³, 2 is the base and 3 is the exponent. The exponent tells how many copies of the base to multiply: 2³ = 2 × 2 × 2. The result is called a power.",
+          "source_ids": [
+            "arithmetic-order"
+          ],
+          "prerequisite_ids": [
+            "multiplication-meaning"
+          ]
+        },
+        {
+          "id": "exponent",
+          "type": "question",
+          "question": "What does 3⁴ mean?",
+          "answer": "3 × 3 × 3 × 3 = 81. The exponent counts factors of the base, not a multiplication of 3 by 4.",
+          "source_ids": [
+            "arithmetic-powers"
+          ],
+          "prerequisite_ids": [
+            "exponent-meaning"
+          ]
+        },
+        {
+          "id": "order-operations",
+          "type": "question",
+          "question": "In what order should a numerical expression be evaluated?",
+          "answer": "Grouping symbols first, then exponents, then multiplication and division from left to right, then addition and subtraction from left to right.",
+          "source_ids": [
+            "arithmetic-order"
+          ],
+          "prerequisite_ids": [
+            "exponent-meaning",
+            "distributive-meaning"
+          ]
+        },
+        {
+          "id": "precedence",
+          "type": "question",
+          "question": "What is 6 + 4 × 3?",
+          "answer": "18. Multiply first: 4 × 3 = 12; then add 6.",
+          "source_ids": [
+            "arithmetic-order"
+          ],
+          "prerequisite_ids": [
+            "order-operations"
+          ]
+        },
+        {
+          "id": "equal-precedence",
+          "type": "question",
+          "question": "What is 24 ÷ 6 × 2?",
+          "answer": "8. Division and multiplication have equal priority, so work left to right: 4 × 2.",
+          "source_ids": [
+            "arithmetic-order"
+          ],
+          "prerequisite_ids": [
+            "order-operations"
+          ]
+        },
+        {
+          "id": "subtraction-order",
+          "type": "question",
+          "question": "What is 15 − 6 + 2?",
+          "answer": "11. Addition and subtraction have equal priority: (15 − 6) + 2 = 9 + 2.",
+          "source_ids": [
+            "arithmetic-order"
+          ],
+          "prerequisite_ids": [
+            "order-operations"
+          ]
+        },
+        {
+          "id": "grouping",
+          "type": "question",
+          "question": "What is (6 + 4) × 3, and why does it differ from 6 + 4 × 3?",
+          "answer": "30. Parentheses make the addition happen first, so the whole sum is multiplied by 3.",
+          "source_ids": [
+            "arithmetic-order"
+          ],
+          "prerequisite_ids": [
+            "order-operations"
+          ]
+        },
+        {
+          "id": "factor-multiple",
+          "type": "question",
+          "question": "How do factors and multiples differ?",
+          "answer": "A factor divides a number exactly; a multiple is obtained by multiplying by an integer. Thus 6 is a factor of 24, and 24 is a multiple of 6.",
+          "source_ids": [
+            "arithmetic-order"
+          ],
+          "prerequisite_ids": [
+            "multiplication-meaning",
+            "division-vocabulary"
+          ]
+        },
+        {
+          "id": "divisibility-meaning",
+          "type": "question",
+          "question": "What do divisible, divisor, even, and odd mean for whole numbers?",
+          "answer": "A number is divisible by a positive divisor when division leaves no remainder; that divisor is a factor. An even number is divisible by 2, and an odd number leaves remainder 1 when divided by 2.",
+          "source_ids": [
+            "arithmetic-order"
+          ],
+          "prerequisite_ids": [
+            "factor-multiple",
+            "remainder-meaning"
+          ]
+        },
+        {
+          "id": "divisible-two-five-ten",
+          "type": "question",
+          "question": "How can you test divisibility by 2, 5, and 10?",
+          "answer": "Look at the last digit: even for 2; 0 or 5 for 5; 0 for 10.",
+          "source_ids": [
+            "arithmetic-order"
+          ],
+          "prerequisite_ids": [
+            "divisibility-meaning",
+            "place-value"
+          ]
+        },
+        {
+          "id": "divisible-three-nine",
+          "type": "question",
+          "question": "Is 5274 divisible by 3 and by 9?",
+          "answer": "Yes to both. Its digit sum is 5 + 2 + 7 + 4 = 18, which is divisible by both 3 and 9.",
+          "source_ids": [
+            "arithmetic-order"
+          ],
+          "prerequisite_ids": [
+            "divisibility-meaning",
+            "addition-regrouping"
+          ]
+        },
+        {
+          "id": "divisible-four-six",
+          "type": "question",
+          "question": "How can you test divisibility by 4 and by 6?",
+          "answer": "For 4, check whether the last two digits form a multiple of 4. For 6, the number must be divisible by both 2 and 3.",
+          "source_ids": [
+            "arithmetic-order"
+          ],
+          "prerequisite_ids": [
+            "divisible-two-five-ten",
+            "divisible-three-nine"
+          ]
+        },
+        {
+          "id": "prime",
+          "type": "question",
+          "question": "What is a prime number?",
+          "answer": "An integer greater than 1 with exactly two positive divisors: 1 and itself. Examples include 2, 3, 5, and 7.",
+          "source_ids": [
+            "arithmetic-primes"
+          ],
+          "prerequisite_ids": [
+            "integer",
+            "divisibility-meaning"
+          ]
+        },
+        {
+          "id": "composite",
+          "type": "question",
+          "question": "What is a composite number, and why is 1 neither prime nor composite?",
+          "answer": "A composite integer is greater than 1 and has a positive divisor besides 1 and itself. The number 1 has only one positive divisor.",
+          "source_ids": [
+            "arithmetic-primes"
+          ],
+          "prerequisite_ids": [
+            "prime"
+          ]
+        },
+        {
+          "id": "even-prime",
+          "type": "question",
+          "question": "Why is 2 the only even prime?",
+          "answer": "Every larger even integer has 2 as a divisor distinct from 1 and itself.",
+          "source_ids": [
+            "arithmetic-primes"
+          ],
+          "prerequisite_ids": [
+            "prime",
+            "divisibility-meaning"
+          ]
+        },
+        {
+          "id": "factorization-meaning",
+          "type": "question",
+          "question": "What is prime factorization, and how do you find it?",
+          "answer": "Writing an integer greater than 1 as a product of prime factors. Repeatedly split composite factors into smaller factors until every factor is prime; exponents abbreviate repeated factors.",
+          "source_ids": [
+            "arithmetic-primes"
+          ],
+          "prerequisite_ids": [
+            "prime",
+            "composite",
+            "exponent-meaning"
+          ]
+        },
+        {
+          "id": "prime-factorization",
+          "type": "question",
+          "question": "What is the prime factorization of 360?",
+          "answer": "2³ × 3² × 5. Divide into prime factors until none of the factors is composite; their product is 360.",
+          "source_ids": [
+            "arithmetic-primes"
+          ],
+          "prerequisite_ids": [
+            "factorization-meaning"
+          ]
+        },
+        {
+          "id": "unique-factorization",
+          "type": "question",
+          "question": "In what sense is prime factorization unique?",
+          "answer": "Every integer greater than 1 has exactly one prime factorization apart from the order of the factors.",
+          "source_ids": [
+            "arithmetic-primes"
+          ],
+          "prerequisite_ids": [
+            "factorization-meaning"
+          ]
+        },
+        {
+          "id": "gcd-meaning",
+          "type": "question",
+          "question": "What is a greatest common divisor, and how can you find it?",
+          "answer": "The largest positive factor shared by the numbers. List their positive factors and choose the largest common one, or use the shared prime factors with the smaller exponents.",
+          "source_ids": [
+            "arithmetic-primes"
+          ],
+          "prerequisite_ids": [
+            "factorization-meaning"
+          ]
+        },
+        {
+          "id": "gcd",
+          "type": "question",
+          "question": "What is the greatest common divisor of 48 and 60?",
+          "answer": "12. It is the largest positive integer dividing both numbers exactly.",
+          "source_ids": [
+            "arithmetic-primes"
+          ],
+          "prerequisite_ids": [
+            "gcd-meaning"
+          ]
+        },
+        {
+          "id": "lcm-meaning",
+          "type": "question",
+          "question": "What is a least common multiple, and how can you find it?",
+          "answer": "The smallest positive multiple shared by the numbers. List positive multiples until they first coincide, or include every prime factor needed with its largest exponent.",
+          "source_ids": [
+            "arithmetic-primes"
+          ],
+          "prerequisite_ids": [
+            "factorization-meaning"
+          ]
+        },
+        {
+          "id": "lcm",
+          "type": "question",
+          "question": "What is the least common multiple of 8 and 12?",
+          "answer": "24. It is the smallest positive integer divisible by both 8 and 12.",
+          "source_ids": [
+            "arithmetic-primes"
+          ],
+          "prerequisite_ids": [
+            "lcm-meaning"
+          ]
+        },
+        {
+          "id": "coprime",
+          "type": "question",
+          "question": "Can two composite numbers be coprime?",
+          "answer": "Yes. Coprime means their greatest common divisor is 1; for example, 8 and 9 are both composite but share no prime factor.",
+          "source_ids": [
+            "arithmetic-primes"
+          ],
+          "prerequisite_ids": [
+            "gcd-meaning",
+            "composite"
+          ]
+        },
+        {
+          "id": "equal-packs",
+          "type": "question",
+          "question": "What is the largest number of identical packs using all 48 red and 60 blue beads?",
+          "answer": "12 packs, using the greatest common divisor. Each pack has 4 red and 5 blue beads.",
+          "source_ids": [
+            "arithmetic-primes"
+          ],
+          "prerequisite_ids": [
+            "gcd",
+            "division-vocabulary"
+          ]
+        },
+        {
+          "id": "repeating-events",
+          "type": "question",
+          "question": "Two signals flash together, then every 8 and 12 seconds. When do they next flash together?",
+          "answer": "After 24 seconds, the least common multiple of their intervals.",
+          "source_ids": [
+            "arithmetic-primes"
+          ],
+          "prerequisite_ids": [
+            "lcm",
+            "units-meaning"
+          ]
+        },
+        {
+          "id": "negative-order",
+          "type": "question",
+          "question": "Which is greater, −3 or −8?",
+          "answer": "−3. It lies farther right on the number line, closer to zero.",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "signed-number"
+          ]
+        },
+        {
+          "id": "absolute-value",
+          "type": "question",
+          "question": "What is absolute value?",
+          "answer": "Distance from zero on the number line, so it is never negative. The absolute value of −6 is 6.",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "signed-number"
+          ]
+        },
+        {
+          "id": "opposite",
+          "type": "question",
+          "question": "What is the opposite, or additive inverse, of −6?",
+          "answer": "6, because −6 + 6 = 0. Taking an opposite and taking an absolute value are different operations.",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "integer",
+            "addition-meaning"
+          ]
+        },
+        {
+          "id": "signed-addition-rule",
+          "type": "question",
+          "question": "How do you add two signed numbers?",
+          "answer": "With matching signs, add their absolute values and keep the sign. With different signs, subtract the smaller absolute value from the larger and keep the sign of the larger. Equal opposite values sum to zero.",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "absolute-value",
+            "opposite"
+          ]
+        },
+        {
+          "id": "add-negative",
+          "type": "question",
+          "question": "What is −7 + (−5)?",
+          "answer": "−12. Both changes point in the negative direction; add their magnitudes and keep the negative sign.",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "signed-addition-rule"
+          ]
+        },
+        {
+          "id": "add-mixed",
+          "type": "question",
+          "question": "What is −9 + 14?",
+          "answer": "5. Nine positive units cancel the nine negative units, leaving five positive units.",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "signed-addition-rule"
+          ]
+        },
+        {
+          "id": "signed-number-line",
+          "type": "image",
+          "question": "Which addition does this movement show, and where does it end?",
+          "answer": "−2 + 5 = 3. Moving five units right increases the starting number by five.",
+          "alt": "A number line from −4 to 4 with an arrow starting at −2 and moving five units right.",
+          "image": "/img/knowledge/signed-number-line.svg",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "signed-addition-rule",
+            "number-line"
+          ]
+        },
+        {
+          "id": "signed-subtraction-rule",
+          "type": "question",
+          "question": "How do you subtract a signed number?",
+          "answer": "Add its opposite: a − b = a + (−b). Subtracting a negative therefore adds a positive; this rule follows from addition and subtraction being inverse operations.",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "opposite",
+            "expression-equation"
+          ]
+        },
+        {
+          "id": "subtract-negative",
+          "type": "question",
+          "question": "What is 4 − (−7)?",
+          "answer": "11. Subtracting a number is adding its opposite: 4 + 7.",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "signed-subtraction-rule"
+          ]
+        },
+        {
+          "id": "temperature-change",
+          "type": "question",
+          "question": "A temperature rises from −4°C to 9°C. What is the increase?",
+          "answer": "13°C, found by final minus initial: 9 − (−4) = 13.",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "signed-subtraction-rule",
+            "units-meaning"
+          ]
+        },
+        {
+          "id": "signed-product-rule",
+          "type": "question",
+          "question": "How do signs work in multiplication and division of nonzero numbers?",
+          "answer": "Matching signs give a positive result; different signs give a negative result. Multiply or divide the absolute values to find the magnitude.",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "absolute-value",
+            "multiplication-meaning",
+            "division-vocabulary"
+          ]
+        },
+        {
+          "id": "negative-product",
+          "type": "question",
+          "question": "What is (−6) × 4?",
+          "answer": "−24. Four groups of −6 give −24.",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "signed-product-rule"
+          ]
+        },
+        {
+          "id": "negative-times-negative",
+          "type": "question",
+          "question": "Why does a negative times a negative give a positive?",
+          "answer": "Distributivity requires it: (−3) × (2 + (−2)) = 0. Since (−3) × 2 = −6, the other product must be 6 so the sum is zero.",
+          "source_ids": [
+            "arithmetic-signs"
+          ],
+          "prerequisite_ids": [
+            "signed-product-rule",
+            "distributive-meaning"
+          ]
+        },
+        {
+          "id": "negative-quotient",
+          "type": "question",
+          "question": "What is (−42) ÷ (−6)?",
+          "answer": "7. Check with multiplication: (−6) × 7 = −42.",
+          "source_ids": [
+            "arithmetic-integers"
+          ],
+          "prerequisite_ids": [
+            "signed-product-rule",
+            "negative-times-negative"
+          ]
+        },
+        {
+          "id": "negative-base",
+          "type": "question",
+          "question": "Why do −3² and (−3)² have different values?",
+          "answer": "−3² = −9 because the exponent applies to 3 before negation. (−3)² = 9 because the base includes the negative sign.",
+          "source_ids": [
+            "arithmetic-powers"
+          ],
+          "prerequisite_ids": [
+            "signed-product-rule",
+            "exponent-meaning",
+            "order-operations"
+          ]
+        },
+        {
+          "id": "fraction-parts",
+          "type": "question",
+          "question": "What do the numerator and denominator of 3/8 mean?",
+          "answer": "The denominator divides one whole into eight equal parts; the numerator counts three of those parts.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "division-vocabulary"
+          ]
+        },
+        {
+          "id": "fraction-whole",
+          "type": "question",
+          "question": "Why must you identify the whole when comparing fractions of objects?",
+          "answer": "The same fraction of different-sized wholes can represent different amounts. Half of a large loaf may exceed half of a small loaf.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-parts"
+          ]
+        },
+        {
+          "id": "fraction-bar",
+          "type": "image",
+          "question": "What fraction of this bar is shaded, and what does its denominator count?",
+          "answer": "3/8. Three of eight equal parts are shaded; the denominator counts all equal parts of the whole.",
+          "alt": "A bar divided into eight equal sections, with the first three shaded.",
+          "image": "/img/knowledge/fraction-bar.svg",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-parts",
+            "fraction-whole"
+          ]
+        },
+        {
+          "id": "fraction-division",
+          "type": "question",
+          "question": "How is a fraction related to division?",
+          "answer": "a/b means a ÷ b, with b nonzero. For example, 3/4 is the amount each person gets when three equal units are shared among four people.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-parts",
+            "zero-divisor",
+            "expression-equation"
+          ]
+        },
+        {
+          "id": "proper-improper",
+          "type": "question",
+          "question": "How do proper and improper positive fractions differ?",
+          "answer": "A proper fraction is less than 1, with numerator smaller than denominator. An improper fraction is at least 1, such as 7/4 or 4/4.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-division",
+            "inequality"
+          ]
+        },
+        {
+          "id": "mixed-number",
+          "type": "question",
+          "question": "What is a mixed number, and how does it relate to an improper fraction?",
+          "answer": "It writes a whole-number amount plus a proper fraction, such as 2 1/3 = 2 + 1/3. To convert to an improper fraction, multiply the whole number by the denominator and add the numerator. To convert back, divide with remainder.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "proper-improper",
+            "remainder-meaning"
+          ]
+        },
+        {
+          "id": "mixed-to-fraction",
+          "type": "question",
+          "question": "How do you write 2 3/5 as an improper fraction?",
+          "answer": "13/5. Two wholes contain ten fifths; adding three fifths gives thirteen fifths.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "mixed-number"
+          ]
+        },
+        {
+          "id": "fraction-to-mixed",
+          "type": "question",
+          "question": "How do you write 17/4 as a mixed number?",
+          "answer": "4 1/4, because 17 = 4 × 4 + 1.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "mixed-number"
+          ]
+        },
+        {
+          "id": "equivalent-fractions",
+          "type": "question",
+          "question": "Why are 2/3 and 8/12 equal?",
+          "answer": "Multiplying numerator and denominator by the same nonzero number preserves the quotient: (2 × 4)/(3 × 4) = 8/12.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-division",
+            "multiplication-meaning"
+          ]
+        },
+        {
+          "id": "lowest-terms",
+          "type": "question",
+          "question": "What does it mean to simplify a fraction to lowest terms?",
+          "answer": "Divide numerator and denominator by their greatest common divisor. The resulting numerator and positive denominator share no factor greater than 1, while the fraction keeps the same value.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "equivalent-fractions",
+            "gcd-meaning"
+          ]
+        },
+        {
+          "id": "simplify-fraction",
+          "type": "question",
+          "question": "What is 42/56 in lowest terms?",
+          "answer": "3/4. Divide both numerator and denominator by their greatest common divisor, 14.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "lowest-terms"
+          ]
+        },
+        {
+          "id": "fraction-common-units",
+          "type": "question",
+          "question": "How do you give two fractions a common denominator?",
+          "answer": "Choose a common multiple of their denominators, often the least common multiple. Multiply each numerator and denominator by the same factor to reach it. You can then compare or combine parts of equal size.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "equivalent-fractions",
+            "lcm-meaning"
+          ]
+        },
+        {
+          "id": "compare-fractions",
+          "type": "question",
+          "question": "Which is larger, 5/8 or 7/12?",
+          "answer": "5/8. With denominator 24, they are 15/24 and 14/24.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-common-units",
+            "inequality"
+          ]
+        },
+        {
+          "id": "common-denominator",
+          "type": "question",
+          "question": "Why do fractions need a common denominator for addition?",
+          "answer": "You must count pieces of the same size. Rewrite equivalent fractions with matching denominators before adding numerators.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-common-units"
+          ]
+        },
+        {
+          "id": "fraction-add-rule",
+          "type": "question",
+          "question": "How do you add or subtract fractions?",
+          "answer": "Rewrite with a common denominator, add or subtract the numerators, and keep that denominator. Simplify afterward. For mixed numbers, first convert to improper fractions if that makes the calculation easier.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "common-denominator",
+            "mixed-number"
+          ]
+        },
+        {
+          "id": "add-fractions",
+          "type": "question",
+          "question": "What is 2/3 + 3/4?",
+          "answer": "17/12, or 1 5/12. Use twelfths: 8/12 + 9/12 = 17/12.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-add-rule"
+          ]
+        },
+        {
+          "id": "subtract-fractions",
+          "type": "question",
+          "question": "What is 5/6 − 1/4?",
+          "answer": "7/12. Rewrite as 10/12 − 3/12.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-add-rule"
+          ]
+        },
+        {
+          "id": "wrong-denominators",
+          "type": "question",
+          "question": "Why is 1/3 + 1/3 not 2/6?",
+          "answer": "Two one-third pieces make 2/3. The size of the pieces stays one third; adding denominators would change that size.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-add-rule"
+          ]
+        },
+        {
+          "id": "mixed-subtraction",
+          "type": "question",
+          "question": "What is 3 1/4 − 1 5/6?",
+          "answer": "1 5/12. Convert to twelfths: 39/12 − 22/12 = 17/12.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-add-rule",
+            "mixed-number"
+          ]
+        },
+        {
+          "id": "fraction-product-rule",
+          "type": "question",
+          "question": "How do you multiply fractions, and what does “of” mean in a fraction problem?",
+          "answer": "Multiply the numerators and multiply the denominators, then simplify. Taking a fraction of an amount means multiplying by that fraction. A whole number can be written with denominator 1.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-division"
+          ]
+        },
+        {
+          "id": "cancel-factors",
+          "type": "question",
+          "question": "Why can you cancel the 3 in (3 × 5)/(3 × 7), but not simply remove it from (3 + 5)/(3 + 7)?",
+          "answer": "Cancellation divides a whole numerator and denominator by a shared factor. A term in a sum is not necessarily a factor of the whole sum.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "equivalent-fractions",
+            "factor-multiple",
+            "fraction-product-rule"
+          ]
+        },
+        {
+          "id": "multiply-fractions",
+          "type": "question",
+          "question": "What is (3/5) × (10/9)?",
+          "answer": "2/3. Multiply to get 30/45, then simplify, or cancel common factors before multiplying.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-product-rule",
+            "cancel-factors"
+          ]
+        },
+        {
+          "id": "fraction-of",
+          "type": "question",
+          "question": "What is 3/8 of 64?",
+          "answer": "24. Divide 64 by 8 to get one eighth, then multiply by 3.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-product-rule"
+          ]
+        },
+        {
+          "id": "reciprocal",
+          "type": "question",
+          "question": "What is a reciprocal, and why does zero have none?",
+          "answer": "The reciprocal of a nonzero number is 1 divided by it; their product is 1. No number multiplied by zero gives 1.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-product-rule",
+            "zero-divisor"
+          ]
+        },
+        {
+          "id": "fraction-division-rule",
+          "type": "question",
+          "question": "How do you divide by a nonzero fraction, and why?",
+          "answer": "Multiply by its reciprocal. Multiplying by the reciprocal reverses multiplication by the original fraction because their product is 1.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "reciprocal"
+          ]
+        },
+        {
+          "id": "divide-fractions",
+          "type": "question",
+          "question": "What is (3/4) ÷ (2/5)?",
+          "answer": "15/8, or 1 7/8. Multiply by the reciprocal: (3/4) × (5/2).",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-division-rule"
+          ]
+        },
+        {
+          "id": "division-meaning-fraction",
+          "type": "question",
+          "question": "How many 1/3-liter portions fit into 2 liters?",
+          "answer": "6 portions. The question asks 2 ÷ (1/3), which equals 2 × 3.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-division-rule",
+            "units-meaning"
+          ]
+        },
+        {
+          "id": "scaling-smaller",
+          "type": "question",
+          "question": "Does multiplication always make a positive number larger?",
+          "answer": "No. Multiplying by a positive number below 1 makes it smaller: 12 × 1/4 = 3.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-product-rule"
+          ]
+        },
+        {
+          "id": "dividing-smaller",
+          "type": "question",
+          "question": "Does division always make a positive number smaller?",
+          "answer": "No. Dividing by a positive number below 1 makes it larger: 12 ÷ (1/4) = 48.",
+          "source_ids": [
+            "arithmetic-fractions"
+          ],
+          "prerequisite_ids": [
+            "fraction-division-rule"
+          ]
+        },
+        {
+          "id": "noncommutative",
+          "type": "question",
+          "question": "Why can you not freely reverse subtraction or division?",
+          "answer": "Order changes the result: 8 − 3 = 5 but 3 − 8 = −5; 8 ÷ 4 = 2 but 4 ÷ 8 = 1/2.",
+          "source_ids": [
+            "arithmetic-properties"
+          ],
+          "prerequisite_ids": [
+            "signed-subtraction-rule",
+            "fraction-division-rule",
+            "commutative"
+          ]
+        },
+        {
+          "id": "between-fractions",
+          "type": "question",
+          "question": "Give a rational number strictly between 1/3 and 1/2.",
+          "answer": "5/12. Rewrite the endpoints as 4/12 and 6/12; 5/12 lies between them.",
+          "source_ids": [
+            "arithmetic-properties"
+          ],
+          "prerequisite_ids": [
+            "fraction-common-units"
+          ]
+        },
+        {
+          "id": "decimal-meaning",
+          "type": "question",
+          "question": "What is a decimal, and what are tenths, hundredths, and thousandths?",
+          "answer": "Decimal notation extends base ten to parts of a whole. The first three places right of the decimal point represent 1/10, 1/100, and 1/1000. Each place is one tenth of the place to its left.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "fraction-parts",
+            "base-ten"
+          ]
+        },
+        {
+          "id": "decimal-place",
+          "type": "question",
+          "question": "What value does the 7 represent in 0.072?",
+          "answer": "Seven hundredths, or 0.07. It is two places to the right of the decimal point.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "decimal-meaning"
+          ]
+        },
+        {
+          "id": "trailing-zeros",
+          "type": "question",
+          "question": "Why are 0.5 and 0.50 equal?",
+          "answer": "Five tenths equal fifty hundredths. Appending zeros after the last decimal digit does not change the value.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "decimal-meaning",
+            "equivalent-fractions"
+          ]
+        },
+        {
+          "id": "compare-decimals",
+          "type": "question",
+          "question": "Which is greater, 0.8 or 0.75?",
+          "answer": "0.8, because 0.80 > 0.75. More decimal digits do not imply a larger value.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "trailing-zeros",
+            "compare-whole"
+          ]
+        },
+        {
+          "id": "decimal-conversion-rule",
+          "type": "question",
+          "question": "How do you convert between fractions and decimals?",
+          "answer": "For a finite decimal, write the digits over the power of ten matching its decimal places, then simplify. For a fraction, divide numerator by denominator; the decimal may end or repeat a pattern indefinitely.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "decimal-meaning",
+            "exponent-meaning",
+            "lowest-terms"
+          ]
+        },
+        {
+          "id": "decimal-to-fraction",
+          "type": "question",
+          "question": "What is 0.375 as a fraction in lowest terms?",
+          "answer": "3/8. Write 375/1000 and divide numerator and denominator by 125.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "decimal-conversion-rule"
+          ]
+        },
+        {
+          "id": "fraction-to-decimal",
+          "type": "question",
+          "question": "How do you convert 7/8 to a decimal?",
+          "answer": "0.875. Divide the numerator by the denominator: 7 ÷ 8.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "decimal-conversion-rule"
+          ]
+        },
+        {
+          "id": "repeating-decimal",
+          "type": "question",
+          "question": "Is 0.333… exactly the same as 0.333?",
+          "answer": "No. With threes continuing forever, 0.333… = 1/3. The finite decimal 0.333 equals 333/1000 and is slightly smaller.",
+          "source_ids": [
+            "arithmetic-decimals"
+          ],
+          "prerequisite_ids": [
+            "decimal-conversion-rule"
+          ]
+        },
+        {
+          "id": "terminating-decimal",
+          "type": "question",
+          "question": "When does a fraction have a terminating decimal expansion?",
+          "answer": "After reducing the fraction, its positive denominator must have no prime factors except 2 and 5. For example, 3/40 terminates, but 1/6 repeats.",
+          "source_ids": [
+            "arithmetic-decimals"
+          ],
+          "prerequisite_ids": [
+            "repeating-decimal",
+            "factorization-meaning",
+            "lowest-terms"
+          ]
+        },
+        {
+          "id": "decimal-add-rule",
+          "type": "question",
+          "question": "How do you add and subtract decimals?",
+          "answer": "Align decimal separators so matching place values line up. Append zeros if useful, then add or subtract in columns using regrouping. Keep the separator aligned in the result.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "decimal-meaning",
+            "column-addition",
+            "column-subtraction"
+          ]
+        },
+        {
+          "id": "decimal-add",
+          "type": "question",
+          "question": "What is 4.07 + 0.8?",
+          "answer": "4.87. Align decimal points and write 0.8 as 0.80 so equal place values line up.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "decimal-add-rule"
+          ]
+        },
+        {
+          "id": "decimal-subtract",
+          "type": "question",
+          "question": "What is 5 − 1.36?",
+          "answer": "3.64. Write 5 as 5.00, then subtract aligned place values.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "decimal-add-rule"
+          ]
+        },
+        {
+          "id": "decimal-product-rule",
+          "type": "question",
+          "question": "How do you multiply decimals?",
+          "answer": "Multiply as whole numbers, then place the decimal separator so the result has as many decimal places as the two factors have in total. This accounts for their powers-of-ten denominators.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "decimal-meaning",
+            "fraction-product-rule",
+            "exponent-meaning"
+          ]
+        },
+        {
+          "id": "decimal-product",
+          "type": "question",
+          "question": "What is 1.2 × 0.35?",
+          "answer": "0.42. Since 12 × 35 = 420 and the factors contain three decimal places in total, the product is 0.420.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "decimal-product-rule"
+          ]
+        },
+        {
+          "id": "powers-ten-shift",
+          "type": "question",
+          "question": "What is 0.046 × 1000?",
+          "answer": "46. Each digit moves three place values to the left relative to the decimal separator.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "decimal-product-rule",
+            "base-ten"
+          ]
+        },
+        {
+          "id": "decimal-division-rule",
+          "type": "question",
+          "question": "How do you divide when the divisor is a decimal?",
+          "answer": "Multiply both numbers by the same power of ten to make the divisor a whole number. Then divide. Scaling both numbers equally preserves the quotient; the divisor must be nonzero.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "powers-ten-shift",
+            "equivalent-fractions",
+            "zero-divisor"
+          ]
+        },
+        {
+          "id": "decimal-division",
+          "type": "question",
+          "question": "What is 4.8 ÷ 0.06?",
+          "answer": "80. Multiply both dividend and divisor by 100 to obtain 480 ÷ 6; the quotient is unchanged.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "decimal-division-rule"
+          ]
+        },
+        {
+          "id": "round-decimal",
+          "type": "question",
+          "question": "Round 9.995 to two decimal places, rounding a halfway value upward.",
+          "answer": "10.00. The third decimal digit is 5, so the hundredths round upward with carrying through the nines.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "rounding-method",
+            "decimal-meaning"
+          ]
+        },
+        {
+          "id": "round-at-end",
+          "type": "question",
+          "question": "Why is it usually better to keep exact fractions or extra digits until a calculation ends?",
+          "answer": "Early rounding introduces errors that later steps can magnify. For example, (1/3) × 3 is exactly 1, but rounding 1/3 to 0.33 first gives 0.99.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "round-decimal",
+            "fraction-product-rule"
+          ]
+        },
+        {
+          "id": "unit-conversion",
+          "type": "question",
+          "question": "How many meters are 375 centimeters, given 100 centimeters = 1 meter?",
+          "answer": "3.75 meters. Divide by 100 because a meter is the larger unit.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "units-meaning",
+            "decimal-division-rule"
+          ]
+        },
+        {
+          "id": "compatible-units",
+          "type": "question",
+          "question": "How do you add 2 meters and 35 centimeters?",
+          "answer": "Convert to a common unit: 200 + 35 = 235 centimeters, or 2.35 meters. Adding the bare numbers 2 and 35 loses their meanings.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "unit-conversion",
+            "decimal-add-rule"
+          ]
+        },
+        {
+          "id": "ratio",
+          "type": "question",
+          "question": "What is a ratio?",
+          "answer": "A comparison of two quantities by division. The order and units matter: a ratio of 2 red beads to 3 blue beads is 2:3.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "fraction-division",
+            "units-meaning"
+          ]
+        },
+        {
+          "id": "part-part-whole",
+          "type": "question",
+          "question": "If red to blue beads are in the ratio 2:3, what fraction of all beads is red?",
+          "answer": "2/5. There are 2 + 3 = 5 equal parts in total; 2/3 compares red with blue, not red with the total.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "ratio",
+            "fraction-whole"
+          ]
+        },
+        {
+          "id": "rate-meaning",
+          "type": "question",
+          "question": "What are a rate and a unit rate?",
+          "answer": "A rate compares amounts with different units, such as pages and minutes. A unit rate gives the first amount per one unit of the second; divide the first amount by the second to find it.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "ratio",
+            "units-meaning"
+          ]
+        },
+        {
+          "id": "unit-rate",
+          "type": "question",
+          "question": "A printer produces 180 pages in 6 minutes at a constant rate. What is its unit rate?",
+          "answer": "30 pages per minute, found by 180 ÷ 6. Keep the unit in the answer.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "rate-meaning"
+          ]
+        },
+        {
+          "id": "proportion-meaning",
+          "type": "question",
+          "question": "What is a proportion, and what is a scale factor?",
+          "answer": "A proportion states that two ratios are equal. A scale factor multiplies corresponding quantities equally, preserving the ratio. Find it by dividing the new amount by the original corresponding amount.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "ratio",
+            "equivalent-fractions"
+          ]
+        },
+        {
+          "id": "proportion",
+          "type": "question",
+          "question": "A recipe uses 3 cups of flour for 8 servings. How much is needed for 20 servings at the same ratio?",
+          "answer": "7.5 cups. Multiply by the scale factor 20/8: 3 × 20/8 = 7.5.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "proportion-meaning",
+            "decimal-product-rule"
+          ]
+        },
+        {
+          "id": "percent",
+          "type": "question",
+          "question": "What does percent mean?",
+          "answer": "Per hundred. Thus 18% means 18/100, or 0.18.",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "decimal-conversion-rule",
+            "ratio"
+          ]
+        },
+        {
+          "id": "percent-grid",
+          "type": "image",
+          "question": "Express the shaded portion as a fraction in lowest terms, a decimal, and a percentage.",
+          "answer": "1/4, 0.25, and 25%. Twenty-five of the hundred equal squares are shaded.",
+          "alt": "A ten-by-ten grid with two full rows and five squares of the third row shaded.",
+          "image": "/img/knowledge/percent-grid.svg",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent",
+            "lowest-terms"
+          ]
+        },
+        {
+          "id": "percent-convert",
+          "type": "question",
+          "question": "How do you express 3/8 as a percentage?",
+          "answer": "37.5%. Divide to get 0.375, then multiply the decimal by 100 to express it as a percent.",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent",
+            "decimal-conversion-rule"
+          ]
+        },
+        {
+          "id": "small-percent",
+          "type": "question",
+          "question": "What is 0.5% as a decimal?",
+          "answer": "0.005. Divide the percentage number by 100; 0.5 would instead represent 50%.",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent",
+            "decimal-division-rule"
+          ]
+        },
+        {
+          "id": "percent-methods",
+          "type": "question",
+          "question": "How do you find a percentage of a whole, the percentage rate, or the whole itself?",
+          "answer": "Write the percentage as a decimal. Part = rate × whole; rate = part ÷ whole; whole = part ÷ rate. The divisors must be nonzero. Multiply a decimal rate by 100 to express it as a percentage.",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent",
+            "expression-equation",
+            "decimal-product-rule",
+            "decimal-division-rule"
+          ]
+        },
+        {
+          "id": "percent-of",
+          "type": "question",
+          "question": "What is 15% of 240?",
+          "answer": "36. Calculate 0.15 × 240, or add 10% (24) and 5% (12).",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent-methods"
+          ]
+        },
+        {
+          "id": "find-percent",
+          "type": "question",
+          "question": "What percentage of 60 is 18?",
+          "answer": "30%. Divide part by whole: 18/60 = 0.3 = 30%.",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent-methods"
+          ]
+        },
+        {
+          "id": "find-whole",
+          "type": "question",
+          "question": "If 42 is 35% of a number, what is the number?",
+          "answer": "120. Solve 0.35 × whole = 42 by dividing 42 by 0.35.",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent-methods"
+          ]
+        },
+        {
+          "id": "percent-change-rule",
+          "type": "question",
+          "question": "How is percentage change calculated?",
+          "answer": "Subtract the original amount from the new amount, divide by the original amount, and multiply by 100. For a positive original amount, a positive result means an increase and a negative result a decrease. The original amount cannot be zero.",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent-methods",
+            "signed-subtraction-rule"
+          ]
+        },
+        {
+          "id": "percent-change",
+          "type": "question",
+          "question": "A quantity rises from 80 to 100. What is its percentage increase?",
+          "answer": "25%. The increase is 20; divide by the original 80, not the new 100.",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent-change-rule"
+          ]
+        },
+        {
+          "id": "percent-decrease",
+          "type": "question",
+          "question": "A quantity falls from 100 to 80. What is its percentage decrease?",
+          "answer": "20%. The decrease of 20 is divided by the original value, 100.",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent-change-rule"
+          ]
+        },
+        {
+          "id": "percentage-points",
+          "type": "question",
+          "question": "A rate rises from 20% to 30%. How do percentage points differ from percent increase?",
+          "answer": "The increase is 10 percentage points, but 50% relative to the original rate: (30 − 20)/20 = 0.5.",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent-change-rule",
+            "rate-meaning"
+          ]
+        },
+        {
+          "id": "percent-multiplier",
+          "type": "question",
+          "question": "How do percentage increases and decreases become multiplication factors?",
+          "answer": "For a decimal rate r, an increase multiplies by 1 + r and a decrease by 1 − r. Successive changes multiply these factors; to reverse a change, divide by its nonzero factor.",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent-change-rule",
+            "distributive-meaning"
+          ]
+        },
+        {
+          "id": "discount",
+          "type": "question",
+          "question": "An item priced at 80 units has a 25% discount. What is the final price?",
+          "answer": "60 units. Pay 75% of the original: 80 × 0.75.",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent-multiplier"
+          ]
+        },
+        {
+          "id": "successive-percent",
+          "type": "question",
+          "question": "What happens to 200 after a 10% increase followed by a 10% decrease?",
+          "answer": "198. Multiply 200 × 1.10 × 0.90. The decrease uses the larger intermediate base, so the changes do not cancel.",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent-multiplier"
+          ]
+        },
+        {
+          "id": "reverse-percent",
+          "type": "question",
+          "question": "After a 20% increase, a quantity is 72. What was its original value?",
+          "answer": "60. Divide by 1.20: 72/1.20 = 60. Subtracting 20% of 72 uses the wrong base.",
+          "source_ids": [
+            "arithmetic-percent"
+          ],
+          "prerequisite_ids": [
+            "percent-multiplier"
+          ]
+        },
+        {
+          "id": "power-product",
+          "type": "question",
+          "question": "How do you simplify 2³ × 2⁴?",
+          "answer": "2⁷ = 128. With the same base, add exponents when multiplying powers.",
+          "source_ids": [
+            "arithmetic-powers"
+          ],
+          "prerequisite_ids": [
+            "exponent-meaning",
+            "expression-equation"
+          ]
+        },
+        {
+          "id": "power-quotient",
+          "type": "question",
+          "question": "How do you simplify 5⁶ ÷ 5²?",
+          "answer": "5⁴ = 625. With the same nonzero base, subtract exponents when dividing powers.",
+          "source_ids": [
+            "arithmetic-powers"
+          ],
+          "prerequisite_ids": [
+            "exponent-meaning",
+            "expression-equation"
+          ]
+        },
+        {
+          "id": "power-of-power",
+          "type": "question",
+          "question": "How do you simplify (3²)³?",
+          "answer": "3⁶ = 729. A power of a power multiplies the exponents.",
+          "source_ids": [
+            "arithmetic-powers"
+          ],
+          "prerequisite_ids": [
+            "exponent-meaning"
+          ]
+        },
+        {
+          "id": "zero-exponent",
+          "type": "question",
+          "question": "What is a⁰ when a is nonzero?",
+          "answer": "1. For example, a³/a³ = 1 and subtracting the exponents gives a⁰. This rule requires a nonzero base.",
+          "source_ids": [
+            "arithmetic-powers"
+          ],
+          "prerequisite_ids": [
+            "power-quotient",
+            "zero-divisor"
+          ]
+        },
+        {
+          "id": "negative-exponent",
+          "type": "question",
+          "question": "What is 2⁻³?",
+          "answer": "1/8. A negative exponent takes the reciprocal: 2⁻³ = 1/2³; it does not make the value negative.",
+          "source_ids": [
+            "arithmetic-powers"
+          ],
+          "prerequisite_ids": [
+            "power-quotient",
+            "reciprocal",
+            "signed-number"
+          ]
+        },
+        {
+          "id": "scientific-notation",
+          "type": "question",
+          "question": "What is scientific notation for a positive number?",
+          "answer": "a × 10ⁿ, where the coefficient a is at least 1 and less than 10, and the exponent n is an integer. It separates the leading size from the power-of-ten scale.",
+          "source_ids": [
+            "arithmetic-powers"
+          ],
+          "prerequisite_ids": [
+            "negative-exponent",
+            "decimal-meaning",
+            "expression-equation"
+          ]
+        },
+        {
+          "id": "scientific-large",
+          "type": "question",
+          "question": "Write 7200000 in scientific notation.",
+          "answer": "7.2 × 10⁶. Moving the decimal point six places left gives the coefficient 7.2.",
+          "source_ids": [
+            "arithmetic-powers"
+          ],
+          "prerequisite_ids": [
+            "scientific-notation"
+          ]
+        },
+        {
+          "id": "scientific-small",
+          "type": "question",
+          "question": "Write 0.00056 in scientific notation.",
+          "answer": "5.6 × 10⁻⁴. The negative exponent represents a value smaller than one, not a negative number.",
+          "source_ids": [
+            "arithmetic-powers"
+          ],
+          "prerequisite_ids": [
+            "scientific-notation"
+          ]
+        },
+        {
+          "id": "scientific-product",
+          "type": "question",
+          "question": "What is (3 × 10⁴) × (4 × 10³) in scientific notation?",
+          "answer": "1.2 × 10⁸. First get 12 × 10⁷, then adjust the coefficient to fall between 1 and 10.",
+          "source_ids": [
+            "arithmetic-powers"
+          ],
+          "prerequisite_ids": [
+            "scientific-notation",
+            "power-product"
+          ]
+        },
+        {
+          "id": "real-number",
+          "type": "question",
+          "question": "What are real numbers?",
+          "answer": "The numbers represented by positions on the number line, including zero, positive numbers, and negative numbers. Each real number has a position on that line.",
+          "source_ids": [
+            "arithmetic-properties"
+          ],
+          "prerequisite_ids": [
+            "number-line"
+          ]
+        },
+        {
+          "id": "square-root",
+          "type": "question",
+          "question": "What does the principal square root √49 mean?",
+          "answer": "7, the nonnegative number whose square is 49. Although (−7)² is also 49, the symbol √49 denotes only 7.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "exponent-meaning",
+            "signed-product-rule"
+          ]
+        },
+        {
+          "id": "square-equation",
+          "type": "question",
+          "question": "Which real numbers satisfy x² = 49?",
+          "answer": "7 and −7. Solving a square equation can give two values, even though the principal square root is just one value.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "square-root",
+            "expression-equation",
+            "real-number"
+          ]
+        },
+        {
+          "id": "estimate-root",
+          "type": "question",
+          "question": "Between which consecutive integers does √50 lie?",
+          "answer": "7 and 8, since 7² = 49 < 50 < 64 = 8².",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "square-root",
+            "inequality"
+          ]
+        },
+        {
+          "id": "rational",
+          "type": "question",
+          "question": "What is a rational number?",
+          "answer": "A number expressible as a/b, where a and b are integers and b is nonzero. Integers, terminating decimals, and repeating decimals are rational.",
+          "source_ids": [
+            "arithmetic-properties"
+          ],
+          "prerequisite_ids": [
+            "real-number",
+            "fraction-division",
+            "integer",
+            "repeating-decimal"
+          ]
+        },
+        {
+          "id": "irrational",
+          "type": "question",
+          "question": "What is an irrational number?",
+          "answer": "A real number that cannot be written as a ratio of integers, such as √2. Its decimal expansion neither terminates nor eventually repeats.",
+          "source_ids": [
+            "arithmetic-properties"
+          ],
+          "prerequisite_ids": [
+            "rational",
+            "square-root",
+            "repeating-decimal"
+          ]
+        },
+        {
+          "id": "number-families",
+          "type": "question",
+          "question": "How are integers, rational numbers, and real numbers related?",
+          "answer": "Every integer is rational, and every rational number is real. Real numbers also include irrational numbers.",
+          "source_ids": [
+            "arithmetic-properties"
+          ],
+          "prerequisite_ids": [
+            "rational",
+            "irrational"
+          ]
+        },
+        {
+          "id": "natural-zero",
+          "type": "question",
+          "question": "Does the set of natural numbers always include zero?",
+          "answer": "No universal convention is used. Some authors start at 1 and others at 0; check the definition being used.",
+          "source_ids": [
+            "arithmetic-properties"
+          ],
+          "prerequisite_ids": [
+            "whole-number",
+            "integer"
+          ]
+        },
+        {
+          "id": "mean-meaning",
+          "type": "question",
+          "question": "What is an arithmetic mean, and what does a weighted mean change?",
+          "answer": "An arithmetic mean is the sum of values divided by their count. A weighted mean gives values different weights: multiply each value by its weight, add the products, and divide by the sum of the weights.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "division-vocabulary",
+            "units-meaning"
+          ]
+        },
+        {
+          "id": "mean",
+          "type": "question",
+          "question": "What is the arithmetic mean of 6, 9, 11, and 14?",
+          "answer": "10. Add the four values to get 40, then divide by the count, 4.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "mean-meaning"
+          ]
+        },
+        {
+          "id": "weighted-mean",
+          "type": "question",
+          "question": "Two groups of 10 and 30 learners average 6 and 10 points. What is their combined mean?",
+          "answer": "9 points. Their totals are 60 and 300, so divide 360 by 40. Averaging 6 and 10 directly would incorrectly give the groups equal weight.",
+          "source_ids": [
+            "arithmetic-decimal-operations"
+          ],
+          "prerequisite_ids": [
+            "mean-meaning",
+            "multiplication-meaning"
+          ]
         }
       ]
     },
