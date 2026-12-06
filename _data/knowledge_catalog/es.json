@@ -20423,10 +20423,1589 @@
       "parent_id": "applied-sciences/artificial-intelligence",
       "title": "Qué es la IA",
       "summary": "La inteligencia artificial estudia métodos que permiten a las máquinas realizar tareas de aprendizaje, razonamiento, percepción o toma de decisiones.",
-      "keywords": [],
+      "keywords": [
+        "AI",
+        "IA",
+        "machine learning",
+        "aprendizaje automático",
+        "models",
+        "modelos",
+        "training",
+        "inference",
+        "generative AI",
+        "agents",
+        "evaluation"
+      ],
       "context": "Ciencias aplicadas › Inteligencia artificial y aprendizaje automático",
       "url": "/es/knowledge/applied-sciences/artificial-intelligence/what-ai-is/",
-      "chunks": []
+      "chunks": [
+        {
+          "id": "artificial-intelligence",
+          "type": "term",
+          "question": "¿Qué es la inteligencia artificial (IA)?",
+          "answer": "El estudio y desarrollo de sistemas informáticos que realizan tareas como razonar, aprender, percibir y tomar decisiones.",
+          "source_ids": [
+            "ai-core-definition"
+          ],
+          "prerequisite_ids": [],
+          "term": "Inteligencia artificial"
+        },
+        {
+          "id": "field-and-system",
+          "type": "question",
+          "question": "¿En qué se diferencia el campo de la IA de un sistema de IA?",
+          "answer": "El campo desarrolla y estudia métodos. Un sistema aplica métodos para realizar tareas concretas.",
+          "source_ids": [
+            "ai-core-definition"
+          ],
+          "prerequisite_ids": [
+            "artificial-intelligence"
+          ]
+        },
+        {
+          "id": "human-imitation",
+          "type": "question",
+          "question": "¿Debe un sistema de IA copiar el funcionamiento del cerebro humano?",
+          "answer": "No. Un sistema puede realizar una tarea mediante métodos distintos de los que usan los humanos.",
+          "source_ids": [
+            "ai-core-definition"
+          ],
+          "prerequisite_ids": [
+            "artificial-intelligence"
+          ]
+        },
+        {
+          "id": "data",
+          "type": "term",
+          "question": "¿Qué son los datos en un sistema informático?",
+          "answer": "Representaciones de información que un ordenador puede almacenar y procesar, como números, texto o imágenes.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [],
+          "term": "Datos"
+        },
+        {
+          "id": "input",
+          "type": "term",
+          "question": "¿Qué es una entrada de un sistema informático?",
+          "answer": "Datos que se proporcionan al sistema para que los procese.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "data"
+          ],
+          "term": "Entrada"
+        },
+        {
+          "id": "output",
+          "type": "term",
+          "question": "¿Qué es una salida de un sistema informático?",
+          "answer": "Un resultado producido por el sistema, como un número, un mensaje o una orden de acción.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "input"
+          ],
+          "term": "Salida"
+        },
+        {
+          "id": "task",
+          "type": "term",
+          "question": "¿Qué es una tarea para un sistema de IA?",
+          "answer": "La actividad concreta que el sistema debe realizar, como traducir una frase o recomendar una ruta.",
+          "source_ids": [
+            "ai-core-oecd"
+          ],
+          "prerequisite_ids": [
+            "artificial-intelligence",
+            "input",
+            "output"
+          ],
+          "term": "Tarea"
+        },
+        {
+          "id": "objective",
+          "type": "term",
+          "question": "¿Qué es un objetivo para un sistema de IA?",
+          "answer": "Una meta que guía el comportamiento del sistema o permite evaluar sus resultados.",
+          "source_ids": [
+            "ai-core-oecd"
+          ],
+          "prerequisite_ids": [
+            "task",
+            "artificial-intelligence"
+          ],
+          "term": "Objetivo"
+        },
+        {
+          "id": "system-definition",
+          "type": "question",
+          "question": "¿Qué caracteriza a un sistema de IA?",
+          "answer": "Usa entradas para obtener salidas, como predicciones o decisiones, según objetivos que pueden ser explícitos o implícitos.",
+          "source_ids": [
+            "ai-core-oecd"
+          ],
+          "prerequisite_ids": [
+            "input",
+            "output",
+            "objective",
+            "artificial-intelligence"
+          ]
+        },
+        {
+          "id": "prediction",
+          "type": "term",
+          "question": "¿Qué es una predicción en IA?",
+          "answer": "Una estimación de un valor o una categoría desconocidos. Puede referirse al presente, al pasado o al futuro.",
+          "source_ids": [
+            "ai-core-oecd"
+          ],
+          "prerequisite_ids": [
+            "output",
+            "artificial-intelligence"
+          ],
+          "term": "Predicción"
+        },
+        {
+          "id": "prediction-not-future",
+          "type": "question",
+          "question": "Un sistema estima el idioma de un documento existente. ¿Es una predicción?",
+          "answer": "Sí. Estima una categoría desconocida, aunque el documento ya exista.",
+          "source_ids": [
+            "ai-core-oecd"
+          ],
+          "prerequisite_ids": [
+            "prediction"
+          ]
+        },
+        {
+          "id": "algorithm",
+          "type": "term",
+          "question": "¿Qué es un algoritmo?",
+          "answer": "Un procedimiento preciso que un ordenador puede ejecutar para obtener un resultado.",
+          "source_ids": [
+            "algorithms-definition"
+          ],
+          "prerequisite_ids": [
+            "input",
+            "output"
+          ],
+          "term": "Algoritmo"
+        },
+        {
+          "id": "model",
+          "type": "term",
+          "question": "¿Qué es un modelo en un sistema de IA?",
+          "answer": "Una representación de relaciones o procesos que permite producir salidas a partir de entradas. Puede construirse con reglas o aprenderse de los datos.",
+          "source_ids": [
+            "ai-core-oecd"
+          ],
+          "prerequisite_ids": [
+            "system-definition",
+            "algorithm",
+            "artificial-intelligence"
+          ],
+          "term": "Modelo"
+        },
+        {
+          "id": "symbolic-ai",
+          "type": "term",
+          "question": "¿Qué es la IA simbólica?",
+          "answer": "Un enfoque que representa el conocimiento mediante símbolos explícitos y usa reglas para razonar con esas representaciones.",
+          "source_ids": [
+            "ai-core-rules"
+          ],
+          "prerequisite_ids": [
+            "artificial-intelligence",
+            "model"
+          ],
+          "term": "IA simbólica"
+        },
+        {
+          "id": "rule",
+          "type": "term",
+          "question": "¿Qué es una regla de inferencia en un sistema basado en reglas?",
+          "answer": "Una regla que permite obtener una conclusión cuando se cumplen determinadas condiciones.",
+          "source_ids": [
+            "ai-core-rules"
+          ],
+          "prerequisite_ids": [
+            "symbolic-ai"
+          ],
+          "term": "Regla de inferencia"
+        },
+        {
+          "id": "rule-example",
+          "type": "question",
+          "question": "Un sistema tiene la regla «Si un paquete es frágil, manipularlo con cuidado». El paquete A es frágil. ¿Qué se deduce?",
+          "answer": "Manipular el paquete A con cuidado. La condición indicada activa la regla.",
+          "source_ids": [
+            "ai-core-rules"
+          ],
+          "prerequisite_ids": [
+            "rule"
+          ]
+        },
+        {
+          "id": "rules-without-learning",
+          "type": "question",
+          "question": "¿Puede un sistema de IA basado en reglas razonar sin aprender de ejemplos?",
+          "answer": "Sí. Puede aplicar reglas proporcionadas por personas a los hechos que recibe.",
+          "source_ids": [
+            "ai-core-rules"
+          ],
+          "prerequisite_ids": [
+            "symbolic-ai",
+            "rule",
+            "artificial-intelligence"
+          ]
+        },
+        {
+          "id": "search",
+          "type": "term",
+          "question": "¿Qué es la búsqueda en la resolución de problemas de IA?",
+          "answer": "Explorar opciones posibles para encontrar una solución que cumpla un objetivo.",
+          "source_ids": [
+            "ai-core-search"
+          ],
+          "prerequisite_ids": [
+            "algorithm",
+            "objective",
+            "artificial-intelligence"
+          ],
+          "term": "Búsqueda"
+        },
+        {
+          "id": "planning",
+          "type": "term",
+          "question": "¿Qué es la planificación en IA?",
+          "answer": "Encontrar una secuencia de acciones que permita alcanzar un objetivo desde una situación inicial.",
+          "source_ids": [
+            "ai-core-search"
+          ],
+          "prerequisite_ids": [
+            "search",
+            "artificial-intelligence"
+          ],
+          "term": "Planificación"
+        },
+        {
+          "id": "route-example",
+          "type": "question",
+          "question": "Un buscador de rutas compara caminos en un mapa proporcionado. ¿Debe aprender de viajes anteriores para realizar esta búsqueda?",
+          "answer": "No. Puede buscar en el mapa mediante un algoritmo sin aprender de ejemplos.",
+          "source_ids": [
+            "ai-core-search"
+          ],
+          "prerequisite_ids": [
+            "search",
+            "planning"
+          ]
+        },
+        {
+          "id": "machine-learning",
+          "type": "term",
+          "question": "¿Qué es el aprendizaje automático (ML, por Machine Learning)?",
+          "answer": "Métodos que ajustan modelos a datos para hacer predicciones, generar contenido o guiar decisiones.",
+          "source_ids": [
+            "ai-core-ml"
+          ],
+          "prerequisite_ids": [
+            "model",
+            "data"
+          ],
+          "term": "Aprendizaje automático"
+        },
+        {
+          "id": "ai-not-ml",
+          "type": "question",
+          "question": "¿Toda la IA es aprendizaje automático?",
+          "answer": "No. La IA también incluye métodos como razonar con reglas proporcionadas y buscar soluciones.",
+          "source_ids": [
+            "ai-core-ml"
+          ],
+          "prerequisite_ids": [
+            "machine-learning",
+            "symbolic-ai",
+            "search",
+            "artificial-intelligence"
+          ]
+        },
+        {
+          "id": "training",
+          "type": "term",
+          "question": "¿Qué es entrenar un modelo?",
+          "answer": "Usar datos y un procedimiento de aprendizaje para ajustar el comportamiento del modelo.",
+          "source_ids": [
+            "ai-core-supervised"
+          ],
+          "prerequisite_ids": [
+            "machine-learning",
+            "data"
+          ],
+          "term": "Entrenamiento"
+        },
+        {
+          "id": "dataset",
+          "type": "term",
+          "question": "¿Qué es un conjunto de datos?",
+          "answer": "Una colección de ejemplos usada para un fin, como entrenar o evaluar un modelo.",
+          "source_ids": [
+            "ai-core-supervised"
+          ],
+          "prerequisite_ids": [
+            "data",
+            "machine-learning",
+            "training"
+          ],
+          "term": "Conjunto de datos"
+        },
+        {
+          "id": "feature",
+          "type": "term",
+          "question": "¿Qué es una característica en aprendizaje automático?",
+          "answer": "Una propiedad de entrada que usa un modelo, como la masa de un paquete.",
+          "source_ids": [
+            "ai-core-supervised"
+          ],
+          "prerequisite_ids": [
+            "input",
+            "dataset"
+          ],
+          "term": "Característica"
+        },
+        {
+          "id": "label",
+          "type": "term",
+          "question": "¿Qué es una etiqueta de entrenamiento en aprendizaje automático?",
+          "answer": "La respuesta objetivo proporcionada para un ejemplo de entrenamiento, como su categoría conocida o un valor medido.",
+          "source_ids": [
+            "ai-core-supervised"
+          ],
+          "prerequisite_ids": [
+            "dataset",
+            "prediction",
+            "training"
+          ],
+          "term": "Etiqueta"
+        },
+        {
+          "id": "feature-label-example",
+          "type": "question",
+          "question": "Un modelo predice el tiempo de entrega a partir de la masa y la distancia. ¿Qué valor es la etiqueta de entrenamiento?",
+          "answer": "El tiempo de entrega observado. La masa y la distancia son características de entrada.",
+          "source_ids": [
+            "ai-core-supervised"
+          ],
+          "prerequisite_ids": [
+            "feature",
+            "label"
+          ]
+        },
+        {
+          "id": "supervised",
+          "type": "term",
+          "question": "¿Qué es el aprendizaje supervisado?",
+          "answer": "Aprender una relación entre entradas y respuestas objetivo a partir de ejemplos etiquetados.",
+          "source_ids": [
+            "ai-core-supervised"
+          ],
+          "prerequisite_ids": [
+            "label",
+            "machine-learning"
+          ],
+          "term": "Aprendizaje supervisado"
+        },
+        {
+          "id": "probability",
+          "type": "term",
+          "question": "¿Qué expresa una probabilidad?",
+          "answer": "Cuán probable es un suceso, en una escala de 0 a 1. Una probabilidad de 0,8 equivale al 80%.",
+          "source_ids": [
+            "ai-core-probability"
+          ],
+          "prerequisite_ids": [],
+          "term": "Probabilidad"
+        },
+        {
+          "id": "classification",
+          "type": "term",
+          "question": "¿Qué es la clasificación?",
+          "answer": "Predecir a qué categoría pertenece una entrada, a menudo mediante probabilidades estimadas para las categorías posibles.",
+          "source_ids": [
+            "ai-core-ml"
+          ],
+          "prerequisite_ids": [
+            "supervised",
+            "prediction",
+            "probability"
+          ],
+          "term": "Clasificación"
+        },
+        {
+          "id": "regression",
+          "type": "term",
+          "question": "¿Qué es la regresión?",
+          "answer": "Predecir una cantidad numérica, como el tiempo de entrega en minutos.",
+          "source_ids": [
+            "ai-core-ml"
+          ],
+          "prerequisite_ids": [
+            "supervised",
+            "prediction"
+          ],
+          "term": "Regresión"
+        },
+        {
+          "id": "task-example",
+          "type": "question",
+          "question": "Un sistema predice si un paquete llegará tarde. ¿Es clasificación o regresión?",
+          "answer": "Clasificación: el objetivo es una categoría, tarde o a tiempo.",
+          "source_ids": [
+            "ai-core-ml"
+          ],
+          "prerequisite_ids": [
+            "classification",
+            "regression"
+          ]
+        },
+        {
+          "id": "parameter",
+          "type": "term",
+          "question": "¿Qué es un parámetro de un modelo?",
+          "answer": "Un valor interno que ayuda a determinar las salidas del modelo. Muchos procedimientos de aprendizaje ajustan parámetros durante el entrenamiento.",
+          "source_ids": [
+            "ai-core-neural"
+          ],
+          "prerequisite_ids": [
+            "model",
+            "training"
+          ],
+          "term": "Parámetro"
+        },
+        {
+          "id": "loss",
+          "type": "term",
+          "question": "¿Qué es una pérdida en el entrenamiento de modelos?",
+          "answer": "Una medida numérica de cuánto se aparta una predicción del objetivo de entrenamiento según una regla elegida.",
+          "source_ids": [
+            "ai-core-loss"
+          ],
+          "prerequisite_ids": [
+            "training",
+            "prediction",
+            "label"
+          ],
+          "term": "Pérdida"
+        },
+        {
+          "id": "absolute-error",
+          "type": "question",
+          "question": "¿Cómo se calcula el error absoluto de una predicción?",
+          "answer": "Resta el valor real de la predicción y toma la magnitud de la diferencia.",
+          "source_ids": [
+            "ai-core-loss"
+          ],
+          "prerequisite_ids": [
+            "loss",
+            "regression"
+          ]
+        },
+        {
+          "id": "error-example",
+          "type": "question",
+          "question": "Un modelo predice 18 minutos para una entrega que tarda 25 minutos. ¿Cuál es el error absoluto?",
+          "answer": "7 minutos: la magnitud de 18 − 25 es 7.",
+          "source_ids": [
+            "ai-core-loss"
+          ],
+          "prerequisite_ids": [
+            "absolute-error"
+          ]
+        },
+        {
+          "id": "inference",
+          "type": "term",
+          "question": "¿Qué significa inferencia al usar un modelo entrenado?",
+          "answer": "Aplicar el modelo a entradas para producir salidas, en lugar de ajustarlo a ejemplos de entrenamiento.",
+          "source_ids": [
+            "ai-core-supervised"
+          ],
+          "prerequisite_ids": [
+            "training",
+            "model"
+          ],
+          "term": "Inferencia"
+        },
+        {
+          "id": "inference-example",
+          "type": "question",
+          "question": "Un modelo de entregas entrenado recibe la masa y distancia de un paquete nuevo y estima su llegada. ¿Qué etapa es?",
+          "answer": "Inferencia: el sistema aplica un modelo ya entrenado a entradas nuevas.",
+          "source_ids": [
+            "ai-core-supervised"
+          ],
+          "prerequisite_ids": [
+            "inference",
+            "feature"
+          ]
+        },
+        {
+          "id": "training-inference-diagram",
+          "type": "image",
+          "question": "¿Qué etapa del diagrama usa el modelo entrenado sin ajustar sus parámetros?",
+          "answer": "La etapa B es inferencia. La etapa A ajusta el modelo a partir de ejemplos.",
+          "image": "/img/knowledge/ai-core-training.svg",
+          "alt": "Dos filas: A pasa ejemplos por un ajuste de parámetros para obtener un modelo entrenado. B pasa entradas nuevas por ese modelo para obtener una predicción.",
+          "source_ids": [
+            "ai-core-supervised"
+          ],
+          "prerequisite_ids": [
+            "training",
+            "parameter",
+            "inference"
+          ]
+        },
+        {
+          "id": "not-always-learning",
+          "type": "question",
+          "question": "¿Usar un sistema de IA actualiza necesariamente su modelo?",
+          "answer": "No. Algunos sistemas se adaptan tras su puesta en uso; otros mantienen el mismo modelo al procesar entradas nuevas.",
+          "source_ids": [
+            "ai-core-oecd"
+          ],
+          "prerequisite_ids": [
+            "inference",
+            "training",
+            "artificial-intelligence"
+          ]
+        },
+        {
+          "id": "unsupervised",
+          "type": "term",
+          "question": "¿Qué es el aprendizaje no supervisado?",
+          "answer": "Encontrar estructura en los datos sin respuestas objetivo proporcionadas para la tarea.",
+          "source_ids": [
+            "ai-core-ml"
+          ],
+          "prerequisite_ids": [
+            "machine-learning",
+            "dataset",
+            "label"
+          ],
+          "term": "Aprendizaje no supervisado"
+        },
+        {
+          "id": "clustering",
+          "type": "term",
+          "question": "¿Qué es la agrupación en aprendizaje automático?",
+          "answer": "Reunir ejemplos según las similitudes entre sus características.",
+          "source_ids": [
+            "ai-core-ml"
+          ],
+          "prerequisite_ids": [
+            "unsupervised",
+            "feature"
+          ],
+          "term": "Agrupación"
+        },
+        {
+          "id": "cluster-example",
+          "type": "question",
+          "question": "Un sistema agrupa grabaciones sin etiquetas según patrones de sonido similares. ¿Esto identifica por sí solo a los hablantes?",
+          "answer": "No. Los grupos de similitud no proporcionan automáticamente las identidades reales de los hablantes.",
+          "source_ids": [
+            "ai-core-ml"
+          ],
+          "prerequisite_ids": [
+            "clustering",
+            "classification"
+          ]
+        },
+        {
+          "id": "self-supervised",
+          "type": "term",
+          "question": "¿Qué es el aprendizaje autosupervisado?",
+          "answer": "Entrenar con objetivos derivados de los propios datos, como predecir una parte oculta a partir de las restantes.",
+          "source_ids": [
+            "ai-core-glossary"
+          ],
+          "prerequisite_ids": [
+            "supervised",
+            "label",
+            "dataset"
+          ],
+          "term": "Aprendizaje autosupervisado"
+        },
+        {
+          "id": "agent",
+          "type": "term",
+          "question": "¿Qué es un agente en IA?",
+          "answer": "Un sistema que recibe información sobre un entorno y elige acciones que lo afectan.",
+          "source_ids": [
+            "ai-core-agents"
+          ],
+          "prerequisite_ids": [
+            "input",
+            "output",
+            "objective",
+            "artificial-intelligence"
+          ],
+          "term": "Agente"
+        },
+        {
+          "id": "environment",
+          "type": "term",
+          "question": "¿Qué es el entorno de un agente?",
+          "answer": "El espacio físico o digital en el que recibe información y actúa.",
+          "source_ids": [
+            "ai-core-agents"
+          ],
+          "prerequisite_ids": [
+            "agent"
+          ],
+          "term": "Entorno"
+        },
+        {
+          "id": "robot",
+          "type": "question",
+          "question": "¿Qué distingue a un robot de un agente puramente informático?",
+          "answer": "Un robot percibe o actúa en el mundo físico mediante equipos físicos.",
+          "source_ids": [
+            "ai-core-agents"
+          ],
+          "prerequisite_ids": [
+            "agent",
+            "environment"
+          ]
+        },
+        {
+          "id": "autonomy",
+          "type": "term",
+          "question": "¿Qué es la autonomía en un sistema de IA?",
+          "answer": "El grado en que puede actuar sin intervención humana directa.",
+          "source_ids": [
+            "ai-core-agents"
+          ],
+          "prerequisite_ids": [
+            "agent",
+            "artificial-intelligence"
+          ],
+          "term": "Autonomía"
+        },
+        {
+          "id": "reinforcement",
+          "type": "term",
+          "question": "¿Qué es el aprendizaje por refuerzo?",
+          "answer": "Aprender cómo actuar mediante la interacción con un entorno y comentarios expresados como recompensas.",
+          "source_ids": [
+            "ai-core-ml"
+          ],
+          "prerequisite_ids": [
+            "agent",
+            "environment",
+            "machine-learning"
+          ],
+          "term": "Aprendizaje por refuerzo"
+        },
+        {
+          "id": "reward",
+          "type": "term",
+          "question": "¿Qué es una recompensa en el aprendizaje por refuerzo?",
+          "answer": "Una señal numérica que guía el aprendizaje sobre acciones y sus consecuencias.",
+          "source_ids": [
+            "ai-core-reward"
+          ],
+          "prerequisite_ids": [
+            "reinforcement",
+            "objective"
+          ],
+          "term": "Recompensa"
+        },
+        {
+          "id": "reward-proxy",
+          "type": "question",
+          "question": "¿Por qué puede una recompensa mal elegida producir un comportamiento no deseado?",
+          "answer": "El sistema puede mejorar su puntuación sin alcanzar el objetivo humano que esa puntuación pretendía representar.",
+          "source_ids": [
+            "ai-core-reward"
+          ],
+          "prerequisite_ids": [
+            "reward"
+          ]
+        },
+        {
+          "id": "reward-example",
+          "type": "question",
+          "question": "Un agente de entregas recibe puntos solo por la velocidad. ¿Qué objetivo importante omite esta recompensa?",
+          "answer": "La entrega segura. Una recompensa basada solo en la velocidad no expresa ese objetivo.",
+          "source_ids": [
+            "ai-core-reward"
+          ],
+          "prerequisite_ids": [
+            "reward-proxy"
+          ]
+        },
+        {
+          "id": "neural-network",
+          "type": "term",
+          "question": "¿Qué es una red neuronal artificial?",
+          "answer": "Un modelo formado por unidades de cálculo conectadas que transforman entradas mediante parámetros ajustables.",
+          "source_ids": [
+            "ai-core-neural"
+          ],
+          "prerequisite_ids": [
+            "parameter",
+            "machine-learning"
+          ],
+          "term": "Red neuronal artificial"
+        },
+        {
+          "id": "layer",
+          "type": "term",
+          "question": "¿Qué es una capa de una red neuronal?",
+          "answer": "Un grupo de unidades de cálculo que transforma los valores recibidos antes de transmitir los resultados.",
+          "source_ids": [
+            "ai-core-neural"
+          ],
+          "prerequisite_ids": [
+            "neural-network"
+          ],
+          "term": "Capa"
+        },
+        {
+          "id": "deep-learning",
+          "type": "term",
+          "question": "¿Qué es el aprendizaje profundo?",
+          "answer": "Aprendizaje automático con redes neuronales que usan varias capas para aprender representaciones sucesivas de los datos.",
+          "source_ids": [
+            "ai-core-deep"
+          ],
+          "prerequisite_ids": [
+            "neural-network",
+            "layer"
+          ],
+          "term": "Aprendizaje profundo"
+        },
+        {
+          "id": "ai-family-diagram",
+          "type": "image",
+          "question": "¿Sitúa el diagrama todos los métodos de IA dentro del aprendizaje profundo?",
+          "answer": "No. El aprendizaje profundo está dentro del aprendizaje automático, que está dentro de la IA. Algunos métodos de IA no aprenden de datos.",
+          "image": "/img/knowledge/ai-core-family.svg",
+          "alt": "Cajas anidadas: la inteligencia artificial contiene el aprendizaje automático, que contiene el aprendizaje profundo. El razonamiento con reglas aparece fuera del aprendizaje automático.",
+          "source_ids": [
+            "ai-core-definition",
+            "ai-core-ml",
+            "ai-core-deep"
+          ],
+          "prerequisite_ids": [
+            "ai-not-ml",
+            "deep-learning",
+            "artificial-intelligence"
+          ]
+        },
+        {
+          "id": "generative",
+          "type": "term",
+          "question": "¿Qué es la IA generativa?",
+          "answer": "IA que produce contenido, como texto, imágenes o audio, a partir de patrones aprendidos en los datos.",
+          "source_ids": [
+            "ai-core-ml"
+          ],
+          "prerequisite_ids": [
+            "machine-learning",
+            "output",
+            "artificial-intelligence"
+          ],
+          "term": "IA generativa"
+        },
+        {
+          "id": "not-only-chat",
+          "type": "question",
+          "question": "¿Se limita la IA a los asistentes de conversación y la generación de contenido?",
+          "answer": "No. También incluye tareas como clasificar imágenes, planificar rutas y elegir acciones.",
+          "source_ids": [
+            "ai-core-ml"
+          ],
+          "prerequisite_ids": [
+            "generative",
+            "classification",
+            "search",
+            "artificial-intelligence"
+          ]
+        },
+        {
+          "id": "modality",
+          "type": "term",
+          "question": "¿Qué es una modalidad en IA?",
+          "answer": "Una forma de información, como texto, imágenes, audio o vídeo.",
+          "source_ids": [
+            "ai-core-glossary"
+          ],
+          "prerequisite_ids": [
+            "input",
+            "output",
+            "generative",
+            "artificial-intelligence"
+          ],
+          "term": "Modalidad"
+        },
+        {
+          "id": "multimodal",
+          "type": "term",
+          "question": "¿Qué hace que un modelo de IA sea multimodal?",
+          "answer": "Procesa o genera más de una forma de información, como imágenes y texto.",
+          "source_ids": [
+            "ai-core-glossary"
+          ],
+          "prerequisite_ids": [
+            "modality",
+            "artificial-intelligence"
+          ],
+          "term": "Modelo multimodal"
+        },
+        {
+          "id": "token",
+          "type": "term",
+          "question": "¿Qué es un token de texto en un modelo de lenguaje?",
+          "answer": "Una unidad de texto que procesa el modelo. Puede ser una palabra, parte de una palabra o un carácter.",
+          "source_ids": [
+            "ai-core-language"
+          ],
+          "prerequisite_ids": [
+            "data"
+          ],
+          "term": "Token"
+        },
+        {
+          "id": "language-model",
+          "type": "term",
+          "question": "¿Qué es un modelo de lenguaje?",
+          "answer": "Un modelo que estima probabilidades de tokens o secuencias de tokens dentro de un contexto.",
+          "source_ids": [
+            "ai-core-language"
+          ],
+          "prerequisite_ids": [
+            "token",
+            "model",
+            "prediction",
+            "probability"
+          ],
+          "term": "Modelo de lenguaje"
+        },
+        {
+          "id": "large-language-model",
+          "type": "term",
+          "question": "¿Qué es un modelo de lenguaje grande (LLM, por Large Language Model)?",
+          "answer": "Un modelo de lenguaje con muchos parámetros, entrenado con grandes cantidades de datos, normalmente mediante una red neuronal profunda.",
+          "source_ids": [
+            "ai-core-language"
+          ],
+          "prerequisite_ids": [
+            "language-model",
+            "neural-network",
+            "deep-learning"
+          ],
+          "term": "Modelo de lenguaje grande"
+        },
+        {
+          "id": "next-token",
+          "type": "question",
+          "question": "¿Cómo genera texto un modelo de lenguaje autorregresivo?",
+          "answer": "Selecciona repetidamente el siguiente token según el contexto disponible y lo añade a la secuencia.",
+          "source_ids": [
+            "ai-core-language"
+          ],
+          "prerequisite_ids": [
+            "language-model",
+            "generative"
+          ]
+        },
+        {
+          "id": "prompt",
+          "type": "term",
+          "question": "¿Qué es un prompt?",
+          "answer": "Las instrucciones y otras entradas proporcionadas a un modelo generativo para obtener una respuesta.",
+          "source_ids": [
+            "ai-core-tuning"
+          ],
+          "prerequisite_ids": [
+            "input",
+            "generative"
+          ],
+          "term": "Prompt"
+        },
+        {
+          "id": "context",
+          "type": "term",
+          "question": "¿Qué es el contexto disponible para una respuesta de un modelo de lenguaje?",
+          "answer": "La información proporcionada en su entrada actual, como instrucciones, texto de conversación y documentos.",
+          "source_ids": [
+            "ai-core-tuning"
+          ],
+          "prerequisite_ids": [
+            "prompt",
+            "token"
+          ],
+          "term": "Contexto"
+        },
+        {
+          "id": "prompt-not-training",
+          "type": "question",
+          "question": "¿Añadir un ejemplo a un prompt cambia necesariamente los parámetros del modelo?",
+          "answer": "No. Cambia el contexto disponible. Actualizar parámetros requiere un proceso de entrenamiento.",
+          "source_ids": [
+            "ai-core-tuning"
+          ],
+          "prerequisite_ids": [
+            "prompt",
+            "context",
+            "training",
+            "parameter"
+          ]
+        },
+        {
+          "id": "context-cloze",
+          "type": "cloze",
+          "question": "¿Qué cambia al añadir un ejemplo a un prompt sin entrenamiento adicional?",
+          "text": "Añadir un ejemplo a un prompt cambia el {{blank}} disponible, sin cambiar necesariamente los parámetros del modelo.",
+          "answer": "contexto",
+          "source_ids": [
+            "ai-core-tuning"
+          ],
+          "prerequisite_ids": [
+            "prompt-not-training"
+          ]
+        },
+        {
+          "id": "fine-tuning",
+          "type": "term",
+          "question": "¿Qué es el ajuste fino de un modelo?",
+          "answer": "Continuar el entrenamiento de un modelo existente con datos seleccionados para adaptar su comportamiento.",
+          "source_ids": [
+            "ai-core-tuning"
+          ],
+          "prerequisite_ids": [
+            "training",
+            "parameter"
+          ],
+          "term": "Ajuste fino"
+        },
+        {
+          "id": "foundation-model",
+          "type": "term",
+          "question": "¿Qué es un modelo fundacional?",
+          "answer": "Un modelo entrenado con datos amplios que puede servir como base para muchas tareas o aplicaciones.",
+          "source_ids": [
+            "ai-core-glossary"
+          ],
+          "prerequisite_ids": [
+            "training",
+            "fine-tuning"
+          ],
+          "term": "Modelo fundacional"
+        },
+        {
+          "id": "retrieval",
+          "type": "term",
+          "question": "¿Qué es la recuperación de información?",
+          "answer": "Encontrar información existente que sea pertinente para una solicitud, como pasajes de documentos.",
+          "source_ids": [
+            "ai-core-glossary"
+          ],
+          "prerequisite_ids": [
+            "data"
+          ],
+          "term": "Recuperación de información"
+        },
+        {
+          "id": "rag",
+          "type": "term",
+          "question": "¿Qué es la generación aumentada por recuperación (RAG, por Retrieval-Augmented Generation)?",
+          "answer": "Proporcionar información recuperada como contexto para que un modelo la use al generar una respuesta.",
+          "source_ids": [
+            "ai-core-glossary"
+          ],
+          "prerequisite_ids": [
+            "retrieval",
+            "context",
+            "generative"
+          ],
+          "term": "Generación aumentada por recuperación"
+        },
+        {
+          "id": "retrieval-limit",
+          "type": "question",
+          "question": "¿Recuperar un documento pertinente garantiza una respuesta generada correcta?",
+          "answer": "No. El sistema puede elegir pasajes inadecuados, interpretar mal las pruebas o generar afirmaciones sin respaldo.",
+          "source_ids": [
+            "ai-core-gen-risks"
+          ],
+          "prerequisite_ids": [
+            "rag"
+          ]
+        },
+        {
+          "id": "hallucination",
+          "type": "term",
+          "question": "¿Qué es una alucinación en la IA generativa?",
+          "answer": "Una afirmación generada y presentada como un hecho que es falsa o carece de respaldo en las pruebas pertinentes.",
+          "source_ids": [
+            "ai-core-gen-risks"
+          ],
+          "prerequisite_ids": [
+            "generative",
+            "artificial-intelligence"
+          ],
+          "term": "Alucinación"
+        },
+        {
+          "id": "fluent-not-true",
+          "type": "question",
+          "question": "¿Por qué la fluidez del lenguaje no basta para demostrar que una respuesta generada es verdadera?",
+          "answer": "La fluidez y el respaldo factual son propiedades distintas. Una respuesta bien redactada puede contener hechos inventados.",
+          "source_ids": [
+            "ai-core-gen-risks"
+          ],
+          "prerequisite_ids": [
+            "hallucination",
+            "language-model"
+          ]
+        },
+        {
+          "id": "citation-check",
+          "type": "question",
+          "question": "¿Qué debe comprobarse cuando una respuesta generada cita un documento?",
+          "answer": "Si el documento existe y realmente respalda la afirmación.",
+          "source_ids": [
+            "ai-core-gen-risks"
+          ],
+          "prerequisite_ids": [
+            "hallucination",
+            "retrieval"
+          ]
+        },
+        {
+          "id": "model-system",
+          "type": "question",
+          "question": "¿Por qué un modelo entrenado es solo una parte de un sistema de IA operativo?",
+          "answer": "El sistema también necesita componentes que gestionen datos, entreguen resultados y supervisen su funcionamiento.",
+          "source_ids": [
+            "ai-core-production"
+          ],
+          "prerequisite_ids": [
+            "model",
+            "field-and-system",
+            "artificial-intelligence"
+          ]
+        },
+        {
+          "id": "tool",
+          "type": "term",
+          "question": "¿Qué es una herramienta disponible para un agente de IA?",
+          "answer": "Una operación externa que el agente puede solicitar, como un cálculo, una búsqueda o la actualización de un archivo.",
+          "source_ids": [
+            "cyber-agents"
+          ],
+          "prerequisite_ids": [
+            "agent",
+            "algorithm",
+            "artificial-intelligence"
+          ],
+          "term": "Herramienta"
+        },
+        {
+          "id": "tool-vs-text",
+          "type": "question",
+          "question": "¿En qué se diferencia describir una acción de ejecutarla con una herramienta?",
+          "answer": "Una descripción es texto. Una llamada a una herramienta puede cambiar datos o afectar a un sistema externo.",
+          "source_ids": [
+            "cyber-agents"
+          ],
+          "prerequisite_ids": [
+            "tool",
+            "output"
+          ]
+        },
+        {
+          "id": "capability",
+          "type": "term",
+          "question": "¿Qué es una capacidad de IA?",
+          "answer": "Una aptitud para realizar un tipo concreto de tarea bajo condiciones determinadas.",
+          "source_ids": [
+            "ai-core-definition"
+          ],
+          "prerequisite_ids": [
+            "task",
+            "artificial-intelligence"
+          ],
+          "term": "Capacidad"
+        },
+        {
+          "id": "general-intelligence",
+          "type": "term",
+          "question": "¿A qué se refiere la inteligencia artificial general (AGI, por Artificial General Intelligence)?",
+          "answer": "Una forma propuesta de IA con capacidad amplia y adaptable para muchos tipos de tareas.",
+          "source_ids": [
+            "ai-core-glossary"
+          ],
+          "prerequisite_ids": [
+            "capability",
+            "artificial-intelligence"
+          ],
+          "term": "Inteligencia artificial general"
+        },
+        {
+          "id": "task-not-general",
+          "type": "question",
+          "question": "¿Un rendimiento excelente en una tarea demuestra inteligencia general?",
+          "answer": "No. Respalda una afirmación sobre esa tarea y sus condiciones de prueba, no sobre todas las demás.",
+          "source_ids": [
+            "ai-core-gen-risks"
+          ],
+          "prerequisite_ids": [
+            "capability",
+            "general-intelligence"
+          ]
+        },
+        {
+          "id": "anthropomorphism",
+          "type": "question",
+          "question": "¿Por qué no debe tratarse un lenguaje humano como prueba de una experiencia humana?",
+          "answer": "El lenguaje producido por un sistema no demuestra por sí solo sentimientos, intenciones ni experiencia subjetiva.",
+          "source_ids": [
+            "ai-core-gen-risks"
+          ],
+          "prerequisite_ids": [
+            "large-language-model",
+            "capability"
+          ]
+        },
+        {
+          "id": "generalization",
+          "type": "term",
+          "question": "¿Qué es la generalización en aprendizaje automático?",
+          "answer": "Obtener buenos resultados con ejemplos pertinentes que no se usaron para entrenar el modelo.",
+          "source_ids": [
+            "ai-overfitting"
+          ],
+          "prerequisite_ids": [
+            "training",
+            "inference"
+          ],
+          "term": "Generalización"
+        },
+        {
+          "id": "overfitting",
+          "type": "term",
+          "question": "¿Qué es el sobreajuste?",
+          "answer": "Aprender detalles de los datos de entrenamiento que no se transfieren bien a ejemplos nuevos.",
+          "source_ids": [
+            "ai-overfitting"
+          ],
+          "prerequisite_ids": [
+            "generalization"
+          ],
+          "term": "Sobreajuste"
+        },
+        {
+          "id": "memorization-example",
+          "type": "question",
+          "question": "Un modelo memoriza respuestas de entrenamiento, pero falla con ejemplos nuevos. ¿Ha demostrado una generalización útil?",
+          "answer": "No. Recordar ejemplos de entrenamiento no basta para demostrar un buen rendimiento con ejemplos nuevos.",
+          "source_ids": [
+            "ai-overfitting"
+          ],
+          "prerequisite_ids": [
+            "overfitting",
+            "generalization"
+          ]
+        },
+        {
+          "id": "training-set",
+          "type": "term",
+          "question": "¿Qué es un conjunto de entrenamiento?",
+          "answer": "Los ejemplos usados para ajustar el modelo.",
+          "source_ids": [
+            "ai-core-splits"
+          ],
+          "prerequisite_ids": [
+            "dataset",
+            "training"
+          ],
+          "term": "Conjunto de entrenamiento"
+        },
+        {
+          "id": "validation-set",
+          "type": "term",
+          "question": "¿Qué es un conjunto de validación?",
+          "answer": "Ejemplos separados del entrenamiento que se usan para elegir configuraciones o comparar modelos candidatos.",
+          "source_ids": [
+            "ai-core-splits"
+          ],
+          "prerequisite_ids": [
+            "dataset",
+            "training-set"
+          ],
+          "term": "Conjunto de validación"
+        },
+        {
+          "id": "test-set",
+          "type": "term",
+          "question": "¿Qué es un conjunto de prueba?",
+          "answer": "Ejemplos reservados para evaluar el modelo seleccionado y separados del entrenamiento y de la selección del modelo.",
+          "source_ids": [
+            "ai-core-splits"
+          ],
+          "prerequisite_ids": [
+            "validation-set",
+            "generalization"
+          ],
+          "term": "Conjunto de prueba"
+        },
+        {
+          "id": "test-contamination",
+          "type": "question",
+          "question": "¿Por qué elegir repetidamente un modelo según sus resultados de prueba debilita la prueba?",
+          "answer": "La prueba influye en la selección del modelo y deja de ofrecer una evaluación final independiente.",
+          "source_ids": [
+            "ai-core-splits"
+          ],
+          "prerequisite_ids": [
+            "test-set"
+          ]
+        },
+        {
+          "id": "test-cloze",
+          "type": "cloze",
+          "question": "¿Qué conjunto se reserva para la evaluación final independiente?",
+          "text": "Tras el entrenamiento y la selección, evalúa el modelo elegido con el conjunto de {{blank}}.",
+          "answer": "prueba",
+          "source_ids": [
+            "ai-core-splits"
+          ],
+          "prerequisite_ids": [
+            "test-set",
+            "test-contamination"
+          ]
+        },
+        {
+          "id": "evaluation",
+          "type": "term",
+          "question": "¿Qué es la evaluación de IA?",
+          "answer": "Medir el comportamiento del sistema según objetivos concretos y bajo condiciones indicadas.",
+          "source_ids": [
+            "ai-core-trust"
+          ],
+          "prerequisite_ids": [
+            "capability",
+            "test-set",
+            "artificial-intelligence"
+          ],
+          "term": "Evaluación"
+        },
+        {
+          "id": "metric",
+          "type": "term",
+          "question": "¿Qué es una métrica de evaluación?",
+          "answer": "Una medida numérica de un aspecto del rendimiento, como la proporción de clasificaciones correctas.",
+          "source_ids": [
+            "cyber-monitoring"
+          ],
+          "prerequisite_ids": [
+            "evaluation"
+          ],
+          "term": "Métrica"
+        },
+        {
+          "id": "accuracy",
+          "type": "question",
+          "question": "¿Cómo se calcula la exactitud de clasificación?",
+          "answer": "Divide el número de predicciones correctas entre el total de predicciones. Multiplica por 100 para expresarla como porcentaje.",
+          "source_ids": [
+            "cyber-monitoring"
+          ],
+          "prerequisite_ids": [
+            "classification",
+            "metric"
+          ]
+        },
+        {
+          "id": "accuracy-example",
+          "type": "question",
+          "question": "Un clasificador acierta 36 de 40 ejemplos. ¿Cuál es su exactitud?",
+          "answer": "90%: 36 dividido entre 40 es 0,9.",
+          "source_ids": [
+            "cyber-monitoring"
+          ],
+          "prerequisite_ids": [
+            "accuracy"
+          ]
+        },
+        {
+          "id": "false-positive",
+          "type": "term",
+          "question": "¿Qué es un falso positivo en una clasificación de dos categorías?",
+          "answer": "Una predicción de que una condición está presente cuando en realidad está ausente.",
+          "source_ids": [
+            "cyber-monitoring"
+          ],
+          "prerequisite_ids": [
+            "classification"
+          ],
+          "term": "Falso positivo"
+        },
+        {
+          "id": "false-negative",
+          "type": "term",
+          "question": "¿Qué es un falso negativo en una clasificación de dos categorías?",
+          "answer": "Una predicción de que una condición está ausente cuando en realidad está presente.",
+          "source_ids": [
+            "cyber-monitoring"
+          ],
+          "prerequisite_ids": [
+            "classification"
+          ],
+          "term": "Falso negativo"
+        },
+        {
+          "id": "accuracy-trap",
+          "type": "question",
+          "question": "De 100 paquetes, 95 llegan a tiempo. Un modelo siempre predice «a tiempo». ¿Por qué engaña su exactitud del 95% al detectar retrasos?",
+          "answer": "No detecta ninguno de los cinco paquetes retrasados. Una exactitud global alta no demuestra que detecte los casos de interés.",
+          "source_ids": [
+            "cyber-monitoring"
+          ],
+          "prerequisite_ids": [
+            "accuracy",
+            "false-negative"
+          ]
+        },
+        {
+          "id": "baseline",
+          "type": "term",
+          "question": "¿Qué es una referencia de comparación al evaluar modelos?",
+          "answer": "Un método sencillo o un sistema existente con el que se comparan los resultados.",
+          "source_ids": [
+            "ai-core-glossary"
+          ],
+          "prerequisite_ids": [
+            "evaluation"
+          ],
+          "term": "Referencia de comparación"
+        },
+        {
+          "id": "benchmark",
+          "type": "term",
+          "question": "¿Qué es una prueba de referencia para un sistema de IA?",
+          "answer": "Un conjunto definido de tareas y procedimientos de medición usado para comparar el rendimiento.",
+          "source_ids": [
+            "ai-core-trust"
+          ],
+          "prerequisite_ids": [
+            "evaluation",
+            "metric",
+            "artificial-intelligence"
+          ],
+          "term": "Prueba de referencia"
+        },
+        {
+          "id": "benchmark-limit",
+          "type": "question",
+          "question": "¿Por qué puede una puntuación alta en una prueba de referencia no predecir el éxito en el trabajo?",
+          "answer": "El trabajo puede implicar datos, usuarios, herramientas o consecuencias distintos de los de la prueba.",
+          "source_ids": [
+            "ai-core-trust"
+          ],
+          "prerequisite_ids": [
+            "benchmark",
+            "capability"
+          ]
+        },
+        {
+          "id": "distribution-shift",
+          "type": "term",
+          "question": "¿Qué es un cambio de distribución?",
+          "answer": "Un cambio en los datos encontrados durante el uso respecto de los usados para desarrollar o evaluar un modelo.",
+          "source_ids": [
+            "ai-overfitting"
+          ],
+          "prerequisite_ids": [
+            "generalization",
+            "dataset"
+          ],
+          "term": "Cambio de distribución"
+        },
+        {
+          "id": "shift-example",
+          "type": "question",
+          "question": "Un modelo de imágenes de paquetes se probó solo con luz diurna. ¿Por qué probarlo de nuevo antes de usarlo de noche?",
+          "answer": "Las imágenes nocturnas pueden diferir de los datos probados, por lo que los resultados anteriores podrían no ser aplicables.",
+          "source_ids": [
+            "ai-overfitting"
+          ],
+          "prerequisite_ids": [
+            "distribution-shift"
+          ]
+        },
+        {
+          "id": "data-bias",
+          "type": "question",
+          "question": "¿Cómo puede entrar el sesgo de selección en un conjunto de entrenamiento?",
+          "answer": "Los ejemplos pueden representar en exceso algunas situaciones y omitir otras pertinentes para el uso previsto.",
+          "source_ids": [
+            "ai-core-bias"
+          ],
+          "prerequisite_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "id": "more-data",
+          "type": "question",
+          "question": "¿Recoger más datos elimina automáticamente el sesgo de selección?",
+          "answer": "No. Más ejemplos de la misma fuente poco representativa pueden mantener el sesgo.",
+          "source_ids": [
+            "ai-core-bias"
+          ],
+          "prerequisite_ids": [
+            "data-bias",
+            "training"
+          ]
+        },
+        {
+          "id": "fairness",
+          "type": "question",
+          "question": "¿Por qué una sola puntuación global de exactitud no demuestra equidad?",
+          "answer": "Esa puntuación puede ocultar distintas tasas de error y daños entre grupos o situaciones.",
+          "source_ids": [
+            "ai-core-trust"
+          ],
+          "prerequisite_ids": [
+            "evaluation",
+            "data-bias",
+            "accuracy"
+          ]
+        },
+        {
+          "id": "explanation",
+          "type": "term",
+          "question": "¿Qué es una explicación de una salida de IA?",
+          "answer": "Información que busca hacer comprensibles las razones o los mecanismos que producen una salida.",
+          "source_ids": [
+            "ai-core-explanation"
+          ],
+          "prerequisite_ids": [
+            "output",
+            "model",
+            "artificial-intelligence"
+          ],
+          "term": "Explicación"
+        },
+        {
+          "id": "explanation-limit",
+          "type": "question",
+          "question": "¿Una explicación plausible de un modelo demuestra que describe el proceso que produjo su respuesta?",
+          "answer": "No. La explicación también necesita pruebas; el razonamiento generado puede ser engañoso.",
+          "source_ids": [
+            "ai-core-explanation"
+          ],
+          "prerequisite_ids": [
+            "explanation",
+            "hallucination"
+          ]
+        },
+        {
+          "id": "human-oversight",
+          "type": "question",
+          "question": "¿Qué permite una supervisión humana eficaz de un sistema de IA?",
+          "answer": "Las personas necesitan información, autoridad y tiempo suficientes para detectar problemas y cambiar o detener las acciones del sistema.",
+          "source_ids": [
+            "ai-core-trust"
+          ],
+          "prerequisite_ids": [
+            "agent",
+            "evaluation",
+            "artificial-intelligence"
+          ]
+        },
+        {
+          "id": "accountability",
+          "type": "question",
+          "question": "¿Delegar una tarea en la IA elimina la responsabilidad humana por su uso?",
+          "answer": "No. Las personas y organizaciones siguen siendo responsables de decidir cómo se desarrolla, utiliza y supervisa el sistema.",
+          "source_ids": [
+            "ai-core-trust"
+          ],
+          "prerequisite_ids": [
+            "human-oversight",
+            "model-system",
+            "artificial-intelligence"
+          ]
+        },
+        {
+          "id": "monitoring",
+          "type": "question",
+          "question": "¿Por qué debe supervisarse un sistema de IA después de ponerlo en uso?",
+          "answer": "Sus entradas, condiciones de funcionamiento o efectos pueden cambiar después de la evaluación inicial.",
+          "source_ids": [
+            "ai-core-production"
+          ],
+          "prerequisite_ids": [
+            "evaluation",
+            "distribution-shift",
+            "model-system",
+            "artificial-intelligence"
+          ]
+        },
+        {
+          "id": "privacy",
+          "type": "question",
+          "question": "¿Por qué debe evaluarse la gestión de datos de una aplicación de IA?",
+          "answer": "Las entradas, los registros almacenados y las salidas generadas pueden exponer información personal o confidencial.",
+          "source_ids": [
+            "ai-core-gen-risks"
+          ],
+          "prerequisite_ids": [
+            "data",
+            "model-system",
+            "artificial-intelligence"
+          ]
+        },
+        {
+          "id": "resource-limits",
+          "type": "question",
+          "question": "¿Por qué importan los recursos informáticos al elegir un método de IA?",
+          "answer": "Los métodos requieren tiempo y memoria. Un método útil debe ajustarse a los recursos disponibles para su tarea.",
+          "source_ids": [
+            "ai-core-definition"
+          ],
+          "prerequisite_ids": [
+            "algorithm",
+            "model-system",
+            "artificial-intelligence"
+          ]
+        },
+        {
+          "id": "useful-system",
+          "type": "question",
+          "question": "¿Cuándo se justifica un sistema de IA más complejo frente a una referencia sencilla?",
+          "answer": "Cuando las pruebas muestran que sus beneficios para la tarea prevista justifican los costes y riesgos adicionales.",
+          "source_ids": [
+            "ai-core-production"
+          ],
+          "prerequisite_ids": [
+            "baseline",
+            "evaluation",
+            "objective",
+            "artificial-intelligence"
+          ]
+        }
+      ]
     },
     {
       "id": "applied-sciences/artificial-intelligence/search-and-symbolic-reasoning",
