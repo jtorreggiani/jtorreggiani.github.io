@@ -4,8 +4,10 @@ require 'yaml'
 require 'json'
 require 'date'
 require 'fileutils'
+require_relative 'check_site_copy'
 ROOT = File.expand_path('..', __dir__)
 CHECK = ARGV.include?('--check')
+validate_site_copy(ROOT)
 def complete_shape?(source, translation)
   case source
   when Hash

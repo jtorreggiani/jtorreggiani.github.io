@@ -23,6 +23,27 @@ sources so GitHub Pages can build with standard Jekyll. `just knowledge-check`
 rejects missing routes and stale generated output. `npm run resume` regenerates
 PDF and text downloads for every language.
 
+## Naming website copy keys
+
+Website copy uses stable, semantic `snake_case` keys with a page or component
+prefix, for example `work_ai_lam_description`, `about_heading`, and
+`resume_download_pdf`. Shared actions and organization names use `action_` and
+`organization_` prefixes. Keep a key when its wording changes; rename it only when
+its meaning or purpose changes. Do not derive keys from hashes or English text.
+Use separate keys when identical wording has different translation contexts.
+
+Templates read these keys directly, for example
+`{{ site_copy.work_ai_lam_description }}`. This is the site's existing Jekyll
+localization system; it does not require a JavaScript translation runtime.
+Add each key to every locale dictionary and update any reviewed overrides when
+renaming. Prefer complete messages for new copy so translators can reorder words;
+existing fragments around links remain unchanged by this key migration.
+
+Run `just translations-check` to check locale parity, nonempty strings, semantic
+key format, reviewed override keys, and template references. The ordinary page
+generator also runs this validation. Edit canonical templates and run
+`ruby script/site.rb` to regenerate ordinary localized pages.
+
 ## Adding a language
 
 1. Add its code, native name, and `/<code>` prefix to `_data/languages.yml`.

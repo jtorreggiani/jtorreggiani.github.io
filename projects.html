@@ -6,7 +6,7 @@ description: Explore Joe Torreggiani's projects in software, learning, community
 permalink: /projects/
 ---
 {% include knowledge_locale.html %}
-<section class="section" aria-label="{{ site_copy.text_4afd2028643a }}">
+<section class="section" aria-label="{{ site_copy.projects_gallery_label }}">
   <div class="container">
     <ul class="projects-grid" role="list">
       {% for project in projects_data %}
@@ -34,7 +34,7 @@ permalink: /projects/
             {% if project.github_url %}
             <div class="project-actions">
               {% if project.url %}<a class="project-link" href="{{ project_url | escape }}">{{ project.link_label | default: site_copy.view_project | escape }}</a>{% endif %}
-              <a class="project-link" href="{{ project.github_url | escape }}" aria-label="{{ project.title | escape }} {{ site_copy.text_b7f78ab602e8 }}">{{ site_copy.text_20672423d716 }}</a>
+              <a class="project-link" href="{{ project.github_url | escape }}" aria-label="{{ project.title | escape }} {{ site_copy.projects_github_suffix }}">{{ site_copy.projects_view_github }}</a>
             </div>
             {% elsif project.url %}
             <span class="project-link">{{ project.link_label | default: site_copy.view_project | escape }}</span>

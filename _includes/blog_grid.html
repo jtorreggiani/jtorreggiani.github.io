@@ -2,7 +2,7 @@
 {% include knowledge_locale.html %}
 <section class="section" id="blog" aria-labelledby="blog-heading">
   <div class="container">
-    <h2 class="section-heading" id="blog-heading">{{ site_copy.text_8c6bc099534a }}</h2>
+    <h2 class="section-heading" id="blog-heading">{{ site_copy.blog_heading }}</h2>
     {% if site.posts.size > 0 %}
     <ul class="blog-grid" role="list">
       {% for post in site.posts limit:6 %}
@@ -21,7 +21,7 @@
       {% endfor %}
     </ul>
     {% else %}
-    <p class="blog-empty">{{ site_copy.text_2bd7478dc60f }}</p>
+    <p class="blog-empty">{{ site_copy.blog_empty }}</p>
     {% endif %}
   </div>
 </section>

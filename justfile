@@ -32,6 +32,10 @@ knowledge-check:
     ruby script/knowledge.rb --check
     ruby script/site.rb --check
 
+# Validate translation keys and references independently of archived knowledge
+translations-check:
+    ruby script/check_site_copy.rb
+
 # Regenerate downloadable resumes (first run: npm ci && npx playwright install chromium)
 resume:
     npm run resume

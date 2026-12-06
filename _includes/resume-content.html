@@ -15,8 +15,8 @@
     {% assign resume_file = '/downloads/joe-torreggiani-resume' %}
     {% unless kb_lang == 'en' %}{% assign resume_file = resume_file | append: '-' | append: kb_lang %}{% endunless %}
     <p class="resume-downloads">
-      <a class="btn btn-primary" href="{{ resume_file | append: '.pdf' | relative_url }}" download>{{ site_copy.text_6183be0883d2 }}</a>
-      <a class="btn" href="{{ resume_file | append: '.txt' | relative_url }}" download>{{ site_copy.text_cf4166250b80 }}</a>
+      <a class="btn btn-primary" href="{{ resume_file | append: '.pdf' | relative_url }}" download>{{ site_copy.resume_download_pdf }}</a>
+      <a class="btn" href="{{ resume_file | append: '.txt' | relative_url }}" download>{{ site_copy.resume_plain_text }}</a>
     </p>
     {% endunless %}
   </div>
@@ -26,14 +26,14 @@
 
 <section class="section" id="resume-summary" aria-labelledby="resume-summary-heading">
   <div class="container container--narrow">
-    <h2 class="section-heading resume-section-heading" id="resume-summary-heading">{{ site_copy.text_8e76a94ac832 }}</h2>
+    <h2 class="section-heading resume-section-heading" id="resume-summary-heading">{{ site_copy.resume_summary }}</h2>
     <p class="resume-summary">{{ resume_data.summary | escape }}</p>
   </div>
 </section>
 
 <section class="section section--alt" id="resume-skills" aria-labelledby="resume-skills-heading">
   <div class="container container--narrow">
-    <h2 class="section-heading resume-section-heading" id="resume-skills-heading">{{ site_copy.text_f0518e5e8dfc }}</h2>
+    <h2 class="section-heading resume-section-heading" id="resume-skills-heading">{{ site_copy.resume_core_skills }}</h2>
     <dl class="resume-skills">
       {% for skill in resume_data.skills %}
       <div class="resume-skill-group"><dt>{{ skill.label | escape }}</dt><dd>{{ skill.value | escape }}</dd></div>
@@ -44,7 +44,7 @@
 
 <section class="section" id="resume-experience" aria-labelledby="resume-experience-heading">
   <div class="container container--narrow">
-    <h2 class="section-heading resume-section-heading" id="resume-experience-heading">{{ site_copy.text_e62a68dfbd48 }}</h2>
+    <h2 class="section-heading resume-section-heading" id="resume-experience-heading">{{ site_copy.resume_experience }}</h2>
 
     {% include resume-entries.html entries=resume_data.experience %}
   </div>
@@ -52,7 +52,7 @@
 
 <section class="section section--alt" id="resume-education" aria-labelledby="resume-education-heading">
   <div class="container container--narrow">
-    <h2 class="section-heading resume-section-heading" id="resume-education-heading">{{ site_copy.text_512ab3c6b986 }}</h2>
+    <h2 class="section-heading resume-section-heading" id="resume-education-heading">{{ site_copy.resume_education }}</h2>
 
     {% include resume-entries.html entries=resume_data.education %}
   </div>
@@ -61,8 +61,8 @@
 {% unless include.print %}
 <section class="section" id="resume-contact" aria-labelledby="resume-contact-heading">
   <div class="container container--narrow page-cta">
-    <h2 class="section-heading" id="resume-contact-heading">{{ site_copy.text_ed672caaae92 }}</h2>
-    <p><a href="{{ site.baseurl }}/#contact" class="btn btn-primary">{{ site_copy.text_115e410f01dc }}</a></p>
+    <h2 class="section-heading" id="resume-contact-heading">{{ site_copy.work_contact_heading }}</h2>
+    <p><a href="{{ site.baseurl }}/#contact" class="btn btn-primary">{{ site_copy.action_get_in_touch }}</a></p>
   </div>
 </section>
 {% endunless %}
