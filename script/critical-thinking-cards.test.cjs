@@ -1,3 +1,5 @@
+const siteRoot = process.env.KNOWLEDGE_SITE_DIR || '_site';
+const {loadCatalog} = require('./lib/knowledge_catalog.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { JSDOM } = require('jsdom');
@@ -7,7 +9,7 @@ const translatedSources = JSON.parse(fs.readFileSync('_data/knowledge_sources_lo
 const search = fs.readFileSync('js/knowledge-topic-search.js', 'utf8');
 let original;
 for (const locale of ['en', 'es']) {
-  const topic = JSON.parse(fs.readFileSync(`_data/knowledge_catalog/${locale}.json`)).entries.find(e => e.id === id);
+  const topic = loadCatalog(locale).entries.find(e => e.id === id);
   const chunks = topic.chunks;
   assert.ok(chunks.length >= 140, 'Broad curriculum remains available');
   assert.equal(new Set(chunks.map(c => c.id)).size, chunks.length);
@@ -16,7 +18,7 @@ for (const locale of ['en', 'es']) {
   for (const region of ['ambiguity', 'bridge-premise', 'validity', 'abduction', 'lateral-reading', 'straw-man', 'base-rate-example', 'random-assignment', 'counterfactual', 'confirmation-bias', 'expected-value', 'is-ought', 'preregistration']) {
     assert.ok(chunks.some(c => c.id === region), `Curriculum coverage: ${region}`);
   }
-  const dom = new JSDOM(fs.readFileSync(`_site${topic.url}index.html`, 'utf8'), {runScripts: 'outside-only'});
+  const dom = new JSDOM(fs.readFileSync(`${siteRoot}${topic.url}index.html`, 'utf8'), {runScripts: 'outside-only'});
   const {document, Event} = dom.window;
   assert.equal(document.querySelectorAll('.knowledge-chunk').length, chunks.length);
   assert.equal(document.querySelectorAll('.knowledge-chunk details[open]').length, 0);
@@ -37,7 +39,7 @@ for (const locale of ['en', 'es']) {
     if (chunk.type === 'image') {
       assert.ok(fs.existsSync(`.${chunk.image}`));
       const renderedPath = article.querySelector('img').getAttribute('src');
-      assert.ok(fs.existsSync(`_site${renderedPath}`), `Localized rendered image exists: ${renderedPath}`);
+      assert.ok(fs.existsSync(`${siteRoot}${renderedPath}`), `Localized rendered image exists: ${renderedPath}`);
       assert.equal(article.querySelector('img').alt, chunk.alt);
     }
   }
@@ -58,7 +60,7 @@ for (const locale of ['en', 'es']) {
 console.log('Critical Thinking: bilingual coverage, sourced hidden answers, images, citations, and topic search pass.');
 
 // Independently compute the answers to the authored numerical exercises.
-const topic = JSON.parse(fs.readFileSync('_data/knowledge_catalog/en.json')).entries.find(e => e.id === id);
+const topic = loadCatalog('en').entries.find(e => e.id === id);
 const answer = key => topic.chunks.find(c => c.id === key).answer;
 const sample = [2, 3, 3, 4, 38];
 const mean = sample.reduce((sum, n) => sum + n, 0) / sample.length;

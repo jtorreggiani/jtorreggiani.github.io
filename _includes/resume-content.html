@@ -8,7 +8,14 @@
     <ul class="resume-contact" role="list">
       <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
       {% for network in site.social %}
-      <li><a href="{{ network.url }}">{{ network.title | capitalize }}</a></li>
+      {% case network.title %}
+        {% when "linkedin" %}{% assign network_name = "LinkedIn" %}
+        {% when "medium" %}{% assign network_name = "Medium" %}
+        {% when "twitter" %}{% assign network_name = "X (formerly Twitter)" %}
+        {% when "github" %}{% assign network_name = "GitHub" %}
+        {% else %}{% assign network_name = network.title | capitalize %}
+      {% endcase %}
+      <li><a href="{{ network.url }}">{{ network_name }}</a></li>
       {% endfor %}
     </ul>
     {% unless include.print %}

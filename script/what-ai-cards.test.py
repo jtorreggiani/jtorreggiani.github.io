@@ -1,3 +1,4 @@
+from knowledge_catalog import load_catalog
 """Recompute the topic's original examples and check diagram structure."""
 import json
 import re
@@ -7,7 +8,7 @@ from xml.etree import ElementTree as ET
 
 TOPIC = 'applied-sciences/artificial-intelligence/what-ai-is'
 for locale in ('en', 'es'):
-    topic = next(e for e in json.loads(Path(f'_data/knowledge_catalog/{locale}.json').read_text())['entries'] if e['id'] == TOPIC)
+    topic = next(e for e in load_catalog(locale)['entries'] if e['id'] == TOPIC)
     cards = {c['id']: c for c in topic['chunks']}
     # Extract inputs from the authored exercise, then compute the result independently.
     predicted, actual = map(int, re.findall(r'\d+', cards['error-example']['question']))

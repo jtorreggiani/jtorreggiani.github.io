@@ -1,0 +1,728 @@
+{
+  "math-integer": {
+    "type": "question",
+    "question": "What are the integers, denoted ℤ?",
+    "answer": "Zero, the positive counting numbers, and their negatives: …, −2, −1, 0, 1, 2, … .",
+    "source_ids": [
+      "discrete-intro"
+    ]
+  },
+  "math-zero-exponent": {
+    "type": "question",
+    "question": "What is a⁰ when a is nonzero?",
+    "answer": "1.",
+    "source_ids": [
+      "arithmetic-powers"
+    ]
+  },
+  "logic-proposition": {
+    "type": "term",
+    "question": "What is a proposition in classical logic?",
+    "answer": "A statement with a definite truth value: true or false.",
+    "source_ids": [
+      "discrete-statements"
+    ],
+    "term": "Proposition"
+  },
+  "logic-negation": {
+    "type": "question",
+    "question": "What does ¬P mean?",
+    "answer": "“Not P”: it is true exactly when P is false.",
+    "source_ids": [
+      "discrete-statements"
+    ]
+  },
+  "logic-conjunction": {
+    "type": "question",
+    "question": "When is P ∧ Q true?",
+    "answer": "When both P and Q are true. The symbol ∧ means “and”.",
+    "source_ids": [
+      "discrete-statements"
+    ]
+  },
+  "logic-disjunction": {
+    "type": "question",
+    "question": "When is inclusive P ∨ Q true?",
+    "answer": "When at least one is true, including when both are true. The symbol ∨ means inclusive “or”.",
+    "source_ids": [
+      "discrete-statements"
+    ]
+  },
+  "logic-contrapositive": {
+    "type": "question",
+    "question": "What is the contrapositive of P → Q?",
+    "answer": "¬Q → ¬P. It is logically equivalent to the original implication.",
+    "source_ids": [
+      "discrete-implications"
+    ]
+  },
+  "logic-modus-ponens": {
+    "type": "question",
+    "question": "If P → Q is true and P is true, what follows?",
+    "answer": "Q is true. This inference is called modus ponens.",
+    "source_ids": [
+      "discrete-implications"
+    ]
+  },
+  "logic-biconditional": {
+    "type": "term",
+    "question": "What does “biconditional (P ↔ Q)” mean in propositional logic?",
+    "answer": "A compound true exactly when P and Q have the same truth value.",
+    "source_ids": [
+      "logic-truth-tables"
+    ],
+    "term": "biconditional (P ↔ Q)"
+  },
+  "logic-affirming-consequent": {
+    "type": "question",
+    "question": "Why does “If P then Q; Q; therefore P” fail as a deduction?",
+    "answer": "Q could hold for another reason while P is false. This is affirming the consequent.",
+    "source_ids": [
+      "critical-patterns"
+    ]
+  },
+  "logic-denying-antecedent": {
+    "type": "question",
+    "question": "Why does “If P then Q; not P; therefore not Q” fail as a deduction?",
+    "answer": "The conditional does not rule out Q when P is false. This is denying the antecedent.",
+    "source_ids": [
+      "critical-patterns"
+    ]
+  },
+  "reasoning-counterexample": {
+    "type": "term",
+    "question": "What is a counterexample to a universal claim?",
+    "answer": "One allowed case in which the claim fails.",
+    "source_ids": [
+      "discrete-proofs"
+    ],
+    "term": "Counterexample"
+  },
+  "reasoning-argument": {
+    "type": "term",
+    "question": "What is an argument in reasoning?",
+    "answer": "One or more premises offered as reasons to accept a conclusion.",
+    "source_ids": [
+      "critical-arguments"
+    ],
+    "term": "argument"
+  },
+  "statistics-selection-bias": {
+    "type": "question",
+    "question": "What is selection bias in a dataset?",
+    "answer": "Selection bias occurs when the data collection process produces examples that do not adequately represent the intended population.",
+    "source_ids": [
+      "ai-core-bias"
+    ]
+  },
+  "computing-data": {
+    "type": "term",
+    "question": "What are data in a computation?",
+    "answer": "The represented information that the computation operates on.",
+    "source_ids": [
+      "computation-overview"
+    ],
+    "term": "data"
+  },
+  "computing-input": {
+    "type": "term",
+    "question": "What is an input to a computation?",
+    "answer": "Data supplied for the computation to use.",
+    "source_ids": [
+      "computation-overview"
+    ],
+    "term": "input"
+  },
+  "computing-output": {
+    "type": "term",
+    "question": "What is an output of a computation?",
+    "answer": "A result made available by the computation.",
+    "source_ids": [
+      "computation-overview"
+    ],
+    "term": "output"
+  },
+  "computing-algorithm": {
+    "type": "term",
+    "question": "What is an algorithm?",
+    "answer": "A finite description of precise, executable steps for a task. An algorithm that solves a problem must finish with a valid answer for every allowed input.",
+    "source_ids": [
+      "computation-representation"
+    ],
+    "term": "algorithm"
+  },
+  "computing-list": {
+    "type": "question",
+    "question": "What is a list in computation?",
+    "answer": "An ordered collection of items. Brackets show its contents: [4, 9, 2] has three items.",
+    "source_ids": [
+      "computation-sequences"
+    ]
+  },
+  "computing-stack": {
+    "type": "question",
+    "question": "What is a stack’s removal rule?",
+    "answer": "Remove the most recently added item first: last in, first out (LIFO). Think of taking the top plate from a pile.",
+    "source_ids": [
+      "computation-stack"
+    ]
+  },
+  "computing-queue": {
+    "type": "question",
+    "question": "What is a queue’s removal rule?",
+    "answer": "Remove the earliest-added remaining item first: first in, first out (FIFO), like an orderly waiting line.",
+    "source_ids": [
+      "computation-queue"
+    ]
+  },
+  "computing-pop": {
+    "type": "question",
+    "question": "What does pop do to a nonempty stack?",
+    "answer": "It removes and returns the top item.",
+    "source_ids": [
+      "computation-stack"
+    ]
+  },
+  "computing-push": {
+    "type": "question",
+    "question": "What does push do to a stack?",
+    "answer": "It adds an item to the top.",
+    "source_ids": [
+      "computation-stack"
+    ]
+  },
+  "computing-abstract-data-type": {
+    "type": "term",
+    "question": "What defines an abstract data type?",
+    "answer": "Its allowed values and operation behavior, independently of how those values are stored.",
+    "source_ids": [
+      "computation-data",
+      "computation-adt"
+    ],
+    "term": "abstract data type"
+  },
+  "computing-time-complexity": {
+    "type": "question",
+    "question": "What does time complexity describe?",
+    "answer": "How the amount of computational work grows with input size under a stated cost model.",
+    "source_ids": [
+      "computation-efficiency"
+    ]
+  },
+  "computing-space-complexity": {
+    "type": "question",
+    "question": "What does space complexity describe?",
+    "answer": "How the required storage grows with input size. State whether the measure includes input storage or only extra working space.",
+    "source_ids": [
+      "computation-efficiency"
+    ]
+  },
+  "graph-definition": {
+    "type": "term",
+    "question": "What is a graph in discrete mathematics?",
+    "answer": "A structure of vertices and edges representing connections between vertices. It need not be a plot of a numerical function.",
+    "source_ids": [
+      "discrete-graphs"
+    ],
+    "term": "Graph"
+  },
+  "network-rate-limit": {
+    "source_ids": [
+      "cyber-dos"
+    ],
+    "type": "question",
+    "question": "What does rate limiting constrain?",
+    "answer": "How much activity a requester can perform within a specified period."
+  },
+  "ai-definition": {
+    "type": "term",
+    "question": "What is artificial intelligence (AI)?",
+    "answer": "The study and development of computer systems that perform tasks such as reasoning, learning, perception, and decision-making.",
+    "source_ids": [
+      "ai-core-definition"
+    ],
+    "term": "Artificial intelligence"
+  },
+  "ml-machine-learning": {
+    "type": "question",
+    "question": "What is machine learning?",
+    "answer": "Machine learning uses data to develop models that make predictions or generate outputs.",
+    "source_ids": [
+      "ai-core-ml"
+    ]
+  },
+  "ml-training": {
+    "type": "term",
+    "question": "What is training a model?",
+    "answer": "Using data and a learning procedure to adjust the model’s behavior.",
+    "source_ids": [
+      "ai-core-supervised"
+    ],
+    "term": "Training"
+  },
+  "ml-dataset": {
+    "type": "term",
+    "question": "What is a dataset?",
+    "answer": "A collection of examples used for a purpose such as training or evaluating a model.",
+    "source_ids": [
+      "ai-core-supervised"
+    ],
+    "term": "Dataset"
+  },
+  "ml-supervised": {
+    "type": "term",
+    "question": "What is supervised learning?",
+    "answer": "Learning a relationship between inputs and target answers from labeled examples.",
+    "source_ids": [
+      "ai-core-supervised"
+    ],
+    "term": "Supervised learning"
+  },
+  "ml-unsupervised": {
+    "type": "term",
+    "question": "What is unsupervised learning?",
+    "answer": "Finding structure in data without supplied target answers for the task.",
+    "source_ids": [
+      "ai-core-ml"
+    ],
+    "term": "Unsupervised learning"
+  },
+  "ml-clustering": {
+    "type": "term",
+    "question": "What is clustering?",
+    "answer": "Grouping examples according to similarities in their features.",
+    "source_ids": [
+      "ai-core-ml"
+    ],
+    "term": "Clustering"
+  },
+  "ml-self-supervised": {
+    "type": "term",
+    "question": "What is self-supervised learning?",
+    "answer": "Training with targets derived from the data itself, such as predicting a hidden part from the remaining parts.",
+    "source_ids": [
+      "ai-core-glossary"
+    ],
+    "term": "Self-supervised learning"
+  },
+  "ml-reinforcement": {
+    "type": "term",
+    "question": "What is reinforcement learning?",
+    "answer": "Learning how to act through interaction with an environment and feedback expressed as rewards.",
+    "source_ids": [
+      "ai-core-ml"
+    ],
+    "term": "Reinforcement learning"
+  },
+  "ml-reward": {
+    "type": "term",
+    "question": "What is a reward in reinforcement learning?",
+    "answer": "A numerical feedback signal used to guide learning about actions and their consequences.",
+    "source_ids": [
+      "ai-core-reward"
+    ],
+    "term": "Reward"
+  },
+  "ml-training-set": {
+    "type": "term",
+    "question": "What is a training set?",
+    "answer": "The examples used to fit the model.",
+    "source_ids": [
+      "ai-core-splits"
+    ],
+    "term": "Training set"
+  },
+  "ml-accuracy": {
+    "type": "question",
+    "question": "How is classification accuracy calculated?",
+    "answer": "Divide the number of correct predictions by the total number of predictions. Multiply by 100 to express it as a percentage.",
+    "source_ids": [
+      "cyber-monitoring"
+    ]
+  },
+  "ml-baseline": {
+    "type": "term",
+    "question": "What is a baseline in model evaluation?",
+    "answer": "A simple method or existing system used as a reference for comparison.",
+    "source_ids": [
+      "ai-core-glossary"
+    ],
+    "term": "Baseline"
+  },
+  "ml-distribution-shift": {
+    "type": "term",
+    "question": "What is distribution shift?",
+    "answer": "A change in the data encountered during use compared with the data used to develop or evaluate a model.",
+    "source_ids": [
+      "ai-overfitting"
+    ],
+    "term": "Distribution shift"
+  },
+  "ml-monitoring": {
+    "type": "question",
+    "question": "Why monitor a model after deployment?",
+    "answer": "Data and operating conditions can change, so earlier evaluation may no longer describe current performance.",
+    "source_ids": [
+      "ml-monitoring"
+    ]
+  },
+  "ml-absolute-error": {
+    "type": "question",
+    "question": "How is absolute prediction error calculated?",
+    "answer": "Subtract the actual value from the prediction, then take the magnitude of the difference.",
+    "source_ids": [
+      "ai-core-loss"
+    ]
+  },
+  "ml-feature": {
+    "type": "term",
+    "question": "What is a feature in machine learning?",
+    "answer": "An input property used by a model, such as a parcel’s mass.",
+    "source_ids": [
+      "ai-core-supervised"
+    ],
+    "term": "Feature"
+  },
+  "ml-parameter": {
+    "type": "term",
+    "question": "What is a model parameter?",
+    "answer": "An internal value that helps determine a model’s outputs. Many learning procedures adjust parameters during training.",
+    "source_ids": [
+      "ai-core-neural"
+    ],
+    "term": "Parameter"
+  },
+  "ml-classification": {
+    "type": "term",
+    "question": "What is classification?",
+    "answer": "Predicting which category an input belongs to, often by estimating probabilities for possible categories.",
+    "source_ids": [
+      "ai-core-ml"
+    ],
+    "term": "Classification"
+  },
+  "ml-regression": {
+    "type": "term",
+    "question": "What is regression?",
+    "answer": "Predicting a numerical quantity, such as delivery time in minutes.",
+    "source_ids": [
+      "ai-core-ml"
+    ],
+    "term": "Regression"
+  },
+  "ml-loss": {
+    "type": "term",
+    "question": "What is a loss in model training?",
+    "answer": "A numerical measure of how poorly a prediction matches the training target under a chosen rule.",
+    "source_ids": [
+      "ai-core-loss"
+    ],
+    "term": "Loss"
+  },
+  "ml-inference": {
+    "type": "term",
+    "question": "What does inference mean when using a trained model?",
+    "answer": "Applying the model to inputs to produce outputs, rather than fitting it to training examples.",
+    "source_ids": [
+      "ai-core-supervised"
+    ],
+    "term": "Inference"
+  },
+  "ml-neural-network": {
+    "type": "term",
+    "question": "What is an artificial neural network?",
+    "answer": "A model built from connected computational units that transform inputs using adjustable parameters.",
+    "source_ids": [
+      "ai-core-neural"
+    ],
+    "term": "Artificial neural network"
+  },
+  "ml-generalization": {
+    "type": "term",
+    "question": "What is generalization in machine learning?",
+    "answer": "Performing well on relevant examples that were not used to train the model.",
+    "source_ids": [
+      "ai-overfitting"
+    ],
+    "term": "Generalization"
+  },
+  "ml-overfitting": {
+    "type": "term",
+    "question": "What is overfitting?",
+    "answer": "Learning details of the training data that do not transfer well to new examples.",
+    "source_ids": [
+      "ai-overfitting"
+    ],
+    "term": "Overfitting"
+  },
+  "ml-test-set": {
+    "type": "term",
+    "question": "What is a test set?",
+    "answer": "Examples reserved for evaluating the selected model, kept separate from training and model selection.",
+    "source_ids": [
+      "ai-core-splits"
+    ],
+    "term": "Test set"
+  },
+  "ml-layer": {
+    "type": "term",
+    "question": "What is a layer in a neural network?",
+    "answer": "A group of computational units that transforms the values it receives before passing results onward.",
+    "source_ids": [
+      "ai-core-neural"
+    ],
+    "term": "Layer"
+  },
+  "ml-token": {
+    "type": "term",
+    "question": "What is a text token in a language model?",
+    "answer": "A unit of text processed by the model. It may be a word, part of a word, or a character.",
+    "source_ids": [
+      "ai-core-language"
+    ],
+    "term": "Token"
+  },
+  "ml-fine-tuning": {
+    "type": "term",
+    "question": "What is fine-tuning a model?",
+    "answer": "Further training an existing model on selected data to adapt its behavior.",
+    "source_ids": [
+      "ai-core-tuning"
+    ],
+    "term": "Fine-tuning"
+  },
+  "ml-label": {
+    "type": "term",
+    "question": "What is a training label in machine learning?",
+    "answer": "The target answer supplied for a training example, such as its known category or measured value.",
+    "source_ids": [
+      "ai-core-supervised"
+    ],
+    "term": "Label"
+  },
+  "ml-validation-set": {
+    "type": "term",
+    "question": "What is a validation set?",
+    "answer": "Examples kept separate from training and used to choose model settings or compare candidate models.",
+    "source_ids": [
+      "ai-core-splits"
+    ],
+    "term": "Validation set"
+  },
+  "ml-probability": {
+    "type": "question",
+    "question": "What does a probability represent?",
+    "answer": "A probability represents likelihood on a scale from 0 to 1.",
+    "source_ids": [
+      "ml-logistic"
+    ]
+  },
+  "ml-deep-learning": {
+    "type": "term",
+    "question": "What is deep learning?",
+    "answer": "Machine learning with neural networks that use multiple layers to learn successive representations of data.",
+    "source_ids": [
+      "ai-core-deep"
+    ],
+    "term": "Deep learning"
+  },
+  "ml-model": {
+    "type": "question",
+    "question": "What is a predictive model?",
+    "answer": "A predictive model maps input data to an estimated output.",
+    "source_ids": [
+      "ai-core-supervised"
+    ]
+  },
+  "ml-learning-rate": {
+    "type": "question",
+    "question": "What does the learning rate control?",
+    "answer": "It controls the size of each parameter update relative to the gradient.",
+    "source_ids": [
+      "ml-hyperparameters"
+    ]
+  },
+  "ml-hyperparameter": {
+    "type": "question",
+    "question": "What is a hyperparameter?",
+    "answer": "A hyperparameter configures the model or training process rather than being fitted as a model parameter.",
+    "source_ids": [
+      "ml-hyperparameters"
+    ]
+  },
+  "ml-epoch": {
+    "type": "question",
+    "question": "What is an epoch in model training?",
+    "answer": "An epoch is one complete pass through the training examples.",
+    "source_ids": [
+      "ml-hyperparameters"
+    ]
+  },
+  "ml-underfitting": {
+    "type": "question",
+    "question": "What is underfitting?",
+    "answer": "Underfitting occurs when a model fails to capture useful patterns, even in the training data.",
+    "source_ids": [
+      "ai-core-glossary"
+    ]
+  },
+  "ml-early-stopping": {
+    "type": "question",
+    "question": "What is early stopping?",
+    "answer": "Early stopping ends training when validation performance stops improving under a chosen stopping rule.",
+    "source_ids": [
+      "ml-regularization"
+    ]
+  },
+  "ml-hidden-layer": {
+    "type": "question",
+    "question": "What is a hidden layer in a neural network?",
+    "answer": "A hidden layer is a group of computational units between the input and output layers.",
+    "source_ids": [
+      "ai-core-neural"
+    ]
+  },
+  "ml-activation": {
+    "type": "question",
+    "question": "What is an activation function in a neural network?",
+    "answer": "It transforms a unit’s combined input into its output. A nonlinear activation can represent relationships beyond a single linear model.",
+    "source_ids": [
+      "ai-core-neural"
+    ]
+  },
+  "math-mean": {
+    "type": "question",
+    "question": "What is the arithmetic mean of a nonempty list of numbers?",
+    "answer": "Their sum divided by how many numbers there are.",
+    "source_ids": [
+      "nn-probability"
+    ]
+  },
+  "ml-false-positive": {
+    "type": "term",
+    "question": "What is a false positive in detection or classification?",
+    "answer": "An indication that a condition is present when it is actually absent.",
+    "source_ids": [
+      "cyber-monitoring"
+    ],
+    "term": "False positive"
+  },
+  "ml-false-negative": {
+    "type": "term",
+    "question": "What is a false negative in detection or classification?",
+    "answer": "An indication that a condition is absent when it is actually present.",
+    "source_ids": [
+      "cyber-monitoring"
+    ],
+    "term": "False negative"
+  },
+  "ml-squared-error": {
+    "type": "question",
+    "question": "What is squared prediction error?",
+    "answer": "It is the difference between predicted and actual values multiplied by itself.",
+    "source_ids": [
+      "ai-core-loss"
+    ]
+  },
+  "ml-large-learning-rate": {
+    "type": "question",
+    "question": "What can happen if the learning rate is too large?",
+    "answer": "Updates can overshoot useful values and make training unstable.",
+    "source_ids": [
+      "ml-hyperparameters"
+    ]
+  },
+  "ml-overfitting-signal": {
+    "type": "question",
+    "question": "Training loss keeps falling while validation loss rises. What problem does this suggest?",
+    "answer": "It suggests overfitting; further training is worsening performance on held-out examples.",
+    "source_ids": [
+      "ai-overfitting"
+    ]
+  },
+  "ml-batch-updates-example": {
+    "type": "question",
+    "question": "With 120 training examples and batches of 20, how many updates occur per epoch without dropping examples?",
+    "answer": "6 updates, because 120 ÷ 20 = 6.",
+    "source_ids": [
+      "ml-hyperparameters"
+    ]
+  },
+  "logic-conditional": {
+    "type": "question",
+    "question": "When is the implication P → Q false?",
+    "answer": "Only when P is true and Q is false. It asserts “if P, then Q”.",
+    "source_ids": [
+      "discrete-implications"
+    ]
+  },
+  "logic-sound-argument": {
+    "type": "question",
+    "question": "What makes an argument sound?",
+    "answer": "It is valid and all its premises are true.",
+    "source_ids": [
+      "logic-semantic-concepts",
+      "logic-soundness"
+    ]
+  },
+  "logic-validity-versus-truth": {
+    "type": "question",
+    "question": "Does a valid argument have to have true premises?",
+    "answer": "No. Validity excludes true premises with a false conclusion; it does not assert that the premises are actually true.",
+    "source_ids": [
+      "logic-semantic-concepts",
+      "logic-soundness"
+    ]
+  },
+  "ml-gradient": {
+    "type": "question",
+    "question": "What does the gradient of a training objective describe?",
+    "answer": "It describes the local rate of change of the objective with respect to each parameter.",
+    "source_ids": [
+      "ml-gradient"
+    ]
+  },
+  "ml-regularization": {
+    "type": "question",
+    "question": "What is regularization?",
+    "answer": "Regularization constrains learning to reduce overfitting.",
+    "source_ids": [
+      "ml-regularization"
+    ]
+  },
+  "computing-implementation": {
+    "type": "term",
+    "question": "What is an implementation?",
+    "answer": "The concrete code and internal choices used to provide promised behavior.",
+    "source_ids": [
+      "computation-specification"
+    ],
+    "term": "implementation"
+  },
+  "classification-precision": {
+    "type": "question",
+    "question": "What does precision measure in detection or classification?",
+    "answer": "The fraction of reported positive results for which the condition is actually present.",
+    "source_ids": [
+      "cyber-monitoring"
+    ]
+  },
+  "graph-directed": {
+    "type": "question",
+    "question": "What distinguishes a directed graph?",
+    "answer": "Its edges have directions, so a connection from a to b need not permit travel from b to a.",
+    "source_ids": [
+      "discrete-graphs"
+    ]
+  },
+  "graph-path": {
+    "type": "term",
+    "question": "What is a path in graph theory?",
+    "answer": "A sequence of distinct vertices joined by successive edges.",
+    "source_ids": [
+      "discrete-graphs",
+      "ds-graph"
+    ],
+    "term": "Path"
+  }
+}

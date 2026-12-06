@@ -1,3 +1,4 @@
+from knowledge_catalog import load_catalog
 """Execute the original trace exercises independently of their authored answers."""
 import json
 from pathlib import Path
@@ -17,7 +18,7 @@ def count(n):
 
 
 for locale in ['en', 'es']:
-    data = json.loads(Path(f'_data/knowledge_catalog/{locale}.json').read_text())
+    data = load_catalog(locale)
     topic = next(e for e in data['entries'] if e['id'] == 'formal-sciences/computer-science/computation-and-abstraction')
     cards = {c['id']: c for c in topic['chunks']}
     word = 'planet' if locale == 'en' else 'planeta'

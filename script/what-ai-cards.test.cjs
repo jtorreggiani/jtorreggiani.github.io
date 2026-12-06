@@ -1,3 +1,4 @@
+const {loadCatalog} = require('./lib/knowledge_catalog.cjs');
 // Built-page checks for the what-ai-is cards. Requires jsdom and a built site.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -11,7 +12,7 @@ const copy = read('_data/site_copy/extra_es.json');
 const search = fs.readFileSync('js/knowledge-topic-search.js', 'utf8');
 let english;
 for (const locale of ['en', 'es']) {
-  const catalog = read(`_data/knowledge_catalog/${locale}.json`);
+  const catalog = loadCatalog(locale);
   const topic = catalog.entries.find(e => e.id === id);
   const cards = topic.chunks;
   assert.equal(topic.parent_id, 'applied-sciences/artificial-intelligence');

@@ -12,13 +12,25 @@
   const heading = root.querySelector('[data-results-heading]');
   const baseurl = document.currentScript.dataset.baseurl || '';
   const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const records = catalog.entries.filter(entry => !scope || entry.id.startsWith(scope + '/') || (entry.collection_ids || []).includes(scope)).map(entry => ({
+  const entriesById = new Map(catalog.entries.map(entry => [entry.id, entry]));
+  function inScope(entry) {
+    if (!scope || (entry.collection_ids || []).includes(scope)) return true;
+    const visited = new Set();
+    let parentId = entry.parent_id;
+    while (parentId && !visited.has(parentId)) {
+      if (parentId === scope) return true;
+      visited.add(parentId);
+      parentId = entriesById.get(parentId)?.parent_id;
+    }
+    return false;
+  }
+  const records = catalog.entries.filter(inScope).map(entry => ({
     entry,
     text: normalize([entry.title, entry.summary, entry.context || '', ...entry.keywords].join(' '))
   }));
   function update() {
     const tokens = normalize(input.value).trim().split(/\s+/).filter(Boolean);
-    const matches = records.filter(({ entry, text }) => tokens.length
+    let matches = records.filter(({ entry, text }) => tokens.length
       ? tokens.every(token => text.includes(token))
       : scope
         ? (entry.collection_ids || []).includes(scope) || (entry.parent_id === scope && (entry.kind === root.dataset.defaultKind || entry.kind === 'group'))
@@ -28,6 +40,17 @@
       matches.sort((a, b) => score(b) - score(a));
     } else if (root.dataset.defaultKind === 'field') {
       matches.sort((a, b) => a.entry.title < b.entry.title ? -1 : a.entry.title > b.entry.title ? 1 : 0);
+    }
+    // One review target per concept, while retaining all topic placements in
+    // the index so scoped searches can still find the local presentation.
+    if (tokens.length) {
+      const seen = new Set();
+      matches = matches.filter(({entry}) => {
+        const key = entry.canonical_id || entry.id;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
     }
     clear.hidden = !input.value;
     heading.textContent = tokens.length ? catalog.results : root.dataset.browseHeading;

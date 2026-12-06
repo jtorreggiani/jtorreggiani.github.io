@@ -1,3 +1,4 @@
+const {loadCatalog} = require('./lib/knowledge_catalog.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { JSDOM } = require('jsdom');
@@ -9,7 +10,7 @@ const translatedSources = JSON.parse(fs.readFileSync('_data/knowledge_sources_lo
 const search = fs.readFileSync('js/knowledge-topic-search.js', 'utf8');
 let original;
 for (const locale of ['en', 'es']) {
-  const topic = JSON.parse(fs.readFileSync(`_data/knowledge_catalog/${locale}.json`)).entries.find(e => e.id === id);
+  const topic = loadCatalog(locale).entries.find(e => e.id === id);
   const chunks = topic.chunks;
   assert.ok(chunks.length >= 84, 'Broad curriculum remains available');
   assert.equal(new Set(chunks.map(c => c.id)).size, chunks.length);

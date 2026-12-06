@@ -6,7 +6,14 @@ module KnowledgeCatalog
     priority :normal
 
     def generate(site)
-      site.data.fetch('knowledge_catalog').each do |locale, catalog|
+      # Keep authored catalogs separate from the resolved presentation data.
+      raw_catalogs = site.data.fetch('knowledge_catalog')
+      registries = site.data.fetch('knowledge_chunks')
+      KnowledgeChunks.validate_shared(raw_catalogs, registries)
+      site.data['knowledge_resolved_catalog'] = {}
+      raw_catalogs.each do |locale, raw_catalog|
+        catalog = KnowledgeChunks.resolve(raw_catalog, registries.fetch(locale))
+        site.data['knowledge_resolved_catalog'][locale] = catalog
         # Derived search records are rebuilt on every incremental build.
         catalog.fetch('entries').reject! { |entry| entry['kind'] == 'chunk' }
         KnowledgeChunks.validate(catalog.fetch('entries'), site.data.fetch('knowledge_sources'), site.source)

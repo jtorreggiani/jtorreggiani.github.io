@@ -1,3 +1,5 @@
+const siteRoot = process.env.KNOWLEDGE_SITE_DIR || '_site';
+const {loadCatalog} = require('./lib/knowledge_catalog.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { JSDOM } = require('jsdom');
@@ -7,7 +9,7 @@ const translatedSources = JSON.parse(fs.readFileSync('_data/knowledge_sources_lo
 const search = fs.readFileSync('js/knowledge-topic-search.js', 'utf8');
 let original;
 for (const locale of ['en', 'es']) {
-  const topic = JSON.parse(fs.readFileSync(`_data/knowledge_catalog/${locale}.json`)).entries.find(e => e.id === id);
+  const topic = loadCatalog(locale).entries.find(e => e.id === id);
   const chunks = topic.chunks;
   assert.ok(chunks.length >= 130, 'Broad curriculum remains available');
   assert.equal(new Set(chunks.map(c => c.id)).size, chunks.length);
@@ -16,7 +18,7 @@ for (const locale of ['en', 'es']) {
   for (const region of ['sumer', 'indus-cities', 'caral', 'kush-egypt', 'china-sequence', 'korea', 'japan-sequence', 'funan', 'classic-maya', 'lapita', 'gupta', 'rome-476']) {
     assert.ok(chunks.some(c => c.id === region), `Regional coverage: ${region}`);
   }
-  const dom = new JSDOM(fs.readFileSync(`_site${topic.url}index.html`, 'utf8'), {runScripts: 'outside-only'});
+  const dom = new JSDOM(fs.readFileSync(`${siteRoot}${topic.url}index.html`, 'utf8'), {runScripts: 'outside-only'});
   const {document, Event} = dom.window;
   assert.equal(document.querySelectorAll('.knowledge-chunk').length, chunks.length);
   assert.equal(document.querySelectorAll('.knowledge-chunk details[open]').length, 0);
@@ -37,7 +39,7 @@ for (const locale of ['en', 'es']) {
     if (chunk.type === 'image') {
       assert.ok(fs.existsSync(`.${chunk.image}`));
       const renderedPath = article.querySelector('img').getAttribute('src');
-      assert.ok(fs.existsSync(`_site${renderedPath}`), `Localized rendered image exists: ${renderedPath}`);
+      assert.ok(fs.existsSync(`${siteRoot}${renderedPath}`), `Localized rendered image exists: ${renderedPath}`);
       assert.equal(article.querySelector('img').alt, chunk.alt);
     }
   }

@@ -1,3 +1,4 @@
+from knowledge_catalog import load_catalog
 """Independently calculate worked answers with exact fractions/decimals."""
 import json
 import re
@@ -37,7 +38,7 @@ expected = {
  'area-product':13*4,'fraction-bar':F(3,8),'percent-grid':F(25,100),
 }
 for locale in ['en','es']:
- catalog=json.loads(Path(f'_data/knowledge_catalog/{locale}.json').read_text())
+ catalog=load_catalog(locale)
  topic=next(e for e in catalog['entries'] if e['id']=='formal-sciences/mathematics/arithmetic-and-number')
  cards={c['id']:c for c in topic['chunks']}
  for id,value in expected.items():

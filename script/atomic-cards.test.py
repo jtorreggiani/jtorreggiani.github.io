@@ -1,3 +1,4 @@
+from knowledge_catalog import load_catalog
 """Independently calculate the atomic-theory exercises from their authored inputs."""
 import json
 import re
@@ -8,7 +9,7 @@ def numbers(text):
     return [Fraction(n) for n in re.findall(r'(?<![\w])\d+(?:\.\d+)?', text)]
 
 for locale in ('en', 'es'):
-    catalog = json.loads(Path(f'_data/knowledge_catalog/{locale}.json').read_text())
+    catalog = load_catalog(locale)
     topic = next(t for t in catalog['entries'] if t['id'].endswith('/atomic-theory'))
     cards = {c['id']: c for c in topic['chunks']}
     def check(id, value):

@@ -7,6 +7,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Display names for the social links; the YAML keys are lowercase slugs.
+const NETWORK_NAMES = { linkedin: 'LinkedIn', medium: 'Medium', github: 'GitHub', twitter: 'X (formerly Twitter)' };
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(root);
 const destination = join(root, 'downloads');
@@ -59,7 +61,7 @@ try {
   if (!await page.evaluate(() => document.fonts.check('10.5pt Resume'))) throw new Error('Resume font did not load');
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
   const lines = [site.name, resume.headline, site.email, site.canonical_url,
-    ...site.social.map(network => `${network.title}: ${network.url}`), '', label('Summary'), resume.summary, '', label('Core Skills'),
+    ...site.social.map(network => `${NETWORK_NAMES[network.title] ?? network.title}: ${network.url}`), '', label('Summary'), resume.summary, '', label('Core Skills'),
     ...resume.skills.map(skill => `${skill.label}: ${skill.value}`)];
   for (const [key, heading] of [['experience', label('Professional Experience')], ['education', label('Education')]]) {
     lines.push('', heading);

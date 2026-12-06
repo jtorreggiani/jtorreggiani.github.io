@@ -60,7 +60,7 @@
     {% if site.google_verify %}<meta name="google-site-verification" content="{{ site.google_verify }}">{% endif %}
     {% if site.bing_verify %}<meta name="msvalidate.01" content="{{ site.bing_verify }}">{% endif %}
   </head>
-  <body id="page-top">
+  <body id="page-top"{% if page.knowledge_ref != nil %} class="knowledge-page"{% endif %}>
     <a class="skip-link" href="#main-content">{% if kb_lang == 'es' %}Saltar al contenido{% else %}Skip to content{% endif %}</a>
 
     {% include nav.html %}

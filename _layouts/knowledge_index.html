@@ -1,7 +1,7 @@
 ---
 layout: base
 ---
-{% assign catalog = site.data.knowledge_catalog[page.lang] %}
+{% assign catalog = site.data.knowledge_resolved_catalog[page.lang] %}
 {% assign scope = catalog.entries | where: 'id', page.catalog_scope | first %}
 {% assign page_heading = scope.title | default: catalog.title %}
 {% assign browse_heading = catalog.browse %}
@@ -25,14 +25,20 @@ layout: base
     {% assign search_placeholder = catalog.topic_placeholder %}
   {% endif %}
 {% endif %}
-<header class="page-header knowledge-index-header">
+<header class="page-header knowledge-index-header{% unless scope %} hero page-header--hero{% endunless %}">
   <div class="container">
     {% if scope %}<a class="knowledge-back" href="{{ parent.url | default: site.data.knowledge_routes[page.lang][''] | relative_url }}">← {{ parent.title | default: catalog.title | escape }}</a>{% endif %}
     <h1 class="page-title">{{ page_heading | escape }}</h1>
     <p class="knowledge-intro">{{ scope.summary | default: catalog.intro | escape }}</p>
   </div>
 </header>
+{% assign scope_children = catalog.entries | where: 'parent_id', scope.id %}
+{% assign empty_subject = false %}
+{% if scope.kind == 'subdiscipline' and scope_children.size == 0 %}{% assign empty_subject = true %}{% endif %}
 <section class="section knowledge-index" aria-label="{{ page_heading | escape }}">
+  {% if empty_subject %}
+  <div class="container">{% include knowledge_empty.html message=catalog.content_empty.subject %}</div>
+  {% else %}
   <div class="container" data-knowledge-search data-scope="{{ page.catalog_scope | escape }}" data-default-kind="{{ default_kind }}" data-browse-heading="{{ browse_heading | escape }}">
     {% include knowledge_search_field.html label=catalog.search_label placeholder=search_placeholder controls='knowledge-grid' %}
     <div class="knowledge-grid-heading"><h2 data-results-heading>{{ browse_heading | escape }}</h2><p class="knowledge-search-status" role="status" aria-live="polite" aria-atomic="true"></p></div>
@@ -56,5 +62,6 @@ layout: base
     <p data-search-empty hidden>{{ catalog.empty | escape }}</p>
     <script type="application/json" data-search-catalog>{{ catalog | jsonify | replace: '</', '<\/' }}</script>
   </div>
+  {% endif %}
 </section>
 <script src="{{ '/js/knowledge-search.js' | relative_url }}" data-baseurl="{{ site.baseurl | escape }}" defer></script>

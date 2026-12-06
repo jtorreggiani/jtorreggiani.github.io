@@ -1,3 +1,4 @@
+from knowledge_catalog import load_catalog
 """Check the authored propositional-logic exercises independently by valuation."""
 import itertools
 import json
@@ -46,7 +47,7 @@ source_text = Path('_data/knowledge_sources.yml').read_text()
 sources = json.loads(source_text[source_text.index('{'):])
 ids_by_locale = []
 for locale in ['en', 'es']:
-    entries = json.loads(Path(f'_data/knowledge_catalog/{locale}.json').read_text())['entries']
+    entries = load_catalog(locale)['entries']
     cards = next(e for e in entries if e['id'] == REF)['chunks']
     by_id = {c['id']: c for c in cards}
     assert len(by_id) == len(cards) == 94

@@ -1,0 +1,9 @@
+<div class="knowledge-content-empty">
+  <svg class="knowledge-content-empty-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M24 12c-5-4-12-5-19-3v29c7-2 14-1 19 3 5-4 12-5 19-3V9c-7-2-14-1-19 3Zm0 0v29"/>
+    <path d="M11 17c3-.5 6 0 8 1m-8 6c3-.5 6 0 8 1m10-7c2-1 5-1.5 8-1m-8 8c2-1 5-1.5 8-1"/>
+  </svg>
+  <h2>{{ catalog.content_empty.title | escape }}</h2>
+  <p>{{ include.message | escape }}</p>
+  <a href="{{ site.data.knowledge_routes[page.lang][''] | relative_url }}">{{ catalog.content_empty.action | escape }} <span aria-hidden="true">→</span></a>
+</div>

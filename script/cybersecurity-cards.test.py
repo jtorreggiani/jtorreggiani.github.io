@@ -1,3 +1,4 @@
+from knowledge_catalog import load_catalog
 """Independently execute the original cybersecurity examples in both languages."""
 import json
 import re
@@ -8,7 +9,7 @@ from xml.etree import ElementTree as ET
 
 TOPIC = 'formal-sciences/computer-science/cybersecurity'
 for locale in ('en', 'es'):
-    catalog = json.loads(Path(f'_data/knowledge_catalog/{locale}.json').read_text())
+    catalog = load_catalog(locale)
     cards = {c['id']: c for c in next(e for e in catalog['entries'] if e['id'] == TOPIC)['chunks']}
 
     # Bind an apostrophe-containing value; ensure it matches exactly one row.

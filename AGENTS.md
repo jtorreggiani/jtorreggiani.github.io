@@ -5,6 +5,7 @@ This is a bilingual Jekyll website. Read `CLAUDE.md` for site architecture and b
 ## Knowledge content: required workflow
 
 - Author the requested topic in `_data/knowledge_catalog/en.json` and `es.json`. The hierarchy is discipline → optional group → subject → topic → ordered cards. Do not create individual topic HTML files or edit `_site/`.
+- Reuse canonical definitions from `_data/knowledge_chunks/en.json` and `es.json` using `chunk_ref` placements with local IDs and prerequisites. Search for the concept before creating another definition; shared placements cannot override its prose or sources.
 - Use the shared topic layout and chunk include. Cards form one searchable column; every card has an explicit question and its answer is hidden by default. Keep the shared search and numbered references.
 - Introduce vocabulary, notation, and methods before questions that use them. Declare `prerequisite_ids` on every new card, listing earlier cards in the same topic; use `[]` for foundations. Review semantic prerequisites as well as running the validator.
 - Apply the SuperMemo formulation guidance linked in `KNOWLEDGE.md`: one focused recall target, a short correct answer, and enough context to understand a card on its own. Avoid vague prompts such as “What does a list represent here?” Prefer “What is a list in computation?” Do not narrow the field to programming without a reason.

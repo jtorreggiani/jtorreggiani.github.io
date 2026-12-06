@@ -1,3 +1,4 @@
+from knowledge_catalog import load_catalog
 """Independently recompute the original distributed-systems examples in both languages."""
 import json
 import re
@@ -19,7 +20,7 @@ def normalise(text, locale):
 
 
 for locale in ('en', 'es'):
-    catalog = json.loads(Path(f'_data/knowledge_catalog/{locale}.json').read_text(encoding='utf-8'))
+    catalog = load_catalog(locale)
     topic = next(e for e in catalog['entries'] if e['id'] == TOPIC)
     cards = {c['id']: c for c in topic['chunks']}
 

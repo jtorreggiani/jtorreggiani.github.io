@@ -1,10 +1,12 @@
+const siteRoot = process.env.KNOWLEDGE_SITE_DIR || '_site';
+const {loadCatalog} = require('./lib/knowledge_catalog.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { JSDOM } = require('jsdom');
 const code = fs.readFileSync('js/knowledge-search.js', 'utf8');
 for (const locale of ['en', 'es']) {
   const prefix = locale === 'en' ? '' : 'es/';
-  const html = fs.readFileSync(`_site/${prefix}knowledge/index.html`, 'utf8');
+  const html = fs.readFileSync(`${siteRoot}/${prefix}knowledge/index.html`, 'utf8');
   const dom = new JSDOM(html, { runScripts: 'outside-only' });
   const { document, Event } = dom.window;
   assert.equal(document.querySelectorAll('.knowledge-card').length, 7, 'Grid works without JavaScript');
@@ -45,9 +47,9 @@ for (const locale of ['en', 'es']) {
 console.log('Knowledge index: bilingual grid, search, accent handling, empty/reset states, future topics, and base paths pass.');
 
 for (const locale of ['en', 'es']) {
-  const catalog = JSON.parse(fs.readFileSync(`_data/knowledge_catalog/${locale}.json`));
+  const catalog = loadCatalog(locale);
   for (const discipline of catalog.entries.filter(entry => entry.kind === 'discipline')) {
-    const dom = new JSDOM(fs.readFileSync(`_site${discipline.url}index.html`, 'utf8'), { runScripts: 'outside-only' });
+    const dom = new JSDOM(fs.readFileSync(`${siteRoot}${discipline.url}index.html`, 'utf8'), { runScripts: 'outside-only' });
     const { document, Event } = dom.window;
     assert.equal(document.querySelector('h1').textContent, discipline.title);
     const expected = catalog.entries.filter(entry => entry.parent_id === discipline.id && ['subdiscipline', 'group'].includes(entry.kind));
@@ -70,9 +72,9 @@ for (const locale of ['en', 'es']) {
 }
 console.log('All 12 discipline pages: headings, scoped search, grids, clear/reset and return links pass.');
 for (const locale of ['en', 'es']) {
-  const catalog = JSON.parse(fs.readFileSync(`_data/knowledge_catalog/${locale}.json`));
+  const catalog = loadCatalog(locale);
   for (const subject of catalog.entries.filter(entry => ['subdiscipline', 'group'].includes(entry.kind))) {
-    const dom = new JSDOM(fs.readFileSync(`_site${subject.url}index.html`, 'utf8'), { runScripts: 'outside-only' });
+    const dom = new JSDOM(fs.readFileSync(`${siteRoot}${subject.url}index.html`, 'utf8'), { runScripts: 'outside-only' });
     const { document, Event } = dom.window;
     assert.equal(document.querySelector('h1').textContent, subject.title);
     const parent = catalog.entries.find(entry => entry.id === subject.parent_id);
@@ -80,16 +82,18 @@ for (const locale of ['en', 'es']) {
     const children = catalog.entries.filter(entry => entry.parent_id === subject.id);
     assert.equal(document.querySelectorAll('.knowledge-card').length, children.length);
     for (const link of document.querySelectorAll('.knowledge-card a')) {
-      assert.ok(fs.existsSync(`_site${link.getAttribute('href')}index.html`), 'Card destinations exist');
+      assert.ok(fs.existsSync(`${siteRoot}${link.getAttribute('href')}index.html`), 'Card destinations exist');
     }
     const alternate = document.querySelector(`link[hreflang="${locale === 'en' ? 'es' : 'en'}"]`);
     assert.ok(alternate, 'Subject language counterpart is registered');
     Object.defineProperty(document, 'currentScript', { value: { dataset: {} } });
     dom.window.eval(code);
     const input = document.querySelector('input[type=search]');
-    input.value = children[0].title;
-    input.dispatchEvent(new Event('input'));
-    assert.equal(document.querySelector('.knowledge-card h3').textContent, children[0].title);
+    if (children.length) {
+      input.value = children[0].title;
+      input.dispatchEvent(new Event('input'));
+      assert.equal(document.querySelector('.knowledge-card h3').textContent, children[0].title);
+    }
     input.value = 'outside-scope-no-match';
     input.dispatchEvent(new Event('input'));
     assert.equal(document.querySelectorAll('.knowledge-card').length, 0);
@@ -98,11 +102,11 @@ for (const locale of ['en', 'es']) {
     dom.window.close();
   }
 }
-console.log('All 68 subject pages and two Engineering group pages: grids, scoped search, back links and language routes pass.');
+console.log('All bilingual subject and group pages: grids, scoped search, back links and language routes pass.');
 
 for (const locale of ['en', 'es']) {
   const prefix = locale === 'en' ? '' : '/es';
-  const dom = new JSDOM(fs.readFileSync(`_site${prefix}/knowledge/interdisciplinary-fields/index.html`, 'utf8'), { runScripts: 'outside-only' });
+  const dom = new JSDOM(fs.readFileSync(`${siteRoot}${prefix}/knowledge/interdisciplinary-fields/index.html`, 'utf8'), { runScripts: 'outside-only' });
   const { document, Event } = dom.window;
   assert.equal(document.querySelectorAll('.knowledge-card').length, 19);
   assert.equal(document.querySelector('.knowledge-back').getAttribute('href'), `${prefix}/knowledge/`);
@@ -120,7 +124,7 @@ for (const locale of ['en', 'es']) {
 console.log('Interdisciplinary collection: both languages, field grid, search and reset pass.');
 
 for (const locale of ['en', 'es']) {
-  const catalog = JSON.parse(fs.readFileSync(`_data/knowledge_catalog/${locale}.json`));
+  const catalog = loadCatalog(locale);
   const ids = new Set(catalog.entries.map(entry => entry.id));
   assert.equal(ids.size, catalog.entries.length, 'Canonical records must not be duplicated');
   const fields = catalog.entries.filter(entry => entry.kind === 'field');
@@ -138,10 +142,10 @@ for (const locale of ['en', 'es']) {
   assert.ok(ai.collection_ids.includes('interdisciplinary-fields'));
 }
 for (const locale of ['en', 'es']) {
-  const topicData = JSON.parse(fs.readFileSync(`_data/knowledge_catalog/${locale}.json`)).entries.find(e => e.id === 'formal-sciences/mathematics/arithmetic-and-number');
+  const topicData = loadCatalog(locale).entries.find(e => e.id === 'formal-sciences/mathematics/arithmetic-and-number');
   const prefix = locale === 'en' ? '' : '/es';
   const path = `${prefix}/knowledge/formal-sciences/mathematics/arithmetic-and-number/`;
-  const dom = new JSDOM(fs.readFileSync(`_site${path}index.html`, 'utf8'));
+  const dom = new JSDOM(fs.readFileSync(`${siteRoot}${path}index.html`, 'utf8'));
   const doc = dom.window.document;
   assert.equal(doc.querySelectorAll('[data-chunk-type]').length, topicData.chunks.length);
   assert.equal(doc.querySelectorAll('.knowledge-chunk details').length, topicData.chunks.length);
@@ -158,7 +162,7 @@ for (const locale of ['en', 'es']) {
   assert.ok(doc.querySelector('.knowledge-chunk img').alt);
   assert.ok(doc.querySelector('#reference-arithmetic-operations'));
   assert.ok(!doc.body.textContent.includes('@@citation:'));
-  const index = new JSDOM(fs.readFileSync(`_site${prefix}/knowledge/index.html`, 'utf8'), {runScripts: 'outside-only'});
+  const index = new JSDOM(fs.readFileSync(`${siteRoot}${prefix}/knowledge/index.html`, 'utf8'), {runScripts: 'outside-only'});
   const document = index.window.document;
   Object.defineProperty(document, 'currentScript', {value: {dataset: {}}});
   index.window.eval(code);
@@ -167,16 +171,16 @@ for (const locale of ['en', 'es']) {
   input.dispatchEvent(new index.window.Event('input'));
   const link = [...document.querySelectorAll('.knowledge-card a')].find(a => a.getAttribute('href') === path + '#chunk-place-value-diagram');
   assert.ok(link, 'Search finds a chunk and links to its topic anchor');
-  for (const topic of JSON.parse(fs.readFileSync(`_data/knowledge_catalog/${locale}.json`)).entries.filter(e => e.kind === 'topic')) {
-    assert.ok(fs.existsSync(`_site${topic.url}index.html`), `Topic route exists: ${topic.id}`);
+  for (const topic of loadCatalog(locale).entries.filter(e => e.kind === 'topic')) {
+    assert.ok(fs.existsSync(`${siteRoot}${topic.url}index.html`), `Topic route exists: ${topic.id}`);
   }
   dom.window.close(); index.window.close();
 }
 console.log('Topic/chunk pages: all catalog routes, four chunk renderers, references and searchable anchors pass.');
 for (const locale of ['en', 'es']) {
   const prefix = locale === 'en' ? '' : '/es';
-  const dom = new JSDOM(fs.readFileSync(`_site${prefix}/knowledge/formal-sciences/mathematics/arithmetic-and-number/index.html`, 'utf8'), { runScripts: 'outside-only' });
-  const topicData = JSON.parse(fs.readFileSync(`_data/knowledge_catalog/${locale}.json`)).entries.find(e => e.id === 'formal-sciences/mathematics/arithmetic-and-number');
+  const dom = new JSDOM(fs.readFileSync(`${siteRoot}${prefix}/knowledge/formal-sciences/mathematics/arithmetic-and-number/index.html`, 'utf8'), { runScripts: 'outside-only' });
+  const topicData = loadCatalog(locale).entries.find(e => e.id === 'formal-sciences/mathematics/arithmetic-and-number');
   const { document, Event } = dom.window;
   assert.equal(document.querySelectorAll('.knowledge-chunks > li').length, topicData.chunks.length, 'Cards render without JS');
   dom.window.eval(fs.readFileSync('js/knowledge-topic-search.js', 'utf8'));

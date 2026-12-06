@@ -5,7 +5,7 @@ require_relative 'lib/knowledge_chunks'
 
 class KnowledgeChunksTest < Minitest::Test
   def setup
-    @catalog = JSON.parse(File.read('_data/knowledge_catalog/en.json'))
+    @catalog = KnowledgeChunks.load_catalog('en')
     @entries = @catalog.fetch('entries')
     @sources = YAML.load_file('_data/knowledge_sources.yml')
     @topic = @entries.find { |e| e['kind'] == 'topic' && !e['chunks'].empty? }
@@ -16,11 +16,11 @@ class KnowledgeChunksTest < Minitest::Test
   end
 
   def test_all_topics_define_ordered_chunks_with_matching_translation_ids
-    spanish = JSON.parse(File.read('_data/knowledge_catalog/es.json'))
+    spanish = KnowledgeChunks.load_catalog('es')
     validate
     KnowledgeChunks.validate(spanish['entries'], @sources, Dir.pwd)
     topics = @entries.select { |e| e['kind'] == 'topic' }
-    assert_equal 191, topics.length
+    assert_equal 236, topics.length
     topics.each do |topic|
       translated = spanish['entries'].find { |e| e['id'] == topic['id'] }
       assert_equal topic['chunks'].map { |c| [c['id'], c['type']] }, translated['chunks'].map { |c| [c['id'], c['type']] }

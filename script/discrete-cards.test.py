@@ -1,3 +1,4 @@
+from knowledge_catalog import load_catalog
 """Independent enumeration and exact checks for the discrete mathematics exercises."""
 import json
 import re
@@ -43,7 +44,7 @@ def paths(graph, source, target):
 
 
 for locale in ['en', 'es']:
-    topic = next(e for e in json.loads(Path(f'_data/knowledge_catalog/{locale}.json').read_text())['entries'] if e['id'] == TOPIC)
+    topic = next(e for e in load_catalog(locale)['entries'] if e['id'] == TOPIC)
     cards = {c['id']: c for c in topic['chunks']}
     recurrence = [2]
     for _ in range(3):

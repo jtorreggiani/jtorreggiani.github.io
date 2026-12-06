@@ -10,7 +10,8 @@
   const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const cards = [...root.querySelectorAll('.knowledge-chunks > li')].map(element => ({
     element,
-    text: normalize(element.textContent + ' ' + element.querySelector('[data-chunk-label]').dataset.chunkLabel + ' ' + [...element.querySelectorAll('img')].map(img => img.alt).join(' '))
+    // Search the authored content, never a learner's attempt or practice feedback.
+    text: normalize([...element.querySelectorAll('h2, .knowledge-cloze-prompt, [data-answer-text]')].map(node => node.textContent).join(' ') + ' ' + element.querySelector('[data-chunk-label]').dataset.chunkLabel + ' ' + [...element.querySelectorAll('img')].map(img => img.alt).join(' '))
   }));
   function update() {
     const tokens = normalize(input.value).trim().split(/\s+/).filter(Boolean);

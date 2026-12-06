@@ -87,7 +87,9 @@ Read `AGENTS.md` and the active “Authoring new knowledge content” section of
 model and the user’s learning-design requirements. Documentation below the
 archived-system notice in `KNOWLEDGE.md` is historical.
 
-Active content lives in `_data/knowledge_catalog/en.json` and `es.json`.
+Topic placements and inline content live in `_data/knowledge_catalog/en.json` and `es.json`.
+Canonical shared definitions live in `_data/knowledge_chunks/en.json` and `es.json`;
+reuse them through `chunk_ref` while preserving local IDs and prerequisites.
 `_plugins/knowledge_catalog.rb` generates routes in memory; `_layouts/knowledge_index.html`,
 `_layouts/knowledge_topic.html`, and `_includes/knowledge_chunk.html` provide the
 shared presentation. Never create or regenerate individual knowledge HTML pages.
