@@ -3816,11 +3816,2138 @@
       "kind": "topic",
       "parent_id": "formal-sciences/computer-science",
       "title": "Computación y abstracción",
-      "summary": "Lo que es un cálculo, y por qué la abstracción es el movimiento del núcleo del campo.",
+      "summary": "La computación transforma información representada mediante reglas precisas. La abstracción permite usar un proceso complejo mediante una descripción más sencilla. Empieza con entradas e instrucciones y avanza hacia componentes reutilizables y los límites de la computación.",
       "keywords": [],
       "context": "Ciencias formales › Ciencias de la computación",
       "url": "/es/knowledge/formal-sciences/computer-science/computation-and-abstraction/",
-      "chunks": []
+      "chunks": [
+        {
+          "id": "computation",
+          "type": "term",
+          "question": "¿Qué es la computación?",
+          "answer": "Ejecutar reglas precisas para transformar información representada. Puede tratarse de números, texto, imágenes u otros datos.",
+          "source_ids": [
+            "computation-overview"
+          ],
+          "prerequisite_ids": [],
+          "term": "Computación"
+        },
+        {
+          "id": "data",
+          "type": "term",
+          "question": "¿Qué son los datos en una computación?",
+          "answer": "La información representada sobre la que opera la computación.",
+          "source_ids": [
+            "computation-overview"
+          ],
+          "prerequisite_ids": [
+            "computation"
+          ],
+          "term": "Datos"
+        },
+        {
+          "id": "list",
+          "type": "question",
+          "question": "¿Qué es una lista en computación?",
+          "answer": "Una colección ordenada de elementos. Los corchetes muestran su contenido: [4, 9, 2] tiene tres elementos.",
+          "prerequisite_ids": [
+            "data"
+          ],
+          "source_ids": [
+            "computation-sequences"
+          ]
+        },
+        {
+          "id": "input",
+          "type": "term",
+          "question": "¿Qué es una entrada de una computación?",
+          "answer": "Los datos que se proporcionan para que la computación los utilice.",
+          "source_ids": [
+            "computation-overview"
+          ],
+          "prerequisite_ids": [
+            "data"
+          ],
+          "term": "Entrada"
+        },
+        {
+          "id": "output",
+          "type": "term",
+          "question": "¿Qué es una salida de una computación?",
+          "answer": "Un resultado que la computación pone a disposición.",
+          "source_ids": [
+            "computation-overview"
+          ],
+          "prerequisite_ids": [
+            "data",
+            "input"
+          ],
+          "term": "Salida"
+        },
+        {
+          "id": "input-example",
+          "type": "question",
+          "question": "Una computación cuenta las letras de una palabra proporcionada. ¿Cuál es su entrada?",
+          "answer": "La palabra. El número de letras es la salida.",
+          "source_ids": [
+            "computation-overview"
+          ],
+          "prerequisite_ids": [
+            "input",
+            "output"
+          ]
+        },
+        {
+          "id": "output-example",
+          "type": "question",
+          "question": "Una computación que cuenta letras recibe «planeta». ¿Qué número debe producir?",
+          "answer": "7. La palabra de entrada contiene siete letras.",
+          "source_ids": [
+            "computation-overview"
+          ],
+          "prerequisite_ids": [
+            "input-example"
+          ]
+        },
+        {
+          "id": "flow-output",
+          "type": "image",
+          "question": "¿Qué papel tiene el recuadro oculto de la derecha en este flujo?",
+          "answer": "Salida: el resultado que pone a disposición la computación.",
+          "prerequisite_ids": [
+            "input",
+            "output"
+          ],
+          "source_ids": [
+            "computation-overview"
+          ],
+          "image": "/img/es/knowledge/computation-flow-output.svg",
+          "alt": "Tres recuadros conectados de izquierda a derecha: Entrada, Computación y un recuadro con etiqueta oculta."
+        },
+        {
+          "id": "problem",
+          "type": "question",
+          "question": "En computación, ¿qué describe en términos generales la especificación de un problema?",
+          "answer": "La relación exigida entre entradas permitidas y salidas aceptables.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "input",
+            "output"
+          ]
+        },
+        {
+          "id": "instance",
+          "type": "question",
+          "question": "¿Qué es una instancia de un problema?",
+          "answer": "Una entrada concreta de un problema general. Hallar el mayor valor de [4, 9, 2] es una instancia del problema de hallar un máximo.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "problem",
+            "list"
+          ]
+        },
+        {
+          "id": "algorithm",
+          "type": "term",
+          "question": "¿Qué es un algoritmo?",
+          "answer": "Una descripción finita de pasos precisos y ejecutables para una tarea. Un algoritmo que resuelve un problema debe terminar con una respuesta válida para cada entrada permitida.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "problem"
+          ],
+          "term": "Algoritmo"
+        },
+        {
+          "id": "ambiguous-step",
+          "type": "question",
+          "question": "¿Por qué «elige el mejor elemento» no basta como paso de un algoritmo sin más reglas?",
+          "answer": "«Mejor» carece de un criterio definido, por lo que quien lo ejecuta no puede determinar la elección exigida.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "algorithm"
+          ]
+        },
+        {
+          "id": "program",
+          "type": "term",
+          "question": "¿Qué es un programa informático?",
+          "answer": "Instrucciones expresadas en un lenguaje de programación para que una computadora las ejecute.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "algorithm"
+          ],
+          "term": "Programa"
+        },
+        {
+          "id": "programming-language",
+          "type": "question",
+          "question": "¿Qué es un lenguaje de programación?",
+          "answer": "Un sistema de notación con reglas para escribir programas y atribuirles significado.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "program"
+          ]
+        },
+        {
+          "id": "algorithm-program",
+          "type": "question",
+          "question": "¿Puede expresarse el mismo algoritmo en distintos lenguajes de programación?",
+          "answer": "Sí. Su método puede mantenerse aunque cambie la notación del programa.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "algorithm",
+            "programming-language"
+          ]
+        },
+        {
+          "id": "execution",
+          "type": "question",
+          "question": "¿Qué significa ejecutar un programa?",
+          "answer": "Llevar a cabo sus instrucciones conforme a las reglas del lenguaje.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "program"
+          ]
+        },
+        {
+          "id": "pseudocode",
+          "type": "question",
+          "question": "¿Qué es el pseudocódigo?",
+          "answer": "Una descripción de un algoritmo comprensible para personas que usa convenciones explícitas sin exigir un lenguaje de programación concreto.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "algorithm",
+            "programming-language"
+          ]
+        },
+        {
+          "id": "representation",
+          "type": "term",
+          "question": "¿Qué es una representación en computación?",
+          "answer": "Una forma elegida para expresar información, como cifras para un número o símbolos para un texto.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "data"
+          ],
+          "term": "Representación"
+        },
+        {
+          "id": "encoding",
+          "type": "term",
+          "question": "¿Qué es una codificación?",
+          "answer": "Una regla que asigna una representación a la información, como atribuir un número a cada carácter.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "representation"
+          ],
+          "term": "Codificación"
+        },
+        {
+          "id": "bit",
+          "type": "term",
+          "question": "¿Qué es un bit?",
+          "answer": "Una unidad de información con dos valores posibles, escritos convencionalmente 0 y 1.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "encoding"
+          ],
+          "term": "Bit"
+        },
+        {
+          "id": "bit-patterns",
+          "type": "question",
+          "question": "¿Cuántos patrones distintos pueden representar dos bits?",
+          "answer": "4: 00, 01, 10 y 11. Cada posición tiene dos posibilidades.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "bit"
+          ]
+        },
+        {
+          "id": "byte",
+          "type": "term",
+          "question": "¿Cuántos bits tiene un byte en la computación moderna?",
+          "answer": "8 bits.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "bit"
+          ],
+          "term": "Byte"
+        },
+        {
+          "id": "binary-place",
+          "type": "question",
+          "question": "¿Cómo crecen los valores posicionales en notación binaria?",
+          "answer": "Cada posición vale el doble que la situada a su derecha: 1, 2, 4, 8, etcétera, leídos de derecha a izquierda.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "bit",
+            "representation"
+          ]
+        },
+        {
+          "id": "binary-example",
+          "type": "question",
+          "question": "¿Qué número decimal representa el binario 101?",
+          "answer": "5. Representa 1 × 4 + 0 × 2 + 1 × 1.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "binary-place"
+          ]
+        },
+        {
+          "id": "meaning-needs-encoding",
+          "type": "question",
+          "question": "¿Permite un patrón de bits por sí solo saber si representa texto o un número?",
+          "answer": "No. Su interpretación depende de una codificación acordada y del contexto.",
+          "source_ids": [
+            "computation-representation"
+          ],
+          "prerequisite_ids": [
+            "encoding",
+            "bit"
+          ]
+        },
+        {
+          "id": "value",
+          "type": "term",
+          "question": "¿Qué es un valor en un programa?",
+          "answer": "Un dato concreto, como el número 7 o el texto «hola».",
+          "source_ids": [
+            "computation-elements"
+          ],
+          "prerequisite_ids": [
+            "data"
+          ],
+          "term": "Valor"
+        },
+        {
+          "id": "expression",
+          "type": "term",
+          "question": "¿Qué es una expresión en un programa?",
+          "answer": "Una notación que se evalúa para producir un valor, como 2 + 3.",
+          "source_ids": [
+            "computation-elements"
+          ],
+          "prerequisite_ids": [
+            "value"
+          ],
+          "term": "Expresión"
+        },
+        {
+          "id": "evaluation",
+          "type": "question",
+          "question": "¿Qué significa evaluar una expresión?",
+          "answer": "Obtener su valor conforme a las reglas del lenguaje.",
+          "source_ids": [
+            "computation-elements"
+          ],
+          "prerequisite_ids": [
+            "expression"
+          ]
+        },
+        {
+          "id": "variable",
+          "type": "term",
+          "question": "¿Qué es una variable en pseudocódigo?",
+          "answer": "Un nombre asociado a un valor actual que se puede actualizar.",
+          "source_ids": [
+            "computation-elements"
+          ],
+          "prerequisite_ids": [
+            "value"
+          ],
+          "term": "Variable"
+        },
+        {
+          "id": "assignment",
+          "type": "question",
+          "question": "¿Qué significa x ← expresión en este pseudocódigo?",
+          "answer": "Evalúa la expresión y asocia el valor obtenido a x. La flecha indica asignación.",
+          "source_ids": [
+            "computation-elements"
+          ],
+          "prerequisite_ids": [
+            "variable",
+            "expression",
+            "pseudocode"
+          ]
+        },
+        {
+          "id": "assignment-trace",
+          "type": "question",
+          "question": "Tras x ← 4; x ← x + 3, ¿cuánto vale x?",
+          "answer": "7. La segunda asignación usa el valor anterior 4 para calcular el nuevo.",
+          "source_ids": [
+            "computation-elements"
+          ],
+          "prerequisite_ids": [
+            "assignment"
+          ]
+        },
+        {
+          "id": "assignment-not-equality",
+          "type": "question",
+          "question": "¿Por qué x ← x + 1 es una actualización y no una igualdad matemática?",
+          "answer": "El lado derecho usa el x anterior y la asignación lo sustituye por un valor nuevo. No afirma que ambos valores sean iguales.",
+          "source_ids": [
+            "computation-elements"
+          ],
+          "prerequisite_ids": [
+            "assignment"
+          ]
+        },
+        {
+          "id": "state",
+          "type": "term",
+          "question": "¿Qué es el estado de un programa?",
+          "answer": "La información que describe el programa en un momento concreto, incluidos los valores actuales de las variables y el punto alcanzado en la ejecución.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "variable",
+            "execution"
+          ],
+          "term": "Estado"
+        },
+        {
+          "id": "deterministic",
+          "type": "question",
+          "question": "¿Qué hace determinista una computación?",
+          "answer": "El mismo estado inicial y la misma entrada determinan los mismos pasos siguientes; no interviene ninguna elección aleatoria.",
+          "prerequisite_ids": [
+            "execution",
+            "input",
+            "state"
+          ],
+          "source_ids": [
+            "computation-limits"
+          ]
+        },
+        {
+          "id": "sequence",
+          "type": "question",
+          "question": "¿Qué significa ejecución secuencial?",
+          "answer": "Ejecutar instrucciones una tras otra en un orden determinado.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "execution"
+          ]
+        },
+        {
+          "id": "order-trace",
+          "type": "question",
+          "question": "Con x = 2, ejecuta x ← x + 1 y después x ← x × 3. ¿Cuál es el x final?",
+          "answer": "9. El primer paso da 3 y el segundo lo triplica.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "assignment",
+            "sequence"
+          ]
+        },
+        {
+          "id": "boolean",
+          "type": "term",
+          "question": "¿Qué es un valor booleano?",
+          "answer": "Uno de dos valores de verdad: verdadero o falso.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "value"
+          ],
+          "term": "Booleano"
+        },
+        {
+          "id": "comparison",
+          "type": "question",
+          "question": "¿Qué produce una comparación como x > 3?",
+          "answer": "Un valor booleano que indica si x es mayor que 3.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "boolean",
+            "expression"
+          ]
+        },
+        {
+          "id": "condition",
+          "type": "question",
+          "question": "¿Qué es una condición en el flujo de control?",
+          "answer": "Una prueba cuyo valor de verdad determina qué se ejecuta a continuación.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "comparison"
+          ]
+        },
+        {
+          "id": "branch",
+          "type": "question",
+          "question": "¿Qué hace una bifurcación if/else?",
+          "answer": "Ejecuta una alternativa cuando la condición es verdadera y la otra cuando es falsa.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "condition",
+            "sequence"
+          ]
+        },
+        {
+          "id": "branch-trace",
+          "type": "question",
+          "question": "Si x = 7, ¿qué produce «si x > 5, producir 1; en caso contrario, producir 0»?",
+          "answer": "1. La condición 7 > 5 es verdadera.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "branch"
+          ]
+        },
+        {
+          "id": "branch-diagram",
+          "type": "image",
+          "question": "Para x = 2, ¿qué salida elige este diagrama de decisión?",
+          "answer": "0. La prueba x > 5 es falsa.",
+          "prerequisite_ids": [
+            "branch",
+            "comparison"
+          ],
+          "source_ids": [
+            "computation-control"
+          ],
+          "image": "/img/es/knowledge/computation-branch-diagram.svg",
+          "alt": "Decisión x > 5: verdadero lleva a salida 1; falso lleva a salida 0."
+        },
+        {
+          "id": "and",
+          "type": "question",
+          "question": "¿Cuándo es verdadero A AND B en lógica booleana?",
+          "answer": "Solo cuando A y B son verdaderos.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "boolean"
+          ]
+        },
+        {
+          "id": "or",
+          "type": "question",
+          "question": "¿Cuándo es verdadero el OR inclusivo entre A y B?",
+          "answer": "Cuando al menos uno de los dos es verdadero, incluido el caso en que ambos lo son.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "boolean"
+          ]
+        },
+        {
+          "id": "not",
+          "type": "question",
+          "question": "¿Qué hace el NOT booleano?",
+          "answer": "Invierte un valor de verdad: verdadero pasa a falso y falso pasa a verdadero.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "boolean"
+          ]
+        },
+        {
+          "id": "loop",
+          "type": "term",
+          "question": "¿Qué es un bucle?",
+          "answer": "Una estructura de control que repite un grupo de instrucciones.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "condition",
+            "sequence"
+          ],
+          "term": "Bucle"
+        },
+        {
+          "id": "while",
+          "type": "question",
+          "question": "¿Cuándo comprueba su condición un bucle while?",
+          "answer": "Antes de cada repetición, incluida la primera. Si la condición es falsa al principio, el cuerpo no se ejecuta.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "loop",
+            "condition"
+          ]
+        },
+        {
+          "id": "loop-trace",
+          "type": "question",
+          "question": "Con x = 0, repite x ← x + 1 mientras x < 3. ¿Cuál es el x final?",
+          "answer": "3. Con ese valor la condición pasa a ser falsa y el bucle se detiene.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "while",
+            "assignment"
+          ]
+        },
+        {
+          "id": "zero-iterations",
+          "type": "question",
+          "question": "Con x = 5, repite x ← x + 1 mientras x < 3. ¿Cuántas repeticiones se realizan?",
+          "answer": "0. La condición ya es falsa antes de la primera repetición.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "while",
+            "assignment"
+          ]
+        },
+        {
+          "id": "termination",
+          "type": "question",
+          "question": "¿Qué significa que una computación termine?",
+          "answer": "Que su ejecución finaliza tras un número finito de pasos.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "execution",
+            "loop"
+          ]
+        },
+        {
+          "id": "loop-progress",
+          "type": "question",
+          "question": "¿Por qué no termina «x ← 0; mientras x < 3, no hacer nada»?",
+          "answer": "Nada cambia x, así que la condición sigue siendo verdadera indefinidamente.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "while",
+            "termination",
+            "assignment"
+          ]
+        },
+        {
+          "id": "trace",
+          "type": "question",
+          "question": "¿Qué es una traza de ejecución?",
+          "answer": "Un registro paso a paso de cómo la ejecución cambia el estado del programa.",
+          "source_ids": [
+            "computation-control"
+          ],
+          "prerequisite_ids": [
+            "state",
+            "sequence"
+          ]
+        },
+        {
+          "id": "abstraction",
+          "type": "term",
+          "question": "¿Qué es la abstracción en computación?",
+          "answer": "Describir algo mediante los detalles relevantes para un propósito y omitir otros.",
+          "source_ids": [
+            "computation-design"
+          ],
+          "prerequisite_ids": [
+            "computation",
+            "representation"
+          ],
+          "term": "Abstracción"
+        },
+        {
+          "id": "abstraction-purpose",
+          "type": "question",
+          "question": "¿Por qué hay que evaluar una abstracción respecto a un propósito?",
+          "answer": "Un detalle prescindible para una tarea puede ser esencial para otra.",
+          "source_ids": [
+            "computation-design"
+          ],
+          "prerequisite_ids": [
+            "abstraction"
+          ]
+        },
+        {
+          "id": "map-example",
+          "type": "question",
+          "question": "Para elegir conexiones de metro, ¿qué puede omitir un mapa esquemático sin dejar de ser útil?",
+          "answer": "Las distancias geográficas exactas. Para esa tarea importa cómo se conectan las estaciones.",
+          "source_ids": [
+            "computation-design"
+          ],
+          "prerequisite_ids": [
+            "abstraction-purpose"
+          ]
+        },
+        {
+          "id": "decomposition",
+          "type": "term",
+          "question": "¿Qué es la descomposición al resolver problemas?",
+          "answer": "Dividir una tarea en otras menores que se puedan comprender y resolver por separado.",
+          "source_ids": [
+            "computation-design"
+          ],
+          "prerequisite_ids": [
+            "problem",
+            "abstraction"
+          ],
+          "term": "Descomposición"
+        },
+        {
+          "id": "decomposition-example",
+          "type": "question",
+          "question": "Una herramienta debe leer compras, sumar precios y dar formato al recibo. ¿Qué decisión de diseño separa esas tareas?",
+          "answer": "La descomposición: asignar a cada tarea una parte manejable.",
+          "source_ids": [
+            "computation-design"
+          ],
+          "prerequisite_ids": [
+            "decomposition"
+          ]
+        },
+        {
+          "id": "function",
+          "type": "term",
+          "question": "¿Qué es una función en programación?",
+          "answer": "Una unidad de computación reutilizable con nombre que puede recibir entradas y devolver un resultado.",
+          "source_ids": [
+            "computation-functions"
+          ],
+          "prerequisite_ids": [
+            "program",
+            "input",
+            "output",
+            "abstraction"
+          ],
+          "term": "Función"
+        },
+        {
+          "id": "call",
+          "type": "question",
+          "question": "¿Qué es una llamada a una función?",
+          "answer": "Una petición de ejecutar una función con entradas concretas; f(3) llama a f con la entrada 3.",
+          "source_ids": [
+            "computation-functions"
+          ],
+          "prerequisite_ids": [
+            "function"
+          ]
+        },
+        {
+          "id": "parameter",
+          "type": "term",
+          "question": "¿Qué es un parámetro?",
+          "answer": "Un nombre en la definición de una función que representa una entrada proporcionada al llamarla.",
+          "source_ids": [
+            "computation-functions"
+          ],
+          "prerequisite_ids": [
+            "function",
+            "variable"
+          ],
+          "term": "Parámetro"
+        },
+        {
+          "id": "argument",
+          "type": "term",
+          "question": "¿Qué es un argumento en una llamada a función?",
+          "answer": "Un valor de entrada concreto que se proporciona a un parámetro.",
+          "source_ids": [
+            "computation-functions"
+          ],
+          "prerequisite_ids": [
+            "call",
+            "parameter"
+          ],
+          "term": "Argumento"
+        },
+        {
+          "id": "parameter-example",
+          "type": "question",
+          "question": "Una función se define como double(n). En la llamada double(6), ¿qué nombre es el parámetro?",
+          "answer": "n. El valor proporcionado, 6, es el argumento.",
+          "source_ids": [
+            "computation-functions"
+          ],
+          "prerequisite_ids": [
+            "parameter",
+            "argument"
+          ]
+        },
+        {
+          "id": "return",
+          "type": "question",
+          "question": "¿Qué hace devolver un valor?",
+          "answer": "Finaliza la llamada actual y entrega un resultado a quien llamó a la función.",
+          "source_ids": [
+            "computation-functions"
+          ],
+          "prerequisite_ids": [
+            "function",
+            "call"
+          ]
+        },
+        {
+          "id": "function-trace",
+          "type": "question",
+          "question": "Si double(n) devuelve n × 2, ¿qué devuelve double(6)?",
+          "answer": "12. Sustituye n por 6 y multiplica por 2.",
+          "source_ids": [
+            "computation-functions"
+          ],
+          "prerequisite_ids": [
+            "parameter",
+            "return"
+          ]
+        },
+        {
+          "id": "composition",
+          "type": "question",
+          "question": "¿Qué es la composición de funciones?",
+          "answer": "Usar el resultado de una función como entrada de otra.",
+          "source_ids": [
+            "computation-functions"
+          ],
+          "prerequisite_ids": [
+            "function",
+            "call",
+            "return"
+          ]
+        },
+        {
+          "id": "composition-trace",
+          "type": "question",
+          "question": "Si double(n) devuelve n × 2 y addOne(n) devuelve n + 1, ¿cuánto es addOne(double(4))?",
+          "answer": "9. Primero duplica 4 para obtener 8 y después suma uno.",
+          "source_ids": [
+            "computation-functions"
+          ],
+          "prerequisite_ids": [
+            "composition"
+          ]
+        },
+        {
+          "id": "local-name",
+          "type": "question",
+          "question": "¿A qué pertenece una variable local?",
+          "answer": "A una llamada concreta. Sus nombres locales no son visibles automáticamente en todo el programa.",
+          "source_ids": [
+            "computation-functions"
+          ],
+          "prerequisite_ids": [
+            "parameter",
+            "call",
+            "state"
+          ]
+        },
+        {
+          "id": "procedural-abstraction",
+          "type": "question",
+          "question": "¿Qué es la abstracción procedimental?",
+          "answer": "Usar una operación con nombre mediante su comportamiento prometido sin tener que seguir cada vez sus pasos internos.",
+          "source_ids": [
+            "computation-functions"
+          ],
+          "prerequisite_ids": [
+            "abstraction",
+            "function"
+          ]
+        },
+        {
+          "id": "function-reuse",
+          "type": "question",
+          "question": "¿Por qué poner nombre a un cálculo repetido mediante una función puede facilitar el mantenimiento?",
+          "answer": "Su lógica se puede cambiar en un solo lugar en vez de en varias copias.",
+          "source_ids": [
+            "computation-functions"
+          ],
+          "prerequisite_ids": [
+            "procedural-abstraction",
+            "decomposition"
+          ]
+        },
+        {
+          "id": "parameterization",
+          "type": "question",
+          "question": "¿Cómo hace la parametrización que una operación sea más reutilizable?",
+          "answer": "Sustituye una elección fija por una entrada, permitiendo que la misma operación trate casos distintos.",
+          "prerequisite_ids": [
+            "parameter",
+            "procedural-abstraction"
+          ],
+          "source_ids": [
+            "computation-design"
+          ]
+        },
+        {
+          "id": "parameterization-example",
+          "type": "question",
+          "question": "¿Por qué puede addTax(price, rate) servir para más casos que una operación con un impuesto fijo?",
+          "answer": "La tasa se proporciona como entrada en vez de quedar fijada dentro de la operación.",
+          "prerequisite_ids": [
+            "parameterization"
+          ],
+          "source_ids": [
+            "computation-design"
+          ]
+        },
+        {
+          "id": "interface",
+          "type": "term",
+          "question": "¿Qué es una interfaz en software?",
+          "answer": "Las operaciones y reglas mediante las que otras partes de un programa usan un componente.",
+          "source_ids": [
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "procedural-abstraction"
+          ],
+          "term": "Interfaz"
+        },
+        {
+          "id": "implementation",
+          "type": "term",
+          "question": "¿Qué es una implementación?",
+          "answer": "El código concreto y las decisiones internas que realizan un comportamiento prometido.",
+          "source_ids": [
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "interface",
+            "program"
+          ],
+          "term": "Implementación"
+        },
+        {
+          "id": "client",
+          "type": "question",
+          "question": "¿Qué es un cliente de un componente de software?",
+          "answer": "El código que usa ese componente mediante su interfaz. No tiene que ser una persona.",
+          "prerequisite_ids": [
+            "interface"
+          ],
+          "source_ids": [
+            "computation-specification"
+          ]
+        },
+        {
+          "id": "contract",
+          "type": "question",
+          "question": "¿Qué es un contrato o especificación de software?",
+          "answer": "Una descripción de lo que debe proporcionar quien llama y de lo que promete el componente a cambio.",
+          "source_ids": [
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "interface",
+            "problem"
+          ]
+        },
+        {
+          "id": "precondition",
+          "type": "term",
+          "question": "¿Qué es una precondición?",
+          "answer": "Un requisito que debe cumplirse antes de llamar a una operación para que se aplique su garantía.",
+          "source_ids": [
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "contract"
+          ],
+          "term": "Precondición"
+        },
+        {
+          "id": "postcondition",
+          "type": "term",
+          "question": "¿Qué es una poscondición?",
+          "answer": "Una garantía sobre el resultado o estado tras terminar una operación, suponiendo que se cumplía la precondición.",
+          "source_ids": [
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "contract",
+            "precondition"
+          ],
+          "term": "Poscondición"
+        },
+        {
+          "id": "precondition-example",
+          "type": "question",
+          "question": "Para divide(a, b), ¿qué restricción de entrada evita dividir entre cero?",
+          "answer": "b debe ser distinto de cero.",
+          "source_ids": [
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "precondition",
+            "function"
+          ]
+        },
+        {
+          "id": "precondition-cloze",
+          "type": "cloze",
+          "question": "¿Qué término de contratos completa el hueco?",
+          "answer": "Precondición.",
+          "prerequisite_ids": [
+            "precondition"
+          ],
+          "source_ids": [
+            "computation-specification"
+          ],
+          "text": "Quien llama debe cumplir una {{blank}} para que se aplique la garantía de la operación."
+        },
+        {
+          "id": "postcondition-example",
+          "type": "question",
+          "question": "Una función promete devolver el mayor de dos números proporcionados. ¿Basta con devolver su suma?",
+          "answer": "No. El resultado debe cumplir la relación prometida de ser el mayor, no solo ser un número.",
+          "source_ids": [
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "postcondition"
+          ]
+        },
+        {
+          "id": "contract-swap",
+          "type": "question",
+          "question": "¿Cuándo pueden usar los clientes con seguridad una implementación sustituta mediante la misma interfaz?",
+          "answer": "Cuando la sustituta sigue cumpliendo el contrato del que dependen esos clientes.",
+          "source_ids": [
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "contract",
+            "implementation",
+            "client"
+          ]
+        },
+        {
+          "id": "interface-diagram",
+          "type": "image",
+          "question": "¿Qué límite permite usar cualquiera de las implementaciones sin leer sus pasos internos?",
+          "answer": "La interfaz compartida y su contrato. Ambas implementaciones deben cumplir las mismas promesas.",
+          "prerequisite_ids": [
+            "interface",
+            "implementation",
+            "contract-swap"
+          ],
+          "source_ids": [
+            "computation-specification"
+          ],
+          "image": "/img/es/knowledge/computation-interface-diagram.svg",
+          "alt": "Un cliente se conecta mediante una interfaz a cualquiera de dos métodos internos alternativos, A y B."
+        },
+        {
+          "id": "outside-precondition",
+          "type": "question",
+          "question": "Si quien llama incumple una precondición, ¿garantiza aún la poscondición el resultado?",
+          "answer": "No. La garantía del contrato solo se aplica si se cumple la precondición, salvo que se especifique un comportamiento adicional.",
+          "source_ids": [
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "precondition",
+            "postcondition"
+          ]
+        },
+        {
+          "id": "pure-function",
+          "type": "term",
+          "question": "¿Qué es una función pura?",
+          "answer": "Una función cuyo resultado depende solo de sus entradas y cuya ejecución no tiene efectos observables aparte de devolverlo.",
+          "source_ids": [
+            "computation-elements"
+          ],
+          "prerequisite_ids": [
+            "function",
+            "argument",
+            "return",
+            "state"
+          ],
+          "term": "Función pura"
+        },
+        {
+          "id": "side-effect",
+          "type": "term",
+          "question": "¿Qué es un efecto secundario de una llamada a función?",
+          "answer": "Un efecto observable aparte del valor devuelto, como cambiar datos compartidos o mostrar texto.",
+          "source_ids": [
+            "computation-elements"
+          ],
+          "prerequisite_ids": [
+            "pure-function"
+          ],
+          "term": "Efecto secundario"
+        },
+        {
+          "id": "print-return",
+          "type": "question",
+          "question": "¿Por qué mostrar «12» no devuelve por sí solo el número 12 a quien llamó?",
+          "answer": "Mostrar es un efecto secundario de salida; devolver entrega un valor que quien llamó puede usar.",
+          "source_ids": [
+            "computation-elements"
+          ],
+          "prerequisite_ids": [
+            "return",
+            "side-effect"
+          ]
+        },
+        {
+          "id": "clock-purity",
+          "type": "question",
+          "question": "¿Por qué una función que lee el reloj actual no es pura solo por no cambiar nada?",
+          "answer": "Su resultado depende del tiempo externo, no solo de las entradas proporcionadas.",
+          "source_ids": [
+            "computation-elements"
+          ],
+          "prerequisite_ids": [
+            "pure-function"
+          ]
+        },
+        {
+          "id": "mutation",
+          "type": "term",
+          "question": "¿Qué es la mutación de datos?",
+          "answer": "Cambiar el contenido de un dato existente en vez de calcular un valor nuevo y separado.",
+          "source_ids": [
+            "computation-state"
+          ],
+          "prerequisite_ids": [
+            "state",
+            "value"
+          ],
+          "term": "Mutación"
+        },
+        {
+          "id": "immutable",
+          "type": "question",
+          "question": "¿Qué significa que un valor sea inmutable?",
+          "answer": "Que su contenido no se puede cambiar después de crearlo.",
+          "source_ids": [
+            "computation-state"
+          ],
+          "prerequisite_ids": [
+            "mutation"
+          ]
+        },
+        {
+          "id": "alias",
+          "type": "term",
+          "question": "¿Qué es el aliasing?",
+          "answer": "Que dos o más nombres se refieran al mismo objeto de datos.",
+          "source_ids": [
+            "computation-state"
+          ],
+          "prerequisite_ids": [
+            "value",
+            "mutation"
+          ],
+          "term": "Aliasing"
+        },
+        {
+          "id": "alias-example",
+          "type": "question",
+          "question": "Los nombres a y b se refieren a la misma lista mutable. Si a añade un elemento a esa lista, ¿qué observa b?",
+          "answer": "También el elemento añadido, porque ambos nombres se refieren a la misma lista.",
+          "source_ids": [
+            "computation-state"
+          ],
+          "prerequisite_ids": [
+            "alias",
+            "mutation",
+            "list"
+          ]
+        },
+        {
+          "id": "type",
+          "type": "term",
+          "question": "¿Qué es un tipo de datos?",
+          "answer": "Una categoría de valores junto con las operaciones definidas para ellos.",
+          "source_ids": [
+            "computation-data",
+            "computation-adt"
+          ],
+          "prerequisite_ids": [
+            "value",
+            "interface"
+          ],
+          "term": "Tipo de datos"
+        },
+        {
+          "id": "abstract-data-type",
+          "type": "term",
+          "question": "¿Qué define un tipo abstracto de datos?",
+          "answer": "Sus valores permitidos y el comportamiento de sus operaciones, independientemente de cómo se almacenen esos valores.",
+          "source_ids": [
+            "computation-data",
+            "computation-adt"
+          ],
+          "prerequisite_ids": [
+            "type",
+            "contract",
+            "implementation"
+          ],
+          "term": "Tipo abstracto de datos"
+        },
+        {
+          "id": "representation-independence",
+          "type": "question",
+          "question": "¿Qué es la independencia de representación?",
+          "answer": "La posibilidad de cambiar la representación interna sin modificar clientes correctamente escritos que usan la interfaz especificada.",
+          "source_ids": [
+            "computation-data",
+            "computation-adt"
+          ],
+          "prerequisite_ids": [
+            "abstract-data-type",
+            "contract-swap",
+            "client"
+          ]
+        },
+        {
+          "id": "abstraction-barrier",
+          "type": "question",
+          "question": "¿Qué es una barrera de abstracción?",
+          "answer": "Un límite que hace que los clientes dependan de una interfaz pública y no de detalles ocultos de representación.",
+          "source_ids": [
+            "computation-data",
+            "computation-adt"
+          ],
+          "prerequisite_ids": [
+            "interface",
+            "representation-independence"
+          ]
+        },
+        {
+          "id": "barrier-violation",
+          "type": "question",
+          "question": "Un cliente lee directamente el almacenamiento interno no documentado de un componente. ¿Qué límite de diseño cruza?",
+          "answer": "La barrera de abstracción. Ahora depende de un detalle que el componente puede cambiar.",
+          "source_ids": [
+            "computation-data",
+            "computation-adt"
+          ],
+          "prerequisite_ids": [
+            "abstraction-barrier"
+          ]
+        },
+        {
+          "id": "encapsulation",
+          "type": "term",
+          "question": "¿Qué es la encapsulación?",
+          "answer": "Agrupar datos con operaciones controladas y restringir el acceso directo a su representación interna.",
+          "source_ids": [
+            "computation-data",
+            "computation-adt"
+          ],
+          "prerequisite_ids": [
+            "abstraction-barrier",
+            "mutation"
+          ],
+          "term": "Encapsulación"
+        },
+        {
+          "id": "abstraction-encapsulation",
+          "type": "question",
+          "question": "¿Cómo contribuye la encapsulación a la abstracción?",
+          "answer": "Ayuda a hacer respetar el límite que permite usar una operación sin depender de su representación interna.",
+          "source_ids": [
+            "computation-data",
+            "computation-adt"
+          ],
+          "prerequisite_ids": [
+            "abstraction",
+            "encapsulation"
+          ]
+        },
+        {
+          "id": "abstraction-layers",
+          "type": "question",
+          "question": "¿Qué proporciona una capa de abstracción a la capa superior?",
+          "answer": "Una interfaz más sencilla construida con las operaciones más detalladas de la capa inferior.",
+          "prerequisite_ids": [
+            "abstraction",
+            "interface",
+            "implementation"
+          ],
+          "source_ids": [
+            "computation-data"
+          ]
+        },
+        {
+          "id": "stack",
+          "type": "question",
+          "question": "¿Cuál es la regla de extracción de una pila?",
+          "answer": "Extraer primero el último elemento añadido: último en entrar, primero en salir (LIFO). Piensa en retirar el plato superior de un montón.",
+          "source_ids": [
+            "computation-stack"
+          ],
+          "prerequisite_ids": [
+            "abstract-data-type"
+          ]
+        },
+        {
+          "id": "push",
+          "type": "question",
+          "question": "¿Qué hace push en una pila?",
+          "answer": "Añade un elemento en la parte superior.",
+          "source_ids": [
+            "computation-stack"
+          ],
+          "prerequisite_ids": [
+            "stack"
+          ]
+        },
+        {
+          "id": "pop",
+          "type": "question",
+          "question": "¿Qué hace pop en una pila no vacía?",
+          "answer": "Extrae y devuelve el elemento superior.",
+          "source_ids": [
+            "computation-stack"
+          ],
+          "prerequisite_ids": [
+            "stack",
+            "push"
+          ]
+        },
+        {
+          "id": "stack-trace",
+          "type": "question",
+          "question": "Una pila vacía recibe push(A), push(B) y después pop(). ¿Qué devuelve pop?",
+          "answer": "B. Fue el último elemento añadido.",
+          "source_ids": [
+            "computation-stack"
+          ],
+          "prerequisite_ids": [
+            "push",
+            "pop"
+          ]
+        },
+        {
+          "id": "stack-cloze",
+          "type": "cloze",
+          "question": "¿Qué palabra completa la regla de la pila?",
+          "answer": "Primero.",
+          "prerequisite_ids": [
+            "stack"
+          ],
+          "source_ids": [
+            "computation-stack"
+          ],
+          "text": "Último en entrar, {{blank}} en salir."
+        },
+        {
+          "id": "stack-diagram",
+          "type": "image",
+          "question": "¿Qué elemento extraerá el siguiente pop de esta pila?",
+          "answer": "C. Es el elemento superior.",
+          "prerequisite_ids": [
+            "pop",
+            "stack"
+          ],
+          "source_ids": [
+            "computation-stack"
+          ],
+          "image": "/img/es/knowledge/computation-stack-diagram.svg",
+          "alt": "Una pila con C en la cima, B en medio y A en el fondo."
+        },
+        {
+          "id": "queue",
+          "type": "question",
+          "question": "¿Cuál es la regla de extracción de una cola?",
+          "answer": "Extraer primero el elemento restante que se añadió antes: primero en entrar, primero en salir (FIFO), como una fila ordenada.",
+          "source_ids": [
+            "computation-queue"
+          ],
+          "prerequisite_ids": [
+            "abstract-data-type"
+          ]
+        },
+        {
+          "id": "queue-trace",
+          "type": "question",
+          "question": "Una cola recibe A y después B. ¿Qué elemento se extrae primero?",
+          "answer": "A. Entró primero.",
+          "source_ids": [
+            "computation-queue"
+          ],
+          "prerequisite_ids": [
+            "queue"
+          ]
+        },
+        {
+          "id": "stack-storage",
+          "type": "question",
+          "question": "¿Exige el contrato de una pila una disposición interna concreta de almacenamiento?",
+          "answer": "No. Distintas disposiciones pueden implementar el mismo comportamiento de último en entrar, primero en salir.",
+          "source_ids": [
+            "computation-adt"
+          ],
+          "prerequisite_ids": [
+            "stack",
+            "representation-independence"
+          ]
+        },
+        {
+          "id": "recursion",
+          "type": "term",
+          "question": "¿Qué es la recursión en programación?",
+          "answer": "Resolver una tarea mediante llamadas a la misma función, directamente o a través de otras funciones.",
+          "source_ids": [
+            "computation-recursion"
+          ],
+          "prerequisite_ids": [
+            "function",
+            "call"
+          ],
+          "term": "Recursión"
+        },
+        {
+          "id": "base-case",
+          "type": "question",
+          "question": "¿Qué es un caso base en recursión?",
+          "answer": "Un caso que se resuelve directamente sin realizar otra llamada recursiva.",
+          "source_ids": [
+            "computation-recursion"
+          ],
+          "prerequisite_ids": [
+            "recursion",
+            "branch"
+          ]
+        },
+        {
+          "id": "recursive-progress",
+          "type": "question",
+          "question": "¿Qué deben hacer las llamadas recursivas para asegurar que alcancen un caso base?",
+          "answer": "Avanzar según una medida que no pueda disminuir indefinidamente, como un tamaño entero no negativo.",
+          "source_ids": [
+            "computation-recursion"
+          ],
+          "prerequisite_ids": [
+            "recursion",
+            "base-case",
+            "termination"
+          ]
+        },
+        {
+          "id": "recursive-trace",
+          "type": "question",
+          "question": "Para enteros n ≥ 0, count(0) devuelve 0 y count(n) devuelve 1 + count(n − 1). ¿Qué devuelve count(2)?",
+          "answer": "2. Las llamadas se reducen a 1 + 1 + count(0).",
+          "source_ids": [
+            "computation-recursion"
+          ],
+          "prerequisite_ids": [
+            "recursion",
+            "base-case",
+            "recursive-progress"
+          ]
+        },
+        {
+          "id": "base-case-not-enough",
+          "type": "question",
+          "question": "Una función tiene un caso base en n = 0 pero se llama con n + 1 para n positivo. ¿Por qué no basta el caso base?",
+          "answer": "Esas llamadas se alejan de cero y nunca alcanzan el caso base.",
+          "source_ids": [
+            "computation-recursion"
+          ],
+          "prerequisite_ids": [
+            "base-case",
+            "recursive-progress"
+          ]
+        },
+        {
+          "id": "base-case-cloze",
+          "type": "cloze",
+          "question": "¿Qué término de recursión completa la afirmación?",
+          "answer": "Caso base.",
+          "prerequisite_ids": [
+            "base-case"
+          ],
+          "source_ids": [
+            "computation-recursion"
+          ],
+          "text": "Una función recursiva resuelve un {{blank}} sin otra llamada recursiva."
+        },
+        {
+          "id": "call-stack",
+          "type": "question",
+          "question": "¿Qué registra la pila de llamadas?",
+          "answer": "Las llamadas activas que aún no han terminado, incluido el punto donde debe reanudarse la ejecución tras cada retorno.",
+          "source_ids": [
+            "computation-recursion"
+          ],
+          "prerequisite_ids": [
+            "recursion",
+            "stack",
+            "return"
+          ]
+        },
+        {
+          "id": "recursion-iteration",
+          "type": "question",
+          "question": "¿Debe implementarse siempre de forma recursiva una tarea repetida?",
+          "answer": "No. Muchas tareas repetidas se pueden expresar mediante llamadas recursivas o bucles.",
+          "source_ids": [
+            "computation-recursion"
+          ],
+          "prerequisite_ids": [
+            "recursion",
+            "loop"
+          ]
+        },
+        {
+          "id": "correctness",
+          "type": "question",
+          "question": "¿Qué significa que un programa sea correcto respecto a una especificación?",
+          "answer": "Que cumple el comportamiento especificado para sus entradas permitidas.",
+          "source_ids": [
+            "computation-testing",
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "contract",
+            "program"
+          ]
+        },
+        {
+          "id": "test-case",
+          "type": "question",
+          "question": "¿Qué es un caso de prueba?",
+          "answer": "Una entrada o preparación elegida junto con el comportamiento esperado para comprobar un programa.",
+          "source_ids": [
+            "computation-testing",
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "correctness",
+            "input",
+            "output"
+          ]
+        },
+        {
+          "id": "counterexample",
+          "type": "question",
+          "question": "¿Qué demuestra una entrada válida con una salida incorrecta?",
+          "answer": "Que el programa no cumple la especificación para todas las entradas permitidas.",
+          "source_ids": [
+            "computation-testing",
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "correctness",
+            "test-case"
+          ]
+        },
+        {
+          "id": "tests-not-proof",
+          "type": "question",
+          "question": "¿Por qué unas pocas pruebas satisfactorias no demuestran corrección para toda entrada?",
+          "answer": "Las entradas no probadas pueden comportarse de otra forma. Los ejemplos satisfactorios no demuestran la afirmación universal.",
+          "source_ids": [
+            "computation-testing",
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "test-case",
+            "counterexample"
+          ]
+        },
+        {
+          "id": "boundary-case",
+          "type": "question",
+          "question": "¿Qué es un caso de prueba de frontera?",
+          "answer": "Un caso en un límite donde puede cambiar el comportamiento, o cerca de él, como una entrada vacía o un valor umbral.",
+          "source_ids": [
+            "computation-testing",
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "test-case"
+          ]
+        },
+        {
+          "id": "boundary-example",
+          "type": "question",
+          "question": "Una regla acepta edades de al menos 18 años. ¿Qué edad exacta prueba el umbral de aceptación?",
+          "answer": "18. Distingue «al menos 18» de «más de 18».",
+          "source_ids": [
+            "computation-testing",
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "boundary-case",
+            "comparison"
+          ]
+        },
+        {
+          "id": "empty-contract",
+          "type": "question",
+          "question": "¿Por qué debe una especificación de máximo de lista tratar el caso de una lista vacía?",
+          "answer": "Una lista vacía no tiene elemento mayor; el contrato debe excluirla o definir otro resultado.",
+          "source_ids": [
+            "computation-testing",
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "contract",
+            "boundary-case"
+          ]
+        },
+        {
+          "id": "debugging",
+          "type": "question",
+          "question": "¿Qué es la depuración?",
+          "answer": "Encontrar y corregir la causa del comportamiento incorrecto de un programa.",
+          "source_ids": [
+            "computation-testing",
+            "computation-specification"
+          ],
+          "prerequisite_ids": [
+            "trace",
+            "correctness"
+          ]
+        },
+        {
+          "id": "invariant",
+          "type": "question",
+          "question": "¿Qué es un invariante de bucle?",
+          "answer": "Una propiedad que se cumple en un punto elegido antes y después de cada iteración y ayuda a explicar por qué funciona el bucle.",
+          "source_ids": [
+            "computation-invariants"
+          ],
+          "prerequisite_ids": [
+            "loop",
+            "state",
+            "correctness"
+          ]
+        },
+        {
+          "id": "invariant-example",
+          "type": "question",
+          "question": "Un total empieza en cero y añade cada número procesado. ¿Qué representa después de cada iteración?",
+          "answer": "La suma de los números procesados hasta ese momento.",
+          "source_ids": [
+            "computation-invariants"
+          ],
+          "prerequisite_ids": [
+            "invariant"
+          ]
+        },
+        {
+          "id": "invariant-termination",
+          "type": "question",
+          "question": "¿Basta conservar un invariante para demostrar que el bucle termina?",
+          "answer": "No. La terminación necesita un argumento separado que muestre que la ejecución no puede continuar indefinidamente.",
+          "source_ids": [
+            "computation-invariants"
+          ],
+          "prerequisite_ids": [
+            "invariant",
+            "termination"
+          ]
+        },
+        {
+          "id": "syntax",
+          "type": "term",
+          "question": "¿Qué es la sintaxis de un lenguaje de programación?",
+          "answer": "Las reglas que determinan cómo se forma un texto de programa válido.",
+          "source_ids": [
+            "computation-interpreter"
+          ],
+          "prerequisite_ids": [
+            "programming-language"
+          ],
+          "term": "Sintaxis"
+        },
+        {
+          "id": "semantics",
+          "type": "term",
+          "question": "¿Qué es la semántica de un lenguaje de programación?",
+          "answer": "El significado atribuido a las construcciones del programa: qué hacen o qué valor producen.",
+          "source_ids": [
+            "computation-interpreter"
+          ],
+          "prerequisite_ids": [
+            "syntax",
+            "execution"
+          ],
+          "term": "Semántica"
+        },
+        {
+          "id": "syntax-correctness",
+          "type": "question",
+          "question": "¿Puede un código sintácticamente válido resolver el problema equivocado?",
+          "answer": "Sí. Una forma válida no garantiza que su significado coincida con la especificación.",
+          "source_ids": [
+            "computation-interpreter"
+          ],
+          "prerequisite_ids": [
+            "syntax",
+            "semantics",
+            "correctness"
+          ]
+        },
+        {
+          "id": "interpreter",
+          "type": "term",
+          "question": "¿Qué es un intérprete?",
+          "answer": "Un programa que realiza el significado de otro al evaluar sus instrucciones.",
+          "source_ids": [
+            "computation-interpreter"
+          ],
+          "prerequisite_ids": [
+            "semantics",
+            "program"
+          ],
+          "term": "Intérprete"
+        },
+        {
+          "id": "program-as-data",
+          "type": "question",
+          "question": "¿Cómo trata un intérprete el programa que recibe como entrada?",
+          "answer": "Como datos que lee y procesa.",
+          "source_ids": [
+            "computation-interpreter"
+          ],
+          "prerequisite_ids": [
+            "interpreter",
+            "data"
+          ]
+        },
+        {
+          "id": "machine-code",
+          "type": "question",
+          "question": "¿Qué es el código máquina?",
+          "answer": "Instrucciones codificadas en una forma que un procesador concreto puede ejecutar directamente.",
+          "prerequisite_ids": [
+            "program",
+            "encoding"
+          ],
+          "source_ids": [
+            "computation-compiler"
+          ]
+        },
+        {
+          "id": "compiler",
+          "type": "term",
+          "question": "¿Qué es un compilador?",
+          "answer": "Un programa que traduce código a otra representación, a menudo código máquina, conservando el significado del programa fuente.",
+          "prerequisite_ids": [
+            "programming-language",
+            "machine-code"
+          ],
+          "source_ids": [
+            "computation-compiler"
+          ],
+          "term": "Compilador"
+        },
+        {
+          "id": "translation-execution",
+          "type": "question",
+          "question": "¿Qué distingue la compilación de la interpretación?",
+          "answer": "La compilación produce código traducido; la interpretación realiza el significado del programa. Un sistema puede combinar ambas.",
+          "prerequisite_ids": [
+            "compiler",
+            "interpreter"
+          ],
+          "source_ids": [
+            "computation-interpreter"
+          ]
+        },
+        {
+          "id": "exception",
+          "type": "question",
+          "question": "¿Qué es una excepción durante la ejecución?",
+          "answer": "Una señal que interrumpe la ejecución normal y puede transferir el control a un manejador adecuado.",
+          "source_ids": [
+            "computation-exceptions"
+          ],
+          "prerequisite_ids": [
+            "execution",
+            "branch"
+          ]
+        },
+        {
+          "id": "error-contract",
+          "type": "question",
+          "question": "¿Por qué debe una interfaz especificar cómo se comunica el fallo de una operación?",
+          "answer": "Para que quien llama pueda responder al fallo sin depender de detalles internos no documentados.",
+          "source_ids": [
+            "computation-exceptions"
+          ],
+          "prerequisite_ids": [
+            "exception",
+            "contract"
+          ]
+        },
+        {
+          "id": "input-size",
+          "type": "question",
+          "question": "¿Qué significa tamaño de entrada en análisis de algoritmos?",
+          "answer": "Una medida de cuánta entrada hay que procesar, como el número de elementos de una lista. Hay que indicar qué medida se usa.",
+          "source_ids": [
+            "computation-efficiency"
+          ],
+          "prerequisite_ids": [
+            "input",
+            "instance"
+          ]
+        },
+        {
+          "id": "time-complexity",
+          "type": "question",
+          "question": "¿Qué describe la complejidad temporal?",
+          "answer": "Cómo crece el trabajo computacional con el tamaño de entrada según un modelo de coste indicado.",
+          "source_ids": [
+            "computation-efficiency"
+          ],
+          "prerequisite_ids": [
+            "input-size",
+            "algorithm"
+          ]
+        },
+        {
+          "id": "space-complexity",
+          "type": "question",
+          "question": "¿Qué describe la complejidad espacial?",
+          "answer": "Cómo crece el almacenamiento necesario con el tamaño de entrada. Debe indicarse si incluye la entrada o solo el espacio de trabajo adicional.",
+          "source_ids": [
+            "computation-efficiency"
+          ],
+          "prerequisite_ids": [
+            "input-size",
+            "state"
+          ]
+        },
+        {
+          "id": "abstraction-cost",
+          "type": "question",
+          "question": "¿Ocultar la implementación de una operación elimina sus costes de tiempo y memoria?",
+          "answer": "No. Una interfaz sencilla puede ocultar trabajo costoso; el rendimiento sigue dependiendo de la implementación.",
+          "prerequisite_ids": [
+            "time-complexity",
+            "space-complexity",
+            "abstraction-layers"
+          ],
+          "source_ids": [
+            "computation-efficiency"
+          ]
+        },
+        {
+          "id": "linear-search",
+          "type": "question",
+          "question": "¿Qué hace la búsqueda lineal?",
+          "answer": "Comprueba elementos en orden hasta encontrar el objetivo o agotar los elementos.",
+          "source_ids": [
+            "computation-efficiency"
+          ],
+          "prerequisite_ids": [
+            "algorithm",
+            "loop",
+            "comparison"
+          ]
+        },
+        {
+          "id": "linear-worst-case",
+          "type": "question",
+          "question": "Si el objetivo no aparece en una lista de n elementos, ¿cuántos comprueba la búsqueda lineal?",
+          "answer": "n. Debe examinar toda la lista para establecer su ausencia.",
+          "source_ids": [
+            "computation-efficiency"
+          ],
+          "prerequisite_ids": [
+            "linear-search",
+            "input-size"
+          ]
+        },
+        {
+          "id": "ordered-list",
+          "type": "question",
+          "question": "¿Qué garantiza una lista ordenada de forma ascendente?",
+          "answer": "Que cada elemento no es mayor que el que le sigue.",
+          "source_ids": [
+            "computation-efficiency"
+          ],
+          "prerequisite_ids": [
+            "value",
+            "comparison"
+          ]
+        },
+        {
+          "id": "binary-search",
+          "type": "question",
+          "question": "¿Cuál es el paso esencial de la búsqueda binaria?",
+          "answer": "Comparar con el elemento central y descartar la mitad que no puede contener el objetivo.",
+          "source_ids": [
+            "computation-invariants"
+          ],
+          "prerequisite_ids": [
+            "ordered-list",
+            "comparison",
+            "algorithm"
+          ]
+        },
+        {
+          "id": "binary-precondition",
+          "type": "question",
+          "question": "¿Por qué exige la búsqueda binaria un intervalo adecuadamente ordenado?",
+          "answer": "El orden justifica descartar una mitad tras comparar. Sin él, la mitad descartada podría contener el objetivo.",
+          "source_ids": [
+            "computation-invariants"
+          ],
+          "prerequisite_ids": [
+            "binary-search",
+            "precondition"
+          ]
+        },
+        {
+          "id": "halving-count",
+          "type": "question",
+          "question": "Partiendo de 32 candidatos, ¿cuántas mitades exactas reducen su cantidad a 1?",
+          "answer": "5. Las cantidades son 32, 16, 8, 4, 2, 1.",
+          "source_ids": [
+            "computation-efficiency"
+          ],
+          "prerequisite_ids": [
+            "binary-search"
+          ]
+        },
+        {
+          "id": "growth-not-seconds",
+          "type": "question",
+          "question": "¿Por qué un recuento de operaciones no es un tiempo exacto en segundos?",
+          "answer": "El tiempo real también depende de la implementación y del entorno de ejecución.",
+          "source_ids": [
+            "computation-efficiency"
+          ],
+          "prerequisite_ids": [
+            "time-complexity"
+          ]
+        },
+        {
+          "id": "correct-before-fast",
+          "type": "question",
+          "question": "¿Se convierte un programa rápido en una solución correcta si incumple la especificación?",
+          "answer": "No. La velocidad no corrige un resultado incorrecto.",
+          "source_ids": [
+            "computation-efficiency"
+          ],
+          "prerequisite_ids": [
+            "correctness",
+            "time-complexity"
+          ]
+        },
+        {
+          "id": "model-computation",
+          "type": "question",
+          "question": "¿Qué es un modelo de computación?",
+          "answer": "Una descripción precisa de los estados y operaciones permitidos para razonar sobre lo que puede hacer la computación.",
+          "source_ids": [
+            "computation-limits"
+          ],
+          "prerequisite_ids": [
+            "computation",
+            "state"
+          ]
+        },
+        {
+          "id": "finite-state",
+          "type": "question",
+          "question": "¿Qué hace que una máquina de estados finitos sea finita?",
+          "answer": "Que solo tiene un número finito de estados internos posibles.",
+          "source_ids": [
+            "computation-limits"
+          ],
+          "prerequisite_ids": [
+            "model-computation"
+          ]
+        },
+        {
+          "id": "turing-machine",
+          "type": "question",
+          "question": "¿Qué distingue la memoria de una máquina de Turing de un conjunto fijo de estados internos finitos?",
+          "answer": "También tiene una cinta de lectura y escritura cuya longitud disponible no tiene límite fijo en el modelo.",
+          "source_ids": [
+            "computation-limits"
+          ],
+          "prerequisite_ids": [
+            "model-computation",
+            "finite-state"
+          ]
+        },
+        {
+          "id": "unbounded-not-infinite-run",
+          "type": "question",
+          "question": "¿Significa una cinta sin límite fijo que una ejecución que termina use infinitas celdas?",
+          "answer": "No. Cada ejecución finita usa solo un número finito de celdas; el modelo no fija un máximo para todas las ejecuciones.",
+          "source_ids": [
+            "computation-limits"
+          ],
+          "prerequisite_ids": [
+            "turing-machine",
+            "termination"
+          ]
+        },
+        {
+          "id": "computable",
+          "type": "question",
+          "question": "¿Qué significa que un problema sea computable en un modelo elegido?",
+          "answer": "Que existe en ese modelo un algoritmo que resuelve cada instancia permitida y termina.",
+          "source_ids": [
+            "computation-limits"
+          ],
+          "prerequisite_ids": [
+            "algorithm",
+            "termination",
+            "model-computation"
+          ]
+        },
+        {
+          "id": "decision-problem",
+          "type": "term",
+          "question": "¿Qué es un problema de decisión?",
+          "answer": "Un problema cuya respuesta para cada entrada es sí o no.",
+          "source_ids": [
+            "computation-limits"
+          ],
+          "prerequisite_ids": [
+            "problem",
+            "boolean"
+          ],
+          "term": "Problema de decisión"
+        },
+        {
+          "id": "decidable",
+          "type": "question",
+          "question": "¿Qué hace decidible un problema de decisión?",
+          "answer": "Un algoritmo que siempre termina con la respuesta correcta, sí o no, para cada entrada permitida.",
+          "source_ids": [
+            "computation-limits"
+          ],
+          "prerequisite_ids": [
+            "decision-problem",
+            "computable"
+          ]
+        },
+        {
+          "id": "halting-problem",
+          "type": "question",
+          "question": "¿Qué pregunta el problema de la parada?",
+          "answer": "Si un programa dado acabará deteniéndose al ejecutarse con una entrada dada.",
+          "source_ids": [
+            "computation-limits"
+          ],
+          "prerequisite_ids": [
+            "decision-problem",
+            "program",
+            "termination"
+          ]
+        },
+        {
+          "id": "turing-complete",
+          "type": "question",
+          "question": "¿Qué significa que un sistema computacional sea Turing completo?",
+          "answer": "Que puede simular cualquier computación de una máquina de Turing, suponiendo tiempo y memoria suficientes.",
+          "source_ids": [
+            "computation-limits"
+          ],
+          "prerequisite_ids": [
+            "turing-machine"
+          ]
+        },
+        {
+          "id": "halting-undecidable",
+          "type": "question",
+          "question": "¿Qué descarta la indecidibilidad del problema general de la parada?",
+          "answer": "Un algoritmo que siempre termine y decida correctamente la parada de todo par programa-entrada en un modelo Turing completo.",
+          "source_ids": [
+            "computation-limits"
+          ],
+          "prerequisite_ids": [
+            "halting-problem",
+            "decidable",
+            "turing-machine",
+            "turing-complete"
+          ]
+        },
+        {
+          "id": "specific-halting",
+          "type": "question",
+          "question": "¿Impide el resultado general de la parada demostrar que un programa sencillo concreto termina?",
+          "answer": "No. Muchos casos particulares se pueden resolver; la imposibilidad afecta a un decisor que termine para todos los casos.",
+          "source_ids": [
+            "computation-limits"
+          ],
+          "prerequisite_ids": [
+            "halting-undecidable",
+            "loop-progress"
+          ]
+        },
+        {
+          "id": "computable-feasible",
+          "type": "question",
+          "question": "¿Significa computable que sea práctico ejecutarlo?",
+          "answer": "No. Un algoritmo que termina puede requerir más tiempo o almacenamiento del disponible en la práctica.",
+          "source_ids": [
+            "computation-limits"
+          ],
+          "prerequisite_ids": [
+            "computable",
+            "time-complexity"
+          ]
+        }
+      ]
     },
     {
       "id": "formal-sciences/computer-science/data-structures",
