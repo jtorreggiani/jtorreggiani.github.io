@@ -2,14 +2,18 @@
 layout: base
 ---
 
-<div class="page-header">
+{% include knowledge_locale.html %}
+<header class="page-header{% if page.hero_header %} hero page-header--hero{% endif %}">
   <div class="container">
     <h1 class="page-title">{{ page.title }}</h1>
+    {% if page.summary_key %}
+    <p class="page-subtitle">{{ site_copy[page.summary_key] }}</p>
+    {% endif %}
     {% if page.subtitle %}
     <p class="page-subtitle">{{ page.subtitle }}</p>
     {% endif %}
   </div>
-</div>
+</header>
 
 <div class="page-content">
   {{ content }}
