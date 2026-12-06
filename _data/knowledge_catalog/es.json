@@ -8793,7 +8793,7 @@
             "cyber-identity"
           ],
           "type": "question",
-          "question": "¿Qué hace que una autenticación sea multifactor (MFA)?",
+          "question": "¿Qué es la autenticación multifactor (MFA)?",
           "answer": "Combina tipos de factores distintos, como algo conocido y algo que se posee."
         },
         {
@@ -8822,10 +8822,34 @@
           "answer": "Un impostor puede retransmitir el código al servicio real."
         },
         {
+          "id": "nist",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-nist-about"
+          ],
+          "type": "question",
+          "question": "¿Qué es el National Institute of Standards and Technology (NIST)?",
+          "answer": "El Instituto Nacional de Normas y Tecnología de Estados Unidos. Es una agencia pública que desarrolla métodos de medición, normas y guías técnicas."
+        },
+        {
+          "id": "special-publication",
+          "prerequisite_ids": [
+            "nist"
+          ],
+          "source_ids": [
+            "cyber-publications"
+          ],
+          "type": "question",
+          "question": "¿Qué significa SP en el número de un documento de NIST?",
+          "answer": "Special Publication, o publicación especial: un documento de una serie de publicaciones de NIST."
+        },
+        {
           "id": "password-length",
           "prerequisite_ids": [
             "authentication",
-            "mfa"
+            "mfa",
+            "nist",
+            "special-publication"
           ],
           "source_ids": [
             "cyber-identity"
@@ -8837,7 +8861,9 @@
         {
           "id": "password-rotation",
           "prerequisite_ids": [
-            "authentication"
+            "authentication",
+            "nist",
+            "special-publication"
           ],
           "source_ids": [
             "cyber-identity"
@@ -9148,9 +9174,22 @@
           "term": "Sal de contraseña"
         },
         {
+          "id": "sha256",
+          "prerequisite_ids": [
+            "hash"
+          ],
+          "source_ids": [
+            "cyber-sha256"
+          ],
+          "type": "question",
+          "question": "¿Qué es Secure Hash Algorithm 256 (SHA-256)?",
+          "answer": "Un algoritmo de hash seguro que produce un resumen de 256 bits."
+        },
+        {
           "id": "slow-hash",
           "prerequisite_ids": [
-            "password-hash"
+            "password-hash",
+            "sha256"
           ],
           "source_ids": [
             "cyber-password-storage"
@@ -9484,16 +9523,28 @@
           "answer": "Los datos en tránsito entre extremos que se comunican, con integridad y autenticación de extremos."
         },
         {
-          "id": "https",
-          "prerequisite_ids": [
-            "tls"
-          ],
+          "id": "http",
+          "prerequisite_ids": [],
           "source_ids": [
-            "cyber-tls"
+            "cyber-http"
           ],
           "type": "question",
-          "question": "¿Qué significa HTTPS?",
-          "answer": "Comunicación web mediante HTTP protegido por TLS."
+          "question": "¿Qué es Hypertext Transfer Protocol (HTTP)?",
+          "answer": "El protocolo de transferencia de hipertexto. Permite intercambiar solicitudes y respuestas entre clientes y servidores web."
+        },
+        {
+          "id": "https",
+          "prerequisite_ids": [
+            "tls",
+            "http"
+          ],
+          "source_ids": [
+            "cyber-tls",
+            "cyber-https"
+          ],
+          "type": "question",
+          "question": "¿Qué es Hypertext Transfer Protocol Secure (HTTPS)?",
+          "answer": "El protocolo seguro de transferencia de hipertexto: comunicación web mediante HTTP protegido por TLS."
         },
         {
           "id": "certificate",
@@ -9511,7 +9562,8 @@
         {
           "id": "certificate-validation",
           "prerequisite_ids": [
-            "certificate"
+            "certificate",
+            "tls"
           ],
           "source_ids": [
             "cyber-tls"
@@ -9534,9 +9586,20 @@
           "answer": "No. Un sitio fraudulento puede usar HTTPS en su propio dominio."
         },
         {
+          "id": "owasp",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-owasp-about"
+          ],
+          "type": "question",
+          "question": "¿Qué es Open Worldwide Application Security Project (OWASP)?",
+          "answer": "Una fundación sin fines de lucro que apoya proyectos abiertos, herramientas y formación para mejorar la seguridad del software."
+        },
+        {
           "id": "tls-version",
           "prerequisite_ids": [
-            "tls"
+            "tls",
+            "owasp"
           ],
           "source_ids": [
             "cyber-tls"
@@ -9585,9 +9648,20 @@
           "answer": "Su usuario o dispositivo todavía puede estar comprometido."
         },
         {
+          "id": "sql",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-sql-term"
+          ],
+          "type": "question",
+          "question": "¿Qué es Structured Query Language (SQL)?",
+          "answer": "El lenguaje de consulta estructurado. Permite recuperar y cambiar datos en bases de datos organizadas en tablas."
+        },
+        {
           "id": "database-query",
           "prerequisite_ids": [
-            "cybersecurity"
+            "cybersecurity",
+            "sql"
           ],
           "source_ids": [
             "cyber-sql"
@@ -9600,7 +9674,8 @@
           "id": "injection",
           "prerequisite_ids": [
             "database-query",
-            "vulnerability"
+            "vulnerability",
+            "sql"
           ],
           "source_ids": [
             "cyber-sql"
@@ -9612,7 +9687,8 @@
         {
           "id": "parameterization",
           "prerequisite_ids": [
-            "injection"
+            "injection",
+            "sql"
           ],
           "source_ids": [
             "cyber-sql"
@@ -9624,7 +9700,8 @@
         {
           "id": "parameter-example",
           "prerequisite_ids": [
-            "parameterization"
+            "parameterization",
+            "sql"
           ],
           "source_ids": [
             "cyber-sql"
@@ -9658,9 +9735,20 @@
           "answer": "Representar texto no fiable de forma segura para su contexto concreto de salida."
         },
         {
+          "id": "html",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-html"
+          ],
+          "type": "question",
+          "question": "¿Qué es Hypertext Markup Language (HTML)?",
+          "answer": "El lenguaje de marcado de hipertexto. Describe la estructura y el significado del contenido de una página web."
+        },
+        {
           "id": "safe-text",
           "prerequisite_ids": [
-            "output-encoding"
+            "output-encoding",
+            "html"
           ],
           "source_ids": [
             "cyber-xss"
@@ -9747,10 +9835,21 @@
           "answer": "Un atacante induce a un servidor a realizar solicitudes de red no deseadas."
         },
         {
+          "id": "url",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-url"
+          ],
+          "type": "question",
+          "question": "¿Qué es un Uniform Resource Locator (URL)?",
+          "answer": "Un localizador uniforme de recursos: una dirección que indica dónde se encuentra un recurso, como una página web."
+        },
+        {
           "id": "ssrf-defense",
           "prerequisite_ids": [
             "ssrf",
-            "firewall"
+            "firewall",
+            "url"
           ],
           "source_ids": [
             "cyber-ssrf"
@@ -9762,7 +9861,8 @@
         {
           "id": "top10-scope",
           "prerequisite_ids": [
-            "vulnerability"
+            "vulnerability",
+            "owasp"
           ],
           "source_ids": [
             "cyber-top10"
@@ -10132,9 +10232,22 @@
           "answer": "Las vulnerabilidades recién descubiertas pueden quedar sin corregir."
         },
         {
-          "id": "cve",
+          "id": "cve-program",
           "prerequisite_ids": [
             "vulnerability"
+          ],
+          "source_ids": [
+            "cyber-cve-about"
+          ],
+          "type": "question",
+          "question": "¿Qué es Common Vulnerabilities and Exposures (CVE)?",
+          "answer": "Un programa de vulnerabilidades y exposiciones comunes que asigna identificadores compartidos a vulnerabilidades de ciberseguridad divulgadas públicamente."
+        },
+        {
+          "id": "cve",
+          "prerequisite_ids": [
+            "vulnerability",
+            "cve-program"
           ],
           "source_ids": [
             "cyber-cvss"
@@ -10144,10 +10257,23 @@
           "answer": "Un identificador común para una vulnerabilidad divulgada, no una puntuación de gravedad."
         },
         {
+          "id": "cvss-system",
+          "prerequisite_ids": [
+            "vulnerability"
+          ],
+          "source_ids": [
+            "cyber-cvss"
+          ],
+          "type": "question",
+          "question": "¿Qué es Common Vulnerability Scoring System (CVSS)?",
+          "answer": "El sistema común de puntuación de vulnerabilidades. Describe las características de una vulnerabilidad y puntúa su gravedad."
+        },
+        {
           "id": "cvss",
           "prerequisite_ids": [
             "cve",
-            "risk"
+            "risk",
+            "cvss-system"
           ],
           "source_ids": [
             "cyber-cvss"
@@ -10157,9 +10283,23 @@
           "answer": "La gravedad técnica de una vulnerabilidad, no el riesgo completo de una organización."
         },
         {
+          "id": "epss-system",
+          "prerequisite_ids": [
+            "cve-program"
+          ],
+          "source_ids": [
+            "cyber-epss"
+          ],
+          "type": "question",
+          "question": "¿Qué es Exploit Prediction Scoring System (EPSS)?",
+          "answer": "Un sistema de puntuación predictiva de explotación. Usa un modelo estadístico para estimar la probabilidad de explotación de vulnerabilidades publicadas."
+        },
+        {
           "id": "epss",
           "prerequisite_ids": [
-            "cve"
+            "cve",
+            "cve-program",
+            "epss-system"
           ],
           "source_ids": [
             "cyber-epss"
@@ -10172,7 +10312,8 @@
           "id": "epss-limit",
           "prerequisite_ids": [
             "epss",
-            "risk"
+            "risk",
+            "epss-system"
           ],
           "source_ids": [
             "cyber-epss"
@@ -10182,15 +10323,26 @@
           "answer": "No. Es una predicción; la exposición y el impacto locales siguen importando."
         },
         {
+          "id": "cisa",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-cisa-about"
+          ],
+          "type": "question",
+          "question": "¿Qué es Cybersecurity and Infrastructure Security Agency (CISA)?",
+          "answer": "La Agencia de Ciberseguridad y Seguridad de Infraestructura de Estados Unidos. Defiende la infraestructura crítica frente a amenazas."
+        },
+        {
           "id": "kev",
           "prerequisite_ids": [
-            "cve"
+            "cve",
+            "cisa"
           ],
           "source_ids": [
             "cyber-kev"
           ],
           "type": "question",
-          "question": "¿Qué indica aparecer en el catálogo de vulnerabilidades explotadas conocidas de CISA?",
+          "question": "¿Qué indica aparecer en el catálogo Known Exploited Vulnerabilities (KEV), de vulnerabilidades explotadas conocidas, de CISA?",
           "answer": "Pruebas de que la vulnerabilidad se ha explotado en ataques reales."
         },
         {
@@ -10396,9 +10548,34 @@
           "image": "/img/knowledge/cyber-alerts-diagram.svg"
         },
         {
+          "id": "mitre",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-mitre-about"
+          ],
+          "type": "question",
+          "question": "¿Qué es MITRE?",
+          "answer": "Una organización que ofrece asesoramiento técnico independiente e investigación para mejorar la seguridad nacional y servir al interés público."
+        },
+        {
+          "id": "attack-name",
+          "prerequisite_ids": [
+            "mitre",
+            "threat-model"
+          ],
+          "source_ids": [
+            "cyber-attack-names"
+          ],
+          "type": "question",
+          "question": "¿Qué significa el nombre ATT&CK?",
+          "answer": "Adversarial Tactics, Techniques, and Common Knowledge: tácticas, técnicas y conocimiento común de adversarios. Es el nombre de la base de conocimiento de MITRE sobre comportamientos de atacantes."
+        },
+        {
           "id": "attack-framework",
           "prerequisite_ids": [
-            "threat-model"
+            "threat-model",
+            "mitre",
+            "attack-name"
           ],
           "source_ids": [
             "cyber-attack"
@@ -10411,7 +10588,8 @@
           "id": "attack-coverage",
           "prerequisite_ids": [
             "attack-framework",
-            "alert"
+            "alert",
+            "attack-name"
           ],
           "source_ids": [
             "cyber-attack"
@@ -10648,10 +10826,21 @@
           "term": "Tecnología operacional"
         },
         {
+          "id": "it",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-it-term"
+          ],
+          "type": "question",
+          "question": "¿Qué son las tecnologías de la información (TI)?",
+          "answer": "Equipos informáticos, software y servicios usados para almacenar, procesar y comunicar información."
+        },
+        {
           "id": "ot-safety",
           "prerequisite_ids": [
             "ot",
-            "risk"
+            "risk",
+            "it"
           ],
           "source_ids": [
             "cyber-ot"
@@ -10687,9 +10876,20 @@
           "answer": "Los cambios deben preservar la seguridad del proceso y la fiabilidad operativa."
         },
         {
+          "id": "ai",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-ai-term"
+          ],
+          "type": "question",
+          "question": "¿Qué es la inteligencia artificial (IA)?",
+          "answer": "Sistemas informáticos que realizan tareas como generar predicciones, recomendaciones o decisiones a partir de datos de entrada."
+        },
+        {
           "id": "llm",
           "prerequisite_ids": [
-            "cybersecurity"
+            "cybersecurity",
+            "ai"
           ],
           "source_ids": [
             "cyber-ai"
@@ -10727,7 +10927,8 @@
           "id": "ai-agent",
           "prerequisite_ids": [
             "llm",
-            "authorization"
+            "authorization",
+            "ai"
           ],
           "source_ids": [
             "cyber-agents"
@@ -10741,7 +10942,8 @@
           "prerequisite_ids": [
             "ai-agent",
             "prompt-injection",
-            "least-privilege"
+            "least-privilege",
+            "ai"
           ],
           "source_ids": [
             "cyber-agents"
@@ -10753,7 +10955,8 @@
         {
           "id": "agent-approval",
           "prerequisite_ids": [
-            "agent-boundary"
+            "agent-boundary",
+            "ai"
           ],
           "source_ids": [
             "cyber-agents"
@@ -10766,7 +10969,8 @@
           "id": "ai-data-leak",
           "prerequisite_ids": [
             "llm",
-            "confidentiality"
+            "confidentiality",
+            "ai"
           ],
           "source_ids": [
             "cyber-ai-data"
@@ -10779,7 +10983,8 @@
           "id": "ai-output",
           "prerequisite_ids": [
             "llm",
-            "secure-development"
+            "secure-development",
+            "ai"
           ],
           "source_ids": [
             "cyber-ssdf"
@@ -10815,9 +11020,36 @@
           "answer": "Capturar datos cifrados ahora para intentar descifrarlos con capacidades futuras."
         },
         {
-          "id": "ml-kem",
+          "id": "fips",
+          "prerequisite_ids": [
+            "nist"
+          ],
+          "source_ids": [
+            "cyber-fips205"
+          ],
+          "type": "question",
+          "question": "¿Qué significa FIPS en el número de una norma de NIST?",
+          "answer": "Federal Information Processing Standards: normas federales de procesamiento de información del gobierno de Estados Unidos."
+        },
+        {
+          "id": "ml-kem-name",
           "prerequisite_ids": [
             "pqc"
+          ],
+          "source_ids": [
+            "cyber-fips203"
+          ],
+          "type": "question",
+          "question": "¿Qué significa ML-KEM?",
+          "answer": "Module-Lattice-Based Key-Encapsulation Mechanism: mecanismo de encapsulación de claves basado en retículas modulares. Permite establecer un secreto compartido a través de un canal público."
+        },
+        {
+          "id": "ml-kem",
+          "prerequisite_ids": [
+            "pqc",
+            "nist",
+            "fips",
+            "ml-kem-name"
           ],
           "source_ids": [
             "cyber-pqc"
@@ -10827,10 +11059,40 @@
           "answer": "Para establecer un secreto compartido mediante encapsulación de claves."
         },
         {
-          "id": "pq-signatures",
+          "id": "ml-dsa",
           "prerequisite_ids": [
             "pqc",
             "digital-signature"
+          ],
+          "source_ids": [
+            "cyber-fips204"
+          ],
+          "type": "question",
+          "question": "¿Qué significa ML-DSA?",
+          "answer": "Module-Lattice-Based Digital Signature Algorithm: algoritmo de firma digital basado en retículas modulares. Permite crear y verificar firmas digitales."
+        },
+        {
+          "id": "slh-dsa",
+          "prerequisite_ids": [
+            "pqc",
+            "digital-signature",
+            "hash"
+          ],
+          "source_ids": [
+            "cyber-fips205"
+          ],
+          "type": "question",
+          "question": "¿Qué significa SLH-DSA?",
+          "answer": "Stateless Hash-Based Digital Signature Algorithm: algoritmo de firma digital sin estado basado en hash. Permite crear y verificar firmas digitales mediante funciones hash."
+        },
+        {
+          "id": "pq-signatures",
+          "prerequisite_ids": [
+            "pqc",
+            "digital-signature",
+            "nist",
+            "ml-dsa",
+            "slh-dsa"
           ],
           "source_ids": [
             "cyber-pqc"
@@ -10915,13 +11177,14 @@
         {
           "id": "csf",
           "prerequisite_ids": [
-            "governance"
+            "governance",
+            "nist"
           ],
           "source_ids": [
             "cyber-csf"
           ],
           "type": "question",
-          "question": "¿Qué organiza el Marco de Ciberseguridad 2.0 de NIST?",
+          "question": "¿Qué organiza el Cybersecurity Framework (CSF) 2.0, o Marco de Ciberseguridad, de NIST?",
           "answer": "Resultados de gestión de riesgos en Gobernar, Identificar, Proteger, Detectar, Responder y Recuperar."
         },
         {

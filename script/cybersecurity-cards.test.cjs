@@ -14,12 +14,71 @@ for (const locale of ['en', 'es']) {
   const topic = catalog.entries.find(e => e.id === id);
   const cards = topic.chunks;
   assert.equal(topic.parent_id, 'formal-sciences/computer-science');
-  assert.ok(cards.length >= 202);
+  assert.ok(cards.length >= 222);
   assert.equal(new Set(cards.map(c => c.id)).size, cards.length);
   assert.equal(new Set(cards.map(c => c.question)).size, cards.length);
   const structure = cards.map(c => [c.id, c.type, c.source_ids, c.prerequisite_ids]);
   if (english) assert.deepEqual(structure, english);
   english = structure;
+  // Check learner-facing text, including hidden answers and image descriptions.
+  // SQL keywords and example data labels are not acronyms.
+  const acronymDefinitions = {
+    "NIST": "nist",
+    "SP": "special-publication",
+    "SHA-256": "sha256",
+    "HTTP": "http",
+    "HTTPS": "https",
+    "OWASP": "owasp",
+    "SQL": "sql",
+    "HTML": "html",
+    "URL": "url",
+    "CVE": "cve-program",
+    "CVSS": "cvss-system",
+    "EPSS": "epss-system",
+    "CISA": "cisa",
+    "MITRE": "mitre",
+    "ATT&CK": "attack-name",
+    "FIPS": "fips",
+    "ML-KEM": "ml-kem-name",
+    "ML-DSA": "ml-dsa",
+    "SLH-DSA": "slh-dsa",
+    "CSF": "csf",
+    "MFA": "mfa",
+    "PKCE": "pkce",
+    "TLS": "tls",
+    "XSS": "xss",
+    "CSP": "csp",
+    "CSRF": "csrf",
+    "SSRF": "ssrf",
+    "SBOM": "sbom",
+    "KEV": "kev",
+    "RPO": "rpo",
+    "RTO": "rto",
+    "OT": "ot",
+    "LLM": "llm",
+    "DoS": "dos",
+    "DDoS": "ddos",
+    "IoT": "iot",
+    "IT": "it",
+    "TI": "it",
+    "AI": "ai",
+    "IA": "ai"
+  };
+  const learnerText = card => ['question','answer','term','text','alt'].map(k => card[k] || '').join(' ');
+  for (const [acronym, definition] of Object.entries(acronymDefinitions)) {
+    const pattern = new RegExp('\\b' + acronym + '\\b');
+    const uses = cards.filter(card => pattern.test(learnerText(card)));
+    if (!uses.length) continue; // Localized IT/TI and AI/IA differ.
+    assert.equal(uses[0].id, definition, `${locale}: ${acronym} must be introduced first`);
+    for (const card of uses.slice(1)) {
+      assert.ok(card.prerequisite_ids.includes(definition), `${card.id}: missing ${acronym} prerequisite`);
+    }
+  }
+  for (const card of cards) {
+    for (const token of learnerText(card).match(/\b[A-Z][A-Z0-9]+(?:[&-][A-Z0-9]+)*\b/g) || []) {
+      assert.ok(acronymDefinitions[token] || ['SELECT','FROM','WHERE','D1'].includes(token), `${card.id}: review undefined acronym ${token}`);
+    }
+  }
   const seen = new Set();
   for (const card of cards) {
     assert.ok(Array.isArray(card.prerequisite_ids), card.id);

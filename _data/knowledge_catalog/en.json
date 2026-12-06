@@ -8794,7 +8794,7 @@
             "cyber-identity"
           ],
           "type": "question",
-          "question": "What makes authentication multifactor (MFA)?",
+          "question": "What is multifactor authentication (MFA)?",
           "answer": "It combines distinct factor types, such as something known and something possessed."
         },
         {
@@ -8823,10 +8823,34 @@
           "answer": "An impostor can relay the code to the real service."
         },
         {
+          "id": "nist",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-nist-about"
+          ],
+          "type": "question",
+          "question": "What is the National Institute of Standards and Technology (NIST)?",
+          "answer": "A United States government agency that develops measurement methods, standards, and technical guidance."
+        },
+        {
+          "id": "special-publication",
+          "prerequisite_ids": [
+            "nist"
+          ],
+          "source_ids": [
+            "cyber-publications"
+          ],
+          "type": "question",
+          "question": "What does SP mean in a NIST document number?",
+          "answer": "Special Publication: a document in a named NIST publication series."
+        },
+        {
           "id": "password-length",
           "prerequisite_ids": [
             "authentication",
-            "mfa"
+            "mfa",
+            "nist",
+            "special-publication"
           ],
           "source_ids": [
             "cyber-identity"
@@ -8838,7 +8862,9 @@
         {
           "id": "password-rotation",
           "prerequisite_ids": [
-            "authentication"
+            "authentication",
+            "nist",
+            "special-publication"
           ],
           "source_ids": [
             "cyber-identity"
@@ -9149,9 +9175,22 @@
           "term": "Password salt"
         },
         {
+          "id": "sha256",
+          "prerequisite_ids": [
+            "hash"
+          ],
+          "source_ids": [
+            "cyber-sha256"
+          ],
+          "type": "question",
+          "question": "What is Secure Hash Algorithm 256 (SHA-256)?",
+          "answer": "A cryptographic hash function that produces a 256-bit digest."
+        },
+        {
           "id": "slow-hash",
           "prerequisite_ids": [
-            "password-hash"
+            "password-hash",
+            "sha256"
           ],
           "source_ids": [
             "cyber-password-storage"
@@ -9485,15 +9524,27 @@
           "answer": "Data in transit between communicating endpoints, with integrity and endpoint authentication."
         },
         {
-          "id": "https",
-          "prerequisite_ids": [
-            "tls"
-          ],
+          "id": "http",
+          "prerequisite_ids": [],
           "source_ids": [
-            "cyber-tls"
+            "cyber-http"
           ],
           "type": "question",
-          "question": "What does HTTPS mean?",
+          "question": "What is Hypertext Transfer Protocol (HTTP)?",
+          "answer": "A protocol for exchanging requests and responses between web clients and servers."
+        },
+        {
+          "id": "https",
+          "prerequisite_ids": [
+            "tls",
+            "http"
+          ],
+          "source_ids": [
+            "cyber-tls",
+            "cyber-https"
+          ],
+          "type": "question",
+          "question": "What is Hypertext Transfer Protocol Secure (HTTPS)?",
           "answer": "Web communication using HTTP protected by TLS."
         },
         {
@@ -9512,7 +9563,8 @@
         {
           "id": "certificate-validation",
           "prerequisite_ids": [
-            "certificate"
+            "certificate",
+            "tls"
           ],
           "source_ids": [
             "cyber-tls"
@@ -9535,9 +9587,20 @@
           "answer": "No. A fraudulent site can use HTTPS for its own domain."
         },
         {
+          "id": "owasp",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-owasp-about"
+          ],
+          "type": "question",
+          "question": "What is the Open Worldwide Application Security Project (OWASP)?",
+          "answer": "A nonprofit foundation that supports open projects, tools, and education to improve software security."
+        },
+        {
           "id": "tls-version",
           "prerequisite_ids": [
-            "tls"
+            "tls",
+            "owasp"
           ],
           "source_ids": [
             "cyber-tls"
@@ -9586,9 +9649,20 @@
           "answer": "Its user or device can still be compromised."
         },
         {
+          "id": "sql",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-sql-term"
+          ],
+          "type": "question",
+          "question": "What is Structured Query Language (SQL)?",
+          "answer": "A language for retrieving and changing data in databases organized as tables."
+        },
+        {
           "id": "database-query",
           "prerequisite_ids": [
-            "cybersecurity"
+            "cybersecurity",
+            "sql"
           ],
           "source_ids": [
             "cyber-sql"
@@ -9601,7 +9675,8 @@
           "id": "injection",
           "prerequisite_ids": [
             "database-query",
-            "vulnerability"
+            "vulnerability",
+            "sql"
           ],
           "source_ids": [
             "cyber-sql"
@@ -9613,7 +9688,8 @@
         {
           "id": "parameterization",
           "prerequisite_ids": [
-            "injection"
+            "injection",
+            "sql"
           ],
           "source_ids": [
             "cyber-sql"
@@ -9625,7 +9701,8 @@
         {
           "id": "parameter-example",
           "prerequisite_ids": [
-            "parameterization"
+            "parameterization",
+            "sql"
           ],
           "source_ids": [
             "cyber-sql"
@@ -9659,9 +9736,20 @@
           "answer": "Representing untrusted text safely for its specific output context."
         },
         {
+          "id": "html",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-html"
+          ],
+          "type": "question",
+          "question": "What is Hypertext Markup Language (HTML)?",
+          "answer": "A language that describes the structure and meaning of web page content."
+        },
+        {
           "id": "safe-text",
           "prerequisite_ids": [
-            "output-encoding"
+            "output-encoding",
+            "html"
           ],
           "source_ids": [
             "cyber-xss"
@@ -9748,10 +9836,21 @@
           "answer": "An attacker induces a server to make unintended network requests."
         },
         {
+          "id": "url",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-url"
+          ],
+          "type": "question",
+          "question": "What is a Uniform Resource Locator (URL)?",
+          "answer": "An address that specifies where a resource can be found, such as a web page."
+        },
+        {
           "id": "ssrf-defense",
           "prerequisite_ids": [
             "ssrf",
-            "firewall"
+            "firewall",
+            "url"
           ],
           "source_ids": [
             "cyber-ssrf"
@@ -9763,7 +9862,8 @@
         {
           "id": "top10-scope",
           "prerequisite_ids": [
-            "vulnerability"
+            "vulnerability",
+            "owasp"
           ],
           "source_ids": [
             "cyber-top10"
@@ -10133,9 +10233,22 @@
           "answer": "Newly discovered vulnerabilities may remain uncorrected."
         },
         {
-          "id": "cve",
+          "id": "cve-program",
           "prerequisite_ids": [
             "vulnerability"
+          ],
+          "source_ids": [
+            "cyber-cve-about"
+          ],
+          "type": "question",
+          "question": "What is Common Vulnerabilities and Exposures (CVE)?",
+          "answer": "A program that assigns common identifiers to publicly disclosed cybersecurity vulnerabilities."
+        },
+        {
+          "id": "cve",
+          "prerequisite_ids": [
+            "vulnerability",
+            "cve-program"
           ],
           "source_ids": [
             "cyber-cvss"
@@ -10145,10 +10258,23 @@
           "answer": "A common identifier for a disclosed vulnerability, not a severity score."
         },
         {
+          "id": "cvss-system",
+          "prerequisite_ids": [
+            "vulnerability"
+          ],
+          "source_ids": [
+            "cyber-cvss"
+          ],
+          "type": "question",
+          "question": "What is the Common Vulnerability Scoring System (CVSS)?",
+          "answer": "A framework for describing vulnerability characteristics and scoring their severity."
+        },
+        {
           "id": "cvss",
           "prerequisite_ids": [
             "cve",
-            "risk"
+            "risk",
+            "cvss-system"
           ],
           "source_ids": [
             "cyber-cvss"
@@ -10158,9 +10284,23 @@
           "answer": "Technical vulnerability severity, not an organization’s complete risk."
         },
         {
+          "id": "epss-system",
+          "prerequisite_ids": [
+            "cve-program"
+          ],
+          "source_ids": [
+            "cyber-epss"
+          ],
+          "type": "question",
+          "question": "What is the Exploit Prediction Scoring System (EPSS)?",
+          "answer": "A statistical model that estimates the likelihood of exploitation for published vulnerabilities."
+        },
+        {
           "id": "epss",
           "prerequisite_ids": [
-            "cve"
+            "cve",
+            "cve-program",
+            "epss-system"
           ],
           "source_ids": [
             "cyber-epss"
@@ -10173,7 +10313,8 @@
           "id": "epss-limit",
           "prerequisite_ids": [
             "epss",
-            "risk"
+            "risk",
+            "epss-system"
           ],
           "source_ids": [
             "cyber-epss"
@@ -10183,15 +10324,26 @@
           "answer": "No. It is a forecast, and local exposure and impact still matter."
         },
         {
+          "id": "cisa",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-cisa-about"
+          ],
+          "type": "question",
+          "question": "What is the Cybersecurity and Infrastructure Security Agency (CISA)?",
+          "answer": "A United States government agency that defends critical infrastructure against threats."
+        },
+        {
           "id": "kev",
           "prerequisite_ids": [
-            "cve"
+            "cve",
+            "cisa"
           ],
           "source_ids": [
             "cyber-kev"
           ],
           "type": "question",
-          "question": "What does inclusion in CISA’s Known Exploited Vulnerabilities catalog indicate?",
+          "question": "What does inclusion in CISA’s Known Exploited Vulnerabilities (KEV) catalog indicate?",
           "answer": "Evidence that the vulnerability has been exploited in the wild."
         },
         {
@@ -10397,9 +10549,34 @@
           "image": "/img/knowledge/cyber-alerts-diagram.svg"
         },
         {
+          "id": "mitre",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-mitre-about"
+          ],
+          "type": "question",
+          "question": "What is MITRE?",
+          "answer": "An organization that provides independent technical advice and research to advance national security and the public interest."
+        },
+        {
+          "id": "attack-name",
+          "prerequisite_ids": [
+            "mitre",
+            "threat-model"
+          ],
+          "source_ids": [
+            "cyber-attack-names"
+          ],
+          "type": "question",
+          "question": "What does the name ATT&CK stand for?",
+          "answer": "Adversarial Tactics, Techniques, and Common Knowledge: the name of MITRE’s knowledge base of attacker behavior."
+        },
+        {
           "id": "attack-framework",
           "prerequisite_ids": [
-            "threat-model"
+            "threat-model",
+            "mitre",
+            "attack-name"
           ],
           "source_ids": [
             "cyber-attack"
@@ -10412,7 +10589,8 @@
           "id": "attack-coverage",
           "prerequisite_ids": [
             "attack-framework",
-            "alert"
+            "alert",
+            "attack-name"
           ],
           "source_ids": [
             "cyber-attack"
@@ -10649,10 +10827,21 @@
           "term": "Operational technology"
         },
         {
+          "id": "it",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-it-term"
+          ],
+          "type": "question",
+          "question": "What is information technology (IT)?",
+          "answer": "Computer equipment, software, and services used to store, process, and communicate information."
+        },
+        {
           "id": "ot-safety",
           "prerequisite_ids": [
             "ot",
-            "risk"
+            "risk",
+            "it"
           ],
           "source_ids": [
             "cyber-ot"
@@ -10688,9 +10877,20 @@
           "answer": "Changes must preserve process safety and operational reliability."
         },
         {
+          "id": "ai",
+          "prerequisite_ids": [],
+          "source_ids": [
+            "cyber-ai-term"
+          ],
+          "type": "question",
+          "question": "What is artificial intelligence (AI)?",
+          "answer": "Computer systems that perform tasks such as making predictions, recommendations, or decisions from inputs."
+        },
+        {
           "id": "llm",
           "prerequisite_ids": [
-            "cybersecurity"
+            "cybersecurity",
+            "ai"
           ],
           "source_ids": [
             "cyber-ai"
@@ -10728,7 +10928,8 @@
           "id": "ai-agent",
           "prerequisite_ids": [
             "llm",
-            "authorization"
+            "authorization",
+            "ai"
           ],
           "source_ids": [
             "cyber-agents"
@@ -10742,7 +10943,8 @@
           "prerequisite_ids": [
             "ai-agent",
             "prompt-injection",
-            "least-privilege"
+            "least-privilege",
+            "ai"
           ],
           "source_ids": [
             "cyber-agents"
@@ -10754,7 +10956,8 @@
         {
           "id": "agent-approval",
           "prerequisite_ids": [
-            "agent-boundary"
+            "agent-boundary",
+            "ai"
           ],
           "source_ids": [
             "cyber-agents"
@@ -10767,7 +10970,8 @@
           "id": "ai-data-leak",
           "prerequisite_ids": [
             "llm",
-            "confidentiality"
+            "confidentiality",
+            "ai"
           ],
           "source_ids": [
             "cyber-ai-data"
@@ -10780,7 +10984,8 @@
           "id": "ai-output",
           "prerequisite_ids": [
             "llm",
-            "secure-development"
+            "secure-development",
+            "ai"
           ],
           "source_ids": [
             "cyber-ssdf"
@@ -10816,9 +11021,36 @@
           "answer": "Capturing encrypted data now for possible decryption with future capabilities."
         },
         {
-          "id": "ml-kem",
+          "id": "fips",
+          "prerequisite_ids": [
+            "nist"
+          ],
+          "source_ids": [
+            "cyber-fips205"
+          ],
+          "type": "question",
+          "question": "What does FIPS mean in a NIST standard number?",
+          "answer": "Federal Information Processing Standards: a series of United States government standards for information processing."
+        },
+        {
+          "id": "ml-kem-name",
           "prerequisite_ids": [
             "pqc"
+          ],
+          "source_ids": [
+            "cyber-fips203"
+          ],
+          "type": "question",
+          "question": "What does ML-KEM stand for?",
+          "answer": "Module-Lattice-Based Key-Encapsulation Mechanism: a method for establishing a shared secret across a public channel."
+        },
+        {
+          "id": "ml-kem",
+          "prerequisite_ids": [
+            "pqc",
+            "nist",
+            "fips",
+            "ml-kem-name"
           ],
           "source_ids": [
             "cyber-pqc"
@@ -10828,10 +11060,40 @@
           "answer": "Establishing a shared secret through key encapsulation."
         },
         {
-          "id": "pq-signatures",
+          "id": "ml-dsa",
           "prerequisite_ids": [
             "pqc",
             "digital-signature"
+          ],
+          "source_ids": [
+            "cyber-fips204"
+          ],
+          "type": "question",
+          "question": "What does ML-DSA stand for?",
+          "answer": "Module-Lattice-Based Digital Signature Algorithm: a method for creating and verifying digital signatures."
+        },
+        {
+          "id": "slh-dsa",
+          "prerequisite_ids": [
+            "pqc",
+            "digital-signature",
+            "hash"
+          ],
+          "source_ids": [
+            "cyber-fips205"
+          ],
+          "type": "question",
+          "question": "What does SLH-DSA stand for?",
+          "answer": "Stateless Hash-Based Digital Signature Algorithm: a method for creating and verifying digital signatures using hash functions."
+        },
+        {
+          "id": "pq-signatures",
+          "prerequisite_ids": [
+            "pqc",
+            "digital-signature",
+            "nist",
+            "ml-dsa",
+            "slh-dsa"
           ],
           "source_ids": [
             "cyber-pqc"
@@ -10916,13 +11178,14 @@
         {
           "id": "csf",
           "prerequisite_ids": [
-            "governance"
+            "governance",
+            "nist"
           ],
           "source_ids": [
             "cyber-csf"
           ],
           "type": "question",
-          "question": "What does the NIST Cybersecurity Framework 2.0 organize?",
+          "question": "What does the NIST Cybersecurity Framework (CSF) 2.0 organize?",
           "answer": "Risk-management outcomes across Govern, Identify, Protect, Detect, Respond, and Recover."
         },
         {
