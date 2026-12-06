@@ -172,7 +172,7 @@ for (const locale of ['en', 'es']) {
   }
   dom.window.close(); index.window.close();
 }
-console.log('Topic/chunk pages: all 380 routes, four chunk renderers, references and searchable anchors pass.');
+console.log('Topic/chunk pages: all catalog routes, four chunk renderers, references and searchable anchors pass.');
 for (const locale of ['en', 'es']) {
   const prefix = locale === 'en' ? '' : '/es';
   const dom = new JSDOM(fs.readFileSync(`_site${prefix}/knowledge/formal-sciences/mathematics/arithmetic-and-number/index.html`, 'utf8'), { runScripts: 'outside-only' });

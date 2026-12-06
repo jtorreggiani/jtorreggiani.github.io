@@ -20,7 +20,7 @@ class KnowledgeChunksTest < Minitest::Test
     validate
     KnowledgeChunks.validate(spanish['entries'], @sources, Dir.pwd)
     topics = @entries.select { |e| e['kind'] == 'topic' }
-    assert_equal 190, topics.length
+    assert_equal 191, topics.length
     topics.each do |topic|
       translated = spanish['entries'].find { |e| e['id'] == topic['id'] }
       assert_equal topic['chunks'].map { |c| [c['id'], c['type']] }, translated['chunks'].map { |c| [c['id'], c['type']] }

@@ -25,12 +25,13 @@ just install          # bundle install
 just start            # bundle exec jekyll serve  -> http://localhost:4077 (port set in _config.yml)
 just build            # bundle exec jekyll build  -> _site/
 just clean
-just knowledge        # regenerate knowledge pages from JSON/YAML and shared templates
-just knowledge-check   # validate the taxonomy without writing (exits non-zero on drift)
+just knowledge        # paused legacy generator; not used for active cards
+just knowledge-check  # archived taxonomy check, not active card validation
 ```
 
 Knowledge checks and tests live in `script/`; see `KNOWLEDGE.md` for commands.
-GitHub Pages builds on push to `main` — run `just build` after template edits.
+Run `just build` after template edits. Active knowledge routes require the local
+page-generator plugin; see the publication note below.
 
 Any new root-level development file (notes, scripts, markdown) must be added to `exclude`
 in `_config.yml`. Otherwise Jekyll processes it as a Liquid template and stray `{% ... %}`
@@ -45,7 +46,7 @@ footer, scripts. Everything else inherits from it:
 
 - `default.html` — home page: hero (from `_config.yml`) + `about_me`, optional `blog_grid`, `contact` includes
 - `page.html` — generic title/subtitle header + content (`/work/`, `/knowledge/`)
-- `post.html`, and the three knowledge layouts below
+- `post.html`, `knowledge_index.html`, and `knowledge_topic.html`
 
 `resume.html` uses `base` directly because it supplies its own header.
 
@@ -81,72 +82,35 @@ leave the page blank.
 
 ### Knowledge base (`/knowledge/`)
 
-References are required content. Use `_data/knowledge_sources.yml` and the
-`knowledge_citation.html` include to attach specific supporting references to
-explanations, recall answers, and worked solutions. Read the source before assigning
-it; a general bibliography does not validate a claim. An include without `refs`
-marks unfinished sourcing as “Citation needed”; such answers and solutions cannot
-enter local review. Preserve these markers until actual support has been checked.
-Full sourcing is still unfinished. Do not claim that structural coverage certifies
-the content. See the reference policy and strict citation check in `KNOWLEDGE.md`.
+Read `AGENTS.md` and the active “Authoring new knowledge content” section of
+`KNOWLEDGE.md` before editing knowledge content. They describe the current card
+model and the user’s learning-design requirements. Documentation below the
+archived-system notice in `KNOWLEDGE.md` is historical.
 
-Hierarchy: discipline > optional nested group > subdiscipline > topic.
-Engineering is nested under Applied Sciences, with Mechanical, Electrical, Civil,
-Chemical, and Software Engineering paths alongside shared Engineering Foundations. `_data/knowledge.yml` is the single source
-of truth; every page under `/knowledge/` renders its title, summary, and links from it.
+Active content lives in `_data/knowledge_catalog/en.json` and `es.json`.
+`_plugins/knowledge_catalog.rb` generates routes in memory; `_layouts/knowledge_index.html`,
+`_layouts/knowledge_topic.html`, and `_includes/knowledge_chunk.html` provide the
+shared presentation. Never create or regenerate individual knowledge HTML pages.
+Cards have explicit questions, hidden answers, verified source IDs, and an ordered
+prerequisite sequence. Author both languages together, with matching stable IDs.
 
-- **Topic order is the intended learning order** — each topic implicitly assumes the one before it.
-- `requires` lists prerequisites that live *outside* the current subdiscipline. This is how
-  overlap between disciplines is handled without duplicating a topic: each topic is filed in
-  exactly one canonical place and anything that needs it points there by
-  `discipline/[group/]subdiscipline/topic` reference. The reverse direction ("Relied on by") is
-  computed at build time by `_includes/knowledge_dependents.html`; `_includes/knowledge_ref.html`
-  renders one reference as a link plus its trail.
-- Every subdiscipline carries a `definition` (one plain sentence), an `overview` mapping related subjects,
-  a concrete `example`, a `terms` glossary, and a `core` list of prompt/answer pairs, written to Wozniak's twenty
-  rules and rendered in mastery order: “The whole, before the parts” and subject map, then terminology, core questions, and learning path. The
-  standing rule for all knowledge content is **introduce a term before mentioning it** —
-  the glossary defines each term of art, and core items exercise terms rather than re-define
-  them. One fact per item, shortest correct answer, no prompt that asks for a set.
-  `just knowledge-check` enforces presence plus the length and set rules.
-- All six broad disciplines also have a definition, example, and core recall item.
-  All 190 topics now have notes: 76 introductory treatments were added on 2026-11-25;
-  the existing longer treatments remain. Introductory notes contain definitions,
-  focused recall questions, an example with collapsible reasoning, and further reading.
-  Do not describe the topic map as mostly placeholders or these introductions as exhaustive.
-- Subdiscipline `sources` contain titled URLs; `reviewed` records the date of the core
-  overview review, not a claim that every linked book or topic was fully fact-checked.
-  `just knowledge-check` also checks examples, source fields, review dates, and topic
-  content/source-section presence. It cannot assess factual correctness, glossary
-  completeness, or whether a prompt truly tests only one idea; those need editorial review.
-- `_data/knowledge_foundations.yml` calls out cross-cutting topics on the landing page.
-- Layouts: `discipline.html`, `subdiscipline.html` (the ordered learning path),
-  `topic.html` (leaf — prerequisites, computed dependents, prev/next, step N of M).
+The former pages are under `archive/knowledge-2026-12-05/`. The legacy taxonomy,
+content blocks, generator, and review-mode rules are not the active authoring path.
+Do not run `script/knowledge.rb` to publish new material. `just knowledge` is paused;
+`just knowledge-check` checks the archived taxonomy, not the current cards.
 
-GitHub Pages permits no page-generator plugin, so each URL needs a real file. Do not
-hand-write those pages — after editing the content or taxonomy, run `just knowledge`.
-
-`script/knowledge.rb` owns complete generated page sources, including the landing
-page and published Spanish translations. Author topic/child content in
-`_data/knowledge_content/en/*.json`, Spanish equivalents in `es/`, and UI text in
-`_data/knowledge_ui/`. Shared block templates live under `script/templates/`.
-Do not edit generated HTML bodies. Read `KNOWLEDGE.md` for the block schema and
-translation revision workflow. Run `just knowledge` after content edits and commit
-the generated output. Navigation changes require
-`python3 script/knowledge-navigation.test.py` after a fresh build; language changes
-also require `script/knowledge-localization.test.cjs` against a development build.
-
-`just knowledge-check` validates without
-writing: every `requires` and foundation reference resolves, `requires` is only used across
-subdisciplines, no duplicate topic refs, and the prerequisite graph (declared *and*
-sequential edges) has no cycles.
+Use `ruby script/knowledge-chunks.test.rb`, substantive topic checks, a normal
+Jekyll build, and the built-page tests listed in `KNOWLEDGE.md`. The active page
+generator requires plugins enabled; restricted GitHub Pages branch builds cannot
+run it, so publication must deploy the generated site rather than assume the
+restricted builder will generate these routes.
 
 ## Site languages
 
 `_data/languages.yml` drives the language select beside the theme toggle. All
 published pages currently have English and Spanish routes. `script/site.rb`
-generates ordinary localized pages and `_data/site_routes.json`; `just knowledge`
-runs both generators. Shared UI/prose lives in `_data/site_copy/`, page metadata in
+generates ordinary localized pages and `_data/site_routes.json`; active knowledge
+routes are generated by `_plugins/knowledge_catalog.rb` during the Jekyll build. Shared UI/prose lives in `_data/site_copy/`, page metadata in
 `_data/site_pages/`, and localized résumé/project data in their `*_localized/`
 directories. Edit source data, not generated `es/` pages. See `TRANSLATIONS.md`.
 Machine translations require editorial review; source hashes certify freshness,
