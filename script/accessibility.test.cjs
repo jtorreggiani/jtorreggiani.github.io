@@ -30,7 +30,9 @@ const server = http.createServer((req, res) => {
       const response = await page.goto(origin + url);
       assert.equal(response.status(), 200, url);
     };
-    const pages = ['/', '/work/', '/projects/', '/resume/', '/resume/print/', '/knowledge/',
+    const pages = ['/', '/work/', '/projects/', '/resume/', '/resume/print/',
+      '/resume/staff-engineer/', '/resume/ai-engineer/', '/resume/instructor/', '/resume/tpm/',
+      '/resume/ai-engineer/print/', '/knowledge/',
       '/knowledge/natural-sciences/physics/classical-mechanics/',
       '/knowledge/formal-sciences/computer-science/algorithms-and-analysis/binary-search/',
       '/es/knowledge/', '/es/knowledge/humanities/arts-and-music/music-fundamentals/'];

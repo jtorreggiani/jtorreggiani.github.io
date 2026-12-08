@@ -2,18 +2,4 @@
 layout: null
 permalink: /resume/print/
 ---
-{% include knowledge_locale.html %}
-<!doctype html>
-<html lang="{{ kb_lang }}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <meta name="author" content="{{ site.name | escape }}">
-  <title>{{ site.name | escape }} {{ site_copy.resume_title_suffix }}</title>
-  <style>{% include css/resume-print.css %}</style>
-</head>
-<body>
-  <main>{% include resume-content.html print=true %}</main>
-</body>
-</html>
+{% include resume-print-document.html %}

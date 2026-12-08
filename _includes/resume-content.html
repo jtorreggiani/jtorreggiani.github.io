@@ -20,10 +20,11 @@
     </ul>
     {% unless include.print %}
     {% assign resume_file = '/downloads/joe-torreggiani-resume' %}
-    {% unless kb_lang == 'en' %}{% assign resume_file = resume_file | append: '-' | append: kb_lang %}{% endunless %}
+    {% if page.resume_variant %}{% assign resume_file = resume_file | append: '-' | append: page.resume_variant %}
+    {% elsif kb_lang != 'en' %}{% assign resume_file = resume_file | append: '-' | append: kb_lang %}{% endif %}
     <p class="resume-downloads">
       <a class="btn btn-primary" href="{{ resume_file | append: '.pdf' | relative_url }}" download>{{ site_copy.resume_download_pdf }}</a>
-      <a class="btn" href="{{ resume_file | append: '.txt' | relative_url }}" download>{{ site_copy.resume_plain_text }}</a>
+      <a class="btn btn-outline" href="{{ resume_file | append: '.txt' | relative_url }}" download>{{ site_copy.resume_plain_text }}</a>
     </p>
     {% endunless %}
   </div>

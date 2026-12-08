@@ -56,6 +56,27 @@ footer, scripts. Everything else inherits from it:
 Content-level copy lives in `_config.yml` (name, tagline, `skills`, `social`, `color`) and
 in `_includes/about_me.html` / `contact.html` — not in layouts.
 
+### Résumé versions
+
+`_data/resume.yml` holds every résumé fact. `_data/resume_variants.yml` defines the
+tailored versions (`staff-engineer`, `ai-engineer`, `instructor`, `tpm`), which may only
+reorder, retitle, and trim — a variant must never claim something the base résumé does
+not. A variant sets `headline`/`summary`, an ordered subset of skill-group `skills`
+labels, and an ordered subset of `experience` organizations; bullet-level trimming lives
+on the bullet itself in `resume.yml` as `except:`/`versions:` on a highlight mapping
+(`{text:, except: [tpm]}`).
+
+`script/lib/resume_variants.rb` resolves base + spec into a plain-string document, and
+is shared by three callers so nothing can drift: `_plugins/resume_variants.rb` (generates
+`/resume/<slug>/` and `/resume/<slug>/print/` in memory, English only, `noindex`, and
+flattens `site.data.resume` for the untailored pages), `script/resume.mjs` (renders
+`downloads/joe-torreggiani-resume-<slug>.{pdf,txt}` alongside the `en`/`es` pair), and
+`script/site.rb` (shape-checks `es.json` against the resolved résumé, since highlight
+mappings are not mirrored in Spanish). Run `just resume` after résumé edits.
+
+`/resume/` remains the canonical résumé in English and Spanish; the versions are
+unlisted, for applications.
+
 ### CSS pipeline
 
 Plain CSS, no Sass. `style.css` (root) uses the `style` layout, which is literally

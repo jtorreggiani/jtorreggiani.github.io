@@ -3,6 +3,7 @@
 {%- assign kb_tree = site.data.knowledge_localized[kb_lang] | default: site.data.knowledge -%}
 {%- assign site_copy = site.data.site_copy[kb_lang] | default: site.data.site_copy.en -%}
 {%- assign resume_data = site.data.resume_localized[kb_lang] | default: site.data.resume -%}
+{%- if page.resume_variant -%}{%- assign resume_data = site.data.resume_variants[page.resume_variant] -%}{%- endif -%}
 {%- assign projects_data = site.data.projects_localized[kb_lang] | default: site.data.projects -%}
 {%- assign kb_sources = site.data.knowledge_sources_localized[kb_lang] | default: site.data.knowledge_sources -%}
 {%- assign locale_config = site.data.languages | where: 'code', kb_lang | first -%}

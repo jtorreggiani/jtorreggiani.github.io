@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% assign page_description = page.description | default: site_copy.site_description %}
     <meta name="description" content="{{ page_description }}">
+    {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
     <meta name="keywords" content="{{ site_copy.site_keywords }}">
     <meta name="author" content="{{ site.name }}">
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.canonical_url }}">

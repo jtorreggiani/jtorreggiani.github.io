@@ -5,6 +5,7 @@ require 'json'
 require 'date'
 require 'fileutils'
 require_relative 'check_site_copy'
+require_relative 'lib/resume_variants'
 ROOT = File.expand_path('..', __dir__)
 CHECK = ARGV.include?('--check')
 validate_site_copy(ROOT)
@@ -39,6 +40,9 @@ languages.each do |language|
     path = File.join(ROOT, '_data', "#{dataset}_localized", code + '.json')
     abort "Missing #{dataset} translation: #{code}" unless File.file?(path)
     original = YAML.load_file(File.join(ROOT, '_data', dataset + '.yml'))
+    # Compare against the resolved résumé: the tailored versions are English-only,
+    # so a `versions:`/`except:` highlight mapping is not something es.json mirrors.
+    original = ResumeVariants.resolve(original) if dataset == 'resume'
     translated = JSON.parse(File.read(path))
     abort "Incomplete #{dataset} translation: #{code}" unless complete_shape?(original, translated)
   end
