@@ -8,7 +8,7 @@
       <p class="timeline-meta">{{ entry.meta | escape }}</p>
     </div>
     {% for role in entry.roles %}
-    <p class="timeline-role{% unless forloop.first %} timeline-role--subsequent{% endunless %}">{{ role.title | escape }}</p>
+    <p class="timeline-role{% unless forloop.first %} timeline-role--subsequent{% endunless %}">{% if role.url %}<a href="{{ role.url | escape }}">{{ role.title | escape }}</a>{% else %}{{ role.title | escape }}{% endif %}</p>
     {% if role.description %}<p class="timeline-desc">{{ role.description | escape }}</p>{% endif %}
     {% if role.highlights %}
     <ul class="timeline-highlights" role="list">
