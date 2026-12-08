@@ -14,6 +14,12 @@ preview-production:
 build:
     JEKYLL_ENV=production bundle exec jekyll build
 
+# Build and deploy the site to Cloudflare Workers (joetorreggiani.com)
+# Check `cf auth whoami` first — this must be the personal account.
+deploy: build
+    cf auth whoami
+    cf deploy
+
 # Clean generated site files
 clean:
     bundle exec jekyll clean

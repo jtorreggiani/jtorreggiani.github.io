@@ -1,0 +1,13 @@
+---
+layout: page
+title: Page not found
+permalink: /404.html
+sitemap: false
+---
+{% include knowledge_locale.html %}
+<section class="section" aria-label="Not found">
+  <div class="container">
+    <p class="page-subtitle">404</p>
+    <p>{{ site.name }}{% if kb_lang == 'es' %} — esta página no existe. <a href="{{ site.baseurl }}/">Volver al inicio</a>.{% else %} — that page doesn't exist. <a href="{{ site.baseurl }}/">Back to the home page</a>.{% endif %}</p>
+  </div>
+</section>

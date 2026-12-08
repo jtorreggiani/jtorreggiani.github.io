@@ -74,3 +74,10 @@ exclude:
   - node_modules
   - package.json
   - package-lock.json
+  - wrangler.config.ts
+  - cloudflare.config.ts
+  # CNAME is the GitHub Pages domain file (retired; remove once GitHub Pages
+  # is fully decommissioned). INFRA-IDS.local.md is local-only infrastructure
+  # notes. Neither must be published in _site.
+  - CNAME
+  - INFRA-IDS.local.md

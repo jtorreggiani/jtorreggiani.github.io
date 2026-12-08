@@ -7,3 +7,16 @@ _site-production/
 node_modules/
 
 __pycache__/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+
+# cloudflare build output
+.cloudflare
+
+# local-only notes (ids, not committed)
+*.local.md

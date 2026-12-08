@@ -4,8 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal website for Joe Torreggiani, served at **joetorreggiani.com** via GitHub Pages
-(custom domain in `CNAME`). Originally based on
+Personal website for Joe Torreggiani, served at **joetorreggiani.com** via Cloudflare
+Workers (static assets Worker; `cf deploy` from `cloudflare.config.ts` / `wrangler.config.ts`,
+see the `deploy` recipe in `justfile`). GitHub Pages is retired. Originally based on
 [Chuck Groom's one-page bio template](https://github.com/chuckgroom/onepage-bio), but the
 template's stack (Bootstrap, jQuery, Font Awesome) has been removed — the CSS and JS are
 now hand-written.
@@ -35,7 +36,9 @@ page-generator plugin; see the publication note below.
 
 Any new root-level development file (notes, scripts, markdown) must be added to `exclude`
 in `_config.yml`. Otherwise Jekyll processes it as a Liquid template and stray `{% ... %}`
-text becomes a hard build failure on GitHub Pages.
+text becomes a hard build failure — or, if it parses, it gets published to the live site
+(this happened with `INFRA-IDS.local.md` during the Cloudflare migration; also excluded:
+`CNAME`, `wrangler.config.ts`, `cloudflare.config.ts`).
 
 ## Architecture
 
@@ -103,9 +106,9 @@ Do not run `script/knowledge.rb` to publish new material. `just knowledge` is pa
 
 Use `ruby script/knowledge-chunks.test.rb`, substantive topic checks, a normal
 Jekyll build, and the built-page tests listed in `KNOWLEDGE.md`. The active page
-generator requires plugins enabled; restricted GitHub Pages branch builds cannot
-run it, so publication must deploy the generated site rather than assume the
-restricted builder will generate these routes.
+generator requires plugins enabled; the site is built locally (`just build`,
+JEKYLL_ENV=production) and deployed from `_site/` with `just deploy`, so custom
+plugins run in the published build.
 
 ## Site languages
 
