@@ -81,7 +81,7 @@
         const values = [
           [es ? 'Duración' : 'Duration', `${(record.elapsedMs / 1000).toFixed(1)} s`],
           [es ? 'Velocidad' : 'Speed', `${record.wpm.toFixed(1)} ${es ? 'palabras/min' : 'WPM'}`],
-          [es ? 'Precisión' : 'Accuracy', record.accuracy === null ? '—' : `${record.accuracy.toFixed(1)}%`],
+          [es ? 'Precisión' : 'Accuracy', record.accuracy === null ? '–' : `${record.accuracy.toFixed(1)}%`],
           [es ? 'Inicio' : 'Started', new Date(record.startedAt).toLocaleString()]
         ];
         values.forEach(([label, value]) => {

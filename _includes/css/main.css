@@ -19,8 +19,11 @@
   --color-bg-muted: #f5f5f5;
   /* Hairline dividers only (decorative, exempt from contrast minimums). */
   --color-border: #e5e5e5;
-  /* Borders that define an interactive control's bounds: needs 3:1 (WCAG 1.4.11). */
-  --color-border-strong: #8a8a8a;
+  /* Borders that define an interactive control's bounds: needs 3:1 (WCAG 1.4.11).
+     #767676 measures 4.54:1 on --color-bg, 4.35:1 on --color-bg-subtle, and
+     4.17:1 on --color-bg-muted — headroom on all three, where the previous
+     #8a8a8a sat at 3.17:1 on the muted surface. */
+  --color-border-strong: #767676;
 
   /* Dark surfaces */
   --color-surface-dark: #{{ site.color.secondary }};
@@ -218,7 +221,7 @@ a:hover {
 
 /* One focus style, defined against a token that flips with the theme, plus a
    contrasting inner ring so the indicator survives any background it lands on. */
-:where(a, button, [tabindex], summary):focus-visible {
+:where(a, button, input, select, textarea, [tabindex], summary):focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
@@ -635,6 +638,78 @@ p, li {
   margin-bottom: 0;
 }
 
+/* The abstract carries the whole story for a reader who stops here, so it sits a
+   step above the chapter prose. */
+.about-abstract {
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+/* Career timeline. Shares the abstract's exact 720px column and zero left
+   padding, so every chapter's text aligns with the opening paragraph — a rail
+   and node would have pushed the prose in by var(--space-lg) at every width.
+   Chapters are separated by an aligned rule instead; the <ol> order is what
+   carries the sequence, and the scroll reveal is what makes each one arrive. */
+/* The journey heading now carries the gap the timeline's top margin used to, and
+   it reuses .section-heading so it matches the "About" h2 exactly in size. */
+.about-journey-heading {
+  margin-top: var(--space-xl);
+}
+
+.about-timeline {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* .about-timeline has to track .about-content through BOTH .site-main overrides
+   below (margin-inline: 0 and the narrower max-width) or the chapters sit in a
+   centred column while the abstract and close stay flush left. */
+
+.about-chapter + .about-chapter {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.about-era {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.about-chapter > p:not(.about-era) {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* Each chapter arrives as it scrolls in. Same gate and same .revealed class as
+   the section reveal in js/main.js, so a JS failure or a reduced-motion
+   preference leaves every chapter visible. */
+html.js.reveal-enabled .about-chapter {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+html.js.reveal-enabled .about-chapter.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* The close returns to the same column as the abstract and the chapters. */
+.about-timeline + .about-content {
+  margin-top: var(--space-xl);
+}
+
+
 /* ============================================
    7. Interests Section
    ============================================ */
@@ -810,7 +885,7 @@ p, li {
    ============================================ */
 .blog-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-lg);
 }
 
@@ -1010,8 +1085,10 @@ p, li {
   }
 
   .post .container--narrow {
-    padding-left: var(--space-xl);
-    padding-right: var(--space-xl);
+    /* --space-xl here ate 96px of a 320px viewport (WCAG 1.4.10 reflow); the
+       gutter token is what every other narrow container uses. */
+    padding-left: var(--content-gutter);
+    padding-right: var(--content-gutter);
   }
 
   .post-content pre {
@@ -1327,7 +1404,8 @@ p, li {
     gap: 0.15rem;
   }
 
-  .timeline-meta {
+  .timeline-meta,
+  .timeline-role-date {
     text-align: left;
     white-space: normal;
   }
@@ -1408,6 +1486,7 @@ html.js.reveal-enabled .section.revealed {
 
   /* Don't start content hidden or shifted when motion is unwelcome */
   .section,
+  .about-chapter,
   .hero .container > * {
     opacity: 1 !important;
     transform: none !important;
@@ -1415,7 +1494,10 @@ html.js.reveal-enabled .section.revealed {
 }
 
 .skip-link {
-  position: absolute;
+  /* Fixed, not absolute: an absolute skip link is positioned against the document,
+     so on a scrolled page it receives focus off-screen and the reader gets a
+     focus ring they cannot see. z-index 200 already clears the fixed nav's 100. */
+  position: fixed;
   top: -100%;
   left: var(--space-sm);
   background: var(--skip-bg);
@@ -2147,8 +2229,9 @@ ol.discipline-card-topics li::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  padding: 0 .25rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-full);
   background: var(--color-bg);
@@ -2323,8 +2406,17 @@ ol.discipline-card-topics li::before {
 .topic-pager a {
   display: block;
   max-width: 48%;
-  text-decoration: none;
   color: var(--color-text);
+}
+
+.topic-pager a .topic-pager-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.topic-pager a:hover .topic-pager-title {
+  text-decoration-thickness: 2px;
 }
 
 .topic-pager-next {
@@ -2545,12 +2637,14 @@ html.js.reveal-enabled .knowledge-index .section {
 .site-main .section-lead,
 .site-main .hero-tagline,
 .site-main .about-content,
+.site-main .about-timeline,
 .site-main .story,
 .site-main .resume-summary {
   margin-inline: 0;
 }
 
 .site-main .about-content,
+.site-main .about-timeline,
 .site-main .story {
   max-width: var(--max-width-narrow);
 }
@@ -3145,11 +3239,18 @@ html.js.reveal-enabled .knowledge-index .section {
 .knowledge-languages p { margin: .5rem 0 0; }
 
 /* Shared language select beside the theme toggle. */
+.language-control { display: flex; align-items: center; }
+
+/* The <noscript> links replace the select entirely, so they inherit nav spacing. */
+.language-control noscript { display: flex; gap: .5rem; }
+
 .language-select {
   max-width: 8rem;
   min-height: 40px;
   padding: .4rem .5rem;
-  border: 1px solid var(--color-border);
+  /* An interactive control's bounds need 3:1 (WCAG 1.4.11); --color-border is
+     the decorative hairline token and only reaches 1.26:1 on white. */
+  border: 1px solid var(--color-border-strong);
   border-radius: .5rem;
   color: var(--color-text);
   background: var(--color-bg);
@@ -3240,7 +3341,29 @@ html.js.reveal-enabled .knowledge-index .section {
 .knowledge-chunk summary { cursor: pointer; list-style: none; }
 .knowledge-chunk summary::-webkit-details-marker { display: none; }
 .knowledge-chunk summary::marker { content: ''; }
-.knowledge-chunk summary h2:last-child { margin-bottom: 0; }
+/* The native triangle is removed, so the card needs its own static affordance —
+   without one there is no sighted indication the answer expands. */
+.knowledge-chunk-toggle { display: flex; align-items: flex-start; gap: .6rem; }
+.knowledge-chunk-toggle::before {
+  content: '';
+  flex: 0 0 auto;
+  width: .5rem;
+  height: .5rem;
+  margin-top: .3rem;
+  border-right: 2px solid var(--color-text-secondary);
+  border-bottom: 2px solid var(--color-text-secondary);
+  transform: rotate(-45deg);
+  transition: transform var(--transition-base);
+}
+.knowledge-chunk details[open] > .knowledge-chunk-toggle::before {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .knowledge-chunk-toggle::before { transition: none; }
+}
+.knowledge-chunk-question { margin: 0 0 1rem; font-size: 1.25rem; line-height: 1.4; }
+.knowledge-chunk-figure { margin: 0 0 1rem; }
+.knowledge-chunk-toggle { font-size: .9375rem; font-weight: 500; color: var(--color-text-secondary); }
 .knowledge-chunk details[open] > summary { margin-bottom: 1.25rem; }
 .knowledge-cloze-prompt { line-height: 1.75; }
 .knowledge-chunk.is-interactive { cursor: pointer; }
@@ -3281,6 +3404,13 @@ html.js.reveal-enabled .knowledge-index .section {
 }
 .knowledge-answer-control select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .knowledge-typing-input:focus { outline: none; box-shadow: none; }
+/* The ring moves to the wrapper (mirroring .knowledge-search-field) so removing it
+   from the transparent input never leaves the control with no focus indicator. */
+.knowledge-typing-surface:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
 .knowledge-recall { margin-top: 1.25rem; cursor: auto; }
 .knowledge-practice-label { display: block; font-size: .875rem; font-weight: 600; margin: 0 0 .5rem; }
 .knowledge-practice-hint { color: var(--color-text-secondary); font-size: .8125rem; margin: .5rem 0 0; cursor: auto; }

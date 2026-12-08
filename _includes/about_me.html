@@ -1,39 +1,22 @@
-
 {% include knowledge_locale.html %}
+{% comment %}
+  An abstract, not a biography. It has to stand alone for a reader who never scrolls:
+  who I am, how I got here, and what I do now, in one block. The chapter-by-chapter
+  version of the same story lives on the Experience page (_includes/journey.html), and
+  the button below is the handoff to it.
+
+  One 720px column with no left padding, so every text edge lines up exactly.
+{% endcomment %}
 <section class="section section--alt" id="about" aria-labelledby="about-heading">
   <div class="container">
     <h2 class="section-heading" id="about-heading">{{ site_copy.about_heading }}</h2>
+
     <div class="about-content">
-        <p>
-          {{ site_copy.about_intro }}
-        </p>
-        <p>
-          {{ site_copy.about_humanities }}
-        </p>
-        <p>
-          {{ site_copy.about_medicine }}
-        </p>
-        <p>
-          {{ site_copy.about_learning }}
-        </p>
-        <p>
-          {{ site_copy.about_technology }}
-        </p>
-        <p>
-          {{ site_copy.about_influences }}
-        </p>
-        <p>
-          {{ site_copy.about_engineering }}
-        </p>
-        <p>
-          {{ site_copy.about_career }} <a href="https://specollective.org">{{ site_copy.about_spec_name | default: site_copy.organization_spec }}</a>{{ site_copy.about_spec_description }}
-        </p>
-        <p>
-          {{ site_copy.about_current_work_intro }} <a href="https://integrativernd.com">{{ site_copy.organization_integrative_rd }}</a>{{ site_copy.about_consulting_description }} <a href="https://serspace.com/">{{ site_copy.organization_serspace }}</a>{{ site_copy.about_serspace_description }}
-        </p>
-        <p class="about-cta">
-          <a href="{{ site.baseurl }}/work/" class="btn btn-primary">{{ site_copy.action_view_work }}</a>
-        </p>
+      <div class="about-abstract">{{ site_copy.about_abstract | markdownify }}</div>
+      <p>{{ site_copy.about_close }} {{ site_copy.about_close_invite }} <a href="{{ site.baseurl }}/#contact">{{ site_copy.about_close_link }}</a>.</p>
+      <p class="about-cta">
+        <a href="{{ site.baseurl }}/work/" class="btn btn-primary">{{ site_copy.action_view_work }}</a>
+      </p>
     </div>
   </div>
 </section>

@@ -3,7 +3,7 @@
 <html lang="{{ page.lang | default: 'en' }}">
   <head>
     <meta charset="utf-8">
-    <title>{% if page.title %}{{ page.title }} | {{ site.name }}{% else %}{{ site.name }} — {{ site_copy.site_skills }}{% endif %}</title>
+    <title>{% if page.title %}{{ page.title }} | {{ site.name }}{% else %}{{ site.name }} · {{ site_copy.site_skills }}{% endif %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% assign page_description = page.description | default: site_copy.site_description %}
     <meta name="description" content="{{ page_description }}">

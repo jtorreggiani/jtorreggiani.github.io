@@ -3,7 +3,7 @@ layout: post
 title: "Why I Build Software for Social Impact"
 date: 2026-03-01
 modified: 2026-07-07
-description: "I'm Joe Torreggiani — an engineer in upstate New York. This blog is where I write about building technology that serves people, systems thinking, and the work of doing good in the world."
+description: "I'm Joe Torreggiani, an engineer in upstate New York. This blog is where I write about building technology that serves people, systems thinking, and the work of doing good in the world."
 tags: [introduction, about, software engineering, effective altruism]
 ---
 {% include knowledge_locale.html %}
@@ -29,4 +29,4 @@ tags: [introduction, about, software engineering, effective altruism]
 
 <p>{{ site_copy.post_hello_closing }}</p>
 
-<p><strong>{{ site_copy.post_hello_current_work_heading }}</strong> <a href="https://integrativernd.com">{{ site_copy.organization_integrative_rd }}</a> {{ site_copy.post_hello_consulting_invitation }} <a href="mailto:hello@joetorreggiani.com">{{ site_copy.action_reach_out }}</a>.</p>
+<p><strong>{{ site_copy.post_hello_current_work_heading }}</strong> <a href="https://integrativernd.com">{{ site_copy.organization_integrative_rd }}</a> {{ site_copy.post_hello_consulting_invitation }} <a href="mailto:{{ site.email }}">{{ site_copy.action_reach_out }}</a>.</p>

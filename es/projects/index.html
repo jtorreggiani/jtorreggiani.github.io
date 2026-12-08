@@ -28,8 +28,8 @@ translation_key: "/projects/"
           {% if project.image %}
           <img class="project-visual project-visual--image" src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: '' | escape }}" loading="lazy" width="720" height="450">
           {% else %}
-          <div class="project-visual project-visual--{{ project.visual | escape }}" aria-hidden="true">
-            <span class="project-mark">{{ project.mark | escape }}</span>
+          <div class="project-visual project-visual--{{ project.visual | escape }}">
+            <span class="project-mark" aria-hidden="true">{{ project.mark | escape }}</span>
             <span class="project-caption">{{ project.caption | escape }}</span>
           </div>
           {% endif %}
@@ -40,7 +40,7 @@ translation_key: "/projects/"
             {% if project.github_url %}
             <div class="project-actions">
               {% if project.url %}<a class="project-link" href="{{ project_url | escape }}">{{ project.link_label | default: site_copy.view_project | escape }}</a>{% endif %}
-              <a class="project-link" href="{{ project.github_url | escape }}" aria-label="{{ project.title | escape }} {{ site_copy.projects_github_suffix }}">{{ site_copy.projects_view_github }}</a>
+              <a class="project-link" href="{{ project.github_url | escape }}">{{ site_copy.projects_view_github }}<span class="visually-hidden"> &mdash; {{ project.title | escape }}</span></a>
             </div>
             {% elsif project.url %}
             <span class="project-link">{{ project.link_label | default: site_copy.view_project | escape }}</span>

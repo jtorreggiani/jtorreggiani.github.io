@@ -7,7 +7,7 @@ layout: base
 {% assign subject = catalog.entries | where: 'id', topic.parent_id | first %}
 <header class="page-header knowledge-index-header">
   <div class="container">
-    <a class="knowledge-back" href="{{ subject.url | relative_url }}">← {{ subject.title | escape }}</a>
+    <a class="knowledge-back" href="{{ subject.url | relative_url }}"><span aria-hidden="true">←</span> {{ subject.title | escape }}</a>
     <h1 class="page-title">{{ topic.title | escape }}</h1>
     <p class="knowledge-intro">{{ topic.summary | escape }}</p>
   </div>

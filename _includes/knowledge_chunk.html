@@ -1,19 +1,27 @@
 {% assign chunk = include.chunk %}
 {% assign chunk_refs = chunk.source_ids | join: ',' %}
+{% comment %}
+  The question heading sits OUTSIDE the <summary>. `summary` maps to role="button",
+  which is children-presentational in ARIA 1.2 — a heading nested inside it is
+  flattened into the button's name and loses its heading semantics, so a topic page
+  would expose an h1 and zero h2s and could not be skimmed by heading navigation.
+  The disclosure control is now its own labelled button beneath the heading.
+{% endcomment %}
 <article class="knowledge-chunk" id="chunk-{{ chunk.id | escape }}" data-canonical-id="{{ chunk.canonical_id | escape }}" data-review-aliases="{{ chunk.review_aliases | jsonify | escape }}" data-chunk-type="{{ chunk.type | escape }}" data-chunk-label="{{ catalog.chunk_types[chunk.type] | escape }}" tabindex="-1">
-  <details class="knowledge-chunk-answer">
-  <summary class="knowledge-chunk-toggle">
-  <h2>{{ chunk.question | escape }}</h2>
+  <h2 class="knowledge-chunk-question">{{ chunk.question | escape }}</h2>
+
   {% case chunk.type %}
   {% when 'image' %}
-    <figure>
+    <figure class="knowledge-chunk-figure">
       <img src="{{ chunk.image | relative_url }}" alt="{{ chunk.alt | escape }}" loading="lazy">
     </figure>
   {% when 'cloze' %}
     {% assign blank_marker = '{{blank}}' %}
     <div class="knowledge-cloze-prompt">{{ chunk.text | escape | replace: blank_marker, '[…]' }}</div>
   {% endcase %}
-  </summary>
+
+  <details class="knowledge-chunk-answer">
+    <summary class="knowledge-chunk-toggle">{{ kb_ui.show_answer | default: 'Show answer' }}</summary>
     <p class="knowledge-answer-copy"><span data-answer-text>{{ chunk.answer | escape }}</span> {% include knowledge_citation.html refs=chunk_refs %}</p>
   </details>
 </article>

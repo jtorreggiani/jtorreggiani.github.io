@@ -27,7 +27,7 @@ layout: base
 {% endif %}
 <header class="page-header knowledge-index-header{% unless scope %} hero page-header--hero{% endunless %}">
   <div class="container">
-    {% if scope %}<a class="knowledge-back" href="{{ parent.url | default: site.data.knowledge_routes[page.lang][''] | relative_url }}">← {{ parent.title | default: catalog.title | escape }}</a>{% endif %}
+    {% if scope %}<a class="knowledge-back" href="{{ parent.url | default: site.data.knowledge_routes[page.lang][''] | relative_url }}"><span aria-hidden="true">←</span> {{ parent.title | default: catalog.title | escape }}</a>{% endif %}
     <h1 class="page-title">{{ page_heading | escape }}</h1>
     <p class="knowledge-intro">{{ scope.summary | default: catalog.intro | escape }}</p>
   </div>

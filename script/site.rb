@@ -52,7 +52,7 @@ knowledge = JSON.parse(File.read(File.join(ROOT, '_data/knowledge_routes.json'))
 knowledge.fetch('en').each do |ref, url|
   routes[url] = languages.to_h { |l| [l['code'], knowledge.fetch(l['code']).fetch(ref)] }
 end
-sources = %w[index.html work.html projects.html resume.html resume-print.html] + Dir.glob(File.join(ROOT, '_posts/*.md')).map { |p| p.delete_prefix(ROOT + '/') }
+sources = %w[index.html work.html projects.html resume.html resume-print.html 404.html] + Dir.glob(File.join(ROOT, '_posts/*.md')).map { |p| p.delete_prefix(ROOT + '/') }
 changed = []
 write = lambda do |path, content|
   next if File.file?(path) && File.read(path) == content
@@ -94,7 +94,15 @@ sources.each do |source|
     page_copy = JSON.parse(File.read(File.join(ROOT, '_data/site_pages', "#{locale}.json"))).fetch(source)
     abort "Missing page metadata: #{locale}/#{source}" unless (metadata.keys & %w[title subtitle description]).all? { |key| !page_copy[key].to_s.empty? }
     front = metadata.merge(page_copy).merge('lang'=>locale, 'translation_key'=>canonical, 'permalink'=>prefix + canonical)
-    path = File.join(ROOT, prefix.delete_prefix('/'), canonical.delete_prefix('/'), 'index.html')
+    # A permalink that names a file (/404.html) is written at that path; directory
+    # permalinks (/work/) get an index.html inside them. Cloudflare's
+    # notFoundHandling: "404-page" walks up from the request path, so es/404.html
+    # is what serves a Spanish 404 for every /es/* miss.
+    path = if canonical.end_with?('.html')
+      File.join(ROOT, prefix.delete_prefix('/'), canonical.delete_prefix('/'))
+    else
+      File.join(ROOT, prefix.delete_prefix('/'), canonical.delete_prefix('/'), 'index.html')
+    end
     write.call(path, YAML.dump(front) + "---\n{% include knowledge_locale.html %}\n" + body)
     routes[canonical][locale] = prefix + canonical
   end

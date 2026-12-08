@@ -5,9 +5,14 @@ permalink: /404.html
 sitemap: false
 ---
 {% include knowledge_locale.html %}
-<section class="section" aria-label="Not found">
-  <div class="container">
-    <p class="page-subtitle">404</p>
-    <p>{{ site.name }}{% if kb_lang == 'es' %} — esta página no existe. <a href="{{ site.baseurl }}/">Volver al inicio</a>.{% else %} — that page doesn't exist. <a href="{{ site.baseurl }}/">Back to the home page</a>.{% endif %}</p>
+<section class="section" aria-labelledby="not-found-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading" id="not-found-heading">{{ site_copy.not_found_heading }}</h2>
+    <p>{{ site_copy.not_found_body }}</p>
+    <ul role="list">
+      <li><a href="{{ site.baseurl }}{{ locale_prefix }}/">{{ site_copy.not_found_home }}</a></li>
+      <li><a href="{{ site.baseurl }}{{ locale_prefix }}/work/">{{ site_copy.not_found_work }}</a></li>
+      <li><a href="mailto:{{ site.email }}">{{ site_copy.not_found_email }}</a></li>
+    </ul>
   </div>
 </section>

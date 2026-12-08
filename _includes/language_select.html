@@ -1,9 +1,26 @@
+{% comment %}
+  Choosing a language navigates immediately — there is no separate submit button.
+  js/language.js holds the one subtlety: on Windows browsers arrow keys fire
+  `change` while the select is closed, so keyboard selection is committed on
+  Enter, Tab, or blur instead of on the first keypress (WCAG 3.2.2 On Input).
+  Without JS the <noscript> links are the path to the other language.
+
+  When no localized route resolves for this page (e.g. an English-only résumé
+  version) every option would render disabled, leaving a focusable control that
+  does nothing — so the whole control is omitted instead.
+{% endcomment %}
+{% assign resolvable_routes = 0 %}
+{% for language in site.data.languages %}
+  {% if site.data.site_routes[canonical_path][language.code] %}{% assign resolvable_routes = resolvable_routes | plus: 1 %}{% endif %}
+{% endfor %}
+
+{% if resolvable_routes > 1 %}
 <div class="language-control">
   <label class="visually-hidden" for="language-select">{{ site_copy.select_language }}</label>
-  <select id="language-select" class="language-select" aria-label="{{ site_copy.select_language }}">
+  <select id="language-select" class="language-select" data-language-select>
     {% for language in site.data.languages %}
       {% assign destination = site.data.site_routes[canonical_path][language.code] %}
-      <option value="{{ site.baseurl }}{{ destination }}" lang="{{ language.code }}"{% if language.code == kb_lang %} selected{% endif %}{% unless destination %} disabled{% endunless %}>{{ language.name }}</option>
+      {% if destination %}<option value="{{ site.baseurl }}{{ destination }}" lang="{{ language.code }}"{% if language.code == kb_lang %} selected{% endif %}>{{ language.name }}</option>{% endif %}
     {% endfor %}
   </select>
   <noscript>
@@ -13,3 +30,4 @@
     {% endfor %}
   </noscript>
 </div>
+{% endif %}

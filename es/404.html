@@ -1,0 +1,23 @@
+---
+layout: page
+title: Página no encontrada
+permalink: "/es/404.html"
+sitemap: false
+description: Esa página no existe en joetorreggiani.com.
+lang: es
+translation_key: "/404.html"
+---
+{% include knowledge_locale.html %}
+
+{% include knowledge_locale.html %}
+<section class="section" aria-labelledby="not-found-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading" id="not-found-heading">{{ site_copy.not_found_heading }}</h2>
+    <p>{{ site_copy.not_found_body }}</p>
+    <ul role="list">
+      <li><a href="{{ site.baseurl }}{{ locale_prefix }}/">{{ site_copy.not_found_home }}</a></li>
+      <li><a href="{{ site.baseurl }}{{ locale_prefix }}/work/">{{ site_copy.not_found_work }}</a></li>
+      <li><a href="mailto:{{ site.email }}">{{ site_copy.not_found_email }}</a></li>
+    </ul>
+  </div>
+</section>

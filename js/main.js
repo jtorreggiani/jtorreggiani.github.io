@@ -157,14 +157,30 @@
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
 
-    document.querySelectorAll('.section').forEach(function(el) {
+    // Sections, plus the About timeline's chapters so each one arrives on its own
+    // as the reader scrolls.
+    document.querySelectorAll('.section, .about-chapter').forEach(function(el) {
       observer.observe(el);
+    });
+
+    // Keyboard users can Tab into a section that is still at opacity 0, which
+    // would put the focus ring on something invisible. Reveal the section the
+    // moment focus enters it, before the reveal animation would have run.
+    document.addEventListener('focusin', function(event) {
+      if (!event.target.closest) return;
+      var hidden = event.target.closest('.section:not(.revealed), .about-chapter:not(.revealed)');
+      while (hidden) {
+        hidden.classList.add('revealed');
+        observer.unobserve(hidden);
+        hidden = hidden.parentElement && hidden.parentElement.closest(
+          '.section:not(.revealed), .about-chapter:not(.revealed)');
+      }
     });
 
     // Safety net: if anything goes wrong, reveal everything rather than leave
     // the page blank.
     window.setTimeout(function() {
-      document.querySelectorAll('.section:not(.revealed)').forEach(function(el) {
+      document.querySelectorAll('.section:not(.revealed), .about-chapter:not(.revealed)').forEach(function(el) {
         var box = el.getBoundingClientRect();
         if (box.top < window.innerHeight) el.classList.add('revealed');
       });

@@ -2,9 +2,10 @@
 layout: page
 hero_header: true
 summary_key: work_summary
-title: Trabajo
-description: 'A qué se dedica Joe Torreggiani: ingeniería de software, gestión de
-  ingeniería, gestión de programas tecnológicos, enseñanza y tutoría, e IA.'
+title: Experiencia
+description: 'La trayectoria de Joe Torreggiani en orden: ingeniería en Verba, Artemis
+  y Square, la cofundación de SPEC y Serspace Labs, y la enseñanza que atraviesa todo
+  su trabajo.'
 lang: es
 translation_key: "/work/"
 permalink: "/es/work/"
@@ -12,88 +13,14 @@ permalink: "/es/work/"
 {% include knowledge_locale.html %}
 
 {% include knowledge_locale.html %}
-<section class="section" id="skills" aria-label="{{ site_copy.work_skills_label }}">
-  <div class="container">
-    <div class="story">
-
-      <article class="story-chapter" id="software-engineering">
-        <h2>{{ site_copy.work_engineering_heading }}</h2>
-        <p>
-          {{ site_copy.work_engineering_intro }}
-        </p>
-        <ul class="timeline-highlights" role="list">
-          <li>{{ site_copy.work_engineering_square_payroll }}</li>
-          <li>{{ site_copy.work_engineering_square_setup }}</li>
-          <li>{{ site_copy.work_engineering_artemis }}</li>
-          <li>{{ site_copy.work_engineering_verba }}</li>
-          <li>{{ site_copy.work_engineering_citizen_science }}</li>
-        </ul>
-      </article>
-
-      <article class="story-chapter" id="engineering-management">
-        <h2>{{ site_copy.work_management_heading }}</h2>
-        <p>
-          {{ site_copy.work_management_intro }}
-        </p>
-        <ul class="timeline-highlights" role="list">
-          <li>{{ site_copy.work_management_artemis_team }}</li>
-          <li>{{ site_copy.work_management_delivery }}</li>
-          <li>{{ site_copy.work_management_square_team }}</li>
-          <li>{{ site_copy.work_management_spec }}</li>
-        </ul>
-      </article>
-
-      <article class="story-chapter" id="program-management">
-        <h2>{{ site_copy.work_programs_heading }}</h2>
-        <p>
-          {{ site_copy.work_programs_intro }}
-        </p>
-        <ul class="timeline-highlights" role="list">
-          <li>{{ site_copy.work_programs_spec }}</li>
-          <li>{{ site_copy.work_programs_rand }}</li>
-          <li>{{ site_copy.work_programs_payroll_trial }}</li>
-          <li>{{ site_copy.work_programs_payroll_onboarding }}</li>
-          <li>{{ site_copy.work_programs_pharmaceutical }}</li>
-        </ul>
-      </article>
-
-      <article class="story-chapter" id="teaching-mentoring">
-        <h2>{{ site_copy.work_teaching_heading }}</h2>
-        <p>
-          {{ site_copy.work_teaching_intro }}
-        </p>
-        <ul class="timeline-highlights" role="list">
-          <li>{{ site_copy.work_teaching_spec_origins }}</li>
-          <li>{{ site_copy.work_teaching_career_opportunities }}</li>
-          <li>{{ site_copy.work_teaching_square_mentorship }}</li>
-          <li>{{ site_copy.work_teaching_neurodiversity }}</li>
-          <li>{{ site_copy.work_teaching_guest_lectures }}</li>
-        </ul>
-      </article>
-
-      <article class="story-chapter" id="ai-ml">
-        <h2>{{ site_copy.work_ai_heading }}</h2>
-        <p>
-          {{ site_copy.work_ai_intro }}
-        </p>
-        <ul class="timeline-highlights" role="list">
-          <li>{{ site_copy.work_ai_goose_intro }} <a href="https://github.com/block/goose">{{ site_copy.project_goose }}</a>{{ site_copy.work_ai_goose_description }}</li>
-          <li>{{ site_copy.work_ai_lam_intro }} <a href="https://github.com/jtorreggiani/lam">{{ site_copy.project_lam }}</a>{{ site_copy.work_ai_lam_description }}</li>
-          <li>{{ site_copy.work_ai_tau_prolog_intro }} <a href="http://tau-prolog.org">{{ site_copy.project_tau_prolog }}</a>{{ site_copy.work_ai_tau_prolog_description }}</li>
-          <li>{{ site_copy.work_ai_serspace }}</li>
-        </ul>
-      </article>
-
-    </div>
-  </div>
-</section>
+{% include journey.html %}
 
 <section class="section section--alt" id="interests" aria-labelledby="interests-heading">
   <div class="container">
     <h2 class="section-heading" id="interests-heading">{{ site_copy.interests_heading }}</h2>
     <div class="interests-grid">
-      <section class="interest-category" aria-labelledby="interests-projects">
-        <h3 id="interests-projects">{{ site_copy.interests_organizations_heading }}</h3>
+      <div class="interest-category">
+        <h3>{{ site_copy.interests_organizations_heading }}</h3>
         <ul role="list">
           <li><a href="https://serspace.com/">{{ site_copy.organization_serspace }}</a></li>
           <li><a href="https://opencollective.com/spec">{{ site_copy.organization_spec }}</a> {{ site_copy.interests_spec_role }}</li>
@@ -101,10 +28,10 @@ permalink: "/es/work/"
           <li><a href="https://www.effectivealtruism.org/">{{ site_copy.organization_effective_altruism }}</a></li>
           <li><a href="https://www.givingwhatwecan.org/">{{ site_copy.organization_giving_what_we_can }}</a></li>
         </ul>
-      </section>
+      </div>
 
-      <section class="interest-category" aria-labelledby="interests-research">
-        <h3 id="interests-research">{{ site_copy.interests_research_heading }}</h3>
+      <div class="interest-category">
+        <h3>{{ site_copy.interests_research_heading }}</h3>
         <ul role="list">
           <li>{{ site_copy.interests_research_ai }}</li>
           <li>{{ site_copy.interests_research_open_science }}</li>
@@ -115,10 +42,10 @@ permalink: "/es/work/"
           <li>{{ site_copy.interests_research_social_justice }}</li>
           <li>{{ site_copy.interests_research_education }}</li>
         </ul>
-      </section>
+      </div>
 
-      <section class="interest-category" aria-labelledby="interests-personal">
-        <h3 id="interests-personal">{{ site_copy.interests_personal_heading }}</h3>
+      <div class="interest-category">
+        <h3>{{ site_copy.interests_personal_heading }}</h3>
         <ul role="list">
           <li>{{ site_copy.interests_personal_history }}</li>
           <li>{{ site_copy.interests_personal_languages }}</li>
@@ -128,7 +55,7 @@ permalink: "/es/work/"
           <li>{{ site_copy.interests_personal_martial_arts }}</li>
           <li>{{ site_copy.interests_personal_space }}</li>
         </ul>
-      </section>
+      </div>
     </div>
   </div>
 </section>
