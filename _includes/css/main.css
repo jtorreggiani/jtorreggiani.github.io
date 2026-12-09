@@ -1894,6 +1894,17 @@ html.js.reveal-enabled .section.revealed {
   margin: 0 auto;
 }
 
+/* The lead sits above the first chapter with no .story-chapter sibling to
+   trigger the border-top spacing rule below, so it carries its own
+   margin-bottom to keep the same rhythm between it and "My academic
+   foundations" as between any two chapters. */
+.story-lead {
+  color: var(--color-text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: var(--space-2xl);
+}
+
 .story-chapter + .story-chapter {
   margin-top: var(--space-2xl);
   padding-top: var(--space-2xl);

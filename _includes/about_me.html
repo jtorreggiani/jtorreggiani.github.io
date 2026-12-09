@@ -1,9 +1,7 @@
 {% include knowledge_locale.html %}
 {% comment %}
   An abstract, not a biography. It has to stand alone for a reader who never scrolls:
-  who I am, how I got here, and what I do now, in one block. The chapter-by-chapter
-  version of the same story lives on the Experience page (_includes/journey.html), and
-  the button below is the handoff to it.
+  who I am, how I got here, and what I do now, in one block.
 
   One 720px column with no left padding, so every text edge lines up exactly.
 {% endcomment %}
@@ -14,9 +12,6 @@
     <div class="about-content">
       <div class="about-abstract">{{ site_copy.about_abstract | markdownify }}</div>
       <p>{{ site_copy.about_close }} {{ site_copy.about_close_invite }} <a href="{{ site.baseurl }}/#contact">{{ site_copy.about_close_link }}</a>.</p>
-      <p class="about-cta">
-        <a href="{{ site.baseurl }}/work/" class="btn btn-primary">{{ site_copy.action_view_work }}</a>
-      </p>
     </div>
   </div>
 </section>

@@ -52,7 +52,7 @@ knowledge = JSON.parse(File.read(File.join(ROOT, '_data/knowledge_routes.json'))
 knowledge.fetch('en').each do |ref, url|
   routes[url] = languages.to_h { |l| [l['code'], knowledge.fetch(l['code']).fetch(ref)] }
 end
-sources = %w[index.html work.html projects.html resume.html resume-print.html 404.html] + Dir.glob(File.join(ROOT, '_posts/*.md')).map { |p| p.delete_prefix(ROOT + '/') }
+sources = %w[index.html projects.html resume.html resume-print.html 404.html] + Dir.glob(File.join(ROOT, '_posts/*.md')).map { |p| p.delete_prefix(ROOT + '/') }
 changed = []
 write = lambda do |path, content|
   next if File.file?(path) && File.read(path) == content
