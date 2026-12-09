@@ -1,16 +1,16 @@
 
-{% include knowledge_locale.html %}
+{% include locale.html %}
 <section class="section" id="blog" aria-labelledby="blog-heading">
   <div class="container">
     <h2 class="section-heading" id="blog-heading">{{ site_copy.blog_heading }}</h2>
     {% if site.posts.size > 0 %}
     <ul class="blog-grid" role="list">
       {% for post in site.posts limit:6 %}
-      {% assign translated_post = site.data.site_pages[kb_lang][post.path] %}
+      {% assign translated_post = site.data.site_pages[page_lang][post.path] %}
       <li>
         <article class="blog-card">
           <time class="blog-card-date" datetime="{{ post.date | date_to_xmlschema }}">
-            {{ post.date | date: kb_ui.review_date_format }}
+            {{ post.date | date: ui_copy.review_date_format }}
           </time>
           <h3 class="blog-card-title">
             <a href="{{ post.url | prepend: site.baseurl }}">{{ translated_post.title | default: post.title }}</a>

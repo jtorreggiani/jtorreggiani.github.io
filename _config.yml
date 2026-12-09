@@ -29,7 +29,6 @@ color:
   primary: "171717"
   primary-rgb: "23, 23, 23"
   primary-light: "404040"
-  primary-dark: "000000"
   secondary: "171717"
   secondary-dark: "000000"
   section-bg: "fafafa"
@@ -41,8 +40,6 @@ color:
 # home page, and the feed discovery link. While false, posts in _posts/ still
 # build to their own URLs but are not linked from anywhere.
 blog_enabled: false
-# Review is opt-in for local development; GitHub Pages uses this disabled default.
-knowledge_review_enabled: false
 excerpt_separator: "\n\n"
 
 # Build settings
@@ -53,13 +50,9 @@ port: 4077
 
 # Development files must not be processed as Liquid templates or published.
 # Without this, Jekyll renders CLAUDE.md/README.md and any Liquid-looking text
-# in them ({% ... %}) becomes a hard build error on GitHub Pages.
+# in them ({% ... %}) becomes a hard build error.
 exclude:
-  - _site-production
-  - _config.local.yml
   - CLAUDE.md
-  - AGENTS.md
-  - KNOWLEDGE.md
   - TRANSLATIONS.md
   - script
   - README.md
@@ -67,7 +60,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - justfile
-  - screenshot.png
   - vendor
   - .jekyll-cache
   - node_modules
@@ -75,8 +67,5 @@ exclude:
   - package-lock.json
   - wrangler.config.ts
   - cloudflare.config.ts
-  # CNAME is the GitHub Pages domain file (retired; remove once GitHub Pages
-  # is fully decommissioned). INFRA-IDS.local.md is local-only infrastructure
-  # notes. Neither must be published in _site.
-  - CNAME
+  # Local-only infrastructure notes; must never be published in _site.
   - INFRA-IDS.local.md

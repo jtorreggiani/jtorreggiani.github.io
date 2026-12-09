@@ -1,4 +1,4 @@
-{% include knowledge_locale.html %}
+{% include locale.html %}
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: 'en' }}">
   <head>
@@ -61,19 +61,17 @@
     {% if site.google_verify %}<meta name="google-site-verification" content="{{ site.google_verify }}">{% endif %}
     {% if site.bing_verify %}<meta name="msvalidate.01" content="{{ site.bing_verify }}">{% endif %}
   </head>
-  <body id="page-top"{% if page.knowledge_ref != nil %} class="knowledge-page"{% endif %}>
-    <a class="skip-link" href="#main-content">{% if kb_lang == 'es' %}Saltar al contenido{% else %}Skip to content{% endif %}</a>
+  <body id="page-top">
+    <a class="skip-link" href="#main-content">{% if page_lang == 'es' %}Saltar al contenido{% else %}Skip to content{% endif %}</a>
 
     {% include nav.html %}
 
-    <script id="knowledge-animation-labels" type="application/json">{{ kb_ui.animation | jsonify }}</script>
-    <main id="main-content" class="site-main{% if page.discipline or page.knowledge_ref != nil %} knowledge-main{% endif %}" tabindex="-1">
+    <main id="main-content" class="site-main" tabindex="-1">
       {% assign localized_content = content %}
       {% if locale_prefix != '' %}
-        {% assign translated_link_prefix = 'href="' | append: site.baseurl | append: locale_prefix | append: '/' %}
         {% for route in site.data.site_routes %}
           {% assign original_href = 'href="' | append: site.baseurl | append: route[0] %}
-          {% assign destination_href = 'href="' | append: site.baseurl | append: route[1][kb_lang] %}
+          {% assign destination_href = 'href="' | append: site.baseurl | append: route[1][page_lang] %}
           {% assign original_complete = original_href | append: '"' %}
           {% assign destination_complete = destination_href | append: '"' %}
           {% assign localized_content = localized_content | replace: original_complete, destination_complete %}
@@ -82,18 +80,8 @@
           {% assign localized_content = localized_content | replace: original_fragment, destination_fragment %}
         {% endfor %}
       {% endif %}
-      {% if locale_prefix != '' %}
-        {% assign localized_images = '/img' | append: locale_prefix | append: '/knowledge/' %}
-        {% assign localized_content = localized_content | replace: '/img/knowledge/', localized_images %}
-      {% endif %}
-      {% include knowledge_references.html content=localized_content %}
+      {{ localized_content }}
     </main>
-
-    {% if page.discipline and site.knowledge_review_enabled == true and jekyll.environment == 'development' %}
-      {% include knowledge_review.html %}
-      <script id="knowledge-review-labels" type="application/json">{{ kb_ui.review | jsonify | replace: '</', '<\/' }}</script>
-      <script src="{{ site.baseurl }}/js/knowledge-review.js" defer></script>
-    {% endif %}
 
     {% include footer.html %}
 

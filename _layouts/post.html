@@ -1,14 +1,14 @@
 ---
 layout: base
 ---
-{% include knowledge_locale.html %}
+{% include locale.html %}
 <article class="post">
   <header class="post-header">
     <div class="container container--narrow">
       <h1 class="post-title">{{ page.title }}</h1>
       <p class="post-date">
         <span class="visually-hidden">{{ site_copy.post_published }} </span>
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: kb_ui.review_date_format }}</time>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: ui_copy.review_date_format }}</time>
       </p>
     </div>
   </header>

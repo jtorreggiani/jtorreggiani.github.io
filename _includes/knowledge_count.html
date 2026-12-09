@@ -1,9 +1,0 @@
-{%- comment -%}Accumulate topic_count and sub_count recursively.{%- endcomment -%}
-{%- for count_node in include.nodes -%}
-  {%- if count_node.subdisciplines -%}
-    {%- include knowledge_count.html nodes=count_node.subdisciplines -%}
-  {%- else -%}
-    {%- assign sub_count = sub_count | plus: 1 -%}
-    {%- assign topic_count = topic_count | plus: count_node.topics.size -%}
-  {%- endif -%}
-{%- endfor -%}

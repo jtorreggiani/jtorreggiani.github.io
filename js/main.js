@@ -159,7 +159,7 @@
 
     // Sections, plus the About timeline's chapters so each one arrives on its own
     // as the reader scrolls.
-    document.querySelectorAll('.section, .about-chapter').forEach(function(el) {
+    document.querySelectorAll('.section').forEach(function(el) {
       observer.observe(el);
     });
 
@@ -168,19 +168,19 @@
     // moment focus enters it, before the reveal animation would have run.
     document.addEventListener('focusin', function(event) {
       if (!event.target.closest) return;
-      var hidden = event.target.closest('.section:not(.revealed), .about-chapter:not(.revealed)');
+      var hidden = event.target.closest('.section:not(.revealed)');
       while (hidden) {
         hidden.classList.add('revealed');
         observer.unobserve(hidden);
         hidden = hidden.parentElement && hidden.parentElement.closest(
-          '.section:not(.revealed), .about-chapter:not(.revealed)');
+          '.section:not(.revealed)');
       }
     });
 
     // Safety net: if anything goes wrong, reveal everything rather than leave
     // the page blank.
     window.setTimeout(function() {
-      document.querySelectorAll('.section:not(.revealed), .about-chapter:not(.revealed)').forEach(function(el) {
+      document.querySelectorAll('.section:not(.revealed)').forEach(function(el) {
         var box = el.getBoundingClientRect();
         if (box.top < window.innerHeight) el.classList.add('revealed');
       });

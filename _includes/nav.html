@@ -1,30 +1,30 @@
 {% assign is_home = false %}
 {% if canonical_path == "/" %}{% assign is_home = true %}{% endif %}
 
-<nav class="site-nav" id="site-nav" aria-label="{{ kb_ui.main }}">
+<nav class="site-nav" id="site-nav" aria-label="{{ ui_copy.main }}">
   <div class="nav-container">
     <a class="nav-brand" href="{{ site.baseurl }}{{ locale_prefix }}/"{% if is_home %} aria-current="page"{% endif %}>
       {{ site.name }}
     </a>
 
     <ul class="nav-links" id="nav-links" role="list">
-      <li><a href="{{ site.baseurl }}{{ locale_prefix }}/#about">{{ kb_ui.about }}</a></li>
+      <li><a href="{{ site.baseurl }}{{ locale_prefix }}/#about">{{ ui_copy.about }}</a></li>
       {% if site.blog_enabled %}
       <li>
         <a href="{{ site.baseurl }}{{ locale_prefix }}/#blog"{% if page.layout == "post" %} aria-current="page"{% endif %}>Blog</a>
       </li>
       {% endif %}
       <li>
-        <a href="{{ site.baseurl }}{{ locale_prefix }}/projects/"{% if page.url contains "/projects" %} aria-current="page"{% endif %}>{{ kb_ui.projects }}</a>
+        <a href="{{ site.baseurl }}{{ locale_prefix }}/projects/"{% if page.url contains "/projects" %} aria-current="page"{% endif %}>{{ ui_copy.projects }}</a>
       </li>
       <li>
-        <a href="{{ site.baseurl }}{{ locale_prefix }}/resume/"{% if page.url contains "/resume" %} aria-current="page"{% endif %}>{{ kb_ui.resume }}</a>
+        <a href="{{ site.baseurl }}{{ locale_prefix }}/resume/"{% if page.url contains "/resume" %} aria-current="page"{% endif %}>{{ ui_copy.resume }}</a>
       </li>
-      <li><a href="{{ site.baseurl }}{{ locale_prefix }}/#contact">{{ kb_ui.contact }}</a></li>
+      <li><a href="{{ site.baseurl }}{{ locale_prefix }}/#contact">{{ ui_copy.contact }}</a></li>
     </ul>
 
     <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" data-dark-label="{{ kb_ui.switch_to_dark_mode }}" data-light-label="{{ kb_ui.light_mode }}" type="button" aria-label="{{ kb_ui.switch_to_dark_mode }}">
+      <button class="theme-toggle" id="theme-toggle" data-dark-label="{{ ui_copy.switch_to_dark_mode }}" data-light-label="{{ ui_copy.light_mode }}" type="button" aria-label="{{ ui_copy.switch_to_dark_mode }}">
         <svg class="theme-icon theme-icon--moon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
@@ -41,7 +41,7 @@
         </svg>
       </button>
       {% include language_select.html %}
-      <button class="nav-toggle" id="nav-toggle" data-open-label="{{ kb_ui.open_menu }}" data-close-label="{{ kb_ui.close_menu }}" type="button" aria-label="{{ kb_ui.open_menu }}" aria-expanded="false" aria-controls="nav-links">
+      <button class="nav-toggle" id="nav-toggle" data-open-label="{{ ui_copy.open_menu }}" data-close-label="{{ ui_copy.close_menu }}" type="button" aria-label="{{ ui_copy.open_menu }}" aria-expanded="false" aria-controls="nav-links">
         <span class="nav-toggle-icon" aria-hidden="true"></span>
       </button>
     </div>

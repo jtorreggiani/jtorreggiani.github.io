@@ -1,0 +1,9 @@
+{%- assign page_lang = page.lang | default: 'en' -%}
+{%- assign ui_copy = site.data.ui_copy[page_lang] -%}
+{%- assign site_copy = site.data.site_copy[page_lang] | default: site.data.site_copy.en -%}
+{%- assign resume_data = site.data.resume_localized[page_lang] | default: site.data.resume -%}
+{%- if page.resume_variant -%}{%- assign resume_data = site.data.resume_variants[page.resume_variant] -%}{%- endif -%}
+{%- assign projects_data = site.data.projects_localized[page_lang] | default: site.data.projects -%}
+{%- assign locale_config = site.data.languages | where: 'code', page_lang | first -%}
+{%- assign locale_prefix = locale_config.prefix -%}
+{%- assign canonical_path = page.translation_key | default: page.url | replace: 'index.html', '' -%}

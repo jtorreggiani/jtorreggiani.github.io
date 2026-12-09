@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# Generate ordinary localized pages and the route index used by the language select.
+# Generate the localized pages and the route index used by the language select.
 require 'yaml'
 require 'json'
 require 'date'
@@ -28,11 +28,11 @@ languages.each do |language|
   abort "Invalid locale prefix: #{code}" unless language['prefix'] == (code == 'en' ? '' : "/#{code}")
 end
 english_copy = JSON.parse(File.read(File.join(ROOT, '_data/site_copy/en.json')))
-english_ui = JSON.parse(File.read(File.join(ROOT, '_data/knowledge_ui/en.json')))
+english_ui = JSON.parse(File.read(File.join(ROOT, '_data/ui_copy/en.json')))
 languages.each do |language|
   code = language['code']
   copy = JSON.parse(File.read(File.join(ROOT, '_data/site_copy', code + '.json')))
-  ui = JSON.parse(File.read(File.join(ROOT, '_data/knowledge_ui', code + '.json')))
+  ui = JSON.parse(File.read(File.join(ROOT, '_data/ui_copy', code + '.json')))
   abort "Incomplete site copy: #{code}" unless (english_copy.keys - copy.keys).empty?
   abort "Incomplete UI: #{code}" unless (english_ui.keys - ui.keys).empty?
   next if language['default']
@@ -48,10 +48,6 @@ languages.each do |language|
   end
 end
 routes = {}
-knowledge = JSON.parse(File.read(File.join(ROOT, '_data/knowledge_routes.json')))
-knowledge.fetch('en').each do |ref, url|
-  routes[url] = languages.to_h { |l| [l['code'], knowledge.fetch(l['code']).fetch(ref)] }
-end
 sources = %w[index.html projects.html resume.html resume-print.html 404.html] + Dir.glob(File.join(ROOT, '_posts/*.md')).map { |p| p.delete_prefix(ROOT + '/') }
 changed = []
 write = lambda do |path, content|
@@ -64,16 +60,6 @@ end
 languages.reject { |l| l['default'] }.each do |language|
   code = language['code']
   write.call(File.join(ROOT, code, 'feed.xml'), YAML.dump({'layout'=>nil, 'lang'=>code}) + "---\n{% include localized_feed.xml %}\n")
-  extras = JSON.parse(File.read(File.join(ROOT, '_data/site_copy', "extra_#{code}.json")))
-  extras.each do |key, value|
-    next unless key.start_with?('img/knowledge/')
-    write.call(File.join(ROOT, 'img', code, key.delete_prefix('img/')), value)
-  end
-  citations = YAML.load_file(File.join(ROOT, '_data/knowledge_sources.yml'))
-  citations.each do |id, source|
-    %w[title locator].each { |field| source[field] = extras.fetch("citation:#{id}:#{field}") }
-  end
-  write.call(File.join(ROOT, '_data/knowledge_sources_localized', code + '.json'), JSON.pretty_generate(citations) + "\n")
 end
 sources.each do |source|
   text = File.read(File.join(ROOT, source))
@@ -103,7 +89,7 @@ sources.each do |source|
     else
       File.join(ROOT, prefix.delete_prefix('/'), canonical.delete_prefix('/'), 'index.html')
     end
-    write.call(path, YAML.dump(front) + "---\n{% include knowledge_locale.html %}\n" + body)
+    write.call(path, YAML.dump(front) + "---\n{% include locale.html %}\n" + body)
     routes[canonical][locale] = prefix + canonical
   end
 end

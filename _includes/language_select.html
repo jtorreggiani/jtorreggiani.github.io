@@ -20,7 +20,7 @@
   <select id="language-select" class="language-select" data-language-select>
     {% for language in site.data.languages %}
       {% assign destination = site.data.site_routes[canonical_path][language.code] %}
-      {% if destination %}<option value="{{ site.baseurl }}{{ destination }}" lang="{{ language.code }}"{% if language.code == kb_lang %} selected{% endif %}>{{ language.name }}</option>{% endif %}
+      {% if destination %}<option value="{{ site.baseurl }}{{ destination }}" lang="{{ language.code }}"{% if language.code == page_lang %} selected{% endif %}>{{ language.name }}</option>{% endif %}
     {% endfor %}
   </select>
   <noscript>

@@ -1,5 +1,0 @@
-<% if %w[template rich_media].include?(block.fetch('type')) -%>
-<%= block.fetch('content') %>
-<% else -%>
-<<%= tag %><%= attributes %>><% unless void -%><%= block.key?('blocks') ? render_blocks(block.fetch('blocks')) : block.fetch('content', '') %></<%= tag %>><% end %>
-<% end -%>

@@ -6,7 +6,7 @@ modified: 2026-07-07
 description: "I'm Joe Torreggiani, an engineer in upstate New York. This blog is where I write about building technology that serves people, systems thinking, and the work of doing good in the world."
 tags: [introduction, about, software engineering, effective altruism]
 ---
-{% include knowledge_locale.html %}
+{% include locale.html %}
 <p>{{ site_copy.post_hello_intro }}</p>
 
 <h2 id="how-i-got-here">{{ site_copy.post_hello_background_heading }}</h2>

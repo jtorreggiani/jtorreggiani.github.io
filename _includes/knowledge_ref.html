@@ -1,6 +1,0 @@
-{%- include knowledge_resolve.html ref=include.ref -%}
-<a href="{{ site.baseurl }}/knowledge/{{ include.ref }}/">{{ knowledge_node.title }}</a>
-{%- assign ref_parent_parts = include.ref | split: '/' | pop -%}
-{%- assign ref_parent = ref_parent_parts | join: '/' -%}
-{%- include knowledge_resolve.html ref=ref_parent -%}
-<span class="ref-trail">{{ knowledge_trail }}</span>
