@@ -120,7 +120,8 @@ shared presentation. Never create or regenerate individual knowledge HTML pages.
 Cards have explicit questions, hidden answers, verified source IDs, and an ordered
 prerequisite sequence. Author both languages together, with matching stable IDs.
 
-The former pages are under `archive/knowledge-2026-12-05/`. The legacy taxonomy,
+The former pages were moved out of this repository to
+`~/Organizer/work/personal/archive/knowledge-2026-12-05/`. The legacy taxonomy,
 content blocks, generator, and review-mode rules are not the active authoring path.
 Do not run `script/knowledge.rb` to publish new material. `just knowledge` is paused;
 `just knowledge-check` checks the archived taxonomy, not the current cards.

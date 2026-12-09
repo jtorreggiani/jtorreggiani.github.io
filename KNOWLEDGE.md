@@ -1,6 +1,6 @@
 # Active knowledge index
 
-The previous knowledge pages are archived under `archive/knowledge-2026-12-05/` and excluded from publication. The legacy generator is paused. The main navigation does not currently link to Knowledge.
+The previous knowledge pages were archived out of this repository to `~/Organizer/work/personal/archive/knowledge-2026-12-05/` (a snapshot with a SHA-256 manifest and `PAUSED` marker). The legacy generator is paused. The main navigation does not currently link to Knowledge.
 
 The active `/knowledge/` and `/es/knowledge/` pages are tiny route files using `_layouts/knowledge_index.html`. Both render `_data/knowledge_catalog/<locale>.json`; discipline, subject, group, and topic pages are generated in memory by `_plugins/knowledge_catalog.rb`, with no individual HTML source files. Browsing pages share one layout; topics use a shared reading layout and typed chunk include. Both use the same catalog.
 

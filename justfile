@@ -31,7 +31,7 @@ open:
 
 # Knowledge is archived until the replacement is ready.
 knowledge:
-    @echo "Knowledge is archived under archive/knowledge-2026-12-05; generation is paused."
+    @echo "Knowledge is archived outside the repo at ~/Organizer/work/personal/archive/knowledge-2026-12-05; generation is paused."
 
 # Validate the knowledge taxonomy without writing anything
 knowledge-check:
