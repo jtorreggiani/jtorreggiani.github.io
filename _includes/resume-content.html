@@ -50,6 +50,23 @@
   </div>
 </section>
 
+{% if resume_data.community_first %}
+<section class="section" id="resume-community" aria-labelledby="resume-community-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading resume-section-heading" id="resume-community-heading">{{ site_copy.resume_community }}</h2>
+
+    {% include resume-entries.html entries=resume_data.community %}
+  </div>
+</section>
+
+<section class="section section--alt" id="resume-experience" aria-labelledby="resume-experience-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading resume-section-heading" id="resume-experience-heading">{{ site_copy.resume_experience }}</h2>
+
+    {% include resume-entries.html entries=resume_data.experience %}
+  </div>
+</section>
+{% else %}
 <section class="section" id="resume-experience" aria-labelledby="resume-experience-heading">
   <div class="container container--narrow">
     <h2 class="section-heading resume-section-heading" id="resume-experience-heading">{{ site_copy.resume_experience }}</h2>
@@ -65,6 +82,7 @@
     {% include resume-entries.html entries=resume_data.community %}
   </div>
 </section>
+{% endif %}
 
 <section class="section" id="resume-education" aria-labelledby="resume-education-heading">
   <div class="container container--narrow">

@@ -77,7 +77,9 @@ try {
   const lines = [site.name, resume.headline, site.email, site.canonical_url,
     ...site.social.map(network => `${NETWORK_NAMES[network.title] ?? network.title}: ${network.url}`), '', label('Summary'), resume.summary, '', label('Core Skills'),
     ...resume.skills.map(skill => `${skill.label}: ${skill.value}`)];
-  for (const [key, heading] of [['experience', label('Professional Experience')], ['community', label('Speaking & Community')], ['education', label('Education')]]) {
+  const sections = [['experience', label('Professional Experience')], ['community', label('Speaking & Community')], ['education', label('Education')]];
+  if (resume.community_first) sections.unshift(sections.splice(1, 1)[0]);
+  for (const [key, heading] of sections) {
     lines.push('', heading);
     for (const entry of resume[key]) {
       lines.push('', entry.organization, entry.meta);

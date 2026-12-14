@@ -10,7 +10,7 @@ module ResumeVariants
   Error = Class.new(StandardError)
 
   # Keys a variant may override. Anything else in the spec is a typo.
-  SPEC_KEYS = %w[slug label title description headline summary skills experience].freeze
+  SPEC_KEYS = %w[slug label title description headline summary skills experience community_first].freeze
 
   def self.load_base(root)
     YAML.load_file(File.join(root, '_data/resume.yml'))
@@ -50,7 +50,8 @@ module ResumeVariants
       'education' => base.fetch('education').map { |entry| flatten_entry(entry, slug) },
     }
     document.merge!('slug' => slug, 'label' => spec.fetch('label'), 'title' => spec.fetch('title'),
-      'description' => spec.fetch('description')) if spec
+      'description' => spec.fetch('description'),
+      'community_first' => spec['community_first'] ? true : false) if spec
     document
   end
 
