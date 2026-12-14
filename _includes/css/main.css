@@ -7,52 +7,47 @@
   --color-primary-light: #{{ site.color.primary-light }};
   --color-primary-rgb: {{ site.color.primary-rgb }};
 
-  /* Neutrals */
-  --color-text: #171717;
-  --color-text-secondary: #525252;
-  /* 5.1:1 on --color-bg-subtle. Never lighten past 4.5:1 — this tone carries
-     real content (dates, locations, post meta), not decoration. */
-  --color-text-muted: #6b6b6b;
-  --color-bg: #ffffff;
+  /* Neutrals — warm (stone) scale, not pure grays. */
+  --color-text: #1c1917;
+  --color-text-secondary: #57534e;
+  /* 5.29:1 on --color-bg-subtle, 4.93:1 on --color-bg-muted. Never lighten
+     past 4.5:1 — this tone carries real content (dates, locations, post
+     meta), not decoration. */
+  --color-text-muted: #6b6460;
+  --color-bg: #fdfcfb;
   --color-bg-subtle: #{{ site.color.section-bg }};
-  --color-bg-muted: #f5f5f5;
+  --color-bg-muted: #efece8;
   /* Hairline dividers only (decorative, exempt from contrast minimums). */
-  --color-border: #e5e5e5;
+  --color-border: #e7e4e0;
   /* Borders that define an interactive control's bounds: needs 3:1 (WCAG 1.4.11).
-     #767676 measures 4.54:1 on --color-bg, 4.35:1 on --color-bg-subtle, and
-     4.17:1 on --color-bg-muted — headroom on all three, where the previous
-     #8a8a8a sat at 3.17:1 on the muted surface. */
-  --color-border-strong: #767676;
+     #757069 measures 4.79:1 on --color-bg, 4.47:1 on --color-bg-subtle, and
+     4.17:1 on --color-bg-muted — headroom on all three. */
+  --color-border-strong: #757069;
 
   /* Dark surfaces */
   --color-surface-dark: #{{ site.color.secondary }};
   --color-surface-darker: #{{ site.color.secondary-dark }};
 
   /* Elevated surfaces */
-  --color-bg-elevated: #ffffff;
+  --color-bg-elevated: #fdfcfb;
   --color-shadow: 0, 0, 0;
   /* Near-opaque: at 0.85 the page scrolling underneath bled through and
      dropped the nav link contrast below 4.5:1. */
-  --nav-bg: rgba(255, 255, 255, 0.96);
-  --nav-bg-mobile: rgba(255, 255, 255, 0.99);
+  --nav-bg: rgba(253, 252, 251, 0.96);
+  --nav-bg-mobile: rgba(253, 252, 251, 0.99);
 
   /* Semantic */
 
   /* Focus ring — must stay visible against every surface it can land on */
-  --color-focus: #171717;
-  --color-focus-contrast: #ffffff;
+  --color-focus: #1c1917;
+  --color-focus-contrast: #fdfcfb;
 
   /* Skip link */
-  --skip-bg: #171717;
-  --skip-fg: #ffffff;
+  --skip-bg: #1c1917;
+  --skip-fg: #fdfcfb;
 
   /* Hero lattice ink — decorative only, deliberately below contrast minimums */
-  --hero-field: rgba(23, 23, 23, 0.16);
-
-  /* Footer (always a dark surface, both themes) */
-  --footer-fg: #ffffff;
-  --footer-fg-muted: #d4d4d4;
-  --footer-border: rgba(255, 255, 255, 0.6);
+  --hero-field: rgba(28, 25, 23, 0.16);
 
   /* Spacing */
   --space-xs: 0.5rem;
@@ -87,38 +82,39 @@
    1b. Dark Theme
    ============================================ */
 [data-theme="dark"] {
-  --color-primary: #e5e5e5;
+  --color-primary: #e7e5e4;
   --color-primary-light: #ffffff;
-  --color-primary-rgb: 229, 229, 229;
+  --color-primary-rgb: 231, 229, 228;
 
   /* Inverted: light ink on the dark surface, same weight */
-  --hero-field: rgba(255, 255, 255, 0.18);
+  --hero-field: rgba(250, 250, 249, 0.18);
 
-  --color-text: #f5f5f5;
-  --color-text-secondary: #a3a3a3;
-  /* 6.1:1 on --color-bg-subtle */
-  --color-text-muted: #949494;
-  --color-bg: #000000;
-  /* Lifted off pure black so alternating sections are actually distinguishable */
-  --color-bg-subtle: #141414;
-  --color-bg-muted: #262626;
-  --color-bg-elevated: #141414;
-  --color-border: #333333;
-  --color-border-strong: #8f8f8f;
+  --color-text: #f5f4f2;
+  --color-text-secondary: #a8a29e;
+  /* 5.71:1 on --color-bg-subtle, 5.01:1 on --color-bg-muted */
+  --color-text-muted: #99938c;
+  /* Lifted off pure black: warm near-black, with elevated surfaces above it,
+     so hairlines and alternating sections stay distinguishable. */
+  --color-bg: #121110;
+  --color-bg-subtle: #1c1a18;
+  --color-bg-muted: #282522;
+  --color-bg-elevated: #1c1a18;
+  --color-border: #37332f;
+  /* 5.07:1 on --color-bg-subtle, 4.45:1 on --color-bg-muted */
+  --color-border-strong: #8f8a84;
 
-  --color-surface-dark: #000000;
-  --color-surface-darker: #000000;
+  --color-surface-dark: #1c1a18;
+  --color-surface-darker: #121110;
 
   --color-shadow: 0, 0, 0;
-  --nav-bg: rgba(0, 0, 0, 0.96);
-  --nav-bg-mobile: rgba(0, 0, 0, 0.99);
-
+  --nav-bg: rgba(18, 17, 16, 0.96);
+  --nav-bg-mobile: rgba(18, 17, 16, 0.99);
 
   --color-focus: #ffffff;
-  --color-focus-contrast: #000000;
+  --color-focus-contrast: #121110;
 
-  --skip-bg: #f5f5f5;
-  --skip-fg: #000000;
+  --skip-bg: #f5f4f2;
+  --skip-fg: #121110;
 }
 
 html.theme-transition,
@@ -131,6 +127,17 @@ html.theme-transition *::after {
 /* ============================================
    2. Reset & Base
    ============================================ */
+
+/* Self-hosted variable Inter: one file covers every weight, no third-party
+   request. The preload in base.html must point at the same URL. */
+@font-face {
+  font-family: 'Inter';
+  src: url('{{ site.baseurl }}/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 *, *::before, *::after {
   margin: 0;
   padding: 0;
@@ -221,6 +228,11 @@ ul {
 h1, h2, h3, h4, h5, h6 {
   color: var(--color-text);
   line-height: 1.3;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 h1 {
@@ -267,26 +279,16 @@ p, li {
   background: var(--color-bg-subtle);
 }
 
+/* Headings sit on the container's left edge, like the rest of the content —
+   editorial, not banner. */
 .section-heading {
-  text-align: center;
   /* One step of air, the same step a reference-page heading uses. Anything
      larger reads as a gap rather than as a heading attached to its content. */
   margin-bottom: var(--space-lg);
-  font-size: 2rem;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   color: var(--color-text);
-  position: relative;
-}
-
-.section-heading::after {
-  content: '';
-  display: block;
-  width: 3rem;
-  height: 3px;
-  background: var(--color-primary);
-  margin: var(--space-sm) auto 0;
-  border-radius: var(--radius-full);
 }
 
 /* ============================================
@@ -473,30 +475,13 @@ p, li {
 /* ============================================
    5. Hero
    ============================================ */
+/* Left-aligned, editorial: one signature texture (the dot lattice), display
+   type that carries the design, no scroll choreography. */
 .hero {
-  text-align: center;
-  padding: 12rem 0 8rem;
+  padding: 11rem 0 7rem;
   background: var(--color-bg);
   position: relative;
   overflow: hidden;
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 800px;
-  height: 600px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(var(--color-primary-rgb), 0.08) 0%,
-    transparent 70%
-  );
-  pointer-events: none;
-  z-index: 0;
-  animation: heroBreathe 9s ease-in-out infinite;
 }
 
 /* Drifting dot lattice. Decorative: masked out behind the copy so it never
@@ -508,11 +493,12 @@ p, li {
   inset: -32px;
   background-image: radial-gradient(var(--hero-field) 1.4px, transparent 1.4px);
   background-size: 32px 32px;
-  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 38%, transparent 25%, #000 90%);
-  mask-image: radial-gradient(ellipse 60% 50% at 50% 38%, transparent 25%, #000 90%);
+  /* Copy sits on the left now, so the clear zone follows it there. */
+  -webkit-mask-image: radial-gradient(ellipse 65% 60% at 28% 45%, transparent 30%, #000 90%);
+  mask-image: radial-gradient(ellipse 65% 60% at 28% 45%, transparent 30%, #000 90%);
   pointer-events: none;
   z-index: 0;
-  animation: heroDrift 12s linear infinite;
+  animation: heroDrift 18s linear infinite;
 }
 
 .hero .container {
@@ -525,31 +511,30 @@ p, li {
   text-transform: uppercase;
   letter-spacing: 0.2em;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-text-secondary);
   margin-bottom: var(--space-md);
 }
 
 .hero-name {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.75rem, 7.5vw, 5.5rem);
   font-weight: 700;
   color: var(--color-text);
-  letter-spacing: -0.04em;
-  line-height: 1.1;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
   margin-bottom: var(--space-md);
 }
 
 .hero-tagline {
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
   color: var(--color-text-secondary);
-  max-width: 32rem;
-  margin: 0 auto var(--space-xl);
+  max-width: 38rem;
+  margin: 0 0 var(--space-xl);
   line-height: 1.6;
 }
 
 .hero-actions {
   display: flex;
   gap: var(--space-sm);
-  justify-content: center;
   flex-wrap: wrap;
 }
 
@@ -557,11 +542,6 @@ p, li {
 @keyframes heroDrift {
   from { transform: translate(0, 0); }
   to { transform: translate(32px, 32px); }
-}
-
-@keyframes heroBreathe {
-  0%, 100% { opacity: 0.35; transform: translateX(-50%) scale(0.9); }
-  50% { opacity: 1; transform: translateX(-50%) scale(1.25); }
 }
 
 @keyframes fadeInUp {
@@ -602,9 +582,9 @@ p, li {
 /* ============================================
    6. About Section
    ============================================ */
+/* Hangs off the same left edge as its heading — nothing on the page centres. */
 .about-content {
   max-width: 720px;
-  margin: 0 auto;
 }
 
 .about-content p {
@@ -627,17 +607,81 @@ p, li {
 }
 
 /* ============================================
-   7. Contact
+   6b. Selected work (home)
+
+   An editorial list, not cards: hairline rows, title and category on one
+   baseline, a single descriptive line underneath.
    ============================================ */
-#contact .container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+.work-list {
+  max-width: 46rem;
+  margin: 0;
+  padding: 0;
 }
 
+.work-item {
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.work-item:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.work-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.work-item-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.work-item-title a {
+  color: var(--color-text);
+}
+
+.work-item-category {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.work-item-desc {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 40rem;
+  margin: 0;
+}
+
+.work-all {
+  margin-top: var(--space-lg);
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .work-item-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+}
+
+/* ============================================
+   7. Contact
+   ============================================ */
 .contact-text {
   color: var(--color-text-secondary);
+  max-width: 42rem;
   margin-bottom: var(--space-md);
 }
 
@@ -698,57 +742,45 @@ p, li {
 
 /* ============================================
    8. Footer
+
+   Same surface as the page, separated by a hairline — a quiet close, not an
+   inverted band. Social destinations are text links so their names are
+   visible, not icon-only circles.
    ============================================ */
 .site-footer {
-  background: var(--color-surface-dark);
-  color: var(--footer-fg);
-  text-align: center;
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+  border-top: 1px solid var(--color-border);
   padding: var(--space-2xl) 0;
-}
-
-/* The footer is a dark surface in both themes, so the ring is pinned to light
-   here rather than inherited from the theme. */
-.site-footer :where(a, button):focus-visible {
-  outline-color: #ffffff;
-  box-shadow: 0 0 0 5px #000000;
 }
 
 .footer-social {
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
   gap: var(--space-md);
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
   list-style: none;
   padding: 0;
 }
 
 .social-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--footer-border);
-  border-radius: 50%;
-  color: var(--footer-fg);
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  display: inline-block;
+  padding: 0.35rem 0;
+  min-height: 24px;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
 }
 
 .social-link:hover {
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.18);
-  color: var(--footer-fg);
-}
-
-.social-link svg {
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
 
 .footer-copyright {
   font-size: 0.875rem;
-  color: var(--footer-fg-muted);
+  color: var(--color-text-muted);
 }
 
 /* ============================================
@@ -771,10 +803,10 @@ p, li {
   transition: box-shadow var(--transition-base), transform var(--transition-base), border-color var(--transition-base);
 }
 
+/* Flat hover: a surface shift, not a lift. */
 .blog-card:hover {
-  box-shadow: 0 8px 32px rgba(var(--color-shadow), 0.12);
-  transform: translateY(-4px);
-  border-color: var(--color-primary);
+  background: var(--color-bg-muted);
+  border-color: var(--color-border-strong);
   color: inherit;
 }
 
@@ -843,7 +875,6 @@ p, li {
 .post-header {
   padding: 8rem 0 var(--space-xl);
   background: var(--color-bg-subtle);
-  text-align: center;
 }
 
 .post-title {
@@ -1106,7 +1137,6 @@ p, li {
 .page-header {
   padding: 8rem 0 var(--space-xl);
   background: var(--color-bg-subtle);
-  text-align: center;
 }
 
 .page-header--hero {
@@ -1141,13 +1171,12 @@ p, li {
   font-size: 1.1rem;
   color: var(--color-text-secondary);
   max-width: 36rem;
-  margin: 0 auto;
+  margin: 0;
 }
 
-/* The closing call-to-action: the heading centres itself site-wide, but the
-   button's paragraph would otherwise sit left beneath it. */
-.page-cta {
-  text-align: center;
+/* The closing call-to-action follows the page's left edge like everything else. */
+.page-cta .btn {
+  margin-top: var(--space-xs);
 }
 
 /* Timeline */
@@ -1272,34 +1301,7 @@ p, li {
 }
 
 /* ============================================
-   12. Footer Dark Mode
-   ============================================ */
-[data-theme="dark"] .site-footer {
-  background: var(--color-surface-darker);
-  border-top: 1px solid var(--color-border);
-}
-
-/* ============================================
-   13. Scroll Reveal
-
-   Gated behind .js (set by the inline head script) and .reveal-enabled (set
-   only once the IntersectionObserver is actually wired up). Previously
-   `.section { opacity: 0 }` applied unconditionally, so every section of the
-   site was invisible to anyone whose JavaScript failed to run.
-   ============================================ */
-html.js.reveal-enabled .section {
-  opacity: 0;
-  transform: translateY(1.5rem);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-html.js.reveal-enabled .section.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ============================================
-   14. Mobile Optimizations
+   12. Mobile Optimizations
    ============================================ */
 @media (max-width: 768px) {
   .section {
@@ -1321,7 +1323,7 @@ html.js.reveal-enabled .section.revealed {
 }
 
 /* ============================================
-   15. Accessibility & Reduced Motion
+   13. Accessibility & Reduced Motion
    ============================================ */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -1338,7 +1340,6 @@ html.js.reveal-enabled .section.revealed {
   }
 
   /* Don't start content hidden or shifted when motion is unwelcome */
-  .section,
   .hero .container > * {
     opacity: 1 !important;
     transform: none !important;
@@ -1371,7 +1372,7 @@ html.js.reveal-enabled .section.revealed {
 }
 
 /* ============================================
-   16. Accessibility Utilities
+   14. Accessibility Utilities
    ============================================ */
 
 /* Visible to assistive tech, not to the eye. Must never be used for anything a
@@ -1398,7 +1399,7 @@ html.js.reveal-enabled .section.revealed {
 }
 
 /* ============================================
-   17. Nav brand & current-page state
+   15. Nav brand & current-page state
    ============================================ */
 .nav-brand {
   font-weight: 600;
@@ -1442,29 +1443,28 @@ html.js.reveal-enabled .section.revealed {
 }
 
 /* ============================================
-   18. Footer nav
+   16. Footer nav
    ============================================ */
 .footer-nav ul {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-md);
   list-style: none;
   padding: 0;
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-xs);
 }
 
 .footer-nav a {
-  color: var(--footer-fg-muted);
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
 }
 
 .footer-nav a:hover {
-  color: var(--footer-fg);
+  color: var(--color-primary);
 }
 
 /* ============================================
-   19. Blog grid list semantics
+   17. Blog grid list semantics
    ============================================ */
 .blog-grid {
   list-style: none;
@@ -1488,7 +1488,7 @@ html.js.reveal-enabled .section.revealed {
 }
 
 /* ============================================
-   20. Surface boundaries
+   18. Surface boundaries
 
    Alternating sections are distinguished only by a ~1.1:1 background step,
    which disappears for low-vision and low-contrast-display readers. A hairline
@@ -1502,20 +1502,20 @@ html.js.reveal-enabled .section.revealed {
 }
 
 /* ============================================
-   21. High contrast & forced colours
+   19. High contrast & forced colours
    ============================================ */
 @media (prefers-contrast: more) {
   :root {
-    --color-text-secondary: #262626;
-    --color-text-muted: #404040;
-    --color-border: #525252;
-    --color-border-strong: #171717;
+    --color-text-secondary: #292524;
+    --color-text-muted: #44403c;
+    --color-border: #57534e;
+    --color-border-strong: #1c1917;
   }
 
   [data-theme="dark"] {
-    --color-text-secondary: #f5f5f5;
-    --color-text-muted: #e5e5e5;
-    --color-border: #a3a3a3;
+    --color-text-secondary: #f5f4f2;
+    --color-text-muted: #e7e5e4;
+    --color-border: #a8a29e;
     --color-border-strong: #ffffff;
   }
 
@@ -1530,8 +1530,7 @@ html.js.reveal-enabled .section.revealed {
   .theme-toggle,
   .nav-toggle,
   .btn,
-  .blog-card,
-  .social-link {
+  .blog-card {
     border: 1px solid ButtonBorder;
   }
 
@@ -1540,9 +1539,7 @@ html.js.reveal-enabled .section.revealed {
     color: ButtonText;
   }
 
-  .section-heading::after,
-  .timeline-highlights li::before,
-  .hero::before {
+  .timeline-highlights li::before {
     forced-color-adjust: none;
     background: CanvasText;
   }
@@ -1565,16 +1562,12 @@ html.js.reveal-enabled .section.revealed {
 }
 
 /* ============================================
-   22. Resume page intro
+   20. Resume page intro
 
    The resume leads with name, contact, and a single executive summary
-   paragraph instead of a title/subtitle pair. The summary is left-aligned
-   inside the centred block — a centred block of running prose is hard to
-   track line to line.
+   paragraph instead of a title/subtitle pair. Left-aligned like every other
+   page — running prose and link rows are hard to track when centred.
    ============================================ */
-.resume-intro {
-  text-align: center;
-}
 
 /* No trailing margin inside the header band — it would add to the band's own
    bottom padding and open a gap under the contact line. */
@@ -1585,7 +1578,6 @@ html.js.reveal-enabled .section.revealed {
 .resume-contact {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-md);
   list-style: none;
   padding: 0;
@@ -1620,10 +1612,6 @@ html.js.reveal-enabled .section.revealed {
   border-bottom: 2px solid var(--color-border-strong);
 }
 
-.resume-section-heading::after {
-  display: none;
-}
-
 .resume-headline {
   font-size: 1.05rem;
   font-weight: 500;
@@ -1631,12 +1619,9 @@ html.js.reveal-enabled .section.revealed {
   margin-bottom: var(--space-sm);
 }
 
-/* The summary is left-aligned running prose even though the header block it
-   used to live in is centred. */
 .resume-summary {
-  text-align: left;
   color: var(--color-text-secondary);
-  margin: 0 auto;
+  margin: 0;
   max-width: 42rem;
 }
 

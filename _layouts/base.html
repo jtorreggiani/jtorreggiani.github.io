@@ -21,8 +21,8 @@
 
     <!-- Match the browser UI to the active theme -->
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fdfcfb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
 
     <!-- Social previews -->
     <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
@@ -53,10 +53,10 @@
     <!-- Styles -->
     <link rel="stylesheet" href="{{ site.baseurl }}/style.css">
 
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Inter, self-hosted (no third-party request chain). crossorigin is
+         required even same-origin: fonts are fetched in anonymous CORS mode,
+         and without it the preload never matches and downloads twice. -->
+    <link rel="preload" href="{{ site.baseurl }}/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 
     {% if site.google_verify %}<meta name="google-site-verification" content="{{ site.google_verify }}">{% endif %}
     {% if site.bing_verify %}<meta name="msvalidate.01" content="{{ site.bing_verify }}">{% endif %}

@@ -9,11 +9,33 @@ layout: base
     <h1 class="hero-name">{{ site.name }}</h1>
     <p class="hero-tagline">{{ site_copy.site_tag_line }}</p>
     <div class="hero-actions">
-      <a href="#about" class="btn btn-primary">{{ site_copy.action_read_about }}</a>
+      <a href="#work" class="btn btn-primary">{{ site_copy.action_view_work }}</a>
       <a href="#contact" class="btn btn-outline">{{ site_copy.action_get_in_touch }}</a>
     </div>
   </div>
 </header>
+
+<!-- Selected work: the strongest material, surfaced before the biography. -->
+<section class="section" id="work" aria-labelledby="work-heading">
+  <div class="container">
+    <h2 class="section-heading" id="work-heading">{{ site_copy.home_work_heading }}</h2>
+    <ul class="work-list" role="list">
+      {% for project in projects_data limit: 4 %}
+      {% assign project_url = project.url %}
+      {% assign first_character = project.url | slice: 0 %}
+      {% if first_character == '/' %}{% assign project_url = project.url | prepend: site.baseurl %}{% endif %}
+      <li class="work-item">
+        <div class="work-item-header">
+          <h3 class="work-item-title">{% if project.url %}<a href="{{ project_url | escape }}">{{ project.title | escape }}</a>{% else %}{{ project.title | escape }}{% endif %}</h3>
+          <span class="work-item-category">{{ project.category | escape }}</span>
+        </div>
+        <p class="work-item-desc">{{ project.description | escape }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="work-all"><a href="{{ site.baseurl }}/projects/">{{ site_copy.home_work_all }} <span aria-hidden="true">&rarr;</span></a></p>
+  </div>
+</section>
 
 {% include about_me.html %}
 {% if site.blog_enabled %}{% include blog_grid.html %}{% endif %}

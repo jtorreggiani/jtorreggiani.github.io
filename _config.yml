@@ -26,12 +26,14 @@ bing_verify:
 
 # Color settings (hex-codes without the leading hash-tag)
 color:
-  primary: "171717"
-  primary-rgb: "23, 23, 23"
-  primary-light: "404040"
-  secondary: "171717"
-  secondary-dark: "000000"
-  section-bg: "fafafa"
+  # Warm (stone) monochrome. Measured contrast lives with the tokens in
+  # _includes/css/main.css — re-measure if any of these change.
+  primary: "1c1917"
+  primary-rgb: "28, 25, 23"
+  primary-light: "44403c"
+  secondary: "1c1917"
+  secondary-dark: "121110"
+  section-bg: "f6f4f1"
   # Lowest-contrast text tone still used for real content (dates, locations).
   # Keep at or above 4.5:1 on section-bg — see muted tokens in _includes/css/main.css.
 
