@@ -58,7 +58,15 @@
   </div>
 </section>
 
-<section class="section section--alt" id="resume-education" aria-labelledby="resume-education-heading">
+<section class="section section--alt" id="resume-community" aria-labelledby="resume-community-heading">
+  <div class="container container--narrow">
+    <h2 class="section-heading resume-section-heading" id="resume-community-heading">{{ site_copy.resume_community }}</h2>
+
+    {% include resume-entries.html entries=resume_data.community %}
+  </div>
+</section>
+
+<section class="section" id="resume-education" aria-labelledby="resume-education-heading">
   <div class="container container--narrow">
     <h2 class="section-heading resume-section-heading" id="resume-education-heading">{{ site_copy.resume_education }}</h2>
 

@@ -46,6 +46,7 @@ module ResumeVariants
       'summary' => (spec && spec['summary']) || base.fetch('summary'),
       'skills' => select_skills(base.fetch('skills'), spec),
       'experience' => select_experience(base.fetch('experience'), spec, slug),
+      'community' => base.fetch('community').map { |entry| flatten_entry(entry, slug) },
       'education' => base.fetch('education').map { |entry| flatten_entry(entry, slug) },
     }
     document.merge!('slug' => slug, 'label' => spec.fetch('label'), 'title' => spec.fetch('title'),
