@@ -4,7 +4,7 @@ layout: base
 {% include locale.html %}
 <!-- Hero -->
 <header class="hero">
-  <div class="container">
+  <div class="container container--narrow">
     <p class="hero-eyebrow">{{ site_copy.site_skills }}</p>
     <h1 class="hero-name">{{ site.name }}</h1>
     <p class="hero-tagline">{{ site_copy.site_tag_line }}</p>
@@ -17,7 +17,7 @@ layout: base
 
 <!-- Selected work: the strongest material, surfaced before the biography. -->
 <section class="section" id="work" aria-labelledby="work-heading">
-  <div class="container">
+  <div class="container container--narrow">
     <h2 class="section-heading" id="work-heading">{{ site_copy.home_work_heading }}</h2>
     <ul class="work-list" role="list">
       {% for project in projects_data limit: 4 %}

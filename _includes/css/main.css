@@ -64,6 +64,9 @@
 
   /* Layout */
   --max-width: 72rem;
+  /* The shared reading measure: ~75 characters at body size, within WCAG
+     1.4.8's 80-character line-length guideline. Continuous prose (about,
+     résumé, posts, contact) caps at this; grids and chrome use --max-width. */
   --max-width-narrow: 42rem;
   --content-gutter: clamp(1rem, 4vw, 2rem);
 
@@ -221,7 +224,7 @@ main:focus-visible {
   outline: none;
 }
 
-ul {
+ul, ol {
   list-style: none;
 }
 
@@ -267,7 +270,12 @@ p, li {
   padding: 0 var(--content-gutter);
 }
 
-.container--narrow {
+/* Reading pages stay on the same 72rem rail as the nav and footer, so every
+   page shares one left edge; only line length is capped, on the children.
+   Width (the rail) and measure (readability, WCAG 1.4.8's ≤80 characters)
+   are separate decisions — shrinking and centring the box itself would put
+   the content's left edge out of register with the site chrome. */
+.container--narrow > * {
   max-width: var(--max-width-narrow);
 }
 
@@ -582,11 +590,8 @@ p, li {
 /* ============================================
    6. About Section
    ============================================ */
-/* Hangs off the same left edge as its heading — nothing on the page centres. */
-.about-content {
-  max-width: 720px;
-}
-
+/* Hangs off the same left edge as its heading — nothing on the page centres.
+   The section's narrow container supplies the reading measure. */
 .about-content p {
   margin-bottom: var(--space-md);
   color: var(--color-text-secondary);
@@ -613,7 +618,6 @@ p, li {
    baseline, a single descriptive line underneath.
    ============================================ */
 .work-list {
-  max-width: 46rem;
   margin: 0;
   padding: 0;
 }
@@ -681,7 +685,6 @@ p, li {
    ============================================ */
 .contact-text {
   color: var(--color-text-secondary);
-  max-width: 42rem;
   margin-bottom: var(--space-md);
 }
 
@@ -1622,7 +1625,6 @@ p, li {
 .resume-summary {
   color: var(--color-text-secondary);
   margin: 0;
-  max-width: 42rem;
 }
 
 /* Core Skills: a label column and a comma-separated list, like the skills
