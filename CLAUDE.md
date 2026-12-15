@@ -23,6 +23,11 @@ tests) was moved out of this repository on 2026-12-08 to
 `~/Organizer/work/personal/archive/knowledge-2026-12-08/`. Nothing in the site
 depends on it. Do not reintroduce it here.
 
+## Copy conventions
+
+Never use em dashes (—) in site copy, in any language. Rewrite with a comma,
+colon, period, or restructured sentence instead.
+
 ## Build & Development
 
 Recipes live in `justfile`; the underlying commands work on their own too.

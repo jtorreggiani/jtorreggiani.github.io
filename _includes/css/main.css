@@ -514,30 +514,13 @@ p, li {
   z-index: 1;
 }
 
-.hero-eyebrow {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-  margin-bottom: var(--space-md);
-}
-
 .hero-name {
   font-size: clamp(2.75rem, 7.5vw, 5.5rem);
   font-weight: 700;
   color: var(--color-text);
   letter-spacing: -0.045em;
   line-height: 1.02;
-  margin-bottom: var(--space-md);
-}
-
-.hero-tagline {
-  font-size: clamp(1.1rem, 2vw, 1.3rem);
-  color: var(--color-text-secondary);
-  max-width: 38rem;
-  margin: 0 0 var(--space-xl);
-  line-height: 1.6;
+  margin-bottom: var(--space-xl);
 }
 
 .hero-actions {
@@ -567,10 +550,8 @@ p, li {
   animation: fadeInUp 0.6s ease both;
 }
 
-.hero-eyebrow { animation-delay: 0.1s; }
-.hero-name { animation-delay: 0.2s; }
-.hero-tagline { animation-delay: 0.3s; }
-.hero-actions { animation-delay: 0.4s; }
+.hero-name { animation-delay: 0.1s; }
+.hero-actions { animation-delay: 0.2s; }
 
 @media (max-width: 768px) {
   .hero {
@@ -609,6 +590,9 @@ p, li {
   font-size: 1.15rem;
   line-height: 1.75;
   color: var(--color-text);
+  /* The abstract's last <p> loses its margin to the generic last-child rule,
+     so the wrapper supplies the gap before the closing line that follows it. */
+  margin-bottom: var(--space-md);
 }
 
 /* ============================================
