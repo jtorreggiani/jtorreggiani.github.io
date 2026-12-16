@@ -602,6 +602,66 @@ p, li {
   margin-bottom: var(--space-md);
 }
 
+/* The Fuller quote is the thesis of the page, so it reads a size above the
+   abstract and sits in its own block with a primary-colour rule. The opening
+   mark is decorative and hangs in the left margin via a negative text-indent,
+   so the quote's own text edge still lines up with every other text edge in
+   the column. */
+.about-quote {
+  margin: var(--space-lg) 0;
+  padding: 0 0 0 var(--space-md);
+  border-left: 3px solid var(--color-primary);
+}
+
+.about-quote-text {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.5rem;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  /* Hanging punctuation, done by hand: text-indent pulls the quote mark out and
+     ::before puts it back, so no browser-support gap changes the alignment. */
+  text-indent: -0.42em;
+}
+
+.about-quote-text::before {
+  content: '\201C';
+}
+
+.about-quote-text::after {
+  content: '\201D';
+}
+
+/* Spanish sets quotations in angle marks; the hanging indent is tuned per mark. */
+[lang='es'] .about-quote-text {
+  text-indent: -0.52em;
+}
+
+[lang='es'] .about-quote-text::before {
+  content: '\00AB';
+}
+
+[lang='es'] .about-quote-text::after {
+  content: '\00BB';
+}
+
+.about-quote-cite {
+  margin-top: var(--space-sm);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The body paragraphs after the quote pick up .about-content p; the wrapper
+   only needs to restore the gap its last <p> gives away to :last-child. */
+.about-body {
+  margin-bottom: var(--space-md);
+}
+
 /* ============================================
    6b. Selected work (home)
 
@@ -1065,11 +1125,6 @@ p, li {
   line-height: 1.05;
 }
 
-.project-caption {
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
 .project-visual--image {
   width: 100%;
   height: auto;
@@ -1314,6 +1369,10 @@ p, li {
 
   .about-content p {
     font-size: 1rem;
+  }
+
+  .about-quote-text {
+    font-size: 1.25rem;
   }
 
   .btn {

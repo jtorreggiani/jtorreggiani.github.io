@@ -14,7 +14,9 @@ layout: base
   </div>
 </header>
 
-<!-- Selected work: the strongest material, surfaced before the biography. -->
+{% include about_me.html %}
+
+<!-- Selected work: the concrete record behind the mission stated in the about section. -->
 <section class="section" id="work" aria-labelledby="work-heading">
   <div class="container container--narrow">
     <h2 class="section-heading" id="work-heading">{{ site_copy.home_work_heading }}</h2>
@@ -36,6 +38,5 @@ layout: base
   </div>
 </section>
 
-{% include about_me.html %}
 {% if site.blog_enabled %}{% include blog_grid.html %}{% endif %}
 {% include contact.html %}
