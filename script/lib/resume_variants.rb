@@ -55,13 +55,25 @@ module ResumeVariants
     document
   end
 
+  # A listed skill group is a base label, or a mapping `{label:, as:}` that keeps
+  # the base group's contents under a title that fits the version.
   def self.select_skills(skills, spec)
-    labels = spec && spec['skills']
-    return skills.map(&:dup) unless labels
-    labels.map do |label|
-      skills.find { |skill| skill['label'] == label }&.dup ||
+    listed = spec && spec['skills']
+    return skills.map(&:dup) unless listed
+    listed.map do |entry|
+      label, title = skill_label(entry, spec)
+      group = skills.find { |skill| skill['label'] == label }&.dup ||
         (raise Error, "Variant #{spec['slug']} lists unknown skill group: #{label}")
+      group.merge('label' => title)
     end
+  end
+
+  def self.skill_label(entry, spec)
+    return [entry, entry] if entry.is_a?(String)
+    unknown = entry.keys - %w[label as]
+    raise Error, "Unknown skill keys in variant #{spec['slug']}: #{unknown.join(', ')}" unless unknown.empty?
+    label = entry['label'] or raise Error, "Skill group mapping is missing label: #{entry.inspect}"
+    [label, entry['as'] || label]
   end
 
   def self.select_experience(experience, spec, slug)

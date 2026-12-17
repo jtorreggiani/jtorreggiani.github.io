@@ -5,7 +5,9 @@
 #
 #   slug/label/title/description — route (/resume/<slug>/) and page metadata
 #   headline/summary            — the two lines that do the tailoring
-#   skills                      — ordered subset of base skill-group labels
+#   skills                      — ordered subset of base skill-group labels; an
+#                                 entry may be `{label: <base>, as: <title>}` to
+#                                 retitle the group for this version
 #   experience                  — ordered subset of base organizations
 #   community_first             — place Speaking & Community above experience
 #
@@ -74,22 +76,23 @@
   description: "Joe Torreggiani's résumé for teaching and instructor roles: curriculum development, mentoring, and open-source training programs."
   headline: Teacher · Instructor · Curriculum Developer
   summary: >-
-    Engineer and educator who teaches the practice he works in. Co-founded the
-    Sustainable Progress and Equality Collective, channeling over $300K into
+    Engineer and educator who teaches the practice he works in. Leads engineering and
+    administration for the Global Inclusive Education Ecosystem (GIEE), a Sustainable
+    Progress and Equality Collective initiative under the UN Geneva Forum working to
+    make AI in education fair and safe by turning classroom evidence into shared
+    benchmarks and policy. Co-founded SPEC itself, channeling over $300K into
     open-source projects and career training for underrepresented communities, and
     established a two-year partnership with the RAND Corporation's Center to Advance
     Racial Equity Policy, leading content development across microcredentials,
     socio-cultural gaming, and a research intern program that placed 6 of 12
-    participants into tech roles. Guest lecturer on environmental physics and
-    sustainable technologies at the State University of New York at Albany and on
-    digital branding at St. Bonaventure University, and a mentor, public speaker,
-    and technical writer. More than a decade of production
-    engineering, as staff engineer at Square, engineering manager at Artemis, and
-    now building production AI agents, keeps the teaching grounded in
-    current practice.
-  community_first: true
+    participants into tech roles. More than a decade of production engineering, as
+    staff engineer at Square, engineering manager at Artemis, and now building
+    production AI agents, keeps the teaching current. Guest lecturer on environmental
+    physics and sustainable technologies at the State University of New York at Albany
+    and on digital branding at St. Bonaventure University, and a mentor and technical
+    writer.
   skills:
-  - Leadership
+  - {label: Leadership, as: Learning & development}
   - Product & delivery
   - Architecture & distributed systems
   - Languages & frameworks

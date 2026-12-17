@@ -77,7 +77,8 @@ rather than `{{ content }}`.
 tailored versions (`staff-engineer`, `ai-engineer`, `instructor`, `tpm`), which may only
 reorder, retitle, and trim — a variant must never claim something the base résumé does
 not. A variant sets `headline`/`summary`, an ordered subset of skill-group `skills`
-labels, and an ordered subset of `experience` organizations; bullet-level trimming lives
+labels (an entry may be `{label: <base>, as: <title>}` to retitle a group for that
+version), and an ordered subset of `experience` organizations; bullet-level trimming lives
 on the bullet itself in `resume.yml` as `except:`/`versions:` on a highlight mapping
 (`{text:, except: [tpm]}`).
 
