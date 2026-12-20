@@ -36,7 +36,7 @@ languages.each do |language|
   abort "Incomplete site copy: #{code}" unless (english_copy.keys - copy.keys).empty?
   abort "Incomplete UI: #{code}" unless (english_ui.keys - ui.keys).empty?
   next if language['default']
-  %w[resume projects].each do |dataset|
+  %w[resume projects reading].each do |dataset|
     path = File.join(ROOT, '_data', "#{dataset}_localized", code + '.json')
     abort "Missing #{dataset} translation: #{code}" unless File.file?(path)
     original = YAML.load_file(File.join(ROOT, '_data', dataset + '.yml'))
@@ -48,7 +48,7 @@ languages.each do |language|
   end
 end
 routes = {}
-sources = %w[index.html projects.html resume.html resume-print.html 404.html] + Dir.glob(File.join(ROOT, '_posts/*.md')).map { |p| p.delete_prefix(ROOT + '/') }
+sources = %w[index.html projects.html reading.html resume.html resume-print.html 404.html] + Dir.glob(File.join(ROOT, '_posts/*.md')).map { |p| p.delete_prefix(ROOT + '/') }
 changed = []
 write = lambda do |path, content|
   next if File.file?(path) && File.read(path) == content

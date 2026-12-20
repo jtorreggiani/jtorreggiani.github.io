@@ -1,0 +1,33 @@
+---
+layout: page
+hero_header: true
+title: Reading
+subtitle: Books that inform how I think.
+description: Books that inform Joe Torreggiani's thinking about systems, design, engineering, and doing good work.
+permalink: /reading/
+---
+{% include locale.html %}
+<section class="section" aria-label="{{ site_copy.reading_list_label }}">
+  <div class="container">
+    <ul class="reading-list" role="list">
+      {%- comment -%} Newest first, enforced here so file order in reading.yml cannot drift. {%- endcomment -%}
+      {% assign books = reading_data | sort: 'year' | reverse %}
+      {% for book in books %}
+      <li class="reading-item">
+        {% if book.cover %}
+        <img class="reading-cover" src="{{ book.cover | relative_url }}" alt="{{ book.cover_alt | default: '' | escape }}" loading="lazy" width="200" height="300">
+        {% else %}
+        <div class="reading-cover reading-cover--placeholder" aria-hidden="true">
+          <span>{{ book.title | escape }}</span>
+        </div>
+        {% endif %}
+        <div class="reading-details">
+          <h2>{{ book.title | escape }}</h2>
+          <p class="reading-author">{{ book.author | escape }}{% if book.year %} <span class="reading-year">{{ book.year }}</span>{% endif %}</p>
+          <p class="reading-description">{{ book.description | escape }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
